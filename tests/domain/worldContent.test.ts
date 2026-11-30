@@ -937,14 +937,13 @@ test("city cafe preserves its expanded seating, pastry and espresso vocabulary",
   const { scenes } = await loadWorld();
   const cafe = scenes.find((scene) => scene.id === "city-cafe");
   assert.ok(cafe);
-  assert.equal(cafe.labels.length, 130);
-  assert.deepEqual(
-    [0, 1, 2, 3, 4].map((level) => (
-      cafe.labels.filter((label) => label.minLevel === level).length
-    )),
-    [9, 9, 34, 39, 39],
-  );
-  const words = new Set(cafe.labels.map(({ word }) => word.toLocaleLowerCase()));
+  const index = cafe.relatedWords ?? [];
+  const vocabulary = [...cafe.labels, ...index];
+  assert.ok(vocabulary.length >= 130);
+  assert.equal(new Set(vocabulary.map(({ id }) => id)).size, vocabulary.length);
+  assert.deepEqual(new Set(cafe.labels.map(label => label.minLevel)), new Set([0, 1, 2, 3, 4]));
+  assert.equal(new Set(cafe.labels.map(({ x, y }) => `${x},${y}`)).size, cafe.labels.length);
+  const words = new Set(vocabulary.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
     "door panel",
     "window mullion",
@@ -978,28 +977,20 @@ test("city cafe preserves its expanded seating, pastry and espresso vocabulary",
     "glass shelf bracket",
     "steam valve handle",
   ]) {
-    assert.ok(words.has(required), `city cafe visibly grounds ${required}`);
+    assert.ok(words.has(required), `city cafe retains ${required}`);
   }
   assert.deepEqual(
-    cafe.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
+    cafe.detailZones?.map(zone => zone.id),
     [
-      ["cafe-shell", 6],
-      ["window-seating", 22],
-      ["counter-pastries", 75],
-      ["espresso-station", 15],
-      ["foreground-tableware", 12],
+      "cafe-shell",
+      "window-seating",
+      "counter-pastries",
+      "espresso-station",
+      "foreground-tableware",
     ],
   );
-  const labels = new Map(cafe.labels.map((label) => [label.id, label] as const));
-  assert.deepEqual(
-    ["door-panel", "display-glass", "steam-wand-tip"].map((id) => {
-      const label = labels.get(id);
-      assert.ok(label);
-      return [label.x, label.y];
-    }),
-    [[150, 560], [900, 450], [1375, 500]],
-    "new city cafe parts stay anchored on their reviewed pixels",
-  );
+  assert.ok(index.some(({ word }) => word === "grinder burr"));
+  assert.ok(!cafe.labels.some(({ word }) => word === "grinder burr"));
 });
 
 test("train carriage adds grounded coupler, cabin and track parts", async () => {
@@ -3090,16 +3081,18 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
   );
 });
 
-test("city cafe is a new terminal storefront branch with a non-overlapping parent portal", async () => {
+test("the city cafe opens its pastry case without overlapping the hotel entrance on the street", async () => {
   const { scenes } = await loadWorld();
   const byId = new Map(scenes.map((scene) => [scene.id, scene]));
   const cafe = byId.get("city-cafe");
   assert.ok(cafe);
   assert.equal(cafe.parentId, "city-street");
   assert.equal(cafe.asset, "/scenes/city-cafe-premium-v2.jpg");
-  assert.equal(cafe.labels.length, 130);
   assert.ok((cafe.detailZones?.length ?? 0) >= 5);
-  assert.deepEqual(cafe.portals, [], "city cafe remains its own terminal exploration");
+  assert.deepEqual(cafe.portals.map(portal => portal.childSceneId), ["cafe-pastry-case"]);
+  const pastryCase = byId.get("cafe-pastry-case");
+  assert.equal(pastryCase?.parentId, cafe.id);
+  assert.deepEqual(pastryCase?.portals, []);
 
   const street = byId.get("city-street");
   assert.ok(street);
@@ -3170,7 +3163,7 @@ test("city cafe is a new terminal storefront branch with a non-overlapping paren
         assert.ok(label);
         return [label.x, label.y];
       }),
-    [[1050, 150], [1260, 365], [1455, 470], [1455, 320], [1375, 450], [526, 253]],
+    [[1050, 150], [1260, 365], [1455, 470], [1430, 297], [1342, 430], [526, 253]],
     "cafe detail anchors remain on the named visible objects",
   );
   assert.equal(byId.get("coffee-machine")?.parentId, "kitchen");

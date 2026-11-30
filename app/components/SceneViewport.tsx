@@ -1545,6 +1545,7 @@ export function SceneViewport({
     const placementLabelId = retainedFocusLabelId ?? pendingKeyboardFocusLabelId
       ?? (stationary ? stationary.placementLabelId : selectedLabelIdRef.current);
     if (titleRegions?.length) protectedRegions.push(...titleRegions);
+    const overviewLabelIds = activeFocusedDetailZone ? undefined : portraitOverviewLabelIds(scene, labelViewport, camera.scale);
     const layout = computeScenePlacements(
       sceneWordCandidates,
       camera,
@@ -1557,7 +1558,8 @@ export function SceneViewport({
         preserveAtlasAnchors: atlasOverviewMode && !activeFocusedDetailZone,
         priorityLabelIds: activeFocusedDetailZone
           ? new Set(activeFocusedDetailZone.labelIds)
-          : portraitOverviewLabelIds(scene, labelViewport, camera.scale),
+          : overviewLabelIds,
+        protectCompactOverviewAnchors: Boolean(overviewLabelIds?.size),
         preferredOffsets: !labelViewport.compact && !atlasOverviewMode && retainManualZoomSlotsRef.current
           ? labelPlacementOffsetsRef.current
           : undefined,

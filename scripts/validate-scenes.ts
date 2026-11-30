@@ -179,6 +179,7 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   // refrigeration, doorway and insulated-room parts without temperature claims.
   "supermarket-walk-in-cooler": 120,
   "city-cafe": 36,
+  "cafe-pastry-case": 48,
   "electric-bus": 32,
   "railway-platform": 32,
   "train-carriage": 32,
@@ -333,9 +334,9 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   bedroom: 164,
   // Fifty further railway and concourse terms are available in the index.
   "transit-hub": 125,
-  // The bright cafe resolves seating, tableware, pastry-display and espresso
-  // equipment parts; the ceiling blocks people, branding and inferred service.
-  "city-cafe": 130,
+  // The wide cafe photo and its pastry close-up each have their own reviewed anchors.
+  "city-cafe": 90,
+  "cafe-pastry-case": 63,
   // The bright oak raster resolves separate bark, web, nest, leaf, acorn,
   // root, moss, fern, flower and grass parts; the ceiling blocks invisible
   // biology and synonym padding while retaining the complete Leaf portal.

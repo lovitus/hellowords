@@ -21,6 +21,8 @@ export interface ScenePlacementOptions {
   readonly photoSize?: Pick<SceneLabelViewport, "width" | "height">;
   /** Words of the focused detail zone, placed before other words of equal rank. */
   readonly priorityLabelIds?: ReadonlySet<string>;
+  /** Keep adjacent overview objects tappable when their captions share a narrow screen. */
+  readonly protectCompactOverviewAnchors?: boolean;
   /** On the district atlas, leave other landmarks at this detail level visible when a slot allows it. */
   readonly preserveAtlasAnchors?: boolean;
   readonly preferredOffsets?: SceneLabelLayoutOptions["preferredOffsets"];
@@ -428,7 +430,8 @@ export function computeScenePlacements(
           // own words. Keep the first legal slot if none leaves the dots clear.
           const coversLandmark = options.preserveAtlasAnchors && distance !== SHORT_LEADER_DISTANCE
             ? coversUnplacedAnchor(slot.rect, candidate.label.id, false, candidate.lod)
-            : candidate.priority && !viewport.compact && coversUnplacedAnchor(slot.rect, candidate.label.id, true);
+            : candidate.priority && (!viewport.compact || options.protectCompactOverviewAnchors)
+              && coversUnplacedAnchor(slot.rect, candidate.label.id, true);
           if (coversLandmark) {
             closest ??= slot;
             continue;

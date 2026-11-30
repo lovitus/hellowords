@@ -9,106 +9,96 @@
   "parentId": "city-street",
   "labels": [
     {
-      "id": "city-cafe",
-      "word": "city cafe",
-      "translation": "城市咖啡馆",
-      "x": 800,
-      "y": 80,
-      "priority": 1,
-      "minLevel": 0,
-      "sourceVisualRegion": "whole-cafe"
-    },
-    {
       "id": "service-counter",
       "word": "service counter",
       "translation": "服务柜台",
-      "x": 1110,
-      "y": 690,
+      "x": 1324,
+      "y": 729,
       "priority": 1.001,
       "minLevel": 0,
-      "sourceVisualRegion": "verified-service-counter"
+      "sourceVisualRegion": "cafe-region-service-counter"
     },
     {
       "id": "espresso-machine",
       "word": "espresso machine",
       "translation": "意式咖啡机",
-      "x": 1260,
-      "y": 425,
+      "x": 1180,
+      "y": 358,
       "priority": 1.002,
       "minLevel": 0,
-      "sourceVisualRegion": "verified-espresso-machine"
+      "sourceVisualRegion": "cafe-region-espresso-machine"
     },
     {
       "id": "display-case",
       "word": "display case",
       "translation": "展示柜",
-      "x": 900,
-      "y": 450,
+      "x": 993,
+      "y": 552,
       "priority": 1.003,
       "minLevel": 0,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-display-case"
     },
     {
       "id": "front-door",
       "word": "front door",
       "translation": "前门",
-      "x": 150,
-      "y": 380,
+      "x": 121,
+      "y": 533,
       "priority": 1.004,
       "minLevel": 0,
-      "sourceVisualRegion": "verified-front-door"
+      "sourceVisualRegion": "cafe-region-front-door"
     },
     {
       "id": "window",
       "word": "window",
       "translation": "窗户",
       "lexemeId": "en-44ff7b02c80d38b2",
-      "x": 340,
-      "y": 230,
+      "x": 368,
+      "y": 220,
       "priority": 1.005,
       "minLevel": 0,
-      "sourceVisualRegion": "verified-window"
+      "sourceVisualRegion": "cafe-region-window"
     },
     {
       "id": "cafe-table",
       "word": "cafe table",
       "translation": "咖啡桌",
-      "x": 450,
-      "y": 510,
+      "x": 438,
+      "y": 512,
       "priority": 1.006,
       "minLevel": 0,
-      "sourceVisualRegion": "verified-cafe-table"
+      "sourceVisualRegion": "cafe-region-cafe-table"
     },
     {
       "id": "chair",
       "word": "chair",
       "translation": "椅子",
       "lexemeId": "en-3d7eb3d3dab17ee5",
-      "x": 410,
-      "y": 610,
+      "x": 405,
+      "y": 605,
       "priority": 1.007,
       "minLevel": 0,
-      "sourceVisualRegion": "verified-chair"
+      "sourceVisualRegion": "cafe-region-chair"
     },
     {
       "id": "coffee-cup",
       "word": "coffee cup",
       "translation": "咖啡杯",
-      "x": 390,
-      "y": 790,
+      "x": 397,
+      "y": 777,
       "priority": 1.008,
       "minLevel": 0,
-      "sourceVisualRegion": "verified-coffee-cup"
+      "sourceVisualRegion": "cafe-region-coffee-cup"
     },
     {
       "id": "countertop",
       "word": "countertop",
       "translation": "台面",
-      "x": 1100,
-      "y": 580,
+      "x": 1476,
+      "y": 615,
       "priority": 2.009,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-countertop"
+      "sourceVisualRegion": "cafe-region-countertop"
     },
     {
       "id": "coffee-grinder",
@@ -118,177 +108,177 @@
       "y": 470,
       "priority": 2.01,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-coffee-grinder"
+      "sourceVisualRegion": "cafe-region-coffee-grinder"
     },
     {
       "id": "croissant",
       "word": "croissant",
       "translation": "牛角面包",
-      "x": 805,
-      "y": 510,
+      "x": 795,
+      "y": 490,
       "priority": 2.011,
-      "minLevel": 1,
-      "sourceVisualRegion": "verified-croissant"
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-region-croissant"
     },
     {
       "id": "muffin",
       "word": "muffin",
       "translation": "玛芬蛋糕",
-      "x": 860,
-      "y": 510,
+      "x": 861,
+      "y": 497,
       "priority": 2.012,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-muffin"
+      "sourceVisualRegion": "cafe-region-muffin"
     },
     {
       "id": "banquette",
       "word": "banquette",
       "translation": "软包长椅",
-      "x": 500,
-      "y": 500,
+      "x": 341,
+      "y": 527,
       "priority": 2.013,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-banquette"
+      "sourceVisualRegion": "cafe-region-banquette"
     },
     {
       "id": "pendant-lamp",
       "word": "pendant lamp",
       "translation": "吊灯",
-      "x": 435,
-      "y": 130,
+      "x": 419,
+      "y": 239,
       "priority": 2.014,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-pendant-lamp"
+      "sourceVisualRegion": "cafe-region-pendant-lamp"
     },
     {
       "id": "potted-plant",
       "word": "potted plant",
       "translation": "盆栽",
-      "x": 660,
-      "y": 185,
+      "x": 676,
+      "y": 162,
       "priority": 2.015,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-potted-plant"
+      "sourceVisualRegion": "cafe-region-potted-plant"
     },
     {
       "id": "saucer",
       "word": "saucer",
       "translation": "杯碟",
-      "x": 400,
-      "y": 825,
+      "x": 343,
+      "y": 802,
       "priority": 2.016,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-saucer"
+      "sourceVisualRegion": "cafe-region-saucer"
     },
     {
       "id": "glass-carafe",
       "word": "glass carafe",
       "translation": "玻璃水壶",
-      "x": 220,
-      "y": 760,
+      "x": 213,
+      "y": 758,
       "priority": 2.017,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-glass-carafe"
+      "sourceVisualRegion": "cafe-region-glass-carafe"
     },
     {
       "id": "counter-front",
       "word": "counter front",
       "translation": "柜台前板",
-      "x": 1130,
-      "y": 740,
+      "x": 877,
+      "y": 719,
       "priority": 3.018,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-counter-front"
+      "sourceVisualRegion": "cafe-region-counter-front"
     },
     {
       "id": "group-head",
       "word": "group head",
       "translation": "冲煮头",
-      "x": 1190,
-      "y": 435,
+      "x": 1203,
+      "y": 391,
       "priority": 3.019,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-group-head"
+      "sourceVisualRegion": "cafe-region-group-head"
     },
     {
       "id": "portafilter",
       "word": "portafilter",
       "translation": "咖啡手柄",
-      "x": 1300,
-      "y": 425,
+      "x": 1268,
+      "y": 401,
       "priority": 3.02,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-portafilter"
+      "sourceVisualRegion": "cafe-region-portafilter"
     },
     {
       "id": "fruit-tart",
       "word": "fruit tart",
       "translation": "水果挞",
-      "x": 925,
-      "y": 515,
+      "x": 913,
+      "y": 506,
       "priority": 3.021,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-fruit-tart"
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-region-fruit-tart"
     },
     {
       "id": "cake-slice",
       "word": "cake slice",
-      "translation": "蛋糕切片",
-      "x": 1000,
-      "y": 510,
+      "translation": "蛋糕切块",
+      "x": 985,
+      "y": 513,
       "priority": 3.022,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-cake-slice"
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-region-cake-slice"
     },
     {
       "id": "door-handle",
       "word": "door handle",
       "translation": "门把手",
-      "x": 140,
-      "y": 450,
+      "x": 151,
+      "y": 438,
       "priority": 3.023,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-door-handle"
+      "sourceVisualRegion": "cafe-region-door-handle"
     },
     {
       "id": "wall-shelf",
       "word": "wall shelf",
       "translation": "墙面搁板",
-      "x": 745,
-      "y": 200,
+      "x": 741,
+      "y": 180,
       "priority": 3.024,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-wall-shelf"
+      "sourceVisualRegion": "cafe-region-wall-shelf"
     },
     {
       "id": "water-glass",
       "word": "water glass",
       "translation": "水杯",
-      "x": 310,
-      "y": 775,
+      "x": 309,
+      "y": 751,
       "priority": 3.025,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-water-glass"
+      "sourceVisualRegion": "cafe-region-water-glass"
     },
     {
       "id": "sugar-bowl",
       "word": "sugar bowl",
       "translation": "糖罐",
-      "x": 130,
-      "y": 790,
+      "x": 134,
+      "y": 819,
       "priority": 3.026,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-sugar-bowl"
+      "sourceVisualRegion": "cafe-region-sugar-bowl"
     },
     {
       "id": "steam-wand",
       "word": "steam wand",
       "translation": "蒸汽棒",
-      "x": 1375,
-      "y": 450,
+      "x": 1342,
+      "y": 430,
       "priority": 4.027,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-steam-wand"
+      "sourceVisualRegion": "cafe-region-steam-wand"
     },
     {
       "id": "pressure-gauge",
@@ -298,37 +288,27 @@
       "y": 365,
       "priority": 4.028,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-pressure-gauge"
+      "sourceVisualRegion": "cafe-region-pressure-gauge"
     },
     {
       "id": "bean-hopper",
       "word": "bean hopper",
       "translation": "咖啡豆仓",
-      "x": 1455,
-      "y": 320,
+      "x": 1430,
+      "y": 297,
       "priority": 4.029,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-bean-hopper"
+      "sourceVisualRegion": "cafe-region-bean-hopper"
     },
     {
       "id": "bread-roll",
       "word": "bread roll",
       "translation": "圆面包",
-      "x": 1080,
-      "y": 515,
+      "x": 1062,
+      "y": 525,
       "priority": 4.03,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bread-roll"
-    },
-    {
-      "id": "pastry-tray",
-      "word": "pastry tray",
-      "translation": "糕点托盘",
-      "x": 970,
-      "y": 550,
-      "priority": 4.031,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pastry-tray"
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-region-bread-roll"
     },
     {
       "id": "wall-sconce",
@@ -338,97 +318,97 @@
       "y": 253,
       "priority": 4.032,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-wall-sconce"
+      "sourceVisualRegion": "cafe-region-wall-sconce"
     },
     {
       "id": "framed-artwork",
       "word": "framed artwork",
       "translation": "装框艺术画",
-      "x": 745,
-      "y": 320,
+      "x": 729,
+      "y": 294,
       "priority": 4.033,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-framed-artwork"
+      "sourceVisualRegion": "cafe-region-framed-artwork"
     },
     {
       "id": "folded-napkin",
       "word": "folded napkin",
       "translation": "折叠餐巾",
-      "x": 450,
-      "y": 850,
+      "x": 381,
+      "y": 848,
       "priority": 4.034,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-folded-napkin"
+      "sourceVisualRegion": "cafe-region-folded-napkin"
     },
     {
       "id": "vase",
       "word": "vase",
       "translation": "花瓶",
-      "x": 100,
-      "y": 750,
+      "x": 108,
+      "y": 716,
       "priority": 4.035,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-vase"
+      "sourceVisualRegion": "cafe-region-vase"
     },
     {
       "id": "milk-pitcher",
       "word": "milk pitcher",
       "translation": "奶缸",
-      "x": 1490,
-      "y": 500,
+      "x": 1496,
+      "y": 497,
       "priority": 5.036,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-milk-pitcher"
+      "sourceVisualRegion": "cafe-region-milk-pitcher"
     },
     {
       "id": "cup-stack",
       "word": "cup stack",
       "translation": "叠放杯具",
-      "x": 1230,
-      "y": 320,
+      "x": 1102,
+      "y": 312,
       "priority": 5.037,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-cup-stack"
+      "sourceVisualRegion": "cafe-region-cup-stack"
     },
     {
       "id": "payment-terminal",
       "word": "payment terminal",
       "translation": "支付终端",
-      "x": 1200,
-      "y": 535,
+      "x": 1223,
+      "y": 518,
       "priority": 5.038,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-payment-terminal"
+      "sourceVisualRegion": "cafe-region-payment-terminal"
     },
     {
       "id": "receipt-printer",
       "word": "receipt printer",
       "translation": "小票打印机",
-      "x": 1310,
-      "y": 560,
+      "x": 1270,
+      "y": 569,
       "priority": 5.039,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-receipt-printer"
+      "sourceVisualRegion": "cafe-region-receipt-printer"
     },
     {
       "id": "cake-stand",
       "word": "cake stand",
       "translation": "蛋糕架",
-      "x": 855,
-      "y": 450,
+      "x": 842,
+      "y": 439,
       "priority": 5.04,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-cake-stand"
+      "sourceVisualRegion": "cafe-region-cake-stand"
     },
     {
       "id": "tiled-floor",
       "word": "tiled floor",
       "translation": "瓷砖地面",
-      "x": 600,
-      "y": 750,
+      "x": 543,
+      "y": 699,
       "priority": 5.041,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-tiled-floor"
+      "sourceVisualRegion": "cafe-region-tiled-floor"
     },
     {
       "id": "brick-wall",
@@ -438,896 +418,534 @@
       "y": 150,
       "priority": 5.042,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-brick-wall"
+      "sourceVisualRegion": "cafe-region-brick-wall"
     },
     {
       "id": "ceiling-beam",
       "word": "ceiling beam",
       "translation": "顶梁",
-      "x": 600,
-      "y": 35,
+      "x": 594,
+      "y": 37,
       "priority": 5.043,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-ceiling-beam"
+      "sourceVisualRegion": "cafe-region-ceiling-beam"
     },
     {
       "id": "menu-board",
       "word": "menu board",
       "translation": "菜单板",
-      "x": 1320,
-      "y": 150,
+      "x": 1368,
+      "y": 161,
       "priority": 5.044,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-menu-board"
+      "sourceVisualRegion": "cafe-region-menu-board"
     },
     {
       "id": "door-panel",
       "word": "door panel",
       "translation": "门板",
-      "x": 150,
-      "y": 560,
+      "x": 197,
+      "y": 577,
       "priority": 7.001,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-front-door"
+      "sourceVisualRegion": "cafe-region-door-panel"
     },
     {
       "id": "window-mullion",
       "word": "window mullion",
       "translation": "窗中梃",
-      "x": 340,
-      "y": 230,
+      "x": 114,
+      "y": 64,
       "priority": 7.002,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-window"
+      "sourceVisualRegion": "cafe-region-window-mullion"
     },
     {
       "id": "cafe-tabletop",
       "word": "cafe tabletop",
       "translation": "咖啡桌面",
-      "x": 450,
-      "y": 510,
+      "x": 632,
+      "y": 487,
       "priority": 7.003,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-cafe-table"
+      "sourceVisualRegion": "cafe-region-cafe-tabletop"
     },
     {
       "id": "counter-edge",
       "word": "counter edge",
       "translation": "柜台边缘",
-      "x": 1100,
-      "y": 665,
+      "x": 906,
+      "y": 584,
       "priority": 7.004,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-countertop"
+      "sourceVisualRegion": "cafe-region-counter-edge"
     },
     {
       "id": "display-glass",
       "word": "display glass",
       "translation": "展示柜玻璃",
-      "x": 900,
-      "y": 450,
+      "x": 824,
+      "y": 365,
       "priority": 7.005,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-display-glass"
     },
     {
       "id": "table-base",
       "word": "table base",
       "translation": "桌子底座",
-      "x": 450,
-      "y": 650,
+      "x": 448,
+      "y": 621,
       "priority": 7.006,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-cafe-table"
+      "sourceVisualRegion": "cafe-region-table-base"
     },
     {
       "id": "chair-back",
       "word": "chair back",
       "translation": "椅背",
-      "x": 410,
-      "y": 540,
+      "x": 542,
+      "y": 522,
       "priority": 7.007,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-chair"
+      "sourceVisualRegion": "cafe-region-chair-back"
     },
     {
       "id": "chair-seat",
       "word": "chair seat",
       "translation": "椅座",
-      "x": 410,
-      "y": 630,
+      "x": 527,
+      "y": 558,
       "priority": 7.008,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-chair"
+      "sourceVisualRegion": "cafe-region-chair-seat"
     },
     {
       "id": "banquette-back",
       "word": "banquette back",
       "translation": "卡座靠背",
-      "x": 500,
-      "y": 450,
+      "x": 664,
+      "y": 466,
       "priority": 7.009,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-banquette"
+      "sourceVisualRegion": "cafe-region-banquette-back"
     },
     {
       "id": "banquette-seat",
       "word": "banquette seat",
       "translation": "卡座座面",
-      "x": 500,
-      "y": 560,
+      "x": 470,
+      "y": 526,
       "priority": 7.01,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-banquette"
+      "sourceVisualRegion": "cafe-region-banquette-seat"
     },
     {
       "id": "pendant-shade",
       "word": "pendant shade",
       "translation": "吊灯灯罩",
-      "x": 435,
-      "y": 130,
+      "x": 411,
+      "y": 259,
       "priority": 7.011,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-pendant-lamp"
+      "sourceVisualRegion": "cafe-region-pendant-shade"
     },
     {
       "id": "shelf-bracket",
       "word": "shelf bracket",
       "translation": "搁板支架",
-      "x": 662,
-      "y": 206,
+      "x": 666,
+      "y": 216,
       "priority": 7.012,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-shelf-bracket"
+      "sourceVisualRegion": "cafe-region-shelf-bracket"
     },
     {
       "id": "plant-leaf",
       "word": "plant leaf",
       "translation": "植物叶片",
-      "x": 660,
-      "y": 185,
+      "x": 646,
+      "y": 241,
       "priority": 7.013,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-potted-plant"
+      "sourceVisualRegion": "cafe-region-plant-leaf"
     },
     {
       "id": "cup-handle",
       "word": "cup handle",
       "translation": "杯柄",
-      "x": 430,
-      "y": 790,
+      "x": 468,
+      "y": 756,
       "priority": 7.014,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-coffee-cup"
+      "sourceVisualRegion": "cafe-region-cup-handle"
     },
     {
       "id": "carafe-neck",
       "word": "carafe neck",
       "translation": "水壶颈",
-      "x": 220,
-      "y": 675,
+      "x": 210,
+      "y": 677,
       "priority": 7.015,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-glass-carafe"
+      "sourceVisualRegion": "cafe-region-carafe-neck"
     },
     {
       "id": "glass-rim",
       "word": "glass rim",
       "translation": "玻璃杯口",
-      "x": 310,
-      "y": 720,
+      "x": 307,
+      "y": 714,
       "priority": 7.016,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-water-glass"
+      "sourceVisualRegion": "cafe-region-glass-rim"
     },
     {
       "id": "sugar-bowl-lid",
       "word": "sugar bowl lid",
       "translation": "糖罐盖",
-      "x": 130,
-      "y": 745,
+      "x": 158,
+      "y": 776,
       "priority": 7.017,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-sugar-bowl"
+      "sourceVisualRegion": "cafe-region-sugar-bowl-lid"
     },
     {
       "id": "napkin-fold",
       "word": "napkin fold",
-      "translation": "餐巾折痕",
-      "x": 450,
-      "y": 850,
+      "translation": "餐巾折边",
+      "x": 445,
+      "y": 879,
       "priority": 7.018,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-folded-napkin"
+      "sourceVisualRegion": "cafe-region-napkin-fold"
     },
     {
       "id": "portafilter-handle",
       "word": "portafilter handle",
       "translation": "咖啡手柄握柄",
-      "x": 1300,
-      "y": 450,
+      "x": 1238,
+      "y": 418,
       "priority": 7.019,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-portafilter"
+      "sourceVisualRegion": "cafe-region-portafilter-handle"
     },
     {
       "id": "steam-wand-tip",
       "word": "steam wand tip",
       "translation": "蒸汽棒尖端",
-      "x": 1375,
-      "y": 500,
+      "x": 1342,
+      "y": 451,
       "priority": 7.02,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-steam-wand"
+      "sourceVisualRegion": "cafe-region-steam-wand-tip"
     },
     {
       "id": "grinder-chute",
       "word": "grinder chute",
       "translation": "磨豆机出粉口",
-      "x": 1455,
-      "y": 450,
+      "x": 1448,
+      "y": 430,
       "priority": 7.021,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-coffee-grinder"
+      "sourceVisualRegion": "cafe-region-grinder-chute"
     },
     {
       "id": "cup-stack-rim",
       "word": "cup stack rim",
-      "translation": "杯摞边缘",
-      "x": 1230,
-      "y": 320,
+      "translation": "叠杯杯沿",
+      "x": 1102,
+      "y": 285,
       "priority": 7.022,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-cup-stack"
+      "sourceVisualRegion": "cafe-region-cup-stack-rim"
     },
     {
       "id": "payment-screen",
       "word": "payment screen",
       "translation": "支付屏幕",
-      "x": 1200,
-      "y": 500,
+      "x": 1172,
+      "y": 501,
       "priority": 7.023,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-payment-terminal"
+      "sourceVisualRegion": "cafe-region-payment-screen"
     },
     {
       "id": "receipt-slot",
       "word": "receipt slot",
       "translation": "小票出口",
-      "x": 1310,
-      "y": 560,
+      "x": 1262,
+      "y": 535,
       "priority": 7.024,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-receipt-printer"
+      "sourceVisualRegion": "cafe-region-receipt-slot"
     },
     {
       "id": "menu-frame",
       "word": "menu frame",
       "translation": "菜单板边框",
-      "x": 1320,
-      "y": 80,
+      "x": 1484,
+      "y": 249,
       "priority": 7.025,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-menu-board"
-    },
-    {
-      "id": "pastry-box-pro-1",
-      "word": "pastry box",
-      "translation": "糕点盒",
-      "x": 735,
-      "y": 383,
-      "priority": 7.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-menu-frame"
     },
     {
       "id": "tart-shell-pro-1",
       "word": "tart shell",
       "translation": "挞皮",
-      "x": 805,
-      "y": 383,
+      "x": 905,
+      "y": 517,
       "priority": 7.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "pastry-glaze-pro-1",
-      "word": "pastry glaze",
-      "translation": "糕点糖衣",
-      "x": 875,
-      "y": 383,
-      "priority": 7.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-region-tart-shell-pro-1"
     },
     {
       "id": "muffin-top-pro-1",
       "word": "muffin top",
-      "translation": "马芬顶部",
-      "x": 945,
-      "y": 383,
+      "translation": "玛芬顶部",
+      "x": 854,
+      "y": 486,
       "priority": 7.029,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-muffin-top-pro-1"
     },
     {
       "id": "croissant-tip-pro-1",
       "word": "croissant tip",
       "translation": "牛角包尖",
-      "x": 1015,
-      "y": 383,
+      "x": 757,
+      "y": 503,
       "priority": 7.03,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "bread-crumb-pro-1",
-      "word": "bread crumb",
-      "translation": "面包屑",
-      "x": 1085,
-      "y": 383,
-      "priority": 7.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "bun-crust-pro-1",
-      "word": "bun crust",
-      "translation": "面包卷外皮",
-      "x": 735,
-      "y": 429,
-      "priority": 7.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "display-shelf-pro-1",
-      "word": "display shelf",
-      "translation": "展示架",
-      "x": 805,
-      "y": 429,
-      "priority": 7.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "display-riser-pro-1",
-      "word": "display riser",
-      "translation": "展示台阶",
-      "x": 875,
-      "y": 429,
-      "priority": 7.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-croissant-tip-pro-1"
     },
     {
       "id": "glass-shelf-pro-1",
       "word": "glass shelf",
       "translation": "玻璃层板",
-      "x": 945,
-      "y": 429,
+      "x": 959,
+      "y": 463,
       "priority": 7.035,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "tray-liner-pro-1",
-      "word": "tray liner",
-      "translation": "托盘衬垫",
-      "x": 1015,
-      "y": 429,
-      "priority": 7.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "serving-tong-pro-1",
-      "word": "serving tong",
-      "translation": "食品夹",
-      "x": 1085,
-      "y": 429,
-      "priority": 7.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "cake-knife-pro-1",
-      "word": "cake knife",
-      "translation": "蛋糕刀",
-      "x": 735,
-      "y": 475,
-      "priority": 7.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "dessert-fork-pro-1",
-      "word": "dessert fork",
-      "translation": "甜点叉",
-      "x": 805,
-      "y": 475,
-      "priority": 7.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "sugar-sachet-pro-1",
-      "word": "sugar sachet",
-      "translation": "方糖包",
-      "x": 875,
-      "y": 475,
-      "priority": 7.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "stir-stick-pro-1",
-      "word": "stir stick",
-      "translation": "搅拌棒",
-      "x": 945,
-      "y": 475,
-      "priority": 7.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-glass-shelf-pro-1"
     },
     {
       "id": "teaspoon-pro-1",
       "word": "teaspoon",
       "translation": "茶匙",
-      "x": 1015,
-      "y": 475,
+      "x": 463,
+      "y": 794,
       "priority": 7.042,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-teaspoon-pro-1"
     },
     {
       "id": "saucer-rim-pro-1",
       "word": "saucer rim",
       "translation": "碟边",
-      "x": 1085,
-      "y": 475,
+      "x": 382,
+      "y": 826,
       "priority": 7.043,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "coffee-spoon-pro-1",
-      "word": "coffee spoon",
-      "translation": "咖啡匙",
-      "x": 735,
-      "y": 521,
-      "priority": 7.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "milk-jug-pro-1",
-      "word": "milk jug",
-      "translation": "牛奶壶",
-      "x": 805,
-      "y": 521,
-      "priority": 7.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "cream-pitcher-pro-1",
-      "word": "cream pitcher",
-      "translation": "奶油壶",
-      "x": 875,
-      "y": 521,
-      "priority": 7.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "carafe-stopper-pro-1",
-      "word": "carafe stopper",
-      "translation": "水壶塞",
-      "x": 945,
-      "y": 521,
-      "priority": 7.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-saucer-rim-pro-1"
     },
     {
       "id": "grinder-hopper-lid-pro-1",
       "word": "grinder hopper lid",
       "translation": "研磨机料斗盖",
-      "x": 1015,
-      "y": 521,
+      "x": 1471,
+      "y": 274,
       "priority": 7.048,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "grinder-burr-pro-1",
-      "word": "grinder burr",
-      "translation": "研磨刀盘",
-      "x": 1085,
-      "y": 521,
-      "priority": 7.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "portafilter-basket-pro-1",
-      "word": "portafilter basket",
-      "translation": "粉碗",
-      "x": 735,
-      "y": 567,
-      "priority": 7.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "group-head-gasket-pro-1",
-      "word": "group head gasket",
-      "translation": "冲煮头密封圈",
-      "x": 805,
-      "y": 567,
-      "priority": 7.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-grinder-hopper-lid-pro-1"
     },
     {
       "id": "steam-knob-pro-1",
       "word": "steam knob",
       "translation": "蒸汽旋钮",
-      "x": 875,
-      "y": 567,
+      "x": 1341,
+      "y": 365,
       "priority": 7.052,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "pressure-dial-pro-1",
-      "word": "pressure dial",
-      "translation": "压力表盘",
-      "x": 945,
-      "y": 567,
-      "priority": 7.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "counter-shelf-pro-1",
-      "word": "counter shelf",
-      "translation": "柜台搁板",
-      "x": 1015,
-      "y": 567,
-      "priority": 7.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-steam-knob-pro-1"
     },
     {
       "id": "floor-grout-pro-1",
       "word": "floor grout",
       "translation": "地面填缝",
-      "x": 1085,
-      "y": 567,
+      "x": 535,
+      "y": 690,
       "priority": 7.055,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-floor-grout-pro-1"
     },
     {
       "id": "croissant-layer-pro-2",
       "word": "croissant layer",
-      "translation": "羊角面包层",
-      "x": 735,
-      "y": 383,
+      "translation": "可颂酥层",
+      "x": 785,
+      "y": 496,
       "priority": 7.056,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-croissant-layer-pro-2"
     },
     {
       "id": "muffin-liner-pro-2",
       "word": "muffin liner",
-      "translation": "松饼纸托",
-      "x": 805,
-      "y": 383,
+      "translation": "玛芬纸托",
+      "x": 856,
+      "y": 511,
       "priority": 7.057,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "tart-filling-pro-2",
-      "word": "tart filling",
-      "translation": "水果挞馅",
-      "x": 875,
-      "y": 383,
-      "priority": 7.058,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "cake-crumb-pro-2",
-      "word": "cake crumb",
-      "translation": "蛋糕屑",
-      "x": 945,
-      "y": 383,
-      "priority": 7.059,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "bread-slice-pro-2",
-      "word": "bread slice",
-      "translation": "面包片",
-      "x": 1015,
-      "y": 383,
-      "priority": 7.06,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-muffin-liner-pro-2"
     },
     {
       "id": "display-case-corner-pro-2",
       "word": "display case corner",
       "translation": "展示柜角",
-      "x": 1085,
-      "y": 383,
+      "x": 1039,
+      "y": 546,
       "priority": 7.061,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "glass-shelf-bracket-pro-2",
-      "word": "glass shelf bracket",
-      "translation": "玻璃搁板支架",
-      "x": 735,
-      "y": 429,
-      "priority": 7.062,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "tray-handle-pro-2",
-      "word": "tray handle",
-      "translation": "托盘把手",
-      "x": 805,
-      "y": 429,
-      "priority": 7.063,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-region-display-case-corner-pro-2"
     },
     {
       "id": "cake-stand-foot-pro-2",
       "word": "cake stand foot",
       "translation": "蛋糕架底脚",
-      "x": 875,
-      "y": 429,
+      "x": 832,
+      "y": 449,
       "priority": 7.064,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "pastry-tong-handle-pro-2",
-      "word": "pastry tong handle",
-      "translation": "糕点夹把手",
-      "x": 945,
-      "y": 429,
-      "priority": 7.065,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "dessert-fork-tine-pro-2",
-      "word": "dessert fork tine",
-      "translation": "甜点叉齿",
-      "x": 1015,
-      "y": 429,
-      "priority": 7.066,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-cake-stand-foot-pro-2"
     },
     {
       "id": "sugar-lid-knob-pro-2",
       "word": "sugar lid knob",
       "translation": "糖罐盖钮",
-      "x": 1085,
-      "y": 429,
+      "x": 137,
+      "y": 758,
       "priority": 7.067,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-sugar-lid-knob-pro-2"
     },
     {
       "id": "milk-pitcher-handle-pro-2",
       "word": "milk pitcher handle",
       "translation": "奶缸把手",
-      "x": 735,
-      "y": 475,
+      "x": 1516,
+      "y": 484,
       "priority": 7.068,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "espresso-cup-rim-pro-2",
-      "word": "espresso cup rim",
-      "translation": "浓缩咖啡杯沿",
-      "x": 805,
-      "y": 475,
-      "priority": 7.069,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "coffee-saucer-pro-2",
-      "word": "coffee saucer",
-      "translation": "咖啡碟",
-      "x": 875,
-      "y": 475,
-      "priority": 7.07,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "counter-drawer-pro-2",
-      "word": "counter drawer",
-      "translation": "柜台抽屉",
-      "x": 945,
-      "y": 475,
-      "priority": 7.071,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-milk-pitcher-handle-pro-2"
     },
     {
       "id": "counter-cabinet-pro-2",
       "word": "counter cabinet",
       "translation": "柜台柜体",
-      "x": 1015,
-      "y": 475,
+      "x": 1393,
+      "y": 555,
       "priority": 7.072,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-counter-cabinet-pro-2"
     },
     {
       "id": "payment-terminal-stand-pro-2",
       "word": "payment terminal stand",
       "translation": "支付终端支架",
-      "x": 1085,
-      "y": 475,
+      "x": 1167,
+      "y": 563,
       "priority": 7.073,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "receipt-paper-pro-2",
-      "word": "receipt paper",
-      "translation": "收据纸",
-      "x": 735,
-      "y": 521,
-      "priority": 7.074,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "menu-board-frame-pro-2",
-      "word": "menu board frame",
-      "translation": "菜单板框",
-      "x": 805,
-      "y": 521,
-      "priority": 7.075,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-payment-terminal-stand-pro-2"
     },
     {
       "id": "display-glass-edge-pro-2",
       "word": "display glass edge",
       "translation": "展示玻璃边",
-      "x": 875,
-      "y": 521,
+      "x": 1039,
+      "y": 478,
       "priority": 7.076,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "pastry-label-strip-pro-2",
-      "word": "pastry label strip",
-      "translation": "糕点标签条",
-      "x": 945,
-      "y": 521,
-      "priority": 7.077,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "croissant-flake-pro-2",
-      "word": "croissant flake",
-      "translation": "羊角面包酥片",
-      "x": 1015,
-      "y": 521,
-      "priority": 7.078,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "muffin-crumb-pro-2",
-      "word": "muffin crumb",
-      "translation": "松饼屑",
-      "x": 1085,
-      "y": 521,
-      "priority": 7.079,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "cake-frosting-pro-2",
-      "word": "cake frosting",
-      "translation": "蛋糕糖霜",
-      "x": 735,
-      "y": 567,
-      "priority": 7.08,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
-    },
-    {
-      "id": "tart-crust-pro-2",
-      "word": "tart crust",
-      "translation": "挞皮",
-      "x": 805,
-      "y": 567,
-      "priority": 7.081,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-display-glass-edge-pro-2"
     },
     {
       "id": "bread-scoring-pro-2",
       "word": "bread scoring",
       "translation": "面包割纹",
-      "x": 875,
-      "y": 567,
+      "x": 1060,
+      "y": 503,
       "priority": 7.082,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "sourceVisualRegion": "cafe-region-bread-scoring-pro-2"
     },
     {
-      "id": "cup-saucer-edge-pro-2",
-      "word": "cup saucer edge",
-      "translation": "杯碟边",
-      "x": 945,
-      "y": 567,
-      "priority": 7.083,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "id": "cafe-tote-bag",
+      "word": "tote bag",
+      "translation": "手提袋",
+      "minLevel": 1,
+      "priority": 2.08,
+      "x": 335,
+      "y": 395,
+      "sourceVisualRegion": "cafe-region-cafe-tote-bag"
     },
     {
-      "id": "grinder-dial-pro-2",
-      "word": "grinder dial",
-      "translation": "研磨机旋钮",
-      "x": 1015,
-      "y": 567,
-      "priority": 7.084,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "id": "cafe-coffee-beans",
+      "word": "coffee beans",
+      "translation": "咖啡豆",
+      "minLevel": 2,
+      "priority": 4.09,
+      "x": 1465,
+      "y": 334,
+      "sourceVisualRegion": "cafe-region-cafe-coffee-beans"
     },
     {
-      "id": "steam-valve-handle-pro-2",
-      "word": "steam valve handle",
-      "translation": "蒸汽阀把手",
-      "x": 1085,
-      "y": 567,
-      "priority": 7.085,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-display-case"
+      "id": "cafe-foot-rail",
+      "word": "foot rail",
+      "translation": "搁脚杆",
+      "minLevel": 2,
+      "priority": 4.1,
+      "x": 854,
+      "y": 842,
+      "sourceVisualRegion": "cafe-region-cafe-foot-rail"
     }
   ],
-  "portals": [],
+  "portals": [
+    {
+      "id": "enter-cafe-pastry-case",
+      "childSceneId": "cafe-pastry-case",
+      "label": "Enter the pastry case",
+      "translation": "近看糕点展示柜",
+      "sourceVisualRegion": "cafe-portal-pastry-case",
+      "x": 910,
+      "y": 390,
+      "width": 46,
+      "height": 24,
+      "enterScale": 3.4,
+      "portraitMarker": {
+        "x": 933,
+        "y": 402,
+        "scaleToObject": true
+      }
+    }
+  ],
   "anchorAudit": {
-    "status": "human-verified",
+    "status": "image-reviewed",
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/city-cafe-premium-v2.jpg",
     "reviewedAssetSha256": "376704b19736218c3af769cd1f2faae8726aa25b7b1e784ffab593876434b88f",
-    "rationale": "Anchored 45 independently visible cafe objects and parts against the final daylight photograph, keeping equipment physically attached, pastries individually readable, seating empty and all boards, terminals and exterior signs free of text. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
-    "previousLabelCount": 137,
-    "retainedLabelCount": 130,
-    "removedLabelCount": 7,
+    "rationale": "Reviewed all 130 existing vocabulary items and three newly identified objects against the original 1600 × 900 photograph. The pastry plates, paper muffin liner, exposed steam nozzle and grinder outlet have separate pixel anchors. Enclosed components, unpictured utensils, the name of the whole scene and alternate names for already marked objects are searchable in the index.",
+    "previousLabelCount": 133,
+    "retainedLabelCount": 90,
+    "removedLabelCount": 43,
     "removedExamples": [
-      "barista",
-      "brand",
-      "menu text",
-      "aroma",
-      "music",
-      "queue"
+      "city cafe",
+      "grinder burr",
+      "group head gasket",
+      "dessert fork",
+      "carafe stopper",
+      "tart crust"
     ]
   },
   "detailZones": [
@@ -1342,12 +960,12 @@
       "height": 900,
       "targetScale": 2,
       "labelIds": [
-        "city-cafe",
         "tiled-floor",
         "brick-wall",
         "ceiling-beam",
         "menu-board",
-        "menu-frame"
+        "menu-frame",
+        "floor-grout-pro-1"
       ]
     },
     {
@@ -1362,15 +980,15 @@
       "targetScale": 2.5,
       "labelIds": [
         "front-door",
-        "door-handle",
         "window",
         "cafe-table",
         "chair",
         "banquette",
         "pendant-lamp",
-        "wall-sconce",
         "potted-plant",
+        "door-handle",
         "wall-shelf",
+        "wall-sconce",
         "framed-artwork",
         "door-panel",
         "window-mullion",
@@ -1382,7 +1000,8 @@
         "banquette-seat",
         "pendant-shade",
         "shelf-bracket",
-        "plant-leaf"
+        "plant-leaf",
+        "cafe-tote-bag"
       ]
     },
     {
@@ -1397,80 +1016,34 @@
       "targetScale": 2.7,
       "labelIds": [
         "service-counter",
-        "countertop",
-        "counter-front",
         "display-case",
+        "countertop",
         "croissant",
         "muffin",
+        "counter-front",
         "fruit-tart",
         "cake-slice",
         "bread-roll",
-        "pastry-tray",
-        "cake-stand",
         "payment-terminal",
         "receipt-printer",
+        "cake-stand",
         "counter-edge",
         "display-glass",
-        "pastry-box-pro-1",
         "tart-shell-pro-1",
-        "pastry-glaze-pro-1",
         "muffin-top-pro-1",
         "croissant-tip-pro-1",
-        "bread-crumb-pro-1",
-        "bun-crust-pro-1",
-        "display-shelf-pro-1",
-        "display-riser-pro-1",
         "glass-shelf-pro-1",
-        "tray-liner-pro-1",
-        "serving-tong-pro-1",
-        "cake-knife-pro-1",
-        "dessert-fork-pro-1",
-        "sugar-sachet-pro-1",
-        "stir-stick-pro-1",
-        "teaspoon-pro-1",
-        "saucer-rim-pro-1",
-        "coffee-spoon-pro-1",
-        "milk-jug-pro-1",
-        "cream-pitcher-pro-1",
-        "carafe-stopper-pro-1",
-        "grinder-hopper-lid-pro-1",
-        "grinder-burr-pro-1",
-        "portafilter-basket-pro-1",
-        "group-head-gasket-pro-1",
-        "steam-knob-pro-1",
-        "pressure-dial-pro-1",
-        "counter-shelf-pro-1",
-        "floor-grout-pro-1",
         "croissant-layer-pro-2",
         "muffin-liner-pro-2",
-        "tart-filling-pro-2",
-        "cake-crumb-pro-2",
-        "bread-slice-pro-2",
         "display-case-corner-pro-2",
-        "glass-shelf-bracket-pro-2",
-        "tray-handle-pro-2",
         "cake-stand-foot-pro-2",
-        "pastry-tong-handle-pro-2",
-        "dessert-fork-tine-pro-2",
-        "sugar-lid-knob-pro-2",
-        "milk-pitcher-handle-pro-2",
-        "espresso-cup-rim-pro-2",
-        "coffee-saucer-pro-2",
-        "counter-drawer-pro-2",
         "counter-cabinet-pro-2",
         "payment-terminal-stand-pro-2",
-        "receipt-paper-pro-2",
-        "menu-board-frame-pro-2",
         "display-glass-edge-pro-2",
-        "pastry-label-strip-pro-2",
-        "croissant-flake-pro-2",
-        "muffin-crumb-pro-2",
-        "cake-frosting-pro-2",
-        "tart-crust-pro-2",
         "bread-scoring-pro-2",
-        "cup-saucer-edge-pro-2",
-        "grinder-dial-pro-2",
-        "steam-valve-handle-pro-2"
+        "payment-screen",
+        "receipt-slot",
+        "cafe-foot-rail"
       ]
     },
     {
@@ -1485,11 +1058,11 @@
       "targetScale": 3,
       "labelIds": [
         "espresso-machine",
+        "coffee-grinder",
         "group-head",
         "portafilter",
         "steam-wand",
         "pressure-gauge",
-        "coffee-grinder",
         "bean-hopper",
         "milk-pitcher",
         "cup-stack",
@@ -1497,8 +1070,10 @@
         "steam-wand-tip",
         "grinder-chute",
         "cup-stack-rim",
-        "payment-screen",
-        "receipt-slot"
+        "grinder-hopper-lid-pro-1",
+        "steam-knob-pro-1",
+        "milk-pitcher-handle-pro-2",
+        "cafe-coffee-beans"
       ]
     },
     {
@@ -1514,433 +1089,1417 @@
       "labelIds": [
         "coffee-cup",
         "saucer",
-        "folded-napkin",
-        "sugar-bowl",
-        "water-glass",
         "glass-carafe",
+        "water-glass",
+        "sugar-bowl",
+        "folded-napkin",
         "vase",
         "cup-handle",
         "carafe-neck",
         "glass-rim",
         "sugar-bowl-lid",
-        "napkin-fold"
+        "napkin-fold",
+        "teaspoon-pro-1",
+        "saucer-rim-pro-1",
+        "sugar-lid-knob-pro-2"
       ]
     }
   ],
   "visualRegions": [
     {
-      "id": "whole-cafe",
-      "description": "Complete bright photographed city cafe interior",
-      "kind": "whole",
-      "x": 0,
-      "y": 0,
-      "width": 1600,
-      "height": 900
+      "id": "cafe-region-tiled-floor",
+      "description": "Tiles in the open aisle between the seating and the serving counter.",
+      "kind": "part",
+      "x": 518,
+      "y": 690,
+      "width": 50,
+      "height": 18
     },
     {
-      "id": "verified-service-counter",
-      "description": "Complete pale-oak service counter across the foreground",
-      "kind": "object",
-      "x": 610,
-      "y": 520,
-      "width": 990,
-      "height": 380
+      "id": "cafe-region-brick-wall",
+      "description": "Exposed brick to the left of the blank framed board.",
+      "kind": "part",
+      "x": 1037,
+      "y": 141,
+      "width": 26,
+      "height": 18
     },
     {
-      "id": "verified-espresso-machine",
-      "description": "Large professional metal espresso machine",
-      "kind": "object",
-      "x": 1040,
-      "y": 315,
-      "width": 430,
-      "height": 230
+      "id": "cafe-region-ceiling-beam",
+      "description": "Face of the heavy timber beam across the upper ceiling.",
+      "kind": "part",
+      "x": 562,
+      "y": 29,
+      "width": 64,
+      "height": 16
     },
     {
-      "id": "verified-display-case",
-      "description": "Clear glass pastry display case on the counter",
-      "kind": "object",
-      "x": 700,
-      "y": 360,
-      "width": 420,
-      "height": 230
-    },
-    {
-      "id": "verified-front-door",
-      "description": "Complete pale green glazed front door",
-      "kind": "object",
-      "x": 0,
-      "y": 95,
-      "width": 320,
-      "height": 565
-    },
-    {
-      "id": "verified-window",
-      "description": "Large daylight street window beside the door",
-      "kind": "object",
-      "x": 250,
-      "y": 50,
+      "id": "cafe-region-menu-board",
+      "description": "Blank dark writing surface above the espresso machine.",
+      "kind": "part",
+      "x": 1273,
+      "y": 118,
       "width": 190,
-      "height": 450
+      "height": 86
     },
     {
-      "id": "verified-cafe-table",
-      "description": "Round cafe table beside the banquette",
-      "kind": "object",
-      "x": 345,
-      "y": 450,
-      "width": 365,
-      "height": 240
-    },
-    {
-      "id": "verified-chair",
-      "description": "Dark bentwood chair at the left table",
-      "kind": "object",
-      "x": 350,
-      "y": 490,
-      "width": 240,
-      "height": 220
-    },
-    {
-      "id": "verified-coffee-cup",
-      "description": "Large ceramic coffee cup on the foreground table",
-      "kind": "object",
-      "x": 330,
-      "y": 720,
-      "width": 145,
-      "height": 145
-    },
-    {
-      "id": "verified-countertop",
-      "description": "Continuous pale service countertop",
+      "id": "cafe-region-menu-frame",
+      "description": "Light wooden lower frame directly under the dark writing surface.",
       "kind": "part",
-      "x": 600,
-      "y": 520,
-      "width": 1000,
-      "height": 150
+      "x": 1467,
+      "y": 247,
+      "width": 34,
+      "height": 4
     },
     {
-      "id": "verified-coffee-grinder",
-      "description": "Tall metal coffee grinder at far right",
-      "kind": "object",
-      "x": 1390,
-      "y": 260,
-      "width": 130,
-      "height": 300
-    },
-    {
-      "id": "verified-croissant",
-      "description": "Large flaky croissant in the lower display",
-      "kind": "object",
-      "x": 760,
-      "y": 465,
-      "width": 115,
-      "height": 75
-    },
-    {
-      "id": "verified-muffin",
-      "description": "Single brown muffin in the lower display",
-      "kind": "object",
-      "x": 830,
-      "y": 465,
-      "width": 85,
-      "height": 90
-    },
-    {
-      "id": "verified-banquette",
-      "description": "Long pale upholstered banquette along the wall",
-      "kind": "object",
-      "x": 300,
-      "y": 430,
-      "width": 430,
-      "height": 180
-    },
-    {
-      "id": "verified-pendant-lamp",
-      "description": "Small brass pendant lamp above the window tables",
-      "kind": "object",
-      "x": 390,
-      "y": 40,
-      "width": 95,
-      "height": 250
-    },
-    {
-      "id": "verified-potted-plant",
-      "description": "Trailing green plant on the wall shelf",
-      "kind": "object",
-      "x": 600,
-      "y": 120,
-      "width": 170,
-      "height": 200
-    },
-    {
-      "id": "verified-saucer",
-      "description": "Ceramic saucer beneath the foreground coffee cup",
-      "kind": "object",
-      "x": 320,
-      "y": 790,
-      "width": 190,
-      "height": 95
-    },
-    {
-      "id": "verified-glass-carafe",
-      "description": "Clear glass water carafe on the foreground table",
-      "kind": "object",
-      "x": 150,
-      "y": 640,
-      "width": 130,
-      "height": 225
-    },
-    {
-      "id": "verified-counter-front",
-      "description": "Vertical oak panels across the service counter front",
+      "id": "cafe-region-floor-grout-pro-1",
+      "description": "Pale joint between floor tiles in the aisle.",
       "kind": "part",
-      "x": 620,
-      "y": 590,
-      "width": 980,
-      "height": 310
+      "x": 533,
+      "y": 689,
+      "width": 4,
+      "height": 2
     },
     {
-      "id": "verified-group-head",
-      "description": "Black espresso group head under the machine face",
-      "kind": "part",
-      "x": 1120,
-      "y": 380,
-      "width": 140,
-      "height": 125
-    },
-    {
-      "id": "verified-portafilter",
-      "description": "Attached black-handled portafilter on the espresso machine",
-      "kind": "part",
-      "x": 1230,
-      "y": 380,
-      "width": 190,
-      "height": 115
-    },
-    {
-      "id": "verified-fruit-tart",
-      "description": "Small colorful fruit tart in the lower display",
+      "id": "cafe-region-front-door",
+      "description": "Painted door stile between the lower panels and the glazed opening.",
       "kind": "object",
-      "x": 890,
-      "y": 470,
-      "width": 85,
-      "height": 75
+      "x": 114,
+      "y": 512,
+      "width": 14,
+      "height": 42
     },
     {
-      "id": "verified-cake-slice",
-      "description": "Thick cream cake slice in the lower display",
+      "id": "cafe-region-window",
+      "description": "Clear pane in the fixed window to the right of the entrance door.",
       "kind": "object",
-      "x": 950,
-      "y": 455,
-      "width": 115,
-      "height": 105
+      "x": 351,
+      "y": 197,
+      "width": 34,
+      "height": 46
     },
     {
-      "id": "verified-door-handle",
-      "description": "Brass lever handle on the front door",
-      "kind": "part",
-      "x": 105,
-      "y": 405,
-      "width": 90,
-      "height": 100
-    },
-    {
-      "id": "verified-wall-shelf",
-      "description": "Floating pale-oak shelf on the rear wall",
+      "id": "cafe-region-cafe-table",
+      "description": "Black pedestal of the small round table nearest the entrance.",
       "kind": "object",
-      "x": 620,
-      "y": 160,
-      "width": 225,
-      "height": 85
-    },
-    {
-      "id": "verified-shelf-bracket",
-      "description": "Left triangular wooden support under the rear wall shelf",
-      "kind": "part",
-      "x": 651,
-      "y": 192,
-      "width": 18,
-      "height": 32
-    },
-    {
-      "id": "verified-water-glass",
-      "description": "Clear drinking glass on the foreground table",
-      "kind": "object",
-      "x": 260,
-      "y": 700,
-      "width": 100,
-      "height": 150
-    },
-    {
-      "id": "verified-sugar-bowl",
-      "description": "Lidded ceramic sugar bowl on the foreground table",
-      "kind": "object",
-      "x": 70,
-      "y": 720,
-      "width": 125,
-      "height": 145
-    },
-    {
-      "id": "verified-steam-wand",
-      "description": "Slim metal steam wand attached to the machine",
-      "kind": "part",
-      "x": 1345,
-      "y": 375,
-      "width": 70,
-      "height": 170
-    },
-    {
-      "id": "verified-pressure-gauge",
-      "description": "Right-hand round analog pressure gauge on the machine face",
-      "kind": "part",
-      "x": 1230,
-      "y": 330,
-      "width": 60,
-      "height": 70
-    },
-    {
-      "id": "verified-bean-hopper",
-      "description": "Transparent bean-filled hopper above the grinder",
-      "kind": "part",
-      "x": 1400,
-      "y": 250,
-      "width": 125,
-      "height": 220
-    },
-    {
-      "id": "verified-bread-roll",
-      "description": "Pale scored bread roll in the lower display",
-      "kind": "object",
-      "x": 1035,
-      "y": 470,
-      "width": 115,
-      "height": 85
-    },
-    {
-      "id": "verified-pastry-tray",
-      "description": "Wooden tray holding the lower-row pastries",
-      "kind": "object",
-      "x": 740,
+      "x": 435,
       "y": 500,
-      "width": 390,
-      "height": 80
+      "width": 6,
+      "height": 24
     },
     {
-      "id": "verified-wall-sconce",
-      "description": "Small brass wall sconce beside the seating area",
+      "id": "cafe-region-chair",
+      "description": "Straight dark leg of the wooden chair in front of the left round table.",
       "kind": "object",
-      "x": 485,
-      "y": 230,
-      "width": 95,
-      "height": 115
+      "x": 403,
+      "y": 595,
+      "width": 4,
+      "height": 20
     },
     {
-      "id": "verified-framed-artwork",
-      "description": "Framed abstract artwork without writing",
+      "id": "cafe-region-banquette",
+      "description": "Left end of the continuous upholstered bench against the back wall.",
       "kind": "object",
-      "x": 680,
-      "y": 230,
-      "width": 125,
-      "height": 170
+      "x": 331,
+      "y": 523,
+      "width": 20,
+      "height": 8
     },
     {
-      "id": "verified-folded-napkin",
-      "description": "Folded sage cloth napkin on the foreground table",
+      "id": "cafe-region-pendant-lamp",
+      "description": "Metal lampholder of the pendant hanging by the window.",
       "kind": "object",
-      "x": 270,
-      "y": 805,
-      "width": 330,
-      "height": 95
+      "x": 416,
+      "y": 234,
+      "width": 6,
+      "height": 10
     },
     {
-      "id": "verified-vase",
-      "description": "Small ceramic flower vase on the foreground table",
+      "id": "cafe-region-potted-plant",
+      "description": "Leafy potted plant at the left end of the high wooden shelf.",
       "kind": "object",
-      "x": 55,
-      "y": 650,
-      "width": 100,
-      "height": 190
+      "x": 668,
+      "y": 153,
+      "width": 16,
+      "height": 18
     },
     {
-      "id": "verified-milk-pitcher",
-      "description": "Stainless milk pitcher beside the grinder",
-      "kind": "object",
-      "x": 1450,
-      "y": 450,
-      "width": 90,
-      "height": 105
+      "id": "cafe-region-door-handle",
+      "description": "Horizontal brass-colored lever on the glass entrance door.",
+      "kind": "part",
+      "x": 144,
+      "y": 437,
+      "width": 14,
+      "height": 2
     },
     {
-      "id": "verified-cup-stack",
-      "description": "Rows of stacked ceramic cups above the espresso machine",
+      "id": "cafe-region-wall-shelf",
+      "description": "Wooden shelf under the small pottery vessels on the cream wall.",
       "kind": "object",
-      "x": 1070,
-      "y": 280,
-      "width": 340,
-      "height": 85
+      "x": 723,
+      "y": 178,
+      "width": 36,
+      "height": 4
     },
     {
-      "id": "verified-payment-terminal",
-      "description": "Blank black payment terminal on the counter",
+      "id": "cafe-region-wall-sconce",
+      "description": "Round brass-colored wall plate of the down-facing reading light.",
       "kind": "object",
-      "x": 1115,
+      "x": 523,
+      "y": 249,
+      "width": 6,
+      "height": 8
+    },
+    {
+      "id": "cafe-region-framed-artwork",
+      "description": "Abstract green print inside the wooden picture frame.",
+      "kind": "object",
+      "x": 706,
+      "y": 271,
+      "width": 46,
+      "height": 46
+    },
+    {
+      "id": "cafe-region-door-panel",
+      "description": "Recessed painted rectangle in the lower half of the entrance door.",
+      "kind": "part",
+      "x": 175,
+      "y": 565,
+      "width": 44,
+      "height": 24
+    },
+    {
+      "id": "cafe-region-window-mullion",
+      "description": "Vertical divider between the two fixed lights above the entrance.",
+      "kind": "part",
+      "x": 111,
+      "y": 44,
+      "width": 6,
+      "height": 40
+    },
+    {
+      "id": "cafe-region-cafe-tabletop",
+      "description": "Unoccupied right side of the round café tabletop near the display case.",
+      "kind": "part",
+      "x": 623,
+      "y": 485,
+      "width": 18,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-table-base",
+      "description": "Round black pedestal foot below the table nearer the entrance.",
+      "kind": "part",
+      "x": 438,
+      "y": 619,
+      "width": 20,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-chair-back",
+      "description": "Right curved upright on the back of the nearer bentwood chair.",
+      "kind": "part",
+      "x": 540,
+      "y": 517,
+      "width": 4,
+      "height": 10
+    },
+    {
+      "id": "cafe-region-chair-seat",
+      "description": "Brown seat surface on the chair in front of the second round table.",
+      "kind": "part",
+      "x": 517,
+      "y": 555,
+      "width": 20,
+      "height": 6
+    },
+    {
+      "id": "cafe-region-banquette-back",
+      "description": "Upholstered back cushion behind the round tables.",
+      "kind": "part",
+      "x": 655,
       "y": 460,
-      "width": 160,
-      "height": 135
+      "width": 18,
+      "height": 12
     },
     {
-      "id": "verified-receipt-printer",
-      "description": "Plain black receipt printer beside the terminal",
+      "id": "cafe-region-banquette-seat",
+      "description": "Light horizontal seat cushion behind the left chair.",
+      "kind": "part",
+      "x": 465,
+      "y": 522,
+      "width": 10,
+      "height": 8
+    },
+    {
+      "id": "cafe-region-pendant-shade",
+      "description": "Flared pale lampshade beneath the small pendant lampholder.",
+      "kind": "part",
+      "x": 408,
+      "y": 257,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-shelf-bracket",
+      "description": "Narrow support fixed to the wall below the left end of the shelf.",
+      "kind": "part",
+      "x": 665,
+      "y": 213,
+      "width": 2,
+      "height": 6
+    },
+    {
+      "id": "cafe-region-plant-leaf",
+      "description": "One of the individual green leaves on the trailing shelf plant.",
+      "kind": "part",
+      "x": 644,
+      "y": 239,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-cafe-tote-bag",
+      "description": "Cloth tote hanging by its straps beside the entrance.",
       "kind": "object",
-      "x": 1250,
+      "x": 327,
+      "y": 378,
+      "width": 16,
+      "height": 34
+    },
+    {
+      "id": "cafe-region-service-counter",
+      "description": "Large wooden front of the service counter below the payment equipment.",
+      "kind": "object",
+      "x": 1267,
+      "y": 695,
+      "width": 114,
+      "height": 68
+    },
+    {
+      "id": "cafe-region-display-case",
+      "description": "Wooden base of the glass-fronted pastry case below the cake.",
+      "kind": "object",
+      "x": 976,
+      "y": 549,
+      "width": 34,
+      "height": 6
+    },
+    {
+      "id": "cafe-region-countertop",
+      "description": "Exposed pale serving surface to the right of the payment terminal.",
+      "kind": "part",
+      "x": 1449,
+      "y": 608,
+      "width": 54,
+      "height": 14
+    },
+    {
+      "id": "cafe-region-croissant",
+      "description": "Curved laminated pastry on the leftmost plate on the lower level.",
+      "kind": "object",
+      "x": 790,
+      "y": 486,
+      "width": 10,
+      "height": 8
+    },
+    {
+      "id": "cafe-region-muffin",
+      "description": "Small brown muffin between the croissant and the fruit tart.",
+      "kind": "object",
+      "x": 856,
+      "y": 494,
+      "width": 10,
+      "height": 6
+    },
+    {
+      "id": "cafe-region-counter-front",
+      "description": "Upright timber panel on the customer-facing side of the counter.",
+      "kind": "part",
+      "x": 846,
+      "y": 697,
+      "width": 62,
+      "height": 44
+    },
+    {
+      "id": "cafe-region-fruit-tart",
+      "description": "Small pastry with red and dark fruit on the third plate from the left.",
+      "kind": "object",
+      "x": 908,
+      "y": 504,
+      "width": 10,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-cake-slice",
+      "description": "Cut face of the cake slice to the right of the fruit tart.",
+      "kind": "object",
+      "x": 973,
+      "y": 507,
+      "width": 24,
+      "height": 12
+    },
+    {
+      "id": "cafe-region-bread-roll",
+      "description": "Lower right surface of the round roll on the end plate.",
+      "kind": "object",
+      "x": 1054,
+      "y": 522,
+      "width": 16,
+      "height": 6
+    },
+    {
+      "id": "cafe-region-payment-terminal",
+      "description": "Sloping black housing on the right side of the POS terminal.",
+      "kind": "object",
+      "x": 1219,
       "y": 510,
-      "width": 135,
-      "height": 90
+      "width": 8,
+      "height": 16
     },
     {
-      "id": "verified-cake-stand",
-      "description": "White raised cake stand in the upper display",
+      "id": "cafe-region-receipt-printer",
+      "description": "Separate black thermal printer immediately to the right of the terminal.",
       "kind": "object",
-      "x": 760,
-      "y": 400,
-      "width": 170,
-      "height": 90
+      "x": 1259,
+      "y": 563,
+      "width": 22,
+      "height": 12
     },
     {
-      "id": "verified-tiled-floor",
-      "description": "Gray rectangular floor tiles across the cafe",
-      "kind": "part",
-      "x": 250,
-      "y": 570,
-      "width": 530,
-      "height": 330
-    },
-    {
-      "id": "verified-brick-wall",
-      "description": "Exposed brick pier immediately left of the menu board",
-      "kind": "part",
-      "x": 1020,
-      "y": 0,
-      "width": 80,
-      "height": 340
-    },
-    {
-      "id": "verified-ceiling-beam",
-      "description": "Heavy natural-oak ceiling beam overhead",
-      "kind": "part",
-      "x": 260,
-      "y": 0,
-      "width": 550,
-      "height": 105
-    },
-    {
-      "id": "verified-menu-board",
-      "description": "Large completely blank black menu board",
+      "id": "cafe-region-cake-stand",
+      "description": "Raised serving dish supporting pastries on the upper shelf.",
       "kind": "object",
-      "x": 1070,
-      "y": 55,
-      "width": 470,
-      "height": 240
+      "x": 833,
+      "y": 437,
+      "width": 18,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-counter-edge",
+      "description": "Narrow vertical front edge of the pale counter under the pastry case.",
+      "kind": "part",
+      "x": 888,
+      "y": 581,
+      "width": 36,
+      "height": 6
+    },
+    {
+      "id": "cafe-region-display-glass",
+      "description": "Green upper edge of the clear front pane of the pastry display.",
+      "kind": "part",
+      "x": 810,
+      "y": 364,
+      "width": 28,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-tart-shell-pro-1",
+      "description": "Fluted golden pastry shell below the red fruit.",
+      "kind": "part",
+      "x": 901,
+      "y": 515,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-muffin-top-pro-1",
+      "description": "Domed baked top rising above the pleated muffin liner.",
+      "kind": "part",
+      "x": 851,
+      "y": 484,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-croissant-tip-pro-1",
+      "description": "Narrow left tip of the croissant on its plate.",
+      "kind": "part",
+      "x": 755,
+      "y": 501,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-glass-shelf-pro-1",
+      "description": "Green front edge of the glass shelf below the raised dishes.",
+      "kind": "part",
+      "x": 947,
+      "y": 462,
+      "width": 24,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-croissant-layer-pro-2",
+      "description": "One of the curved golden ridges on the front of the croissant.",
+      "kind": "part",
+      "x": 783,
+      "y": 494,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-muffin-liner-pro-2",
+      "description": "Pleated brown paper around the lower half of the muffin.",
+      "kind": "part",
+      "x": 852,
+      "y": 509,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-display-case-corner-pro-2",
+      "description": "Lower front corner where the vertical glass edge meets the wooden base.",
+      "kind": "part",
+      "x": 1037,
+      "y": 544,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-cake-stand-foot-pro-2",
+      "description": "Foot of the pale serving stand immediately above the glass shelf.",
+      "kind": "part",
+      "x": 827,
+      "y": 448,
+      "width": 10,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-counter-cabinet-pro-2",
+      "description": "Dark fitted base cabinet under the back counter behind the clear jar.",
+      "kind": "object",
+      "x": 1379,
+      "y": 550,
+      "width": 28,
+      "height": 10
+    },
+    {
+      "id": "cafe-region-payment-terminal-stand-pro-2",
+      "description": "Rectangular black base supporting the angled POS display.",
+      "kind": "part",
+      "x": 1152,
+      "y": 559,
+      "width": 30,
+      "height": 8
+    },
+    {
+      "id": "cafe-region-display-glass-edge-pro-2",
+      "description": "Exposed green vertical edge of the front pane near the bread roll.",
+      "kind": "part",
+      "x": 1038,
+      "y": 470,
+      "width": 2,
+      "height": 16
+    },
+    {
+      "id": "cafe-region-bread-scoring-pro-2",
+      "description": "Pale oblique scoring on the top crust of the roll.",
+      "kind": "part",
+      "x": 1058,
+      "y": 501,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-payment-screen",
+      "description": "Blank gray touch display on the tilted black payment terminal.",
+      "kind": "part",
+      "x": 1159,
+      "y": 489,
+      "width": 26,
+      "height": 24
+    },
+    {
+      "id": "cafe-region-receipt-slot",
+      "description": "Narrow paper outlet on the top face of the receipt printer.",
+      "kind": "part",
+      "x": 1255,
+      "y": 534,
+      "width": 14,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-cafe-foot-rail",
+      "description": "Metal rail running along the base of the service counter.",
+      "kind": "part",
+      "x": 850,
+      "y": 841,
+      "width": 8,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-espresso-machine",
+      "description": "Stainless front fascia of the wide espresso machine between its round gauges.",
+      "kind": "object",
+      "x": 1166,
+      "y": 348,
+      "width": 28,
+      "height": 20
+    },
+    {
+      "id": "cafe-region-coffee-grinder",
+      "description": "Metal lower body of the tall grinder to the right of the espresso machine.",
+      "kind": "object",
+      "x": 1448,
+      "y": 462,
+      "width": 14,
+      "height": 16
+    },
+    {
+      "id": "cafe-region-group-head",
+      "description": "Ridged metal brew group in the middle of the espresso machine.",
+      "kind": "part",
+      "x": 1196,
+      "y": 388,
+      "width": 14,
+      "height": 6
+    },
+    {
+      "id": "cafe-region-portafilter",
+      "description": "Metal filter-holder assembly directly under the right-hand brew group.",
+      "kind": "part",
+      "x": 1264,
+      "y": 399,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-steam-wand",
+      "description": "Slim downward metal wand next to the right-hand side of the espresso machine.",
+      "kind": "part",
+      "x": 1341,
+      "y": 424,
+      "width": 2,
+      "height": 12
+    },
+    {
+      "id": "cafe-region-pressure-gauge",
+      "description": "Round white-faced pressure gauge on the right side of the control panel.",
+      "kind": "part",
+      "x": 1253,
+      "y": 358,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "id": "cafe-region-bean-hopper",
+      "description": "Clear wall of the grinder's hopper, above the visible beans.",
+      "kind": "part",
+      "x": 1427,
+      "y": 288,
+      "width": 6,
+      "height": 18
+    },
+    {
+      "id": "cafe-region-milk-pitcher",
+      "description": "Small stainless milk jug to the right of the grinder.",
+      "kind": "object",
+      "x": 1491,
+      "y": 490,
+      "width": 10,
+      "height": 14
+    },
+    {
+      "id": "cafe-region-cup-stack",
+      "description": "Stack of white handled cups at the left end of the espresso machine.",
+      "kind": "object",
+      "x": 1096,
+      "y": 307,
+      "width": 12,
+      "height": 10
+    },
+    {
+      "id": "cafe-region-portafilter-handle",
+      "description": "Black grip projecting diagonally from the right-hand filter holder.",
+      "kind": "part",
+      "x": 1235,
+      "y": 416,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-steam-wand-tip",
+      "description": "Exposed nozzle at the lower end of the metal wand above the drip tray.",
+      "kind": "part",
+      "x": 1341,
+      "y": 449,
+      "width": 2,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-grinder-chute",
+      "description": "Tapered metal outlet under the grinder's rectangular dosing chamber.",
+      "kind": "part",
+      "x": 1445,
+      "y": 426,
+      "width": 6,
+      "height": 8
+    },
+    {
+      "id": "cafe-region-cup-stack-rim",
+      "description": "Thin upper lip of the top cup in the white stack on the machine.",
+      "kind": "part",
+      "x": 1097,
+      "y": 284,
+      "width": 10,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-grinder-hopper-lid-pro-1",
+      "description": "Dark oval lid on top of the transparent bean hopper.",
+      "kind": "part",
+      "x": 1459,
+      "y": 272,
+      "width": 24,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-steam-knob-pro-1",
+      "description": "Large black control knob above the steam wand.",
+      "kind": "part",
+      "x": 1336,
+      "y": 360,
+      "width": 10,
+      "height": 10
+    },
+    {
+      "id": "cafe-region-milk-pitcher-handle-pro-2",
+      "description": "Curved metal handle on the right side of the small milk pitcher.",
+      "kind": "part",
+      "x": 1515,
+      "y": 480,
+      "width": 2,
+      "height": 8
+    },
+    {
+      "id": "cafe-region-cafe-coffee-beans",
+      "description": "Brown coffee beans visible through the transparent grinder hopper.",
+      "kind": "object",
+      "x": 1453,
+      "y": 327,
+      "width": 24,
+      "height": 14
+    },
+    {
+      "id": "cafe-region-coffee-cup",
+      "description": "Front face of the cream ceramic coffee cup on the foreground table.",
+      "kind": "object",
+      "x": 379,
+      "y": 765,
+      "width": 36,
+      "height": 24
+    },
+    {
+      "id": "cafe-region-saucer",
+      "description": "Exposed left-hand surface of the saucer under the foreground coffee cup.",
+      "kind": "object",
+      "x": 334,
+      "y": 799,
+      "width": 18,
+      "height": 6
+    },
+    {
+      "id": "cafe-region-glass-carafe",
+      "description": "Water-filled glass carafe with a flared mouth left of the tumbler.",
+      "kind": "object",
+      "x": 202,
+      "y": 743,
+      "width": 22,
+      "height": 30
+    },
+    {
+      "id": "cafe-region-water-glass",
+      "description": "Small clear drinking glass between the carafe and the coffee cup.",
+      "kind": "part",
+      "x": 302,
+      "y": 741,
+      "width": 14,
+      "height": 20
+    },
+    {
+      "id": "cafe-region-sugar-bowl",
+      "description": "Body of the small round lidded sugar bowl in front of the vase.",
+      "kind": "part",
+      "x": 116,
+      "y": 809,
+      "width": 36,
+      "height": 20
+    },
+    {
+      "id": "cafe-region-folded-napkin",
+      "description": "Flat woven surface of the folded napkin under the cup and saucer.",
+      "kind": "part",
+      "x": 367,
+      "y": 841,
+      "width": 28,
+      "height": 14
+    },
+    {
+      "id": "cafe-region-vase",
+      "description": "Small speckled ceramic vase holding branches behind the covered bowl.",
+      "kind": "object",
+      "x": 94,
+      "y": 704,
+      "width": 28,
+      "height": 24
+    },
+    {
+      "id": "cafe-region-cup-handle",
+      "description": "Rightmost curve of the cup's loop handle.",
+      "kind": "part",
+      "x": 466,
+      "y": 751,
+      "width": 4,
+      "height": 10
+    },
+    {
+      "id": "cafe-region-carafe-neck",
+      "description": "Narrow neck of the carafe between its flared lip and wide shoulder.",
+      "kind": "part",
+      "x": 202,
+      "y": 669,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "cafe-region-glass-rim",
+      "description": "Front edge of the foreground tumbler's oval rim.",
+      "kind": "part",
+      "x": 302,
+      "y": 713,
+      "width": 10,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-sugar-bowl-lid",
+      "description": "Glazed lid of the sugar bowl just to the right of its knob.",
+      "kind": "part",
+      "x": 154,
+      "y": 774,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-napkin-fold",
+      "description": "Turned lower fold where the overlapping napkin layers are visible.",
+      "kind": "part",
+      "x": 440,
+      "y": 877,
+      "width": 10,
+      "height": 4
+    },
+    {
+      "id": "cafe-region-teaspoon-pro-1",
+      "description": "Small silver spoon on the right side of the coffee saucer.",
+      "kind": "object",
+      "x": 460,
+      "y": 793,
+      "width": 6,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-saucer-rim-pro-1",
+      "description": "Rounded front rim of the saucer immediately above the napkin.",
+      "kind": "part",
+      "x": 375,
+      "y": 825,
+      "width": 14,
+      "height": 2
+    },
+    {
+      "id": "cafe-region-sugar-lid-knob-pro-2",
+      "description": "Raised ceramic knob in the center of the sugar bowl lid.",
+      "kind": "part",
+      "x": 133,
+      "y": 755,
+      "width": 8,
+      "height": 6
+    },
+    {
+      "id": "cafe-portal-pastry-case",
+      "description": "Clear front glass above the upper pastry plates, below the top rim.",
+      "kind": "part",
+      "x": 910,
+      "y": 390,
+      "width": 46,
+      "height": 24
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "croissant",
+    "fruit-tart",
+    "cake-slice",
+    "bread-roll",
+    "coffee-cup",
+    "espresso-machine",
+    "front-door"
+  ],
+  "relatedWords": [
+    {
+      "id": "city-cafe",
+      "word": "city cafe",
+      "translation": "城市咖啡馆"
+    },
+    {
+      "id": "pastry-tray",
+      "word": "pastry tray",
+      "translation": "糕点托盘"
+    },
+    {
+      "id": "pastry-box-pro-1",
+      "word": "pastry box",
+      "translation": "糕点盒"
+    },
+    {
+      "id": "pastry-glaze-pro-1",
+      "word": "pastry glaze",
+      "translation": "糕点糖衣"
+    },
+    {
+      "id": "bread-crumb-pro-1",
+      "word": "bread crumb",
+      "translation": "面包屑"
+    },
+    {
+      "id": "bun-crust-pro-1",
+      "word": "bun crust",
+      "translation": "面包卷外皮"
+    },
+    {
+      "id": "display-shelf-pro-1",
+      "word": "display shelf",
+      "translation": "展示架"
+    },
+    {
+      "id": "display-riser-pro-1",
+      "word": "display riser",
+      "translation": "展示台阶"
+    },
+    {
+      "id": "tray-liner-pro-1",
+      "word": "tray liner",
+      "translation": "托盘衬垫"
+    },
+    {
+      "id": "serving-tong-pro-1",
+      "word": "serving tong",
+      "translation": "食品夹"
+    },
+    {
+      "id": "cake-knife-pro-1",
+      "word": "cake knife",
+      "translation": "蛋糕刀"
+    },
+    {
+      "id": "dessert-fork-pro-1",
+      "word": "dessert fork",
+      "translation": "甜点叉"
+    },
+    {
+      "id": "sugar-sachet-pro-1",
+      "word": "sugar sachet",
+      "translation": "小包砂糖"
+    },
+    {
+      "id": "stir-stick-pro-1",
+      "word": "stir stick",
+      "translation": "搅拌棒"
+    },
+    {
+      "id": "coffee-spoon-pro-1",
+      "word": "coffee spoon",
+      "translation": "咖啡匙"
+    },
+    {
+      "id": "milk-jug-pro-1",
+      "word": "milk jug",
+      "translation": "牛奶壶"
+    },
+    {
+      "id": "cream-pitcher-pro-1",
+      "word": "cream pitcher",
+      "translation": "奶油壶"
+    },
+    {
+      "id": "carafe-stopper-pro-1",
+      "word": "carafe stopper",
+      "translation": "水壶塞"
+    },
+    {
+      "id": "grinder-burr-pro-1",
+      "word": "grinder burr",
+      "translation": "研磨刀盘"
+    },
+    {
+      "id": "portafilter-basket-pro-1",
+      "word": "portafilter basket",
+      "translation": "粉碗"
+    },
+    {
+      "id": "group-head-gasket-pro-1",
+      "word": "group head gasket",
+      "translation": "冲煮头密封圈"
+    },
+    {
+      "id": "pressure-dial-pro-1",
+      "word": "pressure dial",
+      "translation": "压力表盘"
+    },
+    {
+      "id": "counter-shelf-pro-1",
+      "word": "counter shelf",
+      "translation": "柜台搁板"
+    },
+    {
+      "id": "tart-filling-pro-2",
+      "word": "tart filling",
+      "translation": "水果挞馅"
+    },
+    {
+      "id": "cake-crumb-pro-2",
+      "word": "cake crumb",
+      "translation": "蛋糕屑"
+    },
+    {
+      "id": "bread-slice-pro-2",
+      "word": "bread slice",
+      "translation": "面包片"
+    },
+    {
+      "id": "glass-shelf-bracket-pro-2",
+      "word": "glass shelf bracket",
+      "translation": "玻璃搁板支架"
+    },
+    {
+      "id": "tray-handle-pro-2",
+      "word": "tray handle",
+      "translation": "托盘把手"
+    },
+    {
+      "id": "pastry-tong-handle-pro-2",
+      "word": "pastry tong handle",
+      "translation": "糕点夹把手"
+    },
+    {
+      "id": "dessert-fork-tine-pro-2",
+      "word": "dessert fork tine",
+      "translation": "甜点叉齿"
+    },
+    {
+      "id": "espresso-cup-rim-pro-2",
+      "word": "espresso cup rim",
+      "translation": "浓缩咖啡杯沿"
+    },
+    {
+      "id": "coffee-saucer-pro-2",
+      "word": "coffee saucer",
+      "translation": "咖啡碟"
+    },
+    {
+      "id": "counter-drawer-pro-2",
+      "word": "counter drawer",
+      "translation": "柜台抽屉"
+    },
+    {
+      "id": "receipt-paper-pro-2",
+      "word": "receipt paper",
+      "translation": "收据纸"
+    },
+    {
+      "id": "menu-board-frame-pro-2",
+      "word": "menu board frame",
+      "translation": "菜单板框"
+    },
+    {
+      "id": "pastry-label-strip-pro-2",
+      "word": "pastry label strip",
+      "translation": "糕点标签条"
+    },
+    {
+      "id": "croissant-flake-pro-2",
+      "word": "croissant flake",
+      "translation": "羊角面包酥片"
+    },
+    {
+      "id": "muffin-crumb-pro-2",
+      "word": "muffin crumb",
+      "translation": "玛芬碎屑"
+    },
+    {
+      "id": "cake-frosting-pro-2",
+      "word": "cake frosting",
+      "translation": "蛋糕糖霜"
+    },
+    {
+      "id": "tart-crust-pro-2",
+      "word": "tart crust",
+      "translation": "挞皮"
+    },
+    {
+      "id": "cup-saucer-edge-pro-2",
+      "word": "cup saucer edge",
+      "translation": "杯碟边"
+    },
+    {
+      "id": "grinder-dial-pro-2",
+      "word": "grinder dial",
+      "translation": "研磨机旋钮"
+    },
+    {
+      "id": "steam-valve-handle-pro-2",
+      "word": "steam valve handle",
+      "translation": "蒸汽阀把手"
+    },
+    {
+      "id": "city-cafe-espresso",
+      "word": "espresso",
+      "translation": "意式浓缩咖啡"
+    },
+    {
+      "id": "city-cafe-americano",
+      "word": "Americano",
+      "translation": "美式咖啡"
+    },
+    {
+      "id": "city-cafe-latte",
+      "word": "latte",
+      "translation": "拿铁"
+    },
+    {
+      "id": "city-cafe-cappuccino",
+      "word": "cappuccino",
+      "translation": "卡布奇诺"
+    },
+    {
+      "id": "city-cafe-flat-white",
+      "word": "flat white",
+      "translation": "馥芮白"
+    },
+    {
+      "id": "city-cafe-mocha",
+      "word": "mocha",
+      "translation": "摩卡咖啡"
+    },
+    {
+      "id": "city-cafe-cortado",
+      "word": "cortado",
+      "translation": "科尔塔多咖啡"
+    },
+    {
+      "id": "city-cafe-espresso-macchiato",
+      "word": "espresso macchiato",
+      "translation": "浓缩玛奇朵"
+    },
+    {
+      "id": "city-cafe-ristretto",
+      "word": "ristretto",
+      "translation": "短萃浓缩咖啡"
+    },
+    {
+      "id": "city-cafe-lungo",
+      "word": "lungo",
+      "translation": "长萃浓缩咖啡"
+    },
+    {
+      "id": "city-cafe-filter-coffee",
+      "word": "filter coffee",
+      "translation": "过滤式咖啡"
+    },
+    {
+      "id": "city-cafe-pour-over-coffee",
+      "word": "pour-over coffee",
+      "translation": "手冲咖啡"
+    },
+    {
+      "id": "city-cafe-cold-brew",
+      "word": "cold brew",
+      "translation": "冷萃咖啡"
+    },
+    {
+      "id": "city-cafe-iced-coffee",
+      "word": "iced coffee",
+      "translation": "冰咖啡"
+    },
+    {
+      "id": "city-cafe-black-coffee",
+      "word": "black coffee",
+      "translation": "黑咖啡"
+    },
+    {
+      "id": "city-cafe-decaf",
+      "word": "decaf",
+      "translation": "低因咖啡"
+    },
+    {
+      "id": "city-cafe-hot-chocolate",
+      "word": "hot chocolate",
+      "translation": "热巧克力"
+    },
+    {
+      "id": "city-cafe-chai-latte",
+      "word": "chai latte",
+      "translation": "香料奶茶拿铁"
+    },
+    {
+      "id": "city-cafe-matcha-latte",
+      "word": "matcha latte",
+      "translation": "抹茶拿铁"
+    },
+    {
+      "id": "city-cafe-herbal-tea",
+      "word": "herbal tea",
+      "translation": "花草茶"
+    },
+    {
+      "id": "city-cafe-iced-tea",
+      "word": "iced tea",
+      "translation": "冰茶"
+    },
+    {
+      "id": "city-cafe-sparkling-water",
+      "word": "sparkling water",
+      "translation": "气泡水"
+    },
+    {
+      "id": "city-cafe-single-shot",
+      "word": "single shot",
+      "translation": "单份浓缩"
+    },
+    {
+      "id": "city-cafe-double-shot",
+      "word": "double shot",
+      "translation": "双份浓缩"
+    },
+    {
+      "id": "city-cafe-extra-shot",
+      "word": "extra shot",
+      "translation": "加一份浓缩"
+    },
+    {
+      "id": "city-cafe-half-caf",
+      "word": "half-caf",
+      "translation": "半咖啡因咖啡"
+    },
+    {
+      "id": "city-cafe-whole-milk",
+      "word": "whole milk",
+      "translation": "全脂奶"
+    },
+    {
+      "id": "city-cafe-skim-milk",
+      "word": "skim milk",
+      "translation": "脱脂奶"
+    },
+    {
+      "id": "city-cafe-oat-milk",
+      "word": "oat milk",
+      "translation": "燕麦奶"
+    },
+    {
+      "id": "city-cafe-soy-milk",
+      "word": "soy milk",
+      "translation": "豆奶"
+    },
+    {
+      "id": "city-cafe-almond-milk",
+      "word": "almond milk",
+      "translation": "杏仁奶"
+    },
+    {
+      "id": "city-cafe-lactose-free-milk",
+      "word": "lactose-free milk",
+      "translation": "无乳糖牛奶"
+    },
+    {
+      "id": "city-cafe-steamed-milk",
+      "word": "steamed milk",
+      "translation": "蒸汽加热的牛奶"
+    },
+    {
+      "id": "city-cafe-milk-foam",
+      "word": "milk foam",
+      "translation": "奶泡"
+    },
+    {
+      "id": "city-cafe-cold-foam",
+      "word": "cold foam",
+      "translation": "冷奶泡"
+    },
+    {
+      "id": "city-cafe-whipped-cream",
+      "word": "whipped cream",
+      "translation": "打发奶油"
+    },
+    {
+      "id": "city-cafe-vanilla-syrup",
+      "word": "vanilla syrup",
+      "translation": "香草糖浆"
+    },
+    {
+      "id": "city-cafe-caramel-syrup",
+      "word": "caramel syrup",
+      "translation": "焦糖糖浆"
+    },
+    {
+      "id": "city-cafe-simple-syrup",
+      "word": "simple syrup",
+      "translation": "原味糖浆"
+    },
+    {
+      "id": "city-cafe-brown-sugar",
+      "word": "brown sugar",
+      "translation": "红糖"
+    },
+    {
+      "id": "city-cafe-sugar-substitute",
+      "word": "sugar substitute",
+      "translation": "代糖"
+    },
+    {
+      "id": "city-cafe-less-ice",
+      "word": "less ice",
+      "translation": "少冰"
+    },
+    {
+      "id": "city-cafe-no-ice",
+      "word": "no ice",
+      "translation": "去冰"
+    },
+    {
+      "id": "city-cafe-no-added-sugar",
+      "word": "no added sugar",
+      "translation": "不另加糖"
+    },
+    {
+      "id": "city-cafe-room-for-milk",
+      "word": "room for milk",
+      "translation": "预留加奶的空间"
+    },
+    {
+      "id": "city-cafe-light-roast",
+      "word": "light roast",
+      "translation": "浅度烘焙"
+    },
+    {
+      "id": "city-cafe-medium-roast",
+      "word": "medium roast",
+      "translation": "中度烘焙"
+    },
+    {
+      "id": "city-cafe-dark-roast",
+      "word": "dark roast",
+      "translation": "深度烘焙"
+    },
+    {
+      "id": "city-cafe-house-blend",
+      "word": "house blend",
+      "translation": "店内招牌拼配"
+    },
+    {
+      "id": "city-cafe-single-origin-coffee",
+      "word": "single-origin coffee",
+      "translation": "单一产地咖啡"
+    },
+    {
+      "id": "city-cafe-whole-beans",
+      "word": "whole beans",
+      "translation": "整粒咖啡豆"
+    },
+    {
+      "id": "city-cafe-ground-coffee",
+      "word": "ground coffee",
+      "translation": "咖啡粉"
+    },
+    {
+      "id": "city-cafe-grind-size",
+      "word": "grind size",
+      "translation": "研磨粗细"
+    },
+    {
+      "id": "city-cafe-spent-coffee-grounds",
+      "word": "spent coffee grounds",
+      "translation": "冲煮后的咖啡渣"
+    },
+    {
+      "id": "city-cafe-crema",
+      "word": "crema",
+      "translation": "意式浓缩咖啡的油脂泡沫"
+    },
+    {
+      "id": "city-cafe-latte-art",
+      "word": "latte art",
+      "translation": "咖啡拉花"
+    },
+    {
+      "id": "city-cafe-order-number",
+      "word": "order number",
+      "translation": "取餐号"
+    },
+    {
+      "id": "city-cafe-pickup-counter",
+      "word": "pickup counter",
+      "translation": "取餐台"
+    },
+    {
+      "id": "city-cafe-mobile-order",
+      "word": "mobile order",
+      "translation": "手机下单"
+    },
+    {
+      "id": "city-cafe-for-here",
+      "word": "for here",
+      "translation": "堂食"
+    },
+    {
+      "id": "city-cafe-to-go",
+      "word": "to go",
+      "translation": "外带"
+    },
+    {
+      "id": "city-cafe-contactless-payment",
+      "word": "contactless payment",
+      "translation": "非接触式支付"
+    },
+    {
+      "id": "city-cafe-itemized-receipt",
+      "word": "itemized receipt",
+      "translation": "明细收据"
+    },
+    {
+      "id": "city-cafe-loyalty-card",
+      "word": "loyalty card",
+      "translation": "会员积分卡"
+    },
+    {
+      "id": "city-cafe-stamp-card",
+      "word": "stamp card",
+      "translation": "集点卡"
+    },
+    {
+      "id": "city-cafe-cup-sleeve",
+      "word": "cup sleeve",
+      "translation": "隔热杯套"
+    },
+    {
+      "id": "city-cafe-cup-carrier",
+      "word": "cup carrier",
+      "translation": "多杯打包托"
+    },
+    {
+      "id": "city-cafe-reusable-cup",
+      "word": "reusable cup",
+      "translation": "可重复使用的杯子"
+    },
+    {
+      "id": "city-cafe-stirrer",
+      "word": "stirrer",
+      "translation": "搅拌棒"
+    },
+    {
+      "id": "city-cafe-refill",
+      "word": "refill",
+      "translation": "续杯"
     }
   ]
 }

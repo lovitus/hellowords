@@ -1,0 +1,1608 @@
+{
+  "id": "cafe-pastry-case",
+  "title": "Cafe pastry case",
+  "translation": "咖啡馆糕点柜",
+  "subtitle": "Breakfast pastries, fruit tarts, layer cake and takeaway packaging",
+  "asset": "/scenes/cafe-pastry-case-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "city-cafe",
+  "labels": [
+    {
+      "id": "cafe-pastry-case-palmier",
+      "word": "palmier",
+      "translation": "蝴蝶酥",
+      "x": 265,
+      "y": 272,
+      "priority": 2.01,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-palmier",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-pastry-curl",
+      "word": "pastry curl",
+      "translation": "酥皮卷纹",
+      "x": 233,
+      "y": 253,
+      "priority": 5.011,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-pastry-curl",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-danish-pastry",
+      "word": "Danish pastry",
+      "translation": "丹麦酥",
+      "x": 475,
+      "y": 294,
+      "priority": 2.012,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-danish-pastry",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-pastry-lattice",
+      "word": "pastry lattice",
+      "translation": "格子酥皮",
+      "x": 460,
+      "y": 240,
+      "priority": 3.013,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-pastry-lattice",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-fruit-filling",
+      "word": "fruit filling",
+      "translation": "水果馅",
+      "x": 515,
+      "y": 271,
+      "priority": 4.014,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-fruit-filling",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-cinnamon-roll",
+      "word": "cinnamon roll",
+      "translation": "肉桂卷",
+      "x": 679,
+      "y": 193,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-cinnamon-roll",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-icing-drip",
+      "word": "icing drip",
+      "translation": "垂下的糖霜",
+      "x": 629,
+      "y": 232,
+      "priority": 4.016,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-icing-drip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-cake-stand",
+      "word": "cake stand",
+      "translation": "蛋糕架",
+      "x": 686,
+      "y": 282,
+      "priority": 2.017,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-cake-stand",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-pedestal-foot",
+      "word": "pedestal foot",
+      "translation": "高脚架底座",
+      "x": 685,
+      "y": 321,
+      "priority": 5.018,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-pedestal-foot",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-glass-edge",
+      "word": "glass edge",
+      "translation": "玻璃边缘",
+      "x": 456,
+      "y": 140,
+      "priority": 4.019,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-glass-edge",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-shelf",
+      "word": "shelf",
+      "translation": "搁板",
+      "x": 687,
+      "y": 368,
+      "priority": 2.02,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-shelf",
+      "semanticRealmId": "objects-technology",
+      "lexemeId": "en-3eefa42d52064c48"
+    },
+    {
+      "id": "cafe-pastry-case-eclair",
+      "word": "eclair",
+      "translation": "闪电泡芙",
+      "x": 920,
+      "y": 291,
+      "priority": 2.021,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-eclair",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-chocolate-glaze",
+      "word": "chocolate glaze",
+      "translation": "巧克力淋面",
+      "x": 859,
+      "y": 259,
+      "priority": 3.022,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-chocolate-glaze",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-parchment-paper",
+      "word": "parchment paper",
+      "translation": "烘焙纸",
+      "x": 995,
+      "y": 272,
+      "priority": 4.023,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-parchment-paper",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-macaron",
+      "word": "macaron",
+      "translation": "马卡龙",
+      "x": 1167,
+      "y": 276,
+      "priority": 2.024,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-macaron",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-macaron-filling",
+      "word": "macaron filling",
+      "translation": "马卡龙夹心",
+      "x": 1069,
+      "y": 288,
+      "priority": 5.025,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-macaron-filling",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-dish",
+      "word": "dish",
+      "translation": "碟子",
+      "x": 1132,
+      "y": 321,
+      "priority": 4.026,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-dish",
+      "semanticRealmId": "objects-technology",
+      "lexemeId": "en-edcf27a66a5453a8"
+    },
+    {
+      "id": "cafe-pastry-case-brownie",
+      "word": "brownie",
+      "translation": "布朗尼",
+      "x": 1403,
+      "y": 278,
+      "priority": 1.027,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-brownie",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-crackled-crust",
+      "word": "crackled crust",
+      "translation": "开裂的酥壳",
+      "x": 1311,
+      "y": 225,
+      "priority": 4.028,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-crackled-crust",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-cooling-rack",
+      "word": "cooling rack",
+      "translation": "冷却架",
+      "x": 1452,
+      "y": 319,
+      "priority": 3.029,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-cooling-rack",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-rack-foot",
+      "word": "rack foot",
+      "translation": "架脚",
+      "x": 1492,
+      "y": 337,
+      "priority": 5.03,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-rack-foot",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-glass-corner",
+      "word": "glass corner",
+      "translation": "玻璃转角",
+      "x": 1548,
+      "y": 140,
+      "priority": 5.031,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-glass-corner",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-croissant",
+      "word": "croissant",
+      "translation": "牛角面包",
+      "x": 315,
+      "y": 459,
+      "priority": 1.032,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-croissant",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-croissant-tip",
+      "word": "croissant tip",
+      "translation": "牛角面包尖端",
+      "x": 186,
+      "y": 521,
+      "priority": 4.033,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-croissant-tip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-flaky-layers",
+      "word": "flaky layers",
+      "translation": "酥皮层",
+      "x": 243,
+      "y": 473,
+      "priority": 3.034,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-flaky-layers",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-muffin",
+      "word": "muffin",
+      "translation": "玛芬蛋糕",
+      "x": 550,
+      "y": 435,
+      "priority": 1.035,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-muffin",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-muffin-liner",
+      "word": "muffin liner",
+      "translation": "玛芬纸托",
+      "x": 550,
+      "y": 502,
+      "priority": 3.036,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-muffin-liner",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-crumb-topping",
+      "word": "crumb topping",
+      "translation": "酥粒",
+      "x": 600,
+      "y": 430,
+      "priority": 5.037,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-crumb-topping",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-glass",
+      "word": "glass",
+      "translation": "玻璃",
+      "x": 49,
+      "y": 310,
+      "priority": 2.038,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-glass",
+      "semanticRealmId": "objects-technology",
+      "lexemeId": "en-132a1a391cce181c"
+    },
+    {
+      "id": "cafe-pastry-case-berry-tart",
+      "word": "berry tart",
+      "translation": "莓果挞",
+      "x": 780,
+      "y": 515,
+      "priority": 1.039,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-berry-tart",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-strawberry-half",
+      "word": "strawberry half",
+      "translation": "半颗草莓",
+      "x": 747,
+      "y": 453,
+      "priority": 3.04,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-strawberry-half",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-blueberry",
+      "word": "blueberry",
+      "translation": "蓝莓",
+      "x": 798,
+      "y": 440,
+      "priority": 3.041,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-blueberry",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-berry",
+      "word": "berry",
+      "translation": "浆果",
+      "x": 848,
+      "y": 465,
+      "priority": 4.042,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-berry",
+      "semanticRealmId": "body-daily-life",
+      "lexemeId": "en-73cce42f1f0e9099"
+    },
+    {
+      "id": "cafe-pastry-case-strawberry-calyx",
+      "word": "strawberry calyx",
+      "translation": "草莓花萼",
+      "x": 730,
+      "y": 422,
+      "priority": 5.043,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-strawberry-calyx",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-fluted-tart-shell",
+      "word": "fluted tart shell",
+      "translation": "波纹挞壳",
+      "x": 706,
+      "y": 507,
+      "priority": 4.044,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-fluted-tart-shell",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-cake-slice",
+      "word": "cake slice",
+      "translation": "蛋糕切片",
+      "x": 1056,
+      "y": 489,
+      "priority": 1.045,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-cake-slice",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-frosting",
+      "word": "frosting",
+      "translation": "糖霜",
+      "x": 1027,
+      "y": 411,
+      "priority": 3.046,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-frosting",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-sponge-layer",
+      "word": "sponge layer",
+      "translation": "海绵蛋糕层",
+      "x": 988,
+      "y": 478,
+      "priority": 4.047,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-sponge-layer",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-filling-layer",
+      "word": "filling layer",
+      "translation": "夹心层",
+      "x": 1061,
+      "y": 467,
+      "priority": 5.048,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-filling-layer",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-cake-board",
+      "word": "cake board",
+      "translation": "蛋糕托板",
+      "x": 1085,
+      "y": 564,
+      "priority": 4.049,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-cake-board",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-chopped-topping",
+      "word": "chopped topping",
+      "translation": "碎粒装饰",
+      "x": 1109,
+      "y": 397,
+      "priority": 5.05,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-chopped-topping",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-bread-roll",
+      "word": "bread roll",
+      "translation": "圆面包",
+      "x": 1345,
+      "y": 493,
+      "priority": 1.051,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-bread-roll",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-bread-scoring",
+      "word": "bread scoring",
+      "translation": "面包割纹",
+      "x": 1362,
+      "y": 439,
+      "priority": 3.052,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-bread-scoring",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-bread-crust",
+      "word": "bread crust",
+      "translation": "面包外壳",
+      "x": 1398,
+      "y": 497,
+      "priority": 4.053,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-bread-crust",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "cafe-pastry-case-plate-rim",
+      "word": "plate rim",
+      "translation": "盘沿",
+      "x": 1258,
+      "y": 536,
+      "priority": 5.054,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-plate-rim",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-serving-tongs",
+      "word": "serving tongs",
+      "translation": "食品夹",
+      "x": 239,
+      "y": 752,
+      "priority": 1.055,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-serving-tongs",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-scalloped-tips",
+      "word": "scalloped tips",
+      "translation": "波浪形夹头",
+      "x": 390,
+      "y": 769,
+      "priority": 4.056,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-scalloped-tips",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-spring-bend",
+      "word": "spring bend",
+      "translation": "弹性弯折处",
+      "x": 120,
+      "y": 805,
+      "priority": 5.057,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-spring-bend",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-cake-server",
+      "word": "cake server",
+      "translation": "蛋糕铲",
+      "x": 549,
+      "y": 752,
+      "priority": 2.058,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-cake-server",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-wooden-handle",
+      "word": "wooden handle",
+      "translation": "木柄",
+      "x": 688,
+      "y": 801,
+      "priority": 3.059,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-wooden-handle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-handle-rivet",
+      "word": "handle rivet",
+      "translation": "手柄铆钉",
+      "x": 717,
+      "y": 803,
+      "priority": 5.06,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-handle-rivet",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-napkin",
+      "word": "napkin",
+      "translation": "餐巾纸",
+      "x": 889,
+      "y": 765,
+      "priority": 2.061,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-napkin",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-folded-edge",
+      "word": "folded edge",
+      "translation": "折边",
+      "x": 926,
+      "y": 816,
+      "priority": 4.062,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-folded-edge",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-countertop",
+      "word": "countertop",
+      "translation": "台面",
+      "x": 991,
+      "y": 859,
+      "priority": 3.063,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-countertop",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-wood",
+      "word": "wood",
+      "translation": "木材",
+      "x": 575,
+      "y": 655,
+      "priority": 3.064,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-wood",
+      "semanticRealmId": "objects-technology",
+      "lexemeId": "en-99f7855eb789dfec"
+    },
+    {
+      "id": "cafe-pastry-case-pastry-box",
+      "word": "pastry box",
+      "translation": "糕点盒",
+      "x": 1368,
+      "y": 768,
+      "priority": 1.065,
+      "minLevel": 0,
+      "sourceVisualRegion": "cafe-pastry-case-region-pastry-box",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-box-lid",
+      "word": "box lid",
+      "translation": "盒盖",
+      "x": 1426,
+      "y": 637,
+      "priority": 2.066,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-box-lid",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-thumb-notch",
+      "word": "thumb notch",
+      "translation": "拇指缺口",
+      "x": 1325,
+      "y": 725,
+      "priority": 4.067,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-thumb-notch",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-side-flap",
+      "word": "side flap",
+      "translation": "侧折片",
+      "x": 1499,
+      "y": 648,
+      "priority": 5.068,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-side-flap",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-box-corner",
+      "word": "box corner",
+      "translation": "盒角",
+      "x": 1433,
+      "y": 816,
+      "priority": 4.069,
+      "minLevel": 3,
+      "sourceVisualRegion": "cafe-pastry-case-region-box-corner",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-paper-baking-cup",
+      "word": "paper baking cup",
+      "translation": "烘焙纸杯",
+      "x": 1148,
+      "y": 789,
+      "priority": 2.07,
+      "minLevel": 1,
+      "sourceVisualRegion": "cafe-pastry-case-region-paper-baking-cup",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-pleated-rim",
+      "word": "pleated rim",
+      "translation": "褶皱杯沿",
+      "x": 1181,
+      "y": 758,
+      "priority": 5.071,
+      "minLevel": 4,
+      "sourceVisualRegion": "cafe-pastry-case-region-pleated-rim",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "cafe-pastry-case-stack-of-baking-cups",
+      "word": "stack of baking cups",
+      "translation": "叠放的烘焙纸杯",
+      "x": 1101,
+      "y": 714,
+      "priority": 3.072,
+      "minLevel": 2,
+      "sourceVisualRegion": "cafe-pastry-case-region-stack-of-baking-cups",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "visualRegions": [
+    {
+      "id": "cafe-pastry-case-region-palmier",
+      "description": "Fan-shaped pastry on the upper left plate, where the two folded halves meet.",
+      "kind": "object",
+      "x": 218,
+      "y": 253,
+      "width": 94,
+      "height": 38
+    },
+    {
+      "id": "cafe-pastry-case-region-pastry-curl",
+      "description": "Left inward coil of the heart-shaped palmier.",
+      "kind": "part",
+      "x": 222,
+      "y": 239,
+      "width": 23,
+      "height": 29
+    },
+    {
+      "id": "cafe-pastry-case-region-danish-pastry",
+      "description": "Golden front of the fruit-filled pastry on the second plate.",
+      "kind": "object",
+      "x": 419,
+      "y": 283,
+      "width": 112,
+      "height": 22
+    },
+    {
+      "id": "cafe-pastry-case-region-pastry-lattice",
+      "description": "Crossed strips of golden dough over the opening in the Danish pastry.",
+      "kind": "part",
+      "x": 446,
+      "y": 231,
+      "width": 28,
+      "height": 18
+    },
+    {
+      "id": "cafe-pastry-case-region-fruit-filling",
+      "description": "Exposed red fruit between the crossed strips of dough.",
+      "kind": "part",
+      "x": 507,
+      "y": 264,
+      "width": 16,
+      "height": 14
+    },
+    {
+      "id": "cafe-pastry-case-region-cinnamon-roll",
+      "description": "Spiral center on top of the iced bun displayed on the raised white stand.",
+      "kind": "object",
+      "x": 651,
+      "y": 183,
+      "width": 57,
+      "height": 21
+    },
+    {
+      "id": "cafe-pastry-case-region-icing-drip",
+      "description": "Pale icing running down the front left of the cinnamon roll.",
+      "kind": "part",
+      "x": 625,
+      "y": 225,
+      "width": 8,
+      "height": 14
+    },
+    {
+      "id": "cafe-pastry-case-region-cake-stand",
+      "description": "White ceramic stem lifting the cinnamon roll above its neighbors.",
+      "kind": "object",
+      "x": 671,
+      "y": 262,
+      "width": 30,
+      "height": 40
+    },
+    {
+      "id": "cafe-pastry-case-region-pedestal-foot",
+      "description": "Flared white foot at the bottom of the cake stand.",
+      "kind": "part",
+      "x": 658,
+      "y": 316,
+      "width": 54,
+      "height": 10
+    },
+    {
+      "id": "cafe-pastry-case-region-glass-edge",
+      "description": "Horizontal green edge of the top glass panel above the pastries.",
+      "kind": "part",
+      "x": 423,
+      "y": 137,
+      "width": 67,
+      "height": 6
+    },
+    {
+      "id": "cafe-pastry-case-region-shelf",
+      "description": "Green front edge of the glass shelf directly below the cake stand.",
+      "kind": "object",
+      "x": 650,
+      "y": 365,
+      "width": 75,
+      "height": 6
+    },
+    {
+      "id": "cafe-pastry-case-region-eclair",
+      "description": "Golden pastry side below the dark glazing on the long eclair.",
+      "kind": "object",
+      "x": 887,
+      "y": 284,
+      "width": 67,
+      "height": 15
+    },
+    {
+      "id": "cafe-pastry-case-region-chocolate-glaze",
+      "description": "Glossy dark strip across the top left of the eclair.",
+      "kind": "part",
+      "x": 832,
+      "y": 252,
+      "width": 54,
+      "height": 14
+    },
+    {
+      "id": "cafe-pastry-case-region-parchment-paper",
+      "description": "Exposed beige corner of the baking paper behind the eclair.",
+      "kind": "object",
+      "x": 986,
+      "y": 265,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "cafe-pastry-case-region-macaron",
+      "description": "Circular face of the yellow sandwich cookie at the right end of the row.",
+      "kind": "object",
+      "x": 1151,
+      "y": 257,
+      "width": 33,
+      "height": 39
+    },
+    {
+      "id": "cafe-pastry-case-region-macaron-filling",
+      "description": "Dark horizontal filling between the pale green macaron shells.",
+      "kind": "part",
+      "x": 1056,
+      "y": 286,
+      "width": 27,
+      "height": 4
+    },
+    {
+      "id": "cafe-pastry-case-region-dish",
+      "description": "Ceramic front lip of the shallow dish underneath the macarons.",
+      "kind": "object",
+      "x": 1100,
+      "y": 317,
+      "width": 65,
+      "height": 8
+    },
+    {
+      "id": "cafe-pastry-case-region-brownie",
+      "description": "Dark cut face of the rightmost brownie in the front row.",
+      "kind": "object",
+      "x": 1377,
+      "y": 262,
+      "width": 53,
+      "height": 32
+    },
+    {
+      "id": "cafe-pastry-case-region-crackled-crust",
+      "description": "Thin fissured top on the back left section of the brownies.",
+      "kind": "part",
+      "x": 1293,
+      "y": 218,
+      "width": 37,
+      "height": 14
+    },
+    {
+      "id": "cafe-pastry-case-region-cooling-rack",
+      "description": "Exposed metal grid in front of the brownies, beyond the paper liner.",
+      "kind": "object",
+      "x": 1420,
+      "y": 315,
+      "width": 65,
+      "height": 8
+    },
+    {
+      "id": "cafe-pastry-case-region-rack-foot",
+      "description": "Short metal leg below the right front corner of the cooling rack.",
+      "kind": "part",
+      "x": 1489,
+      "y": 331,
+      "width": 6,
+      "height": 13
+    },
+    {
+      "id": "cafe-pastry-case-region-glass-corner",
+      "description": "Junction of the top front and right edges of the case.",
+      "kind": "part",
+      "x": 1544,
+      "y": 136,
+      "width": 9,
+      "height": 8
+    },
+    {
+      "id": "cafe-pastry-case-region-croissant",
+      "description": "Tall golden central bend of the croissant on the lower left plate.",
+      "kind": "object",
+      "x": 275,
+      "y": 430,
+      "width": 81,
+      "height": 59
+    },
+    {
+      "id": "cafe-pastry-case-region-croissant-tip",
+      "description": "Small rolled tip at the left end of the croissant.",
+      "kind": "part",
+      "x": 173,
+      "y": 513,
+      "width": 27,
+      "height": 17
+    },
+    {
+      "id": "cafe-pastry-case-region-flaky-layers",
+      "description": "Fine parallel flaky ridges on the outer curve of the croissant.",
+      "kind": "part",
+      "x": 229,
+      "y": 464,
+      "width": 28,
+      "height": 19
+    },
+    {
+      "id": "cafe-pastry-case-region-muffin",
+      "description": "Rounded baked crown above the dark paper liner.",
+      "kind": "object",
+      "x": 526,
+      "y": 418,
+      "width": 49,
+      "height": 35
+    },
+    {
+      "id": "cafe-pastry-case-region-muffin-liner",
+      "description": "Brown fluted paper wrapped around the lower half of the muffin.",
+      "kind": "part",
+      "x": 527,
+      "y": 486,
+      "width": 47,
+      "height": 33
+    },
+    {
+      "id": "cafe-pastry-case-region-crumb-topping",
+      "description": "Raised golden-brown crumb on the upper right of the muffin crown.",
+      "kind": "part",
+      "x": 594,
+      "y": 425,
+      "width": 13,
+      "height": 11
+    },
+    {
+      "id": "cafe-pastry-case-region-glass",
+      "description": "Transparent green-tinted upright at the left front of the case.",
+      "kind": "part",
+      "x": 46,
+      "y": 286,
+      "width": 7,
+      "height": 48
+    },
+    {
+      "id": "cafe-pastry-case-region-berry-tart",
+      "description": "Golden front of the tart holding the mixed berries.",
+      "kind": "object",
+      "x": 737,
+      "y": 500,
+      "width": 86,
+      "height": 30
+    },
+    {
+      "id": "cafe-pastry-case-region-strawberry-half",
+      "description": "Light red cut face of the halved strawberry.",
+      "kind": "part",
+      "x": 734,
+      "y": 437,
+      "width": 27,
+      "height": 32
+    },
+    {
+      "id": "cafe-pastry-case-region-blueberry",
+      "description": "Blue-black round berry immediately to the right of the strawberry.",
+      "kind": "object",
+      "x": 791,
+      "y": 433,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "cafe-pastry-case-region-berry",
+      "description": "Smooth red berry on the far right edge of the tart.",
+      "kind": "object",
+      "x": 842,
+      "y": 458,
+      "width": 12,
+      "height": 15
+    },
+    {
+      "id": "cafe-pastry-case-region-strawberry-calyx",
+      "description": "Green leafy cap attached to the top of the halved strawberry.",
+      "kind": "part",
+      "x": 721,
+      "y": 416,
+      "width": 19,
+      "height": 13
+    },
+    {
+      "id": "cafe-pastry-case-region-fluted-tart-shell",
+      "description": "Vertical ridges on the left wall of the tart shell.",
+      "kind": "part",
+      "x": 698,
+      "y": 495,
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "cafe-pastry-case-region-cake-slice",
+      "description": "Middle of the exposed triangular face of the layer-cake slice.",
+      "kind": "object",
+      "x": 1017,
+      "y": 469,
+      "width": 78,
+      "height": 40
+    },
+    {
+      "id": "cafe-pastry-case-region-frosting",
+      "description": "Ivory top coating near the front edge of the cake slice.",
+      "kind": "part",
+      "x": 1013,
+      "y": 407,
+      "width": 28,
+      "height": 9
+    },
+    {
+      "id": "cafe-pastry-case-region-sponge-layer",
+      "description": "Porous golden sponge in the middle tier, between two pale bands.",
+      "kind": "part",
+      "x": 969,
+      "y": 471,
+      "width": 39,
+      "height": 14
+    },
+    {
+      "id": "cafe-pastry-case-region-filling-layer",
+      "description": "Thin pale filling separating the top and middle sponge layers.",
+      "kind": "part",
+      "x": 1045,
+      "y": 465,
+      "width": 32,
+      "height": 5
+    },
+    {
+      "id": "cafe-pastry-case-region-cake-board",
+      "description": "Thick pale stone-patterned round board beneath the cake slice.",
+      "kind": "object",
+      "x": 1051,
+      "y": 557,
+      "width": 68,
+      "height": 14
+    },
+    {
+      "id": "cafe-pastry-case-region-chopped-topping",
+      "description": "Small pieces decorating the upper right corner of the slice.",
+      "kind": "part",
+      "x": 1100,
+      "y": 391,
+      "width": 18,
+      "height": 12
+    },
+    {
+      "id": "cafe-pastry-case-region-bread-roll",
+      "description": "Body of the round loaf on the far right of the lower shelf.",
+      "kind": "object",
+      "x": 1307,
+      "y": 474,
+      "width": 77,
+      "height": 39
+    },
+    {
+      "id": "cafe-pastry-case-region-bread-scoring",
+      "description": "Pale cut running across the raised squares on the top of the round loaf.",
+      "kind": "part",
+      "x": 1348,
+      "y": 434,
+      "width": 29,
+      "height": 11
+    },
+    {
+      "id": "cafe-pastry-case-region-bread-crust",
+      "description": "Brown outer surface on the lower right side of the roll.",
+      "kind": "part",
+      "x": 1384,
+      "y": 486,
+      "width": 28,
+      "height": 23
+    },
+    {
+      "id": "cafe-pastry-case-region-plate-rim",
+      "description": "Near left ceramic edge of the plate underneath the bread roll.",
+      "kind": "part",
+      "x": 1246,
+      "y": 533,
+      "width": 25,
+      "height": 7
+    },
+    {
+      "id": "cafe-pastry-case-region-serving-tongs",
+      "description": "Slanting stainless-steel arm connecting the bent grip and the gripping tips.",
+      "kind": "object",
+      "x": 220,
+      "y": 748,
+      "width": 39,
+      "height": 9
+    },
+    {
+      "id": "cafe-pastry-case-region-scalloped-tips",
+      "description": "Rounded scallops on the lower of the two wide gripping tips.",
+      "kind": "part",
+      "x": 373,
+      "y": 758,
+      "width": 35,
+      "height": 23
+    },
+    {
+      "id": "cafe-pastry-case-region-spring-bend",
+      "description": "Curved metal bend joining the two arms at the left end of the serving tongs.",
+      "kind": "part",
+      "x": 114,
+      "y": 793,
+      "width": 13,
+      "height": 24
+    },
+    {
+      "id": "cafe-pastry-case-region-cake-server",
+      "description": "Flat triangular metal blade of the cake server.",
+      "kind": "object",
+      "x": 521,
+      "y": 736,
+      "width": 56,
+      "height": 33
+    },
+    {
+      "id": "cafe-pastry-case-region-wooden-handle",
+      "description": "Brown wooden grip attached to the narrow end of the cake-server blade.",
+      "kind": "part",
+      "x": 670,
+      "y": 794,
+      "width": 36,
+      "height": 15
+    },
+    {
+      "id": "cafe-pastry-case-region-handle-rivet",
+      "description": "Small rounded gold-colored fastener near the end of the wooden grip.",
+      "kind": "part",
+      "x": 713,
+      "y": 801,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "cafe-pastry-case-region-napkin",
+      "description": "Top face of the rectangular stack of folded paper napkins.",
+      "kind": "object",
+      "x": 850,
+      "y": 745,
+      "width": 78,
+      "height": 41
+    },
+    {
+      "id": "cafe-pastry-case-region-folded-edge",
+      "description": "Stacked folds along the near edge of the napkins.",
+      "kind": "part",
+      "x": 904,
+      "y": 813,
+      "width": 44,
+      "height": 7
+    },
+    {
+      "id": "cafe-pastry-case-region-countertop",
+      "description": "Exposed speckled stone surface below the napkins.",
+      "kind": "object",
+      "x": 959,
+      "y": 851,
+      "width": 64,
+      "height": 17
+    },
+    {
+      "id": "cafe-pastry-case-region-wood",
+      "description": "Visible horizontal grain on the varnished wooden plinth.",
+      "kind": "part",
+      "x": 531,
+      "y": 640,
+      "width": 89,
+      "height": 31
+    },
+    {
+      "id": "cafe-pastry-case-region-pastry-box",
+      "description": "Large uninterrupted front panel of the open kraft pastry box.",
+      "kind": "object",
+      "x": 1325,
+      "y": 750,
+      "width": 87,
+      "height": 36
+    },
+    {
+      "id": "cafe-pastry-case-region-box-lid",
+      "description": "Broad upright lid above the empty box.",
+      "kind": "part",
+      "x": 1394,
+      "y": 616,
+      "width": 64,
+      "height": 42
+    },
+    {
+      "id": "cafe-pastry-case-region-thumb-notch",
+      "description": "Semicircular cutout in the upper edge of the front panel.",
+      "kind": "part",
+      "x": 1317,
+      "y": 721,
+      "width": 16,
+      "height": 9
+    },
+    {
+      "id": "cafe-pastry-case-region-side-flap",
+      "description": "Narrow folded flap at the right edge of the raised box lid.",
+      "kind": "part",
+      "x": 1494,
+      "y": 634,
+      "width": 10,
+      "height": 29
+    },
+    {
+      "id": "cafe-pastry-case-region-box-corner",
+      "description": "Upright fold where the front and right sides of the box meet.",
+      "kind": "part",
+      "x": 1428,
+      "y": 804,
+      "width": 10,
+      "height": 24
+    },
+    {
+      "id": "cafe-pastry-case-region-paper-baking-cup",
+      "description": "Single empty pleated paper cup on the counter in front of the stack.",
+      "kind": "object",
+      "x": 1130,
+      "y": 778,
+      "width": 37,
+      "height": 22
+    },
+    {
+      "id": "cafe-pastry-case-region-pleated-rim",
+      "description": "Zigzag upper edge on the right of the separate baking cup.",
+      "kind": "part",
+      "x": 1174,
+      "y": 752,
+      "width": 15,
+      "height": 12
+    },
+    {
+      "id": "cafe-pastry-case-region-stack-of-baking-cups",
+      "description": "Nested paper cups behind and to the left of the separate cup.",
+      "kind": "object",
+      "x": 1077,
+      "y": 701,
+      "width": 49,
+      "height": 26
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "cafe-pastry-case-zone-breakfast-pastries",
+      "title": "Breakfast pastries",
+      "translation": "早餐酥点",
+      "description": "From the heart-shaped palmier to the fruit lattice and the iced bun on its white pedestal.",
+      "x": 150,
+      "y": 119,
+      "width": 650,
+      "height": 263,
+      "targetScale": 2.5,
+      "labelIds": [
+        "cafe-pastry-case-palmier",
+        "cafe-pastry-case-pastry-curl",
+        "cafe-pastry-case-danish-pastry",
+        "cafe-pastry-case-pastry-lattice",
+        "cafe-pastry-case-fruit-filling",
+        "cafe-pastry-case-cinnamon-roll",
+        "cafe-pastry-case-icing-drip",
+        "cafe-pastry-case-cake-stand",
+        "cafe-pastry-case-pedestal-foot",
+        "cafe-pastry-case-glass-edge",
+        "cafe-pastry-case-shelf"
+      ]
+    },
+    {
+      "id": "cafe-pastry-case-zone-chocolate-and-macarons",
+      "title": "Chocolate pastries and macarons",
+      "translation": "巧克力糕点与马卡龙",
+      "description": "Examine the glazed eclair, colorful sandwich cookies and square brownies on the raised wire rack.",
+      "x": 768,
+      "y": 119,
+      "width": 799,
+      "height": 234,
+      "targetScale": 2.55,
+      "labelIds": [
+        "cafe-pastry-case-eclair",
+        "cafe-pastry-case-chocolate-glaze",
+        "cafe-pastry-case-parchment-paper",
+        "cafe-pastry-case-macaron",
+        "cafe-pastry-case-macaron-filling",
+        "cafe-pastry-case-dish",
+        "cafe-pastry-case-brownie",
+        "cafe-pastry-case-crackled-crust",
+        "cafe-pastry-case-cooling-rack",
+        "cafe-pastry-case-rack-foot",
+        "cafe-pastry-case-glass-corner"
+      ]
+    },
+    {
+      "id": "cafe-pastry-case-zone-croissant-and-muffin",
+      "title": "Croissant and muffin",
+      "translation": "牛角面包与玛芬蛋糕",
+      "description": "The left half of the lower shelf shows the croissant's flaky ridges and a muffin in its pleated liner.",
+      "x": 29,
+      "y": 288,
+      "width": 625,
+      "height": 273,
+      "targetScale": 2.65,
+      "labelIds": [
+        "cafe-pastry-case-croissant",
+        "cafe-pastry-case-croissant-tip",
+        "cafe-pastry-case-flaky-layers",
+        "cafe-pastry-case-muffin",
+        "cafe-pastry-case-muffin-liner",
+        "cafe-pastry-case-crumb-topping",
+        "cafe-pastry-case-glass"
+      ]
+    },
+    {
+      "id": "cafe-pastry-case-zone-fruit-and-layer-cake",
+      "title": "Fruit tart and layer cake",
+      "translation": "水果挞与夹层蛋糕",
+      "description": "Explore the berries and fluted tart shell, then the frosting, sponge and filling of the neighboring cake slice.",
+      "x": 660,
+      "y": 373,
+      "width": 550,
+      "height": 211,
+      "targetScale": 2.7,
+      "labelIds": [
+        "cafe-pastry-case-berry-tart",
+        "cafe-pastry-case-strawberry-half",
+        "cafe-pastry-case-blueberry",
+        "cafe-pastry-case-berry",
+        "cafe-pastry-case-strawberry-calyx",
+        "cafe-pastry-case-fluted-tart-shell",
+        "cafe-pastry-case-cake-slice",
+        "cafe-pastry-case-frosting",
+        "cafe-pastry-case-sponge-layer",
+        "cafe-pastry-case-filling-layer",
+        "cafe-pastry-case-cake-board",
+        "cafe-pastry-case-chopped-topping"
+      ]
+    },
+    {
+      "id": "cafe-pastry-case-zone-bread-plate",
+      "title": "Bread plate",
+      "translation": "面包碟",
+      "description": "Look closely at the criss-cross cuts in the domed bread roll and follow the rim of its shallow plate.",
+      "x": 1197,
+      "y": 393,
+      "width": 285,
+      "height": 175,
+      "targetScale": 2.8,
+      "labelIds": [
+        "cafe-pastry-case-bread-roll",
+        "cafe-pastry-case-bread-scoring",
+        "cafe-pastry-case-bread-crust",
+        "cafe-pastry-case-plate-rim"
+      ]
+    },
+    {
+      "id": "cafe-pastry-case-zone-serving-tools",
+      "title": "Serving tools",
+      "translation": "取餐用具",
+      "description": "Metal tongs, a triangular cake server and folded paper napkins lie across the stone counter.",
+      "x": 83,
+      "y": 632,
+      "width": 948,
+      "height": 248,
+      "targetScale": 2.55,
+      "labelIds": [
+        "cafe-pastry-case-serving-tongs",
+        "cafe-pastry-case-scalloped-tips",
+        "cafe-pastry-case-spring-bend",
+        "cafe-pastry-case-cake-server",
+        "cafe-pastry-case-wooden-handle",
+        "cafe-pastry-case-handle-rivet",
+        "cafe-pastry-case-napkin",
+        "cafe-pastry-case-folded-edge",
+        "cafe-pastry-case-countertop",
+        "cafe-pastry-case-wood"
+      ]
+    },
+    {
+      "id": "cafe-pastry-case-zone-takeaway-packaging",
+      "title": "Takeaway packaging",
+      "translation": "外带包装",
+      "description": "An open kraft pastry box and two groups of pleated paper baking cups sit at the right of the counter.",
+      "x": 1030,
+      "y": 535,
+      "width": 510,
+      "height": 312,
+      "targetScale": 2.6,
+      "labelIds": [
+        "cafe-pastry-case-pastry-box",
+        "cafe-pastry-case-box-lid",
+        "cafe-pastry-case-thumb-notch",
+        "cafe-pastry-case-side-flap",
+        "cafe-pastry-case-box-corner",
+        "cafe-pastry-case-paper-baking-cup",
+        "cafe-pastry-case-pleated-rim",
+        "cafe-pastry-case-stack-of-baking-cups"
+      ]
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "cafe-pastry-case-allergen-information",
+      "word": "allergen information",
+      "translation": "过敏原信息"
+    },
+    {
+      "id": "cafe-pastry-case-ingredient-list",
+      "word": "ingredient list",
+      "translation": "配料表"
+    },
+    {
+      "id": "cafe-pastry-case-food-allergy",
+      "word": "food allergy",
+      "translation": "食物过敏"
+    },
+    {
+      "id": "cafe-pastry-case-nut-allergy",
+      "word": "nut allergy",
+      "translation": "坚果过敏"
+    },
+    {
+      "id": "cafe-pastry-case-gluten-free-option",
+      "word": "gluten-free option",
+      "translation": "无麸质选项"
+    },
+    {
+      "id": "cafe-pastry-case-dairy-free-option",
+      "word": "dairy-free option",
+      "translation": "无乳制品选项"
+    },
+    {
+      "id": "cafe-pastry-case-cross-contact",
+      "word": "cross-contact",
+      "translation": "过敏原交叉接触"
+    },
+    {
+      "id": "cafe-pastry-case-serving-size",
+      "word": "serving size",
+      "translation": "每份食用量"
+    },
+    {
+      "id": "cafe-pastry-case-sold-out",
+      "word": "sold out",
+      "translation": "已售罄"
+    },
+    {
+      "id": "cafe-pastry-case-takeaway-order",
+      "word": "takeaway order",
+      "translation": "外带订单"
+    },
+    {
+      "id": "cafe-pastry-case-preorder",
+      "word": "preorder",
+      "translation": "预订"
+    },
+    {
+      "id": "cafe-pastry-case-freshly-baked",
+      "word": "freshly baked",
+      "translation": "新鲜出炉"
+    },
+    {
+      "id": "cafe-pastry-case-shelf-life",
+      "word": "shelf life",
+      "translation": "保质期"
+    },
+    {
+      "id": "cafe-pastry-case-best-before-date",
+      "word": "best-before date",
+      "translation": "最佳食用日期"
+    },
+    {
+      "id": "cafe-pastry-case-reheating-instructions",
+      "word": "reheating instructions",
+      "translation": "复热说明"
+    },
+    {
+      "id": "cafe-pastry-case-a-dozen",
+      "word": "a dozen",
+      "translation": "一打"
+    },
+    {
+      "id": "cafe-pastry-case-half-a-dozen",
+      "word": "half a dozen",
+      "translation": "半打"
+    },
+    {
+      "id": "cafe-pastry-case-custom-order",
+      "word": "custom order",
+      "translation": "定制订单"
+    },
+    {
+      "id": "cafe-pastry-case-by-the-slice",
+      "word": "by the slice",
+      "translation": "按片出售"
+    },
+    {
+      "id": "cafe-pastry-case-assorted-pastries",
+      "word": "assorted pastries",
+      "translation": "什锦糕点"
+    },
+    {
+      "id": "cafe-pastry-case-sugar",
+      "word": "sugar",
+      "translation": "糖",
+      "lexemeId": "en-cc767fb1c6efc232"
+    },
+    {
+      "id": "cafe-pastry-case-flour",
+      "word": "flour",
+      "translation": "面粉",
+      "lexemeId": "en-f55f97cfa0dd5f18"
+    },
+    {
+      "id": "cafe-pastry-case-butter",
+      "word": "butter",
+      "translation": "黄油",
+      "lexemeId": "en-c9b82b90ae572c84"
+    },
+    {
+      "id": "cafe-pastry-case-dough",
+      "word": "dough",
+      "translation": "面团",
+      "lexemeId": "en-cb9db87912c07db9"
+    },
+    {
+      "id": "cafe-pastry-case-baking",
+      "word": "baking",
+      "translation": "烘焙",
+      "lexemeId": "en-56bbbb0a1a7c2cf2"
+    },
+    {
+      "id": "cafe-pastry-case-serving",
+      "word": "serving",
+      "translation": "一份食物",
+      "lexemeId": "en-4dc69fae4535aa42"
+    },
+    {
+      "id": "cafe-pastry-case-dessert",
+      "word": "dessert",
+      "translation": "餐后甜点",
+      "lexemeId": "en-6084392347f92be9"
+    },
+    {
+      "id": "cafe-pastry-case-lamination",
+      "word": "lamination",
+      "translation": "起酥叠层"
+    },
+    {
+      "id": "cafe-pastry-case-proofing",
+      "word": "proofing",
+      "translation": "面团醒发"
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "cafe-pastry-case-cinnamon-roll"
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/cafe-pastry-case-v1.jpg",
+    "reviewedAssetSha256": "0baf4b94be40ccaa57fefba028c0ce26b1c9fb2e63a66f99a1b26429d40f438b",
+    "rationale": "The bun is anchored in its visible spiral, the halved strawberry on its cut face and the tongs on the upper metal arm. The berries, chopped cake decoration and muffin crumbs are described only as specifically as their visible features allow. Allergen information, individual ingredients and preparation methods are kept in the index.",
+    "previousLabelCount": 66,
+    "retainedLabelCount": 63,
+    "removedLabelCount": 3,
+    "removedExamples": [
+      "raspberry",
+      "pistachio",
+      "oat flakes"
+    ]
+  },
+  "portals": []
+}

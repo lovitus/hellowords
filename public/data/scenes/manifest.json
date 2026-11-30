@@ -333,6 +333,11 @@
       "parentId": "city-street"
     },
     {
+      "id": "cafe-pastry-case",
+      "title": "Cafe pastry case",
+      "parentId": "city-cafe"
+    },
+    {
       "id": "transit-hub",
       "title": "Transit hub",
       "parentId": "city-street"

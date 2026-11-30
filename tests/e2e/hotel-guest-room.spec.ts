@@ -30,7 +30,7 @@ test("explore the hotel guest room and bathroom and return to the photographed r
   await readIndex("bathroom-service", "housekeeping", "客房清洁服务");
   await zoomBack(page, isMobile, bath.id, room.id, room.photo);
   await read("returned-bed-runner", runner);
-  await activate(viewer.getByRole("button", { name: "← 返回上一层", exact: true }));
+  await activate(page.getByRole("button", { name: "← 返回上一层", exact: true }));
   await expect(page.getByTestId("world-app")).toHaveAttribute("data-scene-id", lobby.id);
   await expect(page.getByTestId("world-app")).toHaveAttribute("data-transition-state", "idle");
   await expect(viewer.locator("img.scene-art")).toHaveAttribute("src", lobby.photo);

@@ -366,6 +366,24 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["Yes. Tap your card here and take your receipt.", "可以，在这里感应卡片，然后拿好收据。"],
     ] },
   ],
+  "cafe-pastry-case": [
+    { title: "隔着玻璃点糕点", roles: ["顾客", "店员"], lines: [
+      ["Could I have one of those croissants, please?", "请给我拿一个那种可颂。"],
+      ["The one on the bottom shelf?", "是下层架子上的那个吗？"],
+      ["Yes, that one. And what's next to the muffin?", "对，就是那个。麦芬旁边的是什么？"],
+      ["That's a berry tart. Would you like one?", "那是莓果挞。您想来一个吗？"],
+      ["Just the croissant today, thanks.", "今天只要可颂，谢谢。"],
+      ["Of course. I'll put it on a plate for you.", "好的，我给您装在盘子里。"],
+    ] },
+    { title: "分开打包", roles: ["顾客", "店员"], lines: [
+      ["I'd like a slice of cake and a brownie to go.", "我想打包一块切片蛋糕和一块布朗尼。"],
+      ["Would you like them in the same box?", "需要装在同一个盒子里吗？"],
+      ["Could you pack them separately? The cake is a gift.", "能分开装吗？蛋糕是送人的。"],
+      ["Sure. I'll put the cake in a box and the brownie in a bag.", "可以。蛋糕装盒，布朗尼装袋。"],
+      ["Could I have a fork with the cake?", "蛋糕可以配一把叉子吗？"],
+      ["Here you go. Keep the box flat on the way home.", "给您。回家路上请把盒子拿平。"],
+    ] },
+  ],
   airport: [
     { title: "办理值机", roles: ["旅客", "值机员"], lines: [
       ["I'd like to check in for my flight to London.", "我想办理飞往伦敦的航班值机。"],
