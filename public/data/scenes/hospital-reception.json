@@ -1648,6 +1648,15 @@
       "y": 325,
       "width": 22,
       "height": 12
+    },
+    {
+      "id": "receipt-printer-front",
+      "description": "Upper front panel of the black receipt printer between the ticket dispenser and the card reader.",
+      "kind": "part",
+      "x": 842,
+      "y": 476,
+      "width": 36,
+      "height": 22
     }
   ],
   "detailZones": [
@@ -1903,6 +1912,23 @@
       "portraitMarker": {
         "x": 927,
         "y": 331,
+        "scaleToObject": true
+      },
+      "enterScale": 3.4
+    },
+    {
+      "id": "enter-outpatient-registration",
+      "label": "Visit outpatient registration and billing",
+      "translation": "进入门诊挂号与缴费台",
+      "childSceneId": "outpatient-registration",
+      "sourceVisualRegion": "receipt-printer-front",
+      "x": 842,
+      "y": 476,
+      "width": 36,
+      "height": 22,
+      "portraitMarker": {
+        "x": 860,
+        "y": 487,
         "scaleToObject": true
       },
       "enterScale": 3.4

@@ -108,6 +108,11 @@
       "parentId": "hospital"
     },
     {
+      "id": "outpatient-registration",
+      "title": "Outpatient registration and billing",
+      "parentId": "hospital-reception"
+    },
+    {
       "id": "hemodialysis-unit",
       "title": "Hemodialysis unit",
       "parentId": "hospital-reception"

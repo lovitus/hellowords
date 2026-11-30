@@ -3241,12 +3241,12 @@ export function SceneViewport({
   // focusable DOM mirror buttons, whose own click handlers stay in place.
   const activateCanvasLabel = (event: React.PointerEvent<HTMLDivElement>) => {
     const state = labelPaintStateRef.current;
-    if (!state) return false;
+    if (!state) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const hit = hitPaintedLabel(
       state.labels, event.clientX - bounds.left, event.clientY - bounds.top, event.pointerType, state.placementLabelId,
     );
-    if (!hit) return false;
+    if (!hit) return;
     if (atlasOverviewMode) cancelAtlasHover();
     else {
       stationaryWordViewRef.current = stationaryLabelView(state, hit.id);
@@ -3255,7 +3255,6 @@ export function SceneViewport({
     requestCameraFrame();
     reportClickedLabel(hit.label);
     onSelectWord(hit.label);
-    return true;
   };
 
   const updateAtlasCategoryHover = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -3376,12 +3375,13 @@ export function SceneViewport({
     const control = (event.target as Element).closest<HTMLElement>("button, a, input, textarea, select");
     if (control?.matches(".scene-hotspot")) {
       suppressPortalClickRef.current = !isTap;
-      // Touch target adjustment can send a tap on a painted dot to a nearby
-      // button. Use the actual pointer position while it is still available.
+      // Touch target adjustment can send a tap on the surrounding photo to
+      // this button. Only a touch inside the visible marker should enter it.
       if (isTap && event.pointerType === "touch" && control.closest('[data-sized-marker="true"]')) {
         const { left, top, right, bottom } = control.getBoundingClientRect();
         if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-          suppressPortalClickRef.current = activateCanvasLabel(event);
+          suppressPortalClickRef.current = true;
+          activateCanvasLabel(event);
         }
       }
     } else if (isTap && !control) {
