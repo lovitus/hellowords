@@ -1,0 +1,7 @@
+{
+  "file": "continuous-semantic-zoom.spec.ts",
+  "title": "the apartment soap bottle can still be read at the smallest overview before exiting",
+  "scene": "apartment",
+  "wordId": "soap-bottle",
+  "mobileSkip": "Reproduces a desktop wheel gesture on the four-room overview."
+}

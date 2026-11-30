@@ -1,4 +1,4 @@
-name: Verify the middle of a zoom return and full frozen-product acceptance
+name: Verify the apartment soap bottle at minimum zoom and full frozen-product acceptance
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: cae41ab3a9b82fc8bd34e6063b1abcbdb85b0e01
+  BASELINE: e271ccaf34d41b38b016aeb8675d7750772ddfb0
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   build:
@@ -77,24 +77,25 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46386103120"
-          artifact-ids: "15359409712"
+          run-id: "46392609847"
+          artifact-ids: "15365022175"
           path: product
           merge-multiple: true
       - &browser
         name: Install the locked Chromium
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Reproduce the wheel-return mismatch on the archived product
+      - name: Require the exact missing soap bottle on the archived product
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$BASELINE" 6cdda55b28efa58fa6efb796ca7a6922997618e422510ed88d950bd5b52d8b12
-          expected=$(jq -e 'length | select(.>0)' ../.github/return-window.json)
-          titles=$(python -c 'import json,re; print("|".join(re.escape(e["title"])+"$" for e in json.load(open("../.github/return-window.json"))))')
+          python ../.github/check-product-inventory.py "$BASELINE" c75c2f461a5b6cab01ced26a6814563e45360e2f46aee35a220fb5983dd7f8c0
+          contract=../.github/soap-overview.json
+          title=$(jq -er .title "$contract")
+          file=$(jq -er .file "$contract")
           code=0
-          ./node_modules/.bin/playwright test tests/e2e/label-zoom-retention.spec.ts --grep="$titles" \
+          ./node_modules/.bin/playwright test "tests/e2e/$file" --grep="$title$" \
             --project=chromium --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
-          jq -e --argjson n "$expected" '.status=="failed" and .globalErrors==0 and (.cases|length)==$n and ([.cases[].title]|unique|length)==$n and all(.cases[]; .target and .device=="chromium" and .returnWindowFailed)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e --slurpfile spec "$contract" '.status=="failed" and .globalErrors==0 and (.cases|length)==1 and .planned==[.cases[0].id] and (.cases[0] | .target and .file==$spec[0].file and .title==$spec[0].title and .scene==$spec[0].scene and .wordId==$spec[0].wordId and .device=="chromium" and .status=="failed" and .retry==0 and .soapMissingAtClick and .otherErrorCount==0)' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 1
       - *seal
       - *upload
@@ -165,6 +166,7 @@ jobs:
             --project="$DEVICE" --shard="$SHARD/4" --workers=1 --retries=0 \
             --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/after.log" 2>&1 || code=$?
           jq -e '.status=="passed" and .globalErrors==0 and (.cases|length)>0 and (.planned|sort)==([.cases[].id]|sort) and all(.cases[]; .retry==0 and (.status=="passed" or .status=="skipped"))' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e --arg device "$DEVICE" --slurpfile spec ../.github/soap-overview.json 'all(.cases[] | select(.file==$spec[0].file and .title==$spec[0].title); .target and .scene==$spec[0].scene and .wordId==$spec[0].wordId and .otherErrorCount==0 and .device==$device and (if $device=="chromium" then .status=="passed" else .status=="skipped" and .soapWheelOnlySkip end))' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 0
       - *seal
       - *upload
