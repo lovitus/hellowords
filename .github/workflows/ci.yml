@@ -1,4 +1,4 @@
-name: Verify the hotel guest room and bathroom
+name: Verify the city cafe and pastry case
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: f1a19ff78c1e5bf00df7e96577c3d470941e3afe
+  BASELINE: 59b03791d70c2617e07d0586d2c7a7621b89369d
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   build:
@@ -54,11 +54,16 @@ jobs:
             tar --null -czf stream.tgz -T -
           openssl cms -encrypt -binary -aes-256-cbc -outform DER -in stream.tgz \
             -out evidence/commands.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
+          if test -d photo-readings; then
+            tar -czf readings.tgz photo-readings
+            openssl cms -encrypt -binary -aes-256-cbc -outform DER -in readings.tgz \
+              -out evidence/readings.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
+          fi
       - &evidence
         uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: hotel-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
+          name: cafe-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
           path: ${{ runner.temp }}/evidence
           if-no-files-found: error
           retention-days: 7
@@ -94,7 +99,12 @@ jobs:
           path: product
       - name: Verify the built server response
         working-directory: product
-        run: npm run test:ssr > "$RUNNER_TEMP/ssr.log" 2>&1
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          result=0
+          npm run test:ssr > "$RUNNER_TEMP/ssr.log" 2>&1 || result=$?
+          jq -n --argjson code "$result" '{exit: $code}' > "$RUNNER_TEMP/evidence/ssr.json"
+          exit "$result"
       - *seal
       - *evidence
   before:
@@ -106,25 +116,25 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46350392661"
-          artifact-ids: "15346650084"
+          run-id: "46354211519"
+          artifact-ids: "15347552576"
           path: product
           merge-multiple: true
       - &browser
         name: Install the locked Chromium
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Touch the photographed bed runner on the archived product
+      - name: Touch the display cabinet on the archived product
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$BASELINE" b1b29b2fc87d34dc88fa10d75b58ae4d9a6ea20fac5bc4b0f9a1141a7ffd2635
+          python ../.github/check-product-inventory.py "$BASELINE" e0c1984de59c1800be7cb0df62db63778eed97497e420ce5f6d89e729cb882c2
           mkdir -p "$RUNNER_TEMP/evidence"
           set +e
-          PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/old.json" ./node_modules/.bin/playwright test tests/e2e/hotel-guest-room.spec.ts \
-            --project=chromium --project=mobile-chromium --workers=1 --retries=0 --reporter=json > "$RUNNER_TEMP/before.log" 2>&1
+          ./node_modules/.bin/playwright test tests/e2e/cafe-pastry-case.spec.ts \
+            --project=chromium --project=mobile-chromium --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/before.log" 2>&1
           result=$?
           set -e
-          python ../.github/hotel-report.py before "$RUNNER_TEMP/old.json"
+          jq -e '(.cases|length)==2 and ([.cases[]|select(.oldCaseObserved)|.device]|sort)==["chromium","mobile-chromium"]' "$RUNNER_TEMP/evidence/browser.json"
           test "$result" = 1
       - *seal
       - *evidence
@@ -151,13 +161,8 @@ jobs:
           SHARD: ${{ matrix.shard }}
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
-          set +e
-          PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/new.json" ./node_modules/.bin/playwright test tests/e2e \
-            --project="$PROJECT" --shard="$SHARD/4" --workers=1 --retries=0 --reporter=json > "$RUNNER_TEMP/journeys.log" 2>&1
-          result=$?
-          set -e
-          python ../.github/hotel-report.py journeys "$RUNNER_TEMP/new.json"
-          exit "$result"
+          ./node_modules/.bin/playwright test tests/e2e \
+            --project="$PROJECT" --shard="$SHARD/4" --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/journeys.log" 2>&1
       - *seal
       - *evidence
   performance:
@@ -195,23 +200,24 @@ jobs:
           test "$navigation" = 0 && test "$lexical" = 0 && test -f artifacts/perf/summary.json && test -f artifacts/perf/semantic-summary.json
       - *seal
       - *evidence
-  hotel:
+  cafe:
     needs: [journeys, before]
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/download-artifact@v5
         with:
-          pattern: hotel-journeys-*
+          pattern: cafe-journeys-*
           path: results
-      - name: Require the hotel guest room and bathroom journey on both devices
+      - name: Require the cafe and previous hotel returns on both devices
         run: |
           python - <<'PY'
           from pathlib import Path
           import json
           shards = list(Path("results").glob("*/browser.json"))
-          cases = [case for shard in shards for case in json.loads(shard.read_bytes())["cases"] if case.get("hotel")]
-          assert len(shards) == 8 and len(cases) == 2
-          assert {case["device"] for case in cases if case["status"] == "passed" and case["complete"]} == {"chromium", "mobile-chromium"}
+          assert len(shards) == 8
+          for story in ["hotel-guest-room", "cafe-pastry-case"]:
+              cases = [case for shard in shards for case in json.loads(shard.read_bytes())["cases"] if case["story"] == story]
+              assert len(cases) == 2
+              assert {case["device"] for case in cases if case["status"] == "passed" and case["complete"]} == {"chromium", "mobile-chromium"}
           PY
