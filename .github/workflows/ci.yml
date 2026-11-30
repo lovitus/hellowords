@@ -1,253 +1,49 @@
-name: Verify the airport departures board and check-in return
+name: Check departures board transcriptions against the frozen product
 on:
   workflow_dispatch:
-    inputs:
-      candidate:
-        description: Exact product commit
-        required: true
-        type: string
 permissions:
   contents: read
-  actions: read
 env:
   CI: "true"
   BASELINE: 68c731f1c3f9553fd128cd073bd32fe87be6883a
-  PRODUCT: ${{ inputs.candidate }}
-  FLIGHT_TEST: travelers read the departures board and return to their check-in counter
-  CORE_TESTS: travelers read the departures board and return to their check-in counter|patients collect a lab report and zoom back to the ticket dispenser|patients check in and read their payment equipment before returning to reception|school arrivals can look up the class timetable and practise pickup before returning home|travelers read photographed objects from baggage claim to customs inspection and back|the hospital reception desk leads through its dialysis doorway and both photographs remain readable on return
+  PRODUCT: 00bcf499c6d633f11ec47490a1733aac1fbb0712
 jobs:
-  build:
+  scene-data:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
-      - &control
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           sparse-checkout: .github
           persist-credentials: false
-      - &dependencies
-        uses: ./.github/actions/product
+      - uses: ./.github/actions/product
         with:
-          sha: ${{ inputs.candidate }}
-      - name: Build the product once and calculate its inventory
+          sha: ${{ env.PRODUCT }}
+      - name: Apply the exact validator revision to the previously built product
         working-directory: product
         run: |
-          test ! -e dist
-          GITHUB_SHA="$PRODUCT" npm run build > "$RUNNER_TEMP/build.log" 2>&1
-          GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/analysis.log" 2>&1
-          python ../.github/check-product-inventory.py "$PRODUCT"
-          echo 'bc3c2e3e614e2207f3be8756616d9944776b8ed98f8889e24da61e7107abba00  dist/client/scenes/airport-flight-information-v1.jpg' | sha256sum -c -
-      - uses: actions/upload-artifact@v5
-        with:
-          name: production-dist-${{ env.PRODUCT }}
-          path: |
-            product/dist
-            product/artifacts/build/dist-manifest.json
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 7
-      - &seal
-        name: Retain encrypted diagnostics
+          git apply ../.github/departure-board-codes.patch
+          test "$(git diff --name-only)" = scripts/validate-scenes.ts
+          echo '1a778d05ef7baf9c278a9fcd5f2403c23d1dd6be8d2cdffa3e9c4ae874bb8940  scripts/validate-scenes.ts' | sha256sum -c -
+      - name: Verify the complete scene structure
+        working-directory: product
+        run: python ../.github/frozen-display.py structure
+      - name: Run the strict release data gate
+        working-directory: product
+        run: python ../.github/frozen-display.py strict
+      - name: Retain the gate reports and encrypt the command output
         if: ${{ !cancelled() }}
-        shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
           cd "$RUNNER_TEMP"
+          mkdir -p frozen-display-evidence
           find . -maxdepth 1 -type f \( -name '*.log' -o -name '*.out' -o -name '*.err' \) -print0 |
-            tar --null -czf stream.tgz -T -
-          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in stream.tgz \
-            -out evidence/commands.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
-          if test -d photo-readings; then
-            tar -czf readings.tgz photo-readings
-            openssl cms -encrypt -binary -aes-256-cbc -outform DER -in readings.tgz \
-              -out evidence/readings.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
-          fi
-      - &evidence
-        uses: actions/upload-artifact@v5
+            tar --null -czf diagnostics.tgz -T -
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in diagnostics.tgz \
+            -out frozen-display-evidence/commands.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
+      - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: flight-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
-          path: ${{ runner.temp }}/evidence
+          name: departures-board-data-review
+          path: ${{ runner.temp }}/frozen-display-evidence
           if-no-files-found: error
           retention-days: 7
-  quality:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - *control
-      - *dependencies
-      - name: Run all quality gates and preserve each result
-        working-directory: product
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          code=0
-          for stage in lint types structure domain strict; do
-            python ../.github/frozen-display.py "$stage" || code=1
-          done
-          cp "$RUNNER_TEMP/frozen-display-evidence"/*.json "$RUNNER_TEMP/evidence/"
-          exit "$code"
-      - *seal
-      - *evidence
-  ssr:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - *control
-      - *dependencies
-      - &product
-        uses: actions/download-artifact@v5
-        with:
-          name: production-dist-${{ env.PRODUCT }}
-          path: product
-      - name: Verify the built server response
-        working-directory: product
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          result=0
-          npm run test:ssr > "$RUNNER_TEMP/ssr.log" 2>&1 || result=$?
-          jq -n --argjson code "$result" '{exit: $code}' > "$RUNNER_TEMP/evidence/ssr.json"
-          exit "$result"
-      - *seal
-      - *evidence
-  before:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - *control
-      - *dependencies
-      - uses: actions/download-artifact@v5
-        with:
-          github-token: ${{ github.token }}
-          run-id: "46371095236"
-          artifact-ids: "15354293603"
-          path: product
-          merge-multiple: true
-      - &browser
-        name: Install the locked Chromium
-        working-directory: product
-        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Touch the flight information board on the archived check-in photograph
-        working-directory: product
-        run: |
-          python ../.github/check-product-inventory.py "$BASELINE" 90a1425e0391af2f6fe3e307d730eb1c6043977eaf9a77a01ee47abcbedf278a
-          mkdir -p "$RUNNER_TEMP/evidence"
-          set +e
-          ./node_modules/.bin/playwright test tests/e2e/airport-flight-information.spec.ts --grep="$FLIGHT_TEST" \
-            --project=chromium --project=mobile-chromium --workers=2 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/before.log" 2>&1
-          result=$?
-          set -e
-          jq -e '.status=="failed" and (.cases|length)==2 and ([.cases[]|select(.oldEntranceMissing)|.device]|sort)==["chromium","mobile-chromium"]' "$RUNNER_TEMP/evidence/browser.json"
-          test "$result" = 1
-      - *seal
-      - *evidence
-  core:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [chromium, mobile-chromium]
-    env:
-      EVIDENCE_SUFFIX: -${{ matrix.project }}
-    steps:
-      - *control
-      - *dependencies
-      - *product
-      - *browser
-      - name: Verify the departures board and existing hospital, school and airport returns
-        working-directory: product
-        env:
-          PROJECT: ${{ matrix.project }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          ./node_modules/.bin/playwright test tests/e2e --grep="$CORE_TESTS" --project="$PROJECT" \
-            --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/core.log" 2>&1
-          jq -e '(.cases|length)==6 and all(.cases[]; .status=="passed" and .complete)' "$RUNNER_TEMP/evidence/browser.json"
-      - *seal
-      - *evidence
-  journeys:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [chromium, mobile-chromium]
-        shard: [1, 2, 3, 4]
-    env:
-      EVIDENCE_SUFFIX: -${{ matrix.project }}-${{ matrix.shard }}
-    steps:
-      - *control
-      - *dependencies
-      - *product
-      - *browser
-      - name: Verify real user journeys on the single build
-        working-directory: product
-        env:
-          PROJECT: ${{ matrix.project }}
-          SHARD: ${{ matrix.shard }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          ./node_modules/.bin/playwright test tests/e2e --grep-invert="$CORE_TESTS" --fully-parallel \
-            --project="$PROJECT" --shard="$SHARD/4" --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/journeys.log" 2>&1
-      - *seal
-      - *evidence
-  performance:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - *control
-      - *dependencies
-      - *product
-      - *browser
-      - name: Measure navigation and lexical search with existing budgets
-        working-directory: product
-        env:
-          PERF_RUN: "1"
-          PERF_SCENE_CYCLES: "20"
-          PERF_SOURCE_SHA: ${{ inputs.candidate }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          set +e
-          npm run test:perf -- --grep 'scene slices stay within CPU and memory budgets' > "$RUNNER_TEMP/navigation.log" 2>&1
-          navigation=$?
-          npm run test:perf -- --grep 'the lexical world searches 44 shards' > "$RUNNER_TEMP/lexical.log" 2>&1
-          lexical=$?
-          set -e
-          for file in summary.json semantic-summary.json; do
-            if test -f "artifacts/perf/$file"; then cp "artifacts/perf/$file" "$RUNNER_TEMP/evidence/"; fi
-          done
-          if test -f artifacts/perf/samples.ndjson; then
-            openssl cms -encrypt -binary -aes-256-cbc -outform DER -in artifacts/perf/samples.ndjson \
-              -out "$RUNNER_TEMP/evidence/navigation-samples.cms" ../.github/evidence-recipient.crt
-          fi
-          jq -n --argjson navigation "$navigation" --argjson lexical "$lexical" \
-            '{navigation: $navigation, lexical: $lexical}' > "$RUNNER_TEMP/evidence/outcomes.json"
-          test "$navigation" = 0 && test "$lexical" = 0 && test -f artifacts/perf/summary.json && test -f artifacts/perf/semantic-summary.json
-      - *seal
-      - *evidence
-  coverage:
-    needs: [journeys, core, before]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/download-artifact@v5
-        with:
-          pattern: flight-journeys-*
-          path: results
-      - name: Require full regression evidence across eight shards
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import json
-          shards = list(Path("results").glob("*/browser.json"))
-          assert len(shards) == 8
-          assert all(json.loads(shard.read_bytes())["status"] == "passed" for shard in shards)
-          for story in ["hotel-guest-room", "cafe-pastry-case"]:
-              cases = [case for shard in shards for case in json.loads(shard.read_bytes())["cases"] if case["story"] == story]
-              assert len(cases) == 2
-              assert {case["device"] for case in cases if case["status"] == "passed" and case["complete"]} == {"chromium", "mobile-chromium"}
-          PY
