@@ -1,4 +1,4 @@
-import type { Label } from "../domain";
+import type { Label, Scene, SceneLabelCamera } from "../domain";
 import type { LabelSemanticStyle } from "../domain/labelSemanticStyle";
 import { scenePlacementSize } from "../domain/labelPlacement";
 
@@ -84,18 +84,24 @@ function labelCornerRadius(height: number): number {
   return height > SINGLE_LINE_COMPACT_HEIGHT ? TEXT_INSET : height / 2;
 }
 
+function pillSpriteOrigin(center: number, size: number, dpr: number): number {
+  return Math.round((center - size / 2 - SPRITE_PAD) * dpr) / dpr;
+}
+
 export function hitPaintedLabel(
   labels: readonly PaintedLabel[],
   x: number,
   y: number,
   pointerType = "mouse",
   preferredAnchorId?: string | null,
+  includePadding = true,
 ): PaintedLabel | null {
   let nearest: PaintedLabel | null = null;
   let nearestDistance = Infinity;
   let nearestAnchor: PaintedLabel | null = null;
   let anchorDistanceSquared = Infinity;
   const anchorHitRadius = pointerType === "touch" ? MIN_TOUCH_TARGET / 2 : ANCHOR_OUTER_RADIUS + HIT_PADDING;
+  const dpr = Math.max(1, globalThis.devicePixelRatio || 1);
   for (let index = labels.length - 1; index >= 0; index -= 1) {
     const item = labels[index];
     if (!item.interactive || item.opacity < 0.52) continue;
@@ -104,10 +110,13 @@ export function hitPaintedLabel(
     const halfHeight = item.height / 2;
     const dx = Math.max(0, offsetX - item.width / 2);
     const dy = Math.max(0, offsetY - halfHeight);
-    if (dx === 0 && dy === 0) {
+    // The sprite snaps to a device pixel and its border straddles the fill.
+    if (dx <= 1 && dy <= 1) {
       const radius = labelCornerRadius(item.height);
-      const capX = Math.max(0, offsetX - (item.width / 2 - radius));
-      const capY = Math.max(0, offsetY - (halfHeight - radius));
+      const left = pillSpriteOrigin(item.centerX, item.width, dpr) + SPRITE_PAD;
+      const top = pillSpriteOrigin(item.centerY, item.height, dpr) + SPRITE_PAD;
+      const capX = Math.max(0, left + radius - x, x - (left + item.width - radius));
+      const capY = Math.max(0, top + radius - y, y - (top + item.height - radius));
       if (capX * capX + capY * capY <= (radius + 0.5) ** 2) return item;
     }
     const anchorDx = x - item.anchorX;
@@ -133,7 +142,28 @@ export function hitPaintedLabel(
   // A visible dot wins over invisible padding. A visible pill, painted above
   // the dots, already won inside the loop. Keep the existing pill touch area.
   if (anchorDistanceSquared <= ANCHOR_OUTER_RADIUS * ANCHOR_OUTER_RADIUS) return nearestAnchor;
-  return nearest ?? nearestAnchor;
+  return includePadding ? nearest ?? nearestAnchor : null;
+}
+
+export function uniqueUnpaintedPhotoAnchor(
+  scene: Scene, camera: SceneLabelCamera, viewport: LabelPaintState, x: number, y: number,
+): Label | null {
+  const scale = camera.fit * camera.scale;
+  const left = Math.max(0, camera.x), right = Math.min(viewport.width, camera.x + scene.width * scale);
+  const top = Math.max(0, camera.y), bottom = Math.min(viewport.height, camera.y + scene.height * scale);
+  if (x < left || x >= right || y < top || y >= bottom) return null;
+  let match: Label | null = null;
+  for (const label of scene.labels) {
+    if (label.minScale !== undefined && camera.scale < label.minScale) continue;
+    if (label.maxScale !== undefined && camera.scale > label.maxScale) continue;
+    const ax = camera.x + label.x * scale, ay = camera.y + label.y * scale;
+    if (ax < left || ax >= right || ay < top || ay >= bottom) continue;
+    if ((ax - x) ** 2 + (ay - y) ** 2 > ANCHOR_OUTER_RADIUS ** 2) continue;
+    if (match) return null;
+    match = label;
+  }
+  // Fading or disabled painted words still follow the canvas interaction rules.
+  return match && !viewport.labels.some(item => item.id === match?.id) ? match : null;
 }
 
 const paletteCache = new WeakMap<object, Palette>();
@@ -492,8 +522,8 @@ export function paintLabelCanvas(
     const active = item.id === state.focusedId || item.id === state.hoveredId;
     const sprite = pillSprite(item, state.meaningVisible, active, palette, font, dpr);
     // Snap to device pixels so the pre-rasterized text stays crisp.
-    const drawX = Math.round((item.centerX - item.width / 2 - SPRITE_PAD) * dpr) / dpr;
-    const drawY = Math.round((item.centerY - item.height / 2 - SPRITE_PAD) * dpr) / dpr;
+    const drawX = pillSpriteOrigin(item.centerX, item.width, dpr);
+    const drawY = pillSpriteOrigin(item.centerY, item.height, dpr);
     context.globalAlpha = item.opacity;
     // Draw at the sprite's own device-pixel size so every blit is 1:1 and
     // never resampled.

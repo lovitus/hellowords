@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { expect, test, type CDPSession, type Locator, type Page } from "@playwright/test";
 import { paintedWordCount } from "./canvas-words";
+import { photoReader } from "./photo-journey";
 
 type Point = readonly [number, number];
 type Outline = readonly Point[];
@@ -51,6 +52,7 @@ function containsPoint(outline: Outline, x: number, y: number) {
 type PaintedLabel = {
   word: string; opacity: number; interactive: boolean;
   anchorX: number; anchorY: number; centerX: number; centerY: number;
+  width: number; height: number;
 };
 
 function paintedPoint(viewer: Locator, word: string) {
@@ -68,6 +70,7 @@ function paintedPoint(viewer: Locator, word: string) {
       photoY: (y - photo.top) * image.naturalHeight / photo.height,
       anchorVisible: x >= frame.left && x < frame.right && y >= frame.top && y < frame.bottom,
       clickX: frame.left + label.centerX, clickY: frame.top + label.centerY,
+      width: label.width, height: label.height,
     };
   }, word);
 }
@@ -396,6 +399,24 @@ test("the checkpoint and carry-on scanner read their photographed equipment and 
   // The left grille sits below the silver lip and above a narrow trim strip.
   await readObject("checkpoint-scanner-vent", "scanner vent", "扫描器通风口", [626, 228],
     [[618, 222], [635, 225], [635, 233], [618, 230]]);
+  if (!isMobile) {
+    await page.setViewportSize({ width: 1600, height: 950 });
+    await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
+    await expect(surface).toHaveAttribute("data-scene-scale", "1.000");
+    const { read } = photoReader(page, isMobile, testInfo);
+    await read("checkpoint-wall-clock-overview", { word: "checkpoint wall clock", meaning: "安检区挂钟", x: 1563, y: 201 });
+    // Font metrics can shift the rail caption over the monitor. Click its
+    // actual painted top edge, as close to the photographed screen as possible.
+    const rail = await paintedPoint(viewer, "security queue rail");
+    if (!rail) throw new Error("The checkpoint overview did not paint the security queue rail caption");
+    const monitor = await photoPoint(image, 442, 341);
+    const straightEdge = (rail.width - rail.height) / 2;
+    const x = Math.max(rail.clickX - straightEdge, Math.min(rail.clickX + straightEdge, monitor.x));
+    await page.mouse.click(x, Math.round(rail.clickY - rail.height / 2));
+    await expect(cards.locator("strong")).toHaveText("security queue rail");
+    await expect(cards.locator("p").first()).toHaveText("安检排队栏杆");
+    await close();
+  }
   await expect(page.getByTestId("world-app")).toHaveAttribute("data-scene-id", "security-checkpoint");
 });
 

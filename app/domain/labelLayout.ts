@@ -28,6 +28,8 @@ export interface SceneLabelLayoutItem {
   /** Small screen-pixel displacement used to resolve a local collision. */
   readonly offsetX: number;
   readonly offsetY: number;
+  /** Slot before a two-word adjustment, used to preserve the next frame's readable set. */
+  readonly layoutOffset?: { readonly offsetX: number; readonly offsetY: number };
   /** Stable collision ownership order for retaining placements across frames. */
   readonly placementOrder: number;
 }

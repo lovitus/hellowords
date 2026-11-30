@@ -587,7 +587,7 @@ test("zooming back out in the apartment keeps readable words in their clear slot
   await expect(page.getByRole("complementary", { name: "refrigerator door word details" })).toContainText("冰箱门");
 });
 
-test("returning to the garden overview restores each readable word without pressing Fit", async ({ page, isMobile }) => {
+test("returning to the garden overview restores each readable word without pressing Fit", async ({ page, isMobile }, testInfo) => {
   test.skip(isMobile, "This regression follows a desktop wheel gesture.");
   const app = await openScene(page);
   await waitForCameraSettled(page);
@@ -595,6 +595,10 @@ test("returning to the garden overview restores each readable word without press
   await wheelRoundTrip(page, 0.51, 0.49, true);
   await expect(app).toHaveAttribute("data-scene-id", TARGET_SCENE);
   const frames = await stopLabelZoomTrace(page);
+  await testInfo.attach("garden-return-frames", {
+    body: JSON.stringify(frames),
+    contentType: "application/json",
+  });
   expectTrackableReturningWord(frames, "greenhouse-frame-joint-pro-2");
   expectContinuousLastZoomFrame(frames);
   expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));

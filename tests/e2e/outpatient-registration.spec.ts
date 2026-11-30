@@ -9,7 +9,7 @@ test("patients check in and read their payment equipment before returning to rec
   test.setTimeout(90_000);
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
   const viewer = page.locator(".viewer-shell:not([data-phase])");
-  const { enter, read, readIndex, touchPhoto } = photoReader(page, isMobile, testInfo);
+  const { enter, read, readIndex } = photoReader(page, isMobile, testInfo);
 
   await openPhotographedRoute(page, isMobile, [["hospital", "Hospital"]], "/scenes/hospital-atrium-premium-v1.jpg",
     "027bfd9596fe551b513c8cd68ebe487553c1d75f21609c7519b88296460116a8");
@@ -36,9 +36,12 @@ test("patients check in and read their payment equipment before returning to rec
   await activate(conversation.getByRole("button", { name: "关闭情景会话" }));
   await zoomBack(page, isMobile, registration.id, reception.id, reception.photo, scannerWindow);
   if (isMobile) {
+    await page.setViewportSize({ width: 390, height: 844 });
     await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
-    const outlet = await touchPhoto(844, 459);
+    await expect(viewer.locator(".scene-surface")).toHaveAttribute("data-scene-scale", "1.000");
+    const outlet = await read("returned-reception-paper-outlet", { word: "paper outlet", meaning: "出纸口", x: 844, y: 459 });
     expect(outlet.hitTarget, "the paper outlet is outside the registration entrance").toBeNull();
+    await expect(page.getByTestId("world-app")).toHaveAttribute("data-scene-id", reception.id);
   }
   await read("returned-reception-bell", { word: "service bell", meaning: "服务铃", x: 134, y: 664 });
 });

@@ -120,6 +120,7 @@ export function photoReader(page: Page, isMobile: boolean, testInfo: TestInfo) {
     }
     await activate(card.getByRole("button", { name: "关闭单词卡" }));
     await expect(card).toBeHidden();
+    return touch;
   }
 
   async function readIndex(name: string, word: string, meaning: string) {

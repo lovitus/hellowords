@@ -25,7 +25,7 @@ export interface ScenePlacementOptions {
   readonly protectCompactOverviewAnchors?: boolean;
   /** On the district atlas, leave other landmarks at this detail level visible when a slot allows it. */
   readonly preserveAtlasAnchors?: boolean;
-  readonly preferredOffsets?: SceneLabelLayoutOptions["preferredOffsets"];
+  readonly preferredOffsets?: ReadonlyMap<string, Pick<SceneLabelLayoutItem, "offsetX" | "offsetY" | "layoutOffset">>;
   /** On the return journey, keep open the known slots of other incoming words. */
   readonly returningOffsets?: SceneLabelLayoutOptions["preferredOffsets"];
   /** Maximum distance a returning word can still be from its remembered slot, in CSS pixels. */
@@ -55,11 +55,6 @@ interface PortalCircle {
 interface Slot {
   readonly rect: Rect;
   readonly segment: Segment;
-}
-
-interface IndexedSlot extends Slot {
-  lastQuery: number;
-  released?: boolean;
 }
 
 type Direction = readonly [number, number];
@@ -92,6 +87,7 @@ const SHORT_LEADER_DISTANCE = 8;
 // legal position around its previous pill within a single visible movement.
 const MAX_SLOT_SHIFT = 120;
 const LOCAL_SHIFT_DISTANCES = [...LEADER_DISTANCES, 112, MAX_SLOT_SHIFT - 0.5];
+const RETURN_APPROACH_DISTANCES = [...LOCAL_SHIFT_DISTANCES].reverse().concat(0);
 const LOCAL_SHIFT_DIRECTIONS: readonly Direction[] = Array.from({ length: 24 }, (_, index) => {
   const angle = index * Math.PI / 12;
   return [Math.cos(angle), Math.sin(angle)];
@@ -239,6 +235,10 @@ export function computeScenePlacements(
     radius: (rect.right - rect.left) / 2,
   })) : [];
   const preferredOffsets = viewport.compact ? undefined : options.preferredOffsets;
+  function retainedOffset(id: string) {
+    const previous = preferredOffsets?.get(id);
+    return options.returningOffsets?.size ? (previous?.layoutOffset ?? previous) : previous;
+  }
   const pillGap = viewport.compact ? COMPACT_PILL_GAP : PILL_GAP;
   const leaderDistances = viewport.compact ? COMPACT_LEADER_DISTANCES : LEADER_DISTANCES;
   const candidates: Array<{ label: Label; lod: number; distance: number; selected: boolean; priority: number; anchorX: number; anchorY: number; width: number; height: number }> = [];
@@ -277,6 +277,12 @@ export function computeScenePlacements(
 
   const clearance = Math.max(pillGap, ANCHOR_CLEARANCE);
   const cellStride = Math.ceil((viewport.width + 2 * (CULL_MARGIN + clearance)) / SLOT_CELL_SIZE) + 1;
+  type Candidate = (typeof candidates)[number];
+  interface IndexedSlot extends Slot {
+    candidate: Candidate;
+    lastQuery: number;
+    released?: boolean;
+  }
   const slotCells = new Map<number, IndexedSlot[]>();
   const reserved = options.returningOffsets?.size ? new Map<string, IndexedSlot>() : undefined;
   let queryNumber = 0;
@@ -307,10 +313,19 @@ export function computeScenePlacements(
     return slotCells.get(key)?.some(slot => !slot.released && pointInRect(x, y, slot.rect, ANCHOR_CLEARANCE)) ?? false;
   }
 
-  type Candidate = (typeof candidates)[number];
   // Rejected trials never escape this layout. Only a legal slot needs its own geometry.
   const trialRect = { left: 0, right: 0, top: 0, bottom: 0 };
   const trialSegment = { x1: 0, y1: 0, x2: 0, y2: 0 };
+  let blockingSlot: IndexedSlot | undefined;
+
+  function conflictsWithSlot(rect: Rect, line: Segment, other: Slot): boolean {
+    const leader = other.segment;
+    return rectsOverlap(rect, other.rect, pillGap)
+      || pointInRect(leader.x1, leader.y1, rect, ANCHOR_CLEARANCE)
+      || segmentTouchesRect(line, other.rect)
+      || segmentCrossesEdge(line, leader.x1, leader.y1, leader.x2, leader.y2)
+      || segmentTouchesRect(leader, rect);
+  }
 
   function cellBlocksTrial(key: number): boolean {
     const cell = slotCells.get(key);
@@ -318,12 +333,10 @@ export function computeScenePlacements(
     for (const other of cell) {
       if (other.released || other.lastQuery === queryNumber) continue;
       other.lastQuery = queryNumber;
-      const leader = other.segment;
-      if (rectsOverlap(trialRect, other.rect, pillGap)
-        || pointInRect(leader.x1, leader.y1, trialRect, ANCHOR_CLEARANCE)
-        || segmentTouchesRect(trialSegment, other.rect)
-        || segmentCrossesEdge(trialSegment, leader.x1, leader.y1, leader.x2, leader.y2)
-        || segmentTouchesRect(leader, trialRect)) return true;
+      if (conflictsWithSlot(trialRect, trialSegment, other)) {
+        blockingSlot = other;
+        return true;
+      }
     }
     return false;
   }
@@ -357,9 +370,9 @@ export function computeScenePlacements(
     return { rect: { ...trialRect }, segment: { ...trialSegment } };
   }
 
-  function occupy(candidate: Candidate, slot: Slot) {
+  function occupy(candidate: Candidate, slot: Slot, layoutOffset?: SceneLabelLayoutItem["layoutOffset"]) {
     const { segment } = slot;
-    const indexed: IndexedSlot = { rect: slot.rect, segment, lastQuery: 0 };
+    const indexed: IndexedSlot = { rect: slot.rect, segment, candidate, lastQuery: 0 };
     reserved?.set(candidate.label.id, indexed);
     visitSlotCells(slot.rect, segment, (key) => {
       const cell = slotCells.get(key);
@@ -378,6 +391,7 @@ export function computeScenePlacements(
       screenY: segment.y2,
       offsetX: segment.x2 - segment.x1,
       offsetY: segment.y2 - segment.y1,
+      layoutOffset,
       placementOrder: placed.get(candidate.label.id)?.placementOrder ?? placed.size,
     });
   }
@@ -385,7 +399,7 @@ export function computeScenePlacements(
   function placeInFreeSlot(candidate: Candidate) {
     const { anchorX, anchorY, width, height } = candidate;
     if (!candidate.priority && anchorIsCovered(anchorX, anchorY)) return;
-    const previous = preferredOffsets?.get(candidate.label.id);
+    const previous = retainedOffset(candidate.label.id);
     const destination = options.returningOffsets?.get(candidate.label.id);
     // A newly readable word may already have a remembered side of its object.
     // If the old slot was blocked, bias the next search one short leader toward
@@ -544,7 +558,7 @@ export function computeScenePlacements(
     }
     for (const candidate of candidates) {
       const claim = reserved.get(candidate.label.id);
-      const old = preferredOffsets?.get(candidate.label.id);
+      const old = retainedOffset(candidate.label.id);
       const dest = options.returningOffsets.get(candidate.label.id);
       if (!claim || !old || !dest || (dest.offsetX === old.offsetX && dest.offsetY === old.offsetY)) continue;
       // Ignore only this word's reservation while checking its current slot.
@@ -618,7 +632,7 @@ export function computeScenePlacements(
   if (preferredOffsets?.size) {
     for (const candidate of candidates) {
       if (placed.has(candidate.label.id)) continue;
-      const previous = preferredOffsets.get(candidate.label.id);
+      const previous = retainedOffset(candidate.label.id);
       if (previous && (candidate.priority || !anchorIsCovered(candidate.anchorX, candidate.anchorY))) {
         const slot = freeSlot(candidate, candidate.anchorX + previous.offsetX, candidate.anchorY + previous.offsetY);
         if (slot) {
@@ -631,6 +645,88 @@ export function computeScenePlacements(
   }
   for (const candidate of candidates) {
     if (!placed.has(candidate.label.id)) placeInFreeSlot(candidate);
+  }
+
+  // A returning word can flip across its object because one neighbouring pill
+  // took its old place. Once every word has a slot, try a small move of that
+  // neighbour. Both pills and their leaders must still clear the whole frame.
+  if (reserved && preferredOffsets && options.returningOffsets) {
+    const remaining = options.remainingReturnTravel ?? Infinity;
+    const clearNeighbor = (otherSlot: IndexedSlot, candidate: Candidate, x: number, y: number): Slot | null => {
+      const neighbor = otherSlot.candidate;
+      const otherId = neighbor.label.id;
+      const prior = preferredOffsets.get(otherId);
+      // The neighbour's dot stays on the photograph even if its caption moves.
+      if (!prior || neighbor.selected || pointInRect(neighbor.anchorX, neighbor.anchorY, trialRect, ANCHOR_CLEARANCE)) return null;
+      otherSlot.released = true;
+      const restored = freeSlot(candidate, x, y);
+      if (restored) {
+        const dest = options.returningOffsets?.get(otherId);
+        for (const step of COMPACT_LEADER_DISTANCES) {
+          for (const dir of DIRECTIONS) {
+            const nx = otherSlot.segment.x2 + dir.x * step;
+            const ny = otherSlot.segment.y2 + dir.y * step;
+            const ox = nx - neighbor.anchorX;
+            const oy = ny - neighbor.anchorY;
+            if ((Math.abs(ox) <= neighbor.width / 2 + ANCHOR_CLEARANCE
+              && Math.abs(oy) <= neighbor.height / 2 + ANCHOR_CLEARANCE)
+              || Math.hypot(ox - prior.offsetX, oy - prior.offsetY) > MAX_SLOT_SHIFT
+              || (dest && Math.hypot(ox - dest.offsetX, oy - dest.offsetY) > remaining)) continue;
+            const slot = freeSlot(neighbor, nx, ny);
+            if (slot && !conflictsWithSlot(slot.rect, slot.segment, restored)) {
+              const original = placed.get(otherId)!;
+              occupy(neighbor, slot, original.layoutOffset ?? original);
+              return restored;
+            }
+          }
+        }
+      }
+      otherSlot.released = false;
+      return null;
+    };
+    for (const candidate of candidates) {
+      const id = candidate.label.id;
+      const current = placed.get(id);
+      const old = preferredOffsets.get(id);
+      const home = options.returningOffsets.get(id);
+      if (!current || !old) continue;
+      const dx = current.offsetX - old.offsetX;
+      const dy = current.offsetY - old.offsetY;
+      if (dx === 0 && dy === 0) continue;
+      const distance = Math.hypot(dx, dy);
+      const ownSlot = reserved.get(id)!;
+      if (!home || distance <= MAX_SLOT_SHIFT) {
+        if (old.layoutOffset && (!home || Math.hypot(old.offsetX - home.offsetX, old.offsetY - home.offsetY) <= remaining)) {
+          ownSlot.released = true;
+          const retained = freeSlot(candidate, candidate.anchorX + old.offsetX, candidate.anchorY + old.offsetY);
+          if (retained) occupy(candidate, retained, current.layoutOffset ?? current);
+          else ownSlot.released = false;
+        }
+        continue;
+      }
+      ownSlot.released = true;
+      let slot: Slot | null = null;
+      const row = candidate.height + pillGap;
+      for (const step of RETURN_APPROACH_DISTANCES) {
+        for (const side of [0, -row / 2, row / 2, -row, row, -2 * row, 2 * row]) {
+          if (step * step + side * side > MAX_SLOT_SHIFT ** 2) continue;
+          const ox = old.offsetX + (dx * step - dy * side) / distance;
+          const oy = old.offsetY + (dy * step + dx * side) / distance;
+          if (Math.hypot(ox - home.offsetX, oy - home.offsetY) > remaining) continue;
+          if (Math.abs(ox) <= candidate.width / 2 + ANCHOR_CLEARANCE
+            && Math.abs(oy) <= candidate.height / 2 + ANCHOR_CLEARANCE) continue;
+          const x = candidate.anchorX + ox;
+          const y = candidate.anchorY + oy;
+          blockingSlot = undefined;
+          slot = freeSlot(candidate, x, y);
+          if (!slot && blockingSlot) slot = clearNeighbor(blockingSlot, candidate, x, y);
+          if (slot) break;
+        }
+        if (slot) break;
+      }
+      if (slot) occupy(candidate, slot, current.layoutOffset ?? current);
+      else ownSlot.released = false;
+    }
   }
 
   return labels.map((label) => placed.get(label.id) ?? {

@@ -60,6 +60,7 @@ import {
   hitPaintedLabel,
   paintLabelCanvas,
   releaseLabelCanvas,
+  uniqueUnpaintedPhotoAnchor,
   type LabelPaintState,
   type PaintedLabel,
 } from "../lib/label-canvas";
@@ -185,7 +186,7 @@ type LabelView = Pick<SceneViewportSnapshot, "camera" | "viewportWidth" | "viewp
   readonly placementLabelId: string | null;
 };
 
-type PaintedSceneView = LabelPaintState & { camera: Camera; placementLabelId: string | null };
+type PaintedSceneView = LabelPaintState & { scene: Scene; camera: Camera; placementLabelId: string | null };
 
 interface SettledWordLayout {
   readonly camera: Camera;
@@ -1742,6 +1743,7 @@ export function SceneViewport({
       });
     }
     const paintState = {
+      scene,
       camera,
       placementLabelId,
       labels: paintedLabels,
@@ -3312,20 +3314,25 @@ export function SceneViewport({
   // focusable DOM mirror buttons, whose own click handlers stay in place.
   const activateCanvasLabel = (event: React.PointerEvent<HTMLDivElement>) => {
     const state = labelPaintStateRef.current;
-    if (!state) return;
+    if (!state || state.scene !== scene || wordIndexOpen) return;
     const bounds = event.currentTarget.getBoundingClientRect();
-    const hit = hitPaintedLabel(
-      state.labels, event.clientX - bounds.left, event.clientY - bounds.top, event.pointerType, state.placementLabelId,
-    );
-    if (!hit) return;
+    const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
+    const painted = (includePadding: boolean) =>
+      hitPaintedLabel(state.labels, x, y, event.pointerType, state.placementLabelId, includePadding)?.label;
+    // A photograph can have more objects than there is room for captions.
+    // Only a tap on one unambiguous anchor can precede a neighbour's padding.
+    const label = painted(false)
+      ?? (scene.id !== "world-map" ? uniqueUnpaintedPhotoAnchor(scene, state.camera, state, x, y) : null)
+      ?? painted(true);
+    if (!label) return;
     if (atlasOverviewMode) cancelAtlasHover();
     else {
-      stationaryWordViewRef.current = stationaryLabelView(state, hit.id);
+      stationaryWordViewRef.current = stationaryLabelView(state, label.id);
     }
-    selectedLabelIdRef.current = hit.id;
+    selectedLabelIdRef.current = label.id;
     requestCameraFrame();
-    reportClickedLabel(hit.label);
-    onSelectWord(hit.label);
+    reportClickedLabel(label);
+    onSelectWord(label);
   };
 
   const updateAtlasCategoryHover = (event: React.PointerEvent<HTMLDivElement>) => {
