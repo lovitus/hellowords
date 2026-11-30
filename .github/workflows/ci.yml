@@ -1,4 +1,4 @@
-name: Verify photographed object taps and full frozen-product acceptance
+name: Verify checkpoint reading, scene index and full frozen-product acceptance
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 1c080e270ebfb02b60ad2d93da1f10894dc77f14
+  BASELINE: 2ccc785465cf7062216b70e7c735c1fa6f8729b1
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   build:
@@ -30,12 +30,13 @@ jobs:
       - name: Build a single content-preserving candidate
         working-directory: product
         run: |
-          git diff --exit-code "$BASELINE" "$PRODUCT" -- public/data/scenes public/scenes > "$RUNNER_TEMP/content.log"
+          mkdir -p "$RUNNER_TEMP/evidence"
           test ! -e dist
           GITHUB_SHA="$PRODUCT" npm run build > "$RUNNER_TEMP/build.log" 2>&1
           GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/inventory.log" 2>&1
           mkdir -p "$RUNNER_TEMP/evidence"
           python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
+          python ../.github/check-checkpoint-content.py candidate "$PRODUCT" --shipped > "$RUNNER_TEMP/evidence/content.json"
       - uses: actions/upload-artifact@v5
         with:
           name: production-dist-${{ env.PRODUCT }}
@@ -68,33 +69,68 @@ jobs:
           path: ${{ runner.temp }}/evidence
           retention-days: 7
           if-no-files-found: error
-  before:
+  baseline_build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 16
+    steps:
+      - *control
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BASELINE }}
+          path: product
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: product/package-lock.json
+      - name: Rebuild the fixed 4254 source and verify shipped client bytes
+        working-directory: product
+        run: |
+          test "$(git rev-parse HEAD)" = "$BASELINE"
+          test ! -e dist
+          npm ci > "$RUNNER_TEMP/npm.log" 2>&1
+          GITHUB_SHA="$BASELINE" npm run build > "$RUNNER_TEMP/build.log" 2>&1
+          GITHUB_SHA="$BASELINE" npm run analyze:build > "$RUNNER_TEMP/inventory.log" 2>&1
+          mkdir -p "$RUNNER_TEMP/evidence"
+          python ../.github/check-product-inventory.py "$BASELINE" > "$RUNNER_TEMP/evidence/build.json"
+          python ../.github/check-checkpoint-content.py baseline > "$RUNNER_TEMP/evidence/reference.json"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: reconstructed-4254-${{ env.BASELINE }}
+          path: |
+            product/dist
+            product/artifacts/build/dist-manifest.json
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
+      - *seal
+      - *upload
+  before:
+    needs: baseline_build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - *control
       - *product
       - uses: actions/download-artifact@v5
         with:
-          github-token: ${{ github.token }}
-          run-id: "46409151040"
-          artifact-ids: "15373643340"
+          name: reconstructed-4254-${{ env.BASELINE }}
           path: product
-          merge-multiple: true
       - &browser
         name: Install the locked Chromium
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Confirm the two object taps fail on the archived product
+      - name: Confirm the exact checkpoint, mobile seatback and scene-index regressions on 4254
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$BASELINE" 2f6f0c06f61ab25b8fe681d1835255415fa6dc72ddeee771c4a4f87a8db748bc
-          contract=../.github/photo-object-reading.json
-          jq -er '.[] | "[\(.device)] > e2e/\(.file) > \(.title)"' "$contract" > "$RUNNER_TEMP/photo-journeys.txt"
+          python ../.github/check-product-inventory.py "$BASELINE" > "$RUNNER_TEMP/before-inventory.log"
+          jq -ers '[.[0][] | select(.scene=="security-checkpoint" or .scene=="boarding-gate")] + [.[1]] | .[] | "[\(.device)] > e2e/\(.file) > \(.title)"' \
+            ../.github/photo-object-reading.json ../.github/scene-index-case.json > "$RUNNER_TEMP/photo-journeys.txt"
           code=0
           ./node_modules/.bin/playwright test --test-list="$RUNNER_TEMP/photo-journeys.txt" \
             --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
-          jq -e --slurpfile specs "$contract" '. as $r | .status=="failed" and .globalErrors==0 and (.cases|length)==2 and (.planned|sort)==([.cases[].id]|sort) and all($specs[0][]; . as $s | [$r.cases[] | select(.file==$s.file and .title==$s.title and .device==$s.device and .status=="failed" and .retry==0 and .photoRed and .otherErrorCount==0)]|length==1)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e '.status=="failed" and .globalErrors==0 and (.cases|length)==3 and (.planned|sort)==([.cases[].id]|sort) and all(.cases[]; .status=="failed" and .retry==0 and .otherErrorCount==0) and ([.cases[]|select(.scene=="security-checkpoint" and .device=="chromium" and .photoRed)]|length)==1 and ([.cases[]|select(.scene=="boarding-gate" and .device=="mobile-chromium" and .photoRed)]|length)==1 and ([.cases[]|select(.device=="chromium" and .indexPagination and .paginationRed)]|length)==1' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 1
       - *seal
       - *upload
@@ -169,36 +205,29 @@ jobs:
           for contract in ../.github/ceiling-overview.json ../.github/soap-overview.json; do
             jq -e --arg device "$DEVICE" --slurpfile spec "$contract" 'all(.cases[] | select(.file==$spec[0].file and .title==$spec[0].title); .target and .scene==$spec[0].scene and .wordId==$spec[0].wordId and .otherErrorCount==0 and .device==$device and (if $device=="chromium" then .status=="passed" else .status=="skipped" and .plannedMobileSkip end))' "$RUNNER_TEMP/evidence/browser.json"
           done
-          jq -e 'all(.cases[] | select(.photoObject); .photoGreen and .status=="passed" and .otherErrorCount==0) and all(.cases[] | select(.scene=="community-garden" and .target and .device=="chromium"); .gardenFrameCount>=2)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e 'all(.cases[] | select(.photoObject); .photoGreen and .status=="passed" and .otherErrorCount==0) and all(.cases[]|select(.indexPagination); .status=="passed" and .otherErrorCount==0) and all(.cases[] | select(.scene=="community-garden" and .target and .device=="chromium"); .gardenFrameCount>=2)' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 0
       - *seal
       - *upload
   performance:
-    needs: build
+    needs: [build, baseline_build]
     runs-on: ubuntu-24.04
-    timeout-minutes: 13
+    timeout-minutes: 22
     steps:
       - *control
       - *product
       - *frozen
+      - uses: actions/download-artifact@v5
+        with:
+          name: reconstructed-4254-${{ env.BASELINE }}
+          path: rebuilt-4254
       - *browser
-      - name: Measure one uninstrumented navigation and lexical pass
+      - name: Measure both frozen products serially and then measure gesture phases
         working-directory: product
         env:
           PERF_RUN: "1"
           PERF_SCENE_CYCLES: "20"
-          PERF_SOURCE_SHA: ${{ inputs.candidate }}
         run: |
-          mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/readings"
-          navigation=0
-          lexical=0
-          npm run test:perf -- --grep 'scene slices stay within CPU and memory budgets' > "$RUNNER_TEMP/navigation.log" 2>&1 || navigation=$?
-          npm run test:perf -- --grep 'the lexical world searches 44 shards' > "$RUNNER_TEMP/lexical.log" 2>&1 || lexical=$?
-          for file in summary.json semantic-summary.json; do
-            if [ -f "artifacts/perf/$file" ]; then cp "artifacts/perf/$file" "$RUNNER_TEMP/evidence/"; fi
-          done
-          if [ -f artifacts/perf/samples.ndjson ]; then cp artifacts/perf/samples.ndjson "$RUNNER_TEMP/readings/"; fi
-          jq -n --argjson navigation "$navigation" --argjson lexical "$lexical" '{navigation:$navigation,lexical:$lexical}' > "$RUNNER_TEMP/evidence/outcomes.json"
-          test "$navigation" = 0 && test "$lexical" = 0 && test -f artifacts/perf/summary.json && test -f artifacts/perf/semantic-summary.json
+          python ../.github/run-performance-pair.py > "$RUNNER_TEMP/performance-pair.log" 2>&1
       - *seal
       - *upload

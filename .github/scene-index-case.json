@@ -1,0 +1,6 @@
+{
+  "file": "world.spec.ts",
+  "title": "the current-scene word index finds and focuses a real label without a scene jump",
+  "device": "chromium",
+  "error": "the scene index can browse past its first 32 words"
+}

@@ -15,6 +15,24 @@
     "beforeMeaning": null
   },
   {
+    "file": "airport-bag-drop.spec.ts",
+    "title": "airport security checkpoint reads the front stanchion pole, looks up its collar and returns from both child scenes",
+    "device": "mobile-chromium",
+    "scene": "boarding-gate",
+    "photo": "/scenes/airport-boarding-gate-premium-v1.jpg",
+    "wordId": "boarding-gate-seatback",
+    "word": "seatback",
+    "meaning": "座椅靠背",
+    "x": 1308,
+    "y": 367,
+    "attachment": "boarding-seatback-overview",
+    "beforeWord": "gate boarding reader",
+    "beforeMeaning": "登机读卡器",
+    "indexAttachment": "boarding-gate-checked-bag",
+    "indexWord": "Where do I pick up my gate-checked bag?",
+    "indexMeaning": "我在哪里领取在登机口托运的行李？"
+  },
+  {
     "file": "outpatient-registration.spec.ts",
     "title": "patients check in and read their payment equipment before returning to reception",
     "device": "mobile-chromium",

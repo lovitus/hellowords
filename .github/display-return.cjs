@@ -5,6 +5,7 @@ const {stripVTControlCharacters} = require("node:util");
 const targets = new Map(require("./return-window.json").map(entry => [entry.title, entry]));
 const paintedWords = [require("./soap-overview.json"), require("./ceiling-overview.json")];
 const photographedWords = require("./photo-object-reading.json");
+const indexCase = require("./scene-index-case.json");
 const work = process.env.RUNNER_TEMP;
 
 function attachmentBytes(result, name, type) {
@@ -13,22 +14,49 @@ function attachmentBytes(result, name, type) {
   return found[0].body ?? (found[0].path && fs.existsSync(found[0].path) ? fs.readFileSync(found[0].path) : null);
 }
 
-function objectTap(result, spec, firstError) {
-  const json = attachmentBytes(result, `${spec.attachment}-result`, "application/json");
-  const image = attachmentBytes(result, spec.attachment, "image/png");
-  const r = json && JSON.parse(json);
-  const atPoint = Boolean(image?.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex"))
-    && r?.scene === spec.scene && r.photo === spec.photo && r.x === spec.x && r.y === spec.y
-    && r.scale === 1 && r.point?.visible === true && Number.isFinite(r.point.x) && Number.isFinite(r.point.y)
-    && r.hitTarget === null);
-  return {
-    photoObject: true,
-    photoRed: atPoint && result.status === "failed" && result.errors.length === 1
-      && firstError === `the photographed ${spec.word} opens its own card`
-      && r.word === spec.beforeWord && r.meaning === spec.beforeMeaning,
-    photoGreen: atPoint && result.status === "passed" && !result.errors.length
-      && r.word === spec.word && r.meaning === spec.meaning,
-  };
+function observed(result, name) {
+  const json = attachmentBytes(result, `${name}-result`, "application/json");
+  const image = attachmentBytes(result, name, "image/png");
+  return json && image?.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")) ? JSON.parse(json) : null;
+}
+
+function objectTap(result, spec, errors) {
+  function card(name, x, y, word, meaning) {
+    const r = observed(result, name);
+    return Boolean(r?.scene === spec.scene && r.photo === spec.photo && r.scale === 1
+      && r.x === x && r.y === y && r.point?.visible === true && Number.isFinite(r.point.x)
+      && Number.isFinite(r.point.y) && r.hitTarget === null && r.word === word && r.meaning === meaning);
+  }
+  const primaryCard = card(spec.attachment, spec.x, spec.y, spec.word, spec.meaning);
+  const passed = result.status === "passed" && !errors.length;
+  if (spec.scene === "boarding-gate") {
+    const actual = observed(result, spec.attachment);
+    const index = observed(result, spec.indexAttachment);
+    const indexedPhrase = Boolean(index?.scene === spec.scene && index.photo === spec.photo && index.scale === 1
+      && index.word === spec.indexWord && index.meaning === spec.indexMeaning && index.markerCount === 0
+      && typeof index.before === "string" && index.before.length > 0 && index.before === index.after);
+    const photoRed = result.status === "failed" && errors.length === 1
+      && errors[0] === `the photographed ${spec.word} opens its own card`
+      && card(spec.attachment, spec.x, spec.y, spec.beforeWord, spec.beforeMeaning);
+    return {photoObject: true, photoRed, photoGreen: passed && primaryCard && indexedPhrase,
+      photoErrors: photoRed ? 1 : 0, primaryCard, indexedPhrase, observedWord: actual?.word, observedMeaning: actual?.meaning};
+  }
+  if (spec.scene !== "security-checkpoint") return {photoObject: true, photoGreen: passed && primaryCard};
+  const hover = observed(result, "checkpoint-hover");
+  const cursors = hover?.scene === spec.scene && hover.photo === spec.photo && hover.scale === 1
+    ? [hover.clockCursor, hover.indexCursor, hover.afterCloseCursor] : [];
+  const sameCursors = (...expected) => expected.length === cursors.length && expected.every((v, i) => v === cursors[i]);
+  const drawer = observed(result, "scanner-drawer-handle-index");
+  const indexOnly = drawer?.note === true && drawer.painted === 0 && drawer.sameCamera === true;
+  const monitor = (word, meaning) => card("checkpoint-monitor-overview", 442, 341, word, meaning);
+  const oldFailures = ["the clock signals reading only while the photo is interactive",
+    "the photographed computer monitor opens its own card"];
+  const photoRed = result.status === "failed" && primaryCard && indexOnly && sameCursors("grab", "grab", "grab")
+    && monitor("security queue rail", "安检排队栏杆") && errors.length === oldFailures.length
+    && oldFailures.every((message, i) => errors[i] === message);
+  const photoGreen = passed && primaryCard && indexOnly && sameCursors("pointer", "grab", "pointer")
+    && monitor("computer monitor", "电脑显示器") && card("checkpoint-queue-rail-overview", 252, 402, "security queue rail", "安检排队栏杆");
+  return {photoObject: true, photoRed, photoGreen, photoErrors: photoRed ? 2 : 0, cursors, primaryCard, indexOnly};
 }
 
 function gardenFrameCount(result) {
@@ -70,12 +98,15 @@ module.exports = class DisplayReturnReporter {
     const file = path.basename(test.location.file);
     const painted = paintedWords.find(spec => file === spec.file && test.title === spec.title);
     const object = photographedWords.find(spec => file === spec.file && test.title === spec.title && device === spec.device);
+    const indexPagination = file === indexCase.file && test.title === indexCase.title && device === indexCase.device;
     const returning = file === "label-zoom-retention.spec.ts" ? targets.get(test.title) : undefined;
     const contract = object ?? painted ?? returning;
-    const target = Boolean(contract);
+    const target = Boolean(contract || indexPagination);
     const failures = returning ? result.errors.map(error => classifyReturnError(error, returning.wordId)).filter(Boolean) : [];
-    const firstError = stripVTControlCharacters(result.errors[0]?.message ?? "").split(/\r?\n/, 1)[0];
-    const tap = object && objectTap(result, object, firstError.replace(/^Error: /, ""));
+    const errors = result.errors.map(e => stripVTControlCharacters(e.message ?? "").split(/\r?\n/, 1)[0].replace(/^Error: /, ""));
+    const firstError = errors[0] ?? "";
+    const tap = object && objectTap(result, object, errors);
+    const paginationRed = indexPagination && result.status === "failed" && errors.length === 1 && firstError === indexCase.error;
     const missingAtClick = Boolean(painted) && result.status === "failed" && result.errors.length === 1
       && firstError.replace(/^Error: /, "") === `word ${painted.wordId} must be painted on the label canvas`;
     this.cases.push({
@@ -94,8 +125,10 @@ module.exports = class DisplayReturnReporter {
       returnWindowFailed: result.status === "failed" && failures.length > 0,
       returnWindowFailures: failures,
       ...tap,
+      indexPagination,
+      paginationRed,
       gardenFrameCount: returning?.scene === "community-garden" && device === "chromium" ? gardenFrameCount(result) : undefined,
-      otherErrorCount: result.errors.length - failures.length - Number(missingAtClick) - Number(tap?.photoRed === true),
+      otherErrorCount: result.errors.length - failures.length - Number(missingAtClick) - (tap?.photoErrors ?? 0) - Number(paginationRed),
     });
     if (result.errors.length) fs.writeFileSync(path.join(directory, "errors.json"), JSON.stringify(result.errors));
     if (!target && !result.errors.length) return;
