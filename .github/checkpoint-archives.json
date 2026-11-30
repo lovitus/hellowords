@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "run": 46414624625,
+    "artifact": 15375623743,
+    "control": "cc34adc7b73a968d5c3c0ab8de0f46e8eda8dbe7",
+    "source": "2ccc785465cf7062216b70e7c735c1fa6f8729b1",
+    "bytes": 66117588,
+    "zip": "cf0358bf86a3941de6ccbbf4ea2bf922cea4671c82fd3624b23316c88a3b469d",
+    "manifest": "9bbdb248a4de502e5da013519f5bbbb18acef3db113cc3dbd69651ad4a115e0b"
+  },
+  "candidate": {
+    "run": 46431158070,
+    "artifact": 15383149621,
+    "control": "84c53230ae04e7099bf2b3d1ef714fb59f618284",
+    "source": "636f9ccb098993cd6347a72fb82cb3c235b532ea",
+    "bytes": 66120969,
+    "zip": "1e54fe903f7bf2f269c2e86973637ae93475cd74f52b716f0b119611ab8d4fea",
+    "manifest": "7caad29e4096f838a5fbc813444761b29d5272ffec23492f372a3e92406bd349"
+  }
+}
