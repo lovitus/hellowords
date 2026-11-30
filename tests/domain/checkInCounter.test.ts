@@ -85,7 +85,7 @@ test("check-in counter retains its 153 words and maps distinguishable parts of t
   assert.equal(new Set(words.map(({ id }) => id)).size, 153);
   assert.equal(new Set(words.map(({ word }) => word.toLocaleLowerCase())).size, 153);
   assert.equal(new Set(scene.labels.map(({ x, y }) => `${x},${y}`)).size, scene.labels.length);
-  assert.deepEqual(scene.portals.map(({ childSceneId }) => childSceneId), ["baggage-drop-station"]);
+  assert.deepEqual(scene.portals.map(({ childSceneId }) => childSceneId), ["baggage-drop-station", "airport-flight-information"]);
   assert.ok(["image-reviewed", "human-verified"].includes(scene.anchorAudit.status));
   assert.equal(scene.anchorAudit.policy, "visible-object-or-part-only");
   assert.equal(scene.anchorAudit.reviewedAsset, scene.asset);

@@ -136,6 +136,7 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "suitcase-packing-table": 90,
   // This photograph resolves 60 distinct labels. All 153 terms remain searchable.
   "check-in-counter": 60,
+  "airport-flight-information": 55,
   // The photo resolves 71 objects and parts. The other 84 terms are searchable.
   "baggage-drop-station": 71,
   "airport-conveyor-drive-unit": 145,
