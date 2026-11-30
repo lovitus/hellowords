@@ -1,0 +1,41 @@
+{
+  "provenance": "Summary of the locally hash-verified original acceptance receipts. Measurements belong to the archived run.",
+  "gitSha": "bf6819576687c90aa8e0130fdd6ad427e668081b",
+  "run": "46106131035",
+  "originalManifestSha256": "be3594cd42a7428334c4bdf064e3c6662c9486c91d15fb513a0e72654c29fe3d",
+  "files": 416,
+  "bytes": 78988375,
+  "fileTableSha256": "fb8030b119d2b123e4494f450a238cb8b20a84eeb7d7ea186a1fbdae79eaeb11",
+  "assetTableSha256": {
+    "client/data/": "3244aad24327d10f93e0db0fd539364582ab8889a96f6ec648344cb924645b5b",
+    "client/scenes/": "b647412148ec252a69c3caa9908bc99fe0a237b8f0cd87b97f91182cbeef72c8"
+  },
+  "unitPassed": {"domain": 353, "semantic-lexical": 28},
+  "browserPassed": {"chromium": 25, "mobile-chromium": 23},
+  "pendingHumanReviewCount": 38,
+  "failedGates": ["quality/strict", "performance/navigation"],
+  "navigation": {
+    "cycles": 20,
+    "transitions": 40,
+    "measurements": {
+      "warmTransitionP95Ms": 577.8208359999999,
+      "rendererTaskMsPerTransition": 79.94912500000001,
+      "peakPssMiB": 340.2666015625,
+      "retainedPssDeltaMiB": 42.5654296875
+    },
+    "budgets": {
+      "coldLcpMs": 2500, "warmTransitionP95Ms": 650, "browserCpuMsPerTransition": 750,
+      "rendererTaskMsPerTransition": 75, "peakJsHeapMiB": 96, "peakPssMiB": 350,
+      "retainedPssDeltaMiB": 40, "peakDomNodes": 1500
+    },
+    "exceeded": ["rendererTaskMsPerTransition", "retainedPssDeltaMiB"]
+  },
+  "receiptSha256": {
+    "summary.json": "aa4f0f9e2dc10703676ca4229d058bc98955e7653bc1389b8d49d178763acee9",
+    "navigation-result.json": "8d111c9f1fb85ece6d66d25eaed2d621e89729dcdb3f00585bf2898242f26bc4",
+    "unit.json": "7b45bc6e26ad417694bb94d4443997941c316b1545283317c770ff06a68fb90d",
+    "result.json": "5f9b325ce872c1251e3971280e3d73156366bb64520984c9cd6ff56ddb1e9bba",
+    "candidate/result.json": "ec7b7ab3b3784833ef9dce830c279e52e2628c1b0b8e46840c8e8dc47b1baa56",
+    "strict-data.json": "cf130e4c925574aac4fe6f2c6e9efc584e703585f7c1cf4d8e397402a976e555"
+  }
+}

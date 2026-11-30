@@ -1,4 +1,4 @@
-"""Verify checkpoint photograph coordinates and retain the existing journeys."""
+"""Verify the airport arrivals and customs route and retain the existing journeys."""
 import base64
 from collections import Counter
 import hashlib
@@ -24,6 +24,8 @@ SECURITY = ("e2e/airport-bag-drop.spec.ts",
             "airport security checkpoint reads the front stanchion pole, looks up its collar and returns from both child scenes")
 SECURITY_RECHECK = ("e2e/airport-bag-drop.spec.ts",
                     "the checkpoint and carry-on scanner read their photographed equipment and keep the drawer handle in the index")
+ARRIVALS = ("e2e/arrivals-customs.spec.ts",
+            "travelers read photographed objects from baggage claim to customs inspection and back")
 TERMINAL = ("e2e/airport-terminal.spec.ts",
             "the airport terminal reads the suitcase shell and carousel island and restores its words after baggage claim")
 OVERVIEW = ("e2e/urban-services-overview.spec.ts",
@@ -66,8 +68,9 @@ out = Path(os.environ["RUNNER_TEMP"]) / "frozen-display-evidence" / phase
 out.mkdir(parents=True)
 temp = Path(os.environ["RUNNER_TEMP"]) / f"browser-{phase}"
 temp.mkdir()
-cases = [(project, *SECURITY_RECHECK) for project in PROJECTS]
+cases = [(project, *ARRIVALS) for project in PROJECTS]
 if phase == "candidate":
+    cases.extend((project, *SECURITY_RECHECK) for project in PROJECTS)
     cases.extend((project, *ELEVATOR) for project in PROJECTS)
     cases.extend((project, *GATE_BRIDGE) for project in PROJECTS)
     cases.extend((project, *APRON) for project in PROJECTS)
@@ -579,6 +582,76 @@ def checkpoint_readings(observed, images, result, project):
             and handle == {"note": True, "painted": 0, "sameCamera": True})
 
 
+def arrivals_readings(observed, images, result, project):
+    mobile = project == "mobile-chromium"
+    viewport = (412, 839) if mobile else (1440, 900)
+    ratio = 2.625 if mobile else 1
+    claim = "/scenes/baggage-claim-premium-v1.jpg"
+    hall = "/scenes/airport-customs-hall-premium-v1.jpg"
+    examination = "/scenes/customs-baggage-examination-premium-v1.jpg"
+
+    def screenshot(name):
+        size = images.get(name, ())
+        return len(size) == 2 and all(math.floor(css * ratio) <= px <= math.ceil(css * ratio)
+                                      for css, px in zip(viewport, size))
+
+    def observed_point(name, source, asset, coords):
+        rows = observed.get(name, [])
+        if len(rows) != 1:
+            return {}
+        row = rows[0]
+        point = row.get("screen", {})
+        if (row.get(source) != asset or (row.get("x"), row.get("y")) != coords or point.get("visible") is not True
+                or not all(isinstance(v := point.get(axis), (int, float)) and 0 <= v < bound
+                           for axis, bound in zip(("x", "y"), viewport))):
+            return {}
+        return row
+
+    def read(stage, asset, coords):
+        if not screenshot(stage + "-before") or not screenshot(stage + "-result"):
+            return {}
+        row = observed_point(stage + "-reading", "photo", asset, coords)
+        try:
+            scale = float(row.get("scale"))
+        except (TypeError, ValueError):
+            return {}
+        if not math.isfinite(scale) or scale <= 0 or not all(isinstance(row.get(key), list) for key in ("card", "meaning")):
+            return {}
+        return row
+
+    first = read("silver-suitcase-arrival", claim, (420, 377))
+    if phase == "baseline":
+        errors = result["errors"]
+        return (bool(first) and first["card"] != ["silver suitcase"] and result["status"] == "failed"
+                and len(errors) == 1 and "clicking the photographed silver suitcase at (420, 377) opens its word card"
+                in errors[0].get("message", "") and not any(name.endswith("-gesture") for name in observed))
+
+    def matches(row, word, meaning):
+        return row.get("card") == [word] and row.get("meaning") == [meaning]
+
+    if result["status"] != "passed" or result["errors"] or not matches(first, "silver suitcase", "银色行李箱"):
+        return False
+    for stage, photo, coords, word, meaning in (
+            ("empty-suitcase-arrival", examination, (680, 407), "empty suitcase", "空行李箱"),
+            ("empty-suitcase-magnified", examination, (680, 407), "empty suitcase", "空行李箱"),
+            ("customs-scale-return", hall, (1450, 658), "luggage scale platform", "行李秤台面"),
+            ("silver-suitcase-return", claim, (420, 377), "silver suitcase", "银色行李箱")):
+        row = read(stage, photo, coords)
+        if not matches(row, word, meaning) or (stage == "empty-suitcase-magnified" and float(row["scale"]) < 3.15):
+            return False
+    for name, asset, coords, destination, same_scene in (
+            ("claim-arrivals-doors", claim, (1311, 222), "airport-customs-hall", False),
+            ("customs-scanner-panel", hall, (616, 373), "customs-baggage-examination", False),
+            ("empty-suitcase-lining", examination, (680, 407), "customs-baggage-examination", True),
+            ("customs-green-floor-stripe", hall, (707, 648), "airport-customs-hall", True)):
+        gesture = observed_point(name + "-gesture", "asset", asset, coords)
+        scale = gesture.get("scale")
+        if (gesture.get("scene") != destination or not screenshot(name + "-end") or
+                not isinstance(scale, (int, float)) or not math.isfinite(scale) or scale <= 0 or (same_scene and scale < 3.15)):
+            return False
+    return screenshot("examination-zipper-slider-index") and screenshot("airport-return")
+
+
 scenes = {
     "city-street": inventory("city-street", STREET_PHOTO, "e280b0047e7bf0dbcf7f1ff392c38d5b88f06e11bb6304f3d998f47f37438fdf",
                              "c7a161b33a84d256719168a40eff7c84b096be98ab8d610e485686182fe7965b", 179),
@@ -632,6 +705,9 @@ for spec in visit(report):
         row.update(status=result["status"], errorCount=len(errors),
                    assertionLocations=source_lines, attachments=names, imageSizes=images)
         passed = result["status"] == "passed" and not errors
+        if title == ARRIVALS[1]:
+            row["accepted"] = arrivals_readings(observed, images, result, project)
+            continue
         if title == SECURITY_RECHECK[1]:
             row["accepted"] = checkpoint_readings(observed, images, result, project)
             continue

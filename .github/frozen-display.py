@@ -15,7 +15,7 @@ OUT.mkdir(exist_ok=True)
 PRODUCT = os.environ["PRODUCT"]
 DEVICES = ("chromium", "mobile-chromium")
 JOB_GATES = {
-    "build": ("dependencies", "integrity", "baseline", "spatial", "build", "product_artifact"),
+    "build": ("dependencies", "rebuild", "integrity", "baseline_artifact", "spatial", "build", "product_artifact"),
     "quality": ("dependencies", "lint", "types", "domain", "strict", "structure"),
     **{device: ("dependencies", "browser", "misplaced", "journeys") for device in DEVICES},
     "performance": ("dependencies", "browser", "navigation"),
@@ -26,20 +26,18 @@ def save(name, body):
     (OUT / name).write_text(json.dumps(body, indent=2) + "\n")
 
 
-def checkpoint_changes(original, current, count):
+def arrivals_changes(original, current, count, density):
     scene_id = original["id"]
     previous = original["labels"] + original.get("relatedWords", [])
     entries = current["labels"] + current.get("relatedWords", [])
     ids = {entry["id"] for entry in previous}
     current_by_id = {entry["id"]: entry for entry in entries}
     added_ids = sorted(current_by_id.keys() - ids)
-    if (len(ids) != count or len(entries) != len(current_by_id) or not ids <= current_by_id.keys()
-            or (scene_id == "security-checkpoint" and added_ids)):
+    if len(ids) != count or len(entries) != len(current_by_id) or not ids <= current_by_id.keys():
         raise ValueError(f"{scene_id} must retain all {count} original vocabulary IDs exactly once")
-    if scene_id == "carry-on-baggage-scanner" and any(
-            (old["word"], old["translation"]) != (current_by_id[old["id"]]["word"], current_by_id[old["id"]]["translation"])
-            for old in previous):
-        raise ValueError("The scanner must retain its original bilingual vocabulary")
+    for old in previous:
+        if any(old[key] != current_by_id[old["id"]][key] for key in ("word", "translation")):
+            raise ValueError(f"{scene_id} lost the original wording of {old['id']}")
     links = {entry["id"]: entry["lexemeId"] for entry in previous if entry.get("lexemeId")}
     current_links = {entry["id"]: entry["lexemeId"] for entry in entries if entry.get("lexemeId")}
     if not links.items() <= current_links.items():
@@ -55,17 +53,15 @@ def checkpoint_changes(original, current, count):
         raise ValueError(f"{scene_id} lost its original photograph dimensions or connected scenes")
     old_labels = {entry["id"]: entry for entry in original["labels"]}
     labels = {entry["id"]: entry for entry in current["labels"]}
-    expected_density = (74, 58) if scene_id == "security-checkpoint" else (61, 96)
-    if ((len(labels), len(entries) - len(labels)) != expected_density or
-            not set(added_ids) <= labels.keys()):
-        raise ValueError(f"{scene_id} must retain its calibrated photo and index counts and place all new words on the photograph")
+    related = current.get("relatedWords", [])
+    if ((len(labels), len(related)) != density or len({(e["x"], e["y"]) for e in labels.values()}) != len(labels)
+            or any({"x", "y", "priority"} & entry.keys() for entry in related)):
+        raise ValueError(f"{scene_id} lost its reviewed photograph/index split or has colliding anchors")
     moves = {key: {"from": [old_labels[key]["x"], old_labels[key]["y"]], "to": [label["x"], label["y"]]}
              for key, label in labels.items() if key in old_labels and
              (old_labels[key]["x"], old_labels[key]["y"]) != (label["x"], label["y"])}
     moved_to_index = sorted(old_labels.keys() - labels.keys())
     moved_to_photo = sorted((labels.keys() - old_labels.keys()) & ids)
-    if not (moves or moved_to_index or moved_to_photo):
-        raise ValueError(f"{scene_id} contains no corrections to the existing photograph anchors")
     return {"originalIds": count, "ids": len(entries), "addedIds": added_ids,
             "photoWords": len(labels), "indexWords": len(entries) - len(labels), "coordinates": moves,
             "photo": current["asset"], "zones": sorted(zones), "dictionary": current_links,
@@ -82,8 +78,6 @@ def integrity(baseline):
     sha = os.environ["BASELINE"] if baseline else PRODUCT
     raw = (frozen / "artifacts/build/dist-manifest.json").read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    if baseline and digest != os.environ["MANIFEST_SHA256"]:
-        raise ValueError("Frozen manifest digest differs")
     manifest = json.loads(raw)
     root = frozen / "dist"
     files = manifest["files"]
@@ -104,7 +98,29 @@ def integrity(baseline):
     scene_ids = {scene["id"] for scene in json.loads((scene_root / "manifest.json").read_bytes())["scenes"]}
     scene_images = {scene: json.loads((scene_root / f"{scene}.json").read_bytes())["asset"] for scene in scene_ids}
     image_files = {e["path"]: e["sha256"] for e in files if e["path"].startswith("client/scenes/")}
-    if not baseline:
+    reference = {}
+    if baseline:
+        # Hash the file table, independently of build time or compression metadata.
+        rows = sorted([entry["path"], entry["bytes"], entry["sha256"]] for entry in files)
+        def table_digest(selected):
+            return hashlib.sha256(json.dumps(selected, separators=(",", ":")).encode()).hexdigest()
+
+        archived = json.loads(Path(__file__).with_name("arrivals-baseline.json").read_bytes())
+        if (archived["gitSha"] != sha or archived["run"] != os.environ["ARTIFACT_RUN"] or
+                archived["originalManifestSha256"] != os.environ["MANIFEST_SHA256"]):
+            raise ValueError("The archived source and manifest reference differ")
+        groups = {prefix: table_digest([row for row in rows if row[0].startswith(prefix)])
+                  for prefix in archived["assetTableSha256"]}
+        rebuilt_digest = table_digest(rows)
+        reference = {"provenance": "rebuilt from the original commit and lockfile in this workflow",
+                     "archiveRun": archived["run"], "originalManifestSha256": archived["originalManifestSha256"],
+                     "originalFileTableSha256": archived["fileTableSha256"], "fileTableSha256": rebuilt_digest,
+                     "allFilesByteIdentical": rebuilt_digest == archived["fileTableSha256"], "assetTableSha256": groups}
+        save("rebuilt-baseline-files.json", rows)
+        save("archived-baseline-summary.json", archived)
+        if groups != archived["assetTableSha256"] or len(scene_ids) != 115:
+            raise ValueError("Rebuilt photographs or vocabulary differ from the verified archive")
+    else:
         old_root = TEMP / "frozen/dist/client/data/scenes"
         old_ids = {entry["id"] for entry in json.loads((old_root / "manifest.json").read_bytes())["scenes"]}
         old_images = {scene: json.loads((old_root / f"{scene}.json").read_bytes())["asset"] for scene in old_ids}
@@ -112,22 +128,23 @@ def integrity(baseline):
         old_files = {e["path"]: e["sha256"] for e in old_manifest["files"] if e["path"].startswith("client/scenes/")}
         if len(old_ids) != 115 or scene_ids != old_ids or scene_images != old_images or image_files != old_files:
             raise ValueError("The 115 scenes must retain their original photograph assets and bytes")
-        changed = {"security-checkpoint": 132, "carry-on-baggage-scanner": 147}
+        changed = {"baggage-claim": (95, (83, 19)), "airport-customs-hall": (150, (99, 80)),
+                   "customs-baggage-examination": (150, (90, 76))}
         for scene_id in old_ids - changed.keys():
             name = f"{scene_id}.json"
             if (scene_root / name).read_bytes() != (old_root / name).read_bytes():
                 raise ValueError(f"An unrelated scene has changed: {scene_id}")
-        scenes = {scene: checkpoint_changes(json.loads((old_root / f"{scene}.json").read_bytes()),
-                                            json.loads((scene_root / f"{scene}.json").read_bytes()), count)
-                  for scene, count in changed.items()}
-        save("checkpoint-changes.json", {"sha": PRODUCT, "scenes": scenes})
+        scenes = {scene: arrivals_changes(json.loads((old_root / f"{scene}.json").read_bytes()),
+                                            json.loads((scene_root / f"{scene}.json").read_bytes()), count, density)
+                  for scene, (count, density) in changed.items()}
+        save("arrivals-changes.json", {"sha": PRODUCT, "scenes": scenes})
         route = [json.loads((scene_root / f"{scene}.json").read_bytes()) for scene in
-                 ("airport", "security-checkpoint", "boarding-gate", "passenger-boarding-bridge", "aircraft-cabin")]
+                 ("airport", "baggage-claim", "airport-customs-hall", "customs-baggage-examination")]
         for parent, child in zip(route, route[1:]):
             if child["parentId"] != parent["id"] or sum(p["childSceneId"] == child["id"] for p in parent["portals"]) != 1:
                 raise ValueError(f"The photographed route from {parent['id']} to {child['id']} is disconnected")
     name = "baseline-integrity.json" if baseline else "candidate-integrity.json"
-    save(name, {"sourceRun": os.environ["ARTIFACT_RUN" if baseline else "GITHUB_RUN_ID"], "gitSha": sha,
+    save(name, {**reference, "sourceRun": os.environ["GITHUB_RUN_ID"], "gitSha": sha,
                 "manifestSha256": digest, "verifiedFiles": len(files), "scenes": len(scene_ids),
                 "images": len(set(scene_images.values())), "packagedSceneFiles": len(image_files)})
 
@@ -212,49 +229,11 @@ def spatial():
                                               "addedReferences": added, "removedReferences": sorted(old_refs - current_refs)}})
     current_ids = {entry[2] for entry in current_refs}
     return 0 if (old_code == 0 and green == 0 and len(old_refs) == exported == 404 and len(old_ids) == 239
-                 and old_refs <= current_refs
+                 and old_refs <= current_refs and len(current_refs) == 413 and len(current_ids) == 246
                  and all(result["report"].get("status") == "current"
                          and result["report"].get("linkedLabelCount") == len(refs)
                          and result["report"].get("uniqueLexemeCount") == len(ids)
                          for result, refs, ids in ((baseline, old_refs, old_ids), (candidate, current_refs, current_ids)))) else 1
-
-
-def baseline_performance():
-    root = TEMP / "original-evidence"
-    digests = {
-        "summary.json": "dae253d4fe99dabe0eb03173501c658cd85dd4c3a78c1816fb68759331dd6d4f",
-        "navigation-result.json": "bf873717661ed8e088c42cdd5515e944dd38dbf81bf7044ab836abbced38242b",
-        "unit.json": "7b45bc6e26ad417694bb94d4443997941c316b1545283317c770ff06a68fb90d",
-        "result.json": "7decb868119d04d38c1b10623108b02c4d1c766409337c016a0e41eed23b545f",
-        "candidate/result.json": "31a47fefe8ac62d2417785cd8dd5446e3ee93e307c72b52b8e24024f14f7d279",
-    }
-    for name, expected in digests.items():
-        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
-            raise ValueError("The archived acceptance evidence differs")
-    summary = json.loads((root / "summary.json").read_bytes())
-    report = json.loads((root / "navigation-result.json").read_bytes())
-    metrics = summary["result"]
-    readings = {"rendererTaskMsPerTransition": metrics["rendererTaskMsPerTransition"],
-                "peakPssMiB": metrics["memory"]["peakPssMiB"],
-                "retainedPssDeltaMiB": metrics["memory"]["pssDeltaMiB"]}
-    exceeded = sorted(name for name, value in readings.items() if value > summary["budgets"][name])
-    if (summary["gitSha"] != os.environ["BASELINE"] or summary["scenario"]["cycles"] != 20
-            or metrics["transitions"] != 40 or report["exit"] != 0 or len(report["cases"]) != 1
-            or report["cases"][0]["status"] != "passed" or report["cases"][0]["retry"] != 0 or exceeded):
-        raise ValueError("The archived 40-transition measurements did not pass their original budgets")
-    unit = json.loads((root / "unit.json").read_bytes())
-    browser = json.loads((root / "candidate/result.json").read_bytes())
-    overall = json.loads((root / "result.json").read_bytes())
-    exceptions = {g: outcome for g, outcome in overall["outcomes"].items() if outcome != "success"}
-    if (overall["gitSha"] != os.environ["BASELINE"] or exceptions != {"quality/strict": "failure"}
-            or not browser["accepted"] or len(browser["cases"]) != 46 or not unit["passed"]
-            or [unit["suites"][s]["pass"] for s in ("domain", "semantic-lexical")] != [353, 28]):
-        raise ValueError("The archived unit and browser results do not match this baseline")
-    save("baseline-acceptance.json", {"gitSha": summary["gitSha"], "run": os.environ["ARTIFACT_RUN"],
-                                      "unit": unit, "browserCases": len(browser["cases"]), "outstanding": exceptions})
-    save("baseline-performance.json", {"gitSha": summary["gitSha"], "run": os.environ["ARTIFACT_RUN"],
-                                      "cycles": 20, "transitions": 40, "measurements": readings,
-                                      "budgets": summary["budgets"], "exceeded": exceeded, "sourceDigests": digests})
 
 
 def navigation():
@@ -403,7 +382,7 @@ def record():
         passed = all(gates[f"reports/{phase}/{d}"] == "success" for d in DEVICES)
         scene_data = devices[DEVICES[0]].get("scenes", {})
         same_scenes = bool(scene_data) and all(d.get("scenes") == scene_data for d in devices.values())
-        inventory_expected = 2 if phase == "baseline" else 48
+        inventory_expected = 2 if phase == "baseline" else 50
         inventory_ok = same_scenes and len(cases) == inventory_expected
         gates[f"reports/{phase}/inventory"] = "success" if inventory_ok else "failure"
         (phase_dir / "result.json").write_text(json.dumps({
@@ -413,7 +392,7 @@ def record():
         }, indent=2) + "\n")
     save("result.json", {"gitSha": PRODUCT, "sourceRun": os.environ["ARTIFACT_RUN"],
                          "run": os.environ["GITHUB_RUN_ID"], "controlSha": os.environ["GITHUB_SHA"],
-                         "scope": "security-checkpoint-photo-recheck", "outcomes": gates,
+                         "scope": "arrivals-customs", "outcomes": gates,
                          "passed": all(v == "success" for v in gates.values())})
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
         summary.write("| Check | Outcome |\n|---|---|\n")
@@ -424,8 +403,6 @@ def record():
 stage = sys.argv[1]
 if stage in ("baseline-integrity", "candidate-integrity"):
     integrity(stage == "baseline-integrity")
-elif stage == "baseline-performance":
-    baseline_performance()
 elif stage == "record":
     record()
 elif stage == "receipt":

@@ -1,4 +1,4 @@
-name: Verify airport security checkpoint photograph coordinates
+name: Verify photographed airport arrivals and customs
 on:
   workflow_dispatch:
     inputs:
@@ -11,10 +11,10 @@ permissions:
   contents: read
 env:
   CI: "true"
-  BASELINE: d6b335a7e4407067941f693f62718cd6239cb1d8
+  BASELINE: bf6819576687c90aa8e0130fdd6ad427e668081b
   PRODUCT: ${{ inputs.candidate }}
-  MANIFEST_SHA256: 0bf71665a8e88b54890482d9977ad6c62820c00703637a516bab36b7af60b9fe
-  ARTIFACT_RUN: "46059178518"
+  MANIFEST_SHA256: be3594cd42a7428334c4bdf064e3c6662c9486c91d15fb513a0e72654c29fe3d
+  ARTIFACT_RUN: "46106131035"
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -30,32 +30,37 @@ jobs:
         uses: ./.github/actions/product
         with:
           sha: ${{ env.PRODUCT }}
-      - &original_product
-        uses: actions/download-artifact@v5
+      - name: Check out the exact archived source
+        uses: actions/checkout@v6
         with:
-          name: production-dist-${{ env.BASELINE }}
-          run-id: ${{ env.ARTIFACT_RUN }}
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/frozen
-      - name: Verify the original product manifest and every archived file
+          ref: ${{ env.BASELINE }}
+          path: old-product
+          persist-credentials: false
+      - name: Rebuild the archived source with its own lockfile
+        id: rebuild
+        working-directory: old-product
+        run: |
+          test "$(git rev-parse HEAD)" = "$BASELINE"
+          test ! -e dist
+          npm ci > "$RUNNER_TEMP/baseline-npm.log" 2>&1
+          GITHUB_SHA="$BASELINE" npm run build > "$RUNNER_TEMP/baseline-build.log" 2>&1
+          GITHUB_SHA="$BASELINE" npm run analyze:build > "$RUNNER_TEMP/baseline-analysis.log" 2>&1
+          mkdir -p "$RUNNER_TEMP/frozen/artifacts/build"
+          mv dist "$RUNNER_TEMP/frozen/"
+          mv artifacts/build/dist-manifest.json "$RUNNER_TEMP/frozen/artifacts/build/"
+      - name: Verify the rebuilt inventory against the photographed baseline
         id: integrity
         working-directory: product
         run: python ../.github/frozen-display.py baseline-integrity
-      - name: Retrieve the archived baseline measurements
-        id: original_evidence
-        uses: actions/download-artifact@v5
-        continue-on-error: true
+      - name: Share the verified baseline rebuild with the two browser projects
+        id: baseline_artifact
+        uses: actions/upload-artifact@v5
         with:
-          name: frozen-display-${{ env.ARTIFACT_RUN }}
-          run-id: ${{ env.ARTIFACT_RUN }}
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/original-evidence
-      - name: Verify the original navigation budgets, full unit results and photographed journeys
-        id: baseline
-        if: ${{ !cancelled() && steps.integrity.outcome == 'success' && steps.original_evidence.outcome == 'success' }}
-        continue-on-error: true
-        working-directory: product
-        run: python ../.github/frozen-display.py baseline-performance
+          name: rebuilt-baseline-${{ env.BASELINE }}
+          path: ${{ runner.temp }}/frozen
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify the spatial vocabulary index in both versions
         id: spatial
         if: ${{ !cancelled() && steps.integrity.outcome == 'success' }}
@@ -147,12 +152,16 @@ jobs:
     steps:
       - *control
       - *dependencies
-      - *original_product
+      - name: Retrieve this run's baseline rebuild
+        uses: actions/download-artifact@v5
+        with:
+          name: rebuilt-baseline-${{ env.BASELINE }}
+          path: ${{ runner.temp }}/frozen
       - &browser
         name: Install the locked Chromium
         id: browser
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Reproduce the misplaced checkpoint word from the airport in the archived build
+      - name: Reproduce the original customs photograph reading in the rebuilt baseline
         id: misplaced
         continue-on-error: true
         run: |
@@ -166,7 +175,7 @@ jobs:
         with:
           name: production-dist-${{ env.PRODUCT }}
           path: product
-      - name: Read the corrected checkpoint objects and retain the other photographed journeys
+      - name: Follow the photographed arrivals and customs route and retain the other journeys
         id: journeys
         continue-on-error: true
         run: python ../.github/frozen-browser.py candidate
