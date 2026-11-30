@@ -141,7 +141,7 @@ export function photoReader(page: Page, isMobile: boolean, testInfo: TestInfo) {
     if (await index.isVisible()) await activate(index.getByTestId("scene-word-index-close"));
   }
 
-  return { enter, read, readIndex };
+  return { enter, read, readIndex, touchPhoto };
 }
 
 async function paint(page: Page) {

@@ -1,0 +1,1730 @@
+{
+  "id": "outpatient-registration",
+  "title": "Outpatient registration and billing",
+  "translation": "门诊挂号与缴费",
+  "subtitle": "Forms, desk equipment and payment tools at an outpatient counter",
+  "asset": "/scenes/outpatient-registration-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "hospital-reception",
+  "labels": [
+    {
+      "id": "outpatient-registration-scanner-window",
+      "word": "scanner window",
+      "translation": "扫描窗",
+      "x": 886,
+      "y": 319,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-scanner-window",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-barcode-scanner",
+      "word": "barcode scanner",
+      "translation": "条码扫描器",
+      "x": 790,
+      "y": 265,
+      "priority": 1.021,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-barcode-scanner",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-scanner-grip",
+      "word": "scanner grip",
+      "translation": "扫描器握柄",
+      "x": 735,
+      "y": 423,
+      "priority": 3.022,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-scanner-grip",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-trigger",
+      "word": "trigger",
+      "translation": "扳机键",
+      "x": 779,
+      "y": 383,
+      "priority": 4.023,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-trigger",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-scanner-stand",
+      "word": "scanner stand",
+      "translation": "扫描器支架",
+      "x": 807,
+      "y": 581,
+      "priority": 2.024,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-scanner-stand",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-support-arm",
+      "word": "support arm",
+      "translation": "支撑臂",
+      "x": 809,
+      "y": 486,
+      "priority": 4.025,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-support-arm",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-scanner-cable",
+      "word": "barcode scanner cable",
+      "translation": "条码扫描器连接线",
+      "x": 642,
+      "y": 452,
+      "priority": 3.026,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-scanner-cable",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-payment-terminal",
+      "word": "payment terminal",
+      "translation": "支付终端",
+      "x": 1088,
+      "y": 501,
+      "priority": 1.027,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-payment-terminal",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-terminal-screen",
+      "word": "terminal screen",
+      "translation": "终端屏幕",
+      "x": 1140,
+      "y": 343,
+      "priority": 2.028,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-terminal-screen",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-keypad",
+      "word": "keypad",
+      "translation": "数字键盘",
+      "x": 1115,
+      "y": 432,
+      "priority": 3.029,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-keypad",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-red-key",
+      "word": "red key",
+      "translation": "红色按键",
+      "x": 1057,
+      "y": 466,
+      "priority": 4.03,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-red-key",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-yellow-key",
+      "word": "yellow key",
+      "translation": "黄色按键",
+      "x": 1099,
+      "y": 474,
+      "priority": 4.031,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-yellow-key",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-green-key",
+      "word": "green key",
+      "translation": "绿色按键",
+      "x": 1142,
+      "y": 476,
+      "priority": 4.032,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-green-key",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-card-slot",
+      "word": "card slot",
+      "translation": "插卡槽",
+      "x": 1093,
+      "y": 524,
+      "priority": 3.033,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-card-slot",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-receipt-printer",
+      "word": "receipt printer",
+      "translation": "小票打印机",
+      "x": 1384,
+      "y": 383,
+      "priority": 1.034,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-receipt-printer",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-printer-paper",
+      "word": "printer paper",
+      "translation": "打印纸",
+      "x": 1408,
+      "y": 243,
+      "priority": 2.035,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-printer-paper",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-printer-button",
+      "word": "printer button",
+      "translation": "打印机按钮",
+      "x": 1434,
+      "y": 326,
+      "priority": 4.036,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-printer-button",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-paper-roll",
+      "word": "receipt paper roll",
+      "translation": "小票纸卷",
+      "x": 1329,
+      "y": 522,
+      "priority": 2.037,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-paper-roll",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-cardboard-core",
+      "word": "cardboard core",
+      "translation": "纸筒芯",
+      "x": 1346,
+      "y": 448,
+      "priority": 4.038,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-cardboard-core",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-stapler",
+      "word": "stapler",
+      "translation": "订书机",
+      "x": 1517,
+      "y": 507,
+      "priority": 1.039,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-stapler",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-staple-magazine",
+      "word": "staple magazine",
+      "translation": "订书钉槽",
+      "x": 1498,
+      "y": 543,
+      "priority": 4.04,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-staple-magazine",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-stapler-base",
+      "word": "stapler base",
+      "translation": "订书机底座",
+      "x": 1516,
+      "y": 569,
+      "priority": 3.041,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-stapler-base",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-anvil-plate",
+      "word": "anvil plate",
+      "translation": "弯钉板",
+      "x": 1457,
+      "y": 571,
+      "priority": 5.042,
+      "minLevel": 4,
+      "sourceVisualRegion": "outpatient-registration-region-anvil-plate",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-file-folder",
+      "word": "file folder",
+      "translation": "文件夹",
+      "x": 79,
+      "y": 365,
+      "priority": 1.043,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-file-folder",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-folder-tab",
+      "word": "folder tab",
+      "translation": "文件夹标签耳",
+      "x": 166,
+      "y": 209,
+      "priority": 3.044,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-folder-tab",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-file-holder",
+      "word": "desktop file organizer",
+      "translation": "桌面文件架",
+      "x": 23,
+      "y": 543,
+      "priority": 2.045,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-file-holder",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-clipboard",
+      "word": "clipboard",
+      "translation": "写字夹板",
+      "x": 166,
+      "y": 876,
+      "priority": 1.046,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-clipboard",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-metal-clip",
+      "word": "metal clip",
+      "translation": "金属夹",
+      "x": 293,
+      "y": 548,
+      "priority": 3.047,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-metal-clip",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-hanging-hole",
+      "word": "hanging hole",
+      "translation": "挂孔",
+      "x": 283,
+      "y": 494,
+      "priority": 4.048,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-hanging-hole",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-form",
+      "word": "form",
+      "translation": "表格",
+      "x": 368,
+      "y": 700,
+      "priority": 2.049,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-form",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-pink-sheet",
+      "word": "pink sheet",
+      "translation": "粉色纸张",
+      "x": 399,
+      "y": 826,
+      "priority": 3.05,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-pink-sheet",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-counter-pen",
+      "word": "counter pen",
+      "translation": "柜台笔",
+      "x": 493,
+      "y": 406,
+      "priority": 2.051,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-counter-pen",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-pen-base",
+      "word": "pen base",
+      "translation": "笔座",
+      "x": 448,
+      "y": 524,
+      "priority": 3.052,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-pen-base",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-pen-chain",
+      "word": "pen chain",
+      "translation": "笔链",
+      "x": 555,
+      "y": 497,
+      "priority": 3.053,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-pen-chain",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-pocket-clip",
+      "word": "pocket clip",
+      "translation": "笔夹",
+      "x": 498,
+      "y": 357,
+      "priority": 5.054,
+      "minLevel": 4,
+      "sourceVisualRegion": "outpatient-registration-region-pocket-clip",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-computer-monitor",
+      "word": "computer monitor",
+      "translation": "电脑显示器",
+      "x": 415,
+      "y": 95,
+      "priority": 1.055,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-computer-monitor",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-ventilation-grille",
+      "word": "ventilation grille",
+      "translation": "散热格栅",
+      "x": 497,
+      "y": 49,
+      "priority": 4.056,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-ventilation-grille",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-monitor-stand",
+      "word": "monitor stand",
+      "translation": "显示器支架",
+      "x": 222,
+      "y": 152,
+      "priority": 2.057,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-monitor-stand",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-keyboard",
+      "word": "keyboard",
+      "translation": "键盘",
+      "x": 427,
+      "y": 245,
+      "priority": 2.058,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-keyboard",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-computer-mouse",
+      "word": "computer mouse",
+      "translation": "鼠标",
+      "x": 674,
+      "y": 289,
+      "priority": 2.059,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-computer-mouse",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-scroll-wheel",
+      "word": "scroll wheel",
+      "translation": "滚轮",
+      "x": 643,
+      "y": 283,
+      "priority": 5.06,
+      "minLevel": 4,
+      "sourceVisualRegion": "outpatient-registration-region-scroll-wheel",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-blank-card",
+      "word": "blank card",
+      "translation": "空白卡片",
+      "x": 812,
+      "y": 702,
+      "priority": 2.061,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-blank-card",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-stack-of-slips",
+      "word": "stack of slips",
+      "translation": "一叠纸条",
+      "x": 1093,
+      "y": 708,
+      "priority": 2.062,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-stack-of-slips",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-paper-slip",
+      "word": "paper slip",
+      "translation": "纸条",
+      "x": 1088,
+      "y": 653,
+      "priority": 3.063,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-paper-slip",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-hand-stamp",
+      "word": "hand stamp",
+      "translation": "手持印章",
+      "x": 1283,
+      "y": 751,
+      "priority": 1.064,
+      "minLevel": 0,
+      "sourceVisualRegion": "outpatient-registration-region-hand-stamp",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-stamp-handle",
+      "word": "stamp handle",
+      "translation": "印章柄",
+      "x": 1322,
+      "y": 657,
+      "priority": 3.065,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-stamp-handle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-ink-pad",
+      "word": "ink pad",
+      "translation": "印台",
+      "x": 1458,
+      "y": 786,
+      "priority": 2.066,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-ink-pad",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-ink-pad-lid",
+      "word": "ink pad lid",
+      "translation": "印台盖",
+      "x": 1477,
+      "y": 694,
+      "priority": 3.067,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-ink-pad-lid",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-countertop",
+      "word": "countertop",
+      "translation": "台面",
+      "x": 947,
+      "y": 803,
+      "priority": 2.068,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-countertop",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-desk-phone",
+      "word": "desk phone",
+      "translation": "座机",
+      "x": 982,
+      "y": 90,
+      "priority": 2.069,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-desk-phone",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-handset",
+      "word": "handset",
+      "translation": "电话听筒",
+      "x": 918,
+      "y": 51,
+      "priority": 3.07,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-handset",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-coiled-cord",
+      "word": "coiled cord",
+      "translation": "螺旋电话线",
+      "x": 858,
+      "y": 110,
+      "priority": 4.071,
+      "minLevel": 3,
+      "sourceVisualRegion": "outpatient-registration-region-coiled-cord",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-letter-tray",
+      "word": "letter tray",
+      "translation": "文件盘",
+      "x": 1417,
+      "y": 99,
+      "priority": 2.072,
+      "minLevel": 1,
+      "sourceVisualRegion": "outpatient-registration-region-letter-tray",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-stack-of-paper",
+      "word": "stack of paper",
+      "translation": "一叠纸",
+      "x": 1288,
+      "y": 42,
+      "priority": 3.073,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-stack-of-paper",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "outpatient-registration-cabinet-handle",
+      "word": "cabinet handle",
+      "translation": "柜门拉手",
+      "x": 1140,
+      "y": 204,
+      "priority": 3.074,
+      "minLevel": 2,
+      "sourceVisualRegion": "outpatient-registration-region-cabinet-handle",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "visualRegions": [
+    {
+      "id": "outpatient-registration-region-scanner-window",
+      "description": "Transparent red face at the front of the scanner.",
+      "kind": "part",
+      "x": 861,
+      "y": 307,
+      "width": 50,
+      "height": 24
+    },
+    {
+      "id": "outpatient-registration-region-barcode-scanner",
+      "description": "Cream-colored body to the left of the red window.",
+      "kind": "object",
+      "x": 766,
+      "y": 249,
+      "width": 48,
+      "height": 32
+    },
+    {
+      "id": "outpatient-registration-region-scanner-grip",
+      "description": "Pale portion of the sloping handle below the scanner head.",
+      "kind": "part",
+      "x": 722,
+      "y": 408,
+      "width": 26,
+      "height": 30
+    },
+    {
+      "id": "outpatient-registration-region-trigger",
+      "description": "Inset black trigger on the inside of the cream handle.",
+      "kind": "part",
+      "x": 772,
+      "y": 372,
+      "width": 14,
+      "height": 22
+    },
+    {
+      "id": "outpatient-registration-region-scanner-stand",
+      "description": "Wide black foot supporting the scanner.",
+      "kind": "object",
+      "x": 781,
+      "y": 573,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "id": "outpatient-registration-region-support-arm",
+      "description": "Dark upright rising from the stand to the underside of the scanner.",
+      "kind": "part",
+      "x": 800,
+      "y": 468,
+      "width": 18,
+      "height": 36
+    },
+    {
+      "id": "outpatient-registration-region-scanner-cable",
+      "description": "Black cable curving around the left side of the stand.",
+      "kind": "part",
+      "x": 640,
+      "y": 446,
+      "width": 4,
+      "height": 12
+    },
+    {
+      "id": "outpatient-registration-region-payment-terminal",
+      "description": "Dark casing across the lower front of the angled payment device.",
+      "kind": "object",
+      "x": 1063,
+      "y": 494,
+      "width": 50,
+      "height": 14
+    },
+    {
+      "id": "outpatient-registration-region-terminal-screen",
+      "description": "Gray display surface inside the bezel at the top of the terminal.",
+      "kind": "part",
+      "x": 1110,
+      "y": 328,
+      "width": 60,
+      "height": 30
+    },
+    {
+      "id": "outpatient-registration-region-keypad",
+      "description": "Central rows of small gray keys above the three colored keys.",
+      "kind": "part",
+      "x": 1100,
+      "y": 426,
+      "width": 30,
+      "height": 12
+    },
+    {
+      "id": "outpatient-registration-region-red-key",
+      "description": "Leftmost colored key at the bottom of the keypad.",
+      "kind": "part",
+      "x": 1049,
+      "y": 462,
+      "width": 16,
+      "height": 8
+    },
+    {
+      "id": "outpatient-registration-region-yellow-key",
+      "description": "Middle colored key along the bottom of the keypad.",
+      "kind": "part",
+      "x": 1091,
+      "y": 470,
+      "width": 16,
+      "height": 8
+    },
+    {
+      "id": "outpatient-registration-region-green-key",
+      "description": "Rightmost colored key along the bottom of the keypad.",
+      "kind": "part",
+      "x": 1133,
+      "y": 472,
+      "width": 18,
+      "height": 8
+    },
+    {
+      "id": "outpatient-registration-region-card-slot",
+      "description": "Long dark opening on the front edge of the terminal below the keypad.",
+      "kind": "part",
+      "x": 1075,
+      "y": 522,
+      "width": 36,
+      "height": 4
+    },
+    {
+      "id": "outpatient-registration-region-receipt-printer",
+      "description": "Broad black front of the printer to the right of the terminal.",
+      "kind": "object",
+      "x": 1352,
+      "y": 373,
+      "width": 64,
+      "height": 20
+    },
+    {
+      "id": "outpatient-registration-region-printer-paper",
+      "description": "Arched strip of white paper emerging from the top of the printer.",
+      "kind": "object",
+      "x": 1384,
+      "y": 224,
+      "width": 48,
+      "height": 38
+    },
+    {
+      "id": "outpatient-registration-region-printer-button",
+      "description": "Small dark rectangular button on the sloping printer lid.",
+      "kind": "part",
+      "x": 1427,
+      "y": 322,
+      "width": 14,
+      "height": 8
+    },
+    {
+      "id": "outpatient-registration-region-paper-roll",
+      "description": "White cylindrical roll standing upright in front of the printer.",
+      "kind": "object",
+      "x": 1309,
+      "y": 502,
+      "width": 40,
+      "height": 40
+    },
+    {
+      "id": "outpatient-registration-region-cardboard-core",
+      "description": "Brown cardboard wall around the opening at the center of the roll.",
+      "kind": "part",
+      "x": 1342,
+      "y": 446,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "outpatient-registration-region-stapler",
+      "description": "Black upper arm of the stapler to the right of the paper roll.",
+      "kind": "object",
+      "x": 1493,
+      "y": 497,
+      "width": 48,
+      "height": 20
+    },
+    {
+      "id": "outpatient-registration-region-staple-magazine",
+      "description": "Silvery channel below the black upper arm of the stapler.",
+      "kind": "part",
+      "x": 1490,
+      "y": 541,
+      "width": 16,
+      "height": 4
+    },
+    {
+      "id": "outpatient-registration-region-stapler-base",
+      "description": "Black lower arm extending to the right behind the stapler's front foot.",
+      "kind": "part",
+      "x": 1508,
+      "y": 567,
+      "width": 16,
+      "height": 4
+    },
+    {
+      "id": "outpatient-registration-region-anvil-plate",
+      "description": "Small silver plate on the lower front of the stapler, beneath its nose.",
+      "kind": "part",
+      "x": 1451,
+      "y": 569,
+      "width": 12,
+      "height": 4
+    },
+    {
+      "id": "outpatient-registration-region-file-folder",
+      "description": "Blue front folder in the group of colored folders.",
+      "kind": "object",
+      "x": 55,
+      "y": 343,
+      "width": 48,
+      "height": 44
+    },
+    {
+      "id": "outpatient-registration-region-folder-tab",
+      "description": "Raised pink indexing tab at the top of the back folder.",
+      "kind": "part",
+      "x": 144,
+      "y": 203,
+      "width": 44,
+      "height": 12
+    },
+    {
+      "id": "outpatient-registration-region-file-holder",
+      "description": "Clear front corner of the holder containing the colored folders.",
+      "kind": "object",
+      "x": 19,
+      "y": 526,
+      "width": 8,
+      "height": 34
+    },
+    {
+      "id": "outpatient-registration-region-clipboard",
+      "description": "Brown board exposed below the lower left corner of the overlapping sheets.",
+      "kind": "object",
+      "x": 154,
+      "y": 872,
+      "width": 24,
+      "height": 8
+    },
+    {
+      "id": "outpatient-registration-region-metal-clip",
+      "description": "Broad silver clamp at the top edge of the clipboard.",
+      "kind": "part",
+      "x": 273,
+      "y": 538,
+      "width": 40,
+      "height": 20
+    },
+    {
+      "id": "outpatient-registration-region-hanging-hole",
+      "description": "Round opening through the upper end of the metal clip.",
+      "kind": "part",
+      "x": 278,
+      "y": 491,
+      "width": 10,
+      "height": 6
+    },
+    {
+      "id": "outpatient-registration-region-form",
+      "description": "Pale yellow ruled sheet fastened to the front of the clipboard.",
+      "kind": "object",
+      "x": 335,
+      "y": 684,
+      "width": 66,
+      "height": 32
+    },
+    {
+      "id": "outpatient-registration-region-pink-sheet",
+      "description": "Exposed band of pink paper below the yellow form.",
+      "kind": "object",
+      "x": 385,
+      "y": 823,
+      "width": 28,
+      "height": 6
+    },
+    {
+      "id": "outpatient-registration-region-counter-pen",
+      "description": "Black barrel of the tethered pen resting at an angle in its base.",
+      "kind": "object",
+      "x": 490,
+      "y": 396,
+      "width": 6,
+      "height": 20
+    },
+    {
+      "id": "outpatient-registration-region-pen-base",
+      "description": "Round black holder below the tethered pen.",
+      "kind": "object",
+      "x": 435,
+      "y": 520,
+      "width": 26,
+      "height": 8
+    },
+    {
+      "id": "outpatient-registration-region-pen-chain",
+      "description": "Metal links descending from the pen and curving onto the counter.",
+      "kind": "part",
+      "x": 553,
+      "y": 495,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "outpatient-registration-region-pocket-clip",
+      "description": "Thin clip running down the left side of the black pen barrel.",
+      "kind": "part",
+      "x": 497,
+      "y": 352,
+      "width": 2,
+      "height": 10
+    },
+    {
+      "id": "outpatient-registration-region-computer-monitor",
+      "description": "Broad black rear casing of the monitor above its stand.",
+      "kind": "object",
+      "x": 395,
+      "y": 77,
+      "width": 40,
+      "height": 36
+    },
+    {
+      "id": "outpatient-registration-region-ventilation-grille",
+      "description": "Rows of narrow openings near the right edge of the monitor's back.",
+      "kind": "part",
+      "x": 485,
+      "y": 37,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "outpatient-registration-region-monitor-stand",
+      "description": "Sloped black support beneath the back of the monitor.",
+      "kind": "part",
+      "x": 205,
+      "y": 138,
+      "width": 34,
+      "height": 28
+    },
+    {
+      "id": "outpatient-registration-region-keyboard",
+      "description": "Keyboard behind the pen and to the left of the mouse.",
+      "kind": "object",
+      "x": 409,
+      "y": 241,
+      "width": 36,
+      "height": 8
+    },
+    {
+      "id": "outpatient-registration-region-computer-mouse",
+      "description": "Domed black mouse to the right of the keyboard.",
+      "kind": "object",
+      "x": 662,
+      "y": 281,
+      "width": 24,
+      "height": 16
+    },
+    {
+      "id": "outpatient-registration-region-scroll-wheel",
+      "description": "Narrow dark wheel between the two mouse buttons.",
+      "kind": "part",
+      "x": 641,
+      "y": 280,
+      "width": 4,
+      "height": 6
+    },
+    {
+      "id": "outpatient-registration-region-blank-card",
+      "description": "Plain white face of the rounded rectangular card beneath the scanner.",
+      "kind": "object",
+      "x": 790,
+      "y": 689,
+      "width": 44,
+      "height": 26
+    },
+    {
+      "id": "outpatient-registration-region-stack-of-slips",
+      "description": "Layered white edges of the stack between the card and the stamp.",
+      "kind": "object",
+      "x": 1077,
+      "y": 705,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "outpatient-registration-region-paper-slip",
+      "description": "Top ruled sheet of the small white stack.",
+      "kind": "object",
+      "x": 1064,
+      "y": 643,
+      "width": 48,
+      "height": 20
+    },
+    {
+      "id": "outpatient-registration-region-hand-stamp",
+      "description": "Rectangular black stamp body directly beneath the red-brown handle.",
+      "kind": "object",
+      "x": 1267,
+      "y": 743,
+      "width": 32,
+      "height": 16
+    },
+    {
+      "id": "outpatient-registration-region-stamp-handle",
+      "description": "Narrow red-brown grip above the black stamp body.",
+      "kind": "part",
+      "x": 1313,
+      "y": 647,
+      "width": 18,
+      "height": 20
+    },
+    {
+      "id": "outpatient-registration-region-ink-pad",
+      "description": "Exposed blue inking surface next to the stamp.",
+      "kind": "object",
+      "x": 1441,
+      "y": 778,
+      "width": 34,
+      "height": 16
+    },
+    {
+      "id": "outpatient-registration-region-ink-pad-lid",
+      "description": "Dark inner face of the open lid above the blue inking surface.",
+      "kind": "part",
+      "x": 1457,
+      "y": 682,
+      "width": 40,
+      "height": 24
+    },
+    {
+      "id": "outpatient-registration-region-countertop",
+      "description": "Uncovered speckled countertop below the card and paper slips.",
+      "kind": "object",
+      "x": 924,
+      "y": 791,
+      "width": 46,
+      "height": 24
+    },
+    {
+      "id": "outpatient-registration-region-desk-phone",
+      "description": "Black telephone body beneath its keypad on the rear worktop.",
+      "kind": "object",
+      "x": 968,
+      "y": 85,
+      "width": 28,
+      "height": 10
+    },
+    {
+      "id": "outpatient-registration-region-handset",
+      "description": "Black receiver resting at the left side of the desk phone.",
+      "kind": "part",
+      "x": 911,
+      "y": 38,
+      "width": 14,
+      "height": 26
+    },
+    {
+      "id": "outpatient-registration-region-coiled-cord",
+      "description": "Coiled black cord on the surface just to the left of the phone.",
+      "kind": "part",
+      "x": 845,
+      "y": 108,
+      "width": 26,
+      "height": 4
+    },
+    {
+      "id": "outpatient-registration-region-letter-tray",
+      "description": "Right-hand wire frame supporting the paper on two levels.",
+      "kind": "object",
+      "x": 1414,
+      "y": 90,
+      "width": 6,
+      "height": 18
+    },
+    {
+      "id": "outpatient-registration-region-stack-of-paper",
+      "description": "White paper stacked on the upper level of the letter tray.",
+      "kind": "object",
+      "x": 1257,
+      "y": 35,
+      "width": 62,
+      "height": 14
+    },
+    {
+      "id": "outpatient-registration-region-cabinet-handle",
+      "description": "Horizontal silver handle beneath the right side of the rear worktop.",
+      "kind": "part",
+      "x": 1128,
+      "y": 202,
+      "width": 24,
+      "height": 4
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "outpatient-registration-zone-barcode-scanner",
+      "title": "Barcode scanner",
+      "translation": "条码扫描器",
+      "description": "A cream-colored handheld scanner rests in a black stand. The red window, curved grip and loop of cable are visible.",
+      "x": 610,
+      "y": 197,
+      "width": 387,
+      "height": 438,
+      "targetScale": 2.7,
+      "labelIds": [
+        "outpatient-registration-scanner-window",
+        "outpatient-registration-barcode-scanner",
+        "outpatient-registration-scanner-grip",
+        "outpatient-registration-trigger",
+        "outpatient-registration-scanner-stand",
+        "outpatient-registration-support-arm",
+        "outpatient-registration-scanner-cable"
+      ]
+    },
+    {
+      "id": "outpatient-registration-zone-payment-terminal",
+      "title": "Payment terminal",
+      "translation": "支付终端",
+      "description": "A gray screen sits above rows of keys. Three colored keys and a dark card slot are visible at the front.",
+      "x": 998,
+      "y": 276,
+      "width": 251,
+      "height": 292,
+      "targetScale": 2.9,
+      "labelIds": [
+        "outpatient-registration-payment-terminal",
+        "outpatient-registration-terminal-screen",
+        "outpatient-registration-keypad",
+        "outpatient-registration-red-key",
+        "outpatient-registration-yellow-key",
+        "outpatient-registration-green-key",
+        "outpatient-registration-card-slot"
+      ]
+    },
+    {
+      "id": "outpatient-registration-zone-printer-and-stapler",
+      "title": "Printer and stapler",
+      "translation": "打印机与订书机",
+      "description": "A strip of paper curls out of the printer. An upright spare roll and a small stapler sit beside it.",
+      "x": 1240,
+      "y": 165,
+      "width": 360,
+      "height": 435,
+      "targetScale": 2.75,
+      "labelIds": [
+        "outpatient-registration-receipt-printer",
+        "outpatient-registration-printer-paper",
+        "outpatient-registration-printer-button",
+        "outpatient-registration-paper-roll",
+        "outpatient-registration-cardboard-core",
+        "outpatient-registration-stapler",
+        "outpatient-registration-staple-magazine",
+        "outpatient-registration-stapler-base",
+        "outpatient-registration-anvil-plate"
+      ]
+    },
+    {
+      "id": "outpatient-registration-zone-clipboard-and-folders",
+      "title": "Clipboard and folders",
+      "translation": "写字夹板与文件夹",
+      "description": "Colored folders stand in a clear holder. On the counter, a metal clip holds a ruled form over a pink sheet.",
+      "x": 0,
+      "y": 185,
+      "width": 692,
+      "height": 715,
+      "targetScale": 2.55,
+      "labelIds": [
+        "outpatient-registration-file-folder",
+        "outpatient-registration-folder-tab",
+        "outpatient-registration-file-holder",
+        "outpatient-registration-clipboard",
+        "outpatient-registration-metal-clip",
+        "outpatient-registration-hanging-hole",
+        "outpatient-registration-form",
+        "outpatient-registration-pink-sheet"
+      ]
+    },
+    {
+      "id": "outpatient-registration-zone-counter-pen-and-computer",
+      "title": "Counter pen and computer",
+      "translation": "柜台用笔与电脑",
+      "description": "A tethered pen sits in a round base in front of the keyboard. The back of the monitor and a mouse are visible behind it.",
+      "x": 0,
+      "y": 0,
+      "width": 745,
+      "height": 555,
+      "targetScale": 2.5,
+      "labelIds": [
+        "outpatient-registration-counter-pen",
+        "outpatient-registration-pen-base",
+        "outpatient-registration-pen-chain",
+        "outpatient-registration-pocket-clip",
+        "outpatient-registration-computer-monitor",
+        "outpatient-registration-ventilation-grille",
+        "outpatient-registration-monitor-stand",
+        "outpatient-registration-keyboard",
+        "outpatient-registration-computer-mouse",
+        "outpatient-registration-scroll-wheel"
+      ]
+    },
+    {
+      "id": "outpatient-registration-zone-cards-slips-and-stamp",
+      "title": "Cards, slips and stamp",
+      "translation": "卡片、纸条与印章",
+      "description": "A plain white card and a stack of small ruled slips lie beside a hand stamp and an open blue ink pad.",
+      "x": 680,
+      "y": 570,
+      "width": 920,
+      "height": 295,
+      "targetScale": 2.65,
+      "labelIds": [
+        "outpatient-registration-blank-card",
+        "outpatient-registration-stack-of-slips",
+        "outpatient-registration-paper-slip",
+        "outpatient-registration-hand-stamp",
+        "outpatient-registration-stamp-handle",
+        "outpatient-registration-ink-pad",
+        "outpatient-registration-ink-pad-lid",
+        "outpatient-registration-countertop"
+      ]
+    },
+    {
+      "id": "outpatient-registration-zone-back-counter",
+      "title": "Back counter",
+      "translation": "后方工作台",
+      "description": "A desk phone and a two-tier paper tray sit above wood-front cabinets with metal handles.",
+      "x": 611,
+      "y": 0,
+      "width": 863,
+      "height": 211,
+      "targetScale": 2.55,
+      "labelIds": [
+        "outpatient-registration-desk-phone",
+        "outpatient-registration-handset",
+        "outpatient-registration-coiled-cord",
+        "outpatient-registration-letter-tray",
+        "outpatient-registration-stack-of-paper",
+        "outpatient-registration-cabinet-handle"
+      ]
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "outpatient-registration-first-visit",
+      "word": "first visit",
+      "translation": "初诊"
+    },
+    {
+      "id": "outpatient-registration-follow-up-visit",
+      "word": "follow-up visit",
+      "translation": "复诊"
+    },
+    {
+      "id": "outpatient-registration-outpatient-clinic",
+      "word": "outpatient clinic",
+      "translation": "门诊部"
+    },
+    {
+      "id": "outpatient-registration-registration-desk",
+      "word": "registration desk",
+      "translation": "挂号处"
+    },
+    {
+      "id": "outpatient-registration-billing-office",
+      "word": "billing office",
+      "translation": "收费处"
+    },
+    {
+      "id": "outpatient-registration-clinic-hours",
+      "word": "clinic hours",
+      "translation": "门诊时间"
+    },
+    {
+      "id": "outpatient-registration-appointment-slot",
+      "word": "appointment slot",
+      "translation": "可预约时段"
+    },
+    {
+      "id": "outpatient-registration-earliest-available-appointment",
+      "word": "earliest available appointment",
+      "translation": "最早可约的号"
+    },
+    {
+      "id": "outpatient-registration-same-day-appointment",
+      "word": "same-day appointment",
+      "translation": "当天的预约"
+    },
+    {
+      "id": "outpatient-registration-morning-appointment",
+      "word": "morning appointment",
+      "translation": "上午的预约"
+    },
+    {
+      "id": "outpatient-registration-appointment-date",
+      "word": "appointment date",
+      "translation": "预约日期"
+    },
+    {
+      "id": "outpatient-registration-appointment-time",
+      "word": "appointment time",
+      "translation": "预约时间"
+    },
+    {
+      "id": "outpatient-registration-appointment-reminder",
+      "word": "appointment reminder",
+      "translation": "就诊预约提醒"
+    },
+    {
+      "id": "outpatient-registration-appointment-reference-number",
+      "word": "appointment reference number",
+      "translation": "预约编号"
+    },
+    {
+      "id": "outpatient-registration-waiting-list",
+      "word": "waiting list",
+      "translation": "候补名单"
+    },
+    {
+      "id": "outpatient-registration-last-minute-opening",
+      "word": "last-minute opening",
+      "translation": "临时空出的号"
+    },
+    {
+      "id": "outpatient-registration-book-a-follow-up",
+      "word": "book a follow-up",
+      "translation": "预约复诊"
+    },
+    {
+      "id": "outpatient-registration-move-my-appointment-up",
+      "word": "move my appointment up",
+      "translation": "把我的预约提前"
+    },
+    {
+      "id": "outpatient-registration-push-my-appointment-back",
+      "word": "push my appointment back",
+      "translation": "把我的预约推迟"
+    },
+    {
+      "id": "outpatient-registration-keep-my-original-appointment",
+      "word": "keep my original appointment",
+      "translation": "保留我原来的预约"
+    },
+    {
+      "id": "outpatient-registration-missed-appointment",
+      "word": "missed appointment",
+      "translation": "错过的预约"
+    },
+    {
+      "id": "outpatient-registration-check-in-online",
+      "word": "check in online",
+      "translation": "在线签到"
+    },
+    {
+      "id": "outpatient-registration-registration-form",
+      "word": "registration form",
+      "translation": "挂号表"
+    },
+    {
+      "id": "outpatient-registration-required-field",
+      "word": "required field",
+      "translation": "必填项"
+    },
+    {
+      "id": "outpatient-registration-full-name",
+      "word": "full name",
+      "translation": "姓名全称"
+    },
+    {
+      "id": "outpatient-registration-date-of-birth",
+      "word": "date of birth",
+      "translation": "出生日期"
+    },
+    {
+      "id": "outpatient-registration-preferred-name",
+      "word": "preferred name",
+      "translation": "希望使用的称呼"
+    },
+    {
+      "id": "outpatient-registration-photo-id",
+      "word": "photo ID",
+      "translation": "带照片的身份证件"
+    },
+    {
+      "id": "outpatient-registration-patient-id",
+      "word": "patient ID",
+      "translation": "患者编号"
+    },
+    {
+      "id": "outpatient-registration-insurance-card",
+      "word": "insurance card",
+      "translation": "保险卡"
+    },
+    {
+      "id": "outpatient-registration-membership-number",
+      "word": "membership number",
+      "translation": "会员编号"
+    },
+    {
+      "id": "outpatient-registration-proof-of-address",
+      "word": "proof of address",
+      "translation": "住址证明"
+    },
+    {
+      "id": "outpatient-registration-mailing-address",
+      "word": "mailing address",
+      "translation": "邮寄地址"
+    },
+    {
+      "id": "outpatient-registration-mobile-number",
+      "word": "mobile number",
+      "translation": "手机号码"
+    },
+    {
+      "id": "outpatient-registration-update-my-details",
+      "word": "update my details",
+      "translation": "更新我的个人资料"
+    },
+    {
+      "id": "outpatient-registration-correct-the-spelling-of-my-name",
+      "word": "correct the spelling of my name",
+      "translation": "更正我姓名的拼写"
+    },
+    {
+      "id": "outpatient-registration-sign-here",
+      "word": "sign here",
+      "translation": "请在这里签名"
+    },
+    {
+      "id": "outpatient-registration-take-a-number",
+      "word": "take a number",
+      "translation": "取号"
+    },
+    {
+      "id": "outpatient-registration-queue-number",
+      "word": "queue number",
+      "translation": "排队号码"
+    },
+    {
+      "id": "outpatient-registration-wait-for-my-number",
+      "word": "wait for my number",
+      "translation": "等候叫号"
+    },
+    {
+      "id": "outpatient-registration-have-i-missed-my-turn",
+      "word": "Have I missed my turn?",
+      "translation": "我错过叫号了吗？"
+    },
+    {
+      "id": "outpatient-registration-which-counter-should-i-go-to",
+      "word": "Which counter should I go to?",
+      "translation": "我应该去哪个窗口？"
+    },
+    {
+      "id": "outpatient-registration-waiting-area",
+      "word": "waiting area",
+      "translation": "等候区"
+    },
+    {
+      "id": "outpatient-registration-consultation-room",
+      "word": "consultation room",
+      "translation": "诊室"
+    },
+    {
+      "id": "outpatient-registration-registration-fee",
+      "word": "registration fee",
+      "translation": "挂号费"
+    },
+    {
+      "id": "outpatient-registration-consultation-fee",
+      "word": "consultation fee",
+      "translation": "诊察费"
+    },
+    {
+      "id": "outpatient-registration-facility-fee",
+      "word": "facility fee",
+      "translation": "设施使用费"
+    },
+    {
+      "id": "outpatient-registration-lab-fee",
+      "word": "lab fee",
+      "translation": "检验费"
+    },
+    {
+      "id": "outpatient-registration-estimated-cost",
+      "word": "estimated cost",
+      "translation": "预计费用"
+    },
+    {
+      "id": "outpatient-registration-fee-schedule",
+      "word": "fee schedule",
+      "translation": "收费价目表"
+    },
+    {
+      "id": "outpatient-registration-is-there-a-separate-charge",
+      "word": "Is there a separate charge?",
+      "translation": "这个项目要另外收费吗？"
+    },
+    {
+      "id": "outpatient-registration-amount-due",
+      "word": "amount due",
+      "translation": "应付金额"
+    },
+    {
+      "id": "outpatient-registration-due-date",
+      "word": "due date",
+      "translation": "付款截止日期"
+    },
+    {
+      "id": "outpatient-registration-pay-in-advance",
+      "word": "pay in advance",
+      "translation": "预先付款"
+    },
+    {
+      "id": "outpatient-registration-pay-in-full",
+      "word": "pay in full",
+      "translation": "全额付清"
+    },
+    {
+      "id": "outpatient-registration-partial-payment",
+      "word": "partial payment",
+      "translation": "部分付款"
+    },
+    {
+      "id": "outpatient-registration-remaining-balance",
+      "word": "remaining balance",
+      "translation": "剩余应付金额"
+    },
+    {
+      "id": "outpatient-registration-payment-method",
+      "word": "payment method",
+      "translation": "付款方式"
+    },
+    {
+      "id": "outpatient-registration-cash-payment",
+      "word": "cash payment",
+      "translation": "现金付款"
+    },
+    {
+      "id": "outpatient-registration-debit-card",
+      "word": "debit card",
+      "translation": "借记卡"
+    },
+    {
+      "id": "outpatient-registration-credit-card",
+      "word": "credit card",
+      "translation": "信用卡"
+    },
+    {
+      "id": "outpatient-registration-contactless-payment",
+      "word": "contactless payment",
+      "translation": "非接触式支付"
+    },
+    {
+      "id": "outpatient-registration-mobile-payment",
+      "word": "mobile payment",
+      "translation": "移动支付"
+    },
+    {
+      "id": "outpatient-registration-insert-your-card",
+      "word": "insert your card",
+      "translation": "请插卡"
+    },
+    {
+      "id": "outpatient-registration-enter-your-pin",
+      "word": "enter your PIN",
+      "translation": "请输入银行卡密码"
+    },
+    {
+      "id": "outpatient-registration-exact-change",
+      "word": "exact change",
+      "translation": "刚好付清的零钱"
+    },
+    {
+      "id": "outpatient-registration-payment-declined",
+      "word": "payment declined",
+      "translation": "付款被拒"
+    },
+    {
+      "id": "outpatient-registration-pending-payment",
+      "word": "pending payment",
+      "translation": "待处理的付款"
+    },
+    {
+      "id": "outpatient-registration-transaction-reference",
+      "word": "transaction reference",
+      "translation": "交易参考号"
+    },
+    {
+      "id": "outpatient-registration-proof-of-payment",
+      "word": "proof of payment",
+      "translation": "付款凭证"
+    },
+    {
+      "id": "outpatient-registration-printed-receipt",
+      "word": "printed receipt",
+      "translation": "纸质收据"
+    },
+    {
+      "id": "outpatient-registration-email-receipt",
+      "word": "email receipt",
+      "translation": "电子邮件收据"
+    },
+    {
+      "id": "outpatient-registration-receipt-number",
+      "word": "receipt number",
+      "translation": "收据编号"
+    },
+    {
+      "id": "outpatient-registration-receipt-reprint",
+      "word": "receipt reprint",
+      "translation": "重新打印收据"
+    },
+    {
+      "id": "outpatient-registration-itemized-bill",
+      "word": "itemized bill",
+      "translation": "费用明细单"
+    },
+    {
+      "id": "outpatient-registration-billing-statement",
+      "word": "billing statement",
+      "translation": "费用对账单"
+    },
+    {
+      "id": "outpatient-registration-date-of-service",
+      "word": "date of service",
+      "translation": "就诊服务日期"
+    },
+    {
+      "id": "outpatient-registration-line-item",
+      "word": "line item",
+      "translation": "账单中的单个项目"
+    },
+    {
+      "id": "outpatient-registration-unit-price",
+      "word": "unit price",
+      "translation": "单价"
+    },
+    {
+      "id": "outpatient-registration-subtotal",
+      "word": "subtotal",
+      "translation": "小计"
+    },
+    {
+      "id": "outpatient-registration-total-charges",
+      "word": "total charges",
+      "translation": "费用总额"
+    },
+    {
+      "id": "outpatient-registration-amount-paid",
+      "word": "amount paid",
+      "translation": "已付金额"
+    },
+    {
+      "id": "outpatient-registration-insurance-payment",
+      "word": "insurance payment",
+      "translation": "保险方已付金额"
+    },
+    {
+      "id": "outpatient-registration-patient-responsibility",
+      "word": "patient responsibility",
+      "translation": "患者应付金额"
+    },
+    {
+      "id": "outpatient-registration-duplicate-charge",
+      "word": "duplicate charge",
+      "translation": "重复收费"
+    },
+    {
+      "id": "outpatient-registration-billing-error",
+      "word": "billing error",
+      "translation": "账单错误"
+    },
+    {
+      "id": "outpatient-registration-request-a-refund",
+      "word": "request a refund",
+      "translation": "申请退款"
+    },
+    {
+      "id": "outpatient-registration-refund-status",
+      "word": "refund status",
+      "translation": "退款进度"
+    },
+    {
+      "id": "outpatient-registration-corrected-bill",
+      "word": "corrected bill",
+      "translation": "更正后的账单"
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "outpatient-registration-scanner-window"
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/outpatient-registration-v1.jpg",
+    "reviewedAssetSha256": "27dfdf5b9ebc80e5ce70046a9f31c920fd5abf7ce085624be6263cd7fbc838eb",
+    "rationale": "The red scanning window, the cream-colored scanner housing and its stand have separate anchors. The plain white card, slips and colored keypad buttons are named by their visible features. Bill contents, patient identifiers, queue numbers, amounts and transaction outcomes stay in the word index.",
+    "previousLabelCount": 60,
+    "retainedLabelCount": 55,
+    "removedLabelCount": 5,
+    "removedExamples": [
+      "itemized bill",
+      "patient ID",
+      "queue number",
+      "amount due",
+      "payment declined"
+    ]
+  },
+  "portals": []
+}

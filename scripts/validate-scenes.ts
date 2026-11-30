@@ -98,6 +98,7 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "radiology-suite": 64,
   "ultrasound-exam-room": 75,
   "hospital-reception": 80,
+  "outpatient-registration": 45,
   "optometry-exam-room": 45,
   "dental-operatory": 40,
   "dental-instrument-tray": 28,

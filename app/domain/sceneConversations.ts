@@ -6,6 +6,24 @@ export interface SceneConversation {
 }
 
 export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversation[]>> = {
+  "outpatient-registration": [
+    { title: "门诊报到", roles: ["就诊者", "挂号员"], lines: [
+      ["I have a ten o'clock appointment. Can I check in here?", "我约了十点看诊，可以在这里报到吗？"],
+      ["Yes. May I have your name and date of birth?", "可以。请告诉我您的姓名和出生日期。"],
+      ["My name is Sam Lee. I've also brought my appointment letter.", "我叫萨姆·李，也带来了预约确认信。"],
+      ["Thank you. Could you check the contact details on this form?", "谢谢。请核对一下表上的联系方式。"],
+      ["My phone number has changed. Where should I write the new one?", "我的电话号码换了，新号码填在哪里？"],
+      ["In this box, beside your address. Then take a seat and we'll call your name.", "填在地址旁边的这个框里。然后请坐，我们会叫您的名字。"],
+    ] },
+    { title: "核对收费明细", roles: ["就诊者", "收费员"], lines: [
+      ["Could I have an itemized bill for today's visit?", "能给我一份今天就诊的费用明细单吗？"],
+      ["Of course. I'll print a copy so we can go through it together.", "当然。我打印一份，我们可以一起核对。"],
+      ["I paid a deposit earlier. Where does it show up?", "我之前付过一笔预付款，在单子上哪里能看到？"],
+      ["It's here, just above the remaining balance.", "在这里，就在剩余应付金额的上面。"],
+      ["That makes sense. Can I pay the rest by card?", "明白了。剩下的可以刷卡支付吗？"],
+      ["Yes. Use the card reader in front of you, and I'll give you a receipt.", "可以。请用您面前的读卡器，我会给您收据。"],
+    ] },
+  ],
   "security-checkpoint": [
     { title: "确认安检要求", roles: ["旅客", "安检员"], lines: [
       ["Which queue should I join for this checkpoint?", "这个安检口我应该排哪一队？"],
