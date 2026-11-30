@@ -1,0 +1,37 @@
+diff --git a/public/data/scenes/outpatient-registration.json b/public/data/scenes/outpatient-registration.json
+index 30bda55..aa602a3 100644
+--- a/public/data/scenes/outpatient-registration.json
++++ b/public/data/scenes/outpatient-registration.json
+@@ -76,8 +76,8 @@
+     },
+     {
+       "id": "outpatient-registration-scanner-cable",
+-      "word": "scanner cable",
+-      "translation": "扫描器线缆",
++      "word": "barcode scanner cable",
++      "translation": "条码扫描器连接线",
+       "x": 642,
+       "y": 452,
+       "priority": 3.026,
+@@ -197,8 +197,8 @@
+     },
+     {
+       "id": "outpatient-registration-paper-roll",
+-      "word": "paper roll",
+-      "translation": "纸卷",
++      "word": "receipt paper roll",
++      "translation": "小票纸卷",
+       "x": 1329,
+       "y": 522,
+       "priority": 2.037,
+@@ -285,8 +285,8 @@
+     },
+     {
+       "id": "outpatient-registration-file-holder",
+-      "word": "file holder",
+-      "translation": "文件架",
++      "word": "desktop file organizer",
++      "translation": "桌面文件架",
+       "x": 23,
+       "y": 543,
+       "priority": 2.045,
