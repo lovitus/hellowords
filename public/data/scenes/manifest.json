@@ -108,6 +108,16 @@
       "parentId": "hospital"
     },
     {
+      "id": "lab-patient-services",
+      "title": "Laboratory patient services",
+      "parentId": "hospital-reception"
+    },
+    {
+      "id": "lab-report-kiosk",
+      "title": "Lab report kiosk",
+      "parentId": "lab-patient-services"
+    },
+    {
       "id": "outpatient-registration",
       "title": "Outpatient registration and billing",
       "parentId": "hospital-reception"

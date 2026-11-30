@@ -1650,6 +1650,15 @@
       "height": 12
     },
     {
+      "id": "ticket-dispenser-lower-panel",
+      "description": "White lower side of the queue ticket machine below the rounded cover and to the left of the printed number.",
+      "kind": "part",
+      "x": 631,
+      "y": 539,
+      "width": 32,
+      "height": 20
+    },
+    {
       "id": "receipt-printer-front",
       "description": "Upper front panel of the black receipt printer between the ticket dispenser and the card reader.",
       "kind": "part",
@@ -1914,6 +1923,19 @@
         "y": 331,
         "scaleToObject": true
       },
+      "enterScale": 3.4
+    },
+    {
+      "id": "enter-lab-patient-services",
+      "label": "Visit the laboratory patient service area",
+      "translation": "进入检验科患者服务区",
+      "childSceneId": "lab-patient-services",
+      "sourceVisualRegion": "ticket-dispenser-lower-panel",
+      "x": 631,
+      "y": 539,
+      "width": 32,
+      "height": 20,
+      "portraitMarker": { "x": 647, "y": 549, "scaleToObject": true },
       "enterScale": 3.4
     },
     {

@@ -1,0 +1,1155 @@
+{
+  "id": "lab-report-kiosk",
+  "title": "Lab report kiosk",
+  "translation": "检验报告自助机",
+  "subtitle": "Read the kiosk and collect a paper report",
+  "asset": "/scenes/lab-report-kiosk-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "lab-patient-services",
+  "labels": [
+    {
+      "id": "lab-report-kiosk-kiosk-display",
+      "word": "kiosk display",
+      "translation": "自助机显示屏",
+      "x": 1014,
+      "y": 97,
+      "priority": 2,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-report-kiosk-kiosk-display-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-document-icon",
+      "word": "document icon",
+      "translation": "文档图标",
+      "x": 853,
+      "y": 81,
+      "priority": 3.001,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-kiosk-display-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-dog-ear",
+      "word": "dog-ear",
+      "translation": "折角",
+      "x": 841,
+      "y": 35,
+      "priority": 5.002,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-kiosk-display-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-text-line",
+      "word": "text line",
+      "translation": "文字行",
+      "x": 794,
+      "y": 92,
+      "priority": 5.003,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-kiosk-display-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-display-surround",
+      "word": "display surround",
+      "translation": "显示屏外框",
+      "x": 693,
+      "y": 186,
+      "priority": 4.004,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-kiosk-display-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-round-indicator",
+      "word": "round indicator",
+      "translation": "圆形指示灯",
+      "x": 804,
+      "y": 183,
+      "priority": 6.005,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-report-kiosk-kiosk-display-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-barcode-reader-window",
+      "word": "barcode reader window",
+      "translation": "条码读取窗",
+      "x": 801,
+      "y": 332,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-report-kiosk-barcode-reader-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-reader-hood",
+      "word": "reader hood",
+      "translation": "读取器遮光罩",
+      "x": 798,
+      "y": 285,
+      "priority": 4.007,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-barcode-reader-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-reader-bezel",
+      "word": "reader bezel",
+      "translation": "读取器边框",
+      "x": 894,
+      "y": 344,
+      "priority": 5.008,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-barcode-reader-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-light-bar",
+      "word": "light bar",
+      "translation": "发光条",
+      "x": 843,
+      "y": 326,
+      "priority": 6.009,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-report-kiosk-barcode-reader-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-kiosk-faceplate",
+      "word": "kiosk faceplate",
+      "translation": "自助机面板",
+      "x": 1039,
+      "y": 374,
+      "priority": 3.01,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-barcode-reader-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-panel-joint",
+      "word": "panel joint",
+      "translation": "面板接缝",
+      "x": 662,
+      "y": 436,
+      "priority": 5.011,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-barcode-reader-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-printout-slot",
+      "word": "printout slot",
+      "translation": "打印出纸口",
+      "x": 525,
+      "y": 575,
+      "priority": 2.012,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-report-kiosk-printer-outlet-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-recessed-tray",
+      "word": "recessed tray",
+      "translation": "内凹式出纸托盘",
+      "x": 1128,
+      "y": 647,
+      "priority": 3.013,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-printer-outlet-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-ridged-strip",
+      "word": "ridged strip",
+      "translation": "条纹压条",
+      "x": 764,
+      "y": 539,
+      "priority": 5.014,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-printer-outlet-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-outlet-surround",
+      "word": "outlet surround",
+      "translation": "出纸口外框",
+      "x": 430,
+      "y": 622,
+      "priority": 4.015,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-printer-outlet-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-side-casing",
+      "word": "side casing",
+      "translation": "侧壳",
+      "x": 1286,
+      "y": 669,
+      "priority": 3.016,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-printer-outlet-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-paper-report",
+      "word": "paper report",
+      "translation": "纸质报告",
+      "x": 783,
+      "y": 801,
+      "priority": 2.017,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-report-kiosk-paper-report-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-printed-table",
+      "word": "printed table",
+      "translation": "印刷表格",
+      "x": 728,
+      "y": 687,
+      "priority": 3.018,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-paper-report-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-table-row",
+      "word": "table row",
+      "translation": "表格行",
+      "x": 689,
+      "y": 752,
+      "priority": 4.019,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-paper-report-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-column-divider",
+      "word": "column divider",
+      "translation": "分栏线",
+      "x": 911,
+      "y": 773,
+      "priority": 6.02,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-report-kiosk-paper-report-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-page-margin",
+      "word": "page margin",
+      "translation": "页边空白",
+      "x": 1079,
+      "y": 751,
+      "priority": 4.021,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-paper-report-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-bottom-edge",
+      "word": "bottom edge",
+      "translation": "纸张下缘",
+      "x": 624,
+      "y": 824,
+      "priority": 5.022,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-paper-report-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-document-envelope",
+      "word": "document envelope",
+      "translation": "文件信封",
+      "x": 155,
+      "y": 448,
+      "priority": 2.023,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-report-kiosk-document-envelope-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-envelope-flap",
+      "word": "envelope flap",
+      "translation": "信封封舌",
+      "x": 106,
+      "y": 376,
+      "priority": 3.024,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-document-envelope-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-sealing-strip",
+      "word": "sealing strip",
+      "translation": "封口条",
+      "x": 105,
+      "y": 400,
+      "priority": 4.025,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-document-envelope-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-envelope-corner",
+      "word": "envelope corner",
+      "translation": "信封角",
+      "x": 309,
+      "y": 457,
+      "priority": 6.026,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-report-kiosk-document-envelope-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-fold-line",
+      "word": "fold line",
+      "translation": "折痕",
+      "x": 271,
+      "y": 431,
+      "priority": 5.027,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-document-envelope-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-folded-glasses",
+      "word": "folded glasses",
+      "translation": "折放的眼镜",
+      "x": 223,
+      "y": 492,
+      "priority": 2.028,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-eyeglass-lens",
+      "word": "eyeglass lens",
+      "translation": "眼镜镜片",
+      "x": 200,
+      "y": 513,
+      "priority": 3.029,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-eyeglass-bridge",
+      "word": "eyeglass bridge",
+      "translation": "眼镜鼻梁架",
+      "x": 237,
+      "y": 488,
+      "priority": 5.03,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-folded-temple",
+      "word": "folded temple",
+      "translation": "折起的镜腿",
+      "x": 267,
+      "y": 499,
+      "priority": 6.031,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-badge-lanyard",
+      "word": "badge lanyard",
+      "translation": "挂证带",
+      "x": 59,
+      "y": 504,
+      "priority": 2.032,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-lanyard-ring",
+      "word": "lanyard ring",
+      "translation": "挂绳连接环",
+      "x": 76,
+      "y": 534,
+      "priority": 5.033,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-plastic-badge-clip",
+      "word": "plastic badge clip",
+      "translation": "塑料证件夹",
+      "x": 100,
+      "y": 546,
+      "priority": 4.034,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-barcode-card",
+      "word": "barcode card",
+      "translation": "条码卡",
+      "x": 144,
+      "y": 570,
+      "priority": 3.035,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-printed-barcode",
+      "word": "printed barcode",
+      "translation": "印刷条码",
+      "x": 151,
+      "y": 599,
+      "priority": 4.036,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-glasses-and-badge-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-stone-counter",
+      "word": "stone counter",
+      "translation": "石质台面",
+      "x": 144,
+      "y": 673,
+      "priority": 3.037,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-side-counter-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-rounded-counter-edge",
+      "word": "rounded counter edge",
+      "translation": "台面圆边",
+      "x": 188,
+      "y": 821,
+      "priority": 5.038,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-side-counter-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-counter-front",
+      "word": "counter front",
+      "translation": "台身正面",
+      "x": 100,
+      "y": 870,
+      "priority": 3.039,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-side-counter-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-counter-overhang",
+      "word": "counter overhang",
+      "translation": "台面挑出部分",
+      "x": 112,
+      "y": 830,
+      "priority": 6.04,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-report-kiosk-side-counter-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-waiting-chair",
+      "word": "waiting chair",
+      "translation": "等候椅",
+      "x": 1517,
+      "y": 223,
+      "priority": 2.041,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-report-kiosk-waiting-seats-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-chair-arm",
+      "word": "chair arm",
+      "translation": "座椅扶手",
+      "x": 1457,
+      "y": 309,
+      "priority": 3.042,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-report-kiosk-waiting-seats-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-seat-cushion",
+      "word": "seat cushion",
+      "translation": "坐垫",
+      "x": 1511,
+      "y": 355,
+      "priority": 4.043,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-waiting-seats-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-chair-foot",
+      "word": "chair foot",
+      "translation": "椅脚",
+      "x": 1446,
+      "y": 497,
+      "priority": 5.044,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-report-kiosk-waiting-seats-area",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-report-kiosk-window-mullion",
+      "word": "window mullion",
+      "translation": "窗户竖梃",
+      "x": 1559,
+      "y": 87,
+      "priority": 4.045,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-report-kiosk-waiting-seats-area",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "visualRegions": [
+    {
+      "id": "lab-report-kiosk-kiosk-display-area",
+      "kind": "object",
+      "description": "The white page symbol stands out against the blue display above a dark bezel with a round inset.",
+      "x": 404,
+      "y": 0,
+      "width": 784,
+      "height": 238
+    },
+    {
+      "id": "lab-report-kiosk-barcode-reader-area",
+      "kind": "object",
+      "description": "An amber scanning window sits inside a hood with a dark rim. The horizontal joint below separates two ivory panels.",
+      "x": 327,
+      "y": 247,
+      "width": 970,
+      "height": 209
+    },
+    {
+      "id": "lab-report-kiosk-printer-outlet-area",
+      "kind": "object",
+      "description": "The dark recess has an upper strip and a supporting ledge to either side of the emerging sheet. Teal cladding marks the side of the kiosk.",
+      "x": 401,
+      "y": 466,
+      "width": 923,
+      "height": 318
+    },
+    {
+      "id": "lab-report-kiosk-paper-report-area",
+      "kind": "object",
+      "description": "A single sheet protrudes from the machine. Its grid has rows and columns with clear white margins and a free edge.",
+      "x": 481,
+      "y": 561,
+      "width": 650,
+      "height": 281
+    },
+    {
+      "id": "lab-report-kiosk-document-envelope-area",
+      "kind": "object",
+      "description": "An open tan envelope with a raised flap and a rectangular sealing strip rests on the counter at the left of the machine.",
+      "x": 0,
+      "y": 337,
+      "width": 322,
+      "height": 181
+    },
+    {
+      "id": "lab-report-kiosk-glasses-and-badge-area",
+      "kind": "object",
+      "description": "Folded glasses sit beside a white barcoded badge. A navy lanyard attaches through a small ring and a clear clip.",
+      "x": 0,
+      "y": 439,
+      "width": 322,
+      "height": 205
+    },
+    {
+      "id": "lab-report-kiosk-side-counter-area",
+      "kind": "object",
+      "description": "A stone counter with a rounded edge supports the personal items. Its teal front is visible below the projecting top.",
+      "x": 0,
+      "y": 591,
+      "width": 321,
+      "height": 309
+    },
+    {
+      "id": "lab-report-kiosk-waiting-seats-area",
+      "kind": "object",
+      "description": "The rows of upholstered chairs have separate metal arms and feet beside a sunlit window.",
+      "x": 1316,
+      "y": 55,
+      "width": 284,
+      "height": 484
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "lab-report-kiosk-kiosk-display-zone",
+      "title": "Kiosk display",
+      "translation": "自助机显示区",
+      "description": "The white page symbol stands out against the blue display above a dark bezel with a round inset.",
+      "x": 404,
+      "y": 0,
+      "width": 784,
+      "height": 238,
+      "targetScale": 2.65,
+      "labelIds": [
+        "lab-report-kiosk-kiosk-display",
+        "lab-report-kiosk-document-icon",
+        "lab-report-kiosk-dog-ear",
+        "lab-report-kiosk-text-line",
+        "lab-report-kiosk-display-surround",
+        "lab-report-kiosk-round-indicator"
+      ]
+    },
+    {
+      "id": "lab-report-kiosk-barcode-reader-zone",
+      "title": "Barcode reader",
+      "translation": "条码读取区",
+      "description": "An amber scanning window sits inside a hood with a dark rim. The horizontal joint below separates two ivory panels.",
+      "x": 327,
+      "y": 247,
+      "width": 970,
+      "height": 209,
+      "targetScale": 2.9,
+      "labelIds": [
+        "lab-report-kiosk-barcode-reader-window",
+        "lab-report-kiosk-reader-hood",
+        "lab-report-kiosk-reader-bezel",
+        "lab-report-kiosk-light-bar",
+        "lab-report-kiosk-kiosk-faceplate",
+        "lab-report-kiosk-panel-joint"
+      ]
+    },
+    {
+      "id": "lab-report-kiosk-printer-outlet-zone",
+      "title": "Printer outlet",
+      "translation": "报告打印出口",
+      "description": "The dark recess has an upper strip and a supporting ledge to either side of the emerging sheet. Teal cladding marks the side of the kiosk.",
+      "x": 401,
+      "y": 466,
+      "width": 923,
+      "height": 318,
+      "targetScale": 2.6,
+      "labelIds": [
+        "lab-report-kiosk-printout-slot",
+        "lab-report-kiosk-recessed-tray",
+        "lab-report-kiosk-ridged-strip",
+        "lab-report-kiosk-outlet-surround",
+        "lab-report-kiosk-side-casing"
+      ]
+    },
+    {
+      "id": "lab-report-kiosk-paper-report-zone",
+      "title": "Paper report",
+      "translation": "纸质报告",
+      "description": "A single sheet protrudes from the machine. Its grid has rows and columns with clear white margins and a free edge.",
+      "x": 481,
+      "y": 561,
+      "width": 650,
+      "height": 281,
+      "targetScale": 2.85,
+      "labelIds": [
+        "lab-report-kiosk-paper-report",
+        "lab-report-kiosk-printed-table",
+        "lab-report-kiosk-table-row",
+        "lab-report-kiosk-column-divider",
+        "lab-report-kiosk-page-margin",
+        "lab-report-kiosk-bottom-edge"
+      ]
+    },
+    {
+      "id": "lab-report-kiosk-document-envelope-zone",
+      "title": "Document envelope",
+      "translation": "报告信封",
+      "description": "An open tan envelope with a raised flap and a rectangular sealing strip rests on the counter at the left of the machine.",
+      "x": 0,
+      "y": 337,
+      "width": 322,
+      "height": 181,
+      "targetScale": 3,
+      "labelIds": [
+        "lab-report-kiosk-document-envelope",
+        "lab-report-kiosk-envelope-flap",
+        "lab-report-kiosk-sealing-strip",
+        "lab-report-kiosk-envelope-corner",
+        "lab-report-kiosk-fold-line"
+      ]
+    },
+    {
+      "id": "lab-report-kiosk-glasses-and-badge-zone",
+      "title": "Glasses and badge",
+      "translation": "眼镜与证件卡",
+      "description": "Folded glasses sit beside a white barcoded badge. A navy lanyard attaches through a small ring and a clear clip.",
+      "x": 0,
+      "y": 439,
+      "width": 322,
+      "height": 205,
+      "targetScale": 3.25,
+      "labelIds": [
+        "lab-report-kiosk-folded-glasses",
+        "lab-report-kiosk-eyeglass-lens",
+        "lab-report-kiosk-eyeglass-bridge",
+        "lab-report-kiosk-folded-temple",
+        "lab-report-kiosk-badge-lanyard",
+        "lab-report-kiosk-lanyard-ring",
+        "lab-report-kiosk-plastic-badge-clip",
+        "lab-report-kiosk-barcode-card",
+        "lab-report-kiosk-printed-barcode"
+      ]
+    },
+    {
+      "id": "lab-report-kiosk-side-counter-zone",
+      "title": "Side counter",
+      "translation": "侧面台面",
+      "description": "A stone counter with a rounded edge supports the personal items. Its teal front is visible below the projecting top.",
+      "x": 0,
+      "y": 591,
+      "width": 321,
+      "height": 309,
+      "targetScale": 2.7,
+      "labelIds": [
+        "lab-report-kiosk-stone-counter",
+        "lab-report-kiosk-rounded-counter-edge",
+        "lab-report-kiosk-counter-front",
+        "lab-report-kiosk-counter-overhang"
+      ]
+    },
+    {
+      "id": "lab-report-kiosk-waiting-seats-zone",
+      "title": "Waiting seats",
+      "translation": "候办座位",
+      "description": "The rows of upholstered chairs have separate metal arms and feet beside a sunlit window.",
+      "x": 1316,
+      "y": 55,
+      "width": 284,
+      "height": 484,
+      "targetScale": 2.8,
+      "labelIds": [
+        "lab-report-kiosk-waiting-chair",
+        "lab-report-kiosk-chair-arm",
+        "lab-report-kiosk-seat-cushion",
+        "lab-report-kiosk-chair-foot",
+        "lab-report-kiosk-window-mullion"
+      ]
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "lab-report-kiosk-results-pending",
+      "word": "results pending",
+      "translation": "报告待出"
+    },
+    {
+      "id": "lab-report-kiosk-test-result",
+      "word": "test result",
+      "translation": "检验结果"
+    },
+    {
+      "id": "lab-report-kiosk-laboratory-report",
+      "word": "laboratory report",
+      "translation": "检验报告"
+    },
+    {
+      "id": "lab-report-kiosk-report-status",
+      "word": "report status",
+      "translation": "报告状态"
+    },
+    {
+      "id": "lab-report-kiosk-final-report",
+      "word": "final report",
+      "translation": "最终报告"
+    },
+    {
+      "id": "lab-report-kiosk-preliminary-report",
+      "word": "preliminary report",
+      "translation": "初步报告"
+    },
+    {
+      "id": "lab-report-kiosk-revised-report",
+      "word": "revised report",
+      "translation": "修订报告"
+    },
+    {
+      "id": "lab-report-kiosk-report-ready-for-pickup",
+      "word": "report ready for pickup",
+      "translation": "报告可领取"
+    },
+    {
+      "id": "lab-report-kiosk-result-not-yet-available",
+      "word": "result not yet available",
+      "translation": "结果暂未发布"
+    },
+    {
+      "id": "lab-report-kiosk-result-notification",
+      "word": "result notification",
+      "translation": "结果通知"
+    },
+    {
+      "id": "lab-report-kiosk-electronic-copy",
+      "word": "electronic copy",
+      "translation": "电子副本"
+    },
+    {
+      "id": "lab-report-kiosk-patient-copy",
+      "word": "patient copy",
+      "translation": "患者留存联"
+    },
+    {
+      "id": "lab-report-kiosk-printed-copy",
+      "word": "printed copy",
+      "translation": "打印件"
+    },
+    {
+      "id": "lab-report-kiosk-duplicate-copy",
+      "word": "duplicate copy",
+      "translation": "副本"
+    },
+    {
+      "id": "lab-report-kiosk-date-of-collection",
+      "word": "date of collection",
+      "translation": "采集日期"
+    },
+    {
+      "id": "lab-report-kiosk-collection-time",
+      "word": "collection time",
+      "translation": "采集时间"
+    },
+    {
+      "id": "lab-report-kiosk-report-date",
+      "word": "report date",
+      "translation": "报告日期"
+    },
+    {
+      "id": "lab-report-kiosk-date-issued",
+      "word": "date issued",
+      "translation": "签发日期"
+    },
+    {
+      "id": "lab-report-kiosk-ordering-clinician",
+      "word": "ordering clinician",
+      "translation": "开单医务人员"
+    },
+    {
+      "id": "lab-report-kiosk-requesting-department",
+      "word": "requesting department",
+      "translation": "申请科室"
+    },
+    {
+      "id": "lab-report-kiosk-test-name",
+      "word": "test name",
+      "translation": "检验项目名称"
+    },
+    {
+      "id": "lab-report-kiosk-test-panel",
+      "word": "test panel",
+      "translation": "成组检验项目"
+    },
+    {
+      "id": "lab-report-kiosk-test-code",
+      "word": "test code",
+      "translation": "检验项目代码"
+    },
+    {
+      "id": "lab-report-kiosk-result-column",
+      "word": "result column",
+      "translation": "结果栏"
+    },
+    {
+      "id": "lab-report-kiosk-reference-range",
+      "word": "reference range",
+      "translation": "参考范围"
+    },
+    {
+      "id": "lab-report-kiosk-unit-of-measurement",
+      "word": "unit of measurement",
+      "translation": "计量单位"
+    },
+    {
+      "id": "lab-report-kiosk-comments-section",
+      "word": "comments section",
+      "translation": "备注栏"
+    },
+    {
+      "id": "lab-report-kiosk-report-number",
+      "word": "report number",
+      "translation": "报告编号"
+    },
+    {
+      "id": "lab-report-kiosk-visit-number",
+      "word": "visit number",
+      "translation": "就诊号"
+    },
+    {
+      "id": "lab-report-kiosk-order-number",
+      "word": "order number",
+      "translation": "申请单号"
+    },
+    {
+      "id": "lab-report-kiosk-date-range",
+      "word": "date range",
+      "translation": "日期范围"
+    },
+    {
+      "id": "lab-report-kiosk-most-recent-visit",
+      "word": "most recent visit",
+      "translation": "最近一次就诊"
+    },
+    {
+      "id": "lab-report-kiosk-previous-visit",
+      "word": "previous visit",
+      "translation": "既往就诊"
+    },
+    {
+      "id": "lab-report-kiosk-select-a-visit",
+      "word": "select a visit",
+      "translation": "选择一次就诊记录"
+    },
+    {
+      "id": "lab-report-kiosk-view-all-reports",
+      "word": "view all reports",
+      "translation": "查看所有报告"
+    },
+    {
+      "id": "lab-report-kiosk-report-history",
+      "word": "report history",
+      "translation": "历史报告"
+    },
+    {
+      "id": "lab-report-kiosk-no-matching-records",
+      "word": "no matching records",
+      "translation": "没有匹配记录"
+    },
+    {
+      "id": "lab-report-kiosk-try-another-date",
+      "word": "try another date",
+      "translation": "换个日期查询"
+    },
+    {
+      "id": "lab-report-kiosk-scan-your-visit-slip",
+      "word": "scan your visit slip",
+      "translation": "扫描就诊凭条"
+    },
+    {
+      "id": "lab-report-kiosk-face-the-barcode-toward-the-reader",
+      "word": "face the barcode toward the reader",
+      "translation": "将条码朝向读取窗"
+    },
+    {
+      "id": "lab-report-kiosk-unreadable-barcode",
+      "word": "unreadable barcode",
+      "translation": "无法读取的条码"
+    },
+    {
+      "id": "lab-report-kiosk-scan-again",
+      "word": "scan again",
+      "translation": "重新扫描"
+    },
+    {
+      "id": "lab-report-kiosk-manual-entry",
+      "word": "manual entry",
+      "translation": "手动输入"
+    },
+    {
+      "id": "lab-report-kiosk-confirm-your-details",
+      "word": "confirm your details",
+      "translation": "核对个人信息"
+    },
+    {
+      "id": "lab-report-kiosk-incorrect-visit-number",
+      "word": "incorrect visit number",
+      "translation": "就诊号有误"
+    },
+    {
+      "id": "lab-report-kiosk-select-a-report",
+      "word": "select a report",
+      "translation": "选择一份报告"
+    },
+    {
+      "id": "lab-report-kiosk-print-preview",
+      "word": "print preview",
+      "translation": "打印预览"
+    },
+    {
+      "id": "lab-report-kiosk-page-count",
+      "word": "page count",
+      "translation": "总页数"
+    },
+    {
+      "id": "lab-report-kiosk-first-page",
+      "word": "first page",
+      "translation": "第一页"
+    },
+    {
+      "id": "lab-report-kiosk-last-page",
+      "word": "last page",
+      "translation": "最后一页"
+    },
+    {
+      "id": "lab-report-kiosk-single-sided-printing",
+      "word": "single-sided printing",
+      "translation": "单面打印"
+    },
+    {
+      "id": "lab-report-kiosk-print-selected-pages",
+      "word": "print selected pages",
+      "translation": "打印选中的页面"
+    },
+    {
+      "id": "lab-report-kiosk-print-another-copy",
+      "word": "print another copy",
+      "translation": "再打印一份"
+    },
+    {
+      "id": "lab-report-kiosk-printing-in-progress",
+      "word": "printing in progress",
+      "translation": "正在打印"
+    },
+    {
+      "id": "lab-report-kiosk-print-job",
+      "word": "print job",
+      "translation": "打印任务"
+    },
+    {
+      "id": "lab-report-kiosk-paper-jam",
+      "word": "paper jam",
+      "translation": "卡纸"
+    },
+    {
+      "id": "lab-report-kiosk-out-of-paper",
+      "word": "out of paper",
+      "translation": "缺纸"
+    },
+    {
+      "id": "lab-report-kiosk-out-of-service",
+      "word": "out of service",
+      "translation": "暂停服务"
+    },
+    {
+      "id": "lab-report-kiosk-blank-page",
+      "word": "blank page",
+      "translation": "空白页"
+    },
+    {
+      "id": "lab-report-kiosk-missing-page",
+      "word": "missing page",
+      "translation": "缺页"
+    },
+    {
+      "id": "lab-report-kiosk-faint-print",
+      "word": "faint print",
+      "translation": "字迹过淡"
+    },
+    {
+      "id": "lab-report-kiosk-take-all-your-pages",
+      "word": "take all your pages",
+      "translation": "取走全部纸张"
+    },
+    {
+      "id": "lab-report-kiosk-check-the-name-on-the-report",
+      "word": "check the name on the report",
+      "translation": "核对报告上的姓名"
+    },
+    {
+      "id": "lab-report-kiosk-return-to-the-main-screen",
+      "word": "return to the main screen",
+      "translation": "返回主界面"
+    },
+    {
+      "id": "lab-report-kiosk-sign-out-of-the-kiosk",
+      "word": "sign out of the kiosk",
+      "translation": "退出自助机"
+    },
+    {
+      "id": "lab-report-kiosk-session-expired",
+      "word": "session expired",
+      "translation": "会话已过期"
+    },
+    {
+      "id": "lab-report-kiosk-report-collection-counter",
+      "word": "report collection counter",
+      "translation": "报告领取窗口"
+    },
+    {
+      "id": "lab-report-kiosk-request-help-with-printing",
+      "word": "request help with printing",
+      "translation": "请求协助打印"
+    },
+    {
+      "id": "lab-report-kiosk-blood-test",
+      "word": "blood test",
+      "translation": "血液检验"
+    },
+    {
+      "id": "lab-report-kiosk-urine-test",
+      "word": "urine test",
+      "translation": "尿液检验"
+    },
+    {
+      "id": "lab-report-kiosk-complete-blood-count",
+      "word": "complete blood count",
+      "translation": "全血细胞计数"
+    },
+    {
+      "id": "lab-report-kiosk-blood-glucose-test",
+      "word": "blood glucose test",
+      "translation": "血糖检测"
+    },
+    {
+      "id": "lab-report-kiosk-cholesterol-test",
+      "word": "cholesterol test",
+      "translation": "胆固醇检测"
+    },
+    {
+      "id": "lab-report-kiosk-thyroid-function-tests",
+      "word": "thyroid function tests",
+      "translation": "甲状腺功能检查"
+    },
+    {
+      "id": "lab-report-kiosk-liver-function-tests",
+      "word": "liver function tests",
+      "translation": "肝功能检查"
+    },
+    {
+      "id": "lab-report-kiosk-kidney-function-tests",
+      "word": "kidney function tests",
+      "translation": "肾功能检查"
+    },
+    {
+      "id": "lab-report-kiosk-discuss-my-results",
+      "word": "discuss my results",
+      "translation": "咨询我的检验结果"
+    },
+    {
+      "id": "lab-report-kiosk-bring-the-report-to-my-appointment",
+      "word": "bring the report to my appointment",
+      "translation": "就诊时带上报告"
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "lab-report-kiosk-barcode-reader-window"
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/lab-report-kiosk-v1.jpg",
+    "reviewedAssetSha256": "b5c76e0870a70c6d0fec83060ca009730e1d5c12ef131f44aa075a5650e473f0",
+    "rationale": "The amber reader is distinct from the blue screen, printed barcode and paper chute. The blank ruled sheet shows a table but no personal data, numeric results or clinical interpretation. Report status, dates, tests and reference ranges are searchable without invented point locations.",
+    "previousLabelCount": 49,
+    "retainedLabelCount": 46,
+    "removedLabelCount": 3,
+    "removedExamples": [
+      "reference range",
+      "report number",
+      "results pending"
+    ]
+  },
+  "portals": []
+}

@@ -1,0 +1,2138 @@
+{
+  "id": "lab-patient-services",
+  "title": "Laboratory patient services",
+  "translation": "检验科患者服务区",
+  "subtitle": "Queue at the service window, find the waiting area and visit the laboratory report kiosk",
+  "asset": "/scenes/lab-patient-services-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "hospital-reception",
+  "labels": [
+    {
+      "id": "lab-patient-services-queue-barrier-belt",
+      "word": "queue barrier belt",
+      "translation": "排队隔离带",
+      "x": 563,
+      "y": 503,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-patient-services-region-queue-barrier-belt",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-queue-barrier-post",
+      "word": "queue barrier post",
+      "translation": "排队隔离柱",
+      "x": 717,
+      "y": 664,
+      "priority": 1.011,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-patient-services-region-queue-barrier-post",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-belt-end-clip",
+      "word": "belt end clip",
+      "translation": "隔离带端扣",
+      "x": 437,
+      "y": 507,
+      "priority": 4.012,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-belt-end-clip",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-wall-mounting-plate",
+      "word": "wall mounting plate",
+      "translation": "固定底板",
+      "x": 420,
+      "y": 517,
+      "priority": 5.013,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-wall-mounting-plate",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-post-cap",
+      "word": "post cap",
+      "translation": "柱顶盖",
+      "x": 716,
+      "y": 430,
+      "priority": 4.014,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-post-cap",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-circular-post-base",
+      "word": "circular post base",
+      "translation": "隔离柱圆底座",
+      "x": 674,
+      "y": 828,
+      "priority": 3.015,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-circular-post-base",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-belt-outlet",
+      "word": "belt outlet",
+      "translation": "隔离带出口",
+      "x": 702,
+      "y": 486,
+      "priority": 5.016,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-belt-outlet",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-patient-service-counter",
+      "word": "patient service counter",
+      "translation": "患者服务柜台",
+      "x": 259,
+      "y": 631,
+      "priority": 1.017,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-patient-services-region-patient-service-counter",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-transaction-window",
+      "word": "transaction window",
+      "translation": "柜台服务窗",
+      "x": 141,
+      "y": 152,
+      "priority": 2.018,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-transaction-window",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-speaking-grille",
+      "word": "speaking grille",
+      "translation": "对讲孔板",
+      "x": 182,
+      "y": 268,
+      "priority": 2.019,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-speaking-grille",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-grille-rim",
+      "word": "grille rim",
+      "translation": "孔板边圈",
+      "x": 164,
+      "y": 256,
+      "priority": 5.02,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-grille-rim",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-service-window-frame",
+      "word": "service window frame",
+      "translation": "服务窗窗框",
+      "x": 82,
+      "y": 169,
+      "priority": 3.021,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-service-window-frame",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-counter-rail",
+      "word": "counter rail",
+      "translation": "柜台护栏",
+      "x": 195,
+      "y": 378,
+      "priority": 3.022,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-counter-rail",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-service-ledge",
+      "word": "service ledge",
+      "translation": "办事台板",
+      "x": 190,
+      "y": 472,
+      "priority": 2.023,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-service-ledge",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-counter-facing",
+      "word": "counter facing",
+      "translation": "柜台饰面",
+      "x": 198,
+      "y": 785,
+      "priority": 4.024,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-counter-facing",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-metal-skirting",
+      "word": "metal skirting",
+      "translation": "金属踢脚板",
+      "x": 404,
+      "y": 830,
+      "priority": 4.025,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-metal-skirting",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-chained-pen",
+      "word": "chained pen",
+      "translation": "带链签字笔",
+      "x": 97,
+      "y": 436,
+      "priority": 2.026,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-chained-pen",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-pen-tether",
+      "word": "pen tether",
+      "translation": "固定笔链",
+      "x": 73,
+      "y": 428,
+      "priority": 5.027,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-pen-tether",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-conical-pen-holder",
+      "word": "conical pen holder",
+      "translation": "锥形笔座",
+      "x": 104,
+      "y": 470,
+      "priority": 4.028,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-conical-pen-holder",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-leaflet-rack",
+      "word": "leaflet rack",
+      "translation": "宣传页架",
+      "x": 305,
+      "y": 425,
+      "priority": 2.029,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-leaflet-rack",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-clinic-brochure",
+      "word": "clinic brochure",
+      "translation": "门诊宣传册",
+      "x": 335,
+      "y": 342,
+      "priority": 3.03,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-clinic-brochure",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-building-photograph",
+      "word": "building photograph",
+      "translation": "建筑照片",
+      "x": 334,
+      "y": 389,
+      "priority": 4.031,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-building-photograph",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-mesh-document-organizer",
+      "word": "mesh document organizer",
+      "translation": "金属网文件架",
+      "x": 449,
+      "y": 324,
+      "priority": 2.032,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-mesh-document-organizer",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-bottom-tray",
+      "word": "bottom tray",
+      "translation": "底层文件盘",
+      "x": 425,
+      "y": 411,
+      "priority": 4.033,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-bottom-tray",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-binder-finger-ring",
+      "word": "binder finger ring",
+      "translation": "文件夹拉孔圈",
+      "x": 127,
+      "y": 323,
+      "priority": 5.034,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-binder-finger-ring",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-linked-seating",
+      "word": "linked seating",
+      "translation": "连排座椅",
+      "x": 621,
+      "y": 445,
+      "priority": 1.035,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-patient-services-region-linked-seating",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-shared-armrest",
+      "word": "shared armrest",
+      "translation": "共用扶手",
+      "x": 612,
+      "y": 393,
+      "priority": 3.036,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-shared-armrest",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-upholstered-seat-back",
+      "word": "upholstered seat back",
+      "translation": "软包椅背",
+      "x": 1565,
+      "y": 467,
+      "priority": 3.037,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-upholstered-seat-back",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-seat-piping",
+      "word": "seat piping",
+      "translation": "椅垫滚边",
+      "x": 1467,
+      "y": 573,
+      "priority": 5.038,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-seat-piping",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-chair-leg-glide",
+      "word": "chair leg glide",
+      "translation": "椅脚垫",
+      "x": 1516,
+      "y": 725,
+      "priority": 4.039,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-chair-leg-glide",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-underseat-beam",
+      "word": "underseat beam",
+      "translation": "座椅底梁",
+      "x": 1471,
+      "y": 607,
+      "priority": 4.04,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-underseat-beam",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-wooden-clinic-door",
+      "word": "wooden clinic door",
+      "translation": "诊区木门",
+      "x": 555,
+      "y": 254,
+      "priority": 2.041,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-wooden-clinic-door",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-narrow-door-window",
+      "word": "narrow door window",
+      "translation": "门上窄窗",
+      "x": 542,
+      "y": 243,
+      "priority": 4.042,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-narrow-door-window",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-wall-protection-rail",
+      "word": "wall protection rail",
+      "translation": "墙面防撞条",
+      "x": 602,
+      "y": 305,
+      "priority": 3.043,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-wall-protection-rail",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-corridor-sign",
+      "word": "corridor sign",
+      "translation": "走廊标牌",
+      "x": 617,
+      "y": 221,
+      "priority": 3.044,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-corridor-sign",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-bottled-water-cooler",
+      "word": "bottled water cooler",
+      "translation": "桶装水饮水机",
+      "x": 888,
+      "y": 402,
+      "priority": 1.045,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-patient-services-region-bottled-water-cooler",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-inverted-water-jug",
+      "word": "inverted water jug",
+      "translation": "倒置水桶",
+      "x": 898,
+      "y": 254,
+      "priority": 2.046,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-inverted-water-jug",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-jug-ridge",
+      "word": "jug ridge",
+      "translation": "水桶加强筋",
+      "x": 887,
+      "y": 235,
+      "priority": 5.047,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-jug-ridge",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-water-cooler-spout",
+      "word": "water cooler spout",
+      "translation": "饮水机出水嘴",
+      "x": 896,
+      "y": 332,
+      "priority": 4.048,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-water-cooler-spout",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-red-tap-lever",
+      "word": "red tap lever",
+      "translation": "红色出水拨杆",
+      "x": 875,
+      "y": 323,
+      "priority": 4.049,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-red-tap-lever",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-cup-dispenser",
+      "word": "cup dispenser",
+      "translation": "取杯器",
+      "x": 969,
+      "y": 264,
+      "priority": 2.05,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-cup-dispenser",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-stack-of-drinking-cups",
+      "word": "stack of drinking cups",
+      "translation": "一摞饮水杯",
+      "x": 959,
+      "y": 254,
+      "priority": 3.051,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-stack-of-drinking-cups",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-bottom-cup",
+      "word": "bottom cup",
+      "translation": "最下面的杯子",
+      "x": 958,
+      "y": 313,
+      "priority": 4.052,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-bottom-cup",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-indoor-tree",
+      "word": "indoor tree",
+      "translation": "室内盆栽树",
+      "x": 796,
+      "y": 281,
+      "priority": 2.053,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-indoor-tree",
+      "semanticRealmId": "nature-life"
+    },
+    {
+      "id": "lab-patient-services-floor-planter",
+      "word": "floor planter",
+      "translation": "落地花盆",
+      "x": 801,
+      "y": 401,
+      "priority": 3.054,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-floor-planter",
+      "semanticRealmId": "nature-life"
+    },
+    {
+      "id": "lab-patient-services-tree-stems",
+      "word": "tree stems",
+      "translation": "树茎",
+      "x": 801,
+      "y": 347,
+      "priority": 4.055,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-tree-stems",
+      "semanticRealmId": "nature-life"
+    },
+    {
+      "id": "lab-patient-services-electronic-queue-display",
+      "word": "electronic queue display",
+      "translation": "电子叫号屏",
+      "x": 700,
+      "y": 119,
+      "priority": 1.056,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-patient-services-region-electronic-queue-display",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-queue-code",
+      "word": "queue code",
+      "translation": "叫号码",
+      "x": 737,
+      "y": 99,
+      "priority": 3.057,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-queue-code",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-overhead-display-mount",
+      "word": "overhead display mount",
+      "translation": "显示屏吊架",
+      "x": 740,
+      "y": 49,
+      "priority": 4.058,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-overhead-display-mount",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-round-wall-clock",
+      "word": "round wall clock",
+      "translation": "圆形挂钟",
+      "x": 934,
+      "y": 124,
+      "priority": 2.059,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-round-wall-clock",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-clock-hand-pivot",
+      "word": "clock hand pivot",
+      "translation": "钟针转轴",
+      "x": 927,
+      "y": 108,
+      "priority": 5.06,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-clock-hand-pivot",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-clock-number",
+      "word": "clock number",
+      "translation": "钟面数字",
+      "x": 928,
+      "y": 74,
+      "priority": 4.061,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-clock-number",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-clinic-noticeboard",
+      "word": "clinic noticeboard",
+      "translation": "门诊公告栏",
+      "x": 1038,
+      "y": 289,
+      "priority": 2.062,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-clinic-noticeboard",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-posted-notice",
+      "word": "posted notice",
+      "translation": "张贴的通知",
+      "x": 1057,
+      "y": 180,
+      "priority": 3.063,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-posted-notice",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-noticeboard-frame",
+      "word": "noticeboard frame",
+      "translation": "公告栏边框",
+      "x": 1090,
+      "y": 122,
+      "priority": 4.064,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-noticeboard-frame",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-noticeboard-photo",
+      "word": "noticeboard photo",
+      "translation": "公告栏照片",
+      "x": 1148,
+      "y": 168,
+      "priority": 4.065,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-noticeboard-photo",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-freestanding-report-kiosk",
+      "word": "freestanding report kiosk",
+      "translation": "立式报告自助机",
+      "x": 1166,
+      "y": 729,
+      "priority": 1.066,
+      "minLevel": 0,
+      "sourceVisualRegion": "lab-patient-services-region-freestanding-report-kiosk",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-kiosk-display-panel",
+      "word": "kiosk display panel",
+      "translation": "自助机显示屏",
+      "x": 1200,
+      "y": 327,
+      "priority": 2.067,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-kiosk-display-panel",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-page-symbol",
+      "word": "page symbol",
+      "translation": "文档图标",
+      "x": 1241,
+      "y": 265,
+      "priority": 3.068,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-page-symbol",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-illuminated-reader",
+      "word": "illuminated reader",
+      "translation": "发光读取器",
+      "x": 1212,
+      "y": 409,
+      "priority": 3.069,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-illuminated-reader",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-paper-delivery-opening",
+      "word": "paper delivery opening",
+      "translation": "出纸口",
+      "x": 1198,
+      "y": 483,
+      "priority": 3.07,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-paper-delivery-opening",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-protruding-sheet",
+      "word": "protruding sheet",
+      "translation": "伸出的纸张",
+      "x": 1193,
+      "y": 523,
+      "priority": 2.071,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-protruding-sheet",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-teal-side-panel",
+      "word": "teal side panel",
+      "translation": "蓝绿色侧板",
+      "x": 1337,
+      "y": 570,
+      "priority": 3.072,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-teal-side-panel",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-kiosk-plinth",
+      "word": "kiosk plinth",
+      "translation": "自助机底台",
+      "x": 1255,
+      "y": 808,
+      "priority": 4.073,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-kiosk-plinth",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-wheelchair-floor-marking",
+      "word": "wheelchair floor marking",
+      "translation": "地面轮椅标识",
+      "x": 987,
+      "y": 468,
+      "priority": 2.074,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-wheelchair-floor-marking",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-floor-marking-border",
+      "word": "floor marking border",
+      "translation": "地标边框",
+      "x": 1030,
+      "y": 469,
+      "priority": 4.075,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-floor-marking-border",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-wheelchair-space-boundary",
+      "word": "wheelchair space boundary",
+      "translation": "轮椅位边界线",
+      "x": 963,
+      "y": 490,
+      "priority": 5.076,
+      "minLevel": 4,
+      "sourceVisualRegion": "lab-patient-services-region-wheelchair-space-boundary",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-polished-flooring",
+      "word": "polished flooring",
+      "translation": "抛光地面",
+      "x": 960,
+      "y": 755,
+      "priority": 2.077,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-polished-flooring",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-waiting-room-windows",
+      "word": "waiting room windows",
+      "translation": "候诊室窗户",
+      "x": 1528,
+      "y": 160,
+      "priority": 2.078,
+      "minLevel": 1,
+      "sourceVisualRegion": "lab-patient-services-region-waiting-room-windows",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-horizontal-window-bar",
+      "word": "horizontal window bar",
+      "translation": "窗框横杆",
+      "x": 1532,
+      "y": 97,
+      "priority": 4.079,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-horizontal-window-bar",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-window-pier",
+      "word": "window pier",
+      "translation": "窗间墙柱",
+      "x": 1462,
+      "y": 175,
+      "priority": 3.08,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-window-pier",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-round-downlight",
+      "word": "round downlight",
+      "translation": "圆形筒灯",
+      "x": 921,
+      "y": 13,
+      "priority": 3.081,
+      "minLevel": 2,
+      "sourceVisualRegion": "lab-patient-services-region-round-downlight",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "lab-patient-services-rectangular-ceiling-vent",
+      "word": "rectangular ceiling vent",
+      "translation": "长方形天花通风口",
+      "x": 786,
+      "y": 15,
+      "priority": 4.082,
+      "minLevel": 3,
+      "sourceVisualRegion": "lab-patient-services-region-rectangular-ceiling-vent",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "visualRegions": [
+    {
+      "id": "lab-patient-services-region-queue-barrier-belt",
+      "kind": "object",
+      "description": "Middle of the red belt where it stretches horizontally across the aisle.",
+      "x": 534,
+      "y": 498,
+      "width": 58,
+      "height": 10
+    },
+    {
+      "id": "lab-patient-services-region-queue-barrier-post",
+      "kind": "object",
+      "description": "Tall polished shaft standing between the reception counter and the kiosk.",
+      "x": 710,
+      "y": 640,
+      "width": 14,
+      "height": 48
+    },
+    {
+      "id": "lab-patient-services-region-belt-end-clip",
+      "kind": "part",
+      "description": "Black fitting holding the end of the red belt against the front of the counter.",
+      "x": 434,
+      "y": 499,
+      "width": 6,
+      "height": 16
+    },
+    {
+      "id": "lab-patient-services-region-wall-mounting-plate",
+      "kind": "part",
+      "description": "Narrow silver fixing plate immediately left of the black belt receiver.",
+      "x": 417,
+      "y": 509,
+      "width": 6,
+      "height": 16
+    },
+    {
+      "id": "lab-patient-services-region-post-cap",
+      "kind": "part",
+      "description": "Shiny round cap at the top of the barrier post.",
+      "x": 708,
+      "y": 428,
+      "width": 16,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-circular-post-base",
+      "kind": "part",
+      "description": "Flared silver base below and to the left of the post shaft.",
+      "x": 662,
+      "y": 823,
+      "width": 24,
+      "height": 10
+    },
+    {
+      "id": "lab-patient-services-region-belt-outlet",
+      "kind": "part",
+      "description": "Black vertical opening where the belt meets the left edge of the post.",
+      "x": 700,
+      "y": 481,
+      "width": 4,
+      "height": 10
+    },
+    {
+      "id": "lab-patient-services-region-patient-service-counter",
+      "kind": "object",
+      "description": "Broad teal front of the counter beneath the customer ledge.",
+      "x": 237,
+      "y": 615,
+      "width": 44,
+      "height": 32
+    },
+    {
+      "id": "lab-patient-services-region-transaction-window",
+      "kind": "object",
+      "description": "Clear service glazing above the ledge, left of the round speaking grille.",
+      "x": 129,
+      "y": 132,
+      "width": 24,
+      "height": 40
+    },
+    {
+      "id": "lab-patient-services-region-speaking-grille",
+      "kind": "object",
+      "description": "Perforated circular metal disc set into the service window.",
+      "x": 174,
+      "y": 255,
+      "width": 16,
+      "height": 26
+    },
+    {
+      "id": "lab-patient-services-region-grille-rim",
+      "kind": "part",
+      "description": "Shiny curved rim around the left side of the circular speaking grille.",
+      "x": 162,
+      "y": 249,
+      "width": 4,
+      "height": 14
+    },
+    {
+      "id": "lab-patient-services-region-service-window-frame",
+      "kind": "part",
+      "description": "Silver vertical frame member to the left of the service window.",
+      "x": 79,
+      "y": 156,
+      "width": 6,
+      "height": 26
+    },
+    {
+      "id": "lab-patient-services-region-counter-rail",
+      "kind": "object",
+      "description": "Upper metal rail with rounded bends at the counter opening.",
+      "x": 186,
+      "y": 376,
+      "width": 18,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-service-ledge",
+      "kind": "part",
+      "description": "Flat pale ledge in front of the counter rail.",
+      "x": 170,
+      "y": 465,
+      "width": 40,
+      "height": 14
+    },
+    {
+      "id": "lab-patient-services-region-counter-facing",
+      "kind": "part",
+      "description": "Teal facing panel on the lower left of the desk.",
+      "x": 178,
+      "y": 773,
+      "width": 40,
+      "height": 24
+    },
+    {
+      "id": "lab-patient-services-region-metal-skirting",
+      "kind": "part",
+      "description": "Sloping visible stretch of silver trim along the base of the counter.",
+      "x": 400,
+      "y": 823,
+      "width": 8,
+      "height": 14
+    },
+    {
+      "id": "lab-patient-services-region-chained-pen",
+      "kind": "object",
+      "description": "Black shaft of the angled pen tethered to the service ledge.",
+      "x": 95,
+      "y": 431,
+      "width": 4,
+      "height": 10
+    },
+    {
+      "id": "lab-patient-services-region-pen-tether",
+      "kind": "part",
+      "description": "Fine chain hanging vertically just left of the service pen.",
+      "x": 72,
+      "y": 424,
+      "width": 2,
+      "height": 8
+    },
+    {
+      "id": "lab-patient-services-region-conical-pen-holder",
+      "kind": "part",
+      "description": "Small black conical holder on the counter below the pen.",
+      "x": 99,
+      "y": 468,
+      "width": 10,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-leaflet-rack",
+      "kind": "object",
+      "description": "Clear front support near the lower left corner of the leaning brochures.",
+      "x": 302,
+      "y": 422,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "lab-patient-services-region-clinic-brochure",
+      "kind": "object",
+      "description": "Blue-topped brochure at the front of the rack.",
+      "x": 326,
+      "y": 335,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "lab-patient-services-region-building-photograph",
+      "kind": "part",
+      "description": "Small exterior building photo printed on the front of the brochure.",
+      "x": 327,
+      "y": 383,
+      "width": 14,
+      "height": 12
+    },
+    {
+      "id": "lab-patient-services-region-mesh-document-organizer",
+      "kind": "object",
+      "description": "Upper right mesh side of the black three-tier desk organizer.",
+      "x": 441,
+      "y": 319,
+      "width": 16,
+      "height": 10
+    },
+    {
+      "id": "lab-patient-services-region-bottom-tray",
+      "kind": "part",
+      "description": "Front edge of the lowest tier of the document organizer.",
+      "x": 413,
+      "y": 409,
+      "width": 24,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-binder-finger-ring",
+      "kind": "part",
+      "description": "Small ring low on the spine of the blue binder behind the service window.",
+      "x": 125,
+      "y": 321,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-linked-seating",
+      "kind": "object",
+      "description": "One of the connected blue seats in the waiting row beside the corridor.",
+      "x": 609,
+      "y": 440,
+      "width": 24,
+      "height": 10
+    },
+    {
+      "id": "lab-patient-services-region-shared-armrest",
+      "kind": "part",
+      "description": "Silver armrest between two of the linked waiting seats.",
+      "x": 603,
+      "y": 391,
+      "width": 18,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-upholstered-seat-back",
+      "kind": "part",
+      "description": "Blue upholstered back of the nearest chair on the right.",
+      "x": 1554,
+      "y": 449,
+      "width": 22,
+      "height": 36
+    },
+    {
+      "id": "lab-patient-services-region-seat-piping",
+      "kind": "part",
+      "description": "Narrow raised blue seam at the front edge of the nearest chair cushion.",
+      "x": 1465,
+      "y": 572,
+      "width": 4,
+      "height": 2
+    },
+    {
+      "id": "lab-patient-services-region-chair-leg-glide",
+      "kind": "part",
+      "description": "Small dark foot where the near right chair leg meets the floor.",
+      "x": 1512,
+      "y": 724,
+      "width": 8,
+      "height": 2
+    },
+    {
+      "id": "lab-patient-services-region-underseat-beam",
+      "kind": "part",
+      "description": "Silver horizontal beam just underneath the near blue seat.",
+      "x": 1467,
+      "y": 605,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-wooden-clinic-door",
+      "kind": "object",
+      "description": "Wooden door on the left side of the corridor beyond the waiting seats.",
+      "x": 552,
+      "y": 245,
+      "width": 6,
+      "height": 18
+    },
+    {
+      "id": "lab-patient-services-region-narrow-door-window",
+      "kind": "part",
+      "description": "Narrow vertical glass panel in the first wooden corridor door.",
+      "x": 540,
+      "y": 229,
+      "width": 4,
+      "height": 28
+    },
+    {
+      "id": "lab-patient-services-region-wall-protection-rail",
+      "kind": "part",
+      "description": "Teal horizontal protective strip on the corridor wall.",
+      "x": 591,
+      "y": 303,
+      "width": 22,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-corridor-sign",
+      "kind": "object",
+      "description": "Small blue-topped information sign between the two corridor doors.",
+      "x": 615,
+      "y": 216,
+      "width": 4,
+      "height": 10
+    },
+    {
+      "id": "lab-patient-services-region-bottled-water-cooler",
+      "kind": "object",
+      "description": "White dispenser cabinet beneath the inverted blue water jug.",
+      "x": 874,
+      "y": 392,
+      "width": 28,
+      "height": 20
+    },
+    {
+      "id": "lab-patient-services-region-inverted-water-jug",
+      "kind": "object",
+      "description": "Blue water bottle resting upside down on top of the dispenser.",
+      "x": 891,
+      "y": 245,
+      "width": 14,
+      "height": 18
+    },
+    {
+      "id": "lab-patient-services-region-jug-ridge",
+      "kind": "part",
+      "description": "Raised horizontal rib crossing the blue water jug.",
+      "x": 878,
+      "y": 234,
+      "width": 18,
+      "height": 2
+    },
+    {
+      "id": "lab-patient-services-region-water-cooler-spout",
+      "kind": "part",
+      "description": "Short white outlet directly below the blue control.",
+      "x": 894,
+      "y": 330,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-red-tap-lever",
+      "kind": "part",
+      "description": "Small red control at the left of the two dispenser taps.",
+      "x": 873,
+      "y": 322,
+      "width": 4,
+      "height": 2
+    },
+    {
+      "id": "lab-patient-services-region-cup-dispenser",
+      "kind": "object",
+      "description": "Vertical gray housing around the stack of cups beside the water cooler.",
+      "x": 967,
+      "y": 255,
+      "width": 4,
+      "height": 18
+    },
+    {
+      "id": "lab-patient-services-region-stack-of-drinking-cups",
+      "kind": "object",
+      "description": "White cups nested together in the vertical wall holder.",
+      "x": 956,
+      "y": 248,
+      "width": 6,
+      "height": 12
+    },
+    {
+      "id": "lab-patient-services-region-bottom-cup",
+      "kind": "part",
+      "description": "Single exposed white cup projecting below the bottom ring.",
+      "x": 955,
+      "y": 309,
+      "width": 6,
+      "height": 8
+    },
+    {
+      "id": "lab-patient-services-region-indoor-tree",
+      "kind": "object",
+      "description": "Green leafy tree immediately left of the water dispenser.",
+      "x": 785,
+      "y": 272,
+      "width": 22,
+      "height": 18
+    },
+    {
+      "id": "lab-patient-services-region-floor-planter",
+      "kind": "object",
+      "description": "Tall pale pot standing on the floor beside the dispenser.",
+      "x": 791,
+      "y": 392,
+      "width": 20,
+      "height": 18
+    },
+    {
+      "id": "lab-patient-services-region-tree-stems",
+      "kind": "part",
+      "description": "Slim brown stems between the leaves and the rim of the white pot.",
+      "x": 799,
+      "y": 340,
+      "width": 4,
+      "height": 14
+    },
+    {
+      "id": "lab-patient-services-region-electronic-queue-display",
+      "kind": "object",
+      "description": "Blue display area below and to the left of the large white queue code.",
+      "x": 695,
+      "y": 115,
+      "width": 10,
+      "height": 8
+    },
+    {
+      "id": "lab-patient-services-region-queue-code",
+      "kind": "part",
+      "description": "Large white alphanumeric code on the blue display.",
+      "x": 732,
+      "y": 91,
+      "width": 10,
+      "height": 16
+    },
+    {
+      "id": "lab-patient-services-region-overhead-display-mount",
+      "kind": "part",
+      "description": "Vertical support running from the top of the queue screen to the ceiling.",
+      "x": 738,
+      "y": 43,
+      "width": 4,
+      "height": 12
+    },
+    {
+      "id": "lab-patient-services-region-round-wall-clock",
+      "kind": "object",
+      "description": "Lower center of the white clock dial between the display and the notice area.",
+      "x": 928,
+      "y": 118,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "lab-patient-services-region-clock-hand-pivot",
+      "kind": "part",
+      "description": "Central dark point where the clock hands meet.",
+      "x": 925,
+      "y": 106,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-clock-number",
+      "kind": "part",
+      "description": "Number twelve at the top of the clock dial.",
+      "x": 923,
+      "y": 71,
+      "width": 10,
+      "height": 6
+    },
+    {
+      "id": "lab-patient-services-region-clinic-noticeboard",
+      "kind": "object",
+      "description": "Exposed dark blue noticeboard backing below the lower left sheet.",
+      "x": 1035,
+      "y": 286,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "lab-patient-services-region-posted-notice",
+      "kind": "object",
+      "description": "Pink and white printed sheet at the upper left of the board.",
+      "x": 1049,
+      "y": 171,
+      "width": 16,
+      "height": 18
+    },
+    {
+      "id": "lab-patient-services-region-noticeboard-frame",
+      "kind": "part",
+      "description": "Thin silver top frame above the notices.",
+      "x": 1075,
+      "y": 121,
+      "width": 30,
+      "height": 2
+    },
+    {
+      "id": "lab-patient-services-region-noticeboard-photo",
+      "kind": "object",
+      "description": "Green photograph on the board, partly hidden by the kiosk.",
+      "x": 1142,
+      "y": 162,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "lab-patient-services-region-freestanding-report-kiosk",
+      "kind": "object",
+      "description": "Lower cream cabinet of the tall machine, well below the entrance marker.",
+      "x": 1148,
+      "y": 714,
+      "width": 36,
+      "height": 30
+    },
+    {
+      "id": "lab-patient-services-region-kiosk-display-panel",
+      "kind": "part",
+      "description": "Blue display surface below the outlined white page symbol.",
+      "x": 1186,
+      "y": 320,
+      "width": 28,
+      "height": 14
+    },
+    {
+      "id": "lab-patient-services-region-page-symbol",
+      "kind": "part",
+      "description": "White page drawing in the center of the kiosk screen.",
+      "x": 1233,
+      "y": 263,
+      "width": 16,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-illuminated-reader",
+      "kind": "object",
+      "description": "Small amber-lit reader on the kiosk face below the screen.",
+      "x": 1206,
+      "y": 405,
+      "width": 12,
+      "height": 8
+    },
+    {
+      "id": "lab-patient-services-region-paper-delivery-opening",
+      "kind": "part",
+      "description": "Black horizontal outlet above the protruding white sheet.",
+      "x": 1182,
+      "y": 480,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "lab-patient-services-region-protruding-sheet",
+      "kind": "object",
+      "description": "Unmarked white sheet emerging from the kiosk.",
+      "x": 1181,
+      "y": 518,
+      "width": 24,
+      "height": 10
+    },
+    {
+      "id": "lab-patient-services-region-teal-side-panel",
+      "kind": "part",
+      "description": "Teal outer side of the machine on the right.",
+      "x": 1331,
+      "y": 555,
+      "width": 12,
+      "height": 30
+    },
+    {
+      "id": "lab-patient-services-region-kiosk-plinth",
+      "kind": "part",
+      "description": "Wide pale platform extending around the bottom of the cabinet.",
+      "x": 1243,
+      "y": 805,
+      "width": 24,
+      "height": 6
+    },
+    {
+      "id": "lab-patient-services-region-wheelchair-floor-marking",
+      "kind": "object",
+      "description": "White wheelchair symbol inside the blue floor marking by the back wall.",
+      "x": 979,
+      "y": 465,
+      "width": 16,
+      "height": 6
+    },
+    {
+      "id": "lab-patient-services-region-floor-marking-border",
+      "kind": "part",
+      "description": "Light border outside the right side of the blue wheelchair rectangle.",
+      "x": 1028,
+      "y": 466,
+      "width": 4,
+      "height": 6
+    },
+    {
+      "id": "lab-patient-services-region-wheelchair-space-boundary",
+      "kind": "part",
+      "description": "Thin pale outer line on the floor in front of the wheelchair marking.",
+      "x": 952,
+      "y": 489,
+      "width": 22,
+      "height": 2
+    },
+    {
+      "id": "lab-patient-services-region-polished-flooring",
+      "kind": "object",
+      "description": "Open speckled floor between the queue barrier and the report machine.",
+      "x": 934,
+      "y": 742,
+      "width": 52,
+      "height": 26
+    },
+    {
+      "id": "lab-patient-services-region-waiting-room-windows",
+      "kind": "object",
+      "description": "Tall right-hand window facing the trees outside.",
+      "x": 1521,
+      "y": 147,
+      "width": 14,
+      "height": 26
+    },
+    {
+      "id": "lab-patient-services-region-horizontal-window-bar",
+      "kind": "part",
+      "description": "Dark horizontal bar crossing the upper window panes.",
+      "x": 1528,
+      "y": 95,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-window-pier",
+      "kind": "object",
+      "description": "Beige vertical column separating groups of windows on the right.",
+      "x": 1455,
+      "y": 162,
+      "width": 14,
+      "height": 26
+    },
+    {
+      "id": "lab-patient-services-region-round-downlight",
+      "kind": "object",
+      "description": "Small circular ceiling light above the wall clock.",
+      "x": 915,
+      "y": 11,
+      "width": 12,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-rectangular-ceiling-vent",
+      "kind": "object",
+      "description": "Rectangular ventilation grille in the ceiling above the queue screen.",
+      "x": 776,
+      "y": 13,
+      "width": 20,
+      "height": 4
+    },
+    {
+      "id": "lab-patient-services-region-report-kiosk-entrance",
+      "kind": "part",
+      "description": "Clear cream-colored panel below the report outlet, at the center of the machine front.",
+      "x": 1184,
+      "y": 617,
+      "width": 54,
+      "height": 32
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "lab-patient-services-zone-queue-barrier",
+      "title": "Queue barrier",
+      "translation": "排队隔离栏",
+      "description": "A red belt joins the counter to a metal post. A black receiver holds the free end against the counter.",
+      "x": 396,
+      "y": 412,
+      "width": 426,
+      "height": 463,
+      "targetScale": 2.65,
+      "labelIds": [
+        "lab-patient-services-queue-barrier-belt",
+        "lab-patient-services-queue-barrier-post",
+        "lab-patient-services-belt-end-clip",
+        "lab-patient-services-wall-mounting-plate",
+        "lab-patient-services-post-cap",
+        "lab-patient-services-circular-post-base",
+        "lab-patient-services-belt-outlet"
+      ]
+    },
+    {
+      "id": "lab-patient-services-zone-service-window",
+      "title": "Service window",
+      "translation": "服务窗口",
+      "description": "The glass partition has a round metal talk-through grille. A small rail rises from the ledge in front of the glass.",
+      "x": 0,
+      "y": 0,
+      "width": 500,
+      "height": 900,
+      "targetScale": 2.5,
+      "labelIds": [
+        "lab-patient-services-patient-service-counter",
+        "lab-patient-services-transaction-window",
+        "lab-patient-services-speaking-grille",
+        "lab-patient-services-grille-rim",
+        "lab-patient-services-service-window-frame",
+        "lab-patient-services-counter-rail",
+        "lab-patient-services-service-ledge",
+        "lab-patient-services-counter-facing",
+        "lab-patient-services-metal-skirting"
+      ]
+    },
+    {
+      "id": "lab-patient-services-zone-desk-supplies",
+      "title": "Desk supplies",
+      "translation": "柜台用品",
+      "description": "A pen on a chain, a clear brochure rack and three mesh document trays sit on the window ledge.",
+      "x": 50,
+      "y": 246,
+      "width": 444,
+      "height": 245,
+      "targetScale": 2.8,
+      "labelIds": [
+        "lab-patient-services-chained-pen",
+        "lab-patient-services-pen-tether",
+        "lab-patient-services-conical-pen-holder",
+        "lab-patient-services-leaflet-rack",
+        "lab-patient-services-clinic-brochure",
+        "lab-patient-services-building-photograph",
+        "lab-patient-services-mesh-document-organizer",
+        "lab-patient-services-bottom-tray",
+        "lab-patient-services-binder-finger-ring"
+      ]
+    },
+    {
+      "id": "lab-patient-services-zone-waiting-seats-and-corridor",
+      "title": "Waiting seats and corridor",
+      "translation": "候座与走廊",
+      "description": "Rows of joined blue seats flank the hall. A side corridor has wood doors with tall narrow windows.",
+      "x": 477,
+      "y": 128,
+      "width": 1123,
+      "height": 625,
+      "targetScale": 2.45,
+      "labelIds": [
+        "lab-patient-services-linked-seating",
+        "lab-patient-services-shared-armrest",
+        "lab-patient-services-upholstered-seat-back",
+        "lab-patient-services-seat-piping",
+        "lab-patient-services-chair-leg-glide",
+        "lab-patient-services-underseat-beam",
+        "lab-patient-services-wooden-clinic-door",
+        "lab-patient-services-narrow-door-window",
+        "lab-patient-services-wall-protection-rail",
+        "lab-patient-services-corridor-sign"
+      ]
+    },
+    {
+      "id": "lab-patient-services-zone-drinking-water-station",
+      "title": "Drinking water station",
+      "translation": "饮水区",
+      "description": "Beside the potted tree, a blue water jug sits over two spouts. A wall-mounted tube holds nested cups.",
+      "x": 730,
+      "y": 190,
+      "width": 253,
+      "height": 267,
+      "targetScale": 2.8,
+      "labelIds": [
+        "lab-patient-services-bottled-water-cooler",
+        "lab-patient-services-inverted-water-jug",
+        "lab-patient-services-jug-ridge",
+        "lab-patient-services-water-cooler-spout",
+        "lab-patient-services-red-tap-lever",
+        "lab-patient-services-cup-dispenser",
+        "lab-patient-services-stack-of-drinking-cups",
+        "lab-patient-services-bottom-cup",
+        "lab-patient-services-indoor-tree",
+        "lab-patient-services-floor-planter",
+        "lab-patient-services-tree-stems"
+      ]
+    },
+    {
+      "id": "lab-patient-services-zone-queue-display-and-notices",
+      "title": "Queue display and notices",
+      "translation": "叫号屏与公告栏",
+      "description": "The blue display shows A12 beside the wall clock. A blue noticeboard holds several sheets and a green photograph.",
+      "x": 670,
+      "y": 0,
+      "width": 532,
+      "height": 310,
+      "targetScale": 2.55,
+      "labelIds": [
+        "lab-patient-services-electronic-queue-display",
+        "lab-patient-services-queue-code",
+        "lab-patient-services-overhead-display-mount",
+        "lab-patient-services-round-wall-clock",
+        "lab-patient-services-clock-hand-pivot",
+        "lab-patient-services-clock-number",
+        "lab-patient-services-clinic-noticeboard",
+        "lab-patient-services-posted-notice",
+        "lab-patient-services-noticeboard-frame",
+        "lab-patient-services-noticeboard-photo"
+      ]
+    },
+    {
+      "id": "lab-patient-services-zone-report-machine",
+      "title": "Report machine",
+      "translation": "报告自助机",
+      "description": "A screen with a white page symbol sits above an illuminated reader and a recessed paper opening. A sheet projects from the opening.",
+      "x": 1075,
+      "y": 129,
+      "width": 315,
+      "height": 715,
+      "targetScale": 2.65,
+      "labelIds": [
+        "lab-patient-services-freestanding-report-kiosk",
+        "lab-patient-services-kiosk-display-panel",
+        "lab-patient-services-page-symbol",
+        "lab-patient-services-illuminated-reader",
+        "lab-patient-services-paper-delivery-opening",
+        "lab-patient-services-protruding-sheet",
+        "lab-patient-services-teal-side-panel",
+        "lab-patient-services-kiosk-plinth"
+      ]
+    },
+    {
+      "id": "lab-patient-services-zone-accessible-space-and-windows",
+      "title": "Accessible space and windows",
+      "translation": "无障碍空间与窗边",
+      "description": "A wheelchair floor marking identifies an open bay near the rear wall. Tall windows bring light onto the speckled floor.",
+      "x": 488,
+      "y": 0,
+      "width": 1112,
+      "height": 899,
+      "targetScale": 2.45,
+      "labelIds": [
+        "lab-patient-services-wheelchair-floor-marking",
+        "lab-patient-services-floor-marking-border",
+        "lab-patient-services-wheelchair-space-boundary",
+        "lab-patient-services-polished-flooring",
+        "lab-patient-services-waiting-room-windows",
+        "lab-patient-services-horizontal-window-bar",
+        "lab-patient-services-window-pier",
+        "lab-patient-services-round-downlight",
+        "lab-patient-services-rectangular-ceiling-vent"
+      ]
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "lab-patient-services-laboratory-reception",
+      "word": "laboratory reception",
+      "translation": "检验科接待处"
+    },
+    {
+      "id": "lab-patient-services-sample-collection-room",
+      "word": "sample collection room",
+      "translation": "标本采集室"
+    },
+    {
+      "id": "lab-patient-services-phlebotomy-room",
+      "word": "phlebotomy room",
+      "translation": "采血室"
+    },
+    {
+      "id": "lab-patient-services-specimen-drop-off",
+      "word": "specimen drop-off",
+      "translation": "标本交接处"
+    },
+    {
+      "id": "lab-patient-services-outpatient-laboratory",
+      "word": "outpatient laboratory",
+      "translation": "门诊检验科"
+    },
+    {
+      "id": "lab-patient-services-patient-services-desk",
+      "word": "patient services desk",
+      "translation": "患者服务台"
+    },
+    {
+      "id": "lab-patient-services-collection-hours",
+      "word": "collection hours",
+      "translation": "采样服务时间"
+    },
+    {
+      "id": "lab-patient-services-last-collection-time",
+      "word": "last collection time",
+      "translation": "最晚采样时间"
+    },
+    {
+      "id": "lab-patient-services-appointment-only-service",
+      "word": "appointment-only service",
+      "translation": "仅接受预约的服务"
+    },
+    {
+      "id": "lab-patient-services-walk-in-hours",
+      "word": "walk-in hours",
+      "translation": "免预约服务时段"
+    },
+    {
+      "id": "lab-patient-services-test-appointment",
+      "word": "test appointment",
+      "translation": "检验预约"
+    },
+    {
+      "id": "lab-patient-services-collection-appointment",
+      "word": "collection appointment",
+      "translation": "采样预约"
+    },
+    {
+      "id": "lab-patient-services-book-a-blood-test",
+      "word": "book a blood test",
+      "translation": "预约验血"
+    },
+    {
+      "id": "lab-patient-services-confirm-my-time-slot",
+      "word": "confirm my time slot",
+      "translation": "确认我的预约时段"
+    },
+    {
+      "id": "lab-patient-services-the-next-available-slot",
+      "word": "the next available slot",
+      "translation": "下一个可预约时段"
+    },
+    {
+      "id": "lab-patient-services-arrival-time",
+      "word": "arrival time",
+      "translation": "到达时间"
+    },
+    {
+      "id": "lab-patient-services-late-arrival",
+      "word": "late arrival",
+      "translation": "迟到"
+    },
+    {
+      "id": "lab-patient-services-the-next-person-in-line",
+      "word": "the next person in line",
+      "translation": "队伍中的下一位"
+    },
+    {
+      "id": "lab-patient-services-join-the-queue",
+      "word": "join the queue",
+      "translation": "加入队伍"
+    },
+    {
+      "id": "lab-patient-services-take-a-queue-ticket",
+      "word": "take a queue ticket",
+      "translation": "领取排队号票"
+    },
+    {
+      "id": "lab-patient-services-wait-behind-the-line",
+      "word": "wait behind the line",
+      "translation": "在线后等候"
+    },
+    {
+      "id": "lab-patient-services-watch-the-number-display",
+      "word": "watch the number display",
+      "translation": "留意叫号屏"
+    },
+    {
+      "id": "lab-patient-services-listen-for-my-number",
+      "word": "listen for my number",
+      "translation": "留意是否叫到我的号"
+    },
+    {
+      "id": "lab-patient-services-my-number-was-skipped",
+      "word": "my number was skipped",
+      "translation": "我的号码被跳过了"
+    },
+    {
+      "id": "lab-patient-services-which-window-is-calling-me",
+      "word": "Which window is calling me?",
+      "translation": "是哪个窗口叫我？"
+    },
+    {
+      "id": "lab-patient-services-is-this-the-line-for-blood-tests",
+      "word": "Is this the line for blood tests?",
+      "translation": "这是排队验血的队伍吗？"
+    },
+    {
+      "id": "lab-patient-services-come-back-to-the-desk",
+      "word": "come back to the desk",
+      "translation": "回到服务台"
+    },
+    {
+      "id": "lab-patient-services-step-up-to-the-counter",
+      "word": "step up to the counter",
+      "translation": "请到柜台前来"
+    },
+    {
+      "id": "lab-patient-services-private-conversation",
+      "word": "private conversation",
+      "translation": "私下交谈"
+    },
+    {
+      "id": "lab-patient-services-hearing-assistance",
+      "word": "hearing assistance",
+      "translation": "听力辅助服务"
+    },
+    {
+      "id": "lab-patient-services-step-free-access",
+      "word": "step-free access",
+      "translation": "无台阶通道"
+    },
+    {
+      "id": "lab-patient-services-wheelchair-access-route",
+      "word": "wheelchair access route",
+      "translation": "轮椅通行路线"
+    },
+    {
+      "id": "lab-patient-services-accessible-restroom",
+      "word": "accessible restroom",
+      "translation": "无障碍洗手间"
+    },
+    {
+      "id": "lab-patient-services-room-for-a-wheelchair",
+      "word": "room for a wheelchair",
+      "translation": "轮椅停放空间"
+    },
+    {
+      "id": "lab-patient-services-companion-seating",
+      "word": "companion seating",
+      "translation": "陪同人员座位"
+    },
+    {
+      "id": "lab-patient-services-patient-escort",
+      "word": "patient escort",
+      "translation": "就诊陪同人员"
+    },
+    {
+      "id": "lab-patient-services-language-assistance",
+      "word": "language assistance",
+      "translation": "语言协助"
+    },
+    {
+      "id": "lab-patient-services-written-instructions",
+      "word": "written instructions",
+      "translation": "书面说明"
+    },
+    {
+      "id": "lab-patient-services-large-print-information",
+      "word": "large-print information",
+      "translation": "大字版资料"
+    },
+    {
+      "id": "lab-patient-services-collection-instructions",
+      "word": "collection instructions",
+      "translation": "采样说明"
+    },
+    {
+      "id": "lab-patient-services-specimen-container",
+      "word": "specimen container",
+      "translation": "标本容器"
+    },
+    {
+      "id": "lab-patient-services-collection-kit",
+      "word": "collection kit",
+      "translation": "采样套件"
+    },
+    {
+      "id": "lab-patient-services-barcoded-sample-label",
+      "word": "barcoded sample label",
+      "translation": "标本条码标签"
+    },
+    {
+      "id": "lab-patient-services-label-mismatch",
+      "word": "label mismatch",
+      "translation": "标签信息不符"
+    },
+    {
+      "id": "lab-patient-services-leakproof-specimen-bag",
+      "word": "leakproof specimen bag",
+      "translation": "防漏标本袋"
+    },
+    {
+      "id": "lab-patient-services-collection-date",
+      "word": "collection date",
+      "translation": "采样日期"
+    },
+    {
+      "id": "lab-patient-services-collection-site",
+      "word": "collection site",
+      "translation": "采样地点"
+    },
+    {
+      "id": "lab-patient-services-time-of-collection",
+      "word": "time of collection",
+      "translation": "采样时间"
+    },
+    {
+      "id": "lab-patient-services-name-on-the-label",
+      "word": "name on the label",
+      "translation": "标签上的姓名"
+    },
+    {
+      "id": "lab-patient-services-match-the-sample-to-the-form",
+      "word": "match the sample to the form",
+      "translation": "核对标本与申请单"
+    },
+    {
+      "id": "lab-patient-services-test-request-form",
+      "word": "test request form",
+      "translation": "检验申请单"
+    },
+    {
+      "id": "lab-patient-services-requesting-clinician",
+      "word": "requesting clinician",
+      "translation": "开单医务人员"
+    },
+    {
+      "id": "lab-patient-services-tests-requested",
+      "word": "tests requested",
+      "translation": "申请的检验项目"
+    },
+    {
+      "id": "lab-patient-services-electronic-test-order",
+      "word": "electronic test order",
+      "translation": "电子检验申请"
+    },
+    {
+      "id": "lab-patient-services-paper-referral",
+      "word": "paper referral",
+      "translation": "纸质转诊单"
+    },
+    {
+      "id": "lab-patient-services-bring-my-referral",
+      "word": "bring my referral",
+      "translation": "携带我的转诊单"
+    },
+    {
+      "id": "lab-patient-services-missing-paperwork",
+      "word": "missing paperwork",
+      "translation": "缺少的手续材料"
+    },
+    {
+      "id": "lab-patient-services-verify-my-identity",
+      "word": "verify my identity",
+      "translation": "核实我的身份"
+    },
+    {
+      "id": "lab-patient-services-name-on-the-request",
+      "word": "name on the request",
+      "translation": "申请单上的姓名"
+    },
+    {
+      "id": "lab-patient-services-correct-my-date-of-birth",
+      "word": "correct my date of birth",
+      "translation": "更正我的出生日期"
+    },
+    {
+      "id": "lab-patient-services-patient-contact-number",
+      "word": "patient contact number",
+      "translation": "患者联系电话"
+    },
+    {
+      "id": "lab-patient-services-preferred-contact-method",
+      "word": "preferred contact method",
+      "translation": "首选联系方式"
+    },
+    {
+      "id": "lab-patient-services-text-notification",
+      "word": "text notification",
+      "translation": "短信通知"
+    },
+    {
+      "id": "lab-patient-services-sample-received",
+      "word": "sample received",
+      "translation": "标本已接收"
+    },
+    {
+      "id": "lab-patient-services-sample-handover",
+      "word": "sample handover",
+      "translation": "标本交接"
+    },
+    {
+      "id": "lab-patient-services-delivery-receipt",
+      "word": "delivery receipt",
+      "translation": "交接回执"
+    },
+    {
+      "id": "lab-patient-services-collection-completed",
+      "word": "collection completed",
+      "translation": "采样已完成"
+    },
+    {
+      "id": "lab-patient-services-repeat-collection",
+      "word": "repeat collection",
+      "translation": "重新采样"
+    },
+    {
+      "id": "lab-patient-services-collection-record",
+      "word": "collection record",
+      "translation": "采样记录"
+    },
+    {
+      "id": "lab-patient-services-sample-tracking-number",
+      "word": "sample tracking number",
+      "translation": "标本追踪编号"
+    },
+    {
+      "id": "lab-patient-services-turnaround-time",
+      "word": "turnaround time",
+      "translation": "检验周转时间"
+    },
+    {
+      "id": "lab-patient-services-expected-release-date",
+      "word": "expected release date",
+      "translation": "预计报告出具日期"
+    },
+    {
+      "id": "lab-patient-services-notify-me-by-phone",
+      "word": "notify me by phone",
+      "translation": "请打电话通知我"
+    },
+    {
+      "id": "lab-patient-services-lab-report-collection",
+      "word": "lab report collection",
+      "translation": "领取检验报告"
+    },
+    {
+      "id": "lab-patient-services-collect-a-report-in-person",
+      "word": "collect a report in person",
+      "translation": "本人到场领取报告"
+    },
+    {
+      "id": "lab-patient-services-who-can-collect-my-report",
+      "word": "Who can collect my report?",
+      "translation": "谁可以代我领取报告？"
+    },
+    {
+      "id": "lab-patient-services-authorized-representative",
+      "word": "authorized representative",
+      "translation": "获授权的代领人"
+    },
+    {
+      "id": "lab-patient-services-written-authorization",
+      "word": "written authorization",
+      "translation": "书面授权"
+    },
+    {
+      "id": "lab-patient-services-proof-of-identity",
+      "word": "proof of identity",
+      "translation": "身份证明"
+    },
+    {
+      "id": "lab-patient-services-release-of-information",
+      "word": "release of information",
+      "translation": "资料披露"
+    },
+    {
+      "id": "lab-patient-services-confidential-results",
+      "word": "confidential results",
+      "translation": "保密的检验结果"
+    },
+    {
+      "id": "lab-patient-services-sealed-envelope",
+      "word": "sealed envelope",
+      "translation": "密封信封"
+    },
+    {
+      "id": "lab-patient-services-send-a-copy-to-my-doctor",
+      "word": "send a copy to my doctor",
+      "translation": "给我的医生发一份副本"
+    },
+    {
+      "id": "lab-patient-services-contact-the-laboratory",
+      "word": "contact the laboratory",
+      "translation": "联系检验科"
+    },
+    {
+      "id": "lab-patient-services-service-feedback",
+      "word": "service feedback",
+      "translation": "服务意见反馈"
+    },
+    {
+      "id": "lab-patient-services-lost-queue-ticket",
+      "word": "lost queue ticket",
+      "translation": "遗失的号票"
+    },
+    {
+      "id": "lab-patient-services-after-hours-collection",
+      "word": "after-hours collection",
+      "translation": "非工作时段领取"
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "lab-patient-services-queue-barrier-belt"
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/lab-patient-services-v1.jpg",
+    "reviewedAssetSha256": "2d19ec6a4f14710ab03bcb00c267b91c58edcf813cd34c30239d1f24f1f3e3ab",
+    "rationale": "The red barrier belt is anchored on its exposed span. The floor symbol, number display, document icon and paper outlet are individually visible. The kiosk entrance is on the unmarked front panel. Sample handling, patient details and report availability are covered as vocabulary only.",
+    "previousLabelCount": 78,
+    "retainedLabelCount": 73,
+    "removedLabelCount": 5,
+    "removedExamples": [
+      "patient identity",
+      "collection appointment",
+      "test request form",
+      "sample tracking number",
+      "sample received"
+    ]
+  },
+  "portals": [
+    {
+      "id": "enter-lab-report-kiosk",
+      "label": "Use the laboratory report kiosk",
+      "translation": "进入检验报告自助机",
+      "childSceneId": "lab-report-kiosk",
+      "sourceVisualRegion": "lab-patient-services-region-report-kiosk-entrance",
+      "x": 1184,
+      "y": 617,
+      "width": 54,
+      "height": 32,
+      "portraitMarker": {
+        "x": 1211,
+        "y": 633,
+        "scaleToObject": true
+      },
+      "enterScale": 3.4
+    }
+  ]
+}

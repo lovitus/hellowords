@@ -6,6 +6,42 @@ export interface SceneConversation {
 }
 
 export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversation[]>> = {
+  "lab-patient-services": [
+    { title: "取号候办", roles: ["来访者", "服务台工作人员"], lines: [
+      ["I'm here for a lab test. Do I need to take a number?", "我来做检验，需要先取号吗？"],
+      ["Yes. The ticket machine is next to the reception counter.", "需要。取号机就在接待台旁边。"],
+      ["My ticket says A12. How do I know when it's my turn?", "我的号是 A12。怎么知道什么时候轮到我？"],
+      ["Look at the blue display above the waiting chairs.", "请看等候椅上方的蓝色叫号屏。"],
+      ["Is there room to wait here with a wheelchair?", "这里有可以停轮椅等候的位置吗？"],
+      ["Yes. There's a marked space beside the chairs.", "有，就在椅子旁边，地面上有标志。"],
+    ] },
+    { title: "询问取报告地点", roles: ["来访者", "服务台工作人员"], lines: [
+      ["I've come back to collect my lab report.", "我是回来取检验报告的。"],
+      ["Do you have the slip from your visit?", "您带了上次就诊时拿到的单子吗？"],
+      ["Here it is. Do I collect the report at this window?", "带了，在这里。报告是在这个窗口取吗？"],
+      ["You can use the blue and white kiosk beside the waiting area.", "您可以用等候区旁那台蓝白色的自助机。"],
+      ["Does it print a paper copy?", "它能打印纸质报告吗？"],
+      ["Yes. If you need a hand, come back to this counter.", "可以打印。如果需要帮忙，请回来找我们。"],
+    ] },
+  ],
+  "lab-report-kiosk": [
+    { title: "打印检验报告", roles: ["来访者", "工作人员"], lines: [
+      ["I'd like a paper copy of my results. Where do I start?", "我想要一份纸质检验结果，该怎么操作？"],
+      ["Hold the barcode on your slip in front of the amber reader.", "把单子上的条码对着琥珀色的读取窗。"],
+      ["I can see two visits. I need the report from Monday.", "屏幕上有两次就诊记录，我要星期一那次的报告。"],
+      ["Select Monday's visit, then choose the report you want to print.", "选星期一那次就诊，再选要打印的报告。"],
+      ["The sheet is coming out now. Where do I end the session?", "纸出来了。在哪里结束这次操作？"],
+      ["Take your pages and use the sign-out option on the screen.", "取走您的全部报告，然后点屏幕上的退出选项。"],
+    ] },
+    { title: "找不到报告", roles: ["来访者", "工作人员"], lines: [
+      ["Only one of my reports is showing. Is the other one ready?", "我只看到一份报告，另一份出来了吗？"],
+      ["Which visit are you looking for? We can check its status.", "您找的是哪次就诊的报告？我们可以查一下状态。"],
+      ["It was yesterday morning. The screen says the results are pending.", "是昨天上午那次，屏幕显示报告待出。"],
+      ["That report isn't available to print yet.", "那份报告现在还不能打印。"],
+      ["Who can tell me when to check again?", "我想知道什么时候再来查，可以问谁？"],
+      ["The staff at the service window can look that up for you.", "服务窗口的工作人员可以帮您查询。"],
+    ] },
+  ],
   "outpatient-registration": [
     { title: "门诊报到", roles: ["就诊者", "挂号员"], lines: [
       ["I have a ten o'clock appointment. Can I check in here?", "我约了十点看诊，可以在这里报到吗？"],
