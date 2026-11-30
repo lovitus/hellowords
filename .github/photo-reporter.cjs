@@ -7,6 +7,9 @@ const cafe = "cafe-pastry-case";
 const hotel = "hotel-guest-room";
 const arrivals = "arrivals-customs";
 const dialysis = "hospital-reception-dialysis";
+const registration = "outpatient-registration";
+const registrationPhoto = "/scenes/outpatient-registration-v1.jpg";
+const receptionPhoto = "/scenes/hospital-reception-v1.jpg";
 const campusTitle = "school arrivals can look up the class timetable and practise pickup before returning home";
 const required = {
   [cafe]: ["enter-cafe-pastry-case", "pastry-in-case", "pastry-magnified", "case-index", "returned-cafe-object", "cafe-index",
@@ -22,7 +25,7 @@ module.exports = class PhotoReporter {
     const story = path.basename(test.location.file, ".spec.ts");
     const device = test.parent.project().name;
     const isCampus = story === "scene-conversations" && test.title === campusTitle;
-    const core = isCampus || story === arrivals || story === dialysis;
+    const core = isCampus || story === arrivals || story === dialysis || story === registration;
     const record = { story, title: test.title, device, status: result.status, durationMs: result.duration };
     this.cases.push(record);
     if (!core && !required[story] && ["passed", "skipped"].includes(result.status)) return;
@@ -41,12 +44,35 @@ module.exports = class PhotoReporter {
       if (image) photos.add(name);
       else words[name.endsWith("-result") ? name.slice(0, -7) : name] = JSON.parse(buffer);
     }
+    if (story === registration) {
+      const enter = words["enter-outpatient-registration"];
+      const first = words["scanner-window-arrival"];
+      const magnified = words["scanner-window-magnified"];
+      const index = words["itemized-bill-index"];
+      const bell = words["returned-reception-bell"];
+      const entranceTap = photos.has("enter-outpatient-registration") && enter?.from === "hospital-reception"
+        && enter?.x === 860 && enter.y === 487 && enter.point.visible === true;
+      record.oldEntranceMissing = result.status === "failed" && entranceTap && enter.hitTarget !== registration
+        && enter.scene === "hospital-reception" && enter.photo === receptionPhoto
+        && result.errors.some(e => e.message?.includes("in hospital-reception opens outpatient-registration"));
+      const camera = words["scanner-window-gesture"];
+      const scannerRead = (key, row) => photos.has(key) && row?.photo === registrationPhoto
+        && row.scene === registration && row.word === "scanner window" && row.meaning === "扫描窗"
+        && row.x === 886 && row.y === 319 && row.point.visible === true;
+      record.complete = result.status === "passed" && entranceTap && enter.scene === registration
+        && enter.photo === registrationPhoto && enter.hitTarget === registration
+        && scannerRead("scanner-window-arrival", first) && scannerRead("scanner-window-magnified", magnified)
+        && magnified.scale >= 3.4 && photos.has("scanner-window-end") && camera?.scene === registration
+        && camera.asset === registrationPhoto && camera.x === 886 && camera.y === 319 && camera.scale >= 3.4
+        && photos.has("itemized-bill-index") && index?.scene === registration && index.photo === registrationPhoto
+        && index.word === "itemized bill" && index.meaning === "费用明细单" && index.markerCount === 0
+        && Boolean(index.before) && index.before === index.after && photos.has("returned-reception-bell")
+        && bell?.scene === "hospital-reception" && bell.photo === receptionPhoto && bell.word === "service bell"
+        && bell.meaning === "服务铃" && bell.x === 134 && bell.y === 664 && bell.point.visible === true;
+      return;
+    }
     if (isCampus) {
       const index = words["campus-class-timetable"];
-      const errors = result.errors.map(e => e.message ?? "").join("\n");
-      record.oldTimetableMissing = ["failed", "timedOut"].includes(result.status)
-        && /class timetable[，,]课程表[，,]图中未标注/.test(errors)
-        && photos.has("screenshot");
       record.complete = result.status === "passed" && photos.has("campus-class-timetable")
         && index?.scene === "school-campus" && index.photo === "/scenes/school-campus-premium-v1.jpg"
         && index.word === "class timetable" && index.meaning === "课程表"

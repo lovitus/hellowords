@@ -1,4 +1,4 @@
-name: Verify campus arrival and return journeys
+name: Verify outpatient registration and parent returns
 on:
   workflow_dispatch:
     inputs:
@@ -11,10 +11,10 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: e75abea65db5448c20a19ce2d3fdfb6488b46277
+  BASELINE: b12797fcea3dbf66529df129e3c02659bfa8b03d
   PRODUCT: ${{ inputs.candidate }}
-  CAMPUS_TEST: school arrivals can look up the class timetable and practise pickup before returning home
-  CORE_TESTS: school arrivals can look up the class timetable and practise pickup before returning home|travelers read photographed objects from baggage claim to customs inspection and back|the hospital reception desk leads through its dialysis doorway and both photographs remain readable on return
+  REGISTRATION_TEST: patients check in and read their payment equipment before returning to reception
+  CORE_TESTS: patients check in and read their payment equipment before returning to reception|school arrivals can look up the class timetable and practise pickup before returning home|travelers read photographed objects from baggage claim to customs inspection and back|the hospital reception desk leads through its dialysis doorway and both photographs remain readable on return
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -65,7 +65,7 @@ jobs:
         uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: campus-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
+          name: registration-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
           path: ${{ runner.temp }}/evidence
           if-no-files-found: error
           retention-days: 7
@@ -118,25 +118,25 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46358829461"
-          artifact-ids: "15349032897"
+          run-id: "46362469155"
+          artifact-ids: "15351112100"
           path: product
           merge-multiple: true
       - &browser
         name: Install the locked Chromium
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Look up the class timetable on the archived campus
+      - name: Touch the reception printer on the archived product
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$BASELINE" ee98e1af9cfe060b997deb49915a46e99e8aa678f40f9f5031b509e4d58e4ba7
+          python ../.github/check-product-inventory.py "$BASELINE" 8b73c98e47d00fdb04205a6b64e7268831d0eec56912516138ebc13787c2d6b9
           mkdir -p "$RUNNER_TEMP/evidence"
           set +e
-          ./node_modules/.bin/playwright test tests/e2e/scene-conversations.spec.ts --grep="$CAMPUS_TEST" \
+          ./node_modules/.bin/playwright test tests/e2e/outpatient-registration.spec.ts --grep="$REGISTRATION_TEST" \
             --project=chromium --project=mobile-chromium --workers=2 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/before.log" 2>&1
           result=$?
           set -e
-          jq -e '.status=="failed" and (.cases|length)==2 and ([.cases[]|select(.oldTimetableMissing)|.device]|sort)==["chromium","mobile-chromium"]' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e '.status=="failed" and (.cases|length)==2 and ([.cases[]|select(.oldEntranceMissing)|.device]|sort)==["chromium","mobile-chromium"]' "$RUNNER_TEMP/evidence/browser.json"
           test "$result" = 1
       - *seal
       - *evidence
@@ -155,7 +155,7 @@ jobs:
       - *dependencies
       - *product
       - *browser
-      - name: Verify the campus index and both photographed parent returns
+      - name: Verify outpatient registration, the campus and both photographed parent returns
         working-directory: product
         env:
           PROJECT: ${{ matrix.project }}
@@ -163,7 +163,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/evidence"
           ./node_modules/.bin/playwright test tests/e2e --grep="$CORE_TESTS" --project="$PROJECT" \
             --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/core.log" 2>&1
-          jq -e '(.cases|length)==3 and all(.cases[]; .status=="passed" and .complete)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e '(.cases|length)==4 and all(.cases[]; .status=="passed" and .complete)' "$RUNNER_TEMP/evidence/browser.json"
       - *seal
       - *evidence
   journeys:
@@ -235,7 +235,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v5
         with:
-          pattern: campus-journeys-*
+          pattern: registration-journeys-*
           path: results
       - name: Require full regression evidence across eight shards
         run: |
