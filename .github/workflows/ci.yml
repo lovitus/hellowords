@@ -1,4 +1,4 @@
-name: Verify hospital optometry and return
+name: Verify the dental operatory and instrument tray
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 1ee7bc52e0ef506d9865351e6069e312bde08385
+  BASELINE: 7f465f99d0ba8b79c57066f1e7aa01ede9aa7087
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   build:
@@ -58,7 +58,7 @@ jobs:
         uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: optometry-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
+          name: dental-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
           path: ${{ runner.temp }}/evidence
           if-no-files-found: error
           retention-days: 7
@@ -103,53 +103,29 @@ jobs:
     steps:
       - *control
       - *dependencies
-      - name: Measure repeat kitchen reads against the previous source
-        id: previous_cache
-        continue-on-error: true
-        working-directory: product
-        run: |
-          git worktree add --quiet --detach "$RUNNER_TEMP/old-source" "$BASELINE"
-          cp tests/domain/sceneRepository.test.ts "$RUNNER_TEMP/old-source/tests/domain/"
-          ln -s "$PWD/node_modules" "$RUNNER_TEMP/old-source/node_modules"
-          cd "$RUNNER_TEMP/old-source"
-          set +e
-          ./node_modules/.bin/tsx --test --test-reporter=tap --test-name-pattern='re-entering the apartment reuses kitchen data' \
-            tests/domain/sceneRepository.test.ts > "$RUNNER_TEMP/old-cache.log" 2>&1
-          code=$?
-          set -e
-          test "$code" = 1
-          python - <<'PY'
-          import os, pathlib, re
-          raw = (pathlib.Path(os.environ["RUNNER_TEMP"]) / "old-cache.log").read_text()
-          assert re.search(r"not ok .*re-entering the apartment reuses kitchen data", raw)
-          assert re.search(r"expected: 1\s+actual: 2", raw)
-          PY
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46342915431"
-          artifact-ids: "15343565217"
+          run-id: "46346547125"
+          artifact-ids: "15344910562"
           path: product
           merge-multiple: true
       - &browser
         name: Install the locked Chromium
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Record the real reception touchscreen on the archived product
+      - name: Try the reception brochure in the archived product
         working-directory: product
         run: |
           jq -e --arg sha "$BASELINE" '.gitSha == $sha' artifacts/build/dist-manifest.json
           mkdir -p "$RUNNER_TEMP/evidence"
           set +e
-          PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/old.json" ./node_modules/.bin/playwright test tests/e2e/optometry-exam-room.spec.ts \
+          PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/old.json" ./node_modules/.bin/playwright test tests/e2e/dental-operatory.spec.ts \
             --project=chromium --project=mobile-chromium --workers=1 --retries=0 --reporter=json > "$RUNNER_TEMP/before.log" 2>&1
           result=$?
           set -e
           test "$result" = 1
-          python ../.github/optometry-report.py before "$RUNNER_TEMP/old.json"
-      - name: Require the old cache failure to reproduce
-        if: ${{ !cancelled() }}
-        run: test '${{ steps.previous_cache.outcome }}' = success
+          python ../.github/dental-report.py before "$RUNNER_TEMP/old.json"
       - *seal
       - *evidence
   journeys:
@@ -180,7 +156,7 @@ jobs:
             --project="$PROJECT" --shard="$SHARD/4" --workers=1 --retries=0 --reporter=json > "$RUNNER_TEMP/journeys.log" 2>&1
           result=$?
           set -e
-          python ../.github/optometry-report.py journeys "$RUNNER_TEMP/new.json"
+          python ../.github/dental-report.py journeys "$RUNNER_TEMP/new.json"
           exit "$result"
       - *seal
       - *evidence
@@ -219,7 +195,7 @@ jobs:
           test "$navigation" = 0 && test "$lexical" = 0 && test -f artifacts/perf/summary.json && test -f artifacts/perf/semantic-summary.json
       - *seal
       - *evidence
-  optometry:
+  dental:
     needs: [journeys, before]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
@@ -227,15 +203,15 @@ jobs:
     steps:
       - uses: actions/download-artifact@v5
         with:
-          pattern: optometry-journeys-*
+          pattern: dental-journeys-*
           path: results
-      - name: Require one complete optometry return on each device
+      - name: Require the tray journey and return on both devices
         run: |
           python - <<'PY'
           from pathlib import Path
           import json
           shards = list(Path("results").glob("*/browser.json"))
-          cases = [case for shard in shards for case in json.loads(shard.read_bytes())["cases"] if case.get("optometry")]
+          cases = [case for shard in shards for case in json.loads(shard.read_bytes())["cases"] if case.get("dental")]
           assert len(shards) == 8 and len(cases) == 2
           assert {case["device"] for case in cases if case["status"] == "passed" and case["complete"]} == {"chromium", "mobile-chromium"}
           PY
