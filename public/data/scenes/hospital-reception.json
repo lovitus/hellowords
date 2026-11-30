@@ -2,7 +2,7 @@
   "id": "hospital-reception",
   "title": "Hospital reception",
   "translation": "医院服务台",
-  "subtitle": "Check in at the counter and follow the marked doorway to the dialysis unit",
+  "subtitle": "Use the reception touchscreen to find optometry or follow the marked doorway to dialysis",
   "asset": "/scenes/hospital-reception-v1.jpg",
   "width": 1600,
   "height": 900,
@@ -1630,6 +1630,15 @@
       "y": 493,
       "width": 78,
       "height": 66
+    },
+    {
+      "id": "optometry-directory-option",
+      "description": "Left end of the pale upper menu row on the angled patient-facing touchscreen.",
+      "kind": "part",
+      "x": 1099,
+      "y": 332,
+      "width": 30,
+      "height": 9
     }
   ],
   "detailZones": [
@@ -1851,6 +1860,23 @@
       "portraitMarker": {
         "x": 1391,
         "y": 526,
+        "scaleToObject": true
+      },
+      "enterScale": 3.4
+    },
+    {
+      "id": "enter-optometry-exam-room",
+      "label": "Find the optometry exam room on the reception touchscreen",
+      "translation": "通过导诊屏进入验光室",
+      "childSceneId": "optometry-exam-room",
+      "sourceVisualRegion": "optometry-directory-option",
+      "x": 1099,
+      "y": 332,
+      "width": 30,
+      "height": 9,
+      "portraitMarker": {
+        "x": 1114,
+        "y": 336.5,
         "scaleToObject": true
       },
       "enterScale": 3.4

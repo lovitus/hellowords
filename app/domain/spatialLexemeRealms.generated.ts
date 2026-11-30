@@ -2,7 +2,7 @@
 import type { LabelSemanticRealm } from "./labelSemanticStyle";
 
 /** Number of authored spatial label references covered by this compact index. */
-export const SPATIAL_LEXEME_LINK_COUNT = 413;
+export const SPATIAL_LEXEME_LINK_COUNT = 414;
 
 /** Bundled realm lookup for spatial labels; it never causes a runtime shard request. */
 export const SPATIAL_LEXEME_REALMS = Object.freeze({
@@ -47,6 +47,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-2534e2de1dec24fe": "objects-technology",
   "en-254ac4523be56a1a": "nature-life",
   "en-255541b1d8c61855": "space-time-measure",
+  "en-266550babbb7bd39": "objects-technology",
   "en-26f8567f25691822": "objects-technology",
   "en-2974744982f08b20": "objects-technology",
   "en-2ac11a92104c4d7d": "space-time-measure",

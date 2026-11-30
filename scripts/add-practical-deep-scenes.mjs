@@ -302,7 +302,7 @@ const configs = [
         ["Customs counter corner guard", "海关柜台护角"],
         ["Customs visitor-side rail", "海关访客侧扶栏"],
         ["Customs counter base trim", "海关柜台底部饰条", 1301, 521, 3, [20, 5]],
-        ["customs officer’s chair", "海关工作人员座椅", 1230, 317, 0, [28, 12]],
+        ["customs desk chair", "海关柜台座椅", 1230, 317, 0, [28, 12], "customs-officer-s-chair"],
         ["counter screen frame", "柜台隔板边框", 1394, 242, 2, [3, 25]],
       ] },
       { id: "trolleys-and-luggage", title: "Trolleys and baggage scale", translation: "行李车与行李秤", description: "Inspect the nested trolleys and the low weighing platform beside them.", x: 1360, y: 330, width: 312, height: 465, targetScale: 2.6, labels: [
@@ -423,15 +423,15 @@ function buildScene(config) {
   const overviewWords = config.overviewWords ?? [];
   for (const zone of config.zones) {
     const labelIds = [];
-    for (const [word, translation, x, y, minLevel, photoBox] of zone.labels) {
-      const id = `${config.id}-${slug(word)}`;
+    for (const [word, translation, x, y, minLevel, photoBox, stableSlug = slug(word)] of zone.labels) {
+      const id = `${config.id}-${stableSlug}`;
       const originalPriority = Number((1 + sequence / 1000).toFixed(6));
       sequence += 1;
       if (x === undefined) {
         relatedWords.push({ id, word, translation });
         continue;
       }
-      const regionId = `${config.id}-region-${slug(word)}`;
+      const regionId = `${config.id}-region-${stableSlug}`;
       const overviewIndex = overviewWords.indexOf(word);
       const priority = overviewIndex < 0 ? originalPriority : (overviewIndex + 1) / 10;
       const center = photoBox ? { x, y } : { x: point(x, "x"), y: point(y, "y") };

@@ -1,0 +1,1461 @@
+{
+  "id": "optometry-exam-room",
+  "title": "Optometry exam room",
+  "translation": "眼科验光室",
+  "subtitle": "Eye chart, exam chair, phoropter, slit lamp and trial lenses",
+  "asset": "/scenes/optometry-exam-room-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "hospital-reception",
+  "portraitOverviewLabelIds": [
+    "optometry-exam-room-eye-occluder",
+    "optometry-exam-room-tissue-box"
+  ],
+  "visualRegions": [
+    {
+      "id": "optometry-exam-room-region-eye-chart",
+      "description": "White illuminated chart panel along the wall to the left of the chair.",
+      "kind": "object",
+      "x": 108,
+      "y": 245,
+      "width": 29,
+      "height": 69
+    },
+    {
+      "id": "optometry-exam-room-region-phoropter",
+      "description": "Black body of the suspended instrument with two banks of round lenses.",
+      "kind": "object",
+      "x": 410,
+      "y": 230,
+      "width": 10,
+      "height": 18
+    },
+    {
+      "id": "optometry-exam-room-region-phoropter-arm",
+      "description": "Slanted cream-colored bar running from the wall-side upright to the phoropter.",
+      "kind": "part",
+      "x": 402,
+      "y": 42,
+      "width": 25,
+      "height": 10
+    },
+    {
+      "id": "optometry-exam-room-region-chart-frame",
+      "description": "Silver vertical border on the far left of the illuminated chart.",
+      "kind": "part",
+      "x": 89,
+      "y": 168,
+      "width": 8,
+      "height": 35
+    },
+    {
+      "id": "optometry-exam-room-region-optotype",
+      "description": "Black middle stroke of the large E at the top of the eye chart.",
+      "kind": "part",
+      "x": 170,
+      "y": 115,
+      "width": 24,
+      "height": 6
+    },
+    {
+      "id": "optometry-exam-room-region-viewing-aperture",
+      "description": "Dark circular opening on the inner side of the left phoropter housing.",
+      "kind": "part",
+      "x": 485,
+      "y": 240,
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "optometry-exam-room-region-lens-dial",
+      "description": "Round silver dial above the left bank of phoropter openings.",
+      "kind": "part",
+      "x": 423,
+      "y": 187,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": "optometry-exam-room-region-arm-pivot",
+      "description": "Round joint at the far right end of the overhead cream support arm.",
+      "kind": "part",
+      "x": 482,
+      "y": 18,
+      "width": 13,
+      "height": 14
+    },
+    {
+      "id": "optometry-exam-room-region-exam-chair",
+      "description": "Broad blue upholstered back of the patient chair below the phoropter.",
+      "kind": "object",
+      "x": 310,
+      "y": 383,
+      "width": 88,
+      "height": 55
+    },
+    {
+      "id": "optometry-exam-room-region-headrest",
+      "description": "Separate rounded blue cushion mounted above the chair back.",
+      "kind": "part",
+      "x": 299,
+      "y": 234,
+      "width": 82,
+      "height": 34
+    },
+    {
+      "id": "optometry-exam-room-region-padded-armrest",
+      "description": "Blue horizontal pad on the chair arm closest to the door.",
+      "kind": "part",
+      "x": 229,
+      "y": 452,
+      "width": 56,
+      "height": 21
+    },
+    {
+      "id": "optometry-exam-room-region-seat-cushion",
+      "description": "Raised blue cushion immediately above the upright leg support.",
+      "kind": "part",
+      "x": 373,
+      "y": 531,
+      "width": 107,
+      "height": 30
+    },
+    {
+      "id": "optometry-exam-room-region-leg-support",
+      "description": "Blue upright padded support directly below the seat cushion.",
+      "kind": "part",
+      "x": 396,
+      "y": 624,
+      "width": 109,
+      "height": 58
+    },
+    {
+      "id": "optometry-exam-room-region-footrest",
+      "description": "Ribbed black tread in the projecting metal platform at the foot of the chair.",
+      "kind": "part",
+      "x": 439,
+      "y": 747,
+      "width": 69,
+      "height": 16
+    },
+    {
+      "id": "optometry-exam-room-region-chair-pedestal",
+      "description": "Cream-colored pedestal between the padded seat and the broad floor base.",
+      "kind": "part",
+      "x": 305,
+      "y": 654,
+      "width": 41,
+      "height": 72
+    },
+    {
+      "id": "optometry-exam-room-region-tissue-box",
+      "description": "Blue and white patterned box beside the plant on the rear cabinet.",
+      "kind": "object",
+      "x": 776,
+      "y": 335,
+      "width": 60,
+      "height": 16
+    },
+    {
+      "id": "optometry-exam-room-region-exam-stool",
+      "description": "Round dark blue stool directly in front of the cabinet.",
+      "kind": "object",
+      "x": 676,
+      "y": 563,
+      "width": 143,
+      "height": 31
+    },
+    {
+      "id": "optometry-exam-room-region-wall-clock",
+      "description": "Pale dial inside the black circular clock rim above the cabinet.",
+      "kind": "object",
+      "x": 722,
+      "y": 83,
+      "width": 42,
+      "height": 24
+    },
+    {
+      "id": "optometry-exam-room-region-indoor-plant",
+      "description": "Cluster of trailing heart-shaped green leaves above the white pot.",
+      "kind": "object",
+      "x": 668,
+      "y": 273,
+      "width": 44,
+      "height": 29
+    },
+    {
+      "id": "optometry-exam-room-region-flowerpot",
+      "description": "White tapered pot immediately to the left of the tissue box.",
+      "kind": "object",
+      "x": 703,
+      "y": 325,
+      "width": 39,
+      "height": 26
+    },
+    {
+      "id": "optometry-exam-room-region-facial-tissue",
+      "description": "Folded white tissue protruding from the patterned box.",
+      "kind": "object",
+      "x": 796,
+      "y": 301,
+      "width": 20,
+      "height": 19
+    },
+    {
+      "id": "optometry-exam-room-region-cabinet-drawer",
+      "description": "Wood-fronted drawer above the left cupboard, just below its silver pull.",
+      "kind": "part",
+      "x": 557,
+      "y": 401,
+      "width": 77,
+      "height": 18
+    },
+    {
+      "id": "optometry-exam-room-region-stool-caster",
+      "description": "Dark wheel at the tip of the stool leg nearest the camera.",
+      "kind": "part",
+      "x": 772,
+      "y": 842,
+      "width": 22,
+      "height": 17
+    },
+    {
+      "id": "optometry-exam-room-region-stool-column",
+      "description": "Vertical silver center post between the stool cushion and its wheeled base.",
+      "kind": "part",
+      "x": 742,
+      "y": 659,
+      "width": 7,
+      "height": 26
+    },
+    {
+      "id": "optometry-exam-room-region-clock-hands",
+      "description": "Upward-slanting black hand between the central spindle and the numeral two.",
+      "kind": "part",
+      "x": 769,
+      "y": 66,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "optometry-exam-room-region-slit-lamp",
+      "description": "Black center assembly of the upright microscope between the eyepieces and the head support.",
+      "kind": "object",
+      "x": 986,
+      "y": 228,
+      "width": 11,
+      "height": 32
+    },
+    {
+      "id": "optometry-exam-room-region-binocular-eyepieces",
+      "description": "Right member of the paired black eyepieces facing the examiner.",
+      "kind": "part",
+      "x": 841,
+      "y": 194,
+      "width": 17,
+      "height": 21
+    },
+    {
+      "id": "optometry-exam-room-region-forehead-rest",
+      "description": "Curved white horizontal band high between the two head-support uprights.",
+      "kind": "part",
+      "x": 1090,
+      "y": 173,
+      "width": 54,
+      "height": 15
+    },
+    {
+      "id": "optometry-exam-room-region-chin-rest",
+      "description": "Shallow white cup below the forehead band and above the lower crossbar.",
+      "kind": "part",
+      "x": 1089,
+      "y": 297,
+      "width": 40,
+      "height": 7
+    },
+    {
+      "id": "optometry-exam-room-region-slit-lamp-joystick",
+      "description": "Black upright hand control on the near left side of the sliding instrument base.",
+      "kind": "part",
+      "x": 869,
+      "y": 403,
+      "width": 17,
+      "height": 37
+    },
+    {
+      "id": "optometry-exam-room-region-slit-lamp-table",
+      "description": "White front-left tabletop edge beneath the slit lamp and its joystick.",
+      "kind": "object",
+      "x": 771,
+      "y": 515,
+      "width": 50,
+      "height": 13
+    },
+    {
+      "id": "optometry-exam-room-region-lamp-housing",
+      "description": "Black cylindrical enclosure at the top of the slit lamp illumination tower.",
+      "kind": "part",
+      "x": 987,
+      "y": 57,
+      "width": 29,
+      "height": 52
+    },
+    {
+      "id": "optometry-exam-room-region-lamp-cable",
+      "description": "Black cable curving from the top of the illumination housing toward the head support.",
+      "kind": "part",
+      "x": 1044,
+      "y": 17,
+      "width": 3,
+      "height": 3
+    },
+    {
+      "id": "optometry-exam-room-region-microscope-dial",
+      "description": "Large black side dial on the white microscope body directly behind the eyepieces.",
+      "kind": "part",
+      "x": 931,
+      "y": 218,
+      "width": 16,
+      "height": 22
+    },
+    {
+      "id": "optometry-exam-room-region-chin-rest-post",
+      "description": "Right-hand shiny metal upright supporting the chin rest crossbar.",
+      "kind": "part",
+      "x": 1170,
+      "y": 380,
+      "width": 7,
+      "height": 62
+    },
+    {
+      "id": "optometry-exam-room-region-trial-lens-case",
+      "description": "Wooden front wall of the open instrument case holding rows of trial lenses.",
+      "kind": "object",
+      "x": 1198,
+      "y": 589,
+      "width": 120,
+      "height": 18
+    },
+    {
+      "id": "optometry-exam-room-region-trial-frame",
+      "description": "Red lower side of the adjustable frame in front of the lens case.",
+      "kind": "object",
+      "x": 961,
+      "y": 669,
+      "width": 10,
+      "height": 9
+    },
+    {
+      "id": "optometry-exam-room-region-trial-lens",
+      "description": "Front round red-rimmed trial lens at the left of the case.",
+      "kind": "object",
+      "x": 1242,
+      "y": 556,
+      "width": 13,
+      "height": 7
+    },
+    {
+      "id": "optometry-exam-room-region-case-lid",
+      "description": "Upright wooden left border of the open lens case lid.",
+      "kind": "part",
+      "x": 1332,
+      "y": 419,
+      "width": 7,
+      "height": 23
+    },
+    {
+      "id": "optometry-exam-room-region-case-lining",
+      "description": "Black lining across the inside of the raised case lid.",
+      "kind": "part",
+      "x": 1408,
+      "y": 370,
+      "width": 100,
+      "height": 60
+    },
+    {
+      "id": "optometry-exam-room-region-case-clasp",
+      "description": "Small brass fastening plate on the front wall of the lens case.",
+      "kind": "part",
+      "x": 1339,
+      "y": 603,
+      "width": 18,
+      "height": 8
+    },
+    {
+      "id": "optometry-exam-room-region-axis-scale",
+      "description": "White angular graduations along the upper black rim of the right trial frame opening.",
+      "kind": "part",
+      "x": 1091,
+      "y": 620,
+      "width": 9,
+      "height": 4
+    },
+    {
+      "id": "optometry-exam-room-region-trial-frame-bridge",
+      "description": "Vertical central metal piece between the two round trial frame openings.",
+      "kind": "part",
+      "x": 1047,
+      "y": 627,
+      "width": 6,
+      "height": 13
+    },
+    {
+      "id": "optometry-exam-room-region-glasses",
+      "description": "Upper metal rim of the left lens of the folded everyday glasses.",
+      "kind": "object",
+      "x": 1327,
+      "y": 682,
+      "width": 13,
+      "height": 2
+    },
+    {
+      "id": "optometry-exam-room-region-eye-occluder",
+      "description": "Black oval paddle head between the trial frame and the glasses.",
+      "kind": "object",
+      "x": 1209,
+      "y": 657,
+      "width": 56,
+      "height": 18
+    },
+    {
+      "id": "optometry-exam-room-region-lens-cleaning-cloth",
+      "description": "Folded gray cloth with a zigzag edge on the front of the wooden table.",
+      "kind": "object",
+      "x": 1263,
+      "y": 772,
+      "width": 111,
+      "height": 32
+    },
+    {
+      "id": "optometry-exam-room-region-dropper-bottle",
+      "description": "Translucent cylindrical body of the unlabeled white-capped bottle.",
+      "kind": "object",
+      "x": 1507,
+      "y": 714,
+      "width": 25,
+      "height": 41
+    },
+    {
+      "id": "optometry-exam-room-region-dropper-cap",
+      "description": "Ribbed white cap above the translucent bottle body.",
+      "kind": "part",
+      "x": 1511,
+      "y": 668,
+      "width": 17,
+      "height": 14
+    },
+    {
+      "id": "optometry-exam-room-region-occluder-handle",
+      "description": "Flat black handle extending diagonally down from the occluder paddle.",
+      "kind": "part",
+      "x": 1174,
+      "y": 721,
+      "width": 15,
+      "height": 14
+    },
+    {
+      "id": "optometry-exam-room-region-eyeglass-lens",
+      "description": "Clear area inside the right lens rim just above the folded temple.",
+      "kind": "part",
+      "x": 1420,
+      "y": 706,
+      "width": 28,
+      "height": 12
+    },
+    {
+      "id": "optometry-exam-room-region-eyeglass-bridge",
+      "description": "Narrow dark arch joining the tops of the left and right eyeglass rims.",
+      "kind": "part",
+      "x": 1378,
+      "y": 699,
+      "width": 4,
+      "height": 3
+    },
+    {
+      "id": "optometry-exam-room-region-nose-pad",
+      "description": "Small translucent support slanting down on the inside of the left eyeglass lens.",
+      "kind": "part",
+      "x": 1360,
+      "y": 732,
+      "width": 4,
+      "height": 3
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "optometry-exam-room-zone-vision-chart-and-phoropter",
+      "title": "Eye chart and phoropter",
+      "translation": "视力表与综合验光仪",
+      "description": "Follow the chart letters, then inspect the suspended phoropter and the metal arm that carries it.",
+      "x": 68,
+      "y": 0,
+      "width": 567,
+      "height": 403,
+      "targetScale": 2.6,
+      "labelIds": [
+        "optometry-exam-room-eye-chart",
+        "optometry-exam-room-phoropter",
+        "optometry-exam-room-phoropter-arm",
+        "optometry-exam-room-chart-frame",
+        "optometry-exam-room-optotype",
+        "optometry-exam-room-viewing-aperture",
+        "optometry-exam-room-lens-dial",
+        "optometry-exam-room-arm-pivot"
+      ]
+    },
+    {
+      "id": "optometry-exam-room-zone-exam-chair",
+      "title": "Exam chair",
+      "translation": "检查椅",
+      "description": "Move down the blue chair from its headrest and padded arm to the metal footrest and pedestal.",
+      "x": 198,
+      "y": 201,
+      "width": 390,
+      "height": 640,
+      "targetScale": 2.45,
+      "labelIds": [
+        "optometry-exam-room-exam-chair",
+        "optometry-exam-room-headrest",
+        "optometry-exam-room-padded-armrest",
+        "optometry-exam-room-seat-cushion",
+        "optometry-exam-room-leg-support",
+        "optometry-exam-room-footrest",
+        "optometry-exam-room-chair-pedestal"
+      ]
+    },
+    {
+      "id": "optometry-exam-room-zone-room-furnishings",
+      "title": "Room furnishings",
+      "translation": "诊室陈设",
+      "description": "Find the wall clock and supplies on the cabinet, then follow the exam stool down to its wheels.",
+      "x": 502,
+      "y": 10,
+      "width": 395,
+      "height": 864,
+      "targetScale": 2.25,
+      "labelIds": [
+        "optometry-exam-room-tissue-box",
+        "optometry-exam-room-exam-stool",
+        "optometry-exam-room-wall-clock",
+        "optometry-exam-room-indoor-plant",
+        "optometry-exam-room-flowerpot",
+        "optometry-exam-room-facial-tissue",
+        "optometry-exam-room-cabinet-drawer",
+        "optometry-exam-room-stool-caster",
+        "optometry-exam-room-stool-column",
+        "optometry-exam-room-clock-hands"
+      ]
+    },
+    {
+      "id": "optometry-exam-room-zone-slit-lamp",
+      "title": "Slit lamp",
+      "translation": "裂隙灯显微镜",
+      "description": "Locate the examiner's eyepieces, the illumination tower and the two separate supports for the patient's head.",
+      "x": 713,
+      "y": 0,
+      "width": 520,
+      "height": 567,
+      "targetScale": 2.55,
+      "labelIds": [
+        "optometry-exam-room-slit-lamp",
+        "optometry-exam-room-binocular-eyepieces",
+        "optometry-exam-room-forehead-rest",
+        "optometry-exam-room-chin-rest",
+        "optometry-exam-room-slit-lamp-joystick",
+        "optometry-exam-room-slit-lamp-table",
+        "optometry-exam-room-lamp-housing",
+        "optometry-exam-room-lamp-cable",
+        "optometry-exam-room-microscope-dial",
+        "optometry-exam-room-chin-rest-post"
+      ]
+    },
+    {
+      "id": "optometry-exam-room-zone-trial-lenses",
+      "title": "Trial lenses",
+      "translation": "试镜镜片与镜架",
+      "description": "Compare the individual trial lenses in their open wooden case with the marked trial frame on the table.",
+      "x": 937,
+      "y": 274,
+      "width": 663,
+      "height": 436,
+      "targetScale": 2.8,
+      "labelIds": [
+        "optometry-exam-room-trial-lens-case",
+        "optometry-exam-room-trial-frame",
+        "optometry-exam-room-trial-lens",
+        "optometry-exam-room-case-lid",
+        "optometry-exam-room-case-lining",
+        "optometry-exam-room-case-clasp",
+        "optometry-exam-room-axis-scale",
+        "optometry-exam-room-trial-frame-bridge"
+      ]
+    },
+    {
+      "id": "optometry-exam-room-zone-eyewear-and-accessories",
+      "title": "Glasses and accessories",
+      "translation": "眼镜与检查用品",
+      "description": "Inspect the glasses and cleaning cloth beside the eye occluder and the unlabeled dropper bottle.",
+      "x": 1135,
+      "y": 635,
+      "width": 430,
+      "height": 223,
+      "targetScale": 2.9,
+      "labelIds": [
+        "optometry-exam-room-glasses",
+        "optometry-exam-room-eye-occluder",
+        "optometry-exam-room-lens-cleaning-cloth",
+        "optometry-exam-room-dropper-bottle",
+        "optometry-exam-room-dropper-cap",
+        "optometry-exam-room-occluder-handle",
+        "optometry-exam-room-eyeglass-lens",
+        "optometry-exam-room-eyeglass-bridge",
+        "optometry-exam-room-nose-pad"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/optometry-exam-room-v1.jpg",
+    "reviewedAssetSha256": "d1285d6197aa4ad5cb1279e24f857d1d9fa448a6348ea4421b8f3b402eb232b5",
+    "rationale": "The illuminated chart and suspended phoropter are distinct from the slit lamp, whose eyepieces, forehead band and chin cup can be pointed out separately. The front table holds a trial frame, a paddle occluder, wire-rimmed glasses and an unlabeled dropper bottle. Five candidate identifications were excluded from the photograph: the power or purpose of the glasses, contact lenses, an eye-pressure reading, a refractive diagnosis and the contents of the bottle. These terms remain available in the word index.",
+    "previousLabelCount": 57,
+    "retainedLabelCount": 52,
+    "removedLabelCount": 5,
+    "removedExamples": [
+      "reading glasses",
+      "contact lenses",
+      "eye pressure",
+      "myopia",
+      "latanoprost"
+    ]
+  },
+  "labels": [
+    {
+      "id": "optometry-exam-room-eye-chart",
+      "word": "eye chart",
+      "translation": "视力表",
+      "x": 122,
+      "y": 279,
+      "priority": 1.01,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-eye-chart",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-phoropter",
+      "word": "phoropter",
+      "translation": "综合验光仪",
+      "x": 415,
+      "y": 239,
+      "priority": 1.011,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-phoropter",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-phoropter-arm",
+      "word": "phoropter arm",
+      "translation": "综合验光仪悬臂",
+      "x": 414,
+      "y": 47,
+      "priority": 3.012,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-phoropter-arm",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-chart-frame",
+      "word": "chart frame",
+      "translation": "视力表边框",
+      "x": 93,
+      "y": 185,
+      "priority": 3.013,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-chart-frame",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-optotype",
+      "word": "optotype",
+      "translation": "视标",
+      "x": 182,
+      "y": 118,
+      "priority": 4.014,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-optotype",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-viewing-aperture",
+      "word": "viewing aperture",
+      "translation": "观察孔",
+      "x": 490,
+      "y": 245,
+      "priority": 4.015,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-viewing-aperture",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-lens-dial",
+      "word": "lens dial",
+      "translation": "镜片调节盘",
+      "x": 433,
+      "y": 196,
+      "priority": 4.016,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-lens-dial",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-arm-pivot",
+      "word": "arm pivot",
+      "translation": "悬臂转轴",
+      "x": 488,
+      "y": 25,
+      "priority": 5.017,
+      "minLevel": 4,
+      "sourceVisualRegion": "optometry-exam-room-region-arm-pivot",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-exam-chair",
+      "word": "exam chair",
+      "translation": "检查椅",
+      "x": 354,
+      "y": 410,
+      "priority": 1.018,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-exam-chair",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-headrest",
+      "word": "headrest",
+      "translation": "头枕",
+      "x": 340,
+      "y": 251,
+      "priority": 2.019,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-headrest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-padded-armrest",
+      "word": "padded armrest",
+      "translation": "软垫扶手",
+      "x": 257,
+      "y": 462,
+      "priority": 3.02,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-padded-armrest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-seat-cushion",
+      "word": "seat cushion",
+      "translation": "坐垫",
+      "x": 426,
+      "y": 546,
+      "priority": 2.021,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-seat-cushion",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-leg-support",
+      "word": "leg support",
+      "translation": "小腿托",
+      "x": 450,
+      "y": 653,
+      "priority": 3.022,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-leg-support",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-footrest",
+      "word": "footrest",
+      "translation": "脚踏板",
+      "x": 473,
+      "y": 755,
+      "priority": 2.023,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-footrest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-chair-pedestal",
+      "word": "chair pedestal",
+      "translation": "椅座支柱",
+      "x": 325,
+      "y": 690,
+      "priority": 4.024,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-chair-pedestal",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-tissue-box",
+      "word": "tissue box",
+      "translation": "纸巾盒",
+      "x": 806,
+      "y": 343,
+      "priority": 1.001,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-tissue-box",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-exam-stool",
+      "word": "exam stool",
+      "translation": "检查凳",
+      "x": 747,
+      "y": 578,
+      "priority": 1.026,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-exam-stool",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-wall-clock",
+      "word": "wall clock",
+      "translation": "挂钟",
+      "x": 743,
+      "y": 95,
+      "priority": 2.027,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-wall-clock",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-indoor-plant",
+      "word": "indoor plant",
+      "translation": "室内绿植",
+      "x": 690,
+      "y": 287,
+      "priority": 3.028,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-indoor-plant",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-flowerpot",
+      "word": "flowerpot",
+      "translation": "花盆",
+      "x": 722,
+      "y": 338,
+      "priority": 3.029,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-flowerpot",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-facial-tissue",
+      "word": "facial tissue",
+      "translation": "面巾纸",
+      "x": 806,
+      "y": 310,
+      "priority": 4.03,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-facial-tissue",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-cabinet-drawer",
+      "word": "cabinet drawer",
+      "translation": "柜子抽屉",
+      "x": 595,
+      "y": 410,
+      "priority": 3.031,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-cabinet-drawer",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-stool-caster",
+      "word": "stool caster",
+      "translation": "凳子脚轮",
+      "x": 783,
+      "y": 850,
+      "priority": 4.032,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-stool-caster",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-stool-column",
+      "word": "stool column",
+      "translation": "凳子支柱",
+      "x": 745,
+      "y": 672,
+      "priority": 5.033,
+      "minLevel": 4,
+      "sourceVisualRegion": "optometry-exam-room-region-stool-column",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-clock-hands",
+      "word": "clock hands",
+      "translation": "钟针",
+      "x": 772,
+      "y": 68,
+      "priority": 5.034,
+      "minLevel": 4,
+      "sourceVisualRegion": "optometry-exam-room-region-clock-hands",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-slit-lamp",
+      "word": "slit lamp",
+      "translation": "裂隙灯显微镜",
+      "x": 991,
+      "y": 244,
+      "priority": 1.035,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-slit-lamp",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-binocular-eyepieces",
+      "word": "binocular eyepieces",
+      "translation": "双目目镜",
+      "x": 849,
+      "y": 204,
+      "priority": 2.036,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-binocular-eyepieces",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-forehead-rest",
+      "word": "forehead rest",
+      "translation": "额托",
+      "x": 1117,
+      "y": 180,
+      "priority": 2.037,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-forehead-rest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-chin-rest",
+      "word": "chin rest",
+      "translation": "下颌托",
+      "x": 1109,
+      "y": 300,
+      "priority": 2.038,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-chin-rest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-slit-lamp-joystick",
+      "word": "slit lamp joystick",
+      "translation": "裂隙灯操纵杆",
+      "x": 877,
+      "y": 421,
+      "priority": 3.039,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-slit-lamp-joystick",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-slit-lamp-table",
+      "word": "slit lamp table",
+      "translation": "裂隙灯检查台",
+      "x": 796,
+      "y": 521,
+      "priority": 2.04,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-slit-lamp-table",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-lamp-housing",
+      "word": "lamp housing",
+      "translation": "灯具外壳",
+      "x": 1001,
+      "y": 83,
+      "priority": 3.041,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-lamp-housing",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-lamp-cable",
+      "word": "lamp cable",
+      "translation": "灯具电缆",
+      "x": 1045,
+      "y": 18,
+      "priority": 4.042,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-lamp-cable",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-microscope-dial",
+      "word": "microscope dial",
+      "translation": "显微镜旋钮",
+      "x": 939,
+      "y": 229,
+      "priority": 4.043,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-microscope-dial",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-chin-rest-post",
+      "word": "chin rest post",
+      "translation": "下颌托支柱",
+      "x": 1173,
+      "y": 411,
+      "priority": 5.044,
+      "minLevel": 4,
+      "sourceVisualRegion": "optometry-exam-room-region-chin-rest-post",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-trial-lens-case",
+      "word": "trial lens case",
+      "translation": "试镜片箱",
+      "x": 1258,
+      "y": 598,
+      "priority": 1.045,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-trial-lens-case",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-trial-frame",
+      "word": "trial frame",
+      "translation": "试镜架",
+      "x": 966,
+      "y": 673,
+      "priority": 1.046,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-trial-frame",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-trial-lens",
+      "word": "trial lens",
+      "translation": "试镜片",
+      "x": 1248,
+      "y": 559,
+      "priority": 3.047,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-trial-lens",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-case-lid",
+      "word": "case lid",
+      "translation": "箱盖",
+      "x": 1335,
+      "y": 430,
+      "priority": 3.048,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-case-lid",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-case-lining",
+      "word": "case lining",
+      "translation": "箱内衬",
+      "x": 1458,
+      "y": 400,
+      "priority": 4.049,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-case-lining",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-case-clasp",
+      "word": "case clasp",
+      "translation": "箱扣",
+      "x": 1348,
+      "y": 607,
+      "priority": 5.05,
+      "minLevel": 4,
+      "sourceVisualRegion": "optometry-exam-room-region-case-clasp",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-axis-scale",
+      "word": "axis scale",
+      "translation": "轴位刻度",
+      "x": 1095,
+      "y": 622,
+      "priority": 5.051,
+      "minLevel": 4,
+      "sourceVisualRegion": "optometry-exam-room-region-axis-scale",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-trial-frame-bridge",
+      "word": "trial frame bridge",
+      "translation": "试镜架鼻梁架",
+      "x": 1050,
+      "y": 633,
+      "priority": 4.052,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-trial-frame-bridge",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-glasses",
+      "word": "glasses",
+      "translation": "眼镜",
+      "x": 1333,
+      "y": 683,
+      "priority": 1.053,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-glasses",
+      "semanticRealmId": "body-daily-life",
+      "lexemeId": "en-266550babbb7bd39"
+    },
+    {
+      "id": "optometry-exam-room-eye-occluder",
+      "word": "eye occluder",
+      "translation": "遮眼板",
+      "x": 1237,
+      "y": 666,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "optometry-exam-room-region-eye-occluder",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-lens-cleaning-cloth",
+      "word": "lens cleaning cloth",
+      "translation": "眼镜布",
+      "x": 1318,
+      "y": 788,
+      "priority": 2.055,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-lens-cleaning-cloth",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-dropper-bottle",
+      "word": "dropper bottle",
+      "translation": "滴瓶",
+      "x": 1519,
+      "y": 734,
+      "priority": 2.056,
+      "minLevel": 1,
+      "sourceVisualRegion": "optometry-exam-room-region-dropper-bottle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-dropper-cap",
+      "word": "dropper cap",
+      "translation": "滴瓶盖",
+      "x": 1519,
+      "y": 675,
+      "priority": 4.057,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-dropper-cap",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-occluder-handle",
+      "word": "occluder handle",
+      "translation": "遮眼板柄",
+      "x": 1181,
+      "y": 728,
+      "priority": 4.058,
+      "minLevel": 3,
+      "sourceVisualRegion": "optometry-exam-room-region-occluder-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-eyeglass-lens",
+      "word": "eyeglass lens",
+      "translation": "眼镜镜片",
+      "x": 1434,
+      "y": 712,
+      "priority": 3.059,
+      "minLevel": 2,
+      "sourceVisualRegion": "optometry-exam-room-region-eyeglass-lens",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-eyeglass-bridge",
+      "word": "eyeglass bridge",
+      "translation": "眼镜鼻梁",
+      "x": 1380,
+      "y": 700,
+      "priority": 5.06,
+      "minLevel": 4,
+      "sourceVisualRegion": "optometry-exam-room-region-eyeglass-bridge",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "optometry-exam-room-nose-pad",
+      "word": "nose pad",
+      "translation": "鼻托",
+      "x": 1362,
+      "y": 733,
+      "priority": 5.061,
+      "minLevel": 4,
+      "sourceVisualRegion": "optometry-exam-room-region-nose-pad",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "optometry-exam-room-eye-exam",
+      "word": "eye exam",
+      "translation": "眼科检查"
+    },
+    {
+      "id": "optometry-exam-room-optometrist",
+      "word": "optometrist",
+      "translation": "验光师"
+    },
+    {
+      "id": "optometry-exam-room-ophthalmologist",
+      "word": "ophthalmologist",
+      "translation": "眼科医生"
+    },
+    {
+      "id": "optometry-exam-room-optician",
+      "word": "optician",
+      "translation": "配镜师"
+    },
+    {
+      "id": "optometry-exam-room-eyeglass-prescription",
+      "word": "eyeglass prescription",
+      "translation": "眼镜处方"
+    },
+    {
+      "id": "optometry-exam-room-contact-lens-fitting",
+      "word": "contact lens fitting",
+      "translation": "隐形眼镜验配"
+    },
+    {
+      "id": "optometry-exam-room-contact-lenses",
+      "word": "contact lenses",
+      "translation": "隐形眼镜"
+    },
+    {
+      "id": "optometry-exam-room-reading-glasses",
+      "word": "reading glasses",
+      "translation": "老花镜"
+    },
+    {
+      "id": "optometry-exam-room-bifocals",
+      "word": "bifocals",
+      "translation": "双光眼镜"
+    },
+    {
+      "id": "optometry-exam-room-progressive-lenses",
+      "word": "progressive lenses",
+      "translation": "渐进多焦点镜片"
+    },
+    {
+      "id": "optometry-exam-room-visual-acuity",
+      "word": "visual acuity",
+      "translation": "视力"
+    },
+    {
+      "id": "optometry-exam-room-distance-vision",
+      "word": "distance vision",
+      "translation": "远视力"
+    },
+    {
+      "id": "optometry-exam-room-near-vision",
+      "word": "near vision",
+      "translation": "近视力"
+    },
+    {
+      "id": "optometry-exam-room-peripheral-vision",
+      "word": "peripheral vision",
+      "translation": "周边视野"
+    },
+    {
+      "id": "optometry-exam-room-refraction-test",
+      "word": "refraction test",
+      "translation": "屈光检查"
+    },
+    {
+      "id": "optometry-exam-room-dilated-eye-exam",
+      "word": "dilated eye exam",
+      "translation": "散瞳检查"
+    },
+    {
+      "id": "optometry-exam-room-tonometry",
+      "word": "tonometry",
+      "translation": "眼压测量"
+    },
+    {
+      "id": "optometry-exam-room-eye-pressure",
+      "word": "eye pressure",
+      "translation": "眼压"
+    },
+    {
+      "id": "optometry-exam-room-visual-field-test",
+      "word": "visual field test",
+      "translation": "视野检查"
+    },
+    {
+      "id": "optometry-exam-room-color-vision-test",
+      "word": "color vision test",
+      "translation": "色觉检查"
+    },
+    {
+      "id": "optometry-exam-room-pupillary-distance",
+      "word": "pupillary distance",
+      "translation": "瞳距"
+    },
+    {
+      "id": "optometry-exam-room-diopter",
+      "word": "diopter",
+      "translation": "屈光度"
+    },
+    {
+      "id": "optometry-exam-room-blurred-vision",
+      "word": "blurred vision",
+      "translation": "视物模糊"
+    },
+    {
+      "id": "optometry-exam-room-double-vision",
+      "word": "double vision",
+      "translation": "复视"
+    },
+    {
+      "id": "optometry-exam-room-light-sensitivity",
+      "word": "light sensitivity",
+      "translation": "畏光"
+    },
+    {
+      "id": "optometry-exam-room-floaters",
+      "word": "floaters",
+      "translation": "飞蚊症"
+    },
+    {
+      "id": "optometry-exam-room-flashes-of-light",
+      "word": "flashes of light",
+      "translation": "闪光感"
+    },
+    {
+      "id": "optometry-exam-room-eye-strain",
+      "word": "eye strain",
+      "translation": "视疲劳"
+    },
+    {
+      "id": "optometry-exam-room-myopia",
+      "word": "myopia",
+      "translation": "近视"
+    },
+    {
+      "id": "optometry-exam-room-hyperopia",
+      "word": "hyperopia",
+      "translation": "远视"
+    },
+    {
+      "id": "optometry-exam-room-astigmatism",
+      "word": "astigmatism",
+      "translation": "散光"
+    },
+    {
+      "id": "optometry-exam-room-presbyopia",
+      "word": "presbyopia",
+      "translation": "老视（老花眼）"
+    },
+    {
+      "id": "optometry-exam-room-dry-eye-disease",
+      "word": "dry eye disease",
+      "translation": "干眼症"
+    },
+    {
+      "id": "optometry-exam-room-cataract",
+      "word": "cataract",
+      "translation": "白内障"
+    },
+    {
+      "id": "optometry-exam-room-glaucoma",
+      "word": "glaucoma",
+      "translation": "青光眼"
+    },
+    {
+      "id": "optometry-exam-room-age-related-macular-degeneration",
+      "word": "age-related macular degeneration",
+      "translation": "年龄相关性黄斑变性"
+    },
+    {
+      "id": "optometry-exam-room-diabetic-retinopathy",
+      "word": "diabetic retinopathy",
+      "translation": "糖尿病视网膜病变"
+    },
+    {
+      "id": "optometry-exam-room-allergic-conjunctivitis",
+      "word": "allergic conjunctivitis",
+      "translation": "过敏性结膜炎"
+    },
+    {
+      "id": "optometry-exam-room-amblyopia",
+      "word": "amblyopia",
+      "translation": "弱视"
+    },
+    {
+      "id": "optometry-exam-room-strabismus",
+      "word": "strabismus",
+      "translation": "斜视"
+    },
+    {
+      "id": "optometry-exam-room-artificial-tears",
+      "word": "artificial tears",
+      "translation": "人工泪液"
+    },
+    {
+      "id": "optometry-exam-room-eye-drops",
+      "word": "eye drops",
+      "translation": "滴眼液"
+    },
+    {
+      "id": "optometry-exam-room-dilating-eye-drops",
+      "word": "dilating eye drops",
+      "translation": "散瞳滴眼液"
+    },
+    {
+      "id": "optometry-exam-room-numbing-eye-drops",
+      "word": "numbing eye drops",
+      "translation": "表面麻醉滴眼液"
+    },
+    {
+      "id": "optometry-exam-room-latanoprost",
+      "word": "latanoprost",
+      "translation": "拉坦前列素"
+    },
+    {
+      "id": "optometry-exam-room-timolol",
+      "word": "timolol",
+      "translation": "噻吗洛尔"
+    },
+    {
+      "id": "optometry-exam-room-brimonidine",
+      "word": "brimonidine",
+      "translation": "溴莫尼定"
+    },
+    {
+      "id": "optometry-exam-room-dorzolamide",
+      "word": "dorzolamide",
+      "translation": "多佐胺"
+    },
+    {
+      "id": "optometry-exam-room-cyclosporine-eye-drops",
+      "word": "cyclosporine eye drops",
+      "translation": "环孢素滴眼液"
+    },
+    {
+      "id": "optometry-exam-room-ketotifen-eye-drops",
+      "word": "ketotifen eye drops",
+      "translation": "酮替芬滴眼液"
+    }
+  ],
+  "portals": []
+}

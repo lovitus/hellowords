@@ -415,7 +415,7 @@
     },
     {
       "id": "airport-customs-hall-region-customs-officer-s-chair",
-      "description": "customs officer’s chair in Inspection desks",
+      "description": "customs desk chair in Inspection desks",
       "kind": "object",
       "x": 1216,
       "y": 311,
@@ -1621,8 +1621,8 @@
     },
     {
       "id": "airport-customs-hall-customs-officer-s-chair",
-      "word": "customs officer’s chair",
-      "translation": "海关工作人员座椅",
+      "word": "customs desk chair",
+      "translation": "海关柜台座椅",
       "x": 1230,
       "y": 317,
       "priority": 1.087,

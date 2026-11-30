@@ -113,6 +113,11 @@
       "parentId": "hospital-reception"
     },
     {
+      "id": "optometry-exam-room",
+      "title": "Optometry exam room",
+      "parentId": "hospital-reception"
+    },
+    {
       "id": "emergency-department",
       "title": "Emergency department",
       "parentId": "hospital"

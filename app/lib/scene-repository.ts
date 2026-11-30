@@ -134,8 +134,17 @@ function waitFor<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
 }
 
 function pruneCaches(): void {
-  for (const [sceneId] of sceneCache) {
-    if (!residentSceneIds.has(sceneId)) sceneCache.delete(sceneId);
+  // Returning to the root leaves one slot free. Keep already parsed child
+  // data there so re-entering its parent doesn't repeat the speculative fetch.
+  let spareDataSlots = MAX_RESIDENT_SCENES - residentSceneIds.size;
+  for (const [sceneId, entry] of sceneCache) {
+    if (residentSceneIds.has(sceneId)) continue;
+    const parentId = entry.value?.parentId;
+    if (spareDataSlots > 0 && parentId && residentSceneIds.has(parentId)) {
+      spareDataSlots--;
+    } else {
+      sceneCache.delete(sceneId);
+    }
   }
 
   const retainedAssets = new Set<string>();
@@ -302,6 +311,7 @@ export function isScenePrepared(sceneId: string): boolean {
  * same input turn instead of paying an artificial promise/transition delay.
  */
 export function getPreparedScene(sceneId: string): Scene | null {
+  if (residentSceneIds.size > 0 && !residentSceneIds.has(sceneId)) return null;
   const sceneEntry = sceneCache.get(sceneId);
   if (
     sceneEntry?.status !== "resolved"
