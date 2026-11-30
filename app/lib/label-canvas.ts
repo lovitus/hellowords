@@ -469,9 +469,6 @@ export function paintLabelCanvas(
   context.lineJoin = "round";
   context.lineCap = "round";
   const font = fontFor(canvas);
-  context.font = font;
-  context.textBaseline = "middle";
-  context.textAlign = "left";
 
   // Leaders and anchors first, so every pill sits above every callout line.
   for (const item of state.labels) {

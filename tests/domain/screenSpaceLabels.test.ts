@@ -574,7 +574,8 @@ test("detail-zone focus reaches the frame ref before its first camera sample", (
 });
 
 test("screen-space labels reserve the compact minimap and persistent viewer controls", () => {
-  const desktop = buildViewerChromeProtectedRegions(1280, 632);
+  const legend = { left: 1039.25, right: 1252, top: 24, bottom: 60 };
+  const desktop = buildViewerChromeProtectedRegions(1280, 632, false, false, { upperControls: [legend] });
   // The mini-map is a translucent 236x155 panel (globals.css .scene-minimap);
   // the reserved rectangle covers its measured rendered footprint.
   assert.ok(desktop.some((region) => (
@@ -588,9 +589,11 @@ test("screen-space labels reserve the compact minimap and persistent viewer cont
     && region.right >= 170 && region.right < 200
     && region.bottom <= 60
   )), "a folded mini-map reserves only its title pill");
-  assert.ok(desktop.some((region) => (
-    region.left < 640 && region.right > 640 && region.top === 0
-  )), "the desktop vocabulary summary owns the top-center area");
+  const covered = (regions: typeof desktop, x: number, y: number) => regions.some(region =>
+    x > region.left && x < region.right && y > region.top && y < region.bottom);
+  assert.ok(covered(desktop, 1100, 40), "keep the visible zoom legend readable");
+  assert.ok(!covered(desktop, 1100, 79), "a word can stay below the zoom legend");
+  assert.ok(!covered(desktop, 640, 40), "the empty top center is available for words");
   assert.ok(desktop.some((region) => (
     region.right === 1280 && region.bottom === 632
   )), "zoom controls own the bottom-right area");
@@ -598,12 +601,19 @@ test("screen-space labels reserve the compact minimap and persistent viewer cont
     region.left === 0 && region.bottom === 632 && region.right >= 180
   )), "the back control owns the bottom-left area");
 
-  const phone = buildViewerChromeProtectedRegions(390, 780);
-  assert.ok(phone.some((region) => (
-    region.left <= 12 && region.right >= 378 && region.top <= 636 && region.bottom >= 716
-  )), "the mobile vocabulary summary owns its bottom HUD area");
+  const phoneControls = [
+    { left: 288, right: 374, top: 16, bottom: 60 },
+    { left: 273, right: 374, top: 68, bottom: 116 },
+  ];
+  const phone = buildViewerChromeProtectedRegions(390, 780, false, false, { upperControls: phoneControls });
+  assert.ok(covered(phone, 350, 105), "words avoid the mobile legend below the conversation button");
+  assert.ok(!covered(phone, 195, 665), "the hidden mobile hint leaves the photograph clear");
+  const preview = buildViewerChromeProtectedRegions(390, 780, false, false, {
+    upperControls: phoneControls, mobileHintVisible: true,
+  });
+  assert.ok(covered(preview, 195, 665), "the mobile entrance preview has room when it appears");
 
-  const withWordIndex = buildViewerChromeProtectedRegions(1280, 632, true);
+  const withWordIndex = buildViewerChromeProtectedRegions(1280, 632, true, false, { upperControls: [legend] });
   assert.equal(withWordIndex.length, desktop.length + 1);
   assert.ok(withWordIndex.some((region) => (
     region.right === 1268

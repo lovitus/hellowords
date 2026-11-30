@@ -315,7 +315,7 @@ async function startLabelZoomTrace(page: Page): Promise<void> {
     // These controls share the stage with the canvas. A portal's progress
     // halo extends 7 CSS pixels past its desktop button.
     const controls = [...document.querySelectorAll<HTMLElement>(
-      ".scene-minimap, .zoom-controls, .back-button, .scene-hotspot",
+      ".scene-minimap, .scene-cue-legend, .scene-conversation-toggle, .zoom-controls, .back-button, .scene-hotspot",
     )];
 
     const capture = () => {
@@ -513,6 +513,14 @@ function slotIsClear(
       || leadersCross(projected, neighbor);
   });
 }
+
+test("the apartment ceiling can be read directly from the top of the fitted photograph", async ({ page, isMobile }) => {
+  test.skip(isMobile, "This regression uses the desktop overview of the entire apartment.");
+  await openScene(page, "apartment");
+  await waitForCameraSettled(page);
+  await clickPaintedWord(page, "ceiling");
+  await expect(page.getByRole("complementary", { name: "ceiling word details" })).toContainText("天花板");
+});
 
 test("zooming back out in the apartment keeps readable words in their clear slots", async ({ page, isMobile }, testInfo) => {
   test.skip(isMobile, "This regression follows a desktop wheel gesture.");

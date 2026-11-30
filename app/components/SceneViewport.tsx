@@ -634,6 +634,10 @@ export function buildViewerChromeProtectedRegions(
   height: number,
   wordIndexOpen = false,
   minimapCollapsed = false,
+  overlays: {
+    upperControls?: readonly SceneLabelProtectedRegion[];
+    mobileHintVisible?: boolean;
+  } = {},
 ): SceneLabelProtectedRegion[] {
   const phone = width <= 560;
   const minimap = minimapFootprint(width, minimapCollapsed);
@@ -642,9 +646,9 @@ export function buildViewerChromeProtectedRegions(
     right: minimap.right,
     top: 0,
     bottom: minimap.bottom,
-  }];
+  }, ...(overlays.upperControls ?? [])];
 
-  if (!phone) {
+  if (VOCABULARY_HINTS_ENABLED && !phone) {
     regions.push({
       left: Math.max(0, width / 2 - 205),
       right: Math.min(width, width / 2 + 205),
@@ -652,14 +656,7 @@ export function buildViewerChromeProtectedRegions(
       bottom: 82,
     });
   }
-  regions.push({
-    left: Math.max(0, width - (phone ? 116 : 260)),
-    right: width,
-    top: 0,
-    bottom: phone ? 82 : 86,
-  });
-
-  // The lower controls and mobile vocabulary summary must remain readable.
+  // Leave room for the bottom navigation and any active mobile hint.
   regions.push({
     left: Math.max(0, width - 184),
     right: width,
@@ -672,7 +669,7 @@ export function buildViewerChromeProtectedRegions(
     top: Math.max(0, height - 88),
     bottom: height,
   });
-  if (phone) {
+  if (phone && (overlays.mobileHintVisible || VOCABULARY_HINTS_ENABLED)) {
     regions.push({
       left: 12,
       right: Math.max(12, width - 12),
@@ -839,6 +836,8 @@ export function SceneViewport({
   const focusedDetailZoneRef = useRef<HTMLDivElement>(null);
   const labelLayerRef = useRef<HTMLDivElement>(null);
   const minimapCollapsedRef = useRef(minimapCollapsed);
+  const legendRef = useRef<HTMLElement>(null);
+  const upperControlsRef = useRef<SceneLabelProtectedRegion[]>([]);
   const labelCanvasRef = useRef<HTMLCanvasElement>(null);
   const attachLabelCanvas = useCallback((node: HTMLCanvasElement | null) => {
     const previous = labelCanvasRef.current;
@@ -1439,7 +1438,10 @@ export function SceneViewport({
       return;
     }
     const protectedRegions = buildViewerChromeProtectedRegions(
-      viewportWidth, viewportHeight, wordIndexOpen, minimapCollapsedRef.current,
+      viewportWidth, viewportHeight, wordIndexOpen, minimapCollapsedRef.current, {
+        upperControls: upperControlsRef.current,
+        mobileHintVisible: atlasOverviewMode || Boolean(previewPortalRef.current),
+      },
     );
     const titleRegions = positionAtlasCategories(camera, viewportWidth, viewportHeight, protectedRegions);
 
@@ -2163,6 +2165,40 @@ export function SceneViewport({
     framePainterRef.current = applyCamera;
     requestCameraFrame();
   }, [applyCamera, requestCameraFrame]);
+
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    const legend = legendRef.current;
+    if (!viewport || !legend) return;
+    const conversation = viewport.closest(".world-stage")?.querySelector<HTMLElement>(":scope > .scene-conversation-toggle");
+    const controls = conversation ? [legend, conversation] : [legend];
+    // These controls are fixed over the photograph. Only mounting or resizing
+    // them or the viewport requires reading their stage-relative bounds.
+    const measure = () => {
+      const origin = viewport.getBoundingClientRect();
+      const regions = controls.flatMap(control => {
+        const rect = control.getBoundingClientRect();
+        if (!rect.width || !rect.height) return [];
+        return [{
+          left: rect.left - origin.left, right: rect.right - origin.left,
+          top: rect.top - origin.top, bottom: rect.bottom - origin.top,
+        }];
+      });
+      const previous = upperControlsRef.current;
+      if (previous.length === regions.length && regions.every((r, i) =>
+        r.left === previous[i].left && r.right === previous[i].right
+        && r.top === previous[i].top && r.bottom === previous[i].bottom)) return;
+      upperControlsRef.current = regions;
+      settledLabelLayoutsRef.current.clear();
+      inspectionOriginRef.current = null;
+      requestCameraFrame();
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    for (const control of controls) observer.observe(control);
+    return () => observer.disconnect();
+  }, [viewerInteractive, requestCameraFrame]);
 
   useLayoutEffect(() => {
     const previousPhase = transitionPhaseRef.current;
@@ -3743,7 +3779,7 @@ export function SceneViewport({
           >
             继续放大 · <strong>显示下一批词</strong>
           </button>
-          <aside className="scene-cue-legend" data-testid="scene-cue-legend" aria-label="缩放提示图例">
+          <aside ref={legendRef} className="scene-cue-legend" data-testid="scene-cue-legend" aria-label="缩放提示图例">
             {scene.portals.length > 0 && (
               <span><i data-kind="portal" aria-hidden="true" />
                 {sceneUsesWheelPortalEntry(scene.id) ? "继续放大进入细节" : "点击入口进入细节"}

@@ -578,6 +578,38 @@ export function computeScenePlacements(
           }
           if (slot) break;
         }
+        if (!slot && distance - radius <= MAX_SLOT_SHIFT) {
+          // A narrow route around the dot can lie between the sampled rays.
+          // Check where the return circle meets the edges of the area the
+          // pill must leave clear around its own anchor.
+          let bestMove = MAX_SLOT_SHIFT ** 2;
+          const tryEdge = (edgeX: number, edgeY: number) => {
+            const move = (edgeX - old.offsetX) ** 2 + (edgeY - old.offsetY) ** 2;
+            if (move > bestMove) return;
+            const edgeSlot = tryOffset(edgeX, edgeY);
+            if (edgeSlot) {
+              bestMove = move;
+              slot = edgeSlot;
+            }
+          };
+          for (const side of [-1, 1]) {
+            // Keep the pill half a CSS pixel beyond the excluded edge.
+            const edgeY = side * (candidate.height / 2 + ANCHOR_CLEARANCE + 0.5);
+            const spanX = radius ** 2 - (edgeY - dest.offsetY) ** 2;
+            if (spanX >= 0) {
+              const dx = Math.sqrt(spanX);
+              tryEdge(dest.offsetX - dx, edgeY);
+              tryEdge(dest.offsetX + dx, edgeY);
+            }
+            const edgeX = side * (candidate.width / 2 + ANCHOR_CLEARANCE + 0.5);
+            const spanY = radius ** 2 - (edgeX - dest.offsetX) ** 2;
+            if (spanY >= 0) {
+              const dy = Math.sqrt(spanY);
+              tryEdge(edgeX, dest.offsetY - dy);
+              tryEdge(edgeX, dest.offsetY + dy);
+            }
+          }
+        }
       }
       if (slot) occupy(candidate, slot);
       else claim.released = false;
