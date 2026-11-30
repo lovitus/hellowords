@@ -26,6 +26,8 @@ export interface ScenePlacementOptions {
   /** On the district atlas, leave other landmarks at this detail level visible when a slot allows it. */
   readonly preserveAtlasAnchors?: boolean;
   readonly preferredOffsets?: SceneLabelLayoutOptions["preferredOffsets"];
+  /** On the return journey, keep open the known slots of other incoming words. */
+  readonly returningOffsets?: SceneLabelLayoutOptions["preferredOffsets"];
 }
 
 interface Rect {
@@ -55,6 +57,7 @@ interface Slot {
 
 interface IndexedSlot extends Slot {
   lastQuery: number;
+  released?: boolean;
 }
 
 type Direction = readonly [number, number];
@@ -273,6 +276,7 @@ export function computeScenePlacements(
   const clearance = Math.max(pillGap, ANCHOR_CLEARANCE);
   const cellStride = Math.ceil((viewport.width + 2 * (CULL_MARGIN + clearance)) / SLOT_CELL_SIZE) + 1;
   const slotCells = new Map<number, IndexedSlot[]>();
+  const reserved = options.returningOffsets?.size ? new Map<string, IndexedSlot>() : undefined;
   let queryNumber = 0;
   const placed = new Map<string, SceneLabelLayoutItem>();
   const coversUnplacedAnchor = (rect: Rect, selfId: string, priorityOnly = false, maxLod = 4): boolean => (
@@ -298,7 +302,7 @@ export function computeScenePlacements(
 
   function anchorIsCovered(x: number, y: number): boolean {
     const key = Math.floor(y / SLOT_CELL_SIZE) * cellStride + Math.floor(x / SLOT_CELL_SIZE);
-    return slotCells.get(key)?.some(({ rect }) => pointInRect(x, y, rect, ANCHOR_CLEARANCE)) ?? false;
+    return slotCells.get(key)?.some(slot => !slot.released && pointInRect(x, y, slot.rect, ANCHOR_CLEARANCE)) ?? false;
   }
 
   type Candidate = (typeof candidates)[number];
@@ -310,7 +314,7 @@ export function computeScenePlacements(
     const cell = slotCells.get(key);
     if (!cell) return false;
     for (const other of cell) {
-      if (other.lastQuery === queryNumber) continue;
+      if (other.released || other.lastQuery === queryNumber) continue;
       other.lastQuery = queryNumber;
       const leader = other.segment;
       if (rectsOverlap(trialRect, other.rect, pillGap)
@@ -354,6 +358,7 @@ export function computeScenePlacements(
   function occupy(candidate: Candidate, slot: Slot) {
     const { segment } = slot;
     const indexed: IndexedSlot = { rect: slot.rect, segment, lastQuery: 0 };
+    reserved?.set(candidate.label.id, indexed);
     visitSlotCells(slot.rect, segment, (key) => {
       const cell = slotCells.get(key);
       if (cell) cell.push(indexed);
@@ -371,7 +376,7 @@ export function computeScenePlacements(
       screenY: segment.y2,
       offsetX: segment.x2 - segment.x1,
       offsetY: segment.y2 - segment.y1,
-      placementOrder: placed.size,
+      placementOrder: placed.get(candidate.label.id)?.placementOrder ?? placed.size,
     });
   }
 
@@ -500,8 +505,34 @@ export function computeScenePlacements(
     if (closest) occupy(candidate, closest);
   }
 
+  if (reserved && options.returningOffsets) {
+    // Resolve the returning words in their original collision order. A word
+    // may keep its current slot unless that would cover a neighbour's known
+    // destination. New detail words get the remaining free space afterwards.
+    const byId = new Map(candidates.map(candidate => [candidate.label.id, candidate]));
+    for (const [id, offset] of options.returningOffsets) {
+      const candidate = byId.get(id);
+      if (!candidate || anchorIsCovered(candidate.anchorX, candidate.anchorY)) continue;
+      const slot = freeSlot(candidate, candidate.anchorX + offset.offsetX, candidate.anchorY + offset.offsetY);
+      if (slot) occupy(candidate, slot);
+    }
+    for (const candidate of candidates) {
+      const claim = reserved.get(candidate.label.id);
+      const old = preferredOffsets?.get(candidate.label.id);
+      const dest = options.returningOffsets.get(candidate.label.id);
+      if (!claim || !old || !dest || (dest.offsetX === old.offsetX && dest.offsetY === old.offsetY)) continue;
+      // Ignore only this word's reservation while checking its current slot.
+      // Other words retain their claims, so their new space cannot be filled
+      // by this move just before the camera reaches its destination.
+      claim.released = true;
+      const slot = freeSlot(candidate, candidate.anchorX + old.offsetX, candidate.anchorY + old.offsetY);
+      if (slot) occupy(candidate, slot);
+      else claim.released = false;
+    }
+  }
   if (preferredOffsets?.size) {
     for (const candidate of candidates) {
+      if (placed.has(candidate.label.id)) continue;
       const previous = preferredOffsets.get(candidate.label.id);
       if (previous && (candidate.priority || !anchorIsCovered(candidate.anchorX, candidate.anchorY))) {
         const slot = freeSlot(candidate, candidate.anchorX + previous.offsetX, candidate.anchorY + previous.offsetY);

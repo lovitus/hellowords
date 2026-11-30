@@ -5,6 +5,7 @@
 import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
+  memo,
   useCallback,
   useEffect,
   useMemo,
@@ -167,7 +168,7 @@ function pinchSnapshot(points: readonly { readonly x: number; readonly y: number
   };
 }
 
-export function SemanticZoomField({
+export const SemanticZoomField = memo(function SemanticZoomField({
   open,
   viewportWidth,
   showMeanings,
@@ -178,8 +179,10 @@ export function SemanticZoomField({
   spatialEntryWord,
   onZoomOutBoundary,
 }: SemanticZoomFieldProps) {
-  const ownedRepository = useMemo(() => createLexicalWorldRepository(manifestUrl), [manifestUrl]);
-  const repository = providedRepository ?? ownedRepository;
+  const repository = useMemo(
+    () => providedRepository ?? createLexicalWorldRepository(manifestUrl),
+    [manifestUrl, providedRepository],
+  );
   const rootRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<SemanticZoomView>(INITIAL_VIEW);
   const targetViewRef = useRef<SemanticZoomView>(INITIAL_VIEW);
@@ -418,7 +421,10 @@ export function SemanticZoomField({
     () => semanticZoomLayoutBounds(currentLayout),
     [currentLayout],
   );
-  const camera = semanticZoomCamera(view, viewport, activeLayoutBounds);
+  const camera = useMemo(
+    () => semanticZoomCamera(view, viewport, activeLayoutBounds),
+    [view, viewport, activeLayoutBounds],
+  );
   const cardLayout = `${viewport.width}:${displayLevel}:${showMeanings}`;
   const observeCard = useMemo(() => {
     if (typeof ResizeObserver === "undefined") return undefined;
@@ -444,14 +450,18 @@ export function SemanticZoomField({
       return () => observer.unobserve(card);
     };
   }, [cardLayout]);
-  const projectedNodes = placeSemanticZoomNodes(
-    projectSemanticZoomNodes(
+  const visibleCandidates = useMemo(
+    () => projectSemanticZoomNodes(
       currentLayout,
       camera,
       viewport,
       semanticZoomNodeBudget(viewport.width),
       displayLevel === "subcluster" || displayLevel === "word" ? "shelf" : "spatial",
     ),
+    [currentLayout, camera, viewport, displayLevel],
+  );
+  const projectedNodes = placeSemanticZoomNodes(
+    visibleCandidates,
     viewport,
     displayLevel,
     {
@@ -1026,6 +1036,10 @@ export function SemanticZoomField({
       >
         {projectedNodes.map((projected) => {
           const visual = semanticNodeVisual(displayLevel, projected.node.realmId, semanticZoomDepth(displayLevel));
+          const offsetX = projected.screenX - projected.anchorScreenX;
+          const offsetY = projected.screenY - projected.anchorScreenY;
+          const leaderLength = projected.node.authoredPoint ? Math.hypot(offsetX, offsetY) : 0;
+          const drawLeader = visualMode === "photo" && leaderLength > 8;
           const style = {
             left: `${projected.screenX}px`,
             top: `${projected.screenY}px`,
@@ -1037,17 +1051,13 @@ export function SemanticZoomField({
             "--semantic-node-radius": `${Math.round(projected.radius * visual.radiusScale)}px`,
             "--semantic-node-width": `${projected.boxWidth}px`,
             "--semantic-node-height": `${projected.boxHeight}px`,
+            ...(drawLeader && {
+              "--semantic-leader-x": `${projected.boxWidth / 2 - offsetX}px`,
+              "--semantic-leader-y": `${projected.boxHeight / 2 - offsetY}px`,
+              "--semantic-leader-length": `${leaderLength}px`,
+              "--semantic-leader-angle": `${Math.atan2(offsetY, offsetX) * 180 / Math.PI}deg`,
+            }),
           } as CSSProperties;
-          const leaderLength = Math.hypot(
-            projected.screenX - projected.anchorScreenX,
-            projected.screenY - projected.anchorScreenY,
-          );
-          const leaderAngle = Math.atan2(
-            projected.screenY - projected.anchorScreenY,
-            projected.screenX - projected.anchorScreenX,
-          ) * 180 / Math.PI;
-          const leaderX = projected.anchorScreenX - projected.screenX + projected.boxWidth / 2;
-          const leaderY = projected.anchorScreenY - projected.screenY + projected.boxHeight / 2;
           return (
               <button
                 key={`${displayLevel}:${projected.node.id}`}
@@ -1066,14 +1076,8 @@ export function SemanticZoomField({
                 data-box-width={projected.boxWidth}
                 data-box-height={projected.boxHeight}
                 data-lexical-word-id={projected.node.word?.id}
-                data-leader={visualMode === "photo" && leaderLength > 8 && projected.node.authoredPoint ? "true" : "false"}
-                style={{
-                  ...style,
-                  "--semantic-leader-x": `${leaderX}px`,
-                  "--semantic-leader-y": `${leaderY}px`,
-                  "--semantic-leader-length": `${leaderLength}px`,
-                  "--semantic-leader-angle": `${leaderAngle}deg`,
-                } as CSSProperties}
+                data-leader={drawLeader ? "true" : "false"}
+                style={style}
                 onClick={() => activateNode(projected)}
                 onPointerDown={() => { keyboardActivationRef.current = false; }}
                 onKeyDown={onNodeKeyDown}
@@ -1123,4 +1127,4 @@ export function SemanticZoomField({
       <span className="semantic-zoom-field__sr-only" aria-live="polite">{navigationAnnouncement}</span>
     </div>
   );
-}
+});

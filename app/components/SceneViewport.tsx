@@ -186,6 +186,12 @@ type LabelView = Pick<SceneViewportSnapshot, "camera" | "viewportWidth" | "viewp
 
 type PaintedSceneView = LabelPaintState & { camera: Camera; placementLabelId: string | null };
 
+interface SettledWordLayout {
+  readonly camera: Camera;
+  readonly layout: SceneLabelLayoutItem[];
+  offsets?: Map<string, SceneLabelLayoutItem>;
+}
+
 function stationaryLabelView(state: PaintedSceneView, pointerLabelId?: string): LabelView {
   return {
     camera: state.camera, viewportWidth: state.width, viewportHeight: state.height,
@@ -515,6 +521,22 @@ function setDatasetValueIfChanged(element: HTMLElement, key: string, value: stri
 
 function setAttributeIfChanged(element: HTMLElement, name: string, value: string): void {
   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+}
+
+const wordMirrorStates = new WeakMap<HTMLButtonElement, {
+  visible: boolean; interactive: boolean; adaptive: boolean;
+}>();
+
+function syncWordMirror(element: HTMLButtonElement, visible: boolean, interactive: boolean, adaptive: boolean) {
+  const last = wordMirrorStates.get(element);
+  if (last?.visible === visible && last.interactive === interactive && last.adaptive === adaptive) return;
+  setDatasetValueIfChanged(element, "visible", String(visible));
+  setDatasetValueIfChanged(element, "interactive", String(interactive));
+  setDatasetValueIfChanged(element, "adaptive", String(adaptive));
+  const tabIndex = interactive ? 0 : -1;
+  if (element.tabIndex !== tabIndex) element.tabIndex = tabIndex;
+  setAttributeIfChanged(element, "aria-hidden", String(!interactive));
+  wordMirrorStates.set(element, { visible, interactive, adaptive });
 }
 
 function syncMotionFrozenLayer(element: HTMLElement, frozen: boolean): void {
@@ -858,6 +880,10 @@ export function SceneViewport({
     readonly offsetY: number;
   }>());
   const retainManualZoomSlotsRef = useRef(false);
+  // A settled view is what a reader can return to. Animation frames only
+  // need their predecessor and never enter this small, scene-local history.
+  const settledLabelLayoutsRef = useRef(new Map<string, SettledWordLayout>());
+  const inspectionOriginRef = useRef<SettledWordLayout | null>(null);
   const lastNavigationRef = useRef(0);
   const zoomFocusRef = useRef<Point | null>(null);
   const zoomDirectionRef = useRef<"in" | "out" | null>(null);
@@ -1281,7 +1307,7 @@ export function SceneViewport({
     [scene.height, scene.width],
   );
 
-  const applyCamera = useCallback((wheelFrame?: { camera: Camera; width: number; height: number; dpr: number }) => {
+  const applyCamera = useCallback((wheelFrame?: { camera: Camera; width: number; height: number; dpr: number; settled: boolean }) => {
     frameRef.current = null;
     const surface = surfaceRef.current;
     const labelLayer = labelLayerRef.current;
@@ -1546,7 +1572,33 @@ export function SceneViewport({
       ?? (stationary ? stationary.placementLabelId : selectedLabelIdRef.current);
     if (titleRegions?.length) protectedRegions.push(...titleRegions);
     const overviewLabelIds = activeFocusedDetailZone ? undefined : portraitOverviewLabelIds(scene, labelViewport, camera.scale);
-    const layout = computeScenePlacements(
+    const settled = wheelFrame?.settled ?? (wheelAnimationRef.current === null
+      && cameraAnimationRef.current === null && pointersRef.current.size === 0);
+    // Inverse wheel factors reproduce the photo up to floating-point error.
+    // Keep translation and scale separate so a pan at the same zoom is a new view.
+    const viewKey = (view: Camera) => JSON.stringify([
+      Math.round(view.x * 1e5), Math.round(view.y * 1e5), Math.round(view.scale * 1e8), view.fit,
+      viewportWidth, viewportHeight, devicePixelRatio, meaningVisibleRef.current,
+      minimapCollapsedRef.current, wordIndexOpen, activeFocusedDetailZone?.id, placementLabelId,
+    ]);
+    const tracksSlots = !labelViewport.compact && !atlasOverviewMode;
+    const layoutKey = settled && tracksSlots ? viewKey(camera) : null;
+    const history = settledLabelLayoutsRef.current;
+    const restored = layoutKey && retainManualZoomSlotsRef.current ? history.get(layoutKey) : undefined;
+    const target = wheelTargetRef.current;
+    const origin = inspectionOriginRef.current;
+    const approaching = !settled && tracksSlots && retainManualZoomSlotsRef.current;
+    let returning = approaching && target ? history.get(viewKey(target)) : undefined;
+    if (!returning && approaching && zoomDirectionRef.current === "out" && origin
+      && history.get(viewKey(origin.camera)) === origin) {
+      returning = origin;
+    }
+    if (returning && !returning.offsets) {
+      const visible = returning.layout.filter(item => item.interactive)
+        .sort((a, b) => a.placementOrder - b.placementOrder);
+      returning.offsets = new Map(visible.map(item => [item.id, item]));
+    }
+    const layout = restored?.layout ?? computeScenePlacements(
       sceneWordCandidates,
       camera,
       labelViewport,
@@ -1561,13 +1613,25 @@ export function SceneViewport({
           : overviewLabelIds,
         // The four adjacent pastries share one shelf in the café overview.
         protectCompactOverviewAnchors: scene.id === "city-cafe" && Boolean(overviewLabelIds?.size),
-        preferredOffsets: !labelViewport.compact && !atlasOverviewMode && retainManualZoomSlotsRef.current
+        preferredOffsets: tracksSlots && retainManualZoomSlotsRef.current
           ? labelPlacementOffsetsRef.current
           : undefined,
+        returningOffsets: returning?.offsets,
         protectedRegions,
         portalCueRegions,
       },
     );
+    if (layoutKey && !restored) {
+      // Keep the initial view plus the last few places where the reader stopped.
+      // An arbitrarily long wheel stream must not evict the original overview.
+      if (history.size >= 8 && !history.has(layoutKey)) {
+        const [, oldestStop] = history.keys();
+        history.delete(oldestStop);
+      }
+      const entry = { camera, layout };
+      history.set(layoutKey, entry);
+      if (!retainManualZoomSlotsRef.current) inspectionOriginRef.current = entry;
+    }
     if (pendingKeyboardFocusLabelId) {
       const resolvedKeyboardFocusLabelId = resolveInteractiveVocabularyFocusTarget(
         pendingKeyboardFocusLabelId,
@@ -1697,16 +1761,7 @@ export function SceneViewport({
       const interactive = !wordIndexOpen
         && viewerInteractiveRef.current
         && (ownsFocus || Boolean(item?.interactive));
-      const visibleValue = String(!wordIndexOpen && opacity > 0.025);
-      const interactiveValue = String(interactive);
-      const adaptiveValue = String(Boolean(item?.adaptive));
-      const hiddenValue = String(!interactive);
-      setDatasetValueIfChanged(element, "visible", visibleValue);
-      setDatasetValueIfChanged(element, "interactive", interactiveValue);
-      setDatasetValueIfChanged(element, "adaptive", adaptiveValue);
-      const nextTabIndex = interactive ? 0 : -1;
-      if (element.tabIndex !== nextTabIndex) element.tabIndex = nextTabIndex;
-      setAttributeIfChanged(element, "aria-hidden", hiddenValue);
+      syncWordMirror(element, !wordIndexOpen && opacity > 0.025, interactive, Boolean(item?.adaptive));
     }
     const pendingKeyboardFocusLabel = pendingKeyboardFocusLabelId
       ? labelElementsRef.current.get(pendingKeyboardFocusLabelId)
@@ -2194,6 +2249,8 @@ export function SceneViewport({
     resetParentExitHysteresis();
     stationaryWordViewRef.current = null;
     labelPlacementOffsetsRef.current.clear();
+    settledLabelLayoutsRef.current.clear();
+    inspectionOriginRef.current = null;
     stopWheelAnimation();
     cancelCameraAnimation();
     const size = {
@@ -2625,7 +2682,7 @@ export function SceneViewport({
         cancelAnimationFrame(frameRef.current);
         frameRef.current = null;
       }
-      framePainterRef.current({ camera, width, height, dpr });
+      framePainterRef.current({ camera, width, height, dpr, settled });
       scheduleNavigationCheck();
       if (!settled) {
         wheelAnimationRef.current = requestAnimationFrame(animate);
@@ -2920,10 +2977,7 @@ export function SceneViewport({
       // camera pass will restore the labels after the index closes, but no
       // stale pill can flash beneath the panel during that first paint.
       for (const element of labelElementsRef.current.values()) {
-        setDatasetValueIfChanged(element, "visible", "false");
-        setDatasetValueIfChanged(element, "interactive", "false");
-        setAttributeIfChanged(element, "aria-hidden", "true");
-        if (element.tabIndex !== -1) element.tabIndex = -1;
+        syncWordMirror(element, false, false, false);
       }
     }
     requestCameraFrame();
@@ -3390,6 +3444,8 @@ export function SceneViewport({
     tapStartRef.current = null;
     pointersRef.current.delete(event.pointerId);
     previousPointersRef.current.delete(event.pointerId);
+    // A pan has no wheel animation to paint its final, returnable view.
+    if (pointersRef.current.size === 0 && !isTap) requestCameraFrame();
   };
 
   const viewportCenter = () => {

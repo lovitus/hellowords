@@ -55,6 +55,7 @@ interface FitLabelSnapshot {
 
 interface FitSceneSnapshot {
   readonly cameraTransform: string;
+  readonly photoBounds: readonly number[];
   readonly scale: number;
   readonly labels: readonly FitLabelSnapshot[];
   readonly progress: {
@@ -121,6 +122,7 @@ async function captureFitSceneSnapshot(page: Page): Promise<FitSceneSnapshot> {
   return page.evaluate(({ labelLayerSelector, surfaceSelector }) => {
     const labelLayer = document.querySelector<HTMLElement>(labelLayerSelector);
     const surface = document.querySelector<HTMLElement>(surfaceSelector);
+    const photo = surface?.querySelector(".scene-art")?.getBoundingClientRect();
     const progress = document.querySelector<HTMLElement>('[data-testid="scene-word-progress"]');
     const canvas = labelLayer?.querySelector<HTMLCanvasElement & {
       paintedLabels?: readonly {
@@ -132,7 +134,7 @@ async function captureFitSceneSnapshot(page: Page): Promise<FitSceneSnapshot> {
         readonly centerY: number;
       }[];
     }>(".label-canvas");
-    if (!labelLayer || !surface || !progress || !canvas) {
+    if (!labelLayer || !surface || !photo || !progress || !canvas) {
       throw new Error("fit-scene snapshot requires painted labels, camera and progress summary");
     }
     // Words are painted on the canvas. Each drawn word carries its anchor and
@@ -160,6 +162,7 @@ async function captureFitSceneSnapshot(page: Page): Promise<FitSceneSnapshot> {
       .sort((first, second) => first.id.localeCompare(second.id));
     return {
       cameraTransform: surface.style.transform,
+      photoBounds: [photo.x, photo.y, photo.width, photo.height],
       scale: Number(surface.dataset.sceneScale),
       labels,
       progress: {
@@ -169,6 +172,39 @@ async function captureFitSceneSnapshot(page: Page): Promise<FitSceneSnapshot> {
       },
     };
   }, { labelLayerSelector: LABEL_LAYER, surfaceSelector: SURFACE });
+}
+
+async function wheelRoundTrip(page: Page, x: number, y: number, traceReturn = false) {
+  const bounds = await page.locator(VIEWPORT).boundingBox();
+  if (!bounds) throw new Error("The scene viewport has no wheel target");
+  await page.mouse.move(bounds.x + bounds.width * x, bounds.y + bounds.height * y);
+  const surface = page.locator(SURFACE);
+  const scale = async () => Number(await surface.getAttribute("data-scene-scale"));
+  for (const delta of [-140, 140]) {
+    if (traceReturn && delta > 0) await startLabelZoomTrace(page);
+    for (let notch = 0; notch < 4; notch += 1) {
+      const before = await scale();
+      await page.mouse.wheel(0, delta);
+      await expect.poll(async () => (await scale() - before) * -Math.sign(delta), { intervals: [16] })
+        .toBeGreaterThan(0.005);
+    }
+    await waitForCameraSettled(page);
+    if (delta < 0) expect(await scale(), "the inward wheel must reach the detail view").toBeGreaterThan(2.1);
+  }
+}
+
+function expectRestoredWordPositions(before: FitSceneSnapshot, after: FitSceneSnapshot) {
+  expect(after.scale).toBeCloseTo(before.scale, 3);
+  for (const [index, value] of after.photoBounds.entries()) {
+    expect(Math.abs(value - before.photoBounds[index]), "the photo must return to the same crop").toBeLessThan(0.5);
+  }
+  expect(after.labels.map(({ id }) => id), "visible words after returning without pressing Fit")
+    .toEqual(before.labels.map(({ id }) => id));
+  for (const [index, label] of after.labels.entries()) {
+    const original = before.labels[index];
+    expect(Math.hypot(label.offsetX - original.offsetX, label.offsetY - original.offsetY),
+      `distance from ${label.id}'s original object-relative position`).toBeLessThan(0.5);
+  }
 }
 
 async function zoomSceneAboveFit(page: Page, targetScale: number): Promise<void> {
@@ -434,24 +470,8 @@ test("zooming back out in the apartment keeps readable words in their clear slot
   const objects = apartment.labels.filter(({ id }) => id === "refrigerator-door" || id === "shelf-board");
   expect(objects).toHaveLength(2);
 
-  const bounds = await page.locator(VIEWPORT).boundingBox();
-  if (!bounds) throw new Error("The apartment viewport has no wheel target");
-  await page.mouse.move(bounds.x + bounds.width * 0.39, bounds.y + bounds.height * 0.46);
-  const surface = page.locator(SURFACE);
-  const scale = async () => Number(await surface.getAttribute("data-scene-scale"));
-  for (const delta of [-140, 140]) {
-    if (delta > 0) await startLabelZoomTrace(page);
-    for (let notch = 0; notch < 4; notch += 1) {
-      const before = await scale();
-      await page.mouse.wheel(0, delta);
-      await expect.poll(async () => (await scale() - before) * -Math.sign(delta), { intervals: [16] })
-        .toBeGreaterThan(0.005);
-    }
-    await waitForCameraSettled(page);
-    if (delta < 0) expect(await scale(), "the inward wheel must reach the apartment detail").toBeGreaterThan(2.1);
-  }
+  await wheelRoundTrip(page, 0.39, 0.46, true);
   await expect(app).toHaveAttribute("data-scene-id", "apartment");
-  expect(await scale()).toBeCloseTo(initial.scale, 2);
   const frames = await stopLabelZoomTrace(page);
   const changes: Array<{ word: string; frameIndex: number; shiftPx: number | null }> = [];
   const clearFrameCounts: Record<string, number> = {};
@@ -493,12 +513,59 @@ test("zooming back out in the apartment keeps readable words in their clear slot
     expect(clearFrameCounts[object.id], `${object.id} must have usable positions during zoom-out`).toBeGreaterThan(1);
   }
   expect.soft(changes, "readable words must stay in their clear object-relative slots").toEqual([]);
+  expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
 
   await page.getByRole("button", { name: "Fit scene", exact: true }).click();
   await waitForCameraSettled(page);
   expect(await captureFitSceneSnapshot(page)).toEqual(initial);
   await clickPaintedWord(page, "refrigerator-door");
   await expect(page.getByRole("complementary", { name: "refrigerator door word details" })).toContainText("冰箱门");
+});
+
+test("returning to the garden overview restores each readable word without pressing Fit", async ({ page, isMobile }) => {
+  test.skip(isMobile, "This regression follows a desktop wheel gesture.");
+  const app = await openScene(page);
+  await waitForCameraSettled(page);
+  const initial = await captureFitSceneSnapshot(page);
+  await wheelRoundTrip(page, 0.51, 0.49);
+  await expect(app).toHaveAttribute("data-scene-id", TARGET_SCENE);
+  expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
+});
+
+test("zooming out restores the words in a panned apartment in either language mode", async ({ page, isMobile }) => {
+  test.skip(isMobile, "This regression follows a desktop drag and wheel gesture.");
+  await openScene(page, "apartment");
+  const meanings = page.getByTestId("meaning-toggle");
+  if (await meanings.getAttribute("aria-pressed") === "true") await meanings.click();
+  const bounds = await page.locator(VIEWPORT).boundingBox();
+  if (!bounds) throw new Error("The apartment viewport has no drag target");
+  const x = bounds.x + bounds.width * 0.41;
+  const y = bounds.y + bounds.height * 0.51;
+  await page.mouse.move(x, y);
+  await page.mouse.wheel(0, -280);
+  await expect.poll(async () => (await captureFitSceneSnapshot(page)).scale).toBeGreaterThan(1.3);
+  await waitForCameraSettled(page);
+  const beforeDrag = await captureFitSceneSnapshot(page);
+  await page.mouse.down();
+  await page.mouse.move(x + 74, y + 38, { steps: 8 });
+  await page.mouse.up();
+  await waitForCameraSettled(page);
+  for (const bilingual of [false, true]) {
+    if (bilingual) await meanings.click();
+    await expect(meanings).toHaveAttribute("aria-pressed", String(bilingual));
+    await waitForCameraSettled(page);
+    const initial = await captureFitSceneSnapshot(page);
+    expect(initial.photoBounds[0] - beforeDrag.photoBounds[0]).toBeCloseTo(74, 0);
+    expect(initial.photoBounds[1] - beforeDrag.photoBounds[1]).toBeCloseTo(38, 0);
+    await page.mouse.move(x + 74, y + 38);
+    await page.mouse.wheel(0, -210);
+    await expect.poll(async () => (await captureFitSceneSnapshot(page)).scale).toBeGreaterThan(initial.scale + 0.25);
+    await waitForCameraSettled(page);
+    await page.mouse.wheel(0, 210);
+    await expect.poll(async () => (await captureFitSceneSnapshot(page)).scale).toBeCloseTo(initial.scale, 2);
+    await waitForCameraSettled(page);
+    expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
+  }
 });
 
 test("oak-tree fit fills safe slots and round-trips the exact label layout", async ({ page }, testInfo) => {
