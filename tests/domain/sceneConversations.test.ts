@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { SCENE_CONVERSATIONS } from "../../app/domain/sceneConversations";
 
-test("scene practice supplies 672 original bilingual turns in fifty-one reachable scenes", () => {
+test("scene practice supplies 684 original bilingual turns in fifty-one reachable scenes", () => {
   const manifest = JSON.parse(readFileSync(new URL("../../public/data/scenes/manifest.json", import.meta.url), "utf8"));
   const scenes = manifest.scenes as Array<{ id: string; parentId: string | null }>;
   const parentById = new Map(scenes.map(({ id, parentId }) => [id, parentId] as const));
@@ -17,7 +17,9 @@ test("scene practice supplies 672 original bilingual turns in fifty-one reachabl
     return current === manifest.rootSceneId;
   };
   const sentences = new Set<string>();
-  const expandedMedicalScenes = new Set([
+  const threeConversationScenes = new Set([
+    "security-checkpoint",
+    "boarding-gate",
     "hospital-pharmacy",
     "emergency-department",
     "emergency-triage-reception",
@@ -32,7 +34,7 @@ test("scene practice supplies 672 original bilingual turns in fifty-one reachabl
   assert.equal(Object.keys(SCENE_CONVERSATIONS).length, 51);
   for (const [sceneId, conversations] of Object.entries(SCENE_CONVERSATIONS)) {
     assert.ok(reachesRoot(sceneId), `${sceneId} must lead back to ${manifest.rootSceneId}`);
-    assert.equal(conversations.length, expandedMedicalScenes.has(sceneId) ? 3 : 2);
+    assert.equal(conversations.length, threeConversationScenes.has(sceneId) ? 3 : 2);
     for (const conversation of conversations) {
       assert.equal(conversation.roles.length, 2);
       assert.equal(conversation.lines.length, 6);
@@ -44,7 +46,7 @@ test("scene practice supplies 672 original bilingual turns in fifty-one reachabl
       }
     }
   }
-  assert.equal(sentences.size, 672);
+  assert.equal(sentences.size, 684);
   assert.ok(SCENE_CONVERSATIONS["video-conferencing-console"]);
   assert.ok(SCENE_CONVERSATIONS["school-locker-bank"]);
   assert.deepEqual(SCENE_CONVERSATIONS["school-campus"].map(({ title }) => title), ["新生报到", "放学接送"]);

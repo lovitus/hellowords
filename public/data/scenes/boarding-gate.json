@@ -630,6 +630,15 @@
       "height": 40
     },
     {
+      "id": "boarding-gate-region-seatback",
+      "description": "Pixel-audited “seatback” inside the Aircraft doorway and cabin crop of the airport photograph",
+      "kind": "part",
+      "x": 1301,
+      "y": 360,
+      "width": 14,
+      "height": 14
+    },
+    {
       "id": "boarding-gate-region-apron-paving",
       "description": "Pixel-audited “apron paving” inside the Airside service edge crop of the airport photograph",
       "kind": "part",
@@ -861,7 +870,8 @@
         "boarding-gate-aircraft-overhead-bin",
         "boarding-gate-cabin-window",
         "boarding-gate-cabin-wall-panel",
-        "boarding-gate-aircraft-threshold-strip"
+        "boarding-gate-aircraft-threshold-strip",
+        "boarding-gate-seatback"
       ]
     },
     {
@@ -893,9 +903,9 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/airport-boarding-gate-premium-v1.jpg",
     "reviewedAssetSha256": "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
-    "rationale": "The clock, readers, queue posts, bridge interior, aircraft doorway and ground equipment were located on the released photograph. Unresolved shelf functions, hidden podium mechanisms, distant cabin fittings and earlier operational exclusions have no map points.",
-    "previousLabelCount": 128,
-    "retainedLabelCount": 79,
+    "rationale": "The clock, readers, queue posts, bridge interior, aircraft doorway and ground equipment were located on the released photograph. Unresolved shelf functions, hidden podium mechanisms, distant cabin fittings and earlier operational exclusions have no map points. The earlier review retained 79 of 128 candidate points and removed 49. The blue seatback nearest the aircraft doorway is now marked above its cushion. Passenger phrases and terms added directly to the index have never had map points.",
+    "previousLabelCount": 129,
+    "retainedLabelCount": 80,
     "removedLabelCount": 49,
     "removedExamples": [
       "gate charging shelf",
@@ -1123,7 +1133,8 @@
       "y": 446,
       "priority": 1.026,
       "minLevel": 0,
-      "sourceVisualRegion": "boarding-gate-region-gate-boarding-reader"
+      "sourceVisualRegion": "boarding-gate-region-gate-boarding-reader",
+      "stackCompactTranslation": true
     },
     {
       "id": "boarding-gate-reader-stand",
@@ -1596,6 +1607,16 @@
       "sourceVisualRegion": "boarding-gate-region-aircraft-threshold-strip"
     },
     {
+      "id": "boarding-gate-seatback",
+      "word": "seatback",
+      "translation": "座椅靠背",
+      "x": 1308,
+      "y": 367,
+      "priority": 1.12,
+      "minLevel": 3,
+      "sourceVisualRegion": "boarding-gate-region-seatback"
+    },
+    {
       "id": "boarding-gate-apron-paving",
       "word": "apron paving",
       "translation": "机坪铺面",
@@ -1694,25 +1715,6 @@
       "priority": 1.119,
       "minLevel": 2,
       "sourceVisualRegion": "boarding-gate-region-aircraft-fuselage-panel"
-    }
-  ],
-  "portals": [
-    {
-      "id": "enter-passenger-boarding-bridge",
-      "label": "Enter the passenger boarding bridge",
-      "translation": "进入旅客登机廊桥",
-      "childSceneId": "passenger-boarding-bridge",
-      "sourceVisualRegion": "portal-passenger-boarding-bridge",
-      "x": 885,
-      "y": 521,
-      "width": 60,
-      "height": 30,
-      "portraitMarker": {
-        "x": 915,
-        "y": 536,
-        "scaleToObject": true
-      },
-      "enterScale": 3.45
     }
   ],
   "relatedWords": [
@@ -1920,6 +1922,85 @@
       "id": "boarding-gate-aircraft-step",
       "word": "aircraft step",
       "translation": "飞机踏步"
+    },
+    {
+      "id": "boarding-gate-boarding-group",
+      "word": "boarding group",
+      "translation": "登机组别"
+    },
+    {
+      "id": "boarding-gate-final-boarding-call",
+      "word": "final boarding call",
+      "translation": "最后登机广播"
+    },
+    {
+      "id": "boarding-gate-gate-agent",
+      "word": "gate agent",
+      "translation": "登机口工作人员"
+    },
+    {
+      "id": "boarding-gate-preboarding",
+      "word": "preboarding",
+      "translation": "提前登机"
+    },
+    {
+      "id": "boarding-gate-standby-passenger",
+      "word": "standby passenger",
+      "translation": "候补旅客"
+    },
+    {
+      "id": "boarding-gate-mobile-boarding-pass",
+      "word": "mobile boarding pass",
+      "translation": "手机登机牌"
+    },
+    {
+      "id": "boarding-gate-gate-closing-time",
+      "word": "gate closing time",
+      "translation": "登机口关闭时间"
+    },
+    {
+      "id": "boarding-gate-gate-checked-bag",
+      "word": "gate-checked bag",
+      "translation": "在登机口托运的行李"
+    },
+    {
+      "id": "boarding-gate-am-i-in-the-right-line",
+      "word": "Am I in the right line?",
+      "translation": "我排对队了吗？"
+    },
+    {
+      "id": "boarding-gate-has-my-group-been-called",
+      "word": "Has my group been called?",
+      "translation": "已经叫到我的登机组了吗？"
+    },
+    {
+      "id": "boarding-gate-can-we-board-together",
+      "word": "Can we board together?",
+      "translation": "我们可以一起登机吗？"
+    },
+    {
+      "id": "boarding-gate-where-do-i-pick-up-my-gate-checked-bag",
+      "word": "Where do I pick up my gate-checked bag?",
+      "translation": "我在哪里领取在登机口托运的行李？"
+    }
+  ],
+  "portals": [
+    {
+      "id": "enter-passenger-boarding-bridge",
+      "label": "Enter the passenger boarding bridge",
+      "translation": "进入旅客登机廊桥",
+      "childSceneId": "passenger-boarding-bridge",
+      "sourceVisualRegion": "portal-passenger-boarding-bridge",
+      "x": 885,
+      "y": 521,
+      "width": 60,
+      "height": 30,
+      "portraitMarker": {
+        "x": 915,
+        "y": 536,
+        "scaleToObject": true
+      },
+      "enterScale": 3.45
     }
   ],
   "portraitOverviewLabelIds": [

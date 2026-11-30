@@ -30,10 +30,10 @@
       "id": "security-checkpoint-region-security-queue-rail",
       "description": "Pixel-audited “security queue rail” inside the Checkpoint queue and divestiture crop of the airport photograph",
       "kind": "part",
-      "x": 273,
-      "y": 410,
+      "x": 248,
+      "y": 399,
       "width": 8,
-      "height": 10
+      "height": 6
     },
     {
       "id": "security-checkpoint-region-stanchion-foot",
@@ -675,6 +675,15 @@
       "height": 11
     },
     {
+      "id": "security-checkpoint-region-exit-door-push-bar",
+      "description": "Pixel-audited “exit door push bar” inside the Sterile departure exit crop of the airport photograph",
+      "kind": "part",
+      "x": 1084,
+      "y": 233,
+      "width": 12,
+      "height": 2
+    },
+    {
       "id": "portal-carry-on-baggage-scanner",
       "description": "Dark side panel of the baggage scanner between the two tall screening arches",
       "kind": "object",
@@ -830,7 +839,8 @@
         "security-checkpoint-exit-door",
         "security-checkpoint-frame",
         "security-checkpoint-glass",
-        "security-checkpoint-blue"
+        "security-checkpoint-blue",
+        "security-checkpoint-exit-door-push-bar"
       ]
     }
   ],
@@ -839,9 +849,9 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/airport-security-checkpoint-premium-v1.jpg",
     "reviewedAssetSha256": "8a12c6f335b1107d676112bf52033cc30d51aa352e9fbacf0bde609a3ef85e20",
-    "rationale": "Points were rechecked on the final checkpoint photograph. The monitor rim, scanner grille, rollers, drawer face and sliding door have distinct targets. The scanner entrance uses a clear patch of its housing and the boarding entrance uses the open doorway floor. The unloading function of the far conveyor is unconfirmed, so divestiture table remains in the index.",
-    "previousLabelCount": 140,
-    "retainedLabelCount": 74,
+    "rationale": "Points were rechecked on the final checkpoint photograph. The monitor rim, scanner grille, rollers, drawer face and sliding door have distinct targets. The scanner entrance uses a clear patch of its housing and the boarding entrance uses the open doorway floor. The unloading function of the far conveyor is unconfirmed, so divestiture table remains in the index. The earlier review retained 74 of 140 candidate points and removed 66. A later review identified the horizontal push bar on the gray exit door. Passenger phrases and terms added directly to the index have never had map points.",
+    "previousLabelCount": 141,
+    "retainedLabelCount": 75,
     "removedLabelCount": 66,
     "removedExamples": [
       "divestiture table",
@@ -876,8 +886,8 @@
       "id": "security-checkpoint-security-queue-rail",
       "word": "security queue rail",
       "translation": "安检排队栏杆",
-      "x": 277,
-      "y": 415,
+      "x": 252,
+      "y": 402,
       "priority": 1.002,
       "minLevel": 1,
       "sourceVisualRegion": "security-checkpoint-region-security-queue-rail"
@@ -1599,6 +1609,16 @@
       "minLevel": 4,
       "sourceVisualRegion": "security-checkpoint-region-blue",
       "lexemeId": "en-16477688c0e00699"
+    },
+    {
+      "id": "security-checkpoint-exit-door-push-bar",
+      "word": "exit door push bar",
+      "translation": "出口门推杆",
+      "x": 1090,
+      "y": 234,
+      "priority": 1.074,
+      "minLevel": 3,
+      "sourceVisualRegion": "security-checkpoint-region-exit-door-push-bar"
     }
   ],
   "relatedWords": [
@@ -1891,6 +1911,66 @@
       "id": "security-checkpoint-sterile-exit-threshold",
       "word": "sterile exit threshold",
       "translation": "洁净区出口门槛"
+    },
+    {
+      "id": "security-checkpoint-photo-identification",
+      "word": "photo identification",
+      "translation": "带照片的身份证件"
+    },
+    {
+      "id": "security-checkpoint-security-officer",
+      "word": "security officer",
+      "translation": "安检员"
+    },
+    {
+      "id": "security-checkpoint-resealable-plastic-bag",
+      "word": "resealable plastic bag",
+      "translation": "可重复封口的塑料袋"
+    },
+    {
+      "id": "security-checkpoint-empty-water-bottle",
+      "word": "empty water bottle",
+      "translation": "空水瓶"
+    },
+    {
+      "id": "security-checkpoint-prescription-medication",
+      "word": "prescription medication",
+      "translation": "处方药"
+    },
+    {
+      "id": "security-checkpoint-medical-implant",
+      "word": "medical implant",
+      "translation": "植入式医疗器械"
+    },
+    {
+      "id": "security-checkpoint-pat-down-screening",
+      "word": "pat-down screening",
+      "translation": "人工触身检查"
+    },
+    {
+      "id": "security-checkpoint-prohibited-items",
+      "word": "prohibited items",
+      "translation": "禁止携带的物品"
+    },
+    {
+      "id": "security-checkpoint-do-i-need-to-take-my-laptop-out",
+      "word": "Do I need to take my laptop out?",
+      "translation": "我需要把笔记本电脑拿出来吗？"
+    },
+    {
+      "id": "security-checkpoint-can-i-leave-my-shoes-on",
+      "word": "Can I leave my shoes on?",
+      "translation": "我可以不脱鞋吗？"
+    },
+    {
+      "id": "security-checkpoint-i-have-a-pacemaker",
+      "word": "I have a pacemaker.",
+      "translation": "我装有心脏起搏器。"
+    },
+    {
+      "id": "security-checkpoint-where-do-i-collect-my-belongings",
+      "word": "Where do I collect my belongings?",
+      "translation": "我在哪里取回随身物品？"
     }
   ],
   "portals": [

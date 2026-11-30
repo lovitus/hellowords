@@ -95,6 +95,14 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["It has a silver face and a dark leather strap.", "它是银色表盘，配深色皮表带。"],
       ["Stay beside this counter while I check for you.", "请在这个柜台旁等候，我帮您查看。"],
     ] },
+    { title: "借用和归还安检托盘", roles: ["旅客", "安检员"], lines: [
+      ["Could I have another tray? My coat won't fit in this one.", "能再给我一个托盘吗？这件外套放不进这个托盘。"],
+      ["Of course. There's a stack of empty trays on the cart.", "可以，推车上有一摞空托盘。"],
+      ["Is this blue one free?", "这个蓝色的有人用吗？"],
+      ["Yes, go ahead. The grey one still has someone's keys in it.", "蓝色的可以用。灰色那个里面还有别人的钥匙。"],
+      ["I've got all my things back. Where should I leave the trays?", "我的东西都拿齐了。托盘放哪儿？"],
+      ["You can stack them here. Thanks for asking.", "叠在这儿就行，谢谢。"],
+    ] },
   ],
   "aircraft-cabin": [
     { title: "找座位与放行李", roles: ["乘客", "乘务员"], lines: [
@@ -876,6 +884,14 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["We'll call each group when it's ready to board.", "轮到登机时，我们会叫到每个组别。"],
       ["Is there a lift to the boarding lane?", "去登机通道有电梯吗？"],
       ["Follow the signs to the accessible boarding lane.", "沿着标志走到无障碍登机通道。"],
+    ] },
+    { title: "登机牌扫不出来", roles: ["旅客", "登机口工作人员"], lines: [
+      ["My boarding pass won't scan. Could you help me?", "我的登机牌扫不出来，能帮我看一下吗？"],
+      ["Sure. Can you bring the barcode back up on your screen?", "可以。您能把手机上的条码再打开吗？"],
+      ["My phone just died. Could I get a paper boarding pass?", "我手机刚没电了。能给我打一张纸质登机牌吗？"],
+      ["I can print one for you. May I see your ID?", "可以给您打印。请出示一下身份证件。"],
+      ["Here it is. Am I still in seat 18A?", "给您。我的座位还是 18A 吗？"],
+      ["Yes. Here's your new pass. You'll see 18A under “Seat.”", "对。给您新的登机牌，座位栏里写着 18A。"],
     ] },
   ],
   "passenger-boarding-bridge": [

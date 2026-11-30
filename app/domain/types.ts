@@ -26,6 +26,8 @@ export interface Label extends SceneWord {
   readonly x: number;
   readonly y: number;
   readonly priority: number;
+  /** Put the translation below the word when a wide compact caption would cover a nearby object. */
+  readonly stackCompactTranslation?: boolean;
   /**
    * Authored level-of-detail band. Five bands let a scene progress from its
    * overview vocabulary to fine material/process words without a single large

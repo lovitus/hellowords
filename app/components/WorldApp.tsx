@@ -68,6 +68,63 @@ function isSpatialWord(word: SceneWord): word is Label {
   return "priority" in word;
 }
 
+const WORDS_PER_PAGE = 32;
+
+function SceneWordResults({ words, searching, onSelect }: {
+  words: readonly SceneWord[];
+  searching: boolean;
+  onSelect: (word: SceneWord, source: "pointer" | "keyboard") => void;
+}) {
+  const [page, setPage] = useState(0);
+  const results = useRef<HTMLDivElement>(null);
+  const changedPage = useRef(false);
+  const lastPage = Math.max(0, Math.ceil(words.length / WORDS_PER_PAGE) - 1);
+  const current = Math.min(page, lastPage);
+  const start = current * WORDS_PER_PAGE;
+  const end = Math.min(start + WORDS_PER_PAGE, words.length);
+
+  useLayoutEffect(() => {
+    if (!changedPage.current || !results.current) return;
+    changedPage.current = false;
+    results.current.scrollTop = 0;
+    results.current.querySelector("button")?.focus({ preventScroll: true });
+  }, [current]);
+
+  const turnPage = (next: number) => {
+    changedPage.current = true;
+    setPage(next);
+  };
+  return <>
+    <div className="scene-word-index__results" data-testid="scene-word-index-results" ref={results}>
+      {words.length ? words.slice(start, end).map(word => (
+        <button
+          key={word.id}
+          type="button"
+          className="scene-word-index__result"
+          data-testid="scene-word-index-result"
+          data-label-id={isSpatialWord(word) ? word.id : undefined}
+          data-word={word.word}
+          onClick={event => onSelect(word, event.detail === 0 ? "keyboard" : "pointer")}
+          aria-label={`${word.word}，${word.translation}${isSpatialWord(word) ? "" : "，图中未标注"}`}
+        >
+          <strong>{word.word}</strong>
+          <span>{word.translation}{isSpatialWord(word) ? "" : " · 图中未标注"}</span>
+        </button>
+      )) : <p className="scene-word-index__empty">没有匹配的场景词</p>}
+    </div>
+    <div className="scene-word-index__page">
+      <p className="scene-word-index__summary" data-testid="scene-word-index-summary" aria-live="polite">
+        {searching ? `${words.length} 个匹配` : `本场景 ${words.length} 个词`}
+        {lastPage > 0 && ` · ${start + 1}–${end}`}
+      </p>
+      {lastPage > 0 && <nav aria-label="场景词分页">
+        <button type="button" disabled={current === 0} onClick={() => turnPage(current - 1)}>上一页</button>
+        <button type="button" disabled={current === lastPage} onClick={() => turnPage(current + 1)}>下一页</button>
+      </nav>}
+    </div>
+  </>;
+}
+
 const ROOT_ATLAS_DISTRICT_META = [
   { id: "school", label: "Campus", translation: "校园", prefix: "school-" },
   { id: "science", label: "Science", translation: "科研", prefix: "science-" },
@@ -290,15 +347,14 @@ export function WorldApp() {
 
   const sceneWordCount = (scene?.labels.length ?? 0) + (scene?.relatedWords?.length ?? 0);
   const sceneWordIndexMatches = useMemo(() => {
-    if (!scene || !sceneWordIndexOpen) return { total: 0, words: [] };
+    if (!scene || !sceneWordIndexOpen) return [];
     const query = sceneWordIndexQuery.trim().toLocaleLowerCase("en-US");
     const matches = (word: SceneWord) => !query || word.word.toLocaleLowerCase("en-US").includes(query)
       || word.translation.toLocaleLowerCase("zh-CN").includes(query);
     const labels = scene.labels.filter(matches)
       .sort((first, second) => first.priority - second.priority || first.id.localeCompare(second.id));
     const related = scene.relatedWords?.filter(matches) ?? [];
-    const words: SceneWord[] = [...labels, ...related];
-    return { total: words.length, words: words.slice(0, 32) };
+    return [...labels, ...related];
   }, [scene, sceneWordIndexOpen, sceneWordIndexQuery]);
 
   useEffect(() => {
@@ -1210,32 +1266,9 @@ export function WorldApp() {
                 aria-label="搜索当前场景的英文单词或中文释义"
               />
             </label>
-            <p className="scene-word-index__summary" data-testid="scene-word-index-summary">
-              {sceneWordIndexQuery.trim()
-                ? `${sceneWordIndexMatches.total} 个匹配 · 显示前 ${sceneWordIndexMatches.words.length}`
-                : `本场景 ${sceneWordCount} 个词 · 搜索英文或中文`}
-            </p>
-            <div className="scene-word-index__results" data-testid="scene-word-index-results">
-              {sceneWordIndexMatches.words.length > 0 ? sceneWordIndexMatches.words.map((word) => (
-                <button
-                  key={word.id}
-                  type="button"
-                  className="scene-word-index__result"
-                  data-testid="scene-word-index-result"
-                  data-label-id={isSpatialWord(word) ? word.id : undefined}
-                  data-word={word.word}
-                  onClick={(event) => {
-                    openSceneWordFromIndex(word, event.detail === 0 ? "keyboard" : "pointer");
-                  }}
-                  aria-label={`${word.word}，${word.translation}${isSpatialWord(word) ? "" : "，图中未标注"}`}
-                >
-                  <strong>{word.word}</strong>
-                  <span>{word.translation}{isSpatialWord(word) ? "" : " · 图中未标注"}</span>
-                </button>
-              )) : (
-                <p className="scene-word-index__empty">没有匹配的场景词</p>
-              )}
-            </div>
+            <SceneWordResults key={`${scene.id}/${sceneWordIndexQuery}`}
+              words={sceneWordIndexMatches} searching={Boolean(sceneWordIndexQuery.trim())}
+              onSelect={openSceneWordFromIndex} />
           </aside>
         ) : null}
         {scene ? (

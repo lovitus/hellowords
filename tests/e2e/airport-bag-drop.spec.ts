@@ -306,6 +306,15 @@ test("airport security checkpoint reads the front stanchion pole, looks up its c
       await fit();
       await activate(viewer.getByRole("button", { name: entrance }));
       await expectScene(page, id);
+      if (id === "boarding-gate") {
+        await page.setViewportSize(isMobile ? { width: 390, height: 844 } : { width: 1600, height: 950 });
+        const meanings = page.getByTestId("meaning-toggle");
+        if (await meanings.getAttribute("aria-pressed") !== "true") await activate(meanings);
+        await fit();
+        const { read, readIndex } = photoReader(page, isMobile, testInfo);
+        await read("boarding-seatback-overview", { word: "seatback", meaning: "座椅靠背", x: 1308, y: 367 });
+        await readIndex("boarding-gate-checked-bag", "Where do I pick up my gate-checked bag?", "我在哪里领取在登机口托运的行李？");
+      }
       await activate(page.getByRole("button", { name: /返回上一层/ }));
       await readPole(`return-from-${id}`);
     });
@@ -404,9 +413,31 @@ test("the checkpoint and carry-on scanner read their photographed equipment and 
     await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
     await expect(surface).toHaveAttribute("data-scene-scale", "1.000");
     const { read } = photoReader(page, isMobile, testInfo);
+    const clock = await photoPoint(image, 1563, 201);
+    const viewport = viewer.getByTestId("world-viewport");
+    const cursor = () => viewport.evaluate(element => getComputedStyle(element).cursor);
+    await page.getByTestId("scene-word-index-toggle").focus();
+    await page.mouse.move(clock.x, clock.y);
+    const clockCursor = await cursor();
+    await page.keyboard.press("Enter");
+    const index = page.getByTestId("scene-word-index");
+    await expect(index).toBeVisible();
+    const indexCursor = await cursor();
+    await index.getByTestId("scene-word-index-close").click();
+    await expect(index).toBeHidden();
+    await page.mouse.move(clock.x, clock.y);
+    const afterCloseCursor = await cursor();
+    await save("checkpoint-hover", {
+      scene: await page.getByTestId("world-app").getAttribute("data-scene-id"),
+      photo: await image.getAttribute("src"), scale: Number(await surface.getAttribute("data-scene-scale")),
+      clockCursor, indexCursor, afterCloseCursor,
+    });
+    expect.soft([clockCursor, indexCursor, afterCloseCursor], "the clock signals reading only while the photo is interactive")
+      .toEqual(["pointer", "grab", "pointer"]);
     await read("checkpoint-wall-clock-overview", { word: "checkpoint wall clock", meaning: "安检区挂钟", x: 1563, y: 201 });
-    // Font metrics can shift the rail caption over the monitor. Click its
-    // actual painted top edge, as close to the photographed screen as possible.
+    await read("checkpoint-monitor-overview", { word: "computer monitor", meaning: "电脑显示器", x: 442, y: 341 });
+    await read("checkpoint-queue-rail-overview", { word: "security queue rail", meaning: "安检排队栏杆", x: 252, y: 402 });
+    // The top edge of the actual rail caption should still read the rail.
     const rail = await paintedPoint(viewer, "security queue rail");
     if (!rail) throw new Error("The checkpoint overview did not paint the security queue rail caption");
     const monitor = await photoPoint(image, 442, 341);

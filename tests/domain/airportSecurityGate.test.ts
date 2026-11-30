@@ -71,6 +71,7 @@ async function assertReviewedScene(scene: Scene, expected: {
   readonly sha256: string;
   readonly labelCount: number;
   readonly relatedCount: number;
+  readonly removedLabelCount: number;
   readonly reviewStatuses: readonly string[];
   readonly zoneIds: readonly string[];
   readonly zoneSizes: readonly number[];
@@ -104,8 +105,9 @@ async function assertReviewedScene(scene: Scene, expected: {
   assert.equal(scene.anchorAudit.reviewedAsset, expected.asset);
   assert.equal(scene.anchorAudit.reviewedAssetSha256, expected.sha256);
   assert.equal(scene.anchorAudit.retainedLabelCount, expected.labelCount);
-  assert.equal(scene.anchorAudit.previousLabelCount, vocabulary.length + 8);
-  assert.equal(scene.anchorAudit.removedLabelCount, expected.relatedCount + 8);
+  // Travel vocabulary added to the index has never had a photo anchor.
+  assert.equal(scene.anchorAudit.previousLabelCount, expected.labelCount + expected.removedLabelCount);
+  assert.equal(scene.anchorAudit.removedLabelCount, expected.removedLabelCount);
 
   const regions = new Map(scene.visualRegions.map((region) => [region.id, region]));
   for (const label of scene.labels) {
@@ -142,12 +144,13 @@ test("airport security separates photographed objects from searchable equipment 
     parentId: "airport",
     asset: "/scenes/airport-security-checkpoint-premium-v1.jpg",
     sha256: "8a12c6f335b1107d676112bf52033cc30d51aa352e9fbacf0bde609a3ef85e20",
-    labelCount: 74,
-    relatedCount: 58,
+    labelCount: 75,
+    relatedCount: 70,
+    removedLabelCount: 66,
     reviewStatuses: ["image-reviewed", "human-verified"],
     zoneIds: ["queue-divestiture", "document-check", "ct-screening", "secondary-inspection", "sterile-exit"],
-    zoneSizes: [17, 11, 13, 15, 18],
-    lodCounts: [10, 10, 16, 19, 19],
+    zoneSizes: [17, 11, 13, 15, 19],
+    lodCounts: [10, 10, 16, 20, 19],
     sourceAsset: "scripts/assets/airport-security-checkpoint-v1.png",
     sourceSha256: "adaa3e827861232004337543ba3880a8c93dbcf3d474842876bcaa4abdf7f022",
     sourceWidth: 1_672,
@@ -191,12 +194,13 @@ test("boarding gate separates photographed lounge and airside objects from index
     parentId: "security-checkpoint",
     asset: "/scenes/airport-boarding-gate-premium-v1.jpg",
     sha256: "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
-    labelCount: 79,
-    relatedCount: 41,
+    labelCount: 80,
+    relatedCount: 53,
+    removedLabelCount: 49,
     reviewStatuses: ["image-reviewed", "human-verified"],
     zoneIds: ["lounge", "boarding-podium", "podium-floor", "boarding-bridge", "aircraft-cabin", "airside-service"],
-    zoneSizes: [20, 14, 4, 16, 15, 10],
-    lodCounts: [10, 9, 22, 22, 16],
+    zoneSizes: [20, 14, 4, 16, 16, 10],
+    lodCounts: [10, 9, 22, 23, 16],
     sourceAsset: "scripts/assets/airport-boarding-gate-v1.png",
     sourceSha256: "18fc652ba8bc9a697d9afa6ca85b21f0728d0e20286484fa5902925d3f85ffc8",
     sourceWidth: 1_672,

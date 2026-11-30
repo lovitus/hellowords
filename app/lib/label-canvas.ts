@@ -29,6 +29,7 @@ export interface LabelPaintState {
   readonly labels: readonly PaintedLabel[];
   readonly width: number;
   readonly height: number;
+  readonly compact: boolean;
   readonly meaningVisible: boolean;
   readonly focusedId: string | null;
   readonly hoveredId: string | null;
@@ -88,14 +89,13 @@ function pillSpriteOrigin(center: number, size: number, dpr: number): number {
   return Math.round((center - size / 2 - SPRITE_PAD) * dpr) / dpr;
 }
 
-export function hitPaintedLabel(
+function paintedTargetAt(
   labels: readonly PaintedLabel[],
   x: number,
   y: number,
   pointerType = "mouse",
   preferredAnchorId?: string | null,
-  includePadding = true,
-): PaintedLabel | null {
+): { item: PaintedLabel; onInk: boolean } | null {
   let nearest: PaintedLabel | null = null;
   let nearestDistance = Infinity;
   let nearestAnchor: PaintedLabel | null = null;
@@ -117,7 +117,7 @@ export function hitPaintedLabel(
       const top = pillSpriteOrigin(item.centerY, item.height, dpr) + SPRITE_PAD;
       const capX = Math.max(0, left + radius - x, x - (left + item.width - radius));
       const capY = Math.max(0, top + radius - y, y - (top + item.height - radius));
-      if (capX * capX + capY * capY <= (radius + 0.5) ** 2) return item;
+      if (capX * capX + capY * capY <= (radius + 0.5) ** 2) return { item, onInk: true };
     }
     const anchorDx = x - item.anchorX;
     const anchorDy = y - item.anchorY;
@@ -141,8 +141,32 @@ export function hitPaintedLabel(
   }
   // A visible dot wins over invisible padding. A visible pill, painted above
   // the dots, already won inside the loop. Keep the existing pill touch area.
-  if (anchorDistanceSquared <= ANCHOR_OUTER_RADIUS * ANCHOR_OUTER_RADIUS) return nearestAnchor;
-  return includePadding ? nearest ?? nearestAnchor : null;
+  if (nearestAnchor && anchorDistanceSquared <= ANCHOR_OUTER_RADIUS * ANCHOR_OUTER_RADIUS) {
+    return { item: nearestAnchor, onInk: true };
+  }
+  const padded = nearest ?? nearestAnchor;
+  return padded ? { item: padded, onInk: false } : null;
+}
+
+export function hitPaintedLabel(
+  labels: readonly PaintedLabel[], x: number, y: number, pointerType = "mouse",
+  preferredAnchorId?: string | null, includePadding = true,
+): PaintedLabel | null {
+  const target = paintedTargetAt(labels, x, y, pointerType, preferredAnchorId);
+  return target && (target.onInk || includePadding) ? target.item : null;
+}
+
+export function sceneWordAtPoint(
+  scene: Scene, camera: SceneLabelCamera, state: LabelPaintState, x: number, y: number,
+  pointerType: string, preferredAnchorId: string | null,
+): Label | null {
+  if (scene.id === "world-map") {
+    return hitPaintedLabel(state.labels, x, y, pointerType, preferredAnchorId)?.label ?? null;
+  }
+  const target = paintedTargetAt(state.labels, x, y, pointerType, preferredAnchorId);
+  if (target?.onInk) return target.item.label;
+  // A unique photo anchor outranks the invisible hit padding of a nearby word.
+  return uniqueUnpaintedPhotoAnchor(scene, camera, state, x, y) ?? target?.item.label ?? null;
 }
 
 export function uniqueUnpaintedPhotoAnchor(
@@ -233,14 +257,14 @@ function createLabelTypography(font: string) {
   if (!meter) return null;
   meter.font = font;
   const widthOf = (text: string) => meter.measureText(text).width;
-  function plan(label: Label, bilingual: boolean) {
+  function plan(label: Label, bilingual: boolean, stacked: boolean) {
     const runs: LabelTextRun[] = [];
     const englishWidth = widthOf(label.word);
     const translation = bilingual ? label.translation : "";
     const inlineWidth = englishWidth + (translation ? TEXT_GAP + widthOf(translation) : 0);
     let width: number;
     let rows = 1;
-    if (inlineWidth <= MAX_LINE_WIDTH) {
+    if (!stacked && inlineWidth <= MAX_LINE_WIDTH) {
       const original = scenePlacementSize(label, bilingual, false);
       width = Math.max(original.width, Math.ceil(inlineWidth) + 12);
       runs.push({ text: label.word, x: TEXT_INSET, row: 0, translation: false });
@@ -252,23 +276,26 @@ function createLabelTypography(font: string) {
         runs.push({ text, x: TEXT_INSET, row, translation: row >= english.length });
       }
       rows = runs.length;
-      width = Math.ceil(Math.max(...runs.map(run => widthOf(run.text)))) + 14;
+      width = Math.ceil(Math.max(...runs.map(run => widthOf(run.text)))) + (stacked ? 2 * (TEXT_INSET + 1) : 14);
     }
     const extraHeight = (rows - 1) * LINE_HEIGHT;
     return {
       rows,
       runs,
       desktop: { width, height: SINGLE_LINE_DESKTOP_HEIGHT + extraHeight },
-      compact: { width, height: SINGLE_LINE_COMPACT_HEIGHT + extraHeight },
+      // Two lines already give the compact pill room to tap with its normal hit padding.
+      compact: { width, height: (stacked ? SINGLE_LINE_DESKTOP_HEIGHT : SINGLE_LINE_COMPACT_HEIGHT) + extraHeight },
     };
   }
   const englishPlans = new WeakMap<Label, ReturnType<typeof plan>>();
   const bilingualPlans = new WeakMap<Label, ReturnType<typeof plan>>();
-  function textLayout(label: Label, bilingual: boolean) {
-    const cache = bilingual ? bilingualPlans : englishPlans;
+  const stackedPlans = new WeakMap<Label, ReturnType<typeof plan>>();
+  function textLayout(label: Label, bilingual: boolean, compact: boolean) {
+    const stacked = Boolean(compact && bilingual && label.translation && label.stackCompactTranslation);
+    const cache = stacked ? stackedPlans : bilingual ? bilingualPlans : englishPlans;
     let layout = cache.get(label);
     if (!layout) {
-      layout = plan(label, bilingual);
+      layout = plan(label, bilingual, stacked);
       cache.set(label, layout);
     }
     return layout;
@@ -276,7 +303,7 @@ function createLabelTypography(font: string) {
   return {
     textLayout,
     size(label: Label, bilingual: boolean, compact: boolean) {
-      const layout = textLayout(label, bilingual);
+      const layout = textLayout(label, bilingual, compact);
       return compact ? layout.compact : layout.desktop;
     },
   };
@@ -324,6 +351,7 @@ function createPillCanvas(width: number, height: number): HTMLCanvasElement {
 function pillSprite(
   item: PaintedLabel,
   meaningVisible: boolean,
+  compact: boolean,
   active: boolean,
   palette: Palette,
   font: string,
@@ -361,7 +389,7 @@ function pillSprite(
       const surface = canvas.transferControlToOffscreen();
       const context = surface.getContext("2d");
       if (context) {
-        drawPill(context, item, meaningVisible, active, palette, font, dpr);
+        drawPill(context, item, meaningVisible, compact, active, palette, font, dpr);
         const sprite = surface.transferToImageBitmap();
         spriteCache.set(key, sprite);
         return sprite;
@@ -376,13 +404,13 @@ function pillSprite(
   }
   const context = canvas.getContext("2d");
   if (!context) return canvas;
-  drawPill(context, item, meaningVisible, active, palette, font, dpr);
+  drawPill(context, item, meaningVisible, compact, active, palette, font, dpr);
   spriteCache.set(key, canvas);
   return canvas;
 }
 
 function drawPill(
-  context: PillContext, item: PaintedLabel, meaningVisible: boolean, active: boolean,
+  context: PillContext, item: PaintedLabel, meaningVisible: boolean, compact: boolean, active: boolean,
   palette: Palette, font: string, dpr: number,
 ): void {
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -409,7 +437,7 @@ function drawPill(
     context.stroke();
   }
   context.globalAlpha = 1;
-  const layout = typographyFor(font)?.textLayout(item.label, meaningVisible);
+  const layout = typographyFor(font)?.textLayout(item.label, meaningVisible, compact);
   if (!layout) return;
   const firstY = (item.height - (layout.rows - 1) * LINE_HEIGHT) / 2 + 0.5;
   context.lineWidth = 2;
@@ -520,7 +548,7 @@ export function paintLabelCanvas(
     if (item.opacity <= 0.025) continue;
     const palette = paletteFor(styles.get(item.id));
     const active = item.id === state.focusedId || item.id === state.hoveredId;
-    const sprite = pillSprite(item, state.meaningVisible, active, palette, font, dpr);
+    const sprite = pillSprite(item, state.meaningVisible, state.compact, active, palette, font, dpr);
     // Snap to device pixels so the pre-rasterized text stays crisp.
     const drawX = pillSpriteOrigin(item.centerX, item.width, dpr);
     const drawY = pillSpriteOrigin(item.centerY, item.height, dpr);

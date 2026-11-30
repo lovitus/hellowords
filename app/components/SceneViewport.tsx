@@ -57,10 +57,9 @@ import { SceneWordButtons } from "./SceneWordButtons";
 import { decodedSceneAssetCache } from "../lib/decoded-scene-asset-cache";
 import {
   canvasLabelSizer,
-  hitPaintedLabel,
   paintLabelCanvas,
   releaseLabelCanvas,
-  uniqueUnpaintedPhotoAnchor,
+  sceneWordAtPoint,
   type LabelPaintState,
   type PaintedLabel,
 } from "../lib/label-canvas";
@@ -1749,6 +1748,7 @@ export function SceneViewport({
       labels: paintedLabels,
       width: viewportWidth,
       height: viewportHeight,
+      compact: labelViewport.compact,
       meaningVisible: meaningVisibleRef.current,
       focusedId: focusedLabelId,
       hoveredId: hoveredLabelIdRef.current,
@@ -3028,6 +3028,8 @@ export function SceneViewport({
       // Hide the old frame synchronously with the panel render. The queued
       // camera pass will restore the labels after the index closes, but no
       // stale pill can flash beneath the panel during that first paint.
+      hoveredLabelIdRef.current = null;
+      if (viewportRef.current) viewportRef.current.style.removeProperty("cursor");
       for (const element of labelElementsRef.current.values()) {
         syncWordMirror(element, false, false, false);
       }
@@ -3298,16 +3300,19 @@ export function SceneViewport({
 
   const updateCanvasLabelHover = (event: React.PointerEvent<HTMLDivElement>) => {
     const state = labelPaintStateRef.current;
-    if (!state) return;
+    if (!state || state.scene !== scene || wordIndexOpen || !viewerInteractive || interactionLocked
+      || committingRef.current || continuitySettlingRef.current) return;
     const bounds = event.currentTarget.getBoundingClientRect();
-    const hit = hitPaintedLabel(state.labels, event.clientX - bounds.left, event.clientY - bounds.top, "mouse", state.placementLabelId);
-    const nextId = hit?.id ?? null;
+    const hit = sceneWordAtPoint(scene, state.camera, state, event.clientX - bounds.left,
+      event.clientY - bounds.top, "mouse", state.placementLabelId);
+    setStylePropertyIfChanged(event.currentTarget.style, "cursor", hit ? "pointer" : "");
+    // An object without a caption needs the pointer cue, but has no pill to repaint.
+    const nextId = hit && state.labels.some(item => item.id === hit.id) ? hit.id : null;
     if (nextId === hoveredLabelIdRef.current) return;
     hoveredLabelIdRef.current = nextId;
     const next = { ...state, hoveredId: nextId };
     labelPaintStateRef.current = next;
     paintLabelCanvas(labelCanvasRef.current, next, labelSemanticStyles);
-    event.currentTarget.style.cursor = hit ? "pointer" : "";
   };
 
   // Canvas words are hit-tested by pointer on release. Keyboard users reach the
@@ -3317,13 +3322,7 @@ export function SceneViewport({
     if (!state || state.scene !== scene || wordIndexOpen) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
-    const painted = (includePadding: boolean) =>
-      hitPaintedLabel(state.labels, x, y, event.pointerType, state.placementLabelId, includePadding)?.label;
-    // A photograph can have more objects than there is room for captions.
-    // Only a tap on one unambiguous anchor can precede a neighbour's padding.
-    const label = painted(false)
-      ?? (scene.id !== "world-map" ? uniqueUnpaintedPhotoAnchor(scene, state.camera, state, x, y) : null)
-      ?? painted(true);
+    const label = sceneWordAtPoint(scene, state.camera, state, x, y, event.pointerType, state.placementLabelId);
     if (!label) return;
     if (atlasOverviewMode) cancelAtlasHover();
     else {

@@ -1842,6 +1842,7 @@ a:focus-visible {
   top: 16px;
   right: 22px;
   display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   width: min(342px, calc(100vw - 44px));
   max-height: min(520px, calc(100dvh - 118px));
   gap: 9px;
@@ -1933,6 +1934,34 @@ a:focus-visible {
   color: rgba(97, 116, 111, 0.72);
 }
 
+.scene-word-index__page,
+.scene-word-index__page nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scene-word-index__page {
+  justify-content: space-between;
+}
+
+.scene-word-index__page button {
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid rgba(49, 92, 86, 0.2);
+  border-radius: 7px;
+  background: rgba(255, 255, 251, 0.76);
+  color: var(--sage-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.scene-word-index__page button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .scene-word-index__summary {
   margin: 0;
   color: var(--ink-soft);
@@ -1970,19 +1999,15 @@ a:focus-visible {
 }
 
 .scene-word-index__result strong {
-  overflow: hidden;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .scene-word-index__result span {
-  overflow: hidden;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .scene-word-index__empty {

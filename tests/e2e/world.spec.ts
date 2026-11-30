@@ -1368,7 +1368,22 @@ test("the current-scene word index finds and focuses a real label without a scen
   const index = page.getByTestId("scene-word-index");
   await expect(index).toBeVisible();
   await expect(index.getByTestId("scene-word-index-summary")).toContainText("1289");
-  await expect(index.getByTestId("scene-word-index-result")).toHaveCount(32);
+  const rows = index.getByTestId("scene-word-index-result");
+  await expect(rows).toHaveCount(32);
+  const next = index.getByRole("button", { name: "下一页", exact: true });
+  await expect(next, "the scene index can browse past its first 32 words").toBeVisible();
+  const firstWord = await rows.first().getAttribute("data-word");
+  const camera = page.locator(".scene-surface");
+  const transform = await camera.evaluate(element => getComputedStyle(element).transform);
+  await next.click();
+  await expect(index.getByTestId("scene-word-index-summary")).toContainText("33–64");
+  await expect(rows).toHaveCount(32);
+  await expect(rows.first()).toBeFocused();
+  expect(await rows.first().getAttribute("data-word")).not.toBe(firstWord);
+  expect(await camera.evaluate(element => getComputedStyle(element).transform)).toBe(transform);
+  await index.getByRole("button", { name: "上一页", exact: true }).click();
+  expect(await rows.first().getAttribute("data-word")).toBe(firstWord);
+  await next.click();
   await expect(index.getByRole("searchbox")).toBeVisible();
   expect(await page.evaluate(() => {
     const panel = document.querySelector("[data-testid='scene-word-index']")?.getBoundingClientRect();
@@ -1383,6 +1398,7 @@ test("the current-scene word index finds and focuses a real label without a scen
 
   const input = index.getByRole("searchbox");
   await input.fill("tractor");
+  await expect(next).toHaveCount(0);
   await expect.poll(() => index.getByTestId("scene-word-index-result").count()).toBeGreaterThan(0);
   const result = index.getByTestId("scene-word-index-result").filter({ hasText: "farm tractor" });
   await expect(result).toHaveCount(1);
