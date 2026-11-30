@@ -166,6 +166,8 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   // arrival, guest-room, bathroom and housekeeping parts independently visible.
   "hotel-exterior": 64,
   "hotel-lobby-rooms": 90,
+  "hotel-guest-room": 40,
+  "hotel-guest-bathroom": 45,
   // The connected supermarket backroom keeps receiving, material-handling,
   // pallet-rack, refrigeration, packing and sanitation hardware visible.
   "supermarket-backroom": 120,

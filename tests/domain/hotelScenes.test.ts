@@ -48,7 +48,8 @@ test("hotel exterior and lobby/rooms scenes keep reviewed, non-duplicated vocabu
       labels: Array<{ word: string; minLevel: number; sourceVisualRegion: string }>;
       visualRegions: Array<{ id: string }>;
       detailZones: Array<{ id: string; labelIds: string[] }>;
-      portals: unknown[];
+      portals: Array<{ childSceneId: string; sourceVisualRegion: string }>;
+      relatedWords: Array<{ id: string; word: string }>;
       anchorAudit: { status: string; policy: string; reviewedAssetSha256: string; retainedLabelCount: number };
     }>("hotel-lobby-rooms.json"),
   ]);
@@ -60,20 +61,25 @@ test("hotel exterior and lobby/rooms scenes keep reviewed, non-duplicated vocabu
   assert.equal(exterior.portals.length, 1);
   assert.equal(rooms.id, "hotel-lobby-rooms");
   assert.equal(rooms.parentId, "hotel-exterior");
-  assert.equal(rooms.labels.length, 107);
-  assert.equal(rooms.detailZones.length, 5);
-  assert.equal(rooms.visualRegions.length, 107);
-  assert.deepEqual(rooms.portals, []);
+  assert.equal(rooms.labels.length, 105);
+  assert.equal(rooms.detailZones.length, 7);
+  assert.equal(rooms.visualRegions.length, rooms.labels.length + 1);
+  assert.deepEqual(rooms.portals.map(portal => portal.childSceneId), ["hotel-guest-room"]);
+  const overviewWords = new Set(rooms.labels.map(label => label.word));
+  for (const word of rooms.relatedWords) {
+    assert.equal(overviewWords.has(word.word), false, `Index term drawn on the overview: ${word.word}`);
+  }
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => exterior.labels.filter((label) => label.minLevel === level).length),
     [12, 12, 16, 12, 17],
   );
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => rooms.labels.filter((label) => label.minLevel === level).length),
-    [10, 10, 28, 29, 30],
+    [14, 14, 26, 25, 26],
   );
+  assert.equal(exterior.anchorAudit.status, "human-verified");
+  assert.equal(rooms.anchorAudit.status, "image-reviewed");
   for (const scene of [exterior, rooms]) {
-    assert.equal(scene.anchorAudit.status, "human-verified");
     assert.equal(scene.anchorAudit.policy, "visible-object-or-part-only");
     assert.equal(scene.anchorAudit.retainedLabelCount, scene.labels.length);
     const regionIds = new Set(scene.visualRegions.map((region) => region.id));

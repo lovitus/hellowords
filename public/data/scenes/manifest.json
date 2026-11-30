@@ -543,6 +543,16 @@
       "parentId": "hotel-exterior"
     },
     {
+      "id": "hotel-guest-room",
+      "title": "Hotel guest room",
+      "parentId": "hotel-lobby-rooms"
+    },
+    {
+      "id": "hotel-guest-bathroom",
+      "title": "Hotel guest bathroom",
+      "parentId": "hotel-guest-room"
+    },
+    {
       "id": "library-reading-room",
       "title": "School library",
       "parentId": "school-campus"

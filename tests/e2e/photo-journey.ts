@@ -22,12 +22,11 @@ function contains(outline: Outline, x: number, y: number) {
 
 type Route = readonly (readonly [id: string, title: string])[];
 
-async function openFromHome(page: Page, isMobile: boolean, stepsAfterUrbanServices: Route) {
+export async function openFromHome(page: Page, isMobile: boolean, route: Route) {
   const app = page.getByTestId("world-app");
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(app).toHaveAttribute("data-scene-id", "world-map");
-  const common: Route = [["city-street", "City street"], ["transit-hub", "Transit hub"], ["urban-services", "Urban services"]];
-  for (const [id, title] of [...common, ...stepsAfterUrbanServices]) {
+  for (const [id, title] of route) {
     const entrance = page.getByTestId("scene-minimap").getByRole("button", { name: `进入 ${title}`, exact: true });
     await entrance.scrollIntoViewIfNeeded();
     if (isMobile) await entrance.tap();
@@ -199,7 +198,8 @@ export function magnify(page: Page, isMobile: boolean, point: Point & { visible:
 
 export async function openPhotographedRoute(page: Page, isMobile: boolean, route: Route, asset: string, expectedHash: string) {
   const response = page.waitForResponse((r) => r.ok() && new URL(r.url()).pathname === asset);
-  await openFromHome(page, isMobile, route);
+  const servicesRoute: Route = [["city-street", "City street"], ["transit-hub", "Transit hub"], ["urban-services", "Urban services"]];
+  await openFromHome(page, isMobile, [...servicesRoute, ...route]);
   const sha256 = createHash("sha256").update(await (await response).body()).digest("hex");
   expect(sha256).toBe(expectedHash);
   const image = page.locator(".viewer-shell:not([data-phase]) img.scene-art");

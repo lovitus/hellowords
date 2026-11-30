@@ -1,0 +1,1487 @@
+{
+  "id": "hotel-guest-room",
+  "title": "Hotel guest room",
+  "translation": "酒店客房",
+  "subtitle": "Bed, bedside telephone, writing area, tea service and folding luggage rack",
+  "asset": "/scenes/hotel-guest-room-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "hotel-lobby-rooms",
+  "portraitOverviewLabelIds": [
+    "hotel-guest-room-bed-runner"
+  ],
+  "visualRegions": [
+    {
+      "id": "hotel-guest-room-region-bed-runner",
+      "description": "Broad woven blue-gray band hanging across the foot of the bed.",
+      "kind": "object",
+      "x": 629,
+      "y": 648,
+      "width": 96,
+      "height": 61
+    },
+    {
+      "id": "hotel-guest-room-region-bed",
+      "description": "Wide horizontal sleeping surface between the white pillows and the blue-gray runner.",
+      "kind": "object",
+      "x": 380,
+      "y": 531,
+      "width": 117,
+      "height": 54
+    },
+    {
+      "id": "hotel-guest-room-region-pillow",
+      "description": "Large white pillow against the near side of the dark upholstered headboard.",
+      "kind": "object",
+      "x": 267,
+      "y": 420,
+      "width": 75,
+      "height": 47
+    },
+    {
+      "id": "hotel-guest-room-region-upholstered-headboard",
+      "description": "Tall navy padded panel immediately behind the pillows.",
+      "kind": "object",
+      "x": 309,
+      "y": 280,
+      "width": 22,
+      "height": 52
+    },
+    {
+      "id": "hotel-guest-room-region-bed-base",
+      "description": "Dark upholstered support visible underneath the hanging white bedding.",
+      "kind": "part",
+      "x": 346,
+      "y": 763,
+      "width": 75,
+      "height": 30
+    },
+    {
+      "id": "hotel-guest-room-region-pillowcase-border",
+      "description": "Flat strip of white fabric outside the raised pillow body along its left edge.",
+      "kind": "part",
+      "x": 219,
+      "y": 435,
+      "width": 6,
+      "height": 15
+    },
+    {
+      "id": "hotel-guest-room-region-headboard-seam",
+      "description": "Recessed vertical seam between two narrow upholstered panels of the headboard.",
+      "kind": "part",
+      "x": 286,
+      "y": 304,
+      "width": 4,
+      "height": 25
+    },
+    {
+      "id": "hotel-guest-room-region-runner-hem",
+      "description": "Finished lower edge of the blue-gray runner just above the dark bed base.",
+      "kind": "part",
+      "x": 683,
+      "y": 830,
+      "width": 10,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-room-region-cityscape",
+      "description": "Blue and gray skyline pictured inside the wall artwork.",
+      "kind": "object",
+      "x": 263,
+      "y": 88,
+      "width": 118,
+      "height": 71
+    },
+    {
+      "id": "hotel-guest-room-region-picture-frame",
+      "description": "Narrow dark lower edge of the picture frame above the headboard.",
+      "kind": "part",
+      "x": 305,
+      "y": 231,
+      "width": 33,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-room-region-picture-mat",
+      "description": "Broad pale inner border between the skyline image and the outer frame.",
+      "kind": "part",
+      "x": 296,
+      "y": 208,
+      "width": 27,
+      "height": 6
+    },
+    {
+      "id": "hotel-guest-room-region-accent-wall",
+      "description": "Blue textured wall behind the artwork and headboard.",
+      "kind": "object",
+      "x": 514,
+      "y": 134,
+      "width": 70,
+      "height": 56
+    },
+    {
+      "id": "hotel-guest-room-region-nightstand",
+      "description": "Wooden top of the cabinet directly beneath the lamp and telephone.",
+      "kind": "object",
+      "x": 28,
+      "y": 623,
+      "width": 41,
+      "height": 17
+    },
+    {
+      "id": "hotel-guest-room-region-bedside-lamp",
+      "description": "Metal lamp fitting above the long stem on the near bedside table.",
+      "kind": "object",
+      "x": 34,
+      "y": 473,
+      "width": 15,
+      "height": 16
+    },
+    {
+      "id": "hotel-guest-room-region-lampshade",
+      "description": "Wide cream shade of the lamp at the left edge of the photograph.",
+      "kind": "part",
+      "x": 24,
+      "y": 388,
+      "width": 58,
+      "height": 44
+    },
+    {
+      "id": "hotel-guest-room-region-lamp-base",
+      "description": "Round metal foot resting on the wooden nightstand.",
+      "kind": "part",
+      "x": 17,
+      "y": 584,
+      "width": 43,
+      "height": 11
+    },
+    {
+      "id": "hotel-guest-room-region-lamp-stem",
+      "description": "Thin straight metal stem below the decorative lamp fitting.",
+      "kind": "part",
+      "x": 39,
+      "y": 506,
+      "width": 5,
+      "height": 32
+    },
+    {
+      "id": "hotel-guest-room-region-nightstand-drawer",
+      "description": "Wooden drawer front between the nightstand top and the open compartment.",
+      "kind": "part",
+      "x": 91,
+      "y": 690,
+      "width": 48,
+      "height": 24
+    },
+    {
+      "id": "hotel-guest-room-region-drawer-handle",
+      "description": "Silver horizontal pull on the nightstand drawer.",
+      "kind": "part",
+      "x": 150,
+      "y": 673,
+      "width": 11,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-room-region-open-shelf",
+      "description": "Low wooden shelf inside the open compartment of the nightstand.",
+      "kind": "part",
+      "x": 93,
+      "y": 836,
+      "width": 46,
+      "height": 12
+    },
+    {
+      "id": "hotel-guest-room-region-corded-telephone",
+      "description": "Near right corner of the telephone base beside the handset and number keys.",
+      "kind": "object",
+      "x": 169,
+      "y": 580,
+      "width": 10,
+      "height": 4
+    },
+    {
+      "id": "hotel-guest-room-region-handset",
+      "description": "Curved black handset resting on the left of the telephone base.",
+      "kind": "part",
+      "x": 113,
+      "y": 560,
+      "width": 14,
+      "height": 8
+    },
+    {
+      "id": "hotel-guest-room-region-telephone-keypad",
+      "description": "Group of small buttons at the right of the telephone base.",
+      "kind": "part",
+      "x": 152,
+      "y": 561,
+      "width": 13,
+      "height": 9
+    },
+    {
+      "id": "hotel-guest-room-region-coiled-cord",
+      "description": "Loop of black coiled cable in front of the telephone.",
+      "kind": "part",
+      "x": 115,
+      "y": 609,
+      "width": 13,
+      "height": 4
+    },
+    {
+      "id": "hotel-guest-room-region-phone-display",
+      "description": "Small light rectangular screen above the telephone keypad.",
+      "kind": "part",
+      "x": 131,
+      "y": 543,
+      "width": 11,
+      "height": 4
+    },
+    {
+      "id": "hotel-guest-room-region-desk",
+      "description": "Wooden side panel of the writing desk below the tray with the kettle.",
+      "kind": "object",
+      "x": 664,
+      "y": 390,
+      "width": 45,
+      "height": 29
+    },
+    {
+      "id": "hotel-guest-room-region-chair",
+      "description": "Upholstered back of the blue chair tucked in front of the desk.",
+      "kind": "object",
+      "x": 824,
+      "y": 364,
+      "width": 19,
+      "height": 32
+    },
+    {
+      "id": "hotel-guest-room-region-desk-drawer",
+      "description": "Wooden drawer front directly above the blue chair seat.",
+      "kind": "part",
+      "x": 754,
+      "y": 387,
+      "width": 20,
+      "height": 7
+    },
+    {
+      "id": "hotel-guest-room-region-chair-cushion",
+      "description": "Blue padded seat under the taller backrest of the desk chair.",
+      "kind": "part",
+      "x": 765,
+      "y": 423,
+      "width": 24,
+      "height": 8
+    },
+    {
+      "id": "hotel-guest-room-region-chair-leg",
+      "description": "Rear wooden leg visible below the right edge of the desk chair.",
+      "kind": "part",
+      "x": 833,
+      "y": 443,
+      "width": 4,
+      "height": 12
+    },
+    {
+      "id": "hotel-guest-room-region-electric-kettle",
+      "description": "Bright stainless kettle body behind the cup on the refreshment tray.",
+      "kind": "object",
+      "x": 705,
+      "y": 321,
+      "width": 8,
+      "height": 13
+    },
+    {
+      "id": "hotel-guest-room-region-cup",
+      "description": "White cup in front of the left side of the kettle.",
+      "kind": "object",
+      "x": 669,
+      "y": 338,
+      "width": 12,
+      "height": 10
+    },
+    {
+      "id": "hotel-guest-room-region-hospitality-tray",
+      "description": "Dark tray carrying the white cups and metal kettle on the desk.",
+      "kind": "object",
+      "x": 671,
+      "y": 357,
+      "width": 30,
+      "height": 4
+    },
+    {
+      "id": "hotel-guest-room-region-kettle-handle",
+      "description": "Dark curved grip to the right of the silver kettle body.",
+      "kind": "part",
+      "x": 726,
+      "y": 330,
+      "width": 4,
+      "height": 7
+    },
+    {
+      "id": "hotel-guest-room-region-saucer",
+      "description": "The light-colored rim protruding to the right of the white cup.",
+      "kind": "object",
+      "x": 680,
+      "y": 352,
+      "width": 7,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-room-region-kettle-spout",
+      "description": "Small projecting silver spout at the upper left of the kettle.",
+      "kind": "part",
+      "x": 692,
+      "y": 321,
+      "width": 4,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-room-region-cup-handle",
+      "description": "Curved white handle projecting to the left of the cup.",
+      "kind": "part",
+      "x": 659,
+      "y": 341,
+      "width": 3,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-room-region-window",
+      "description": "Daylit central window opening behind the thin white curtain.",
+      "kind": "object",
+      "x": 835,
+      "y": 116,
+      "width": 31,
+      "height": 44
+    },
+    {
+      "id": "hotel-guest-room-region-sheer-curtain",
+      "description": "Translucent white inner curtain covering the window.",
+      "kind": "object",
+      "x": 766,
+      "y": 209,
+      "width": 24,
+      "height": 23
+    },
+    {
+      "id": "hotel-guest-room-region-drapes",
+      "description": "Heavy blue curtain gathered at the left side of the window.",
+      "kind": "object",
+      "x": 652,
+      "y": 197,
+      "width": 23,
+      "height": 42
+    },
+    {
+      "id": "hotel-guest-room-region-curtain-pleat",
+      "description": "One vertical fabric fold in the heavy blue right-hand curtain.",
+      "kind": "part",
+      "x": 944,
+      "y": 179,
+      "width": 5,
+      "height": 24
+    },
+    {
+      "id": "hotel-guest-room-region-window-crossbar",
+      "description": "Horizontal window bar visible through the sheer white fabric.",
+      "kind": "part",
+      "x": 831,
+      "y": 244,
+      "width": 17,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-room-region-suitcase",
+      "description": "Body of the closed dark case lying flat on the folding rack.",
+      "kind": "object",
+      "x": 1042,
+      "y": 380,
+      "width": 64,
+      "height": 12
+    },
+    {
+      "id": "hotel-guest-room-region-luggage-rack",
+      "description": "Wooden top rail of the folding stand supporting the closed suitcase.",
+      "kind": "object",
+      "x": 1107,
+      "y": 432,
+      "width": 14,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-room-region-carrying-handle",
+      "description": "Short black suitcase handle centered on the side facing the camera.",
+      "kind": "part",
+      "x": 1061,
+      "y": 413,
+      "width": 24,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-room-region-rack-webbing",
+      "description": "Black webbing crossing the near wooden rail and supporting the suitcase.",
+      "kind": "part",
+      "x": 1092,
+      "y": 433,
+      "width": 8,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-room-region-crossed-legs",
+      "description": "Front wooden support angling downward from the folding rack's central joint.",
+      "kind": "part",
+      "x": 1051,
+      "y": 525,
+      "width": 6,
+      "height": 7
+    },
+    {
+      "id": "hotel-guest-room-region-suitcase-wheel",
+      "description": "Small black wheel protruding from the lower left corner of the suitcase.",
+      "kind": "part",
+      "x": 1012,
+      "y": 416,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "hotel-guest-room-region-zipper-pull",
+      "description": "The horizontal dark zipper track between the two suitcase shells.",
+      "kind": "part",
+      "x": 1050,
+      "y": 401,
+      "width": 19,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-room-region-pivot-bolt",
+      "description": "Small round pivot fastening where the nearest pair of wooden rack legs crosses.",
+      "kind": "part",
+      "x": 1071,
+      "y": 505,
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-room-portal-open-bathroom",
+      "description": "Clear cream-tiled floor through the open bathroom doorway, left of the glass shower partition and below the wall-hung vanity.",
+      "kind": "object",
+      "x": 1242,
+      "y": 474,
+      "width": 150,
+      "height": 68
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "hotel-guest-room-zone-bed",
+      "title": "Bed and bedding",
+      "translation": "床与床品",
+      "description": "Follow the white pillows and the navy headboard down to the separate blue-gray runner across the foot.",
+      "x": 52,
+      "y": 249,
+      "width": 927,
+      "height": 651,
+      "targetScale": 2.35,
+      "labelIds": [
+        "hotel-guest-room-bed-runner",
+        "hotel-guest-room-bed",
+        "hotel-guest-room-pillow",
+        "hotel-guest-room-upholstered-headboard",
+        "hotel-guest-room-bed-base",
+        "hotel-guest-room-pillowcase-border",
+        "hotel-guest-room-headboard-seam",
+        "hotel-guest-room-runner-hem"
+      ]
+    },
+    {
+      "id": "hotel-guest-room-zone-wall-picture",
+      "title": "Picture above the bed",
+      "translation": "床头装饰画",
+      "description": "Inspect the skyline in the picture, its wide light mat, the dark frame and the blue accent wall.",
+      "x": 120,
+      "y": 0,
+      "width": 495,
+      "height": 249,
+      "targetScale": 2.55,
+      "labelIds": [
+        "hotel-guest-room-cityscape",
+        "hotel-guest-room-picture-frame",
+        "hotel-guest-room-picture-mat",
+        "hotel-guest-room-accent-wall"
+      ]
+    },
+    {
+      "id": "hotel-guest-room-zone-nightstand",
+      "title": "Bedside furniture",
+      "translation": "床头家具",
+      "description": "Identify the wooden bedside cabinet, its drawer and shelf, and the lamp standing beside the hotel telephone.",
+      "x": 0,
+      "y": 349,
+      "width": 239,
+      "height": 551,
+      "targetScale": 2.55,
+      "labelIds": [
+        "hotel-guest-room-nightstand",
+        "hotel-guest-room-bedside-lamp",
+        "hotel-guest-room-lampshade",
+        "hotel-guest-room-lamp-base",
+        "hotel-guest-room-lamp-stem",
+        "hotel-guest-room-nightstand-drawer",
+        "hotel-guest-room-drawer-handle",
+        "hotel-guest-room-open-shelf"
+      ]
+    },
+    {
+      "id": "hotel-guest-room-zone-telephone",
+      "title": "Bedside telephone",
+      "translation": "床头电话",
+      "description": "Look at the handset, its coiled cord, the display and the block of number keys on the near nightstand.",
+      "x": 71,
+      "y": 529,
+      "width": 132,
+      "height": 94,
+      "targetScale": 3.2,
+      "labelIds": [
+        "hotel-guest-room-corded-telephone",
+        "hotel-guest-room-handset",
+        "hotel-guest-room-telephone-keypad",
+        "hotel-guest-room-coiled-cord",
+        "hotel-guest-room-phone-display"
+      ]
+    },
+    {
+      "id": "hotel-guest-room-zone-desk",
+      "title": "Desk and chair",
+      "translation": "书桌与座椅",
+      "description": "Find the desk, its drawer and the upholstered chair that sits between the desk and the right-hand curtain.",
+      "x": 615,
+      "y": 337,
+      "width": 247,
+      "height": 132,
+      "targetScale": 2.85,
+      "labelIds": [
+        "hotel-guest-room-desk",
+        "hotel-guest-room-chair",
+        "hotel-guest-room-desk-drawer",
+        "hotel-guest-room-chair-cushion",
+        "hotel-guest-room-chair-leg"
+      ]
+    },
+    {
+      "id": "hotel-guest-room-zone-tea-service",
+      "title": "Tea service",
+      "translation": "茶水用具",
+      "description": "Explore the kettle, cup and saucer on the dark refreshment tray by the window.",
+      "x": 642,
+      "y": 309,
+      "width": 103,
+      "height": 60,
+      "targetScale": 3.15,
+      "labelIds": [
+        "hotel-guest-room-electric-kettle",
+        "hotel-guest-room-cup",
+        "hotel-guest-room-hospitality-tray",
+        "hotel-guest-room-kettle-handle",
+        "hotel-guest-room-saucer",
+        "hotel-guest-room-kettle-spout",
+        "hotel-guest-room-cup-handle"
+      ]
+    },
+    {
+      "id": "hotel-guest-room-zone-window",
+      "title": "Window and curtains",
+      "translation": "窗户与窗帘",
+      "description": "Compare the sheer inner curtain with the heavier blue drapes gathered on either side of the window.",
+      "x": 627,
+      "y": 46,
+      "width": 371,
+      "height": 447,
+      "targetScale": 2.6,
+      "labelIds": [
+        "hotel-guest-room-window",
+        "hotel-guest-room-sheer-curtain",
+        "hotel-guest-room-drapes",
+        "hotel-guest-room-curtain-pleat",
+        "hotel-guest-room-window-crossbar"
+      ]
+    },
+    {
+      "id": "hotel-guest-room-zone-luggage",
+      "title": "Suitcase and rack",
+      "translation": "行李箱与行李架",
+      "description": "Inspect the closed suitcase, then trace the webbing, crossed wooden legs and central hinge of its folding rack.",
+      "x": 972,
+      "y": 364,
+      "width": 223,
+      "height": 243,
+      "targetScale": 2.8,
+      "labelIds": [
+        "hotel-guest-room-suitcase",
+        "hotel-guest-room-luggage-rack",
+        "hotel-guest-room-carrying-handle",
+        "hotel-guest-room-rack-webbing",
+        "hotel-guest-room-crossed-legs",
+        "hotel-guest-room-suitcase-wheel",
+        "hotel-guest-room-zipper-pull",
+        "hotel-guest-room-pivot-bolt"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/hotel-guest-room-v1.jpg",
+    "reviewedAssetSha256": "27084bb410a2f0a855bbac56589a64ce6b58f780536bad2d425ac22f09922026",
+    "rationale": "The published room photograph shows a separate woven runner, white pillows and a navy bed base. The nightstand holds a corded phone; the writing desk holds a cup and kettle. The luggage rack shows its crossed wooden supports and black webbing. The unobstructed tiled patch inside the bathroom opening is reserved for the entrance. Specific bedding layers, bed-size categories, room amenities and an absent key card are searchable index terms.",
+    "previousLabelCount": 56,
+    "retainedLabelCount": 50,
+    "removedLabelCount": 6,
+    "removedExamples": [
+      "duvet cover",
+      "fitted sheet",
+      "flat sheet",
+      "king room",
+      "air conditioning",
+      "key card"
+    ]
+  },
+  "labels": [
+    {
+      "id": "hotel-guest-room-bed-runner",
+      "word": "bed runner",
+      "translation": "床尾巾",
+      "x": 677,
+      "y": 678,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-room-region-bed-runner",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-room-bed",
+      "word": "bed",
+      "translation": "床",
+      "x": 438,
+      "y": 558,
+      "priority": 1.021,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-room-region-bed",
+      "semanticRealmId": "body-daily-life",
+      "lexemeId": "en-c5052532c2206140"
+    },
+    {
+      "id": "hotel-guest-room-pillow",
+      "word": "pillow",
+      "translation": "枕头",
+      "x": 304,
+      "y": 443,
+      "priority": 1.022,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-room-region-pillow",
+      "semanticRealmId": "body-daily-life",
+      "lexemeId": "en-f6000d4ef895fd96"
+    },
+    {
+      "id": "hotel-guest-room-upholstered-headboard",
+      "word": "upholstered headboard",
+      "translation": "软包床头板",
+      "x": 320,
+      "y": 306,
+      "priority": 2.023,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-upholstered-headboard",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-bed-base",
+      "word": "bed base",
+      "translation": "床座",
+      "x": 383,
+      "y": 778,
+      "priority": 3.024,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-bed-base",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-room-pillowcase-border",
+      "word": "pillowcase border",
+      "translation": "枕套饰边",
+      "x": 222,
+      "y": 442,
+      "priority": 4.025,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-pillowcase-border",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-room-headboard-seam",
+      "word": "headboard seam",
+      "translation": "床头板接缝",
+      "x": 288,
+      "y": 316,
+      "priority": 4.026,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-headboard-seam",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-runner-hem",
+      "word": "runner hem",
+      "translation": "床尾巾下摆",
+      "x": 688,
+      "y": 831,
+      "priority": 5.027,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-room-region-runner-hem",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-room-cityscape",
+      "word": "cityscape",
+      "translation": "城市风景画",
+      "x": 322,
+      "y": 123,
+      "priority": 2.028,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-cityscape",
+      "semanticRealmId": "language-culture"
+    },
+    {
+      "id": "hotel-guest-room-picture-frame",
+      "word": "picture frame",
+      "translation": "画框",
+      "x": 321,
+      "y": 232,
+      "priority": 3.029,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-picture-frame",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-picture-mat",
+      "word": "picture mat",
+      "translation": "画框卡纸",
+      "x": 309,
+      "y": 211,
+      "priority": 4.03,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-picture-mat",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-accent-wall",
+      "word": "accent wall",
+      "translation": "装饰墙",
+      "x": 549,
+      "y": 162,
+      "priority": 3.031,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-accent-wall",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-nightstand",
+      "word": "nightstand",
+      "translation": "床头柜",
+      "x": 48,
+      "y": 631,
+      "priority": 1.032,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-room-region-nightstand",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-bedside-lamp",
+      "word": "bedside lamp",
+      "translation": "床头灯",
+      "x": 41,
+      "y": 481,
+      "priority": 1.033,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-room-region-bedside-lamp",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-lampshade",
+      "word": "lampshade",
+      "translation": "灯罩",
+      "x": 53,
+      "y": 410,
+      "priority": 2.034,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-lampshade",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-lamp-base",
+      "word": "lamp base",
+      "translation": "台灯底座",
+      "x": 38,
+      "y": 589,
+      "priority": 3.035,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-lamp-base",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-lamp-stem",
+      "word": "lamp stem",
+      "translation": "台灯灯杆",
+      "x": 41,
+      "y": 522,
+      "priority": 4.036,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-lamp-stem",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-nightstand-drawer",
+      "word": "nightstand drawer",
+      "translation": "床头柜抽屉",
+      "x": 115,
+      "y": 702,
+      "priority": 3.037,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-nightstand-drawer",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-drawer-handle",
+      "word": "drawer handle",
+      "translation": "抽屉拉手",
+      "x": 155,
+      "y": 674,
+      "priority": 4.038,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-drawer-handle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-open-shelf",
+      "word": "open shelf",
+      "translation": "开放式搁板",
+      "x": 116,
+      "y": 842,
+      "priority": 4.039,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-open-shelf",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-corded-telephone",
+      "word": "corded telephone",
+      "translation": "有绳电话",
+      "x": 174,
+      "y": 582,
+      "priority": 2.04,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-corded-telephone",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-handset",
+      "word": "handset",
+      "translation": "电话听筒",
+      "x": 120,
+      "y": 564,
+      "priority": 3.041,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-handset",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-telephone-keypad",
+      "word": "telephone keypad",
+      "translation": "电话键盘",
+      "x": 158,
+      "y": 565,
+      "priority": 4.042,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-telephone-keypad",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-coiled-cord",
+      "word": "coiled cord",
+      "translation": "螺旋电话线",
+      "x": 121,
+      "y": 611,
+      "priority": 4.043,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-coiled-cord",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-phone-display",
+      "word": "phone display",
+      "translation": "电话显示屏",
+      "x": 136,
+      "y": 545,
+      "priority": 5.044,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-room-region-phone-display",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-desk",
+      "word": "desk",
+      "translation": "书桌",
+      "x": 686,
+      "y": 404,
+      "priority": 1.045,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-room-region-desk",
+      "semanticRealmId": "objects-technology",
+      "lexemeId": "en-49be417ad74080a0"
+    },
+    {
+      "id": "hotel-guest-room-chair",
+      "word": "chair",
+      "translation": "椅子",
+      "x": 833,
+      "y": 380,
+      "priority": 2.046,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-chair",
+      "semanticRealmId": "objects-technology",
+      "lexemeId": "en-3d7eb3d3dab17ee5"
+    },
+    {
+      "id": "hotel-guest-room-desk-drawer",
+      "word": "desk drawer",
+      "translation": "书桌抽屉",
+      "x": 764,
+      "y": 390,
+      "priority": 3.047,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-desk-drawer",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-chair-cushion",
+      "word": "chair cushion",
+      "translation": "椅垫",
+      "x": 777,
+      "y": 427,
+      "priority": 4.048,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-chair-cushion",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-chair-leg",
+      "word": "chair leg",
+      "translation": "椅腿",
+      "x": 835,
+      "y": 449,
+      "priority": 5.049,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-room-region-chair-leg",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-electric-kettle",
+      "word": "electric kettle",
+      "translation": "电热水壶",
+      "x": 709,
+      "y": 327,
+      "priority": 2.05,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-electric-kettle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-cup",
+      "word": "cup",
+      "translation": "杯子",
+      "x": 675,
+      "y": 343,
+      "priority": 2.051,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-cup",
+      "semanticRealmId": "body-daily-life",
+      "lexemeId": "en-c6171781d65f3ccc"
+    },
+    {
+      "id": "hotel-guest-room-hospitality-tray",
+      "word": "hospitality tray",
+      "translation": "茶水托盘",
+      "x": 686,
+      "y": 359,
+      "priority": 3.052,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-hospitality-tray",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-room-kettle-handle",
+      "word": "kettle handle",
+      "translation": "水壶把手",
+      "x": 728,
+      "y": 333,
+      "priority": 4.053,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-kettle-handle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-saucer",
+      "word": "saucer",
+      "translation": "杯碟",
+      "x": 684,
+      "y": 353,
+      "priority": 4.054,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-saucer",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-room-kettle-spout",
+      "word": "kettle spout",
+      "translation": "水壶壶嘴",
+      "x": 694,
+      "y": 322,
+      "priority": 5.055,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-room-region-kettle-spout",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-cup-handle",
+      "word": "cup handle",
+      "translation": "杯把",
+      "x": 660,
+      "y": 343,
+      "priority": 5.056,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-room-region-cup-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-room-window",
+      "word": "window",
+      "translation": "窗户",
+      "x": 850,
+      "y": 138,
+      "priority": 1.057,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-room-region-window",
+      "semanticRealmId": "objects-technology",
+      "lexemeId": "en-44ff7b02c80d38b2"
+    },
+    {
+      "id": "hotel-guest-room-sheer-curtain",
+      "word": "sheer curtain",
+      "translation": "纱帘",
+      "x": 778,
+      "y": 220,
+      "priority": 2.058,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-sheer-curtain",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-drapes",
+      "word": "drapes",
+      "translation": "厚窗帘",
+      "x": 663,
+      "y": 218,
+      "priority": 2.059,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-drapes",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-curtain-pleat",
+      "word": "curtain pleat",
+      "translation": "窗帘褶",
+      "x": 946,
+      "y": 191,
+      "priority": 4.06,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-curtain-pleat",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-window-crossbar",
+      "word": "window crossbar",
+      "translation": "窗横档",
+      "x": 839,
+      "y": 245,
+      "priority": 5.061,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-room-region-window-crossbar",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-suitcase",
+      "word": "suitcase",
+      "translation": "行李箱",
+      "x": 1074,
+      "y": 386,
+      "priority": 1.062,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-room-region-suitcase",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-luggage-rack",
+      "word": "luggage rack",
+      "translation": "行李架",
+      "x": 1114,
+      "y": 434,
+      "priority": 2.063,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-room-region-luggage-rack",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-carrying-handle",
+      "word": "carrying handle",
+      "translation": "提手",
+      "x": 1073,
+      "y": 414,
+      "priority": 3.064,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-carrying-handle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-rack-webbing",
+      "word": "rack webbing",
+      "translation": "行李架承重带",
+      "x": 1096,
+      "y": 435,
+      "priority": 4.065,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-rack-webbing",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-crossed-legs",
+      "word": "crossed legs",
+      "translation": "交叉支腿",
+      "x": 1054,
+      "y": 528,
+      "priority": 3.066,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-room-region-crossed-legs",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-suitcase-wheel",
+      "word": "suitcase wheel",
+      "translation": "行李箱滚轮",
+      "x": 1015,
+      "y": 419,
+      "priority": 4.067,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-room-region-suitcase-wheel",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-zipper-pull",
+      "word": "zipper track",
+      "translation": "拉链轨道",
+      "x": 1060,
+      "y": 402,
+      "priority": 5.068,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-room-region-zipper-pull",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "hotel-guest-room-pivot-bolt",
+      "word": "pivot bolt",
+      "translation": "枢轴螺栓",
+      "x": 1073,
+      "y": 507,
+      "priority": 5.069,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-room-region-pivot-bolt",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "hotel-guest-room-late-checkout",
+      "word": "late checkout",
+      "translation": "延迟退房"
+    },
+    {
+      "id": "hotel-guest-room-check-in",
+      "word": "check-in",
+      "translation": "入住登记"
+    },
+    {
+      "id": "hotel-guest-room-checkout-time",
+      "word": "checkout time",
+      "translation": "退房时间"
+    },
+    {
+      "id": "hotel-guest-room-early-check-in",
+      "word": "early check-in",
+      "translation": "提前入住"
+    },
+    {
+      "id": "hotel-guest-room-hotel-reservation",
+      "word": "hotel reservation",
+      "translation": "酒店预订"
+    },
+    {
+      "id": "hotel-guest-room-booking-confirmation",
+      "word": "booking confirmation",
+      "translation": "预订确认"
+    },
+    {
+      "id": "hotel-guest-room-confirmation-number",
+      "word": "confirmation number",
+      "translation": "预订确认号"
+    },
+    {
+      "id": "hotel-guest-room-room-rate",
+      "word": "room rate",
+      "translation": "房价"
+    },
+    {
+      "id": "hotel-guest-room-nightly-rate",
+      "word": "nightly rate",
+      "translation": "每晚房价"
+    },
+    {
+      "id": "hotel-guest-room-security-deposit",
+      "word": "security deposit",
+      "translation": "押金"
+    },
+    {
+      "id": "hotel-guest-room-incidental-charges",
+      "word": "incidental charges",
+      "translation": "额外消费"
+    },
+    {
+      "id": "hotel-guest-room-itemized-bill",
+      "word": "itemized bill",
+      "translation": "费用明细账单"
+    },
+    {
+      "id": "hotel-guest-room-room-upgrade",
+      "word": "room upgrade",
+      "translation": "客房升级"
+    },
+    {
+      "id": "hotel-guest-room-room-change",
+      "word": "room change",
+      "translation": "换房"
+    },
+    {
+      "id": "hotel-guest-room-extended-stay",
+      "word": "extended stay",
+      "translation": "延长住宿"
+    },
+    {
+      "id": "hotel-guest-room-key-card",
+      "word": "key card",
+      "translation": "房卡"
+    },
+    {
+      "id": "hotel-guest-room-spare-key-card",
+      "word": "spare key card",
+      "translation": "备用房卡"
+    },
+    {
+      "id": "hotel-guest-room-front-desk",
+      "word": "front desk",
+      "translation": "前台"
+    },
+    {
+      "id": "hotel-guest-room-concierge",
+      "word": "concierge",
+      "translation": "礼宾员"
+    },
+    {
+      "id": "hotel-guest-room-housekeeping",
+      "word": "housekeeping",
+      "translation": "客房清洁服务"
+    },
+    {
+      "id": "hotel-guest-room-do-not-disturb",
+      "word": "do not disturb",
+      "translation": "请勿打扰"
+    },
+    {
+      "id": "hotel-guest-room-make-up-my-room",
+      "word": "make up my room",
+      "translation": "请清扫我的房间"
+    },
+    {
+      "id": "hotel-guest-room-fresh-towels",
+      "word": "fresh towels",
+      "translation": "干净毛巾"
+    },
+    {
+      "id": "hotel-guest-room-extra-pillow",
+      "word": "extra pillow",
+      "translation": "加一个枕头"
+    },
+    {
+      "id": "hotel-guest-room-extra-blanket",
+      "word": "extra blanket",
+      "translation": "加一条毯子"
+    },
+    {
+      "id": "hotel-guest-room-change-of-linen",
+      "word": "change of linen",
+      "translation": "更换床品"
+    },
+    {
+      "id": "hotel-guest-room-duvet-cover",
+      "word": "duvet cover",
+      "translation": "被套"
+    },
+    {
+      "id": "hotel-guest-room-fitted-sheet",
+      "word": "fitted sheet",
+      "translation": "床笠"
+    },
+    {
+      "id": "hotel-guest-room-flat-sheet",
+      "word": "flat sheet",
+      "translation": "平床单"
+    },
+    {
+      "id": "hotel-guest-room-wake-up-call",
+      "word": "wake-up call",
+      "translation": "叫醒服务"
+    },
+    {
+      "id": "hotel-guest-room-room-service",
+      "word": "room service",
+      "translation": "客房送餐"
+    },
+    {
+      "id": "hotel-guest-room-breakfast-included",
+      "word": "breakfast included",
+      "translation": "含早餐"
+    },
+    {
+      "id": "hotel-guest-room-breakfast-buffet",
+      "word": "breakfast buffet",
+      "translation": "自助早餐"
+    },
+    {
+      "id": "hotel-guest-room-drinking-water",
+      "word": "drinking water",
+      "translation": "饮用水"
+    },
+    {
+      "id": "hotel-guest-room-wi-fi-password",
+      "word": "Wi-Fi password",
+      "translation": "无线网络密码"
+    },
+    {
+      "id": "hotel-guest-room-luggage-storage",
+      "word": "luggage storage",
+      "translation": "行李寄存"
+    },
+    {
+      "id": "hotel-guest-room-lost-and-found",
+      "word": "lost and found",
+      "translation": "失物招领"
+    },
+    {
+      "id": "hotel-guest-room-maintenance-request",
+      "word": "maintenance request",
+      "translation": "客房报修"
+    },
+    {
+      "id": "hotel-guest-room-air-conditioning",
+      "word": "air conditioning",
+      "translation": "空调"
+    },
+    {
+      "id": "hotel-guest-room-heating",
+      "word": "heating",
+      "translation": "暖气"
+    },
+    {
+      "id": "hotel-guest-room-non-smoking-room",
+      "word": "non-smoking room",
+      "translation": "无烟客房"
+    },
+    {
+      "id": "hotel-guest-room-quiet-room",
+      "word": "quiet room",
+      "translation": "安静的客房"
+    },
+    {
+      "id": "hotel-guest-room-accessible-room",
+      "word": "accessible room",
+      "translation": "无障碍客房"
+    },
+    {
+      "id": "hotel-guest-room-connecting-rooms",
+      "word": "connecting rooms",
+      "translation": "相通客房"
+    },
+    {
+      "id": "hotel-guest-room-twin-room",
+      "word": "twin room",
+      "translation": "双床房"
+    },
+    {
+      "id": "hotel-guest-room-queen-room",
+      "word": "queen room",
+      "translation": "大号床房"
+    },
+    {
+      "id": "hotel-guest-room-king-room",
+      "word": "king room",
+      "translation": "特大床房"
+    },
+    {
+      "id": "hotel-guest-room-rollaway-bed",
+      "word": "rollaway bed",
+      "translation": "折叠加床"
+    },
+    {
+      "id": "hotel-guest-room-crib",
+      "word": "crib",
+      "translation": "婴儿床"
+    },
+    {
+      "id": "hotel-guest-room-shuttle-service",
+      "word": "shuttle service",
+      "translation": "接驳服务"
+    },
+    {
+      "id": "hotel-guest-room-power-adapter",
+      "word": "power adapter",
+      "translation": "电源转换插头"
+    },
+    {
+      "id": "hotel-guest-room-laundry-service",
+      "word": "laundry service",
+      "translation": "洗衣服务"
+    }
+  ],
+  "portals": [
+    {
+      "id": "enter-hotel-guest-bathroom",
+      "label": "Enter the guest bathroom",
+      "translation": "进入客房浴室",
+      "childSceneId": "hotel-guest-bathroom",
+      "sourceVisualRegion": "hotel-guest-room-portal-open-bathroom",
+      "x": 1242,
+      "y": 474,
+      "width": 150,
+      "height": 68,
+      "portraitMarker": {
+        "x": 1317,
+        "y": 508,
+        "scaleToObject": true
+      },
+      "enterScale": 3.4
+    }
+  ]
+}

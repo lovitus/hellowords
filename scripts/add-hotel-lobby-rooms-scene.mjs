@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { hotelInteriorIndex, hotelInteriorZones } from "./data/hotel-lobby-rooms.mjs";
 
 /**
  * Build two connected, pixel-audited hotel scenes from generated source
@@ -182,176 +183,6 @@ const hotelExteriorZones = [
   },
 ];
 
-const hotelInteriorZones = [
-  {
-    id: "lobby",
-    title: "Hotel lobby",
-    translation: "酒店大堂",
-    description: "Explore the reception desk, guest seating, floor inlay and lobby objects.",
-    x: 0,
-    y: 0,
-    width: 400,
-    height: 900,
-    labels: [
-      ["hotel reception desk", "酒店前台", 310, 300],
-      ["registration desk", "登记台", 310, 360],
-      ["hotel luggage trolley", "酒店行李车", 240, 450],
-      ["guest bell cart", "客用行李车", 300, 455],
-      ["lobby armchair", "大堂扶手椅", 160, 620],
-      ["lobby stone tile", "大堂石砖", 240, 820],
-      ["lobby floor inlay", "大堂地面镶嵌", 300, 700],
-      ["hotel lobby planter", "酒店大堂花盆", 80, 520],
-      ["front desk monitor", "前台显示器", 312, 300],
-      ["counter bell", "柜台铃", 330, 340],
-      ["guest key packet", "客用钥匙套", 350, 355],
-      ["lobby curtain", "大堂帘", 70, 250],
-      ["reception drawer", "前台抽屉", 300, 385],
-      ["lobby painting", "大堂画作", 380, 300],
-      ["lobby desk plinth", "大堂台座", 310, 400],
-      ["lobby floor seam", "大堂地面接缝", 260, 760],
-    ],
-  },
-  {
-    id: "upper-hall",
-    title: "Elevator and housekeeping hall",
-    translation: "电梯与客房服务走廊",
-    description: "Inspect the elevator hall, stair rail and open housekeeping alcove.",
-    x: 400,
-    y: 0,
-    width: 700,
-    height: 460,
-    labels: [
-      ["concierge counter", "礼宾柜台", 520, 350],
-      ["lobby wall mirror", "大堂墙镜", 560, 300],
-      ["luggage bench", "行李长椅", 720, 240],
-      ["staircase balustrade", "楼梯栏杆", 640, 80],
-      ["stair runner", "楼梯地毯", 650, 180],
-      ["elevator door panel", "电梯门板", 820, 150],
-      ["elevator call button bezel", "电梯呼叫按钮圈", 860, 190],
-      ["elevator floor plate", "电梯楼层牌", 820, 100],
-      ["elevator door rail", "电梯门轨", 815, 185],
-      ["linen cart", "布草车", 1_040, 110],
-      ["folded towel stack", "叠放毛巾", 1_050, 55],
-      ["laundry hamper", "洗衣篮", 1_030, 150],
-      ["vacuum cleaner", "吸尘器", 1_080, 180],
-      ["cleaning caddy", "清洁提篮", 1_090, 130],
-      ["laundry bag", "洗衣袋", 1_050, 210],
-      ["room-service tray", "客房服务托盘", 975, 220],
-      ["linen shelf", "布草搁板", 1_050, 40],
-      ["hamper lid", "洗衣篮盖", 1_035, 150],
-      ["vacuum hose", "吸尘器软管", 1_085, 190],
-      ["caddy handle", "提篮把手", 1_095, 130],
-      ["housekeeping cart handle", "客房服务车把手", 1_040, 120],
-      ["service cart", "服务车", 1_035, 100],
-    ],
-  },
-  {
-    id: "upper-east-room",
-    title: "Upper guest room",
-    translation: "上层客房",
-    description: "Study the bed, desk, wardrobe, room controls and visible guest amenities.",
-    x: 1_100,
-    y: 0,
-    width: 500,
-    height: 460,
-    labels: [
-      ["guest bed", "客房床", 1_400, 260],
-      ["guest headboard", "客房床头板", 1_350, 190],
-      ["guest pillowcase", "客房枕套", 1_430, 175],
-      ["guest duvet fold", "客房被褥折边", 1_460, 230],
-      ["guest bedside table", "客房床头桌", 1_260, 260],
-      ["room telephone", "客房电话", 1_250, 250],
-      ["writing desk", "书写桌", 1_260, 120],
-      ["desk chair", "书桌椅", 1_300, 150],
-      ["suitcase stand", "行李架", 1_190, 190],
-      ["open wardrobe", "开放式衣柜", 1_160, 80],
-      ["suitcase shell", "行李箱外壳", 1_180, 210],
-      ["room curtain panel", "客房窗帘面", 1_550, 130],
-      ["room blackout blind", "客房遮光帘", 1_530, 110],
-      ["guest artwork frame", "客房画框", 1_320, 90],
-      ["mini refrigerator", "小冰箱", 1_190, 320],
-      ["coffee tray", "咖啡托盘", 1_260, 260],
-      ["room safe", "客房保险箱", 1_180, 290],
-      ["guest thermostat", "客房恒温器", 1_450, 100],
-      ["electrical outlet", "电源插座", 1_260, 220],
-      ["door peephole", "门窥视孔", 1_150, 290],
-      ["key-card slot", "房卡插槽", 1_160, 295],
-      ["guest carpet edge", "客房地毯边", 1_450, 420],
-      ["guest duvet corner", "客房被角", 1_470, 280],
-      ["guest wardrobe rail", "客房衣柜杆", 1_160, 95],
-      ["guest room door", "客房门", 1_120, 300],
-      ["guest door handle", "客房门把手", 1_140, 300],
-      ["bedside outlet", "床头插座", 1_260, 280],
-      ["desk lamp shade", "台灯灯罩", 1_250, 120],
-      ["wardrobe shelf", "衣柜搁板", 1_170, 45],
-      ["blind pull", "遮光帘拉绳", 1_540, 170],
-      ["safe keypad", "保险箱键盘", 1_190, 300],
-      ["coffee maker", "咖啡机", 1_280, 250],
-      ["ice bucket", "冰桶", 1_290, 260],
-    ],
-  },
-  {
-    id: "lower-central-bath",
-    title: "Central guest bathroom",
-    translation: "中央客房卫浴",
-    description: "Inspect the vanity, shower enclosure, towel fittings and bathroom controls.",
-    x: 400,
-    y: 460,
-    width: 700,
-    height: 440,
-    labels: [
-      ["guest bathrobe", "客房浴袍", 850, 680],
-      ["toiletry tray", "洗漱用品托盘", 850, 700],
-      ["conditioner bottle", "护发素瓶", 910, 700],
-      ["guest bathroom shelf", "客房卫浴搁板", 900, 650],
-      ["guest bathroom door", "客房卫浴门", 980, 700],
-      ["guest hand towel", "客房擦手巾", 1_000, 700],
-      ["guest vanity", "客房盥洗台", 750, 580],
-      ["guest vanity counter", "客房盥洗台面", 760, 590],
-      ["bathroom mirror", "卫浴镜", 800, 560],
-      ["bathroom tile", "卫浴瓷砖", 700, 650],
-      ["bathroom waste bin", "卫浴垃圾桶", 980, 760],
-      ["shower enclosure", "淋浴隔间", 900, 800],
-      ["showerhead", "淋浴喷头", 930, 780],
-      ["mixer handle", "混水阀把手", 940, 800],
-      ["glass shower door", "淋浴玻璃门", 950, 820],
-      ["grab bar", "扶手杆", 900, 850],
-      ["shower seat", "淋浴座椅", 920, 850],
-      ["hairdryer", "吹风机", 780, 650],
-      ["robe hook", "浴袍挂钩", 970, 680],
-      ["towel shelf", "毛巾搁板", 760, 620],
-      ["shower hinge", "淋浴门铰链", 950, 820],
-      ["shower drain cover", "淋浴排水盖", 920, 870],
-    ],
-  },
-  {
-    id: "lower-east-baths",
-    title: "East guest bathrooms",
-    translation: "东侧客房卫浴",
-    description: "Follow the second bathroom row, door hardware, drains and vanity details.",
-    x: 1_100,
-    y: 460,
-    width: 500,
-    height: 440,
-    labels: [
-      ["bathroom door latch", "卫浴门闩", 1_160, 520],
-      ["shower seal", "淋浴密封条", 1_370, 620],
-      ["toilet flush button", "马桶冲水按钮", 1_450, 700],
-      ["basin drain cover", "洗手盆排水盖", 1_270, 700],
-      ["bathroom shelf bracket", "卫浴搁板支架", 1_300, 600],
-      ["vanity light", "盥洗台灯", 1_250, 520],
-      ["room floorboard", "客房地板条", 1_150, 880],
-      ["room baseboard", "客房踢脚线", 1_450, 880],
-      ["bathroom ceiling vent", "卫浴顶面通风口", 1_500, 540],
-      ["shower shelf", "淋浴搁板", 1_400, 620],
-      ["floor drain cover", "地漏盖", 1_370, 850],
-      ["toilet flush plate", "马桶冲水板", 1_470, 700],
-      ["door strike plate", "门框锁扣板", 1_160, 520],
-      ["toilet roll spring", "卷纸架弹簧", 1_300, 690],
-    ],
-  },
-];
-
 const hotelExteriorPortal = {
   id: "enter-hotel-lobby-rooms",
   label: "Enter the hotel lobby and rooms",
@@ -396,8 +227,8 @@ function makeScene(id, title, translation, subtitle, zones, portal) {
         id: `${id}-region-${idSuffix}`,
         description: `Pixel-audited “${word}” inside the ${zone.title} crop of the hotel photograph`,
         kind: "part",
-        x: Math.max(0, x - 20),
-        y: Math.max(0, y - 20),
+        x: Math.min(WIDTH - 40, Math.max(0, x - 20)),
+        y: Math.min(HEIGHT - 40, Math.max(0, y - 20)),
         width: 40,
         height: 40,
       };
@@ -507,6 +338,20 @@ async function buildScenes() {
       removedExamples: ["hotel name", "room number", "taxi passenger", "check-in action", "building ownership", "service schedule"],
     },
   );
+  const rooms = hotelRoomsScene();
+  await writeIfChanged(scenePaths.exterior, exterior);
+  await writeIfChanged(scenePaths.rooms, rooms);
+  return { exterior, rooms };
+}
+
+export function hotelRoomsScene() {
+  const entrance = {
+    id: "enter-hotel-guest-room", childSceneId: "hotel-guest-room",
+    label: "Enter the hotel guest room", translation: "进入酒店客房",
+    sourceVisualRegion: "hotel-lobby-rooms-portal-blue-runner",
+    x: 697, y: 670, width: 30, height: 22, enterScale: 3.4,
+    portraitMarker: { x: 712, y: 681, scaleToObject: true },
+  };
   const rooms = makeScene(
     "hotel-lobby-rooms",
     "Hotel lobby and rooms",
@@ -516,16 +361,28 @@ async function buildScenes() {
     {
       asset: "/scenes/hotel-lobby-rooms-premium-v1.jpg",
       assetSha256: PUBLIC_ASSET_SHA256.rooms,
-      value: null,
-      region: null,
+      value: entrance,
+      region: {
+        id: entrance.sourceVisualRegion, kind: "part",
+        description: "The blue-gray runner at the foot of the foreground bed.",
+        x: entrance.x, y: entrance.y, width: entrance.width, height: entrance.height,
+      },
       parentId: "hotel-exterior",
-      rationale: "The final 1600 by 900 hotel lobby and guest-room photograph was inspected at source and output resolution. It retains 103 independently pointable lobby, elevator, housekeeping, guest-room and bathroom objects or parts. Room occupancy, guest identity, service actions, room numbers and hidden building systems were excluded; repeated rooms share no duplicate display term.",
-      removedExamples: ["guest identity", "room number", "occupancy state", "room-service action", "hotel brand", "cleanliness claim"],
+      rationale: "The reception desk, foreground guest bed and showers are separate in the unchanged overview. The new room entrance sits on the blue-gray runner; the tile and vanity points belong inside the tiled bathroom. Unseen fittings and names that duplicate the same object are searchable in the scene index.",
+      removedExamples: ["conditioner bottle", "hairdryer", "toilet roll spring", "guest key packet"],
     },
   );
-  await writeIfChanged(scenePaths.exterior, exterior);
-  await writeIfChanged(scenePaths.rooms, rooms);
-  return { exterior, rooms };
+  rooms.relatedWords = hotelInteriorIndex.map(([word, translation]) => ({
+    id: `${rooms.id}-${slug(word)}`, word, translation,
+  }));
+  rooms.anchorAudit.status = "image-reviewed";
+  rooms.anchorAudit.removedLabelCount = rooms.relatedWords.length;
+  rooms.anchorAudit.previousLabelCount = rooms.labels.length + rooms.relatedWords.length;
+  rooms.portraitOverviewLabelIds = [
+    "hotel reception desk", "guest bed", "vacuum cleaner", "hotel luggage trolley",
+    "guest vanity", "elevator door panel", "guest room door", "open wardrobe",
+  ].map(word => `${rooms.id}-${slug(word)}`);
+  return rooms;
 }
 
 async function updateCityStreet() {
