@@ -1,7 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const {stripVTControlCharacters} = require("node:util");
 
-const targets = new Set([process.env.RETURN_TEST, process.env.GARDEN_TEST, process.env.PANNED_TEST]);
+const targets = new Set([process.env.RETURN_TEST, process.env.GARDEN_TEST]);
 const work = process.env.RUNNER_TEMP;
 
 module.exports = class DisplayReturnReporter {
@@ -12,25 +13,31 @@ module.exports = class DisplayReturnReporter {
   onError(error) {
     this.globalErrors.push(error);
   }
+  onBegin(config, suite) {
+    this.planned = suite.allTests().map(test => test.id);
+  }
   onTestEnd(test, result) {
     const device = test.parent.project().name;
     const directory = path.join(work, "readings", `${this.cases.length + 1}-${device}`);
     fs.mkdirSync(directory, {recursive: true});
-    const assertion = result.errors.map(error => error.message ?? "").find(message =>
-      message.includes("visible words after returning without pressing Fit") ||
-      /distance from .+'s original object-relative position/.test(message));
-    const target = targets.has(test.title);
+    const assertion = result.errors.some(error =>
+      /^(?:Error: )?last zoom frame must not relocate a readable word\r?$/m.test(
+        stripVTControlCharacters(error.message ?? "")
+      ));
+    const file = path.basename(test.location.file);
+    const target = file === "label-zoom-retention.spec.ts" && targets.has(test.title);
     this.cases.push({
+      id: test.id,
+      file,
       title: test.title,
       device,
       status: result.status,
       retry: result.retry,
       target,
-      newReturnAssertionFailed: target && result.status === "failed" && Boolean(assertion),
-      failureKind: assertion?.includes("visible words after returning") ? "word-set"
-        : assertion ? "word-position" : null,
+      lastFrameFailed: target && result.status === "failed" && assertion,
     });
     if (result.errors.length) fs.writeFileSync(path.join(directory, "errors.json"), JSON.stringify(result.errors));
+    if (!target && !result.errors.length) return;
     result.attachments.forEach((attachment, index) => {
       const data = attachment.body ?? (attachment.path && fs.existsSync(attachment.path) && fs.readFileSync(attachment.path));
       if (!data) return;
@@ -46,7 +53,7 @@ module.exports = class DisplayReturnReporter {
       fs.writeFileSync(path.join(work, "readings", "global-errors.json"), JSON.stringify(this.globalErrors));
     }
     fs.writeFileSync(path.join(dir, "browser.json"), JSON.stringify({
-      status: result.status, globalErrors: this.globalErrors.length, cases: this.cases,
+      status: result.status, globalErrors: this.globalErrors.length, planned: this.planned, cases: this.cases,
     }));
   }
 };

@@ -1,4 +1,4 @@
-name: Verify zoom return labels on the frozen display builds
+name: Verify return motion and all user journeys on the frozen build
 on:
   workflow_dispatch:
     inputs:
@@ -11,12 +11,10 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 830fac845e3b03460e608272194899a31507c2f9
-  OLD_BUILD: 00bcf499c6d633f11ec47490a1733aac1fbb0712
+  BASELINE: 4035e73f69ed9c4f3acd44f9ca98035cfffc3188
   PRODUCT: ${{ inputs.candidate }}
   RETURN_TEST: zooming back out in the apartment keeps readable words in their clear slots
   GARDEN_TEST: returning to the garden overview restores each readable word without pressing Fit
-  PANNED_TEST: zooming out restores the words in a panned apartment in either language mode
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -68,7 +66,7 @@ jobs:
         uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: display-${{ github.job }}
+          name: motion-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
           path: ${{ runner.temp }}/evidence
           retention-days: 7
           if-no-files-found: error
@@ -81,8 +79,8 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46375738914"
-          artifact-ids: "15356940717"
+          run-id: "46383484653"
+          artifact-ids: "15359622850"
           path: product
           merge-multiple: true
       - &browser
@@ -92,11 +90,11 @@ jobs:
       - name: Reproduce the wheel-return mismatch on the archived product
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$OLD_BUILD" e46af28b3608ac615f918b8c80eaa2c677b17601353ef58e2780b180a9cdd5ba
+          python ../.github/check-product-inventory.py "$BASELINE" a42de3cc11745683d2710d0d6af9d1358a23e3075c38ebdae2b0ff1b78b3ee19
           code=0
-          ./node_modules/.bin/playwright test tests/e2e/label-zoom-retention.spec.ts --grep="$RETURN_TEST|$GARDEN_TEST|$PANNED_TEST" \
+          ./node_modules/.bin/playwright test tests/e2e/label-zoom-retention.spec.ts --grep="$RETURN_TEST|$GARDEN_TEST" \
             --project=chromium --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
-          jq -e '.status=="failed" and .globalErrors==0 and (.cases|length)==3 and ([.cases[].title]|unique|length)==3 and all(.cases[]; .target and .device=="chromium" and .newReturnAssertionFailed)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e '.status=="failed" and .globalErrors==0 and (.cases|length)==2 and ([.cases[].title]|unique|length)==2 and all(.cases[]; .target and .device=="chromium" and .lastFrameFailed)' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 1
       - *seal
       - *upload
@@ -106,25 +104,19 @@ jobs:
     steps:
       - *control
       - *product
-      - name: Check types and the display-related domain tests
+      - name: Run lint, type checking, all unit tests, structure and strict release validation
         working-directory: product
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
-          types=0
-          python ../.github/frozen-display.py types || types=$?
-          cp "$RUNNER_TEMP/frozen-display-evidence/types.json" "$RUNNER_TEMP/evidence/"
-          suite=0
-          suites=(tests/domain/{camera,labelCanvasHit,labelLayout,labelPlacement,screenSpaceLabels,lexicalWorldRepository,semanticLayout}.test.ts)
-          ./node_modules/.bin/tsx --test --test-reporter=tap "${suites[@]}" \
-            > "$RUNNER_TEMP/domain.log" 2>&1 || suite=$?
-          jq -Rn --argjson code "$suite" --args \
-            '[inputs|capture("^# (?<k>tests|pass|fail|cancelled|skipped|todo) (?<n>[0-9]+)$")|{key:.k,value:(.n|tonumber)}]|from_entries|{exit:$code,counts:.,suites:$ARGS.positional}' "${suites[@]}" \
-            < "$RUNNER_TEMP/domain.log" > "$RUNNER_TEMP/evidence/domain.json"
-          jq -e '.exit==0 and .counts.tests>0 and .counts.tests==.counts.pass' "$RUNNER_TEMP/evidence/domain.json"
-          test "$types" = 0
+          code=0
+          for stage in lint types structure domain strict; do
+            python ../.github/frozen-display.py "$stage" || code=1
+          done
+          cp "$RUNNER_TEMP/frozen-display-evidence"/*.json "$RUNNER_TEMP/evidence/"
+          exit "$code"
       - *seal
       - *upload
-  after:
+  ssr:
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -136,15 +128,43 @@ jobs:
         with:
           name: production-dist-${{ env.PRODUCT }}
           path: product
-      - *browser
-      - name: Exercise every applicable desktop and phone case in the original zoom suite
+      - name: Verify the built server response and shipped assets
         working-directory: product
         run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
           code=0
-          ./node_modules/.bin/playwright test tests/e2e/label-zoom-retention.spec.ts \
-            --project=chromium --project=mobile-chromium --workers=2 --retries=0 \
+          npm run test:ssr > "$RUNNER_TEMP/ssr.log" 2>&1 || code=$?
+          jq -n --argjson code "$code" '{exit:$code}' > "$RUNNER_TEMP/evidence/ssr.json"
+          exit "$code"
+      - *seal
+      - *upload
+  journeys:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [chromium, mobile-chromium]
+        shard: [1, 2, 3, 4]
+    env:
+      EVIDENCE_SUFFIX: -${{ matrix.device }}-${{ matrix.shard }}
+    steps:
+      - *control
+      - *product
+      - *frozen
+      - *browser
+      - name: Exercise a full journey shard, including the original zoom suite
+        working-directory: product
+        env:
+          DEVICE: ${{ matrix.device }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          code=0
+          ./node_modules/.bin/playwright test tests/e2e \
+            --project="$DEVICE" --shard="$SHARD/4" --workers=1 --retries=0 \
             --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/after.log" 2>&1 || code=$?
-          jq -e '.status=="passed" and .globalErrors==0 and ([.cases[]|select(.target and .device=="chromium" and .status=="passed") | .title]|unique|length)==3 and all(.cases[]; .status=="passed" or .status=="skipped")' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e '.status=="passed" and .globalErrors==0 and (.cases|length)>0 and (.planned|sort)==([.cases[].id]|sort) and all(.cases[]; .retry==0 and (.status=="passed" or .status=="skipped"))' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 0
       - *seal
       - *upload
