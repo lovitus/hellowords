@@ -183,10 +183,10 @@ async function wheelRoundTrip(page: Page, x: number, y: number, traceReturn = fa
   for (const delta of [-140, 140]) {
     if (traceReturn && delta > 0) await startLabelZoomTrace(page);
     for (let notch = 0; notch < 4; notch += 1) {
-      const before = await scale();
       await page.mouse.wheel(0, delta);
-      await expect.poll(async () => (await scale() - before) * -Math.sign(delta), { intervals: [16] })
-        .toBeGreaterThan(0.005);
+      // Preserve the spacing of the recorded wheel gesture. Sending all four
+      // inputs at the first moving frame can skip the mid-zoom collision.
+      await page.waitForTimeout(50);
     }
     await waitForCameraSettled(page);
     if (delta < 0) expect(await scale(), "the inward wheel must reach the detail view").toBeGreaterThan(2.1);
@@ -228,6 +228,38 @@ function expectContinuousLastZoomFrame(frames: readonly LabelZoomFrame[]) {
   const tolerance = Math.max(4, 3 * Math.max(...moves.map(move => move.anchorTravel)));
   expect(moves.filter(move => move.distance > tolerance),
     "last zoom frame must not relocate a readable word").toEqual([]);
+}
+
+function expectTrackableReturningWord(frames: readonly LabelZoomFrame[], id: string) {
+  const last = frames.at(-1);
+  const home = last?.labels.find(label => label.id === id && label.interactive);
+  if (!last || !home) throw new Error(`Missing ${id} from the returned overview`);
+  const worldX = (home.anchorX - last.camera.x) / last.camera.scale;
+  const worldY = (home.anchorY - last.camera.y) / last.camera.scale;
+  let previous: TraceLabel | undefined;
+  let movingPairs = 0;
+  let largest = { distance: 0, scale: 0 };
+  let previousScale = 0;
+  const missing: number[] = [];
+  for (const frame of frames) {
+    const word = frame.labels.find(label => label.id === id && label.interactive && label.opacity >= 0.52);
+    const anchorX = frame.camera.x + worldX * frame.camera.scale;
+    const anchorY = frame.camera.y + worldY * frame.camera.scale;
+    if (!word && anchorX >= 0 && anchorX <= frame.viewport.right
+      && anchorY >= 0 && anchorY <= frame.viewport.bottom) missing.push(frame.scale);
+    if (word && previous) {
+      if (frame.camera.scale < previousScale) movingPairs++;
+      const distance = Math.hypot(word.centerX - word.anchorX - previous.centerX + previous.anchorX,
+        word.centerY - word.anchorY - previous.centerY + previous.anchorY);
+      if (distance > largest.distance) largest = { distance, scale: frame.scale };
+    }
+    previous = word;
+    previousScale = frame.camera.scale;
+  }
+  expect.soft(missing, `${id} must stay readable while its object is in the viewport`).toEqual([]);
+  expect(movingPairs, `${id} must be readable across moving frames`).toBeGreaterThan(1);
+  expect.soft(largest.distance, `${id}'s largest object-relative jump, at ${largest.scale}×`)
+    .toBeLessThanOrEqual(120);
 }
 
 async function zoomSceneAboveFit(page: Page, targetScale: number): Promise<void> {
@@ -536,6 +568,7 @@ test("zooming back out in the apartment keeps readable words in their clear slot
     expect(clearFrameCounts[object.id], `${object.id} must have usable positions during zoom-out`).toBeGreaterThan(1);
   }
   expect.soft(changes, "readable words must stay in their clear object-relative slots").toEqual([]);
+  expectTrackableReturningWord(frames, "sofa-leg-pro-2");
   expectContinuousLastZoomFrame(frames);
   expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
 
@@ -553,7 +586,9 @@ test("returning to the garden overview restores each readable word without press
   const initial = await captureFitSceneSnapshot(page);
   await wheelRoundTrip(page, 0.51, 0.49, true);
   await expect(app).toHaveAttribute("data-scene-id", TARGET_SCENE);
-  expectContinuousLastZoomFrame(await stopLabelZoomTrace(page));
+  const frames = await stopLabelZoomTrace(page);
+  expectTrackableReturningWord(frames, "greenhouse-frame-joint-pro-2");
+  expectContinuousLastZoomFrame(frames);
   expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
 });
 

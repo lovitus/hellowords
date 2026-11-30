@@ -94,33 +94,6 @@ test("an exact keyboard target joins only a window with spare bounded capacity",
     assert.equal(bounded.size, limit);
     assert.equal(bounded.has("overflow-target"), false);
   }
-
-  const source = readFileSync(new URL("app/components/SceneViewport.tsx", ROOT), "utf8");
-  const focusStart = source.indexOf("const focusVocabularyTarget");
-  const focusEnd = source.indexOf("useEffect(() => {", focusStart);
-  const focusSource = source.slice(focusStart, focusEnd);
-  assert.match(
-    focusSource,
-    /includeSceneLabelMountTarget\(\s*mountedLabelIdsRef\.current,\s*nextLabelId,\s*sceneLabelMountLimit[\s\S]*mountedLabelIdsRef\.current = nextMountedLabelIds;[\s\S]*setMountedLabelIds\(nextMountedLabelIds\);\s*pendingLabelWindowPaintRef\.current = true/,
-    "keyboard activation pre-mounts its exact target only when the bounded window has capacity",
-  );
-  assert.doesNotMatch(
-    focusSource,
-    /setMountedLabelIds\(new Set\(mountedLabelIdsRef\.current\)\)/,
-    "keyboard activation never forces a same-membership React publish",
-  );
-  assert.match(
-    source,
-    /labelElementsRef\.current\.set\(label\.id, element\);[\s\S]*label\.id === pendingKeyboardFocusLabelIdRef\.current[\s\S]*requestCameraFrame\(\)/,
-    "the newly connected pending ref guarantees another interactive camera frame",
-  );
-  const labelRefStart = source.indexOf("labelElementsRef.current.set(label.id, element)");
-  const labelRefEnd = source.indexOf("} else labelElementsRef.current.delete", labelRefStart);
-  assert.doesNotMatch(
-    source.slice(labelRefStart, labelRefEnd),
-    /pendingLabelWindowPaintRef\.current = true/,
-    "connecting an already-published target does not leave a synthetic paint flag",
-  );
 });
 
 test("keyboard focus falls back honestly to the first interactive word in its promised batch", () => {

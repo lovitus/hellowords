@@ -385,7 +385,21 @@ export function computeScenePlacements(
   function placeInFreeSlot(candidate: Candidate) {
     const { anchorX, anchorY, width, height } = candidate;
     if (!candidate.priority && anchorIsCovered(anchorX, anchorY)) return;
-    const preferred = preferredOffsets?.get(candidate.label.id);
+    const previous = preferredOffsets?.get(candidate.label.id);
+    const destination = options.returningOffsets?.get(candidate.label.id);
+    // A newly readable word may already have a remembered side of its object.
+    // If the old slot was blocked, bias the next search one short leader toward
+    // home. Measure the actual jump from the last painted position throughout.
+    let preferred = previous ?? destination;
+    if (previous && destination) {
+      const dx = destination.offsetX - previous.offsetX;
+      const dy = destination.offsetY - previous.offsetY;
+      const distance = Math.hypot(dx, dy);
+      if (distance > 0) {
+        const step = Math.min(1, LEADER_DISTANCES[0] / distance);
+        preferred = { offsetX: previous.offsetX + dx * step, offsetY: previous.offsetY + dy * step };
+      }
+    }
     if (preferred) {
       // A pill grazing the edge can slide along it while its anchor stays on
       // screen. Try that minimum translation before changing leader direction.
@@ -393,7 +407,9 @@ export function computeScenePlacements(
       const oldY = anchorY + preferred.offsetY;
       const x = Math.max(left + width / 2, Math.min(right - width / 2, oldX));
       const y = Math.max(top + height / 2, Math.min(bottom - height / 2, oldY));
-      if ((x !== oldX || y !== oldY) && Math.hypot(x - oldX, y - oldY) <= MAX_SLOT_SHIFT
+      const from = previous ?? preferred;
+      if ((x !== oldX || y !== oldY)
+        && Math.hypot(x - anchorX - from.offsetX, y - anchorY - from.offsetY) <= MAX_SLOT_SHIFT
         && !pointInRect(anchorX, anchorY, rectAt(x, y, width, height), ANCHOR_CLEARANCE)) {
         const slot = freeSlot(candidate, x, y);
         if (slot) {
@@ -404,6 +420,7 @@ export function computeScenePlacements(
     }
     let closest: Slot | null = null;
     let smallestShift = Infinity;
+    let closestInReach = false;
     for (const distance of leaderDistances) {
       for (const { x: directionX, y: directionY } of DIRECTIONS) {
         const support = (width / 2) * Math.abs(directionX) + (height / 2) * Math.abs(directionY);
@@ -423,7 +440,9 @@ export function computeScenePlacements(
         const shift = preferred
           ? (pillCenterX - anchorX - preferred.offsetX) ** 2 + (pillCenterY - anchorY - preferred.offsetY) ** 2
           : 0;
-        if (shift >= smallestShift) continue;
+        const inReach = !previous || (pillCenterX - anchorX - previous.offsetX) ** 2
+          + (pillCenterY - anchorY - previous.offsetY) ** 2 <= MAX_SLOT_SHIFT ** 2;
+        if ((closestInReach && !inReach) || (closestInReach === inReach && shift >= smallestShift)) continue;
         const slot = freeSlot(candidate, pillCenterX, pillCenterY, distance === SHORT_LEADER_DISTANCE);
         if (!slot) continue;
         if (!preferred) {
@@ -448,12 +467,14 @@ export function computeScenePlacements(
         }
         closest = slot;
         smallestShift = shift;
+        closestInReach = inReach;
       }
     }
-    if (preferred && smallestShift > MAX_SLOT_SHIFT ** 2) {
+    if (preferred && (!closestInReach || smallestShift > MAX_SLOT_SHIFT ** 2)) {
       const freeShiftedSlot = (dx: number, dy: number): Slot | null => {
         const x = preferred.offsetX + dx;
         const y = preferred.offsetY + dy;
+        if (previous && (x - previous.offsetX) ** 2 + (y - previous.offsetY) ** 2 > MAX_SLOT_SHIFT ** 2) return null;
         const gapX = Math.max(0, Math.abs(x) - width / 2);
         const gapY = Math.max(0, Math.abs(y) - height / 2);
         if (Math.max(gapX, gapY) <= ANCHOR_CLEARANCE || Math.hypot(gapX, gapY) > MAX_SLOT_SHIFT) return null;
@@ -481,13 +502,16 @@ export function computeScenePlacements(
       if (closest) {
         // A narrow opening between leaders can fall between the sampled rays.
         // Before accepting a distant slot, fill those gaps around the old pill.
-        for (const step of [16, 8, 4]) {
-          const extent = Math.floor(MAX_SLOT_SHIFT / step) * step;
+        for (const step of options.returningOffsets ? [16, 8, 4, 1] : [16, 8, 4]) {
+          // A one-pixel adjustment around the old pill can fit between two
+          // converging leaders. Only refine the immediate neighbourhood.
+          const extent = step === 1 ? LEADER_DISTANCES[0] : Math.floor(MAX_SLOT_SHIFT / step) * step;
+          const previousStep = step === 1 ? 4 : 2 * step;
           let nearest: Slot | null = null;
           let nearestSquared = MAX_SLOT_SHIFT ** 2;
           for (let dy = -extent; dy <= extent; dy += step) {
             for (let dx = -extent; dx <= extent; dx += step) {
-              if (step < 16 && dx % (2 * step) === 0 && dy % (2 * step) === 0) continue;
+              if (step < 16 && dx % previousStep === 0 && dy % previousStep === 0) continue;
               const squared = dx * dx + dy * dy;
               if (squared >= nearestSquared) continue;
               const slot = freeShiftedSlot(dx, dy);
@@ -531,17 +555,30 @@ export function computeScenePlacements(
       const dy = old.offsetY - dest.offsetY;
       const distance = Math.hypot(dx, dy);
       const remaining = options.remainingReturnTravel;
-      let x = candidate.anchorX + old.offsetX;
-      let y = candidate.anchorY + old.offsetY;
-      if (remaining !== undefined && distance > remaining) {
-        x = candidate.anchorX + dest.offsetX + dx * remaining / distance;
-        y = candidate.anchorY + dest.offsetY + dy * remaining / distance;
-        if (pointInRect(candidate.anchorX, candidate.anchorY, rectAt(x, y, candidate.width, candidate.height), ANCHOR_CLEARANCE)) {
-          claim.released = false;
-          continue;
+      const radius = Math.min(distance, remaining ?? distance);
+      const x = radius === distance ? old.offsetX : dest.offsetX + dx * radius / distance;
+      const y = radius === distance ? old.offsetY : dest.offsetY + dy * radius / distance;
+      const tryOffset = (offsetX: number, offsetY: number): Slot | null => {
+        if (Math.abs(offsetX) <= candidate.width / 2 + ANCHOR_CLEARANCE
+          && Math.abs(offsetY) <= candidate.height / 2 + ANCHOR_CLEARANCE) return null;
+        return freeSlot(candidate, candidate.anchorX + offsetX, candidate.anchorY + offsetY);
+      };
+      let slot = tryOffset(x, y);
+      if (!slot && distance > MAX_SLOT_SHIFT && radius > 0) {
+        // The direct path can run through another pill or its own object.
+        // Move around it while staying within the distance left to the stop.
+        for (const step of LOCAL_SHIFT_DISTANCES) {
+          for (const [offsetX, offsetY] of LOCAL_SHIFT_DIRECTIONS) {
+            const trialX = x + offsetX * step;
+            const trialY = y + offsetY * step;
+            if (Math.hypot(trialX - dest.offsetX, trialY - dest.offsetY) > radius
+              || Math.hypot(trialX - old.offsetX, trialY - old.offsetY) > MAX_SLOT_SHIFT) continue;
+            slot = tryOffset(trialX, trialY);
+            if (slot) break;
+          }
+          if (slot) break;
         }
       }
-      const slot = freeSlot(candidate, x, y);
       if (slot) occupy(candidate, slot);
       else claim.released = false;
     }

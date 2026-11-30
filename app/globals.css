@@ -943,12 +943,15 @@ a:focus-visible {
   pointer-events: none;
 }
 
+.word-mirrors {
+  display: contents;
+}
+
 .word-label {
   position: absolute;
   top: 0;
   left: 0;
-  /* Separate the English and translated text in the accessible button name. */
-  display: flex;
+  display: block;
   width: 1px;
   height: 1px;
   padding: 0;

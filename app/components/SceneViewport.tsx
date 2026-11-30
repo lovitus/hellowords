@@ -53,6 +53,7 @@ import {
   type SceneLabelProtectedRegion,
 } from "../domain";
 import { getScenePresentation } from "../lib/scene-presentation";
+import { SceneWordButtons } from "./SceneWordButtons";
 import { decodedSceneAssetCache } from "../lib/decoded-scene-asset-cache";
 import {
   canvasLabelSizer,
@@ -537,6 +538,10 @@ function syncWordMirror(element: HTMLButtonElement, visible: boolean, interactiv
   if (element.tabIndex !== tabIndex) element.tabIndex = tabIndex;
   setAttributeIfChanged(element, "aria-hidden", String(!interactive));
   wordMirrorStates.set(element, { visible, interactive, adaptive });
+}
+
+function resetWordMirror(button: HTMLButtonElement) {
+  syncWordMirror(button, false, false, false);
 }
 
 function syncMotionFrozenLayer(element: HTMLElement, frozen: boolean): void {
@@ -2134,7 +2139,7 @@ export function SceneViewport({
   useLayoutEffect(() => {
     if (pendingLabelWindowPaintRef.current) {
       pendingLabelWindowPaintRef.current = false;
-      // Ref callbacks have installed the new buttons. Paint their projected
+      // The word group has installed the new buttons. Paint their projected
       // geometry synchronously so data-visible never exposes a zero-position
       // label between the React window swap and the next browser frame.
       if (frameRef.current !== null) {
@@ -3203,7 +3208,7 @@ export function SceneViewport({
     }
   }, [atlasOverviewMode, cancelAtlasHover, paintWordFocus, requestCameraFrame]);
 
-  const blurWord = useCallback((event: React.FocusEvent<HTMLButtonElement>) => {
+  const blurWord = useCallback((event: React.FocusEvent<HTMLDivElement>) => {
     const hadStationaryFocus = stationaryWordViewRef.current !== null;
     if (!stationaryWordViewRef.current?.pointerLabelId) stationaryWordViewRef.current = null;
     const next = event.relatedTarget;
@@ -3214,55 +3219,22 @@ export function SceneViewport({
     else requestCameraFrame();
   }, [atlasOverviewMode, paintWordFocus, requestCameraFrame, scheduleAtlasHover]);
 
-  const wordButtons = useMemo(() => labelsForRender.map((label) => {
-    const semanticStyle = labelSemanticStyles.get(label.id);
-    return (
-      <button
-        key={label.id}
-        ref={(element) => {
-          if (element) {
-            labelElementsRef.current.set(label.id, element);
-            if (label.id === pendingKeyboardFocusLabelIdRef.current) requestCameraFrame();
-          } else labelElementsRef.current.delete(label.id);
-        }}
-        type="button"
-        className="word-label"
-        data-testid={atlasOverviewMode ? "atlas-category-word" : "word-label"}
-        data-atlas-category-word={atlasOverviewMode ? "true" : undefined}
-        data-category-id={atlasOverviewMode ? atlasCategoryId ?? undefined : undefined}
-        data-label-id={label.id}
-        data-word={label.word}
-        data-lod={label.minLevel ?? 0}
-        data-anchor-x={label.x}
-        data-anchor-y={label.y}
-        data-semantic-group={semanticStyle?.semanticGroup}
-        data-palette-index={semanticStyle?.paletteIndex}
-        data-visible="false"
-        data-interactive="false"
-        data-adaptive="false"
-        tabIndex={-1}
-        aria-hidden="true"
-        onClick={(event) => {
-          event.stopPropagation();
-          if (atlasOverviewMode) cancelAtlasHover();
-          selectedLabelIdRef.current = label.id;
-          requestCameraFrame();
-          reportClickedLabel(label);
-          onSelectWord(label);
-        }}
-        onFocus={() => focusWord(label.id)}
-        onBlur={blurWord}
-      >
-        {label.word}
-        {meaningVisible ? (
-          <span className="word-translation" data-testid="word-translation">
-            {label.translation}
-          </span>
-        ) : null}
-      </button>
-    );
-  }), [atlasCategoryId, atlasOverviewMode, blurWord, cancelAtlasHover, focusWord, labelSemanticStyles,
-    labelsForRender, meaningVisible, onSelectWord, reportClickedLabel, requestCameraFrame]);
+  const wordButtons = (
+    <SceneWordButtons labels={labelsForRender} elementsRef={labelElementsRef} styles={labelSemanticStyles}
+      category={atlasOverviewMode ? atlasCategoryId ?? undefined : undefined}
+      bilingual={meaningVisible} reset={resetWordMirror} onMountWords={requestCameraFrame}
+      onFocus={focusWord} onBlur={blurWord}
+      onSelect={id => {
+        const label = labelsById.get(id);
+        if (!label) return;
+        if (atlasOverviewMode) cancelAtlasHover();
+        selectedLabelIdRef.current = id;
+        requestCameraFrame();
+        reportClickedLabel(label);
+        onSelectWord(label);
+      }}
+    />
+  );
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!viewerInteractive || committingRef.current || continuitySettlingRef.current) return;

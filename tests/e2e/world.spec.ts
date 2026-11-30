@@ -21,6 +21,8 @@ interface SceneLabelContract {
   readonly id: string;
   readonly labels: ReadonlyArray<{
     readonly id: string;
+    readonly word: string;
+    readonly translation: string;
     readonly x: number;
     readonly y: number;
     readonly minLevel?: number;
@@ -268,12 +270,10 @@ test("starts as a calm target-language world and persists the meaning toggle", a
   await openWorld(page);
 
   const toggle = page.getByTestId("meaning-toggle");
-  const translations = page.getByTestId("word-translation");
   const detailCue = page.locator(
     '[data-testid="scene-vocabulary-cue"][data-cue-source="authored-zone"]',
   ).first();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
-  await expect(translations).toHaveCount(0);
   await expect(detailCue).toHaveCount(0);
   await expect(page.getByTestId("word-label")).toHaveCount(0);
   const category = page.getByTestId("atlas-category").first();
@@ -293,6 +293,12 @@ test("starts as a calm target-language world and persists the meaning toggle", a
   const categoryWords = page.getByTestId("atlas-category-word");
   await expect.poll(() => categoryWords.count()).toBeGreaterThan(0);
   await expect(categoryWords.first()).toHaveAttribute("data-category-id", "school");
+  const readable = categoryWords.and(page.locator('[data-interactive="true"]')).first();
+  const labelId = await readable.getAttribute("data-label-id");
+  const contract = (await currentSceneLabelContract(page)).labels.find(label => label.id === labelId);
+  if (!contract) throw new Error(`School word ${labelId} is missing from the scene contract`);
+  await expect(categoryWords.and(page.locator(`[data-label-id="${contract.id}"]`)))
+    .toHaveAccessibleName(`${contract.word} ${contract.translation}`);
   await expect(page.locator('[data-testid="atlas-category-word"][data-category-id="science"]'))
     .toHaveCount(0);
   await expect(page.getByTestId("atlas-category-vocabulary")).toHaveCount(0);
@@ -426,13 +432,13 @@ test("a selected word reveals its meaning while global scene meanings stay off",
   await expect(label).toBeVisible();
   const word = await label.getAttribute("data-word");
   expect(word, "the selected visible label must expose its target-language word").toBeTruthy();
+  await expect(label).toHaveAccessibleName(word!);
   await clickPaintedWord(page, (await label.getAttribute("data-label-id"))!);
   const card = page.getByRole("complementary", { name: `${word!} word details` });
   await expect(card).toBeVisible();
   const selectedMeaning = card.locator("p").first();
   await expect(selectedMeaning).toContainText(/\p{Script=Han}/u);
   await expect(selectedMeaning).not.toContainText("释义已关闭");
-  await expect(page.getByTestId("word-translation")).toHaveCount(0);
 
   const meaning = await selectedMeaning.innerText();
   await toggle.click();
