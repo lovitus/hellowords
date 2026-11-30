@@ -1,4 +1,4 @@
-name: Verify hospital lab report pickup and parent returns
+name: Verify the airport departures board and check-in return
 on:
   workflow_dispatch:
     inputs:
@@ -11,11 +11,10 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: a30b0cde45518a5acb78f9f4b93bece3253aaa9c
-  OLD_BUILD: 173b41da59a2d520bd1f0a710af6fb218d743871
+  BASELINE: 68c731f1c3f9553fd128cd073bd32fe87be6883a
   PRODUCT: ${{ inputs.candidate }}
-  LAB_TEST: patients collect a lab report and zoom back to the ticket dispenser
-  CORE_TESTS: patients collect a lab report and zoom back to the ticket dispenser|patients check in and read their payment equipment before returning to reception|school arrivals can look up the class timetable and practise pickup before returning home|travelers read photographed objects from baggage claim to customs inspection and back|the hospital reception desk leads through its dialysis doorway and both photographs remain readable on return
+  FLIGHT_TEST: travelers read the departures board and return to their check-in counter
+  CORE_TESTS: travelers read the departures board and return to their check-in counter|patients collect a lab report and zoom back to the ticket dispenser|patients check in and read their payment equipment before returning to reception|school arrivals can look up the class timetable and practise pickup before returning home|travelers read photographed objects from baggage claim to customs inspection and back|the hospital reception desk leads through its dialysis doorway and both photographs remain readable on return
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -37,6 +36,7 @@ jobs:
           GITHUB_SHA="$PRODUCT" npm run build > "$RUNNER_TEMP/build.log" 2>&1
           GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/analysis.log" 2>&1
           python ../.github/check-product-inventory.py "$PRODUCT"
+          echo 'bc3c2e3e614e2207f3be8756616d9944776b8ed98f8889e24da61e7107abba00  dist/client/scenes/airport-flight-information-v1.jpg' | sha256sum -c -
       - uses: actions/upload-artifact@v5
         with:
           name: production-dist-${{ env.PRODUCT }}
@@ -66,7 +66,7 @@ jobs:
         uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: lab-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
+          name: flight-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
           path: ${{ runner.temp }}/evidence
           if-no-files-found: error
           retention-days: 7
@@ -119,21 +119,21 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46365197381"
-          artifact-ids: "15352421388"
+          run-id: "46371095236"
+          artifact-ids: "15354293603"
           path: product
           merge-multiple: true
       - &browser
         name: Install the locked Chromium
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Touch the lab entrance on the archived reception photograph
+      - name: Touch the flight information board on the archived check-in photograph
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$OLD_BUILD" 0697573cf477f6b1e865a6925b71768a3d2e556b1a1584cd131611228b139843
+          python ../.github/check-product-inventory.py "$BASELINE" 90a1425e0391af2f6fe3e307d730eb1c6043977eaf9a77a01ee47abcbedf278a
           mkdir -p "$RUNNER_TEMP/evidence"
           set +e
-          ./node_modules/.bin/playwright test tests/e2e/lab-patient-services.spec.ts --grep="$LAB_TEST" \
+          ./node_modules/.bin/playwright test tests/e2e/airport-flight-information.spec.ts --grep="$FLIGHT_TEST" \
             --project=chromium --project=mobile-chromium --workers=2 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/before.log" 2>&1
           result=$?
           set -e
@@ -156,7 +156,7 @@ jobs:
       - *dependencies
       - *product
       - *browser
-      - name: Verify lab report pickup and existing hospital, school and airport returns
+      - name: Verify the departures board and existing hospital, school and airport returns
         working-directory: product
         env:
           PROJECT: ${{ matrix.project }}
@@ -164,7 +164,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/evidence"
           ./node_modules/.bin/playwright test tests/e2e --grep="$CORE_TESTS" --project="$PROJECT" \
             --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/core.log" 2>&1
-          jq -e '(.cases|length)==5 and all(.cases[]; .status=="passed" and .complete)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e '(.cases|length)==6 and all(.cases[]; .status=="passed" and .complete)' "$RUNNER_TEMP/evidence/browser.json"
       - *seal
       - *evidence
   journeys:
@@ -236,7 +236,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v5
         with:
-          pattern: lab-journeys-*
+          pattern: flight-journeys-*
           path: results
       - name: Require full regression evidence across eight shards
         run: |

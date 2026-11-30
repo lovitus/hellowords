@@ -14,6 +14,10 @@ const lab = "lab-patient-services";
 const kiosk = "lab-report-kiosk";
 const labPhoto = "/scenes/lab-patient-services-v1.jpg";
 const kioskPhoto = "/scenes/lab-report-kiosk-v1.jpg";
+const departures = "airport-flight-information";
+const departuresPhoto = "/scenes/airport-flight-information-v1.jpg";
+const checkIn = "check-in-counter";
+const checkInPhoto = "/scenes/check-in-counter-premium-v1.jpg";
 const campusTitle = "school arrivals can look up the class timetable and practise pickup before returning home";
 const required = {
   [cafe]: ["enter-cafe-pastry-case", "pastry-in-case", "pastry-magnified", "case-index", "returned-cafe-object", "cafe-index",
@@ -29,7 +33,7 @@ module.exports = class PhotoReporter {
     const story = path.basename(test.location.file, ".spec.ts");
     const device = test.parent.project().name;
     const isCampus = story === "scene-conversations" && test.title === campusTitle;
-    const core = isCampus || story === arrivals || story === dialysis || story === registration || story === lab;
+    const core = isCampus || [arrivals, dialysis, registration, lab, departures].includes(story);
     const record = { story, title: test.title, device, status: result.status, durationMs: result.duration };
     this.cases.push(record);
     if (!core && !required[story] && ["passed", "skipped"].includes(result.status)) return;
@@ -47,6 +51,34 @@ module.exports = class PhotoReporter {
       fs.writeFileSync(path.join(dest, `${name}.${image ? "png" : "json"}`), buffer);
       if (image) photos.add(name);
       else words[name.endsWith("-result") ? name.slice(0, -7) : name] = JSON.parse(buffer);
+    }
+    if (story === departures) {
+      const entrance = words[`enter-${departures}`];
+      const tap = photos.has(`enter-${departures}`) && entrance?.from === checkIn
+        && entrance.x === 800 && entrance.y === 107 && entrance.point?.visible === true;
+      record.oldEntranceMissing = result.status === "failed" && tap && entrance.hitTarget !== departures
+        && entrance.scene === checkIn && entrance.photo === checkInPhoto
+        && result.errors.some(e => e.message?.includes(`in ${checkIn} opens ${departures}`));
+      const boardRead = name => {
+        const row = words[name];
+        return photos.has(name) && row?.scene === departures && row.photo === departuresPhoto && row.point?.visible === true
+          && row.x === 1135 && row.y === 335 && row.word === "gate change notice" && row.meaning === "登机口变更提示";
+      };
+      const gesture = words["gate-change-notice-gesture"];
+      const index = words["missed-announcement-index"];
+      const returned = words["returned-counter-word"];
+      record.complete = result.status === "passed" && tap && entrance.scene === departures
+        && entrance.photo === departuresPhoto && entrance.hitTarget === departures
+        && boardRead("flight-status-arrival") && boardRead("flight-status-magnified")
+        && words["flight-status-magnified"].scale >= 3.4 && photos.has("gate-change-notice-end")
+        && gesture?.scene === departures && gesture.asset === departuresPhoto && gesture.x === 1135 && gesture.y === 335
+        && gesture.scale >= 3.4 && photos.has("missed-announcement-index") && index?.scene === departures
+        && index.photo === departuresPhoto && index.word === "missed boarding announcement" && index.meaning === "错过登机广播"
+        && index.markerCount === 0 && Boolean(index.before) && index.before === index.after
+        && photos.has("returned-counter-word") && returned?.scene === checkIn && returned.photo === checkInPhoto
+        && returned.point?.visible === true && returned.x === 572 && returned.y === 90
+        && returned.word === "blank information screen" && returned.meaning === "空白信息屏";
+      return;
     }
     if (story === lab) {
       const entrance = words["enter-lab-patient-services"];
