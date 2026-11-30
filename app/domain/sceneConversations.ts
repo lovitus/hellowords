@@ -6,6 +6,24 @@ export interface SceneConversation {
 }
 
 export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversation[]>> = {
+  "airport-flight-information": [
+    { title: "看懂出发航班屏", roles: ["旅客", "机场工作人员"], lines: [
+      ["I'm flying to Lisbon. How do I find my flight on this board?", "我要飞里斯本。怎么在这块屏上找到我的航班？"],
+      ["Look for the flight number on your boarding pass.", "先看您登机牌上的航班号。"],
+      ["It's NX 214. I see 09:20 next to it. Is that the boarding time?", "是 NX 214。我看到旁边写着 09:20。那是登机时间吗？"],
+      ["That's the departure time. The green word on the right says “Boarding.”", "那是起飞时间。右边绿色的 Boarding 表示正在登机。"],
+      ["So I should go to gate B12 now?", "那我现在就该去 B12 登机口了？"],
+      ["Yes. Follow the arrow on the sign marked “Gates.”", "对。跟着写有 Gates 的指示牌上的箭头走。"],
+    ] },
+    { title: "确认登机口变更", roles: ["旅客", "机场工作人员"], lines: [
+      ["I missed the announcement for the Oslo flight. Has the gate changed?", "我错过了奥斯陆航班的广播。登机口改了吗？"],
+      ["Let's check the board together. What's your flight number?", "我们一起看一下航显屏。您的航班号是多少？"],
+      ["NX 308. My boarding pass still shows the old gate.", "NX 308。我的登机牌上还是原来的登机口。"],
+      ["Find NX 308, then read across that row. It shows gate C06.", "找到 NX 308，再沿着这一行往右看。现在显示的是 C06 登机口。"],
+      ["Does “Gate changed” mean the flight is delayed too?", "Gate changed 是说这个航班也延误了吗？"],
+      ["It means the gate has changed. The departure time still shows 09:45.", "它表示登机口变更了。屏上显示的起飞时间还是 09:45。"],
+    ] },
+  ],
   "lab-patient-services": [
     { title: "取号候办", roles: ["来访者", "服务台工作人员"], lines: [
       ["I'm here for a lab test. Do I need to take a number?", "我来做检验，需要先取号吗？"],

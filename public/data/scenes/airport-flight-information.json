@@ -1,0 +1,1967 @@
+{
+  "id": "airport-flight-information",
+  "title": "Airport departures board",
+  "translation": "出发航班信息屏",
+  "subtitle": "Read three sample departures, check a changed gate and follow the signs through the departure lounge.",
+  "asset": "/scenes/airport-flight-information-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "check-in-counter",
+  "labels": [
+    {
+      "id": "airport-flight-information-departures",
+      "word": "Departures",
+      "translation": "出发航班",
+      "x": 629,
+      "y": 127,
+      "priority": 1.01,
+      "minLevel": 0,
+      "sourceVisualRegion": "airport-flight-information-region-departures",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-takeoff-pictogram",
+      "word": "takeoff pictogram",
+      "translation": "起飞图标",
+      "x": 364,
+      "y": 124,
+      "priority": 2.011,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-takeoff-pictogram",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-departure-time-column",
+      "word": "departure time column",
+      "translation": "起飞时间栏",
+      "x": 364,
+      "y": 207,
+      "priority": 3.012,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-departure-time-column",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-flight-number-column",
+      "word": "flight number column",
+      "translation": "航班号栏",
+      "x": 535,
+      "y": 207,
+      "priority": 3.013,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-flight-number-column",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-destination-column",
+      "word": "destination column",
+      "translation": "目的地栏",
+      "x": 747,
+      "y": 206,
+      "priority": 3.014,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-destination-column",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-gate-column",
+      "word": "gate column",
+      "translation": "登机口栏",
+      "x": 951,
+      "y": 206,
+      "priority": 3.015,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-gate-column",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-flight-status-column",
+      "word": "flight status column",
+      "translation": "航班状态栏",
+      "x": 1084,
+      "y": 205,
+      "priority": 2.016,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-flight-status-column",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-header-rule",
+      "word": "header rule",
+      "translation": "表头分隔线",
+      "x": 859,
+      "y": 237,
+      "priority": 5.017,
+      "minLevel": 4,
+      "sourceVisualRegion": "airport-flight-information-region-header-rule",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-departure-screen-casing",
+      "word": "departure screen casing",
+      "translation": "航显屏外壳",
+      "x": 700,
+      "y": 75,
+      "priority": 4.018,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-departure-screen-casing",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-twenty-past-nine",
+      "word": "twenty past nine",
+      "translation": "九点二十分",
+      "x": 371,
+      "y": 273,
+      "priority": 3.019,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-twenty-past-nine",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-nx-214",
+      "word": "NX 214",
+      "translation": "NX 214 航班",
+      "x": 554,
+      "y": 272,
+      "priority": 3.02,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-nx-214",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-lisbon",
+      "word": "Lisbon",
+      "translation": "里斯本",
+      "x": 719,
+      "y": 270,
+      "priority": 2.021,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-lisbon",
+      "semanticRealmId": "people-society"
+    },
+    {
+      "id": "airport-flight-information-b12",
+      "word": "B12",
+      "translation": "B12 登机口",
+      "x": 946,
+      "y": 271,
+      "priority": 3.022,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-b12",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-boarding-in-progress",
+      "word": "boarding in progress",
+      "translation": "正在登机",
+      "x": 1104,
+      "y": 272,
+      "priority": 2.023,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-boarding-in-progress",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-a-quarter-to-ten",
+      "word": "a quarter to ten",
+      "translation": "九点四十五分",
+      "x": 370,
+      "y": 335,
+      "priority": 3.024,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-a-quarter-to-ten",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-nx-308",
+      "word": "NX 308",
+      "translation": "NX 308 航班",
+      "x": 553,
+      "y": 335,
+      "priority": 2.025,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-nx-308",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-oslo",
+      "word": "Oslo",
+      "translation": "奥斯陆",
+      "x": 697,
+      "y": 335,
+      "priority": 2.026,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-oslo",
+      "semanticRealmId": "people-society"
+    },
+    {
+      "id": "airport-flight-information-c06",
+      "word": "C06",
+      "translation": "C06 登机口",
+      "x": 950,
+      "y": 335,
+      "priority": 2.027,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-c06",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-gate-change-notice",
+      "word": "gate change notice",
+      "translation": "登机口变更提示",
+      "x": 1135,
+      "y": 335,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "airport-flight-information-region-gate-change-notice",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-ten-past-ten",
+      "word": "ten past ten",
+      "translation": "十点十分",
+      "x": 370,
+      "y": 398,
+      "priority": 3.029,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-ten-past-ten",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-nx-406",
+      "word": "NX 406",
+      "translation": "NX 406 航班",
+      "x": 554,
+      "y": 398,
+      "priority": 3.03,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-nx-406",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-vienna",
+      "word": "Vienna",
+      "translation": "维也纳",
+      "x": 719,
+      "y": 397,
+      "priority": 2.031,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-vienna",
+      "semanticRealmId": "people-society"
+    },
+    {
+      "id": "airport-flight-information-a04",
+      "word": "A04",
+      "translation": "A04 登机口",
+      "x": 947,
+      "y": 398,
+      "priority": 3.032,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-a04",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-delay-notice",
+      "word": "delay notice",
+      "translation": "航班延误提示",
+      "x": 1104,
+      "y": 396,
+      "priority": 2.033,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-delay-notice",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-departure-lounge-clock",
+      "word": "departure lounge clock",
+      "translation": "候机厅时钟",
+      "x": 157,
+      "y": 191,
+      "priority": 1.034,
+      "minLevel": 0,
+      "sourceVisualRegion": "airport-flight-information-region-departure-lounge-clock",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-clock-casing",
+      "word": "clock casing",
+      "translation": "钟壳",
+      "x": 100,
+      "y": 170,
+      "priority": 4.035,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-clock-casing",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-short-hand",
+      "word": "short hand",
+      "translation": "时针",
+      "x": 140,
+      "y": 163,
+      "priority": 4.036,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-short-hand",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-long-hand",
+      "word": "long hand",
+      "translation": "分针",
+      "x": 175,
+      "y": 146,
+      "priority": 4.037,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-long-hand",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-twelve-oclock-marker",
+      "word": "twelve o'clock marker",
+      "translation": "十二点钟刻度",
+      "x": 158,
+      "y": 117,
+      "priority": 5.038,
+      "minLevel": 4,
+      "sourceVisualRegion": "airport-flight-information-region-twelve-oclock-marker",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-exposed-brick",
+      "word": "exposed brick",
+      "translation": "裸露砖面",
+      "x": 73,
+      "y": 244,
+      "priority": 3.039,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-exposed-brick",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-mortar-joint",
+      "word": "mortar joint",
+      "translation": "砖缝",
+      "x": 73,
+      "y": 266,
+      "priority": 5.04,
+      "minLevel": 4,
+      "sourceVisualRegion": "airport-flight-information-region-mortar-joint",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-square-planter",
+      "word": "square planter",
+      "translation": "方形花盆",
+      "x": 183,
+      "y": 482,
+      "priority": 2.041,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-square-planter",
+      "semanticRealmId": "nature-life"
+    },
+    {
+      "id": "airport-flight-information-trailing-foliage",
+      "word": "trailing foliage",
+      "translation": "垂挂的枝叶",
+      "x": 128,
+      "y": 492,
+      "priority": 4.042,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-trailing-foliage",
+      "semanticRealmId": "nature-life"
+    },
+    {
+      "id": "airport-flight-information-glossy-leaves",
+      "word": "glossy leaves",
+      "translation": "有光泽的叶片",
+      "x": 192,
+      "y": 354,
+      "priority": 3.043,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-glossy-leaves",
+      "semanticRealmId": "nature-life"
+    },
+    {
+      "id": "airport-flight-information-ribbed-suitcase",
+      "word": "ribbed suitcase",
+      "translation": "条纹硬壳行李箱",
+      "x": 261,
+      "y": 813,
+      "priority": 1.044,
+      "minLevel": 0,
+      "sourceVisualRegion": "airport-flight-information-region-ribbed-suitcase",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-luggage-handle-grip",
+      "word": "luggage handle grip",
+      "translation": "箱包拉手握把",
+      "x": 275,
+      "y": 565,
+      "priority": 3.045,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-luggage-handle-grip",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-telescoping-handle-rail",
+      "word": "telescoping handle rail",
+      "translation": "伸缩拉杆管",
+      "x": 242,
+      "y": 656,
+      "priority": 3.046,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-telescoping-handle-rail",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-top-carry-handle",
+      "word": "top carry handle",
+      "translation": "顶部提手",
+      "x": 270,
+      "y": 713,
+      "priority": 4.047,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-top-carry-handle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-blank-luggage-tag",
+      "word": "blank luggage tag",
+      "translation": "空白行李牌",
+      "x": 334,
+      "y": 784,
+      "priority": 2.048,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-blank-luggage-tag",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-tag-cord",
+      "word": "tag cord",
+      "translation": "行李牌挂绳",
+      "x": 330,
+      "y": 733,
+      "priority": 4.049,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-tag-cord",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-suitcase-zipper-track",
+      "word": "suitcase zipper track",
+      "translation": "行李箱拉链轨",
+      "x": 181,
+      "y": 828,
+      "priority": 5.05,
+      "minLevel": 4,
+      "sourceVisualRegion": "airport-flight-information-region-suitcase-zipper-track",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-shell-groove",
+      "word": "shell groove",
+      "translation": "箱壳凹槽",
+      "x": 265,
+      "y": 847,
+      "priority": 5.051,
+      "minLevel": 4,
+      "sourceVisualRegion": "airport-flight-information-region-shell-groove",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-airport-waiting-seats",
+      "word": "airport waiting seats",
+      "translation": "机场候机座椅",
+      "x": 588,
+      "y": 613,
+      "priority": 1.052,
+      "minLevel": 0,
+      "sourceVisualRegion": "airport-flight-information-region-airport-waiting-seats",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-fabric-seat-cushion",
+      "word": "fabric seat cushion",
+      "translation": "布面坐垫",
+      "x": 599,
+      "y": 690,
+      "priority": 3.053,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-fabric-seat-cushion",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-metal-seat-arm",
+      "word": "metal seat arm",
+      "translation": "金属椅扶手",
+      "x": 510,
+      "y": 620,
+      "priority": 3.054,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-metal-seat-arm",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-end-armrest",
+      "word": "end armrest",
+      "translation": "端部扶手",
+      "x": 689,
+      "y": 679,
+      "priority": 3.055,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-end-armrest",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-twin-usb-ports",
+      "word": "twin USB ports",
+      "translation": "双 USB 接口",
+      "x": 689,
+      "y": 649,
+      "priority": 4.056,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-twin-usb-ports",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-seat-support-beam",
+      "word": "seat support beam",
+      "translation": "座椅支撑横梁",
+      "x": 582,
+      "y": 728,
+      "priority": 4.057,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-seat-support-beam",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-angled-chair-leg",
+      "word": "angled chair leg",
+      "translation": "斜椅腿",
+      "x": 53,
+      "y": 764,
+      "priority": 4.058,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-angled-chair-leg",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-seat-foot-pad",
+      "word": "seat foot pad",
+      "translation": "椅脚垫片",
+      "x": 35,
+      "y": 817,
+      "priority": 5.059,
+      "minLevel": 4,
+      "sourceVisualRegion": "airport-flight-information-region-seat-foot-pad",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-gate-direction-sign",
+      "word": "gate direction sign",
+      "translation": "登机口指路牌",
+      "x": 1408,
+      "y": 603,
+      "priority": 1.06,
+      "minLevel": 0,
+      "sourceVisualRegion": "airport-flight-information-region-gate-direction-sign",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-gates",
+      "word": "Gates",
+      "translation": "登机口",
+      "x": 1410,
+      "y": 435,
+      "priority": 3.061,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-gates",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-right-pointing-arrow",
+      "word": "right-pointing arrow",
+      "translation": "向右箭头",
+      "x": 1418,
+      "y": 494,
+      "priority": 2.062,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-right-pointing-arrow",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-airplane-sign-symbol",
+      "word": "airplane sign symbol",
+      "translation": "指路牌飞机符号",
+      "x": 1413,
+      "y": 360,
+      "priority": 4.063,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-airplane-sign-symbol",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-sign-footplate",
+      "word": "sign footplate",
+      "translation": "标牌底板",
+      "x": 1410,
+      "y": 732,
+      "priority": 4.064,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-sign-footplate",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-parked-airliner",
+      "word": "parked airliner",
+      "translation": "停靠的客机",
+      "x": 1512,
+      "y": 429,
+      "priority": 2.065,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-parked-airliner",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-aircraft-tail-fin",
+      "word": "aircraft tail fin",
+      "translation": "飞机垂直尾翼",
+      "x": 1553,
+      "y": 397,
+      "priority": 4.066,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-aircraft-tail-fin",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-landing-gear-wheels",
+      "word": "landing gear wheels",
+      "translation": "起落架机轮",
+      "x": 1516,
+      "y": 448,
+      "priority": 5.067,
+      "minLevel": 4,
+      "sourceVisualRegion": "airport-flight-information-region-landing-gear-wheels",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-display-support-pillar",
+      "word": "display support pillar",
+      "translation": "航显支柱",
+      "x": 447,
+      "y": 704,
+      "priority": 2.068,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-display-support-pillar",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-pillar-footplate",
+      "word": "pillar footplate",
+      "translation": "支柱底板",
+      "x": 462,
+      "y": 861,
+      "priority": 4.069,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-pillar-footplate",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-tactile-guidance-path",
+      "word": "tactile guidance path",
+      "translation": "盲道引导带",
+      "x": 1026,
+      "y": 699,
+      "priority": 2.07,
+      "minLevel": 1,
+      "sourceVisualRegion": "airport-flight-information-region-tactile-guidance-path",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-raised-guide-rib",
+      "word": "raised guide rib",
+      "translation": "盲道凸条",
+      "x": 1212,
+      "y": 876,
+      "priority": 5.071,
+      "minLevel": 4,
+      "sourceVisualRegion": "airport-flight-information-region-raised-guide-rib",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-tile-grout-line",
+      "word": "tile grout line",
+      "translation": "地砖填缝线",
+      "x": 867,
+      "y": 795,
+      "priority": 4.072,
+      "minLevel": 3,
+      "sourceVisualRegion": "airport-flight-information-region-tile-grout-line",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-slatted-wood-ceiling",
+      "word": "slatted wood ceiling",
+      "translation": "木格栅吊顶",
+      "x": 972,
+      "y": 35,
+      "priority": 3.073,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-slatted-wood-ceiling",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-ceiling-strip-light",
+      "word": "ceiling strip light",
+      "translation": "条形顶灯",
+      "x": 708,
+      "y": 43,
+      "priority": 3.074,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-ceiling-strip-light",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "airport-flight-information-concrete-support-column",
+      "word": "concrete support column",
+      "translation": "混凝土承重柱",
+      "x": 1206,
+      "y": 540,
+      "priority": 3.075,
+      "minLevel": 2,
+      "sourceVisualRegion": "airport-flight-information-region-concrete-support-column",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "visualRegions": [
+    {
+      "id": "airport-flight-information-region-departures",
+      "kind": "object",
+      "description": "Large white Departures heading at the top of the display.",
+      "x": 583,
+      "y": 112,
+      "width": 92,
+      "height": 30
+    },
+    {
+      "id": "airport-flight-information-region-takeoff-pictogram",
+      "kind": "part",
+      "description": "White airplane silhouette above the short baseline beside the heading.",
+      "x": 353,
+      "y": 119,
+      "width": 22,
+      "height": 10
+    },
+    {
+      "id": "airport-flight-information-region-departure-time-column",
+      "kind": "part",
+      "description": "Time heading over the leftmost column.",
+      "x": 347,
+      "y": 201,
+      "width": 34,
+      "height": 12
+    },
+    {
+      "id": "airport-flight-information-region-flight-number-column",
+      "kind": "part",
+      "description": "Flight heading over the three NX flight numbers.",
+      "x": 517,
+      "y": 201,
+      "width": 36,
+      "height": 12
+    },
+    {
+      "id": "airport-flight-information-region-destination-column",
+      "kind": "part",
+      "description": "Destination heading over the city names.",
+      "x": 720,
+      "y": 200,
+      "width": 54,
+      "height": 12
+    },
+    {
+      "id": "airport-flight-information-region-gate-column",
+      "kind": "part",
+      "description": "Gate heading above B12, C06 and A04.",
+      "x": 935,
+      "y": 199,
+      "width": 32,
+      "height": 14
+    },
+    {
+      "id": "airport-flight-information-region-flight-status-column",
+      "kind": "part",
+      "description": "Status heading over the green and amber messages.",
+      "x": 1062,
+      "y": 199,
+      "width": 44,
+      "height": 12
+    },
+    {
+      "id": "airport-flight-information-region-header-rule",
+      "kind": "part",
+      "description": "Thin horizontal line between the column headings and the first flight.",
+      "x": 834,
+      "y": 236,
+      "width": 50,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-departure-screen-casing",
+      "kind": "part",
+      "description": "Top black frame above the Departures heading.",
+      "x": 675,
+      "y": 72,
+      "width": 50,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-twenty-past-nine",
+      "kind": "part",
+      "description": "09:20 in the time field of the first row.",
+      "x": 340,
+      "y": 265,
+      "width": 62,
+      "height": 16
+    },
+    {
+      "id": "airport-flight-information-region-nx-214",
+      "kind": "part",
+      "description": "White flight designator NX 214 in the first row.",
+      "x": 530,
+      "y": 264,
+      "width": 48,
+      "height": 16
+    },
+    {
+      "id": "airport-flight-information-region-lisbon",
+      "kind": "part",
+      "description": "Lisbon in the destination field of the top flight.",
+      "x": 693,
+      "y": 262,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "id": "airport-flight-information-region-b12",
+      "kind": "part",
+      "description": "Gate B12 to the right of Lisbon.",
+      "x": 930,
+      "y": 262,
+      "width": 32,
+      "height": 18
+    },
+    {
+      "id": "airport-flight-information-region-boarding-in-progress",
+      "kind": "part",
+      "description": "Green Boarding message in the Lisbon row.",
+      "x": 1071,
+      "y": 264,
+      "width": 66,
+      "height": 16
+    },
+    {
+      "id": "airport-flight-information-region-a-quarter-to-ten",
+      "kind": "part",
+      "description": "09:45 in the second row.",
+      "x": 342,
+      "y": 328,
+      "width": 56,
+      "height": 14
+    },
+    {
+      "id": "airport-flight-information-region-nx-308",
+      "kind": "part",
+      "description": "NX 308 in the flight field of the middle row, immediately left of Oslo.",
+      "x": 529,
+      "y": 327,
+      "width": 48,
+      "height": 16
+    },
+    {
+      "id": "airport-flight-information-region-oslo",
+      "kind": "part",
+      "description": "Oslo in the middle row, between NX 308 and C06.",
+      "x": 673,
+      "y": 327,
+      "width": 48,
+      "height": 16
+    },
+    {
+      "id": "airport-flight-information-region-c06",
+      "kind": "part",
+      "description": "C06 on the same line as NX 308, Oslo and the gate change notice.",
+      "x": 933,
+      "y": 326,
+      "width": 34,
+      "height": 18
+    },
+    {
+      "id": "airport-flight-information-region-gate-change-notice",
+      "kind": "part",
+      "description": "Amber Gate changed message in the status field of flight NX 308.",
+      "x": 1102,
+      "y": 326,
+      "width": 66,
+      "height": 18
+    },
+    {
+      "id": "airport-flight-information-region-ten-past-ten",
+      "kind": "part",
+      "description": "10:10 in the bottom time field.",
+      "x": 346,
+      "y": 390,
+      "width": 48,
+      "height": 16
+    },
+    {
+      "id": "airport-flight-information-region-nx-406",
+      "kind": "part",
+      "description": "NX 406 in the flight number field on the bottom line.",
+      "x": 530,
+      "y": 391,
+      "width": 48,
+      "height": 14
+    },
+    {
+      "id": "airport-flight-information-region-vienna",
+      "kind": "part",
+      "description": "Vienna in the destination field of the bottom flight.",
+      "x": 695,
+      "y": 390,
+      "width": 48,
+      "height": 14
+    },
+    {
+      "id": "airport-flight-information-region-a04",
+      "kind": "part",
+      "description": "Gate A04 to the right of Vienna.",
+      "x": 930,
+      "y": 391,
+      "width": 34,
+      "height": 14
+    },
+    {
+      "id": "airport-flight-information-region-delay-notice",
+      "kind": "part",
+      "description": "Amber Delayed message in the Vienna row.",
+      "x": 1075,
+      "y": 389,
+      "width": 58,
+      "height": 14
+    },
+    {
+      "id": "airport-flight-information-region-departure-lounge-clock",
+      "kind": "object",
+      "description": "White face of the round clock above the plants.",
+      "x": 147,
+      "y": 186,
+      "width": 20,
+      "height": 10
+    },
+    {
+      "id": "airport-flight-information-region-clock-casing",
+      "kind": "part",
+      "description": "Dark outer housing along the clock's left edge.",
+      "x": 98,
+      "y": 165,
+      "width": 4,
+      "height": 10
+    },
+    {
+      "id": "airport-flight-information-region-short-hand",
+      "kind": "part",
+      "description": "Short dark hand pointing left toward nine.",
+      "x": 137,
+      "y": 162,
+      "width": 6,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-long-hand",
+      "kind": "part",
+      "description": "Long thin diagonal hand pointing up and to the right.",
+      "x": 173,
+      "y": 144,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "airport-flight-information-region-twelve-oclock-marker",
+      "kind": "part",
+      "description": "Printed 12 at the top of the clock face.",
+      "x": 155,
+      "y": 114,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-exposed-brick",
+      "kind": "object",
+      "description": "Reddish rectangular brick in the wall below the clock.",
+      "x": 64,
+      "y": 238,
+      "width": 18,
+      "height": 12
+    },
+    {
+      "id": "airport-flight-information-region-mortar-joint",
+      "kind": "part",
+      "description": "Pale horizontal joint between red bricks below the clock.",
+      "x": 70,
+      "y": 265,
+      "width": 6,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-square-planter",
+      "kind": "object",
+      "description": "Flat light-colored face of the square planter beside the seating.",
+      "x": 175,
+      "y": 471,
+      "width": 16,
+      "height": 22
+    },
+    {
+      "id": "airport-flight-information-region-trailing-foliage",
+      "kind": "part",
+      "description": "Green leaves hanging down the planter's front face.",
+      "x": 124,
+      "y": 487,
+      "width": 8,
+      "height": 10
+    },
+    {
+      "id": "airport-flight-information-region-glossy-leaves",
+      "kind": "part",
+      "description": "Cluster of shiny green leaves to the right of the clock above the planter.",
+      "x": 185,
+      "y": 345,
+      "width": 14,
+      "height": 18
+    },
+    {
+      "id": "airport-flight-information-region-ribbed-suitcase",
+      "kind": "object",
+      "description": "Broad red shell on the front of the ribbed upright suitcase.",
+      "x": 241,
+      "y": 804,
+      "width": 40,
+      "height": 18
+    },
+    {
+      "id": "airport-flight-information-region-luggage-handle-grip",
+      "kind": "part",
+      "description": "Dark horizontal grip joining the two extended silver rails.",
+      "x": 263,
+      "y": 562,
+      "width": 24,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-telescoping-handle-rail",
+      "kind": "part",
+      "description": "Left silver tube extending between the black grip and the case.",
+      "x": 240,
+      "y": 644,
+      "width": 4,
+      "height": 24
+    },
+    {
+      "id": "airport-flight-information-region-top-carry-handle",
+      "kind": "part",
+      "description": "Low black carrying handle curving over the top of the red case.",
+      "x": 263,
+      "y": 711,
+      "width": 14,
+      "height": 4
+    },
+    {
+      "id": "airport-flight-information-region-blank-luggage-tag",
+      "kind": "object",
+      "description": "Plain white rectangular tag hanging down the front of the suitcase.",
+      "x": 327,
+      "y": 772,
+      "width": 14,
+      "height": 24
+    },
+    {
+      "id": "airport-flight-information-region-tag-cord",
+      "kind": "part",
+      "description": "Fine pale cord curving from the top of the case to the tag.",
+      "x": 329,
+      "y": 730,
+      "width": 2,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-suitcase-zipper-track",
+      "kind": "part",
+      "description": "Vertical black zipper track along the case's left edge.",
+      "x": 179,
+      "y": 818,
+      "width": 4,
+      "height": 20
+    },
+    {
+      "id": "airport-flight-information-region-shell-groove",
+      "kind": "part",
+      "description": "Horizontal molded groove running across the lower part of the red shell.",
+      "x": 258,
+      "y": 846,
+      "width": 14,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-airport-waiting-seats",
+      "kind": "object",
+      "description": "Blue fabric back of a front-row seat beneath the display.",
+      "x": 569,
+      "y": 601,
+      "width": 38,
+      "height": 24
+    },
+    {
+      "id": "airport-flight-information-region-fabric-seat-cushion",
+      "kind": "part",
+      "description": "Blue upholstered seat pad below the backrest.",
+      "x": 581,
+      "y": 684,
+      "width": 36,
+      "height": 12
+    },
+    {
+      "id": "airport-flight-information-region-metal-seat-arm",
+      "kind": "part",
+      "description": "Silver armrest on the left of the front blue seat.",
+      "x": 507,
+      "y": 619,
+      "width": 6,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-end-armrest",
+      "kind": "part",
+      "description": "Thick silver unit at the right-hand end of the front row.",
+      "x": 683,
+      "y": 674,
+      "width": 12,
+      "height": 10
+    },
+    {
+      "id": "airport-flight-information-region-twin-usb-ports",
+      "kind": "part",
+      "description": "Two blue-lined USB ports recessed into the end of the armrest.",
+      "x": 682,
+      "y": 644,
+      "width": 14,
+      "height": 10
+    },
+    {
+      "id": "airport-flight-information-region-seat-support-beam",
+      "kind": "part",
+      "description": "Long metal beam underneath the bank of blue seats.",
+      "x": 564,
+      "y": 725,
+      "width": 36,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-angled-chair-leg",
+      "kind": "part",
+      "description": "Slanted silver support beneath the left end of the seats.",
+      "x": 50,
+      "y": 761,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-seat-foot-pad",
+      "kind": "part",
+      "description": "Dark foot pad below the left row of seats.",
+      "x": 31,
+      "y": 816,
+      "width": 8,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-gate-direction-sign",
+      "kind": "object",
+      "description": "Wide silver sign standing beside the glazed wall.",
+      "x": 1390,
+      "y": 586,
+      "width": 36,
+      "height": 34
+    },
+    {
+      "id": "airport-flight-information-region-gates",
+      "kind": "part",
+      "description": "Black Gates lettering above the arrow on the silver sign.",
+      "x": 1392,
+      "y": 429,
+      "width": 36,
+      "height": 12
+    },
+    {
+      "id": "airport-flight-information-region-right-pointing-arrow",
+      "kind": "part",
+      "description": "Rightward black arrow below the word Gates.",
+      "x": 1408,
+      "y": 491,
+      "width": 20,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-airplane-sign-symbol",
+      "kind": "part",
+      "description": "Small black airplane silhouette inside the rounded square on the direction sign.",
+      "x": 1407,
+      "y": 357,
+      "width": 12,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-sign-footplate",
+      "kind": "part",
+      "description": "Long low base anchoring the silver direction sign to the floor.",
+      "x": 1390,
+      "y": 729,
+      "width": 40,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-parked-airliner",
+      "kind": "object",
+      "description": "White rear portion of the airliner seen through the windows behind the sign.",
+      "x": 1503,
+      "y": 427,
+      "width": 18,
+      "height": 4
+    },
+    {
+      "id": "airport-flight-information-region-aircraft-tail-fin",
+      "kind": "part",
+      "description": "Upright white tail fin outside the terminal window.",
+      "x": 1550,
+      "y": 393,
+      "width": 6,
+      "height": 8
+    },
+    {
+      "id": "airport-flight-information-region-landing-gear-wheels",
+      "kind": "part",
+      "description": "Dark wheels just below the visible fuselage outside.",
+      "x": 1514,
+      "y": 447,
+      "width": 4,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-display-support-pillar",
+      "kind": "object",
+      "description": "Polished metal pillar directly under the left half of the board.",
+      "x": 439,
+      "y": 684,
+      "width": 16,
+      "height": 40
+    },
+    {
+      "id": "airport-flight-information-region-pillar-footplate",
+      "kind": "part",
+      "description": "Exposed circular metal flange at the foot of the left display pillar.",
+      "x": 457,
+      "y": 860,
+      "width": 10,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-tactile-guidance-path",
+      "kind": "object",
+      "description": "Strip of parallel raised bars traversing the floor beside the board supports.",
+      "x": 1021,
+      "y": 695,
+      "width": 10,
+      "height": 8
+    },
+    {
+      "id": "airport-flight-information-region-raised-guide-rib",
+      "kind": "part",
+      "description": "Individual raised metal bar running diagonally across the foreground walkway.",
+      "x": 1210,
+      "y": 874,
+      "width": 4,
+      "height": 4
+    },
+    {
+      "id": "airport-flight-information-region-tile-grout-line",
+      "kind": "part",
+      "description": "Thin diagonal seam between stone floor tiles to the left of the guidance path.",
+      "x": 866,
+      "y": 793,
+      "width": 2,
+      "height": 4
+    },
+    {
+      "id": "airport-flight-information-region-slatted-wood-ceiling",
+      "kind": "object",
+      "description": "Rows of narrow parallel wood slats above the display.",
+      "x": 956,
+      "y": 32,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "airport-flight-information-region-ceiling-strip-light",
+      "kind": "object",
+      "description": "Long narrow white light set between ceiling slats.",
+      "x": 682,
+      "y": 42,
+      "width": 52,
+      "height": 2
+    },
+    {
+      "id": "airport-flight-information-region-concrete-support-column",
+      "kind": "object",
+      "description": "Thick pale concrete column behind the right display support.",
+      "x": 1196,
+      "y": 527,
+      "width": 20,
+      "height": 26
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "airport-flight-information-zone-board-headings",
+      "title": "Board headings",
+      "translation": "航显栏目",
+      "description": "The Departures heading and takeoff pictogram sit above five columns: time, flight, destination, gate and status.",
+      "x": 267,
+      "y": 64,
+      "width": 1016,
+      "height": 180,
+      "targetScale": 2.45,
+      "labelIds": [
+        "airport-flight-information-departures",
+        "airport-flight-information-takeoff-pictogram",
+        "airport-flight-information-departure-time-column",
+        "airport-flight-information-flight-number-column",
+        "airport-flight-information-destination-column",
+        "airport-flight-information-gate-column",
+        "airport-flight-information-flight-status-column",
+        "airport-flight-information-header-rule",
+        "airport-flight-information-departure-screen-casing"
+      ]
+    },
+    {
+      "id": "airport-flight-information-zone-lisbon-flight",
+      "title": "Lisbon flight",
+      "translation": "里斯本航班",
+      "description": "The first row shows NX 214 for Lisbon at 09:20, with B12 in the gate column and Boarding in green.",
+      "x": 302,
+      "y": 241,
+      "width": 945,
+      "height": 67,
+      "targetScale": 2.85,
+      "labelIds": [
+        "airport-flight-information-twenty-past-nine",
+        "airport-flight-information-nx-214",
+        "airport-flight-information-lisbon",
+        "airport-flight-information-b12",
+        "airport-flight-information-boarding-in-progress"
+      ]
+    },
+    {
+      "id": "airport-flight-information-zone-oslo-flight",
+      "title": "Oslo flight",
+      "translation": "奥斯陆航班",
+      "description": "Read across the middle row: NX 308 flies to Oslo at 09:45. C06 and the amber Gate changed notice belong to this flight.",
+      "x": 302,
+      "y": 309,
+      "width": 945,
+      "height": 59,
+      "targetScale": 2.9,
+      "labelIds": [
+        "airport-flight-information-a-quarter-to-ten",
+        "airport-flight-information-nx-308",
+        "airport-flight-information-oslo",
+        "airport-flight-information-c06",
+        "airport-flight-information-gate-change-notice"
+      ]
+    },
+    {
+      "id": "airport-flight-information-zone-vienna-flight",
+      "title": "Vienna flight",
+      "translation": "维也纳航班",
+      "description": "The bottom line lists 10:10, NX 406, Vienna, A04 and Delayed. No revised time appears in this row.",
+      "x": 302,
+      "y": 370,
+      "width": 945,
+      "height": 74,
+      "targetScale": 2.85,
+      "labelIds": [
+        "airport-flight-information-ten-past-ten",
+        "airport-flight-information-nx-406",
+        "airport-flight-information-vienna",
+        "airport-flight-information-a04",
+        "airport-flight-information-delay-notice"
+      ]
+    },
+    {
+      "id": "airport-flight-information-zone-clock-and-planter",
+      "title": "Clock and planter",
+      "translation": "时钟与花槽",
+      "description": "A wall clock hangs on brickwork above a tall planter with leafy stems and trailing foliage.",
+      "x": 17,
+      "y": 81,
+      "width": 253,
+      "height": 453,
+      "targetScale": 2.75,
+      "labelIds": [
+        "airport-flight-information-departure-lounge-clock",
+        "airport-flight-information-clock-casing",
+        "airport-flight-information-short-hand",
+        "airport-flight-information-long-hand",
+        "airport-flight-information-twelve-oclock-marker",
+        "airport-flight-information-exposed-brick",
+        "airport-flight-information-mortar-joint",
+        "airport-flight-information-square-planter",
+        "airport-flight-information-trailing-foliage",
+        "airport-flight-information-glossy-leaves"
+      ]
+    },
+    {
+      "id": "airport-flight-information-zone-travel-bag",
+      "title": "Travel bag",
+      "translation": "行李箱",
+      "description": "A red hard-shell suitcase stands in front of the seats. A white tag hangs from a loop near its carrying handle.",
+      "x": 144,
+      "y": 547,
+      "width": 269,
+      "height": 353,
+      "targetScale": 2.8,
+      "labelIds": [
+        "airport-flight-information-ribbed-suitcase",
+        "airport-flight-information-luggage-handle-grip",
+        "airport-flight-information-telescoping-handle-rail",
+        "airport-flight-information-top-carry-handle",
+        "airport-flight-information-blank-luggage-tag",
+        "airport-flight-information-tag-cord",
+        "airport-flight-information-suitcase-zipper-track",
+        "airport-flight-information-shell-groove"
+      ]
+    },
+    {
+      "id": "airport-flight-information-zone-passenger-seating",
+      "title": "Passenger seating",
+      "translation": "旅客座椅",
+      "description": "Linked blue seats have fabric backs, silver arms and a pair of USB sockets at the end of the front row.",
+      "x": 0,
+      "y": 490,
+      "width": 787,
+      "height": 341,
+      "targetScale": 2.65,
+      "labelIds": [
+        "airport-flight-information-airport-waiting-seats",
+        "airport-flight-information-fabric-seat-cushion",
+        "airport-flight-information-metal-seat-arm",
+        "airport-flight-information-end-armrest",
+        "airport-flight-information-twin-usb-ports",
+        "airport-flight-information-seat-support-beam",
+        "airport-flight-information-angled-chair-leg",
+        "airport-flight-information-seat-foot-pad"
+      ]
+    },
+    {
+      "id": "airport-flight-information-zone-gate-directions",
+      "title": "Gate directions",
+      "translation": "登机口指引",
+      "description": "A freestanding sign points to the right for Gates. An airplane is visible through the glass behind it.",
+      "x": 1275,
+      "y": 297,
+      "width": 325,
+      "height": 449,
+      "targetScale": 2.75,
+      "labelIds": [
+        "airport-flight-information-gate-direction-sign",
+        "airport-flight-information-gates",
+        "airport-flight-information-right-pointing-arrow",
+        "airport-flight-information-airplane-sign-symbol",
+        "airport-flight-information-sign-footplate",
+        "airport-flight-information-parked-airliner",
+        "airport-flight-information-aircraft-tail-fin",
+        "airport-flight-information-landing-gear-wheels"
+      ]
+    },
+    {
+      "id": "airport-flight-information-zone-display-supports-and-walkway",
+      "title": "Display supports and walkway",
+      "translation": "航显支柱与通道",
+      "description": "Two metal pillars support the display. Raised parallel strips guide travelers along the stone floor; the ceiling has rows of wooden slats.",
+      "x": 413,
+      "y": 0,
+      "width": 923,
+      "height": 900,
+      "targetScale": 2.4,
+      "labelIds": [
+        "airport-flight-information-display-support-pillar",
+        "airport-flight-information-pillar-footplate",
+        "airport-flight-information-tactile-guidance-path",
+        "airport-flight-information-raised-guide-rib",
+        "airport-flight-information-tile-grout-line",
+        "airport-flight-information-slatted-wood-ceiling",
+        "airport-flight-information-ceiling-strip-light",
+        "airport-flight-information-concrete-support-column"
+      ]
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "airport-flight-information-missed-boarding-announcement",
+      "word": "missed boarding announcement",
+      "translation": "错过登机广播"
+    },
+    {
+      "id": "airport-flight-information-find-my-flight",
+      "word": "find my flight",
+      "translation": "查找我的航班"
+    },
+    {
+      "id": "airport-flight-information-look-up-a-flight-by-number",
+      "word": "look up a flight by number",
+      "translation": "按航班号查询"
+    },
+    {
+      "id": "airport-flight-information-match-the-destination",
+      "word": "match the destination",
+      "translation": "核对目的地"
+    },
+    {
+      "id": "airport-flight-information-read-across-the-row",
+      "word": "read across the row",
+      "translation": "横着看同一行"
+    },
+    {
+      "id": "airport-flight-information-compare-departure-times",
+      "word": "compare departure times",
+      "translation": "比较起飞时间"
+    },
+    {
+      "id": "airport-flight-information-check-the-airport-code",
+      "word": "check the airport code",
+      "translation": "核对机场代码"
+    },
+    {
+      "id": "airport-flight-information-operating-carrier",
+      "word": "operating carrier",
+      "translation": "实际承运航空公司"
+    },
+    {
+      "id": "airport-flight-information-marketing-carrier",
+      "word": "marketing carrier",
+      "translation": "销售该航班的航空公司"
+    },
+    {
+      "id": "airport-flight-information-codeshare-flight",
+      "word": "codeshare flight",
+      "translation": "代码共享航班"
+    },
+    {
+      "id": "airport-flight-information-same-flight-different-number",
+      "word": "same flight, different number",
+      "translation": "同一航班，不同航班号"
+    },
+    {
+      "id": "airport-flight-information-outbound-flight",
+      "word": "outbound flight",
+      "translation": "去程航班"
+    },
+    {
+      "id": "airport-flight-information-return-leg",
+      "word": "return leg",
+      "translation": "返程航段"
+    },
+    {
+      "id": "airport-flight-information-local-departure-time",
+      "word": "local departure time",
+      "translation": "当地起飞时间"
+    },
+    {
+      "id": "airport-flight-information-scheduled-departure",
+      "word": "scheduled departure",
+      "translation": "计划起飞时间"
+    },
+    {
+      "id": "airport-flight-information-estimated-departure",
+      "word": "estimated departure",
+      "translation": "预计起飞时间"
+    },
+    {
+      "id": "airport-flight-information-actual-departure",
+      "word": "actual departure",
+      "translation": "实际起飞时间"
+    },
+    {
+      "id": "airport-flight-information-revised-departure-time",
+      "word": "revised departure time",
+      "translation": "调整后的起飞时间"
+    },
+    {
+      "id": "airport-flight-information-overnight-departure",
+      "word": "overnight departure",
+      "translation": "夜间出发的航班"
+    },
+    {
+      "id": "airport-flight-information-just-after-midnight",
+      "word": "just after midnight",
+      "translation": "刚过午夜"
+    },
+    {
+      "id": "airport-flight-information-the-following-morning",
+      "word": "the following morning",
+      "translation": "次日上午"
+    },
+    {
+      "id": "airport-flight-information-24-hour-clock",
+      "word": "24-hour clock",
+      "translation": "二十四小时制"
+    },
+    {
+      "id": "airport-flight-information-boarding-time",
+      "word": "boarding time",
+      "translation": "登机时间"
+    },
+    {
+      "id": "airport-flight-information-gate-closing-time",
+      "word": "gate closing time",
+      "translation": "登机口关闭时间"
+    },
+    {
+      "id": "airport-flight-information-boarding-has-not-started",
+      "word": "boarding has not started",
+      "translation": "尚未开始登机"
+    },
+    {
+      "id": "airport-flight-information-boarding-group",
+      "word": "boarding group",
+      "translation": "登机组别"
+    },
+    {
+      "id": "airport-flight-information-priority-boarding",
+      "word": "priority boarding",
+      "translation": "优先登机"
+    },
+    {
+      "id": "airport-flight-information-final-boarding-call",
+      "word": "final boarding call",
+      "translation": "最后一次登机广播"
+    },
+    {
+      "id": "airport-flight-information-gate-closed",
+      "word": "gate closed",
+      "translation": "登机口已关闭"
+    },
+    {
+      "id": "airport-flight-information-boarding-complete",
+      "word": "boarding complete",
+      "translation": "登机已结束"
+    },
+    {
+      "id": "airport-flight-information-gate-not-yet-assigned",
+      "word": "gate not yet assigned",
+      "translation": "尚未分配登机口"
+    },
+    {
+      "id": "airport-flight-information-check-back-for-the-gate",
+      "word": "check back for the gate",
+      "translation": "稍后再查登机口"
+    },
+    {
+      "id": "airport-flight-information-previous-gate",
+      "word": "previous gate",
+      "translation": "原登机口"
+    },
+    {
+      "id": "airport-flight-information-replacement-gate",
+      "word": "replacement gate",
+      "translation": "变更后的登机口"
+    },
+    {
+      "id": "airport-flight-information-terminal-change",
+      "word": "terminal change",
+      "translation": "航站楼变更"
+    },
+    {
+      "id": "airport-flight-information-departure-terminal",
+      "word": "departure terminal",
+      "translation": "出发航站楼"
+    },
+    {
+      "id": "airport-flight-information-which-way-to-the-gate",
+      "word": "which way to the gate?",
+      "translation": "登机口怎么走？"
+    },
+    {
+      "id": "airport-flight-information-walking-time-to-the-gate",
+      "word": "walking time to the gate",
+      "translation": "步行到登机口所需时间"
+    },
+    {
+      "id": "airport-flight-information-airport-shuttle-train",
+      "word": "airport shuttle train",
+      "translation": "机场接驳列车"
+    },
+    {
+      "id": "airport-flight-information-follow-the-signs-for-gates",
+      "word": "follow the signs for gates",
+      "translation": "跟着登机口指示牌走"
+    },
+    {
+      "id": "airport-flight-information-gate-agent",
+      "word": "gate agent",
+      "translation": "登机口工作人员"
+    },
+    {
+      "id": "airport-flight-information-departure-update",
+      "word": "departure update",
+      "translation": "出发信息更新"
+    },
+    {
+      "id": "airport-flight-information-flight-status-alert",
+      "word": "flight status alert",
+      "translation": "航班状态提醒"
+    },
+    {
+      "id": "airport-flight-information-airline-app-notification",
+      "word": "airline app notification",
+      "translation": "航空公司应用通知"
+    },
+    {
+      "id": "airport-flight-information-public-address-announcement",
+      "word": "public address announcement",
+      "translation": "机场广播通知"
+    },
+    {
+      "id": "airport-flight-information-could-you-repeat-the-announcement",
+      "word": "Could you repeat the announcement?",
+      "translation": "请把刚才的广播再说一遍好吗？"
+    },
+    {
+      "id": "airport-flight-information-has-my-gate-changed-again",
+      "word": "Has my gate changed again?",
+      "translation": "我的登机口又改了吗？"
+    },
+    {
+      "id": "airport-flight-information-is-this-still-the-right-gate",
+      "word": "Is this still the right gate?",
+      "translation": "我还应该在这个登机口等吗？"
+    },
+    {
+      "id": "airport-flight-information-is-that-the-boarding-time-or-the-departure-time",
+      "word": "Is that the boarding time or the departure time?",
+      "translation": "这是登机时间还是起飞时间？"
+    },
+    {
+      "id": "airport-flight-information-on-schedule",
+      "word": "on schedule",
+      "translation": "按计划准点"
+    },
+    {
+      "id": "airport-flight-information-can-i-leave-the-gate-area",
+      "word": "Can I leave the gate area?",
+      "translation": "我可以暂时离开登机口区域吗？"
+    },
+    {
+      "id": "airport-flight-information-delay-length",
+      "word": "delay length",
+      "translation": "延误时长"
+    },
+    {
+      "id": "airport-flight-information-reason-for-the-delay",
+      "word": "reason for the delay",
+      "translation": "延误原因"
+    },
+    {
+      "id": "airport-flight-information-weather-delay",
+      "word": "weather delay",
+      "translation": "天气原因造成的延误"
+    },
+    {
+      "id": "airport-flight-information-late-inbound-aircraft",
+      "word": "late inbound aircraft",
+      "translation": "前序飞机晚到"
+    },
+    {
+      "id": "airport-flight-information-estimated-time-only",
+      "word": "estimated time only",
+      "translation": "仅为预计时间"
+    },
+    {
+      "id": "airport-flight-information-next-update-at-noon",
+      "word": "next update at noon",
+      "translation": "中午会再更新消息"
+    },
+    {
+      "id": "airport-flight-information-no-new-time-yet",
+      "word": "no new time yet",
+      "translation": "尚无新的时间"
+    },
+    {
+      "id": "airport-flight-information-delayed-until-further-notice",
+      "word": "delayed until further notice",
+      "translation": "航班延误，新时间另行通知"
+    },
+    {
+      "id": "airport-flight-information-flight-cancellation",
+      "word": "flight cancellation",
+      "translation": "航班取消"
+    },
+    {
+      "id": "airport-flight-information-replacement-flight",
+      "word": "replacement flight",
+      "translation": "替代航班"
+    },
+    {
+      "id": "airport-flight-information-earlier-flight",
+      "word": "earlier flight",
+      "translation": "更早的班次"
+    },
+    {
+      "id": "airport-flight-information-next-available-flight",
+      "word": "next available flight",
+      "translation": "下一个有座位的航班"
+    },
+    {
+      "id": "airport-flight-information-standby-list",
+      "word": "standby list",
+      "translation": "候补名单"
+    },
+    {
+      "id": "airport-flight-information-request-rebooking",
+      "word": "request rebooking",
+      "translation": "申请改签"
+    },
+    {
+      "id": "airport-flight-information-rebooking-desk",
+      "word": "rebooking desk",
+      "translation": "改签柜台"
+    },
+    {
+      "id": "airport-flight-information-flight-confirmation-email",
+      "word": "flight confirmation email",
+      "translation": "航班确认邮件"
+    },
+    {
+      "id": "airport-flight-information-updated-itinerary",
+      "word": "updated itinerary",
+      "translation": "更新后的行程单"
+    },
+    {
+      "id": "airport-flight-information-same-day-connection",
+      "word": "same-day connection",
+      "translation": "当天转机"
+    },
+    {
+      "id": "airport-flight-information-transfer-passenger",
+      "word": "transfer passenger",
+      "translation": "中转旅客"
+    },
+    {
+      "id": "airport-flight-information-onward-flight",
+      "word": "onward flight",
+      "translation": "下一程航班"
+    },
+    {
+      "id": "airport-flight-information-connection-time",
+      "word": "connection time",
+      "translation": "转机衔接时间"
+    },
+    {
+      "id": "airport-flight-information-tight-connection",
+      "word": "tight connection",
+      "translation": "时间紧迫的转机"
+    },
+    {
+      "id": "airport-flight-information-missed-connection",
+      "word": "missed connection",
+      "translation": "错过衔接航班"
+    },
+    {
+      "id": "airport-flight-information-change-terminals",
+      "word": "change terminals",
+      "translation": "换航站楼"
+    },
+    {
+      "id": "airport-flight-information-transfer-security-check",
+      "word": "transfer security check",
+      "translation": "中转安检"
+    },
+    {
+      "id": "airport-flight-information-will-i-make-my-connection",
+      "word": "Will I make my connection?",
+      "translation": "我还能赶上下一程航班吗？"
+    },
+    {
+      "id": "airport-flight-information-where-is-the-transfer-desk",
+      "word": "Where is the transfer desk?",
+      "translation": "中转服务柜台在哪里？"
+    },
+    {
+      "id": "airport-flight-information-through-ticket",
+      "word": "through ticket",
+      "translation": "联程机票"
+    },
+    {
+      "id": "airport-flight-information-separate-tickets",
+      "word": "separate tickets",
+      "translation": "分开出票的机票"
+    },
+    {
+      "id": "airport-flight-information-checked-through-to-the-final-destination",
+      "word": "checked through to the final destination",
+      "translation": "行李直挂最终目的地"
+    },
+    {
+      "id": "airport-flight-information-overnight-layover",
+      "word": "overnight layover",
+      "translation": "过夜中转"
+    },
+    {
+      "id": "airport-flight-information-meeting-point-for-assistance",
+      "word": "meeting point for assistance",
+      "translation": "协助服务集合点"
+    },
+    {
+      "id": "airport-flight-information-wheelchair-assistance-to-the-gate",
+      "word": "wheelchair assistance to the gate",
+      "translation": "前往登机口的轮椅协助"
+    },
+    {
+      "id": "airport-flight-information-may-i-have-that-in-writing",
+      "word": "may I have that in writing?",
+      "translation": "能把这个信息写给我吗？"
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "airport-flight-information-gate-change-notice"
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/airport-flight-information-v1.jpg",
+    "reviewedAssetSha256": "bc3c2e3e614e2207f3be8756616d9944776b8ed98f8889e24da61e7107abba00",
+    "rationale": "Each flight field is anchored to its own visible text on the published display. The Oslo row links NX 308 with C06 and the amber Gate changed message. The Vienna row shows a delay without giving a revised time or reason. Announcements and unshown journey details appear in the index.",
+    "previousLabelCount": 71,
+    "retainedLabelCount": 66,
+    "removedLabelCount": 5,
+    "removedExamples": [
+      "revised departure time",
+      "reason for the delay",
+      "previous gate",
+      "gate closing time",
+      "operating carrier"
+    ]
+  },
+  "portals": []
+}

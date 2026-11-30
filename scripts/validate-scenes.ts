@@ -136,6 +136,7 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "suitcase-packing-table": 90,
   // This photograph resolves 60 distinct labels. All 153 terms remain searchable.
   "check-in-counter": 60,
+  "airport-flight-information": 55,
   // The photo resolves 71 objects and parts. The other 84 terms are searchable.
   "baggage-drop-station": 71,
   "airport-conveyor-drive-unit": 145,
@@ -649,6 +650,16 @@ const FORBIDDEN_CONTEXTUAL_LEXEME_LINKS: Readonly<Record<string, readonly string
   "world-map": ["path", "table"],
 };
 
+// Transcribe the identifiers as printed in each cell of the departures photograph.
+const DEPARTURE_BOARD_CODES = new Map([
+  ["airport-flight-information-region-nx-214", "NX 214"],
+  ["airport-flight-information-region-b12", "B12"],
+  ["airport-flight-information-region-nx-308", "NX 308"],
+  ["airport-flight-information-region-c06", "C06"],
+  ["airport-flight-information-region-nx-406", "NX 406"],
+  ["airport-flight-information-region-a04", "A04"],
+]);
+
 function validateAnchorAudit(
   scene: AuditedScene,
   lexiconById: ReadonlyMap<string, SemanticNode>,
@@ -770,7 +781,14 @@ function validateAnchorAudit(
   }
   for (const label of scene.labels) {
     if (!label.translation.trim()) throw new Error(`Label ${scene.id}/${label.id} has no translation`);
-    if (!/^[a-z][a-z -]*$/i.test(label.word)) {
+    const printedCode = scene.id === "airport-flight-information"
+      ? DEPARTURE_BOARD_CODES.get(label.sourceVisualRegion)
+      : undefined;
+    if (printedCode !== undefined) {
+      if (label.word !== printedCode) {
+        throw new Error(`Label ${scene.id}/${label.id} must match the printed code ${printedCode}`);
+      }
+    } else if (!/^[a-z]+(?:[ '’-][a-z]+)*$/i.test(label.word)) {
       throw new Error(`Label ${scene.id}/${label.id} is not a natural English display term`);
     }
     const region = regionById.get(label.sourceVisualRegion);

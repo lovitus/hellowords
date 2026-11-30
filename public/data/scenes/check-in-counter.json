@@ -7,6 +7,10 @@
   "width": 1600,
   "height": 900,
   "parentId": "airport",
+  "portraitOverviewLabelIds": [
+    "check-in-counter-desk-monitor",
+    "check-in-counter-blank-information-screen"
+  ],
   "visualRegions": [
     {
       "id": "check-in-counter-region-check-in-counter",
@@ -556,6 +560,15 @@
       "y": 448,
       "width": 107,
       "height": 39
+    },
+    {
+      "id": "third-overhead-screen-face",
+      "description": "The blue face of the third suspended display, below its upper black bezel.",
+      "kind": "part",
+      "x": 765,
+      "y": 86,
+      "width": 70,
+      "height": 42
     }
   ],
   "detailZones": [
@@ -1810,6 +1823,19 @@
       "width": 107,
       "height": 39,
       "enterScale": 3.35
+    },
+    {
+      "id": "enter-airport-flight-information",
+      "label": "Read the departures board",
+      "translation": "查看出发航班信息屏",
+      "childSceneId": "airport-flight-information",
+      "sourceVisualRegion": "third-overhead-screen-face",
+      "x": 765,
+      "y": 86,
+      "width": 70,
+      "height": 42,
+      "portraitMarker": { "x": 800, "y": 107, "scaleToObject": true },
+      "enterScale": 3.4
     }
   ]
 }

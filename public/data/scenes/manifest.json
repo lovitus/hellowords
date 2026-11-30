@@ -248,6 +248,11 @@
       "parentId": "airport"
     },
     {
+      "id": "airport-flight-information",
+      "title": "Airport departures board",
+      "parentId": "check-in-counter"
+    },
+    {
       "id": "baggage-drop-station",
       "title": "Baggage-drop station",
       "parentId": "check-in-counter"
