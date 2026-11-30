@@ -1,4 +1,4 @@
-name: Verify the city cafe and pastry case
+name: Verify campus arrival and return journeys
 on:
   workflow_dispatch:
     inputs:
@@ -11,8 +11,10 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 59b03791d70c2617e07d0586d2c7a7621b89369d
+  BASELINE: e75abea65db5448c20a19ce2d3fdfb6488b46277
   PRODUCT: ${{ inputs.candidate }}
+  CAMPUS_TEST: school arrivals can look up the class timetable and practise pickup before returning home
+  CORE_TESTS: school arrivals can look up the class timetable and practise pickup before returning home|travelers read photographed objects from baggage claim to customs inspection and back|the hospital reception desk leads through its dialysis doorway and both photographs remain readable on return
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -63,7 +65,7 @@ jobs:
         uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: cafe-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
+          name: campus-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
           path: ${{ runner.temp }}/evidence
           if-no-files-found: error
           retention-days: 7
@@ -116,26 +118,52 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46354211519"
-          artifact-ids: "15347552576"
+          run-id: "46358829461"
+          artifact-ids: "15349032897"
           path: product
           merge-multiple: true
       - &browser
         name: Install the locked Chromium
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Touch the display cabinet on the archived product
+      - name: Look up the class timetable on the archived campus
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$BASELINE" e0c1984de59c1800be7cb0df62db63778eed97497e420ce5f6d89e729cb882c2
+          python ../.github/check-product-inventory.py "$BASELINE" ee98e1af9cfe060b997deb49915a46e99e8aa678f40f9f5031b509e4d58e4ba7
           mkdir -p "$RUNNER_TEMP/evidence"
           set +e
-          ./node_modules/.bin/playwright test tests/e2e/cafe-pastry-case.spec.ts \
-            --project=chromium --project=mobile-chromium --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/before.log" 2>&1
+          ./node_modules/.bin/playwright test tests/e2e/scene-conversations.spec.ts --grep="$CAMPUS_TEST" \
+            --project=chromium --project=mobile-chromium --workers=2 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/before.log" 2>&1
           result=$?
           set -e
-          jq -e '(.cases|length)==2 and ([.cases[]|select(.oldCaseObserved)|.device]|sort)==["chromium","mobile-chromium"]' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e '.status=="failed" and (.cases|length)==2 and ([.cases[]|select(.oldTimetableMissing)|.device]|sort)==["chromium","mobile-chromium"]' "$RUNNER_TEMP/evidence/browser.json"
           test "$result" = 1
+      - *seal
+      - *evidence
+  core:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, mobile-chromium]
+    env:
+      EVIDENCE_SUFFIX: -${{ matrix.project }}
+    steps:
+      - *control
+      - *dependencies
+      - *product
+      - *browser
+      - name: Verify the campus index and both photographed parent returns
+        working-directory: product
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          ./node_modules/.bin/playwright test tests/e2e --grep="$CORE_TESTS" --project="$PROJECT" \
+            --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/core.log" 2>&1
+          jq -e '(.cases|length)==3 and all(.cases[]; .status=="passed" and .complete)' "$RUNNER_TEMP/evidence/browser.json"
       - *seal
       - *evidence
   journeys:
@@ -161,7 +189,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
-          ./node_modules/.bin/playwright test tests/e2e \
+          ./node_modules/.bin/playwright test tests/e2e --grep-invert="$CORE_TESTS" --fully-parallel \
             --project="$PROJECT" --shard="$SHARD/4" --workers=1 --retries=0 --reporter=../.github/photo-reporter.cjs > "$RUNNER_TEMP/journeys.log" 2>&1
       - *seal
       - *evidence
@@ -200,22 +228,23 @@ jobs:
           test "$navigation" = 0 && test "$lexical" = 0 && test -f artifacts/perf/summary.json && test -f artifacts/perf/semantic-summary.json
       - *seal
       - *evidence
-  cafe:
-    needs: [journeys, before]
+  coverage:
+    needs: [journeys, core, before]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/download-artifact@v5
         with:
-          pattern: cafe-journeys-*
+          pattern: campus-journeys-*
           path: results
-      - name: Require the cafe and previous hotel returns on both devices
+      - name: Require full regression evidence across eight shards
         run: |
           python - <<'PY'
           from pathlib import Path
           import json
           shards = list(Path("results").glob("*/browser.json"))
           assert len(shards) == 8
+          assert all(json.loads(shard.read_bytes())["status"] == "passed" for shard in shards)
           for story in ["hotel-guest-room", "cafe-pastry-case"]:
               cases = [case for shard in shards for case in json.loads(shard.read_bytes())["cases"] if case["story"] == story]
               assert len(cases) == 2
