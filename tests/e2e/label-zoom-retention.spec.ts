@@ -207,6 +207,29 @@ function expectRestoredWordPositions(before: FitSceneSnapshot, after: FitSceneSn
   }
 }
 
+function expectContinuousLastZoomFrame(frames: readonly LabelZoomFrame[]) {
+  const last = frames.at(-1);
+  if (!last) throw new Error("No camera frame recorded during zoom-out");
+  const before = frames.findLast(frame => frame.camera.scale > last.camera.scale);
+  expect(before, "the return trace must include a larger photo").toBeDefined();
+  if (!before) return;
+  const previous = new Map(before.labels.filter(l => l.interactive && l.opacity >= 0.52).map(l => [l.id, l]));
+  const moves = last.labels.flatMap(label => {
+    const old = previous.get(label.id);
+    if (!old || !label.interactive || label.opacity < 0.52) return [];
+    const distance = Math.hypot(label.centerX - label.anchorX - old.centerX + old.anchorX,
+      label.centerY - label.anchorY - old.centerY + old.anchorY);
+    const anchorTravel = Math.hypot(label.anchorX - old.anchorX, label.anchorY - old.anchorY);
+    return [{ id: label.id, distance, anchorTravel }];
+  });
+  expect(moves.length, "shared readable words on the last two camera frames").toBeGreaterThan(0);
+  // On a dropped frame the photograph travels farther. Measure that from
+  // the actual drawn anchors rather than assuming a particular frame rate.
+  const tolerance = Math.max(4, 3 * Math.max(...moves.map(move => move.anchorTravel)));
+  expect(moves.filter(move => move.distance > tolerance),
+    "last zoom frame must not relocate a readable word").toEqual([]);
+}
+
 async function zoomSceneAboveFit(page: Page, targetScale: number): Promise<void> {
   const viewport = page.locator(VIEWPORT);
   const surface = page.locator(SURFACE);
@@ -513,6 +536,7 @@ test("zooming back out in the apartment keeps readable words in their clear slot
     expect(clearFrameCounts[object.id], `${object.id} must have usable positions during zoom-out`).toBeGreaterThan(1);
   }
   expect.soft(changes, "readable words must stay in their clear object-relative slots").toEqual([]);
+  expectContinuousLastZoomFrame(frames);
   expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
 
   await page.getByRole("button", { name: "Fit scene", exact: true }).click();
@@ -527,8 +551,9 @@ test("returning to the garden overview restores each readable word without press
   const app = await openScene(page);
   await waitForCameraSettled(page);
   const initial = await captureFitSceneSnapshot(page);
-  await wheelRoundTrip(page, 0.51, 0.49);
+  await wheelRoundTrip(page, 0.51, 0.49, true);
   await expect(app).toHaveAttribute("data-scene-id", TARGET_SCENE);
+  expectContinuousLastZoomFrame(await stopLabelZoomTrace(page));
   expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
 });
 

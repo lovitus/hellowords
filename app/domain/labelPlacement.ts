@@ -28,6 +28,8 @@ export interface ScenePlacementOptions {
   readonly preferredOffsets?: SceneLabelLayoutOptions["preferredOffsets"];
   /** On the return journey, keep open the known slots of other incoming words. */
   readonly returningOffsets?: SceneLabelLayoutOptions["preferredOffsets"];
+  /** Maximum distance a returning word can still be from its remembered slot, in CSS pixels. */
+  readonly remainingReturnTravel?: number;
 }
 
 interface Rect {
@@ -525,7 +527,21 @@ export function computeScenePlacements(
       // Other words retain their claims, so their new space cannot be filled
       // by this move just before the camera reaches its destination.
       claim.released = true;
-      const slot = freeSlot(candidate, candidate.anchorX + old.offsetX, candidate.anchorY + old.offsetY);
+      const dx = old.offsetX - dest.offsetX;
+      const dy = old.offsetY - dest.offsetY;
+      const distance = Math.hypot(dx, dy);
+      const remaining = options.remainingReturnTravel;
+      let x = candidate.anchorX + old.offsetX;
+      let y = candidate.anchorY + old.offsetY;
+      if (remaining !== undefined && distance > remaining) {
+        x = candidate.anchorX + dest.offsetX + dx * remaining / distance;
+        y = candidate.anchorY + dest.offsetY + dy * remaining / distance;
+        if (pointInRect(candidate.anchorX, candidate.anchorY, rectAt(x, y, candidate.width, candidate.height), ANCHOR_CLEARANCE)) {
+          claim.released = false;
+          continue;
+        }
+      }
+      const slot = freeSlot(candidate, x, y);
       if (slot) occupy(candidate, slot);
       else claim.released = false;
     }

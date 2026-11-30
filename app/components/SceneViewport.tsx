@@ -1617,6 +1617,12 @@ export function SceneViewport({
           ? labelPlacementOffsetsRef.current
           : undefined,
         returningOffsets: returning?.offsets,
+        // As the crop converges, a word pushed aside at the edge comes back
+        // with the image instead of waiting for the last camera frame.
+        remainingReturnTravel: returning
+          ? Math.hypot(viewportWidth, viewportHeight) * Math.abs(1 - returning.camera.scale / camera.scale)
+            + Math.hypot(camera.x - returning.camera.x, camera.y - returning.camera.y)
+          : undefined,
         protectedRegions,
         portalCueRegions,
       },
