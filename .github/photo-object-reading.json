@@ -1,0 +1,32 @@
+[
+  {
+    "file": "airport-bag-drop.spec.ts",
+    "title": "the checkpoint and carry-on scanner read their photographed equipment and keep the drawer handle in the index",
+    "device": "chromium",
+    "scene": "security-checkpoint",
+    "photo": "/scenes/airport-security-checkpoint-premium-v1.jpg",
+    "wordId": "security-checkpoint-checkpoint-wall-clock",
+    "word": "checkpoint wall clock",
+    "meaning": "安检区挂钟",
+    "x": 1563,
+    "y": 201,
+    "attachment": "checkpoint-wall-clock-overview",
+    "beforeWord": null,
+    "beforeMeaning": null
+  },
+  {
+    "file": "outpatient-registration.spec.ts",
+    "title": "patients check in and read their payment equipment before returning to reception",
+    "device": "mobile-chromium",
+    "scene": "hospital-reception",
+    "photo": "/scenes/hospital-reception-v1.jpg",
+    "wordId": "paper-outlet",
+    "word": "paper outlet",
+    "meaning": "出纸口",
+    "x": 844,
+    "y": 459,
+    "attachment": "returned-reception-paper-outlet",
+    "beforeWord": "receipt printer",
+    "beforeMeaning": "小票打印机"
+  }
+]
