@@ -1,4 +1,4 @@
-name: Verify return motion and all user journeys on the frozen build
+name: Verify the middle of a zoom return and full frozen-product acceptance
 on:
   workflow_dispatch:
     inputs:
@@ -11,10 +11,8 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 4035e73f69ed9c4f3acd44f9ca98035cfffc3188
+  BASELINE: cae41ab3a9b82fc8bd34e6063b1abcbdb85b0e01
   PRODUCT: ${{ inputs.candidate }}
-  RETURN_TEST: zooming back out in the apartment keeps readable words in their clear slots
-  GARDEN_TEST: returning to the garden overview restores each readable word without pressing Fit
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -79,8 +77,8 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46383484653"
-          artifact-ids: "15359622850"
+          run-id: "46386103120"
+          artifact-ids: "15359409712"
           path: product
           merge-multiple: true
       - &browser
@@ -90,11 +88,13 @@ jobs:
       - name: Reproduce the wheel-return mismatch on the archived product
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$BASELINE" a42de3cc11745683d2710d0d6af9d1358a23e3075c38ebdae2b0ff1b78b3ee19
+          python ../.github/check-product-inventory.py "$BASELINE" 6cdda55b28efa58fa6efb796ca7a6922997618e422510ed88d950bd5b52d8b12
+          expected=$(jq -e 'length | select(.>0)' ../.github/return-window.json)
+          titles=$(python -c 'import json,re; print("|".join(re.escape(e["title"])+"$" for e in json.load(open("../.github/return-window.json"))))')
           code=0
-          ./node_modules/.bin/playwright test tests/e2e/label-zoom-retention.spec.ts --grep="$RETURN_TEST|$GARDEN_TEST" \
+          ./node_modules/.bin/playwright test tests/e2e/label-zoom-retention.spec.ts --grep="$titles" \
             --project=chromium --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
-          jq -e '.status=="failed" and .globalErrors==0 and (.cases|length)==2 and ([.cases[].title]|unique|length)==2 and all(.cases[]; .target and .device=="chromium" and .lastFrameFailed)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e --argjson n "$expected" '.status=="failed" and .globalErrors==0 and (.cases|length)==$n and ([.cases[].title]|unique|length)==$n and all(.cases[]; .target and .device=="chromium" and .returnWindowFailed)' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 1
       - *seal
       - *upload

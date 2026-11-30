@@ -1,0 +1,12 @@
+[
+  {
+    "title": "zooming back out in the apartment keeps readable words in their clear slots",
+    "scene": "apartment",
+    "wordId": "sofa-leg-pro-2"
+  },
+  {
+    "title": "returning to the garden overview restores each readable word without pressing Fit",
+    "scene": "community-garden",
+    "wordId": "greenhouse-frame-joint-pro-2"
+  }
+]

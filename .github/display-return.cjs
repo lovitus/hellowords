@@ -2,8 +2,19 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {stripVTControlCharacters} = require("node:util");
 
-const targets = new Set([process.env.RETURN_TEST, process.env.GARDEN_TEST]);
+const targets = new Map(require("./return-window.json").map(entry => [entry.title, entry]));
 const work = process.env.RUNNER_TEMP;
+
+function classifyReturnError(error, wordId) {
+  const [firstLine] = stripVTControlCharacters(error.message ?? "").split(/\r?\n/);
+  const title = firstLine.replace(/^Error: /, "");
+  if (title === `${wordId} must stay readable while its object is in the viewport`) return "became-unreadable";
+  const prefix = `${wordId}'s largest object-relative jump, at `;
+  if (title.startsWith(prefix) && /^(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?×$/.test(title.slice(prefix.length))) {
+    return "jumped";
+  }
+  return null;
+}
 
 module.exports = class DisplayReturnReporter {
   constructor() {
@@ -20,12 +31,10 @@ module.exports = class DisplayReturnReporter {
     const device = test.parent.project().name;
     const directory = path.join(work, "readings", `${this.cases.length + 1}-${device}`);
     fs.mkdirSync(directory, {recursive: true});
-    const assertion = result.errors.some(error =>
-      /^(?:Error: )?last zoom frame must not relocate a readable word\r?$/m.test(
-        stripVTControlCharacters(error.message ?? "")
-      ));
     const file = path.basename(test.location.file);
-    const target = file === "label-zoom-retention.spec.ts" && targets.has(test.title);
+    const contract = file === "label-zoom-retention.spec.ts" ? targets.get(test.title) : undefined;
+    const target = Boolean(contract);
+    const failures = contract ? result.errors.map(error => classifyReturnError(error, contract.wordId)).filter(Boolean) : [];
     this.cases.push({
       id: test.id,
       file,
@@ -34,7 +43,11 @@ module.exports = class DisplayReturnReporter {
       status: result.status,
       retry: result.retry,
       target,
-      lastFrameFailed: target && result.status === "failed" && assertion,
+      scene: contract?.scene,
+      wordId: contract?.wordId,
+      returnWindowFailed: result.status === "failed" && failures.length > 0,
+      returnWindowFailures: failures,
+      otherErrorCount: result.errors.length - failures.length,
     });
     if (result.errors.length) fs.writeFileSync(path.join(directory, "errors.json"), JSON.stringify(result.errors));
     if (!target && !result.errors.length) return;
