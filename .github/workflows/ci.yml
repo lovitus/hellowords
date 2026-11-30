@@ -1,20 +1,18 @@
-name: Verify photographed airport arrivals and customs
+name: Verify hospital optometry and return
 on:
   workflow_dispatch:
     inputs:
       candidate:
-        description: Full SHA of the reviewed product candidate
+        description: Exact product commit
         required: true
         type: string
 permissions:
-  actions: read
   contents: read
+  actions: read
 env:
   CI: "true"
-  BASELINE: bf6819576687c90aa8e0130fdd6ad427e668081b
+  BASELINE: 1ee7bc52e0ef506d9865351e6069e312bde08385
   PRODUCT: ${{ inputs.candidate }}
-  MANIFEST_SHA256: be3594cd42a7428334c4bdf064e3c6662c9486c91d15fb513a0e72654c29fe3d
-  ARTIFACT_RUN: "46106131035"
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -26,60 +24,17 @@ jobs:
           sparse-checkout: .github
           persist-credentials: false
       - &dependencies
-        id: dependencies
         uses: ./.github/actions/product
         with:
-          sha: ${{ env.PRODUCT }}
-      - name: Check out the exact archived source
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ env.BASELINE }}
-          path: old-product
-          persist-credentials: false
-      - name: Rebuild the archived source with its own lockfile
-        id: rebuild
-        working-directory: old-product
-        run: |
-          test "$(git rev-parse HEAD)" = "$BASELINE"
-          test ! -e dist
-          npm ci > "$RUNNER_TEMP/baseline-npm.log" 2>&1
-          GITHUB_SHA="$BASELINE" npm run build > "$RUNNER_TEMP/baseline-build.log" 2>&1
-          GITHUB_SHA="$BASELINE" npm run analyze:build > "$RUNNER_TEMP/baseline-analysis.log" 2>&1
-          mkdir -p "$RUNNER_TEMP/frozen/artifacts/build"
-          mv dist "$RUNNER_TEMP/frozen/"
-          mv artifacts/build/dist-manifest.json "$RUNNER_TEMP/frozen/artifacts/build/"
-      - name: Verify the rebuilt inventory against the photographed baseline
-        id: integrity
-        working-directory: product
-        run: python ../.github/frozen-display.py baseline-integrity
-      - name: Share the verified baseline rebuild with the two browser projects
-        id: baseline_artifact
-        uses: actions/upload-artifact@v5
-        with:
-          name: rebuilt-baseline-${{ env.BASELINE }}
-          path: ${{ runner.temp }}/frozen
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 7
-      - name: Verify the spatial vocabulary index in both versions
-        id: spatial
-        if: ${{ !cancelled() && steps.integrity.outcome == 'success' }}
-        continue-on-error: true
-        working-directory: product
-        run: python ../.github/frozen-display.py spatial
-      - name: Build once and verify every candidate file
-        id: build
-        if: ${{ !cancelled() && steps.integrity.outcome == 'success' }}
+          sha: ${{ inputs.candidate }}
+      - name: Build the product once and calculate its inventory
         working-directory: product
         run: |
           test ! -e dist
           GITHUB_SHA="$PRODUCT" npm run build > "$RUNNER_TEMP/build.log" 2>&1
-          GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/build-analysis.log" 2>&1
-          python ../.github/frozen-display.py candidate-integrity
-      - name: Preserve the verified production files for all browser jobs
-        id: product_artifact
-        uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+          GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/analysis.log" 2>&1
+          jq -e --arg sha "$PRODUCT" '.gitSha == $sha' artifacts/build/dist-manifest.json
+      - uses: actions/upload-artifact@v5
         with:
           name: production-dist-${{ env.PRODUCT }}
           path: |
@@ -88,142 +43,199 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
-      - &receipt
-        name: Record the outcomes of this job
+      - &seal
+        name: Retain encrypted diagnostics
         if: ${{ !cancelled() }}
-        env:
-          STEPS: ${{ toJSON(steps) }}
-          JOB: ${{ github.job }}
-        working-directory: .
-        run: python .github/frozen-display.py receipt
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          cd "$RUNNER_TEMP"
+          find . -maxdepth 1 -type f \( -name '*.log' -o -name '*.out' -o -name '*.err' \) -print0 |
+            tar --null -czf stream.tgz -T -
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in stream.tgz \
+            -out evidence/commands.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
       - &evidence
-        name: Preserve this job's evidence
-        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
         with:
-          name: evidence-${{ github.job }}-${{ env.TEST_PROJECT }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/frozen-display-evidence
+          name: optometry-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
+          path: ${{ runner.temp }}/evidence
           if-no-files-found: error
           retention-days: 7
   quality:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: product
     steps:
       - *control
       - *dependencies
-      - name: Lint the product
-        id: lint
-        continue-on-error: true
-        run: python ../.github/frozen-display.py lint
-      - name: Typecheck the product
-        id: types
-        continue-on-error: true
-        run: python ../.github/frozen-display.py types
-      - name: Run all domain, semantic and lexical unit tests
-        id: domain
-        continue-on-error: true
-        run: python ../.github/frozen-display.py domain
-      - name: Validate the complete source and human image reviews
-        id: strict
-        continue-on-error: true
-        run: python ../.github/frozen-display.py strict
-      - name: Record structural integrity separately from pending image reviews
-        id: structure
-        continue-on-error: true
-        run: python ../.github/frozen-display.py structure
-      - *receipt
+      - name: Run all quality gates and preserve each result
+        working-directory: product
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          code=0
+          for stage in lint types structure domain strict; do
+            python ../.github/frozen-display.py "$stage" || code=1
+          done
+          cp "$RUNNER_TEMP/frozen-display-evidence"/*.json "$RUNNER_TEMP/evidence/"
+          exit "$code"
+      - *seal
       - *evidence
-  journeys:
+  ssr:
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [chromium, mobile-chromium]
-    env:
-      TEST_PROJECT: ${{ matrix.project }}
-    defaults:
-      run:
-        working-directory: product
+    timeout-minutes: 12
     steps:
       - *control
       - *dependencies
-      - name: Retrieve this run's baseline rebuild
-        uses: actions/download-artifact@v5
-        with:
-          name: rebuilt-baseline-${{ env.BASELINE }}
-          path: ${{ runner.temp }}/frozen
-      - &browser
-        name: Install the locked Chromium
-        id: browser
-        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Reproduce the original customs photograph reading in the rebuilt baseline
-        id: misplaced
-        continue-on-error: true
-        run: |
-          test ! -e dist
-          mv "$RUNNER_TEMP/frozen/dist" dist
-          trap 'mv dist "$RUNNER_TEMP/frozen/dist"' EXIT
-          python ../.github/frozen-browser.py baseline
-      - &candidate_product
-        name: Retrieve the single verified candidate build
+      - &product
         uses: actions/download-artifact@v5
         with:
           name: production-dist-${{ env.PRODUCT }}
           path: product
-      - name: Follow the photographed arrivals and customs route and retain the other journeys
-        id: journeys
+      - name: Verify the built server response
+        working-directory: product
+        run: npm run test:ssr > "$RUNNER_TEMP/ssr.log" 2>&1
+      - *seal
+      - *evidence
+  before:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - *control
+      - *dependencies
+      - name: Measure repeat kitchen reads against the previous source
+        id: previous_cache
         continue-on-error: true
-        run: python ../.github/frozen-browser.py candidate
-      - *receipt
+        working-directory: product
+        run: |
+          git worktree add --quiet --detach "$RUNNER_TEMP/old-source" "$BASELINE"
+          cp tests/domain/sceneRepository.test.ts "$RUNNER_TEMP/old-source/tests/domain/"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/old-source/node_modules"
+          cd "$RUNNER_TEMP/old-source"
+          set +e
+          ./node_modules/.bin/tsx --test --test-reporter=tap --test-name-pattern='re-entering the apartment reuses kitchen data' \
+            tests/domain/sceneRepository.test.ts > "$RUNNER_TEMP/old-cache.log" 2>&1
+          code=$?
+          set -e
+          test "$code" = 1
+          python - <<'PY'
+          import os, pathlib, re
+          raw = (pathlib.Path(os.environ["RUNNER_TEMP"]) / "old-cache.log").read_text()
+          assert re.search(r"not ok .*re-entering the apartment reuses kitchen data", raw)
+          assert re.search(r"expected: 1\s+actual: 2", raw)
+          PY
+      - uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: "46342915431"
+          artifact-ids: "15343565217"
+          path: product
+          merge-multiple: true
+      - &browser
+        name: Install the locked Chromium
+        working-directory: product
+        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
+      - name: Record the real reception touchscreen on the archived product
+        working-directory: product
+        run: |
+          jq -e --arg sha "$BASELINE" '.gitSha == $sha' artifacts/build/dist-manifest.json
+          mkdir -p "$RUNNER_TEMP/evidence"
+          set +e
+          PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/old.json" ./node_modules/.bin/playwright test tests/e2e/optometry-exam-room.spec.ts \
+            --project=chromium --project=mobile-chromium --workers=1 --retries=0 --reporter=json > "$RUNNER_TEMP/before.log" 2>&1
+          result=$?
+          set -e
+          test "$result" = 1
+          python ../.github/optometry-report.py before "$RUNNER_TEMP/old.json"
+      - name: Require the old cache failure to reproduce
+        if: ${{ !cancelled() }}
+        run: test '${{ steps.previous_cache.outcome }}' = success
+      - *seal
+      - *evidence
+  journeys:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, mobile-chromium]
+        shard: [1, 2, 3, 4]
+    env:
+      EVIDENCE_SUFFIX: -${{ matrix.project }}-${{ matrix.shard }}
+    steps:
+      - *control
+      - *dependencies
+      - *product
+      - *browser
+      - name: Verify real user journeys on the single build
+        working-directory: product
+        env:
+          PROJECT: ${{ matrix.project }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          set +e
+          PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/new.json" ./node_modules/.bin/playwright test tests/e2e \
+            --project="$PROJECT" --shard="$SHARD/4" --workers=1 --retries=0 --reporter=json > "$RUNNER_TEMP/journeys.log" 2>&1
+          result=$?
+          set -e
+          python ../.github/optometry-report.py journeys "$RUNNER_TEMP/new.json"
+          exit "$result"
+      - *seal
       - *evidence
   performance:
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: product
+    timeout-minutes: 15
     steps:
       - *control
       - *dependencies
-      - *candidate_product
+      - *product
       - *browser
-      - name: Measure the original 40 navigation transitions and unchanged budgets
-        id: navigation
-        continue-on-error: true
-        run: python ../.github/frozen-display.py navigation
-      - *receipt
+      - name: Measure navigation and lexical search with existing budgets
+        working-directory: product
+        env:
+          PERF_RUN: "1"
+          PERF_SCENE_CYCLES: "20"
+          PERF_SOURCE_SHA: ${{ inputs.candidate }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          set +e
+          npm run test:perf -- --grep 'scene slices stay within CPU and memory budgets' > "$RUNNER_TEMP/navigation.log" 2>&1
+          navigation=$?
+          npm run test:perf -- --grep 'the lexical world searches 44 shards' > "$RUNNER_TEMP/lexical.log" 2>&1
+          lexical=$?
+          set -e
+          for file in summary.json semantic-summary.json; do
+            if test -f "artifacts/perf/$file"; then cp "artifacts/perf/$file" "$RUNNER_TEMP/evidence/"; fi
+          done
+          if test -f artifacts/perf/samples.ndjson; then
+            openssl cms -encrypt -binary -aes-256-cbc -outform DER -in artifacts/perf/samples.ndjson \
+              -out "$RUNNER_TEMP/evidence/navigation-samples.cms" ../.github/evidence-recipient.crt
+          fi
+          jq -n --argjson navigation "$navigation" --argjson lexical "$lexical" \
+            '{navigation: $navigation, lexical: $lexical}' > "$RUNNER_TEMP/evidence/outcomes.json"
+          test "$navigation" = 0 && test "$lexical" = 0 && test -f artifacts/perf/summary.json && test -f artifacts/perf/semantic-summary.json
+      - *seal
       - *evidence
-  acceptance:
-    needs: [build, quality, journeys, performance]
+  optometry:
+    needs: [journeys, before]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - *control
-      - name: Collect evidence from every independent job
-        uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v5
         with:
-          pattern: evidence-*-${{ github.run_id }}
-          merge-multiple: true
-          path: ${{ runner.temp }}/frozen-display-evidence
-      - name: Aggregate the required jobs and both device reports
-        env:
-          JOBS: ${{ toJSON(needs) }}
-        run: python .github/frozen-display.py record
-      - name: Retain the final results including any failed checks
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: frozen-display-${{ github.run_id }}
-          path: ${{ runner.temp }}/frozen-display-evidence
-          if-no-files-found: error
-          retention-days: 7
-      - name: Require every gate to pass
-        if: ${{ !cancelled() }}
-        run: jq -e '.passed' "$RUNNER_TEMP/frozen-display-evidence/result.json"
+          pattern: optometry-journeys-*
+          path: results
+      - name: Require one complete optometry return on each device
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          shards = list(Path("results").glob("*/browser.json"))
+          cases = [case for shard in shards for case in json.loads(shard.read_bytes())["cases"] if case.get("optometry")]
+          assert len(shards) == 8 and len(cases) == 2
+          assert {case["device"] for case in cases if case["status"] == "passed" and case["complete"]} == {"chromium", "mobile-chromium"}
+          PY
