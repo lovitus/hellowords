@@ -1559,7 +1559,8 @@ export function SceneViewport({
         priorityLabelIds: activeFocusedDetailZone
           ? new Set(activeFocusedDetailZone.labelIds)
           : overviewLabelIds,
-        protectCompactOverviewAnchors: Boolean(overviewLabelIds?.size),
+        // The four adjacent pastries share one shelf in the café overview.
+        protectCompactOverviewAnchors: scene.id === "city-cafe" && Boolean(overviewLabelIds?.size),
         preferredOffsets: !labelViewport.compact && !atlasOverviewMode && retainManualZoomSlotsRef.current
           ? labelPlacementOffsetsRef.current
           : undefined,

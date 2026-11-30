@@ -758,6 +758,7 @@ for (const sceneContract of newSceneContracts) {
   test(`${sceneContract.parent} enters grounded ${sceneContract.target} and returns warm`, async ({
     page,
     request,
+    isMobile,
   }, testInfo) => {
     test.skip(
       testInfo.project.name === "mobile-chromium" && !sceneContract.runOnMobile,
@@ -765,6 +766,15 @@ for (const sceneContract of newSceneContracts) {
     );
 
     const app = await openWorld(page);
+    if (isMobile && (sceneContract.path[0] ?? sceneContract.target) === "school-campus") {
+      // The phone's initial atlas crop leaves the photographed school gate offscreen.
+      const minimap = page.getByTestId("scene-minimap");
+      await minimap.locator('[data-testid="scene-minimap-district"][data-district-id="school"]').tap();
+      const schoolGate = minimap.locator('[data-testid="scene-minimap-zone"][data-zone-id="school-entry-classroom"]');
+      const scale = Number(await schoolGate.getAttribute("data-target-scale"));
+      await schoolGate.tap();
+      await expect(page.locator(".scene-surface")).toHaveAttribute("data-scene-scale", scale.toFixed(3));
+    }
     await navigateToParent(page, app, sceneContract.path);
     await expect(app).toHaveAttribute("data-scene-id", sceneContract.parent);
 

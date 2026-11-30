@@ -312,6 +312,24 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["Look at the camera when you address us. It feels more natural.", "和我们讲话时看摄像头吧，这样更自然。"],
     ] },
   ],
+  "school-campus": [
+    { title: "新生报到", roles: ["新生", "校务人员"], lines: [
+      ["It's my first day. Is this where I check in?", "我今天第一天来这所学校。是在这里报到吗？"],
+      ["Yes, welcome! What's your name, and which grade are you starting?", "是的，欢迎你！你叫什么名字？来读几年级？"],
+      ["I'm Alex Chen. I'm starting fourth grade.", "我叫亚历克斯·陈，来读四年级。"],
+      ["Here's your class timetable, Alex. The room number is next to each subject.", "亚历克斯，这是你的课程表。每门课旁边都写着教室编号。"],
+      ["My first class is in room twelve. How do I get there?", "我的第一节课在十二号教室。请问怎么走？"],
+      ["Turn left at the library. Your teacher will meet you outside the classroom.", "到图书馆左转。老师会在教室门口等你。"],
+    ] },
+    { title: "放学接送", roles: ["家长", "校务人员"], lines: [
+      ["My sister is picking up my son today. Where should she meet him?", "今天我妹妹来接我儿子。她应该到哪里接他？"],
+      ["At the side gate. Is she on his pickup list?", "在侧门。她在可以接孩子的人员名单上吗？"],
+      ["Yes, she is. Does she need to bring anything?", "在的。她需要带什么吗？"],
+      ["Please ask her to bring photo ID so we can check her name.", "请她带上有照片的身份证件，我们好核对姓名。"],
+      ["Who should she call if she's running late?", "如果她要晚到，应该给谁打电话？"],
+      ["She can call the school office. We'll let his teacher know.", "她可以打给学校办公室，我们会转告孩子的老师。"],
+    ] },
+  ],
   "school-catering-kitchen": [
     { title: "交接备餐任务", roles: ["同事甲", "同事乙"], lines: [
       ["Which preparation tasks are still outstanding?", "还有哪些备餐任务没完成？"],

@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+import { openFromHome, photoReader } from "./photo-journey";
 
 test("scene conversation stays dense, supports translation practice, and preserves exploration", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -160,6 +161,25 @@ test("emergency triage reception offers check-in, interpreter and waiting-area p
   await expect(app).toHaveAttribute("data-scene-id", "emergency-triage-reception");
   await page.getByRole("button", { name: /返回上一层/ }).click();
   await expect(app).toHaveAttribute("data-scene-id", "emergency-department");
+});
+
+test("school arrivals can look up the class timetable and practise pickup before returning home", async ({ page, isMobile }, testInfo) => {
+  const activate = (button: Locator) => isMobile ? button.tap() : button.click();
+  await openFromHome(page, isMobile, [["school-campus", "School campus"]]);
+  const campus = page.locator(".viewer-shell:not([data-phase]) img.scene-art");
+  await expect(campus).toHaveAttribute("src", "/scenes/school-campus-premium-v1.jpg");
+  await photoReader(page, isMobile, testInfo).readIndex("campus-class-timetable", "class timetable", "课程表");
+
+  await activate(page.getByRole("button", { name: "情景会话", exact: true }));
+  const dialog = page.getByRole("dialog", { name: "在这里怎么说" });
+  await expect(dialog.getByText("新生报到", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("放学接送", { exact: true })).toBeVisible();
+  await expect(dialog.locator('p[lang="en"]')).toHaveCount(12);
+  await expect(dialog.locator(".scene-conversation-translation")).toHaveCount(12);
+  await activate(dialog.getByRole("button", { name: "关闭情景会话" }));
+  await expect(campus).toHaveAttribute("src", "/scenes/school-campus-premium-v1.jpg");
+  await activate(page.getByRole("button", { name: "← 返回上一层", exact: true }));
+  await expect(page.getByTestId("world-app")).toHaveAttribute("data-scene-id", "world-map");
 });
 
 test("school locker practice opens from the real school scene path", async ({ page, isMobile }) => {
