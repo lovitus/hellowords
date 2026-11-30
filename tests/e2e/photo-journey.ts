@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, type Locator, type Page, type TestInfo } from "@playwright/test";
-import { clickPaintedWord, paintedWordState } from "./canvas-words";
+import { clickPaintedWord, paintedWordCount, paintedWordState } from "./canvas-words";
 
 type Outline = [number, number][];
 export interface PhotographedWord {
@@ -47,6 +47,102 @@ export function projectPhoto(image: Locator, x: number, y: number) {
       x, y, visible: x >= frame.left && x < frame.right && y >= frame.top && y < frame.bottom,
     };
   }, { x, y });
+}
+
+/** Click the actual pixels a learner sees and retain the photo, word and camera on failure. */
+export function photoReader(page: Page, isMobile: boolean, testInfo: TestInfo) {
+  const app = page.getByTestId("world-app");
+  const viewer = page.locator(".viewer-shell:not([data-phase])");
+  const image = viewer.locator("img.scene-art");
+  const surface = viewer.locator(".scene-surface");
+  const card = page.locator('aside[aria-label$="word details"]');
+  const activate = (control: Locator) => isMobile ? control.tap() : control.click();
+
+  async function settledTransform() {
+    let previous = "";
+    await expect.poll(async () => {
+      const current = await surface.evaluate(el => getComputedStyle(el).transform);
+      const settled = current === previous;
+      previous = current;
+      return settled;
+    }, { intervals: [300] }).toBe(true);
+    return previous;
+  }
+
+  async function touchPhoto(x: number, y: number) {
+    await settledTransform();
+    const point = await projectPhoto(image, x, y);
+    expect(point.visible, `photo pixel (${x}, ${y}) is visible`).toBe(true);
+    const hitTarget = await page.evaluate(p => document.elementFromPoint(p.x, p.y)
+      ?.closest('[data-testid="scene-hotspot"]')?.getAttribute("data-target-scene") ?? null, point);
+    if (isMobile) await page.touchscreen.tap(point.x, point.y);
+    else await page.mouse.click(point.x, point.y);
+    return { x, y, point, hitTarget };
+  }
+
+  async function record(name: string, action: object) {
+    await testInfo.attach(`${name}-result`, {
+      body: JSON.stringify({
+        ...action, scene: await app.getAttribute("data-scene-id"), photo: await image.getAttribute("src"),
+        scale: Number(await surface.getAttribute("data-scene-scale")),
+        word: (await card.locator("strong").allTextContents())[0] ?? null,
+        meaning: (await card.locator("p").first().allTextContents())[0] ?? null,
+      }),
+      contentType: "application/json",
+    });
+    await testInfo.attach(name, { body: await page.screenshot(), contentType: "image/png" });
+  }
+
+  async function enter(destination: { id: string; photo: string }, x: number, y: number) {
+    const from = await app.getAttribute("data-scene-id");
+    const touch = await touchPhoto(x, y);
+    try {
+      await expect.poll(() => app.getAttribute("data-scene-id"), {
+        message: `touching the photograph at (${x}, ${y}) in ${from} opens ${destination.id}`,
+      }).toBe(destination.id);
+      await expect(app).toHaveAttribute("data-transition-state", "idle");
+      await expect(viewer).toHaveAttribute("data-interaction-locked", "false");
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => [
+        new URL(img.currentSrc).pathname, img.naturalWidth, img.naturalHeight,
+      ])).toEqual([destination.photo, 1600, 900]);
+      expect(touch.hitTarget).toBe(destination.id);
+    } finally {
+      await record(`enter-${destination.id}`, { from, ...touch });
+    }
+  }
+
+  async function read(name: string, target: { word: string; meaning: string; x: number; y: number }) {
+    const touch = await touchPhoto(target.x, target.y);
+    try {
+      await expect(card.locator("strong"), `the photographed ${target.word} opens its own card`).toHaveText(target.word);
+      await expect(card.locator("p").first()).toHaveText(target.meaning);
+    } finally {
+      await record(name, touch);
+    }
+    await activate(card.getByRole("button", { name: "关闭单词卡" }));
+    await expect(card).toBeHidden();
+  }
+
+  async function readIndex(name: string, word: string, meaning: string) {
+    const before = await settledTransform();
+    await activate(page.getByTestId("scene-word-index-toggle"));
+    const index = page.getByTestId("scene-word-index");
+    await index.getByRole("searchbox").fill(word);
+    await activate(index.getByRole("button", { name: `${word}，${meaning}，图中未标注`, exact: true }));
+    await expect(card.locator("strong")).toHaveText(word);
+    await expect(card.locator("p").first()).toHaveText(meaning);
+    await expect(card.getByText("相关词 · 图中未标注", { exact: true })).toBeVisible();
+    const after = await settledTransform();
+    const markerCount = await paintedWordCount(page, word);
+    await record(name, { before, after, markerCount });
+    expect(after).toBe(before);
+    expect(markerCount).toBe(0);
+    await activate(card.getByRole("button", { name: "关闭单词卡" }));
+    await expect(card).toBeHidden();
+    if (await index.isVisible()) await activate(index.getByTestId("scene-word-index-close"));
+  }
+
+  return { enter, read, readIndex };
 }
 
 async function paint(page: Page) {

@@ -381,15 +381,16 @@ test("a keyboard user can discover a portal target and enter it with Enter or Sp
   desktopOnly(testInfo.project.name);
   for (const activationKey of ["Enter", "Space"]) {
     const app = await openWorld(page);
-    let hotspotReached = false;
-    for (let index = 0; index < 100; index += 1) {
-      await page.keyboard.press("Tab");
-      hotspotReached = await page.evaluate((selector) => document.activeElement?.matches(selector) ?? false, HOTSPOT);
-      if (hotspotReached) break;
-    }
-    expect(hotspotReached, "a portal must be reachable in the natural Tab order").toBe(true);
-
     const hotspot = page.locator(`${HOTSPOT}:focus`);
+    await page.keyboard.press("Tab");
+    const firstTabStop = await page.locator(":focus").elementHandle();
+    while (await hotspot.count() === 0) {
+      await page.keyboard.press("Tab");
+      const wrapped = await firstTabStop.evaluate(element => element === document.activeElement);
+      expect(wrapped, "a portal must be reachable before Tab returns to its first control").toBe(false);
+    }
+    await firstTabStop.dispose();
+
     const target = await targetScene(hotspot);
     const title = await sceneTitle(page, target);
     const preview = page.locator(PREVIEW);

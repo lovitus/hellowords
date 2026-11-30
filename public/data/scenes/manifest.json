@@ -118,6 +118,16 @@
       "parentId": "hospital-reception"
     },
     {
+      "id": "dental-operatory",
+      "title": "Dental operatory",
+      "parentId": "hospital-reception"
+    },
+    {
+      "id": "dental-instrument-tray",
+      "title": "Dental instrument tray",
+      "parentId": "dental-operatory"
+    },
+    {
       "id": "emergency-department",
       "title": "Emergency department",
       "parentId": "hospital"

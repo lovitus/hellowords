@@ -1639,6 +1639,15 @@
       "y": 332,
       "width": 30,
       "height": 9
+    },
+    {
+      "id": "dental-brochure-heading",
+      "description": "White heading on the front blue brochure in the left pocket of the acrylic stand.",
+      "kind": "part",
+      "x": 916,
+      "y": 325,
+      "width": 22,
+      "height": 12
     }
   ],
   "detailZones": [
@@ -1877,6 +1886,23 @@
       "portraitMarker": {
         "x": 1114,
         "y": 336.5,
+        "scaleToObject": true
+      },
+      "enterScale": 3.4
+    },
+    {
+      "id": "enter-dental-operatory",
+      "label": "Find the dental operatory in the reception brochure",
+      "translation": "通过导诊册进入牙科诊室",
+      "childSceneId": "dental-operatory",
+      "sourceVisualRegion": "dental-brochure-heading",
+      "x": 916,
+      "y": 325,
+      "width": 22,
+      "height": 12,
+      "portraitMarker": {
+        "x": 927,
+        "y": 331,
         "scaleToObject": true
       },
       "enterScale": 3.4

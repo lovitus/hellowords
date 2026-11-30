@@ -99,6 +99,8 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "ultrasound-exam-room": 75,
   "hospital-reception": 80,
   "optometry-exam-room": 45,
+  "dental-operatory": 40,
+  "dental-instrument-tray": 28,
   "hemodialysis-unit": 80,
   // Acute-care scenes retain only visible triage, resuscitation, examination,
   // theatre, scrub, sterile-store and recovery fixtures.

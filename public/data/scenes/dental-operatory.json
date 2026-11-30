@@ -1,0 +1,1753 @@
+{
+  "id": "dental-operatory",
+  "title": "Dental operatory",
+  "translation": "牙科诊室",
+  "subtitle": "Dental chair, examination light, handpieces and mobile instrument trolley",
+  "asset": "/scenes/dental-operatory-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "hospital-reception",
+  "portraitOverviewLabelIds": [
+    "dental-operatory-dental-chair"
+  ],
+  "visualRegions": [
+    {
+      "id": "dental-operatory-region-dental-chair",
+      "description": "Large teal back of the patient chair in the middle of the operatory.",
+      "kind": "object",
+      "x": 465,
+      "y": 356,
+      "width": 98,
+      "height": 68
+    },
+    {
+      "id": "dental-operatory-region-headrest",
+      "description": "Separate teal head cushion above the broad back of the dental chair.",
+      "kind": "part",
+      "x": 420,
+      "y": 207,
+      "width": 63,
+      "height": 47
+    },
+    {
+      "id": "dental-operatory-region-chair-armrest",
+      "description": "Padded gray top of the near armrest projecting over the teal seat.",
+      "kind": "part",
+      "x": 476,
+      "y": 471,
+      "width": 60,
+      "height": 15
+    },
+    {
+      "id": "dental-operatory-region-chair-seat",
+      "description": "Flat teal seat immediately forward of the backrest between both arms.",
+      "kind": "part",
+      "x": 585,
+      "y": 525,
+      "width": 83,
+      "height": 21
+    },
+    {
+      "id": "dental-operatory-region-leg-rest",
+      "description": "Sloped teal leg section that extends diagonally into the foreground.",
+      "kind": "part",
+      "x": 815,
+      "y": 651,
+      "width": 93,
+      "height": 56
+    },
+    {
+      "id": "dental-operatory-region-chair-base",
+      "description": "Low gray floor plinth supporting the entire patient chair.",
+      "kind": "part",
+      "x": 623,
+      "y": 833,
+      "width": 51,
+      "height": 16
+    },
+    {
+      "id": "dental-operatory-region-headrest-bracket",
+      "description": "Short metal link visible in the gap below the head cushion.",
+      "kind": "part",
+      "x": 439,
+      "y": 285,
+      "width": 15,
+      "height": 5
+    },
+    {
+      "id": "dental-operatory-region-chair-pedestal",
+      "description": "Cream-colored pedestal beneath the seat and above the chair's floor plinth.",
+      "kind": "part",
+      "x": 612,
+      "y": 729,
+      "width": 36,
+      "height": 29
+    },
+    {
+      "id": "dental-operatory-region-operator-stool",
+      "description": "Teal round cushion of the clinician's stool to the left of the dental chair.",
+      "kind": "object",
+      "x": 161,
+      "y": 501,
+      "width": 105,
+      "height": 30
+    },
+    {
+      "id": "dental-operatory-region-stool-backrest",
+      "description": "Separate curved teal pad behind the round stool seat.",
+      "kind": "part",
+      "x": 82,
+      "y": 387,
+      "width": 64,
+      "height": 31
+    },
+    {
+      "id": "dental-operatory-region-backrest-support",
+      "description": "Upright metal bar running down from the stool backrest.",
+      "kind": "part",
+      "x": 86,
+      "y": 485,
+      "width": 5,
+      "height": 33
+    },
+    {
+      "id": "dental-operatory-region-height-adjustment-lever",
+      "description": "Short black lever angled down beneath the left side of the stool seat.",
+      "kind": "part",
+      "x": 160,
+      "y": 596,
+      "width": 9,
+      "height": 6
+    },
+    {
+      "id": "dental-operatory-region-stool-column",
+      "description": "Vertical chrome cylinder between the seat and the spoke assembly.",
+      "kind": "part",
+      "x": 218,
+      "y": 633,
+      "width": 9,
+      "height": 35
+    },
+    {
+      "id": "dental-operatory-region-stool-spoke",
+      "description": "Chrome arm running from the central hub toward the right-hand wheel.",
+      "kind": "part",
+      "x": 317,
+      "y": 703,
+      "width": 11,
+      "height": 4
+    },
+    {
+      "id": "dental-operatory-region-stool-caster",
+      "description": "Dark caster at the outer end of the front-left stool leg.",
+      "kind": "part",
+      "x": 81,
+      "y": 771,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "dental-operatory-region-dental-light",
+      "description": "Cream housing directly above the illuminated lamp face.",
+      "kind": "object",
+      "x": 663,
+      "y": 111,
+      "width": 39,
+      "height": 10
+    },
+    {
+      "id": "dental-operatory-region-light-handle",
+      "description": "Pale curved grip to the right of the examination lamp face.",
+      "kind": "part",
+      "x": 773,
+      "y": 156,
+      "width": 7,
+      "height": 21
+    },
+    {
+      "id": "dental-operatory-region-reflector",
+      "description": "Gold-toned reflective inner surface to the right of the lamp's central fitting.",
+      "kind": "part",
+      "x": 716,
+      "y": 146,
+      "width": 15,
+      "height": 16
+    },
+    {
+      "id": "dental-operatory-region-articulated-arm",
+      "description": "Long sloping white arm between the light head and the right-hand pivot.",
+      "kind": "part",
+      "x": 818,
+      "y": 40,
+      "width": 23,
+      "height": 13
+    },
+    {
+      "id": "dental-operatory-region-swivel-joint",
+      "description": "Circular joint at the right end of the long light arm.",
+      "kind": "part",
+      "x": 958,
+      "y": 82,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "id": "dental-operatory-region-light-support-post",
+      "description": "Vertical white column below the large circular lamp-arm joint.",
+      "kind": "part",
+      "x": 946,
+      "y": 185,
+      "width": 15,
+      "height": 40
+    },
+    {
+      "id": "dental-operatory-region-lamp-yoke",
+      "description": "Curved bridge over the lamp housing that supports the light head.",
+      "kind": "part",
+      "x": 666,
+      "y": 94,
+      "width": 7,
+      "height": 4
+    },
+    {
+      "id": "dental-operatory-region-handwashing-sink",
+      "description": "Dark inner bowl of the recessed metal sink below the tall faucet.",
+      "kind": "object",
+      "x": 327,
+      "y": 259,
+      "width": 29,
+      "height": 5
+    },
+    {
+      "id": "dental-operatory-region-faucet",
+      "description": "Upright metal section of the curved tap over the handwashing sink.",
+      "kind": "object",
+      "x": 291,
+      "y": 182,
+      "width": 5,
+      "height": 20
+    },
+    {
+      "id": "dental-operatory-region-faucet-lever",
+      "description": "Slender upright control lever to the right of the tap stem.",
+      "kind": "part",
+      "x": 316,
+      "y": 216,
+      "width": 3,
+      "height": 11
+    },
+    {
+      "id": "dental-operatory-region-countertop",
+      "description": "Pale work surface directly in front of the inset sink.",
+      "kind": "object",
+      "x": 321,
+      "y": 272,
+      "width": 62,
+      "height": 8
+    },
+    {
+      "id": "dental-operatory-region-backsplash",
+      "description": "Speckled strip of wall surface immediately behind the sink.",
+      "kind": "part",
+      "x": 353,
+      "y": 235,
+      "width": 28,
+      "height": 13
+    },
+    {
+      "id": "dental-operatory-region-wall-cabinet",
+      "description": "Raised white cabinet above the tap, set apart from the lower cupboards.",
+      "kind": "object",
+      "x": 283,
+      "y": 26,
+      "width": 71,
+      "height": 45
+    },
+    {
+      "id": "dental-operatory-region-cabinet-door-pull",
+      "description": "Left vertical metal pull on the pair of lower cupboard doors.",
+      "kind": "part",
+      "x": 618,
+      "y": 294,
+      "width": 4,
+      "height": 22
+    },
+    {
+      "id": "dental-operatory-region-drawer",
+      "description": "Flat front of the second drawer below the sink counter on the left.",
+      "kind": "object",
+      "x": 205,
+      "y": 339,
+      "width": 48,
+      "height": 8
+    },
+    {
+      "id": "dental-operatory-region-drawer-pull",
+      "description": "Horizontal silver handle on the drawer beneath the sink counter.",
+      "kind": "part",
+      "x": 188,
+      "y": 354,
+      "width": 26,
+      "height": 3
+    },
+    {
+      "id": "dental-operatory-region-base-cabinet",
+      "description": "Pale lower cupboard below the potted plant and to the right of the chair.",
+      "kind": "object",
+      "x": 645,
+      "y": 354,
+      "width": 33,
+      "height": 47
+    },
+    {
+      "id": "dental-operatory-region-cotton-balls",
+      "description": "Cluster of white cotton balls in the clear jar at the far left of the counter.",
+      "kind": "object",
+      "x": 75,
+      "y": 222,
+      "width": 21,
+      "height": 20
+    },
+    {
+      "id": "dental-operatory-region-cotton-jar",
+      "description": "Clear jar body at the bottom of the container holding cotton balls.",
+      "kind": "object",
+      "x": 68,
+      "y": 251,
+      "width": 27,
+      "height": 5
+    },
+    {
+      "id": "dental-operatory-region-jar-lid",
+      "description": "Shiny metal lid above the jar containing cotton balls.",
+      "kind": "part",
+      "x": 69,
+      "y": 198,
+      "width": 22,
+      "height": 4
+    },
+    {
+      "id": "dental-operatory-region-wooden-sticks",
+      "description": "Bundle of narrow pale wooden shafts in the second clear jar.",
+      "kind": "object",
+      "x": 117,
+      "y": 222,
+      "width": 16,
+      "height": 22
+    },
+    {
+      "id": "dental-operatory-region-pump-bottle",
+      "description": "Transparent bottle of blue liquid between the jars and tissue dispenser.",
+      "kind": "object",
+      "x": 178,
+      "y": 233,
+      "width": 14,
+      "height": 15
+    },
+    {
+      "id": "dental-operatory-region-pump-head",
+      "description": "White plastic pump at the top of the blue-liquid bottle.",
+      "kind": "part",
+      "x": 184,
+      "y": 197,
+      "width": 5,
+      "height": 9
+    },
+    {
+      "id": "dental-operatory-region-tissue-dispenser",
+      "description": "Rectangular metal dispenser holding tissues near the sink.",
+      "kind": "object",
+      "x": 234,
+      "y": 231,
+      "width": 34,
+      "height": 15
+    },
+    {
+      "id": "dental-operatory-region-tissue",
+      "description": "White tissue protruding from the top of the metal dispenser.",
+      "kind": "object",
+      "x": 235,
+      "y": 210,
+      "width": 19,
+      "height": 9
+    },
+    {
+      "id": "dental-operatory-region-houseplant",
+      "description": "Green leaves growing over the white pot on the back counter.",
+      "kind": "object",
+      "x": 528,
+      "y": 183,
+      "width": 30,
+      "height": 20
+    },
+    {
+      "id": "dental-operatory-region-plant-pot",
+      "description": "Small white pot under the green leaves, just to the right of the chair headrest.",
+      "kind": "object",
+      "x": 533,
+      "y": 226,
+      "width": 24,
+      "height": 15
+    },
+    {
+      "id": "dental-operatory-region-dental-delivery-unit",
+      "description": "White equipment console above the line of hanging handpieces.",
+      "kind": "object",
+      "x": 986,
+      "y": 321,
+      "width": 38,
+      "height": 11
+    },
+    {
+      "id": "dental-operatory-region-rinse-bowl",
+      "description": "White bowl at chair height to the left of the delivery unit.",
+      "kind": "object",
+      "x": 749,
+      "y": 333,
+      "width": 57,
+      "height": 16
+    },
+    {
+      "id": "dental-operatory-region-bowl-spout",
+      "description": "Curved metal spout directly above the rinse bowl.",
+      "kind": "part",
+      "x": 837,
+      "y": 280,
+      "width": 4,
+      "height": 6
+    },
+    {
+      "id": "dental-operatory-region-dental-handpiece",
+      "description": "Upright silver dental handpiece with a round head in the middle of the holder bank.",
+      "kind": "object",
+      "x": 984,
+      "y": 363,
+      "width": 6,
+      "height": 15
+    },
+    {
+      "id": "dental-operatory-region-handpiece-head",
+      "description": "Round metal working head at the top of the upright dental handpiece.",
+      "kind": "part",
+      "x": 983,
+      "y": 343,
+      "width": 8,
+      "height": 7
+    },
+    {
+      "id": "dental-operatory-region-handpiece-holder",
+      "description": "Empty slotted holder at the far left of the instrument console.",
+      "kind": "part",
+      "x": 909,
+      "y": 379,
+      "width": 13,
+      "height": 13
+    },
+    {
+      "id": "dental-operatory-region-instrument-hose",
+      "description": "Rightmost hanging instrument hose above its return bend near the floor.",
+      "kind": "part",
+      "x": 1079,
+      "y": 523,
+      "width": 4,
+      "height": 27
+    },
+    {
+      "id": "dental-operatory-region-console-tray",
+      "description": "Shallow silver inset platform on top of the chairside instrument console.",
+      "kind": "part",
+      "x": 1025,
+      "y": 293,
+      "width": 57,
+      "height": 6
+    },
+    {
+      "id": "dental-operatory-region-delivery-arm",
+      "description": "White horizontal support projecting behind the top left of the console.",
+      "kind": "part",
+      "x": 899,
+      "y": 278,
+      "width": 29,
+      "height": 19
+    },
+    {
+      "id": "dental-operatory-region-handpiece-tip",
+      "description": "Small angled metal tip at the top of the leftmost mounted handpiece.",
+      "kind": "part",
+      "x": 935,
+      "y": 340,
+      "width": 4,
+      "height": 3
+    },
+    {
+      "id": "dental-operatory-region-instrument-trolley",
+      "description": "Front metal apron of the mobile trolley underneath the removable dental tray.",
+      "kind": "object",
+      "x": 1471,
+      "y": 609,
+      "width": 35,
+      "height": 10
+    },
+    {
+      "id": "dental-operatory-region-trolley-shelf",
+      "description": "Empty brushed-metal shelf below the trolley's occupied upper platform.",
+      "kind": "part",
+      "x": 1308,
+      "y": 748,
+      "width": 110,
+      "height": 44
+    },
+    {
+      "id": "dental-operatory-region-trolley-caster",
+      "description": "Dark caster below the nearest left trolley upright.",
+      "kind": "part",
+      "x": 1112,
+      "y": 845,
+      "width": 19,
+      "height": 20
+    },
+    {
+      "id": "dental-operatory-region-trolley-upright",
+      "description": "Front left tubular upright running between the two shelves and down to its wheel.",
+      "kind": "part",
+      "x": 1106,
+      "y": 665,
+      "width": 7,
+      "height": 45
+    },
+    {
+      "id": "dental-operatory-region-shelf-lip",
+      "description": "Raised silver front lip of the trolley's lower shelf.",
+      "kind": "part",
+      "x": 1308,
+      "y": 828,
+      "width": 15,
+      "height": 5
+    },
+    {
+      "id": "dental-operatory-region-window-blinds",
+      "description": "Row of pale horizontal slats crossing the upper half of the operatory window.",
+      "kind": "object",
+      "x": 1187,
+      "y": 87,
+      "width": 33,
+      "height": 2
+    },
+    {
+      "id": "dental-operatory-region-bottom-rail",
+      "description": "Long thicker horizontal rail immediately below the thin blind slats.",
+      "kind": "part",
+      "x": 1223,
+      "y": 147,
+      "width": 38,
+      "height": 4
+    },
+    {
+      "id": "dental-operatory-region-window-mullion",
+      "description": "Thick vertical divider between the two window panes.",
+      "kind": "part",
+      "x": 1428,
+      "y": 182,
+      "width": 10,
+      "height": 40
+    },
+    {
+      "id": "dental-operatory-region-windowsill",
+      "description": "Pale sill below the dark window frame overlooking the trees.",
+      "kind": "part",
+      "x": 1226,
+      "y": 253,
+      "width": 48,
+      "height": 6
+    },
+    {
+      "id": "dental-operatory-portal-tray-liner",
+      "description": "Central blue-green liner inside the removable silver tray on the trolley; the mouth mirror crosses its upper right edge.",
+      "kind": "object",
+      "x": 1229,
+      "y": 496,
+      "width": 128,
+      "height": 34
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "dental-operatory-zone-patient-chair",
+      "title": "Dental chair",
+      "translation": "牙椅",
+      "description": "Follow the chair from its separate headrest and padded arm to the leg section and floor base.",
+      "x": 359,
+      "y": 176,
+      "width": 658,
+      "height": 714,
+      "targetScale": 2.35,
+      "labelIds": [
+        "dental-operatory-dental-chair",
+        "dental-operatory-headrest",
+        "dental-operatory-chair-armrest",
+        "dental-operatory-chair-seat",
+        "dental-operatory-leg-rest",
+        "dental-operatory-chair-base",
+        "dental-operatory-headrest-bracket",
+        "dental-operatory-chair-pedestal"
+      ]
+    },
+    {
+      "id": "dental-operatory-zone-operator-stool",
+      "title": "Operator stool",
+      "translation": "医生座凳",
+      "description": "Inspect the stool cushion, back support, height lever and individual parts of the wheeled base.",
+      "x": 53,
+      "y": 352,
+      "width": 323,
+      "height": 474,
+      "targetScale": 2.55,
+      "labelIds": [
+        "dental-operatory-operator-stool",
+        "dental-operatory-stool-backrest",
+        "dental-operatory-backrest-support",
+        "dental-operatory-height-adjustment-lever",
+        "dental-operatory-stool-column",
+        "dental-operatory-stool-spoke",
+        "dental-operatory-stool-caster"
+      ]
+    },
+    {
+      "id": "dental-operatory-zone-exam-light",
+      "title": "Examination light",
+      "translation": "口腔检查灯",
+      "description": "Follow the overhead lamp from its reflector and side grip along the long articulated support.",
+      "x": 582,
+      "y": 0,
+      "width": 413,
+      "height": 265,
+      "targetScale": 2.55,
+      "labelIds": [
+        "dental-operatory-dental-light",
+        "dental-operatory-light-handle",
+        "dental-operatory-reflector",
+        "dental-operatory-articulated-arm",
+        "dental-operatory-swivel-joint",
+        "dental-operatory-light-support-post",
+        "dental-operatory-lamp-yoke"
+      ]
+    },
+    {
+      "id": "dental-operatory-zone-sink-and-cabinets",
+      "title": "Sink and cabinets",
+      "translation": "洗手池与储物柜",
+      "description": "Locate the recessed sink and its tap, then explore the storage beside and above it.",
+      "x": 4,
+      "y": 6,
+      "width": 695,
+      "height": 471,
+      "targetScale": 2.5,
+      "labelIds": [
+        "dental-operatory-handwashing-sink",
+        "dental-operatory-faucet",
+        "dental-operatory-faucet-lever",
+        "dental-operatory-countertop",
+        "dental-operatory-backsplash",
+        "dental-operatory-wall-cabinet",
+        "dental-operatory-cabinet-door-pull",
+        "dental-operatory-drawer",
+        "dental-operatory-drawer-pull",
+        "dental-operatory-base-cabinet"
+      ]
+    },
+    {
+      "id": "dental-operatory-zone-counter-supplies",
+      "title": "Counter supplies",
+      "translation": "台面用品",
+      "description": "Compare the cotton in the clear jar with the loose tissue, its dispenser and the pump bottle.",
+      "x": 44,
+      "y": 143,
+      "width": 589,
+      "height": 158,
+      "targetScale": 3,
+      "labelIds": [
+        "dental-operatory-cotton-balls",
+        "dental-operatory-cotton-jar",
+        "dental-operatory-jar-lid",
+        "dental-operatory-wooden-sticks",
+        "dental-operatory-pump-bottle",
+        "dental-operatory-pump-head",
+        "dental-operatory-tissue-dispenser",
+        "dental-operatory-tissue",
+        "dental-operatory-houseplant",
+        "dental-operatory-plant-pot"
+      ]
+    },
+    {
+      "id": "dental-operatory-zone-chairside-equipment",
+      "title": "Chairside equipment",
+      "translation": "椅旁设备",
+      "description": "Inspect the rinse basin and the delivery unit with its mounted handpieces, holders and looped tubing.",
+      "x": 711,
+      "y": 251,
+      "width": 448,
+      "height": 413,
+      "targetScale": 2.65,
+      "labelIds": [
+        "dental-operatory-dental-delivery-unit",
+        "dental-operatory-rinse-bowl",
+        "dental-operatory-bowl-spout",
+        "dental-operatory-dental-handpiece",
+        "dental-operatory-handpiece-head",
+        "dental-operatory-handpiece-holder",
+        "dental-operatory-instrument-hose",
+        "dental-operatory-console-tray",
+        "dental-operatory-delivery-arm",
+        "dental-operatory-handpiece-tip"
+      ]
+    },
+    {
+      "id": "dental-operatory-zone-instrument-trolley",
+      "title": "Instrument trolley",
+      "translation": "移动器械台",
+      "description": "Find the wheeled trolley beneath the removable tray, then trace the frame, lower shelf and caster.",
+      "x": 1083,
+      "y": 424,
+      "width": 517,
+      "height": 476,
+      "targetScale": 2.55,
+      "labelIds": [
+        "dental-operatory-instrument-trolley",
+        "dental-operatory-trolley-shelf",
+        "dental-operatory-trolley-caster",
+        "dental-operatory-trolley-upright",
+        "dental-operatory-shelf-lip"
+      ]
+    },
+    {
+      "id": "dental-operatory-zone-window",
+      "title": "Window and blinds",
+      "translation": "窗户与百叶帘",
+      "description": "Follow the blind slats and lower rail across the window, then find the upright frame and sill.",
+      "x": 1056,
+      "y": 0,
+      "width": 544,
+      "height": 290,
+      "targetScale": 2.6,
+      "labelIds": [
+        "dental-operatory-window-blinds",
+        "dental-operatory-bottom-rail",
+        "dental-operatory-window-mullion",
+        "dental-operatory-windowsill"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/dental-operatory-v1.jpg",
+    "reviewedAssetSha256": "a65541e6b13b1da3abaf4d7f02893da07478e77f47a22a62752ae85b20256185",
+    "rationale": "The room and its enlarged crops show a separate wall sink and chairside rinse bowl, identifiable mounted handpieces and a removable tray on the right-hand trolley. The teal chair back and the instrument tray entrance occupy distinct areas. The generic handpiece label follows its visible shape. Six candidate terms stay in the index because neither device speed, drug identity nor a dental diagnosis can be established from this photograph.",
+    "previousLabelCount": 67,
+    "retainedLabelCount": 61,
+    "removedLabelCount": 6,
+    "removedExamples": [
+      "high-speed handpiece",
+      "low-speed handpiece",
+      "chlorhexidine mouthwash",
+      "lidocaine",
+      "cavity",
+      "gingivitis"
+    ]
+  },
+  "labels": [
+    {
+      "id": "dental-operatory-dental-chair",
+      "word": "dental chair",
+      "translation": "牙椅",
+      "x": 514,
+      "y": 390,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-operatory-region-dental-chair",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-headrest",
+      "word": "headrest",
+      "translation": "头枕",
+      "x": 451,
+      "y": 230,
+      "priority": 2.011,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-headrest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-chair-armrest",
+      "word": "chair armrest",
+      "translation": "座椅扶手",
+      "x": 506,
+      "y": 478,
+      "priority": 2.012,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-chair-armrest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-chair-seat",
+      "word": "chair seat",
+      "translation": "座面",
+      "x": 626,
+      "y": 535,
+      "priority": 2.013,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-chair-seat",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-leg-rest",
+      "word": "leg rest",
+      "translation": "腿托",
+      "x": 861,
+      "y": 679,
+      "priority": 2.014,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-leg-rest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-chair-base",
+      "word": "chair base",
+      "translation": "牙椅底座",
+      "x": 648,
+      "y": 841,
+      "priority": 3.015,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-chair-base",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-headrest-bracket",
+      "word": "headrest bracket",
+      "translation": "头枕支架",
+      "x": 446,
+      "y": 287,
+      "priority": 4.016,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-headrest-bracket",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-chair-pedestal",
+      "word": "chair pedestal",
+      "translation": "牙椅支座",
+      "x": 630,
+      "y": 743,
+      "priority": 4.017,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-chair-pedestal",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-operator-stool",
+      "word": "operator stool",
+      "translation": "医生座凳",
+      "x": 213,
+      "y": 516,
+      "priority": 1.018,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-operatory-region-operator-stool",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-stool-backrest",
+      "word": "stool backrest",
+      "translation": "凳子靠背",
+      "x": 114,
+      "y": 402,
+      "priority": 2.019,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-stool-backrest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-backrest-support",
+      "word": "backrest support",
+      "translation": "靠背支杆",
+      "x": 88,
+      "y": 501,
+      "priority": 4.02,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-backrest-support",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-height-adjustment-lever",
+      "word": "height adjustment lever",
+      "translation": "高度调节杆",
+      "x": 164,
+      "y": 599,
+      "priority": 4.021,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-height-adjustment-lever",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-stool-column",
+      "word": "stool column",
+      "translation": "凳子支柱",
+      "x": 222,
+      "y": 650,
+      "priority": 3.022,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-stool-column",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-stool-spoke",
+      "word": "stool spoke",
+      "translation": "凳脚支臂",
+      "x": 322,
+      "y": 705,
+      "priority": 4.023,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-stool-spoke",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-stool-caster",
+      "word": "stool caster",
+      "translation": "凳子脚轮",
+      "x": 88,
+      "y": 778,
+      "priority": 3.024,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-stool-caster",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-dental-light",
+      "word": "dental light",
+      "translation": "口腔检查灯",
+      "x": 682,
+      "y": 116,
+      "priority": 1.025,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-operatory-region-dental-light",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-light-handle",
+      "word": "light handle",
+      "translation": "灯柄",
+      "x": 776,
+      "y": 166,
+      "priority": 2.026,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-light-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-reflector",
+      "word": "reflector",
+      "translation": "反光罩",
+      "x": 723,
+      "y": 154,
+      "priority": 3.027,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-reflector",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-articulated-arm",
+      "word": "articulated arm",
+      "translation": "关节式悬臂",
+      "x": 829,
+      "y": 46,
+      "priority": 3.028,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-articulated-arm",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-swivel-joint",
+      "word": "swivel joint",
+      "translation": "旋转关节",
+      "x": 965,
+      "y": 89,
+      "priority": 4.029,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-swivel-joint",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-light-support-post",
+      "word": "light support post",
+      "translation": "灯具支柱",
+      "x": 953,
+      "y": 205,
+      "priority": 4.03,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-light-support-post",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-lamp-yoke",
+      "word": "lamp yoke",
+      "translation": "灯头支架",
+      "x": 669,
+      "y": 96,
+      "priority": 5.031,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-operatory-region-lamp-yoke",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-handwashing-sink",
+      "word": "handwashing sink",
+      "translation": "洗手池",
+      "x": 341,
+      "y": 261,
+      "priority": 1.032,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-operatory-region-handwashing-sink",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-faucet",
+      "word": "faucet",
+      "translation": "水龙头",
+      "x": 293,
+      "y": 192,
+      "priority": 2.033,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-faucet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-faucet-lever",
+      "word": "faucet lever",
+      "translation": "水龙头把手",
+      "x": 317,
+      "y": 221,
+      "priority": 5.034,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-operatory-region-faucet-lever",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-countertop",
+      "word": "countertop",
+      "translation": "台面",
+      "x": 352,
+      "y": 276,
+      "priority": 2.035,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-countertop",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-backsplash",
+      "word": "backsplash",
+      "translation": "防溅板",
+      "x": 367,
+      "y": 241,
+      "priority": 4.036,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-backsplash",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-wall-cabinet",
+      "word": "wall cabinet",
+      "translation": "吊柜",
+      "x": 318,
+      "y": 48,
+      "priority": 2.037,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-wall-cabinet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-cabinet-door-pull",
+      "word": "cabinet door pull",
+      "translation": "柜门拉手",
+      "x": 620,
+      "y": 305,
+      "priority": 4.038,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-cabinet-door-pull",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-drawer",
+      "word": "drawer",
+      "translation": "抽屉",
+      "x": 229,
+      "y": 343,
+      "priority": 3.039,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-drawer",
+      "semanticRealmId": "body-daily-life",
+      "lexemeId": "en-d329f11d9a60de9b"
+    },
+    {
+      "id": "dental-operatory-drawer-pull",
+      "word": "drawer pull",
+      "translation": "抽屉拉手",
+      "x": 201,
+      "y": 355,
+      "priority": 5.04,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-operatory-region-drawer-pull",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-base-cabinet",
+      "word": "base cabinet",
+      "translation": "地柜",
+      "x": 661,
+      "y": 377,
+      "priority": 3.041,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-base-cabinet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-cotton-balls",
+      "word": "cotton balls",
+      "translation": "棉球",
+      "x": 85,
+      "y": 232,
+      "priority": 2.042,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-cotton-balls",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-cotton-jar",
+      "word": "cotton jar",
+      "translation": "棉球罐",
+      "x": 81,
+      "y": 253,
+      "priority": 3.043,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-cotton-jar",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-jar-lid",
+      "word": "jar lid",
+      "translation": "罐盖",
+      "x": 80,
+      "y": 200,
+      "priority": 4.044,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-jar-lid",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-wooden-sticks",
+      "word": "wooden sticks",
+      "translation": "木棒",
+      "x": 125,
+      "y": 233,
+      "priority": 4.045,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-wooden-sticks",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-pump-bottle",
+      "word": "pump bottle",
+      "translation": "按压瓶",
+      "x": 185,
+      "y": 240,
+      "priority": 2.046,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-pump-bottle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-pump-head",
+      "word": "pump head",
+      "translation": "按压泵头",
+      "x": 186,
+      "y": 201,
+      "priority": 5.047,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-operatory-region-pump-head",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-tissue-dispenser",
+      "word": "tissue dispenser",
+      "translation": "抽纸盒",
+      "x": 251,
+      "y": 238,
+      "priority": 3.048,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-tissue-dispenser",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-tissue",
+      "word": "tissue",
+      "translation": "纸巾",
+      "x": 244,
+      "y": 214,
+      "priority": 4.049,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-tissue",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-houseplant",
+      "word": "houseplant",
+      "translation": "室内植物",
+      "x": 543,
+      "y": 193,
+      "priority": 2.05,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-houseplant",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-plant-pot",
+      "word": "plant pot",
+      "translation": "花盆",
+      "x": 545,
+      "y": 233,
+      "priority": 3.051,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-plant-pot",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-dental-delivery-unit",
+      "word": "dental delivery unit",
+      "translation": "牙科器械供给装置",
+      "x": 1005,
+      "y": 326,
+      "priority": 1.052,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-operatory-region-dental-delivery-unit",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-rinse-bowl",
+      "word": "rinse bowl",
+      "translation": "漱口盆",
+      "x": 777,
+      "y": 341,
+      "priority": 2.053,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-rinse-bowl",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-bowl-spout",
+      "word": "bowl spout",
+      "translation": "漱口盆出水嘴",
+      "x": 839,
+      "y": 283,
+      "priority": 4.054,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-bowl-spout",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-dental-handpiece",
+      "word": "dental handpiece",
+      "translation": "牙科手机",
+      "x": 987,
+      "y": 370,
+      "priority": 2.055,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-dental-handpiece",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-handpiece-head",
+      "word": "handpiece head",
+      "translation": "手机机头",
+      "x": 987,
+      "y": 346,
+      "priority": 5.056,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-operatory-region-handpiece-head",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-handpiece-holder",
+      "word": "handpiece holder",
+      "translation": "手机挂座",
+      "x": 915,
+      "y": 385,
+      "priority": 3.057,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-handpiece-holder",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-instrument-hose",
+      "word": "instrument hose",
+      "translation": "器械软管",
+      "x": 1081,
+      "y": 536,
+      "priority": 3.058,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-instrument-hose",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-console-tray",
+      "word": "console tray",
+      "translation": "器械台小托盘",
+      "x": 1053,
+      "y": 296,
+      "priority": 3.059,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-console-tray",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-delivery-arm",
+      "word": "delivery arm",
+      "translation": "供给装置支臂",
+      "x": 913,
+      "y": 287,
+      "priority": 4.06,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-delivery-arm",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-handpiece-tip",
+      "word": "handpiece tip",
+      "translation": "手机尖端",
+      "x": 937,
+      "y": 341,
+      "priority": 5.061,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-operatory-region-handpiece-tip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-instrument-trolley",
+      "word": "instrument trolley",
+      "translation": "移动器械台",
+      "x": 1488,
+      "y": 614,
+      "priority": 1.062,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-operatory-region-instrument-trolley",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-trolley-shelf",
+      "word": "trolley shelf",
+      "translation": "器械台搁板",
+      "x": 1363,
+      "y": 770,
+      "priority": 2.063,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-trolley-shelf",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-trolley-caster",
+      "word": "trolley caster",
+      "translation": "器械台脚轮",
+      "x": 1121,
+      "y": 855,
+      "priority": 3.064,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-trolley-caster",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-trolley-upright",
+      "word": "trolley upright",
+      "translation": "器械台立柱",
+      "x": 1109,
+      "y": 687,
+      "priority": 4.065,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-trolley-upright",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-shelf-lip",
+      "word": "shelf lip",
+      "translation": "搁板挡边",
+      "x": 1315,
+      "y": 830,
+      "priority": 5.066,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-operatory-region-shelf-lip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-window-blinds",
+      "word": "window blinds",
+      "translation": "百叶窗帘",
+      "x": 1203,
+      "y": 88,
+      "priority": 2.067,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-operatory-region-window-blinds",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-bottom-rail",
+      "word": "bottom rail",
+      "translation": "百叶帘下轨",
+      "x": 1242,
+      "y": 149,
+      "priority": 4.068,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-operatory-region-bottom-rail",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-window-mullion",
+      "word": "window mullion",
+      "translation": "窗中梃",
+      "x": 1433,
+      "y": 202,
+      "priority": 3.069,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-window-mullion",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-operatory-windowsill",
+      "word": "windowsill",
+      "translation": "窗台",
+      "x": 1250,
+      "y": 256,
+      "priority": 3.07,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-operatory-region-windowsill",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "dental-operatory-toothache",
+      "word": "toothache",
+      "translation": "牙痛"
+    },
+    {
+      "id": "dental-operatory-dental-checkup",
+      "word": "dental checkup",
+      "translation": "口腔检查"
+    },
+    {
+      "id": "dental-operatory-dentist",
+      "word": "dentist",
+      "translation": "牙医"
+    },
+    {
+      "id": "dental-operatory-dental-hygienist",
+      "word": "dental hygienist",
+      "translation": "口腔卫生师"
+    },
+    {
+      "id": "dental-operatory-dental-assistant",
+      "word": "dental assistant",
+      "translation": "牙科助理"
+    },
+    {
+      "id": "dental-operatory-dental-appointment",
+      "word": "dental appointment",
+      "translation": "牙科预约"
+    },
+    {
+      "id": "dental-operatory-dental-history",
+      "word": "dental history",
+      "translation": "牙科病史"
+    },
+    {
+      "id": "dental-operatory-dental-insurance",
+      "word": "dental insurance",
+      "translation": "牙科保险"
+    },
+    {
+      "id": "dental-operatory-treatment-plan",
+      "word": "treatment plan",
+      "translation": "治疗计划"
+    },
+    {
+      "id": "dental-operatory-dental-cleaning",
+      "word": "dental cleaning",
+      "translation": "洁牙"
+    },
+    {
+      "id": "dental-operatory-dental-x-ray",
+      "word": "dental X-ray",
+      "translation": "牙科X光片"
+    },
+    {
+      "id": "dental-operatory-bitewing-x-ray",
+      "word": "bitewing X-ray",
+      "translation": "咬翼片"
+    },
+    {
+      "id": "dental-operatory-panoramic-x-ray",
+      "word": "panoramic X-ray",
+      "translation": "口腔全景片"
+    },
+    {
+      "id": "dental-operatory-dental-impression",
+      "word": "dental impression",
+      "translation": "牙齿印模"
+    },
+    {
+      "id": "dental-operatory-intraoral-scan",
+      "word": "intraoral scan",
+      "translation": "口内扫描"
+    },
+    {
+      "id": "dental-operatory-tooth-sensitivity",
+      "word": "tooth sensitivity",
+      "translation": "牙齿敏感"
+    },
+    {
+      "id": "dental-operatory-bleeding-gums",
+      "word": "bleeding gums",
+      "translation": "牙龈出血"
+    },
+    {
+      "id": "dental-operatory-swollen-gums",
+      "word": "swollen gums",
+      "translation": "牙龈肿胀"
+    },
+    {
+      "id": "dental-operatory-loose-tooth",
+      "word": "loose tooth",
+      "translation": "牙齿松动"
+    },
+    {
+      "id": "dental-operatory-chipped-tooth",
+      "word": "chipped tooth",
+      "translation": "牙齿崩缺"
+    },
+    {
+      "id": "dental-operatory-cracked-tooth",
+      "word": "cracked tooth",
+      "translation": "牙齿裂纹"
+    },
+    {
+      "id": "dental-operatory-bad-breath",
+      "word": "bad breath",
+      "translation": "口臭"
+    },
+    {
+      "id": "dental-operatory-dry-mouth",
+      "word": "dry mouth",
+      "translation": "口干"
+    },
+    {
+      "id": "dental-operatory-tooth-decay",
+      "word": "tooth decay",
+      "translation": "龋病"
+    },
+    {
+      "id": "dental-operatory-cavity",
+      "word": "cavity",
+      "translation": "龋洞"
+    },
+    {
+      "id": "dental-operatory-dental-plaque",
+      "word": "dental plaque",
+      "translation": "牙菌斑"
+    },
+    {
+      "id": "dental-operatory-tartar",
+      "word": "tartar",
+      "translation": "牙结石"
+    },
+    {
+      "id": "dental-operatory-gingivitis",
+      "word": "gingivitis",
+      "translation": "牙龈炎"
+    },
+    {
+      "id": "dental-operatory-periodontitis",
+      "word": "periodontitis",
+      "translation": "牙周炎"
+    },
+    {
+      "id": "dental-operatory-dental-abscess",
+      "word": "dental abscess",
+      "translation": "牙脓肿"
+    },
+    {
+      "id": "dental-operatory-impacted-tooth",
+      "word": "impacted tooth",
+      "translation": "阻生牙"
+    },
+    {
+      "id": "dental-operatory-wisdom-tooth",
+      "word": "wisdom tooth",
+      "translation": "智齿"
+    },
+    {
+      "id": "dental-operatory-tooth-grinding",
+      "word": "tooth grinding",
+      "translation": "磨牙"
+    },
+    {
+      "id": "dental-operatory-receding-gums",
+      "word": "receding gums",
+      "translation": "牙龈退缩"
+    },
+    {
+      "id": "dental-operatory-enamel",
+      "word": "enamel",
+      "translation": "牙釉质"
+    },
+    {
+      "id": "dental-operatory-dentin",
+      "word": "dentin",
+      "translation": "牙本质"
+    },
+    {
+      "id": "dental-operatory-dental-pulp",
+      "word": "dental pulp",
+      "translation": "牙髓"
+    },
+    {
+      "id": "dental-operatory-tooth-root",
+      "word": "tooth root",
+      "translation": "牙根"
+    },
+    {
+      "id": "dental-operatory-gumline",
+      "word": "gumline",
+      "translation": "龈缘"
+    },
+    {
+      "id": "dental-operatory-filling",
+      "word": "filling",
+      "translation": "补牙填充物"
+    },
+    {
+      "id": "dental-operatory-dental-crown",
+      "word": "dental crown",
+      "translation": "牙冠修复体"
+    },
+    {
+      "id": "dental-operatory-dental-bridge",
+      "word": "dental bridge",
+      "translation": "固定桥"
+    },
+    {
+      "id": "dental-operatory-denture",
+      "word": "denture",
+      "translation": "活动义齿"
+    },
+    {
+      "id": "dental-operatory-dental-implant",
+      "word": "dental implant",
+      "translation": "种植牙"
+    },
+    {
+      "id": "dental-operatory-root-canal-treatment",
+      "word": "root canal treatment",
+      "translation": "根管治疗"
+    },
+    {
+      "id": "dental-operatory-tooth-extraction",
+      "word": "tooth extraction",
+      "translation": "拔牙"
+    },
+    {
+      "id": "dental-operatory-fluoride-treatment",
+      "word": "fluoride treatment",
+      "translation": "涂氟治疗"
+    },
+    {
+      "id": "dental-operatory-dental-sealant",
+      "word": "dental sealant",
+      "translation": "窝沟封闭剂"
+    },
+    {
+      "id": "dental-operatory-scaling",
+      "word": "scaling",
+      "translation": "洁治"
+    },
+    {
+      "id": "dental-operatory-root-planing",
+      "word": "root planing",
+      "translation": "根面平整术"
+    },
+    {
+      "id": "dental-operatory-local-anesthesia",
+      "word": "local anesthesia",
+      "translation": "局部麻醉"
+    },
+    {
+      "id": "dental-operatory-lidocaine",
+      "word": "lidocaine",
+      "translation": "利多卡因"
+    },
+    {
+      "id": "dental-operatory-nitrous-oxide",
+      "word": "nitrous oxide",
+      "translation": "一氧化二氮（笑气）"
+    },
+    {
+      "id": "dental-operatory-chlorhexidine-mouthwash",
+      "word": "chlorhexidine mouthwash",
+      "translation": "氯己定漱口水"
+    },
+    {
+      "id": "dental-operatory-fluoride-toothpaste",
+      "word": "fluoride toothpaste",
+      "translation": "含氟牙膏"
+    },
+    {
+      "id": "dental-operatory-dental-floss",
+      "word": "dental floss",
+      "translation": "牙线"
+    },
+    {
+      "id": "dental-operatory-interdental-brush",
+      "word": "interdental brush",
+      "translation": "牙间隙刷"
+    },
+    {
+      "id": "dental-operatory-night-guard",
+      "word": "night guard",
+      "translation": "夜间护齿套"
+    },
+    {
+      "id": "dental-operatory-high-speed-handpiece",
+      "word": "high-speed handpiece",
+      "translation": "高速牙科手机"
+    },
+    {
+      "id": "dental-operatory-low-speed-handpiece",
+      "word": "low-speed handpiece",
+      "translation": "低速牙科手机"
+    }
+  ],
+  "portals": [
+    {
+      "id": "enter-dental-instrument-tray",
+      "label": "Explore the dental instrument tray",
+      "translation": "探索牙科器械托盘",
+      "childSceneId": "dental-instrument-tray",
+      "sourceVisualRegion": "dental-operatory-portal-tray-liner",
+      "x": 1230,
+      "y": 497,
+      "width": 126,
+      "height": 32,
+      "portraitMarker": {
+        "x": 1293,
+        "y": 513,
+        "scaleToObject": true
+      },
+      "enterScale": 3.4
+    }
+  ]
+}

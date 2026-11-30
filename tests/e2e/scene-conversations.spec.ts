@@ -162,16 +162,22 @@ test("emergency triage reception offers check-in, interpreter and waiting-area p
   await expect(app).toHaveAttribute("data-scene-id", "emergency-department");
 });
 
-test("school locker practice opens from the real school scene path", async ({ page }) => {
+test("school locker practice opens from the real school scene path", async ({ page, isMobile }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const app = page.getByTestId("world-app");
   await expect(app).toHaveAttribute("data-scene-loading", "false");
+  if (isMobile) {
+    const minimap = page.getByTestId("scene-minimap");
+    await minimap.locator('[data-testid="scene-minimap-district"][data-district-id="school"]').tap();
+    await minimap.locator('[data-testid="scene-minimap-zone"][data-zone-id="school-entry-classroom"]').tap();
+  }
   for (const sceneId of ["school-campus", "school-corridor", "school-locker-bank"]) {
     const portal = page.locator(
       `[data-testid="scene-hotspot"][data-target-scene="${sceneId}"]`,
     );
     await expect(portal).toBeVisible();
-    await portal.click();
+    if (isMobile) await portal.tap();
+    else await portal.click();
     await expect(app).toHaveAttribute("data-scene-id", sceneId);
     await expect(app).toHaveAttribute("data-transition-state", "idle");
   }

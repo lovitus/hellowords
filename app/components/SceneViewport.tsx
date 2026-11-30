@@ -298,6 +298,7 @@ function usesPortraitPhotoBounds(scene: Scene, viewport: FrameSize): boolean {
     || scene.id === "office-break-room" || scene.parentId === "office-break-room"
     || scene.id === "radiology-suite" || scene.id === "ultrasound-exam-room"
     || scene.id === "hospital-reception" || scene.parentId === "hospital-reception"
+    || scene.id === "dental-instrument-tray"
     || scene.id === "pathology-lab" || scene.id === "hospital-inpatient-bedspace"
     || scene.id === "hospital-pharmacy" || scene.id === "tablet-counting-bench"
     || scene.id === "office-building" || scene.id === "conference-room" || scene.id === "video-conferencing-console")
@@ -3703,9 +3704,11 @@ export function SceneViewport({
             继续放大 · <strong>显示下一批词</strong>
           </button>
           <aside className="scene-cue-legend" data-testid="scene-cue-legend" aria-label="缩放提示图例">
-            <span><i data-kind="portal" aria-hidden="true" />
-              {sceneUsesWheelPortalEntry(scene.id) ? "继续放大进入细节" : "点击入口进入细节"}
-            </span>
+            {scene.portals.length > 0 && (
+              <span><i data-kind="portal" aria-hidden="true" />
+                {sceneUsesWheelPortalEntry(scene.id) ? "继续放大进入细节" : "点击入口进入细节"}
+              </span>
+            )}
             <span><i data-kind="vocabulary" aria-hidden="true" />
               {atlasOverviewMode ? "圆点标出实物" : "放大显示更多词"}
             </span>
