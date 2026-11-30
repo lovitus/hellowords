@@ -66,8 +66,15 @@ const MAX_LINE_WIDTH = 246;
 const SPRITE_PAD = 4;
 const SPRITE_CACHE_LIMIT = 500;
 
+type PillContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+type PillSprite = HTMLCanvasElement | ImageBitmap;
 const fontCache = new WeakMap<HTMLCanvasElement, string>();
-const spriteCache = new Map<string, HTMLCanvasElement>();
+const spriteCache = new Map<string, PillSprite>();
+let canTransferSprites = typeof OffscreenCanvas !== "undefined"
+  && typeof HTMLCanvasElement !== "undefined"
+  && typeof HTMLCanvasElement.prototype.transferControlToOffscreen === "function"
+  && typeof OffscreenCanvas.prototype.transferToImageBitmap === "function";
+
 export function releaseLabelCanvas(canvas: HTMLCanvasElement): void {
   if (canvas.width) canvas.width = 0;
 }
@@ -256,7 +263,7 @@ export function canvasLabelSizer(canvas: HTMLCanvasElement | null) {
 }
 
 function traceRoundRect(
-  context: CanvasRenderingContext2D,
+  context: PillContext,
   x: number,
   y: number,
   width: number,
@@ -272,6 +279,13 @@ function traceRoundRect(
   context.closePath();
 }
 
+function createPillCanvas(width: number, height: number): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+}
+
 /**
  * A pill's fill, border, focus ring and text are rasterized once per content
  * and size. Each frame then composites the sprite at the live position and
@@ -284,7 +298,7 @@ function pillSprite(
   palette: Palette,
   font: string,
   dpr: number,
-): HTMLCanvasElement {
+): PillSprite {
   const key = [
     dpr,
     font,
@@ -301,15 +315,46 @@ function pillSprite(
   ].join("|");
   const cached = spriteCache.get(key);
   if (cached) return cached;
-  if (spriteCache.size >= SPRITE_CACHE_LIMIT) spriteCache.clear();
-  const sprite = document.createElement("canvas");
-  const outerWidth = item.width + SPRITE_PAD * 2;
-  const outerHeight = item.height + SPRITE_PAD * 2;
-  sprite.width = Math.ceil(outerWidth * dpr);
-  sprite.height = Math.ceil(outerHeight * dpr);
-  spriteCache.set(key, sprite);
-  const context = sprite.getContext("2d");
-  if (!context) return sprite;
+  if (spriteCache.size >= SPRITE_CACHE_LIMIT) {
+    for (const sprite of spriteCache.values()) {
+      if ("close" in sprite) sprite.close();
+    }
+    spriteCache.clear();
+  }
+  const width = Math.ceil((item.width + SPRITE_PAD * 2) * dpr);
+  const height = Math.ceil((item.height + SPRITE_PAD * 2) * dpr);
+  let canvas = createPillCanvas(width, height);
+  if (canTransferSprites) {
+    try {
+      // Transfer a DOM canvas so its text uses the same language and fallback
+      // fonts as the canvas that measured the label, including Chinese glyphs.
+      const surface = canvas.transferControlToOffscreen();
+      const context = surface.getContext("2d");
+      if (context) {
+        drawPill(context, item, meaningVisible, active, palette, font, dpr);
+        const sprite = surface.transferToImageBitmap();
+        spriteCache.set(key, sprite);
+        return sprite;
+      }
+    } catch (error) {
+      if (!(error instanceof DOMException)
+        || (error.name !== "InvalidStateError" && error.name !== "NotSupportedError")) throw error;
+    }
+    // Some browsers expose OffscreenCanvas without a usable 2D bitmap path.
+    canTransferSprites = false;
+    canvas = createPillCanvas(width, height);
+  }
+  const context = canvas.getContext("2d");
+  if (!context) return canvas;
+  drawPill(context, item, meaningVisible, active, palette, font, dpr);
+  spriteCache.set(key, canvas);
+  return canvas;
+}
+
+function drawPill(
+  context: PillContext, item: PaintedLabel, meaningVisible: boolean, active: boolean,
+  palette: Palette, font: string, dpr: number,
+): void {
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
   context.translate(SPRITE_PAD, SPRITE_PAD);
   context.lineJoin = "round";
@@ -335,7 +380,7 @@ function pillSprite(
   }
   context.globalAlpha = 1;
   const layout = typographyFor(font)?.textLayout(item.label, meaningVisible);
-  if (!layout) return sprite;
+  if (!layout) return;
   const firstY = (item.height - (layout.rows - 1) * LINE_HEIGHT) / 2 + 0.5;
   context.lineWidth = 2;
   context.strokeStyle = "#ffffff";
@@ -345,7 +390,6 @@ function pillSprite(
     context.fillStyle = run.translation ? palette.muted : palette.ink;
     context.fillText(run.text, run.x, y);
   }
-  return sprite;
 }
 
 function paintLeaders(context: CanvasRenderingContext2D, items: readonly PaintedLabel[]): void {

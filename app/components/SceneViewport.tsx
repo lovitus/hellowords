@@ -1594,7 +1594,10 @@ export function SceneViewport({
     const origin = inspectionOriginRef.current;
     const approaching = !settled && tracksSlots && retainManualZoomSlotsRef.current;
     let returning = approaching && target ? history.get(viewKey(target)) : undefined;
+    // A wheel reversal can leave the animated view moving inward for a frame.
+    // Reserve the origin only while the photo is actually shrinking toward it.
     if (!returning && approaching && zoomDirectionRef.current === "out" && origin
+      && camera.scale > origin.camera.scale && (!target || target.scale < camera.scale)
       && history.get(viewKey(origin.camera)) === origin) {
       returning = origin;
     }

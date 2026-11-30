@@ -13,43 +13,66 @@ function installPaintRecorder() {
   type Box = { left: number; right: number; top: number; bottom: number };
   type Run = { text: string; font: string; x: number; y: number; ink: Box; clippedByMaxWidth: boolean };
   type Sprite = { runs: Run[]; body?: Box; cornerRadius?: number };
-  type Draw = { sprite: HTMLCanvasElement; x: number; y: number; w: number; h: number; opacity: number };
-  const sprites = new WeakMap<HTMLCanvasElement, Sprite>();
+  type Draw = {
+    sprite: Sprite; pixelWidth: number; pixelHeight: number;
+    x: number; y: number; w: number; h: number; opacity: number;
+  };
+  type SpriteContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+  const sprites = new WeakMap<HTMLCanvasElement | OffscreenCanvas | ImageBitmap, Sprite>();
   const frames = new WeakMap<HTMLCanvasElement, Draw[]>();
-  const proto = CanvasRenderingContext2D.prototype;
-  const spriteFor = (canvas: HTMLCanvasElement) => {
+  const spriteFor = (canvas: HTMLCanvasElement | OffscreenCanvas) => {
     let sprite = sprites.get(canvas);
     if (!sprite) { sprite = { runs: [] }; sprites.set(canvas, sprite); }
     return sprite;
   };
-  // The first corner of the rounded background connects the top and right
-  // edges. Keep its bounds in the same bitmap pixel coordinates as the ink.
-  const arcTo = proto.arcTo;
-  proto.arcTo = function (x1, y1, x2, y2, radius) {
-    arcTo.call(this, x1, y1, x2, y2, radius);
-    if (this.canvas.isConnected || x1 !== x2 || y1 !== 0 || y2 <= 0) return;
-    const sprite = spriteFor(this.canvas), m = this.getTransform();
-    if (!sprite.body) {
-      sprite.body = { left: m.e, top: m.f, right: m.e + x1 * m.a, bottom: m.f + y2 * m.d };
-      sprite.cornerRadius = radius;
-    }
-  };
-  const fillText = proto.fillText;
-  proto.fillText = function (text, x, y, maxWidth) {
-    if (maxWidth === undefined) fillText.call(this, text, x, y);
-    else fillText.call(this, text, x, y, maxWidth);
-    if (this.canvas.isConnected) return;
-    const metrics = this.measureText(text), m = this.getTransform(), outline = this.lineWidth / 2;
-    spriteFor(this.canvas).runs.push({
-      text, font: this.font, x, y, clippedByMaxWidth: maxWidth !== undefined && maxWidth < metrics.width,
-      ink: {
-        left: m.e + (x - metrics.actualBoundingBoxLeft - outline) * m.a,
-        right: m.e + (x + metrics.actualBoundingBoxRight + outline) * m.a,
-        top: m.f + (y - metrics.actualBoundingBoxAscent - outline) * m.d,
-        bottom: m.f + (y + metrics.actualBoundingBoxDescent + outline) * m.d,
-      },
-    });
-  };
+  function observeSpriteDraws(proto: SpriteContext) {
+    // The first corner of the rounded background connects the top and right
+    // edges. Keep its bounds in the same bitmap pixel coordinates as the ink.
+    const arcTo = proto.arcTo;
+    proto.arcTo = function (this: SpriteContext, x1, y1, x2, y2, radius) {
+      arcTo.call(this, x1, y1, x2, y2, radius);
+      if (this.canvas instanceof HTMLCanvasElement && this.canvas.isConnected) return;
+      if (x1 !== x2 || y1 !== 0 || y2 <= 0) return;
+      const sprite = spriteFor(this.canvas), m = this.getTransform();
+      if (!sprite.body) {
+        sprite.body = { left: m.e, top: m.f, right: m.e + x1 * m.a, bottom: m.f + y2 * m.d };
+        sprite.cornerRadius = radius;
+      }
+    };
+    const fillText = proto.fillText;
+    proto.fillText = function (this: SpriteContext, text, x, y, maxWidth) {
+      if (maxWidth === undefined) fillText.call(this, text, x, y);
+      else fillText.call(this, text, x, y, maxWidth);
+      if (this.canvas instanceof HTMLCanvasElement && this.canvas.isConnected) return;
+      const metrics = this.measureText(text), m = this.getTransform(), outline = this.lineWidth / 2;
+      spriteFor(this.canvas).runs.push({
+        text, font: this.font, x, y, clippedByMaxWidth: maxWidth !== undefined && maxWidth < metrics.width,
+        ink: {
+          left: m.e + (x - metrics.actualBoundingBoxLeft - outline) * m.a,
+          right: m.e + (x + metrics.actualBoundingBoxRight + outline) * m.a,
+          top: m.f + (y - metrics.actualBoundingBoxAscent - outline) * m.d,
+          bottom: m.f + (y + metrics.actualBoundingBoxDescent + outline) * m.d,
+        },
+      });
+    };
+  }
+  const proto = CanvasRenderingContext2D.prototype;
+  observeSpriteDraws(proto);
+  if (typeof OffscreenCanvasRenderingContext2D !== "undefined") {
+    observeSpriteDraws(OffscreenCanvasRenderingContext2D.prototype);
+  }
+  if (typeof OffscreenCanvas !== "undefined" && typeof OffscreenCanvas.prototype.transferToImageBitmap === "function") {
+    const transfer = OffscreenCanvas.prototype.transferToImageBitmap;
+    OffscreenCanvas.prototype.transferToImageBitmap = function () {
+      const bitmap = transfer.call(this);
+      const sprite = sprites.get(this);
+      if (sprite) {
+        sprites.set(bitmap, sprite);
+        sprites.delete(this);
+      }
+      return bitmap;
+    };
+  }
   const clearRect = proto.clearRect;
   proto.clearRect = function (x, y, w, h) {
     clearRect.call(this, x, y, w, h);
@@ -58,12 +81,17 @@ function installPaintRecorder() {
   proto.drawImage = new Proxy(proto.drawImage, {
     apply(nativeDraw, ctx: CanvasRenderingContext2D, args) {
       const result = Reflect.apply(nativeDraw, ctx, args);
-      const [sprite, x, y, w, h] = args;
-      if (ctx.canvas.matches(".label-canvas") && args.length === 5 && sprite instanceof HTMLCanvasElement && sprites.has(sprite)) {
+      const [source, x, y, w, h] = args;
+      const sprite = sprites.get(source);
+      if (ctx.canvas.matches(".label-canvas") && args.length === 5 && sprite) {
         let frame = frames.get(ctx.canvas);
         if (!frame) { frame = []; frames.set(ctx.canvas, frame); }
         const m = ctx.getTransform();
-        frame.push({ sprite, x: x * m.a + m.e, y: y * m.d + m.f, w: w * m.a, h: h * m.d, opacity: ctx.globalAlpha });
+        // Eviction can close a bitmap before the test reads this frame.
+        frame.push({
+          sprite, pixelWidth: source.width, pixelHeight: source.height,
+          x: x * m.a + m.e, y: y * m.d + m.f, w: w * m.a, h: h * m.d, opacity: ctx.globalAlpha,
+        });
       }
       return result;
     },
@@ -74,29 +102,29 @@ function installPaintRecorder() {
     const frame = frames.get(canvas) ?? [], rect = canvas.getBoundingClientRect();
     const hasChinese = (text: string) => /[\u3400-\u9FFF]/.test(text);
     const englishOf = (runs: Run[]) => runs.filter(run => !hasChinese(run.text)).map(run => run.text).join(" ");
-    const index = frame.findLastIndex(draw => draw.opacity >= 0.9 && englishOf(sprites.get(draw.sprite)!.runs) === word);
+    const index = frame.findLastIndex(draw => draw.opacity >= 0.9 && englishOf(draw.sprite.runs) === word);
     if (index < 0) return null;
-    const draw = frame[index], { runs, body, cornerRadius } = sprites.get(draw.sprite)!;
+    const draw = frame[index], { runs, body, cornerRadius } = draw.sprite;
     if (!body) return null;
     const screen = (d: Draw, box: Box): Box => {
-      const x = (value: number) => rect.left + (d.x + value * d.w / d.sprite.width) * rect.width / canvas!.width;
-      const y = (value: number) => rect.top + (d.y + value * d.h / d.sprite.height) * rect.height / canvas!.height;
+      const x = (value: number) => rect.left + (d.x + value * d.w / d.pixelWidth) * rect.width / canvas!.width;
+      const y = (value: number) => rect.top + (d.y + value * d.h / d.pixelHeight) * rect.height / canvas!.height;
       return { left: x(box.left), right: x(box.right), top: y(box.top), bottom: y(box.bottom) };
     };
     const pill = screen(draw, body);
     const intersect = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-    const later = frame.slice(index + 1).filter(other => other.opacity >= 0.52 && sprites.get(other.sprite)?.body);
+    const later = frame.slice(index + 1).filter(other => other.opacity >= 0.52 && other.sprite.body);
     const overlays = [...document.querySelectorAll<HTMLElement>(
       'aside:not(.sr-only), [data-testid="scene-minimap"], .zoom-controls, .world-header',
     )].filter(el => el.checkVisibility({ checkOpacity: true }));
     const observed = runs.map(run => {
       const ink = screen(draw, run.ink);
-      const overlaid = later.filter(other => intersect(ink, screen(other, sprites.get(other.sprite)!.body!)))
-        .map(other => sprites.get(other.sprite)!.runs.map(item => item.text).join(" "));
+      const overlaid = later.filter(other => intersect(ink, screen(other, other.sprite.body!)))
+        .map(other => other.sprite.runs.map(item => item.text).join(" "));
       const coveredBy = overlays.filter(el => intersect(ink, el.getBoundingClientRect())).map(el => el.className);
       const clipped = ink.left < Math.max(rect.left, 0, pill.left) || ink.right > Math.min(rect.right, innerWidth, pill.right)
         || ink.top < Math.max(rect.top, 0) || ink.bottom > Math.min(rect.bottom, innerHeight)
-        || run.ink.top < 0 || run.ink.bottom > draw.sprite.height || run.clippedByMaxWidth;
+        || run.ink.top < 0 || run.ink.bottom > draw.pixelHeight || run.clippedByMaxWidth;
       return { text: run.text, font: run.font, baseline: run.y, ink, clipped, overlaid, coveredBy };
     });
     return { pill, cornerRadius, runs: observed, rows: new Set(runs.map(run => run.y)).size,

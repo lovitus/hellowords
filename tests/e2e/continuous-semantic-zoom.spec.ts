@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { PaintedLabel } from "../../app/lib/label-canvas";
+import { clickPaintedWord, paintedWordState } from "./canvas-words";
 import {
   LEXICAL_WORLD_OVERVIEW_IMAGE,
   lexicalWorldRealmTiles,
@@ -557,6 +558,36 @@ test("the fitted apartment photograph stays aligned with its words after handoff
   expect(Math.min(...observation.frames.map(f => f.readable)), "every unfrozen frame has readable words").toBeGreaterThan(0);
   expect(Math.max(...observation.frames.map(f => f.anchorError)),
     "the apartment word dots stay on the fitted photograph").toBeLessThanOrEqual(1);
+});
+
+test("the apartment soap bottle can still be read at the smallest overview before exiting", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Reproduces a desktop wheel gesture on the four-room overview.");
+  const app = await openWorld(page);
+  await page.locator(`${HOTSPOT}[data-target-scene="apartment"]`).click();
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+  await expect(app).toHaveAttribute("data-transition-cache", "idle");
+  const surface = page.locator(".scene-surface");
+  await expect(surface).toHaveAttribute("data-scene-scale", "1.000");
+  await page.locator(VIEWPORT).hover({ force: true });
+  await expect.poll(async () => {
+    const word = await paintedWordState(page, "soap-bottle");
+    return word?.interactive ? word.opacity : 0;
+  }, { message: "the soap bottle is readable before leaving the fitted view" }).toBeGreaterThanOrEqual(0.52);
+
+  // A single wheel gesture shrinks the apartment to its minimum. Reading
+  // there must work before the next gesture takes the reader home.
+  await page.waitForTimeout(220);
+  await dispatchWheelBurstAtViewportCenter(page, 240, 4);
+  await expect(surface).toHaveAttribute("data-scene-scale", "0.680");
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+  await clickPaintedWord(page, "soap-bottle");
+  const card = page.getByRole("complementary", { name: "soap bottle word details" });
+  await expect(card).toContainText("肥皂瓶");
+  await card.getByRole("button", { name: "关闭单词卡" }).click();
+  await expect(card).toBeHidden();
+  await page.waitForTimeout(220);
+  await dispatchWheelBurstAtViewportCenter(page, 240, 1);
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
 });
 
 test("Apartment handoff settles to the complete child before a fresh outward gesture can exit", async ({ page }) => {
