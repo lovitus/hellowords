@@ -10,6 +10,10 @@ const dialysis = "hospital-reception-dialysis";
 const registration = "outpatient-registration";
 const registrationPhoto = "/scenes/outpatient-registration-v1.jpg";
 const receptionPhoto = "/scenes/hospital-reception-v1.jpg";
+const lab = "lab-patient-services";
+const kiosk = "lab-report-kiosk";
+const labPhoto = "/scenes/lab-patient-services-v1.jpg";
+const kioskPhoto = "/scenes/lab-report-kiosk-v1.jpg";
 const campusTitle = "school arrivals can look up the class timetable and practise pickup before returning home";
 const required = {
   [cafe]: ["enter-cafe-pastry-case", "pastry-in-case", "pastry-magnified", "case-index", "returned-cafe-object", "cafe-index",
@@ -25,7 +29,7 @@ module.exports = class PhotoReporter {
     const story = path.basename(test.location.file, ".spec.ts");
     const device = test.parent.project().name;
     const isCampus = story === "scene-conversations" && test.title === campusTitle;
-    const core = isCampus || story === arrivals || story === dialysis || story === registration;
+    const core = isCampus || story === arrivals || story === dialysis || story === registration || story === lab;
     const record = { story, title: test.title, device, status: result.status, durationMs: result.duration };
     this.cases.push(record);
     if (!core && !required[story] && ["passed", "skipped"].includes(result.status)) return;
@@ -43,6 +47,44 @@ module.exports = class PhotoReporter {
       fs.writeFileSync(path.join(dest, `${name}.${image ? "png" : "json"}`), buffer);
       if (image) photos.add(name);
       else words[name.endsWith("-result") ? name.slice(0, -7) : name] = JSON.parse(buffer);
+    }
+    if (story === lab) {
+      const entrance = words["enter-lab-patient-services"];
+      const tap = photos.has("enter-lab-patient-services") && entrance?.from === "hospital-reception"
+        && entrance.x === 647 && entrance.y === 549 && entrance.point?.visible === true;
+      record.oldEntranceMissing = result.status === "failed" && tap && entrance.hitTarget !== lab
+        && entrance.scene === "hospital-reception" && entrance.photo === receptionPhoto
+        && result.errors.some(e => e.message?.includes("in hospital-reception opens lab-patient-services"));
+      const machine = words["enter-lab-report-kiosk"];
+      const arrival = words["kiosk-detail-arrival"];
+      const close = words["kiosk-detail-magnified"];
+      const index = words["results-pending-index"];
+      const bell = words["returned-service-bell"];
+      const checkpoints = Object.keys(words);
+      const returnedBelt = checkpoints.slice(checkpoints.indexOf("results-pending-index") + 1,
+        checkpoints.indexOf("returned-service-bell")).some(name => {
+        const row = words[name];
+        return photos.has(name) && row?.scene === lab && row.photo === labPhoto && row.point?.visible === true
+          && row.word === "queue barrier belt" && row.meaning === "排队隔离带" && row.x === 563 && row.y === 503;
+      });
+      record.complete = result.status === "passed" && tap && entrance.scene === lab
+        && entrance.photo === labPhoto && entrance.hitTarget === lab
+        && photos.has("enter-lab-report-kiosk") && machine?.from === lab && machine.scene === kiosk
+        && machine.photo === kioskPhoto && machine.hitTarget === kiosk && machine.point?.visible === true
+        && machine.x === 1211 && machine.y === 633
+        && photos.has("kiosk-detail-arrival") && arrival?.scene === kiosk && arrival.photo === kioskPhoto
+        && arrival.point?.visible === true && arrival.word === "barcode reader window" && arrival.meaning === "条码读取窗"
+        && arrival.x === 801 && arrival.y === 332
+        && photos.has("kiosk-detail-magnified") && close?.scene === kiosk && close.photo === kioskPhoto
+        && close.word === arrival.word && close.meaning === arrival.meaning && close.scale >= 3.4
+        && close.point?.visible === true && close.x === arrival.x && close.y === arrival.y
+        && photos.has("results-pending-index") && index?.scene === kiosk && index.photo === kioskPhoto
+        && index.word === "results pending" && index.meaning === "报告待出" && index.markerCount === 0
+        && Boolean(index.before) && index.before === index.after && returnedBelt
+        && photos.has("returned-service-bell") && bell?.scene === "hospital-reception" && bell.photo === receptionPhoto
+        && bell.word === "service bell" && bell.meaning === "服务铃" && bell.x === 134 && bell.y === 664
+        && bell.point?.visible === true;
+      return;
     }
     if (story === registration) {
       const enter = words["enter-outpatient-registration"];
