@@ -2,7 +2,7 @@
 import type { LabelSemanticRealm } from "./labelSemanticStyle";
 
 /** Number of authored spatial label references covered by this compact index. */
-export const SPATIAL_LEXEME_LINK_COUNT = 404;
+export const SPATIAL_LEXEME_LINK_COUNT = 413;
 
 /** Bundled realm lookup for spatial labels; it never causes a runtime shard request. */
 export const SPATIAL_LEXEME_REALMS = Object.freeze({
@@ -21,6 +21,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-0c1c541af9cc252a": "objects-technology",
   "en-0c62f876ef1dea83": "nature-life",
   "en-0d4fc4a78d3706ed": "people-society",
+  "en-0e376c13c26b9a46": "objects-technology",
   "en-0e92d69f9b951b18": "qualities-states",
   "en-0eeea780b063634b": "objects-technology",
   "en-0f4168490e38b844": "nature-life",
@@ -77,6 +78,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-42029ef215256f8f": "nature-life",
   "en-42110162e06395fd": "objects-technology",
   "en-44ff7b02c80d38b2": "objects-technology",
+  "en-45569da57f4b7bf4": "objects-technology",
   "en-473287f8298dba71": "objects-technology",
   "en-47c215b5f70eb9c9": "body-daily-life",
   "en-4813494d137e1631": "nature-life",
@@ -132,6 +134,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-7def9c79e5be6d7a": "objects-technology",
   "en-7f480e744a79953e": "objects-technology",
   "en-833a63294a4cb1fc": "objects-technology",
+  "en-864a2a8463c9d595": "objects-technology",
   "en-86d6e84ef9a21b74": "objects-technology",
   "en-873ac9ffea4dd04f": "body-daily-life",
   "en-881d5fb60090f59a": "people-society",
@@ -142,6 +145,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-8c1a64a5158bd820": "body-daily-life",
   "en-8d0c7ac992af2f49": "objects-technology",
   "en-8e0a1b0ada421728": "qualities-states",
+  "en-8e9d1a8d5b1863f1": "objects-technology",
   "en-8f5c570f55dd7921": "body-daily-life",
   "en-91f060a9ad4b39eb": "objects-technology",
   "en-9209526aaa61b070": "body-daily-life",
@@ -196,6 +200,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-c7c8fc91abb8ed76": "body-daily-life",
   "en-c91e5b2418a7d741": "objects-technology",
   "en-c9349dabb6a09274": "body-daily-life",
+  "en-c98e85f249002f03": "objects-technology",
   "en-c9b82b90ae572c84": "body-daily-life",
   "en-cb5815fe5c3c9d7b": "nature-life",
   "en-cc767fb1c6efc232": "body-daily-life",
@@ -232,10 +237,12 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-f0dd190c13c467ed": "body-daily-life",
   "en-f14896d8de9dc788": "body-daily-life",
   "en-f21dea74d898cfea": "nature-life",
+  "en-f2475e0873148217": "actions-events",
   "en-f300f10844ecfc75": "objects-technology",
   "en-f30409c51a78ed69": "mind-values",
   "en-f39fd9073457c8ee": "qualities-states",
   "en-f3cc87f78b21d53d": "space-time-measure",
+  "en-f469802a31447f90": "grammar-relations",
   "en-f5060d458702a74c": "qualities-states",
   "en-f5f445528f4a0134": "qualities-states",
   "en-f6000d4ef895fd96": "objects-technology",

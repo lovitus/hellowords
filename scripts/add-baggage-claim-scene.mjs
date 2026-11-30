@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sharp from "sharp";
+import { customsHallEntrance, customsHallEntranceDescription } from "./data/airport-arrivals-portals.mjs";
 
 /**
  * Builds the standalone baggage-claim scene from a reviewed airport arrival
@@ -78,11 +79,15 @@ const sourceZones = [
       ["claim bag handle", "提取行李把手", 1337, 619, 2],
       ["case handle", "箱体把手", 1115, 775, 2],
       ["case wheel", "箱体轮", 506, 624, 3],
-      ["luggage corner", "行李箱角", 1043, 736, 3],
+      ["luggage corner", "行李箱角", 1080.5, 758, 3, [9, 11, "Rounded front-left corner of the pale blue suitcase above its wheel"]],
       ["case shell", "箱体外壳", 259, 457, 2],
-      ["fabric strap", "布面背带", 1315, 660, 3],
+      ["fabric strap", "布面背带", 1178.8, 685.9, 3, [4, 7, "Black shoulder strap hanging down the left side of the upright backpack"]],
       ["duffel handle", "旅行袋提手", 722, 685, 2],
       ["luggage wheel housing", "行李轮罩", 935, 782, 4],
+      ["silver suitcase", "银色行李箱", 438.9, 394.2, 0, [49, 17, "Silver case on the rear belt just to the right of the red suitcase"]],
+      ["olive duffel bag", "橄榄绿色旅行袋", 1175.6, 486.2, 1, [44, 18, "Olive-green cylindrical bag between the navy and brown cases on the rear belt"]],
+      ["coat hanger", "衣架", 223.6, 510.2, 2, [12, 4, "Exposed triangular hanger at the neckline of the black garment bag"]],
+      ["pocket", "口袋", 1227, 715.2, 2, [17, 15, "Front pocket beneath the horizontal zip on the upright black backpack"], "en-62f5d588fd39c2bb"],
     ],
   },
   {
@@ -115,6 +120,9 @@ const sourceZones = [
       ["arrival floor tile", "到达厅地砖", 1210, 415, 2],
       ["arrival wall panel", "到达厅墙板", 306, 60, 3],
       ["reclaim display screen", "行李提取显示屏", 200, 120, 1],
+      ["baggage trolley", "行李手推车", 1395.1, 375.4, 1, [31, 36, "Basket of the frontmost metal baggage trolley beside the glass doors"]],
+      ["drinking fountain spout", "饮水机出水嘴", 1546.1, 395.2, 3, [5, 15, "Short upright drinking spout at the back-left of the stainless basin"]],
+      ["window", "窗户", 1139, 81.6, 1, [55, 23, "High window pane above the inspection booths, between the column and the first vertical mullion"], "en-44ff7b02c80d38b2"],
     ],
   },
   {
@@ -205,15 +213,15 @@ function slugify(word) {
   return word.toLocaleLowerCase("en-US").replace(/[^a-z]+/gu, "-").replace(/^-|-$/gu, "");
 }
 
-function visualRegionFor(word, x, y, zoneTitle) {
-  const size = 44;
-  const left = Math.max(0, Math.min(SOURCE_WIDTH - size, x - size / 2));
-  const top = Math.max(0, Math.min(SOURCE_HEIGHT - size, y - size / 2));
+function visualRegionFor(word, x, y, zoneTitle, detail) {
+  const [width, height, description] = detail ?? [44, 44, `Pixel-audited “${word}” inside the ${zoneTitle} crop of the baggage-claim photograph`];
+  const left = Math.max(0, Math.min(SOURCE_WIDTH - width, x - width / 2));
+  const top = Math.max(0, Math.min(SOURCE_HEIGHT - height, y - height / 2));
   return {
     id: `baggage-claim-region-${slugify(word)}`,
-    description: `Pixel-audited “${word}” inside the ${zoneTitle} crop of the baggage-claim photograph`,
+    description,
     kind: "part",
-    ...sceneRectangle({ x: left, y: top, width: size, height: size }),
+    ...sceneRectangle({ x: left, y: top, width, height }),
   };
 }
 
@@ -233,9 +241,9 @@ function buildScene(previousScene) {
   let priorityIndex = 0;
   for (const zone of sourceZones) {
     const labelIds = [];
-    for (const [word, translation, x, y, minLevel] of zone.labels) {
+    for (const [word, translation, x, y, minLevel, detail, lexemeId] of zone.labels) {
       const id = `baggage-claim-${slugify(word)}`;
-      const sourceVisualRegion = visualRegionFor(word, x, y, zone.title);
+      const sourceVisualRegion = visualRegionFor(word, x, y, zone.title, detail);
       labels.push({
         id,
         word,
@@ -244,6 +252,7 @@ function buildScene(previousScene) {
         y: scenePoint(y, "y"),
         priority: Number((1 + priorityIndex / 1000).toFixed(6)),
         minLevel,
+        ...(lexemeId && { lexemeId }),
         sourceVisualRegion: sourceVisualRegion.id,
         semanticRealmId: "objects-technology",
       });
@@ -262,9 +271,14 @@ function buildScene(previousScene) {
     });
   }
   // Other scene generators can attach their own entrances to this hall.
-  const portals = (previousScene?.portals ?? []).filter(portal => portal.id !== serviceDeskPortal.id);
+  const portals = (previousScene?.portals ?? []).filter(portal => portal.id !== serviceDeskPortal.id && portal.id !== customsHallEntrance.id);
   const linkedRegions = new Set(portals.map(portal => portal.sourceVisualRegion));
   visualRegions.push(...(previousScene?.visualRegions ?? []).filter(region => linkedRegions.has(region.id)));
+  const gate = customsHallEntrance;
+  visualRegions.push({
+    id: gate.sourceVisualRegion, description: customsHallEntranceDescription, kind: "object",
+    x: gate.x, y: gate.y, width: gate.width, height: gate.height,
+  });
   const { x, y, width, height } = serviceDeskPortal;
   visualRegions.push({
     id: serviceDeskPortal.sourceVisualRegion, kind: "object",
@@ -280,7 +294,7 @@ function buildScene(previousScene) {
     width: SCENE_WIDTH,
     height: SCENE_HEIGHT,
     parentId: "airport",
-    portraitOverviewLabelIds: ["baggage-services-desk", "reclaim-carousel", "hard-shell-suitcase", "travel-backpack"].map(word => `baggage-claim-${word}`),
+    portraitOverviewLabelIds: ["baggage-services-desk", "reclaim-carousel", "hard-shell-suitcase", "travel-backpack", "silver-suitcase"].map(word => `baggage-claim-${word}`),
     visualRegions,
     detailZones,
     anchorAudit: {
@@ -288,8 +302,8 @@ function buildScene(previousScene) {
       policy: "visible-object-or-part-only",
       reviewedAsset: "/scenes/baggage-claim-premium-v1.jpg",
       reviewedAssetSha256: PUBLIC_ASSET_SHA256,
-      rationale: "The five zones retain the hall's original 95 terms. The visible counter, bags and handles, fountain, inspection booths, curtain, rails, and amber indicator are marked on the arrivals photograph. Hidden conveyor hardware, unidentifiable functions and uncertain small parts stay in the scene index.",
-      previousLabelCount: 101,
+      rationale: "The original 95 terms include 76 photographed objects and 19 index terms. Seven additional objects are marked on the photograph, including the silver suitcase, backpack pocket, baggage trolley and high window. The backpack's fabric shoulder strap and the blue case's rounded corner have been re-anchored on those parts. Hidden conveyor hardware and uncertain functions stay in the index.",
+      previousLabelCount: 108,
       retainedLabelCount: labels.length,
       removedLabelCount: 6 + indexTerms.length,
       removedExamples: [
@@ -305,7 +319,7 @@ function buildScene(previousScene) {
     },
     labels,
     relatedWords: indexTerms.map(([word, translation]) => ({ id: `baggage-claim-${slugify(word)}`, word, translation })),
-    portals: [...portals, serviceDeskPortal],
+    portals: [customsHallEntrance, ...portals, serviceDeskPortal],
   };
 }
 
@@ -313,7 +327,7 @@ async function writeIfChanged(path, value) {
   const next = Buffer.from(`${JSON.stringify(value, null, 2)}\n`, "utf8");
   try {
     const current = await readFile(path);
-    if (Buffer.compare(current, next) === 0) return false;
+    if (JSON.stringify(JSON.parse(current)) === JSON.stringify(value)) return false;
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
@@ -326,18 +340,16 @@ async function ensureAsset() {
   if (sha256(source) !== SOURCE_SHA256) {
     throw new Error("baggage-claim source bytes changed; rerun the pixel audit before rebuilding");
   }
+  const current = await readFile(publicAsset).catch(error => {
+    if (error.code !== "ENOENT") throw error;
+  });
+  if (current && sha256(current) === PUBLIC_ASSET_SHA256) return false;
   const output = await sharp(source, { failOn: "error", sequentialRead: true })
     .resize({ width: SCENE_WIDTH, height: SCENE_HEIGHT, fit: "fill", kernel: sharp.kernel.lanczos3 })
     .jpeg({ quality: 88, chromaSubsampling: "4:4:4", progressive: true, mozjpeg: true })
     .toBuffer();
   if (sha256(output) !== PUBLIC_ASSET_SHA256) {
     throw new Error(`baggage-claim JPEG is not reproducible; got ${sha256(output)}`);
-  }
-  try {
-    const current = await readFile(publicAsset);
-    if (Buffer.compare(current, output) === 0) return false;
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
   }
   await writeFile(publicAsset, output);
   return true;
@@ -358,7 +370,7 @@ const baggagePortal = {
 
 const baggageParentVisualRegion = {
   id: "baggage-claim",
-  description: "Arrival seating and the complete baggage carousel with suitcases at the right foreground",
+  description: "The right-hand arrivals carousel, visible suitcases and silver centre island with greenery.",
   kind: "object",
   x: 940,
   y: 350,

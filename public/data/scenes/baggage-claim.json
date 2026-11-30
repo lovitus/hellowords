@@ -11,7 +11,8 @@
     "baggage-claim-baggage-services-desk",
     "baggage-claim-reclaim-carousel",
     "baggage-claim-hard-shell-suitcase",
-    "baggage-claim-travel-backpack"
+    "baggage-claim-travel-backpack",
+    "baggage-claim-silver-suitcase"
   ],
   "visualRegions": [
     {
@@ -268,12 +269,12 @@
     },
     {
       "id": "baggage-claim-region-luggage-corner",
-      "description": "Pixel-audited “luggage corner” inside the Luggage detail crop of the baggage-claim photograph",
+      "description": "Rounded front-left corner of the pale blue suitcase above its wheel",
       "kind": "part",
-      "x": 977.033493,
-      "y": 682.890542,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 1029.665072,
+      "y": 719.713071,
+      "width": 8.61244,
+      "height": 10.520723
     },
     {
       "id": "baggage-claim-region-case-shell",
@@ -286,12 +287,12 @@
     },
     {
       "id": "baggage-claim-region-fabric-strap",
-      "description": "Pixel-audited “fabric strap” inside the Luggage detail crop of the baggage-claim photograph",
+      "description": "Black shoulder strap hanging down the left side of the upright backpack",
       "kind": "part",
-      "x": 1237.320574,
-      "y": 610.201913,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 1126.124402,
+      "y": 652.667375,
+      "width": 3.827751,
+      "height": 6.695005
     },
     {
       "id": "baggage-claim-region-duffel-handle",
@@ -310,6 +311,42 @@
       "y": 726.886291,
       "width": 42.105263,
       "height": 42.082891
+    },
+    {
+      "id": "baggage-claim-region-silver-suitcase",
+      "description": "Silver case on the rear belt just to the right of the red suitcase",
+      "kind": "part",
+      "x": 396.555024,
+      "y": 368.894793,
+      "width": 46.889952,
+      "height": 16.259299
+    },
+    {
+      "id": "baggage-claim-region-olive-duffel-bag",
+      "description": "Olive-green cylindrical bag between the navy and brown cases on the rear belt",
+      "kind": "part",
+      "x": 1103.923445,
+      "y": 456.408077,
+      "width": 42.105263,
+      "height": 17.215728
+    },
+    {
+      "id": "baggage-claim-region-coat-hanger",
+      "description": "Exposed triangular hanger at the neckline of the black garment bag",
+      "kind": "part",
+      "x": 208.229665,
+      "y": 486.057386,
+      "width": 11.483254,
+      "height": 3.825717
+    },
+    {
+      "id": "baggage-claim-region-pocket",
+      "description": "Front pocket beneath the horizontal zip on the upright black backpack",
+      "kind": "part",
+      "x": 1166.028708,
+      "y": 676.865037,
+      "width": 16.267943,
+      "height": 14.34644
     },
     {
       "id": "baggage-claim-region-arrival-foyer",
@@ -481,6 +518,33 @@
       "y": 93.730074,
       "width": 42.105263,
       "height": 42.082891
+    },
+    {
+      "id": "baggage-claim-region-baggage-trolley",
+      "description": "Basket of the frontmost metal baggage trolley beside the glass doors",
+      "kind": "part",
+      "x": 1320.191388,
+      "y": 341.827843,
+      "width": 29.665072,
+      "height": 34.431456
+    },
+    {
+      "id": "baggage-claim-region-drinking-fountain-spout",
+      "description": "Short upright drinking spout at the back-left of the stainless basin",
+      "kind": "part",
+      "x": 1477.129187,
+      "y": 370.807651,
+      "width": 4.784689,
+      "height": 14.34644
+    },
+    {
+      "id": "baggage-claim-region-window",
+      "description": "High window pane above the inspection booths, between the column and the first vertical mullion",
+      "kind": "part",
+      "x": 1063.636364,
+      "y": 67.045696,
+      "width": 52.631579,
+      "height": 21.997875
     },
     {
       "id": "baggage-claim-region-customs-booth",
@@ -700,12 +764,12 @@
     },
     {
       "id": "portal-airport-customs-hall",
-      "description": "The glazed arrivals exit doors at the upper-right end of the baggage-claim hall",
+      "description": "Clear glass in the arrivals exit, above the queue belt and left of the luggage trolleys.",
       "kind": "object",
-      "x": 1210,
-      "y": 75,
-      "width": 340,
-      "height": 320
+      "x": 1298,
+      "y": 204,
+      "width": 45,
+      "height": 68
     },
     {
       "id": "portal-baggage-service-desk",
@@ -774,7 +838,11 @@
         "baggage-claim-case-shell",
         "baggage-claim-fabric-strap",
         "baggage-claim-duffel-handle",
-        "baggage-claim-luggage-wheel-housing"
+        "baggage-claim-luggage-wheel-housing",
+        "baggage-claim-silver-suitcase",
+        "baggage-claim-olive-duffel-bag",
+        "baggage-claim-coat-hanger",
+        "baggage-claim-pocket"
       ]
     },
     {
@@ -806,7 +874,10 @@
         "baggage-claim-security-camera-dome",
         "baggage-claim-arrival-floor-tile",
         "baggage-claim-arrival-wall-panel",
-        "baggage-claim-reclaim-display-screen"
+        "baggage-claim-reclaim-display-screen",
+        "baggage-claim-baggage-trolley",
+        "baggage-claim-drinking-fountain-spout",
+        "baggage-claim-window"
       ]
     },
     {
@@ -865,9 +936,9 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/baggage-claim-premium-v1.jpg",
     "reviewedAssetSha256": "867f17349b32d7c2802e2710a9b765117e50480301c30e0dea5ee7a4f10457c0",
-    "rationale": "The five zones retain the hall's original 95 terms. The visible counter, bags and handles, fountain, inspection booths, curtain, rails, and amber indicator are marked on the arrivals photograph. Hidden conveyor hardware, unidentifiable functions and uncertain small parts stay in the scene index.",
-    "previousLabelCount": 101,
-    "retainedLabelCount": 76,
+    "rationale": "The original 95 terms include 76 photographed objects and 19 index terms. Seven additional objects are marked on the photograph, including the silver suitcase, backpack pocket, baggage trolley and high window. The backpack's fabric shoulder strap and the blue case's rounded corner have been re-anchored on those parts. Hidden conveyor hardware and uncertain functions stay in the index.",
+    "previousLabelCount": 108,
+    "retainedLabelCount": 83,
     "removedLabelCount": 25,
     "removedExamples": [
       "reclaim belt tensioner",
@@ -1193,8 +1264,8 @@
       "id": "baggage-claim-luggage-corner",
       "word": "luggage corner",
       "translation": "行李箱角",
-      "x": 998.086124,
-      "y": 703.931987,
+      "x": 1033.971292,
+      "y": 724.973433,
       "priority": 1.028,
       "minLevel": 3,
       "sourceVisualRegion": "baggage-claim-region-luggage-corner",
@@ -1215,8 +1286,8 @@
       "id": "baggage-claim-fabric-strap",
       "word": "fabric strap",
       "translation": "布面背带",
-      "x": 1258.373206,
-      "y": 631.243358,
+      "x": 1128.038278,
+      "y": 656.014878,
       "priority": 1.03,
       "minLevel": 3,
       "sourceVisualRegion": "baggage-claim-region-fabric-strap",
@@ -1245,12 +1316,57 @@
       "semanticRealmId": "objects-technology"
     },
     {
+      "id": "baggage-claim-silver-suitcase",
+      "word": "silver suitcase",
+      "translation": "银色行李箱",
+      "x": 420,
+      "y": 377.024442,
+      "priority": 1.033,
+      "minLevel": 0,
+      "sourceVisualRegion": "baggage-claim-region-silver-suitcase",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "baggage-claim-olive-duffel-bag",
+      "word": "olive duffel bag",
+      "translation": "橄榄绿色旅行袋",
+      "x": 1124.976077,
+      "y": 465.01594,
+      "priority": 1.034,
+      "minLevel": 1,
+      "sourceVisualRegion": "baggage-claim-region-olive-duffel-bag",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "baggage-claim-coat-hanger",
+      "word": "coat hanger",
+      "translation": "衣架",
+      "x": 213.971292,
+      "y": 487.970244,
+      "priority": 1.035,
+      "minLevel": 2,
+      "sourceVisualRegion": "baggage-claim-region-coat-hanger",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "baggage-claim-pocket",
+      "word": "pocket",
+      "translation": "口袋",
+      "x": 1174.162679,
+      "y": 684.038257,
+      "priority": 1.036,
+      "minLevel": 2,
+      "lexemeId": "en-62f5d588fd39c2bb",
+      "sourceVisualRegion": "baggage-claim-region-pocket",
+      "semanticRealmId": "objects-technology"
+    },
+    {
       "id": "baggage-claim-arrival-foyer",
       "word": "arrival foyer",
       "translation": "到达厅",
       "x": 519.617225,
       "y": 342.4017,
-      "priority": 1.033,
+      "priority": 1.037,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-arrival-foyer",
       "semanticRealmId": "objects-technology"
@@ -1261,7 +1377,7 @@
       "translation": "行李服务台",
       "x": 100.478469,
       "y": 348.140276,
-      "priority": 1.034,
+      "priority": 1.038,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-baggage-services-desk",
       "semanticRealmId": "objects-technology"
@@ -1272,7 +1388,7 @@
       "translation": "服务台监视器",
       "x": 132.057416,
       "y": 277.364506,
-      "priority": 1.035,
+      "priority": 1.039,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-service-desk-monitor",
       "semanticRealmId": "objects-technology"
@@ -1283,7 +1399,7 @@
       "translation": "行李车停放区",
       "x": 1416.267943,
       "y": 357.70457,
-      "priority": 1.036,
+      "priority": 1.04,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-cart-bay",
       "semanticRealmId": "objects-technology"
@@ -1294,7 +1410,7 @@
       "translation": "机场行李车把手",
       "x": 1394.258373,
       "y": 315.621679,
-      "priority": 1.037,
+      "priority": 1.041,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-airport-cart-handlebar",
       "semanticRealmId": "objects-technology"
@@ -1305,7 +1421,7 @@
       "translation": "行李车脚轮",
       "x": 1354.066986,
       "y": 420.828905,
-      "priority": 1.038,
+      "priority": 1.042,
       "minLevel": 4,
       "sourceVisualRegion": "baggage-claim-region-cart-caster-wheel",
       "semanticRealmId": "objects-technology"
@@ -1316,7 +1432,7 @@
       "translation": "行李车架",
       "x": 1387.559809,
       "y": 325.185972,
-      "priority": 1.039,
+      "priority": 1.043,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-cart-rack",
       "semanticRealmId": "objects-technology"
@@ -1327,7 +1443,7 @@
       "translation": "饮水机水盆",
       "x": 1498.564593,
       "y": 397.874601,
-      "priority": 1.04,
+      "priority": 1.044,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-drinking-fountain-basin",
       "semanticRealmId": "objects-technology"
@@ -1338,7 +1454,7 @@
       "translation": "到达厅门",
       "x": 1291.866029,
       "y": 210.414453,
-      "priority": 1.041,
+      "priority": 1.045,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-arrivals-door",
       "semanticRealmId": "objects-technology"
@@ -1349,7 +1465,7 @@
       "translation": "玻璃入口",
       "x": 1320.574163,
       "y": 172.157279,
-      "priority": 1.042,
+      "priority": 1.046,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-glass-entrance",
       "semanticRealmId": "objects-technology"
@@ -1360,7 +1476,7 @@
       "translation": "入口上亮窗",
       "x": 1302.392344,
       "y": 81.296493,
-      "priority": 1.043,
+      "priority": 1.047,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-entrance-transom",
       "semanticRealmId": "objects-technology"
@@ -1371,7 +1487,7 @@
       "translation": "到达厅长椅",
       "x": 1577.990431,
       "y": 528.90542,
-      "priority": 1.044,
+      "priority": 1.048,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-arrival-bench",
       "semanticRealmId": "objects-technology"
@@ -1382,7 +1498,7 @@
       "translation": "长椅坐垫",
       "x": 1556.937799,
       "y": 499.256111,
-      "priority": 1.045,
+      "priority": 1.049,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-bench-cushion",
       "semanticRealmId": "objects-technology"
@@ -1393,7 +1509,7 @@
       "translation": "到达厅挂钟",
       "x": 1523.444976,
       "y": 132.943677,
-      "priority": 1.046,
+      "priority": 1.05,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-arrival-wall-clock",
       "semanticRealmId": "objects-technology"
@@ -1404,7 +1520,7 @@
       "translation": "到达厅顶棚板",
       "x": 765.550239,
       "y": 28.69288,
-      "priority": 1.047,
+      "priority": 1.051,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-arrival-ceiling-panel",
       "semanticRealmId": "objects-technology"
@@ -1415,7 +1531,7 @@
       "translation": "半球安防摄像机",
       "x": 1478.4689,
       "y": 38.257173,
-      "priority": 1.048,
+      "priority": 1.052,
       "minLevel": 3,
       "sourceVisualRegion": "baggage-claim-region-security-camera-dome",
       "semanticRealmId": "objects-technology"
@@ -1426,7 +1542,7 @@
       "translation": "到达厅地砖",
       "x": 1157.894737,
       "y": 396.918172,
-      "priority": 1.049,
+      "priority": 1.053,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-arrival-floor-tile",
       "semanticRealmId": "objects-technology"
@@ -1437,7 +1553,7 @@
       "translation": "到达厅墙板",
       "x": 292.822967,
       "y": 57.38576,
-      "priority": 1.05,
+      "priority": 1.054,
       "minLevel": 3,
       "sourceVisualRegion": "baggage-claim-region-arrival-wall-panel",
       "semanticRealmId": "objects-technology"
@@ -1448,9 +1564,43 @@
       "translation": "行李提取显示屏",
       "x": 191.38756,
       "y": 114.77152,
-      "priority": 1.051,
+      "priority": 1.055,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-reclaim-display-screen",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "baggage-claim-baggage-trolley",
+      "word": "baggage trolley",
+      "translation": "行李手推车",
+      "x": 1335.023923,
+      "y": 359.043571,
+      "priority": 1.056,
+      "minLevel": 1,
+      "sourceVisualRegion": "baggage-claim-region-baggage-trolley",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "baggage-claim-drinking-fountain-spout",
+      "word": "drinking fountain spout",
+      "translation": "饮水机出水嘴",
+      "x": 1479.521531,
+      "y": 377.980871,
+      "priority": 1.057,
+      "minLevel": 3,
+      "sourceVisualRegion": "baggage-claim-region-drinking-fountain-spout",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "baggage-claim-window",
+      "word": "window",
+      "translation": "窗户",
+      "x": 1089.952153,
+      "y": 78.044633,
+      "priority": 1.058,
+      "minLevel": 1,
+      "lexemeId": "en-44ff7b02c80d38b2",
+      "sourceVisualRegion": "baggage-claim-region-window",
       "semanticRealmId": "objects-technology"
     },
     {
@@ -1459,7 +1609,7 @@
       "translation": "海关柜台间",
       "x": 955.980861,
       "y": 260.148778,
-      "priority": 1.052,
+      "priority": 1.059,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-customs-booth",
       "semanticRealmId": "objects-technology"
@@ -1470,7 +1620,7 @@
       "translation": "海关检查台",
       "x": 800.956938,
       "y": 273.538789,
-      "priority": 1.053,
+      "priority": 1.06,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-customs-inspection-desk",
       "semanticRealmId": "objects-technology"
@@ -1481,7 +1631,7 @@
       "translation": "检查托盘",
       "x": 919.617225,
       "y": 282.146652,
-      "priority": 1.054,
+      "priority": 1.061,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-inspection-tray",
       "semanticRealmId": "objects-technology"
@@ -1492,7 +1642,7 @@
       "translation": "透明隔板",
       "x": 866.985646,
       "y": 214.24017,
-      "priority": 1.055,
+      "priority": 1.062,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-transparent-divider",
       "semanticRealmId": "objects-technology"
@@ -1503,7 +1653,7 @@
       "translation": "排队隔离杆",
       "x": 1202.870813,
       "y": 292.667375,
-      "priority": 1.056,
+      "priority": 1.063,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-queue-barrier-rail",
       "semanticRealmId": "objects-technology"
@@ -1514,7 +1664,7 @@
       "translation": "边检柜台间",
       "x": 1117.703349,
       "y": 268.756642,
-      "priority": 1.057,
+      "priority": 1.064,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-border-booth",
       "semanticRealmId": "objects-technology"
@@ -1525,7 +1675,7 @@
       "translation": "柜台窗",
       "x": 965.550239,
       "y": 200.850159,
-      "priority": 1.058,
+      "priority": 1.065,
       "minLevel": 3,
       "sourceVisualRegion": "baggage-claim-region-booth-window",
       "semanticRealmId": "objects-technology"
@@ -1536,7 +1686,7 @@
       "translation": "柜台台面",
       "x": 984.688995,
       "y": 243.889479,
-      "priority": 1.059,
+      "priority": 1.066,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-booth-counter",
       "semanticRealmId": "objects-technology"
@@ -1547,7 +1697,7 @@
       "translation": "检查柜台",
       "x": 893.779904,
       "y": 325.185972,
-      "priority": 1.06,
+      "priority": 1.067,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-inspection-counter",
       "semanticRealmId": "objects-technology"
@@ -1558,7 +1708,7 @@
       "translation": "海关排队隔栏",
       "x": 1025.837321,
       "y": 332.837407,
-      "priority": 1.061,
+      "priority": 1.068,
       "minLevel": 3,
       "sourceVisualRegion": "baggage-claim-region-customs-queue-barrier",
       "semanticRealmId": "objects-technology"
@@ -1569,7 +1719,7 @@
       "translation": "服务走廊门",
       "x": 444.976077,
       "y": 131.030818,
-      "priority": 1.062,
+      "priority": 1.069,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-service-corridor-door",
       "semanticRealmId": "objects-technology"
@@ -1580,7 +1730,7 @@
       "translation": "行李集装箱",
       "x": 444.976077,
       "y": 221.891605,
-      "priority": 1.063,
+      "priority": 1.07,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-baggage-container",
       "semanticRealmId": "objects-technology"
@@ -1591,7 +1741,7 @@
       "translation": "集装箱脚轮",
       "x": 444.976077,
       "y": 248.671626,
-      "priority": 1.064,
+      "priority": 1.071,
       "minLevel": 3,
       "sourceVisualRegion": "baggage-claim-region-container-caster",
       "semanticRealmId": "objects-technology"
@@ -1602,7 +1752,7 @@
       "translation": "货运行李箱",
       "x": 397.129187,
       "y": 214.24017,
-      "priority": 1.065,
+      "priority": 1.072,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-cargo-case",
       "semanticRealmId": "objects-technology"
@@ -1613,7 +1763,7 @@
       "translation": "输送带帘",
       "x": 718.660287,
       "y": 194.155154,
-      "priority": 1.066,
+      "priority": 1.073,
       "minLevel": 4,
       "sourceVisualRegion": "baggage-claim-region-belt-curtain",
       "semanticRealmId": "objects-technology"
@@ -1624,7 +1774,7 @@
       "translation": "到达厅接待柜台",
       "x": 292.822967,
       "y": 312.752391,
-      "priority": 1.067,
+      "priority": 1.074,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-arrivals-reception-counter",
       "semanticRealmId": "objects-technology"
@@ -1635,7 +1785,7 @@
       "translation": "接待台监视器",
       "x": 157.894737,
       "y": 271.62593,
-      "priority": 1.068,
+      "priority": 1.075,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-reception-monitor",
       "semanticRealmId": "objects-technology"
@@ -1646,7 +1796,7 @@
       "translation": "柜台台面",
       "x": 91.866029,
       "y": 310.839532,
-      "priority": 1.069,
+      "priority": 1.076,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-desk-counter",
       "semanticRealmId": "objects-technology"
@@ -1657,7 +1807,7 @@
       "translation": "柜台前板",
       "x": 186.602871,
       "y": 341.445271,
-      "priority": 1.07,
+      "priority": 1.077,
       "minLevel": 3,
       "sourceVisualRegion": "baggage-claim-region-desk-front-panel",
       "semanticRealmId": "objects-technology"
@@ -1668,7 +1818,7 @@
       "translation": "柜台回转边",
       "x": 317.703349,
       "y": 281.190223,
-      "priority": 1.071,
+      "priority": 1.078,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-counter-return",
       "semanticRealmId": "objects-technology"
@@ -1679,7 +1829,7 @@
       "translation": "到达厅墙面显示屏",
       "x": 199.043062,
       "y": 125.292242,
-      "priority": 1.072,
+      "priority": 1.079,
       "minLevel": 1,
       "sourceVisualRegion": "baggage-claim-region-arrival-wall-display",
       "semanticRealmId": "objects-technology"
@@ -1690,7 +1840,7 @@
       "translation": "大厅花盆",
       "x": 16.267943,
       "y": 365.356004,
-      "priority": 1.073,
+      "priority": 1.08,
       "minLevel": 0,
       "sourceVisualRegion": "baggage-claim-region-lobby-planter",
       "semanticRealmId": "objects-technology"
@@ -1701,7 +1851,7 @@
       "translation": "大厅植物",
       "x": 26.794258,
       "y": 238.150903,
-      "priority": 1.074,
+      "priority": 1.081,
       "minLevel": 2,
       "sourceVisualRegion": "baggage-claim-region-lobby-plant",
       "semanticRealmId": "objects-technology"
@@ -1712,7 +1862,7 @@
       "translation": "柜台监视器支架",
       "x": 147.368421,
       "y": 291.710946,
-      "priority": 1.075,
+      "priority": 1.082,
       "minLevel": 4,
       "sourceVisualRegion": "baggage-claim-region-counter-monitor-stand",
       "semanticRealmId": "objects-technology"
@@ -1822,10 +1972,10 @@
       "translation": "探索海关大厅",
       "childSceneId": "airport-customs-hall",
       "sourceVisualRegion": "portal-airport-customs-hall",
-      "x": 1210,
-      "y": 75,
-      "width": 340,
-      "height": 320,
+      "x": 1298,
+      "y": 204,
+      "width": 45,
+      "height": 68,
       "enterScale": 3.3
     },
     {

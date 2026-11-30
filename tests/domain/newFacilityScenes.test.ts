@@ -225,16 +225,20 @@ const contracts = [
     parentId: "baggage-claim",
     asset: "/scenes/airport-customs-hall-premium-v1.jpg",
     sha256: "123816c93796df56223b3e50aa3c1cd696fa9ca7747f5c904e4c04132d4c4e40",
-    labels: 150,
-    zoneSizes: [25, 25, 25, 25, 25, 25],
+    labels: 99,
+    related: 80,
+    zoneSizes: [13, 23, 11, 15, 22, 15],
+    audit: "image-reviewed",
   },
   {
     id: "customs-baggage-examination",
     parentId: "airport-customs-hall",
     asset: "/scenes/customs-baggage-examination-premium-v1.jpg",
     sha256: "14415cb0597bdd93dcda2448a9c05b2aaf41e341a466a2f238ecdc0a9e611688",
-    labels: 150,
-    zoneSizes: [25, 25, 25, 25, 25, 25],
+    labels: 90,
+    related: 76,
+    zoneSizes: [18, 14, 17, 15, 12, 14],
+    audit: "image-reviewed",
   },
   {
     id: "school-locker-bank",
@@ -471,8 +475,8 @@ test("hospital bedspace, office reception and customs entrances use accurate sep
   const contracts = [
     { file: "emergency-department.json", child: "hospital-inpatient-bedspace", rect: [1_220, 660, 70, 70] },
     { file: "office-building.json", child: "office-reception-lobby", rect: [170, 663, 180, 70] },
-    { file: "baggage-claim.json", child: "airport-customs-hall", rect: [1_210, 75, 340, 320] },
-    { file: "airport-customs-hall.json", child: "customs-baggage-examination", rect: [285, 230, 350, 300] },
+    { file: "baggage-claim.json", child: "airport-customs-hall", rect: [1298, 204, 45, 68] },
+    { file: "airport-customs-hall.json", child: "customs-baggage-examination", rect: [594, 320, 46, 106] },
   ];
   for (const contract of contracts) {
     const parent = await readJson(contract.file);

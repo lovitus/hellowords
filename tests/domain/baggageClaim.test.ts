@@ -17,14 +17,14 @@ async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(resolve(sceneRoot, file), "utf8")) as T;
 }
 
-test("baggage claim keeps its 95 terms across photographed objects and the scene index", async () => {
+test("baggage claim pairs 83 photographed objects with 19 index terms", async () => {
   const scene = await readJson<{
     id: string;
     parentId: string;
     asset: string;
     width: number;
     height: number;
-    labels: Array<{ id: string; word: string; minLevel: number; sourceVisualRegion: string }>;
+    labels: Array<{ id: string; word: string; minLevel: number; sourceVisualRegion: string; lexemeId?: string }>;
     relatedWords: Array<{ id: string; word: string }>;
     visualRegions: Array<{ id: string }>;
     detailZones: Array<{ id: string; labelIds: string[] }>;
@@ -41,21 +41,21 @@ test("baggage claim keeps its 95 terms across photographed objects and the scene
   assert.equal(scene.id, "baggage-claim");
   assert.equal(scene.parentId, "airport");
   assert.deepEqual([scene.width, scene.height], [1_600, 900]);
-  assert.equal(scene.labels.length, 76);
+  assert.equal(scene.labels.length, 83);
   assert.equal(scene.relatedWords.length, 19);
   assert.ok(scene.relatedWords.every(word => !("x" in word) && !("y" in word)));
-  assert.equal(new Set([...scene.labels, ...scene.relatedWords].map(word => word.id)).size, 95);
+  assert.equal(new Set([...scene.labels, ...scene.relatedWords].map(word => word.id)).size, 102);
   assert.equal(scene.visualRegions.length, scene.labels.length + scene.portals.length);
   assert.deepEqual(scene.detailZones.map((zone) => [zone.id, zone.labelIds.length]), [
     ["baggage-claim-zone-reclaim-carousel", 13],
-    ["baggage-claim-zone-luggage-detail", 20],
-    ["baggage-claim-zone-arrival-facilities", 19],
+    ["baggage-claim-zone-luggage-detail", 24],
+    ["baggage-claim-zone-arrival-facilities", 22],
     ["baggage-claim-zone-customs-inspection", 15],
     ["baggage-claim-zone-reception-and-architecture", 9],
   ]);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => scene.labels.filter((label) => label.minLevel === level).length),
-    [17, 19, 22, 11, 7],
+    [18, 22, 24, 12, 7],
   );
   assert.deepEqual(
     scene.portals.map(({ childSceneId }) => childSceneId),
@@ -80,8 +80,13 @@ test("baggage claim keeps its 95 terms across photographed objects and the scene
     for (const label of other.labels) existingWords.add(label.word.toLocaleLowerCase());
   }
   const words = new Set([...scene.labels, ...scene.relatedWords].map((label) => label.word.toLocaleLowerCase()));
-  assert.equal(words.size, 95);
-  for (const word of words) assert.equal(existingWords.has(word), false, `new baggage term duplicated: ${word}`);
+  assert.equal(words.size, 102);
+  const repeatedWords = [...words].filter(word => existingWords.has(word)).sort();
+  assert.deepEqual(repeatedWords, ["pocket", "window"]);
+  assert.deepEqual(
+    scene.labels.filter(label => repeatedWords.includes(label.word)).map(label => label.lexemeId),
+    ["en-62f5d588fd39c2bb", "en-44ff7b02c80d38b2"],
+  );
   const zoneIds = new Set(scene.detailZones.flatMap((zone) => zone.labelIds));
   assert.equal(zoneIds.size, scene.labels.length);
   for (const label of scene.labels) assert.ok(zoneIds.has(label.id), `${label.id} has a detail zone`);

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sharp from "sharp";
+import { customsHallEntrance, customsHallEntranceDescription, customsInspectionEntrance, customsInspectionEntranceDescription } from "./data/airport-arrivals-portals.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const sceneRoot = resolve(root, "public/data/scenes");
@@ -205,35 +206,211 @@ const configs = [
     parentId: "baggage-claim", source: "scripts/assets/airport-customs-hall-v1.png",
     sourceSha256: "8477fb962d93eeca3189af30ed02fa7013be11b248c37a9de293a42d600e0703",
     asset: "/scenes/airport-customs-hall-premium-v1.jpg", assetSha256: "123816c93796df56223b3e50aa3c1cd696fa9ca7747f5c904e4c04132d4c4e40",
+    photoReview: "Reviewed against the 1600 × 900 arrivals hall. The foreground platform is a baggage scale. The trolleys are empty and the right-hand counter has no visible telephone or card terminal. Those terms remain in the index.",
+    overviewWords: ["luggage scale platform", "Customs overhead green signal", "Customs X-ray scanner", "Customs inspection counter", "Customs rubber floor mat", "Customs nested luggage trolley", "Customs overhead red signal", "Customs arrivals exit doors", "Customs nested tray rack", "indoor ornamental tree"],
     removed: ["traveller identity", "declaration content", "inspection result", "legal status", "item contents", "staff action", "screen text", "brand"],
     zones: [
-      { id: "arrival-channels", title: "Arrivals channels", translation: "入境通道", description: "Follow the green and red floor routes, overhead lane signals, glass partitions and channel entrance fittings.", x: 250, y: 50, width: 1_050, height: 760, targetScale: 2.6, labels: [
-        ["Customs lane floor divider", "海关通道地面分界线", 820, 450, 0], ["Customs green channel", "海关绿色通道", 760, 620, 0], ["Customs red channel", "海关红色通道", 1020, 650, 0], ["Customs green floor stripe", "海关绿色地面引导线", 750, 710, 1], ["Customs red floor stripe", "海关红色地面引导线", 1060, 720, 1], ["Customs channel floor tile", "海关通道地砖", 870, 680, 1], ["Customs channel tile joint", "海关通道地砖缝", 900, 750, 3], ["Customs overhead green signal", "海关顶部绿色信号灯", 765, 130, 0], ["Customs green signal lens", "海关绿灯灯罩", 765, 130, 2], ["Customs overhead red signal", "海关顶部红色信号灯", 1035, 130, 0], ["Customs red signal lens", "海关红灯灯罩", 1035, 130, 2], ["Customs lane header panel", "海关通道顶部面板", 900, 125, 1], ["Customs lane divider", "海关通道隔板", 850, 340, 0], ["Customs glass lane partition", "海关玻璃通道隔断", 825, 375, 1], ["Customs partition top rail", "海关隔断顶部横杆", 825, 300, 2], ["Customs partition metal post", "海关隔断金属立柱", 845, 400, 2], ["Customs channel gate", "海关通道闸门", 900, 440, 0], ["Customs gate control box", "海关闸门控制盒", 900, 430, 2], ["Customs retractable belt", "海关伸缩隔离带", 990, 415, 1], ["Customs queue post", "海关排队柱", 1000, 520, 0], ["Customs queue-post cap", "海关排队柱顶帽", 1000, 385, 2], ["Customs queue-post base", "海关排队柱底座", 1000, 585, 2], ["Customs lane floor marker", "海关通道地面标记", 795, 675, 2], ["Customs glass divider upright", "海关玻璃隔断立柱", 880, 390, 1], ["Customs floor tile corner", "海关地砖转角", 890, 800, 3],
+      { id: "arrival-channels", title: "Arrivals channels", translation: "入境通道", description: "Follow the painted floor routes to the matching green and red overhead signals.", x: 625, y: 70, width: 685, height: 855, targetScale: 2.6, labels: [
+        ["Customs lane floor divider", "海关通道地面分界线"],
+        ["Customs green channel", "海关绿色通道", 700, 583, 0, [14, 36]],
+        ["Customs red channel", "海关红色通道", 1051, 651, 0, [14, 25]],
+        ["Customs green floor stripe", "海关绿色地面引导线", 712, 730, 1, [22, 40]],
+        ["Customs red floor stripe", "海关红色地面引导线", 1163, 817, 1, [22, 30]],
+        ["Customs channel floor tile", "海关通道地砖", 819, 650, 1, [50, 36]],
+        ["Customs channel tile joint", "海关通道地砖缝"],
+        ["Customs overhead green signal", "海关顶部绿色信号灯", 733, 125, 0, [15, 15]],
+        ["Customs green signal lens", "海关绿灯灯罩"],
+        ["Customs overhead red signal", "海关顶部红色信号灯", 988, 126, 0, [15, 15]],
+        ["Customs red signal lens", "海关红灯灯罩"],
+        ["Customs lane header panel", "海关通道顶部面板", 1041, 122, 1, [45, 17]],
+        ["Customs lane divider", "海关通道隔板"],
+        ["Customs glass lane partition", "海关玻璃通道隔断"],
+        ["Customs partition top rail", "海关隔断顶部横杆"],
+        ["Customs partition metal post", "海关隔断金属立柱"],
+        ["Customs channel gate", "海关通道闸门", 885, 360, 0, [18, 50]],
+        ["Customs gate control box", "海关闸门控制盒"],
+        ["Customs retractable belt", "海关伸缩隔离带", 944, 359, 1, [13, 4]],
+        ["Customs queue post", "海关排队柱", 977, 458, 0, [6, 65]],
+        ["Customs queue-post cap", "海关排队柱顶帽", 978, 369, 2, [7, 10]],
+        ["Customs queue-post base", "海关排队柱底座", 979, 537, 2, [35, 7]],
+        ["Customs lane floor marker", "海关通道地面标记"],
+        ["Customs glass divider upright", "海关玻璃隔断立柱"],
+        ["Customs floor tile corner", "海关地砖转角"],
+        ["customs declaration", "海关申报"],
+        ["goods to declare", "有物品申报"],
+        ["nothing to declare", "无物品申报"],
+        ["duty-free allowance", "免税额度"],
+        ["personal effects", "个人物品"],
+        ["customs duty", "关税"],
+        ["declaration form", "申报单"],
+        ["declare goods", "申报物品"],
+        ["proof of purchase", "购买凭证"],
       ] },
-      { id: "screening-conveyor", title: "Baggage screening conveyor", translation: "行李检查传送带", description: "Inspect the X-ray tunnel, conveyor rollers, belt, trays, return track and screening-machine housing.", x: 0, y: 250, width: 650, height: 680, targetScale: 2.65, labels: [
-        ["Customs X-ray scanner", "海关X光检查机", 420, 440, 0], ["Customs scanner tunnel", "海关检查机通道口", 450, 400, 1], ["Customs tunnel curtain", "海关通道防护帘", 450, 405, 2], ["Customs scanner housing", "海关检查机外壳", 380, 450, 1], ["Customs conveyor belt", "海关传送带", 340, 515, 0], ["Customs conveyor roller", "海关传送滚筒", 490, 520, 2], ["Customs belt side rail", "海关传送带侧栏", 330, 485, 2], ["Customs tray conveyor", "海关托盘传送带", 520, 485, 0], ["Customs grey inspection tray", "海关灰色检查托盘", 530, 475, 1], ["Customs tray lip", "海关托盘边沿", 530, 465, 3], ["Customs tray return track", "海关托盘回送轨道", 500, 540, 1], ["Customs steel conveyor frame", "海关传送机钢架", 395, 560, 2], ["Customs conveyor leg", "海关传送机支腿", 430, 645, 3], ["Customs equipment foot", "海关设备支脚", 340, 690, 3], ["Customs scanner control housing", "海关检查机控制外壳", 290, 455, 1], ["Customs yellow scanner button", "海关检查机黄色按钮", 290, 445, 3], ["Customs scanner side vent", "海关检查机侧面散热口", 310, 460, 3], ["Customs nested tray rack", "海关叠放托盘架", 80, 440, 0], ["Customs tray-rack side rail", "海关托盘架侧栏", 130, 510, 1], ["Customs tray-rack foot", "海关托盘架支脚", 150, 700, 2], ["Customs inspection worktop", "海关检查工作台", 140, 600, 0], ["Customs worktop edge", "海关工作台边缘", 140, 560, 2], ["Customs worktable support", "海关工作台支架", 140, 675, 2], ["Customs rubber floor mat", "海关橡胶地垫", 240, 790, 0], ["Customs scanner cable", "海关检查机电缆", 390, 610, 3],
+      { id: "screening-conveyor", title: "Baggage screening conveyor", translation: "行李检查传送带", description: "Explore the scanner, its rollers, the worktable and the stacked trays.", x: 0, y: 235, width: 680, height: 600, targetScale: 2.65, labels: [
+        ["Customs X-ray scanner", "海关X光检查机", 392, 308, 0, [13, 60]],
+        ["Customs scanner tunnel", "海关检查机通道口", 432, 280, 1, [32, 20]],
+        ["Customs tunnel curtain", "海关通道防护帘", 521, 337, 2, [22, 35]],
+        ["Customs scanner housing", "海关检查机外壳", 498, 254, 1, [38, 8]],
+        ["Customs conveyor belt", "海关传送带", 467, 392, 0, [25, 8]],
+        ["Customs conveyor roller", "海关传送滚筒", 452, 425, 2, [36, 2]],
+        ["Customs belt side rail", "海关传送带侧栏", 545, 394, 2, [5, 14]],
+        ["Customs tray conveyor", "海关托盘传送带"],
+        ["Customs grey inspection tray", "海关灰色检查托盘", 64, 349, 1, [60, 4]],
+        ["Customs tray lip", "海关托盘边沿", 77, 380, 3, [40, 2]],
+        ["Customs tray return track", "海关托盘回送轨道"],
+        ["Customs steel conveyor frame", "海关传送机钢架", 514, 470, 2, [7, 13]],
+        ["Customs conveyor leg", "海关传送机支腿", 522, 518, 3, [8, 27]],
+        ["Customs equipment foot", "海关设备支脚", 521, 548, 3, [13, 3]],
+        ["Customs scanner control housing", "海关检查机控制外壳"],
+        ["Customs yellow scanner button", "海关检查机黄色按钮", 571, 316, 3, [8, 8]],
+        ["Customs scanner side vent", "海关检查机侧面散热口"],
+        ["Customs nested tray rack", "海关叠放托盘架", 48, 648, 0, [36, 5]],
+        ["Customs tray-rack side rail", "海关托盘架侧栏", 119, 569, 1, [6, 60]],
+        ["Customs tray-rack foot", "海关托盘架支脚", 123, 742, 2, [18, 5]],
+        ["Customs inspection worktop", "海关检查工作台", 286, 451, 0, [70, 12]],
+        ["Customs worktop edge", "海关工作台边缘", 340, 472, 2, [30, 4]],
+        ["Customs worktable support", "海关工作台支架", 243, 530, 2, [7, 50]],
+        ["Customs rubber floor mat", "海关橡胶地垫", 369, 705, 0, [75, 25]],
+        ["Customs scanner cable", "海关检查机电缆"],
+        ["inspection table shelf", "检查台下层搁板", 336, 623, 1, [40, 18]],
+        ["tray trolley caster", "托盘车脚轮", 35, 740, 3, [12, 17]],
+        ["scanner cabinet caster", "检查机柜脚轮", 633, 472, 4, [8, 8]],
       ] },
-      { id: "inspection-desks", title: "Inspection desks", translation: "检查柜台", description: "Explore the inspection counter, desk panels, trays, document surfaces, monitor stands and visitor-facing barrier.", x: 1030, y: 250, width: 640, height: 530, targetScale: 2.6, labels: [
-        ["Customs inspection counter", "海关检查柜台", 1330, 455, 0], ["Customs counter worktop", "海关柜台台面", 1330, 410, 1], ["Customs counter front panel", "海关柜台前板", 1330, 520, 1], ["Customs counter side return", "海关柜台侧翼", 1480, 475, 2], ["Customs inspection workstation", "海关检查工作站", 1260, 355, 0], ["Customs desk monitor", "海关柜台显示器", 1250, 330, 0], ["Customs monitor frame", "海关显示器边框", 1250, 325, 2], ["Customs monitor stand", "海关显示器支架", 1250, 355, 2], ["Customs keyboard", "海关键盘", 1270, 375, 1], ["Customs desk telephone", "海关柜台电话", 1370, 365, 0], ["Customs telephone handset", "海关电话听筒", 1370, 350, 2], ["Customs card terminal", "海关刷卡终端", 1450, 370, 1], ["Customs terminal screen", "海关终端屏幕", 1450, 360, 2], ["Customs document tray", "海关文件托盘", 1190, 380, 1], ["Customs tray divider", "海关托盘隔片", 1190, 375, 3], ["Customs empty inspection tray", "海关空检查盘", 1110, 470, 0], ["Customs tray stack", "海关托盘叠", 1120, 445, 1], ["Customs desk privacy screen", "海关柜台防护屏", 1420, 340, 0], ["Customs clear counter shield", "海关柜台透明隔板", 1390, 330, 1], ["Customs shield support foot", "海关隔板支脚", 1380, 365, 3], ["Customs counter pedestal", "海关柜台支座", 1340, 560, 2], ["Customs desk cable grommet", "海关桌面走线孔", 1300, 410, 3], ["Customs counter corner guard", "海关柜台护角", 1480, 450, 3], ["Customs visitor-side rail", "海关访客侧扶栏", 1100, 535, 2], ["Customs counter base trim", "海关柜台底部饰条", 1320, 550, 3],
+      { id: "inspection-desks", title: "Inspection desks", translation: "检查柜台", description: "Explore the steel counter, computer monitor, chair and glass screen.", x: 1080, y: 150, width: 410, height: 420, targetScale: 2.6, labels: [
+        ["Customs inspection counter", "海关检查柜台", 1234, 441, 0, [40, 48]],
+        ["Customs counter worktop", "海关柜台台面", 1101, 324, 1, [14, 3]],
+        ["Customs counter front panel", "海关柜台前板", 1350, 465, 1, [24, 45]],
+        ["Customs counter side return", "海关柜台侧翼", 1106, 435, 2, [19, 33]],
+        ["Customs inspection workstation", "海关检查工作站"],
+        ["Customs desk monitor", "海关柜台显示器", 1151, 288, 0, [24, 16]],
+        ["Customs monitor frame", "海关显示器边框", 1181, 287, 2, [3, 12]],
+        ["Customs monitor stand", "海关显示器支架", 1153, 321, 2, [6, 6]],
+        ["Customs keyboard", "海关键盘"],
+        ["Customs desk telephone", "海关柜台电话"],
+        ["Customs telephone handset", "海关电话听筒"],
+        ["Customs card terminal", "海关刷卡终端"],
+        ["Customs terminal screen", "海关终端屏幕"],
+        ["Customs document tray", "海关文件托盘"],
+        ["Customs tray divider", "海关托盘隔片"],
+        ["Customs empty inspection tray", "海关空检查盘"],
+        ["Customs tray stack", "海关托盘叠"],
+        ["Customs desk privacy screen", "海关柜台防护屏", 1354, 224, 0, [41, 36]],
+        ["Customs clear counter shield", "海关柜台透明隔板"],
+        ["Customs shield support foot", "海关隔板支脚"],
+        ["Customs counter pedestal", "海关柜台支座"],
+        ["Customs desk cable grommet", "海关桌面走线孔"],
+        ["Customs counter corner guard", "海关柜台护角"],
+        ["Customs visitor-side rail", "海关访客侧扶栏"],
+        ["Customs counter base trim", "海关柜台底部饰条", 1301, 521, 3, [20, 5]],
+        ["customs officer’s chair", "海关工作人员座椅", 1230, 317, 0, [28, 12]],
+        ["counter screen frame", "柜台隔板边框", 1394, 242, 2, [3, 25]],
       ] },
-      { id: "trolleys-and-luggage", title: "Trolleys and luggage", translation: "行李车与行李", description: "Identify the nested luggage trolleys, handles, baskets, wheels, suitcases and trolley bay fittings.", x: 1360, y: 230, width: 312, height: 650, targetScale: 2.6, labels: [
-        ["Customs nested luggage trolley", "海关叠放行李车", 1570, 490, 0], ["Customs trolley basket", "海关行李车篮筐", 1580, 450, 1], ["Customs trolley handle", "海关行李车把手", 1580, 400, 1], ["Customs trolley grip", "海关行李车握把", 1580, 395, 2], ["Customs trolley frame", "海关行李车车架", 1570, 530, 1], ["Customs trolley front wheel", "海关行李车前轮", 1530, 575, 2], ["Customs trolley rear wheel", "海关行李车后轮", 1605, 580, 2], ["Customs trolley caster fork", "海关行李车脚轮叉架", 1530, 570, 3], ["Customs trolley base platform", "海关行李车底板", 1570, 550, 2], ["Customs trolley bumper", "海关行李车防撞条", 1560, 520, 3], ["Customs black suitcase", "海关黑色行李箱", 1450, 470, 0], ["Customs suitcase shell", "海关行李箱外壳", 1450, 465, 1], ["Customs suitcase corner guard", "海关行李箱护角", 1435, 450, 3], ["Customs suitcase wheel", "海关行李箱脚轮", 1460, 510, 2], ["Customs suitcase pull handle", "海关行李箱拉杆把手", 1450, 430, 2], ["Customs canvas duffel bag", "海关帆布旅行袋", 1510, 500, 0], ["Customs duffel shoulder strap", "海关旅行袋肩带", 1510, 475, 2], ["Customs duffel zipper", "海关旅行袋拉链", 1510, 485, 3], ["Customs trolley bay rail", "海关行李车停放栏", 1640, 480, 1], ["Customs trolley bay wheel stop", "海关行李车轮挡", 1620, 590, 3], ["Customs trolley basket rim", "海关行李车篮筐边", 1570, 420, 2], ["Customs basket wire grid", "海关车篮金属网格", 1575, 440, 3], ["Customs trolley handlebar joint", "海关行李车把手接头", 1560, 395, 3], ["Customs trolley side brace", "海关行李车侧撑杆", 1600, 515, 3], ["Customs suitcase zipper pull", "海关行李箱拉链头", 1450, 475, 4],
+      { id: "trolleys-and-luggage", title: "Trolleys and baggage scale", translation: "行李车与行李秤", description: "Inspect the nested trolleys and the low weighing platform beside them.", x: 1360, y: 330, width: 312, height: 465, targetScale: 2.6, labels: [
+        ["Customs nested luggage trolley", "海关叠放行李车", 1492, 469, 0, [20, 26]],
+        ["Customs trolley basket", "海关行李车篮筐", 1551, 429, 1, [14, 15]],
+        ["Customs trolley handle", "海关行李车把手", 1430, 367, 1, [18, 4]],
+        ["Customs trolley grip", "海关行李车握把", 1464, 377, 2, [9, 5]],
+        ["Customs trolley frame", "海关行李车车架", 1527, 493, 1, [4, 32]],
+        ["Customs trolley front wheel", "海关行李车前轮"],
+        ["Customs trolley rear wheel", "海关行李车后轮"],
+        ["Customs trolley caster fork", "海关行李车脚轮叉架", 1505, 579, 3, [7, 11]],
+        ["Customs trolley base platform", "海关行李车底板"],
+        ["Customs trolley bumper", "海关行李车防撞条"],
+        ["Customs black suitcase", "海关黑色行李箱"],
+        ["Customs suitcase shell", "海关行李箱外壳"],
+        ["Customs suitcase corner guard", "海关行李箱护角"],
+        ["Customs suitcase wheel", "海关行李箱脚轮"],
+        ["Customs suitcase pull handle", "海关行李箱拉杆把手"],
+        ["Customs canvas duffel bag", "海关帆布旅行袋"],
+        ["Customs duffel shoulder strap", "海关旅行袋肩带"],
+        ["Customs duffel zipper", "海关旅行袋拉链"],
+        ["Customs trolley bay rail", "海关行李车停放栏"],
+        ["Customs trolley bay wheel stop", "海关行李车轮挡"],
+        ["Customs trolley basket rim", "海关行李车篮筐边", 1467, 397, 2, [15, 2]],
+        ["Customs basket wire grid", "海关车篮金属网格", 1481, 427, 3, [9, 12]],
+        ["Customs trolley handlebar joint", "海关行李车把手接头", 1527, 388, 3, [6, 8]],
+        ["Customs trolley side brace", "海关行李车侧撑杆", 1505, 555, 3, [14, 4]],
+        ["Customs suitcase zipper pull", "海关行李箱拉链头"],
+        ["luggage scale platform", "行李秤台面", 1450, 658, 0, [72, 20]],
+        ["luggage scale display", "行李秤显示屏", 1390, 405, 1, [21, 8]],
+        ["scale display post", "秤表立柱", 1390, 522, 2, [7, 60]],
+        ["platform scale foot", "台秤支脚", 1551, 717, 4, [10, 4]],
+        ["luggage trolley wheel", "行李车车轮", 1547, 609, 1, [9, 12]],
       ] },
-      { id: "arrival-exit", title: "Arrivals exit and glazing", translation: "入境出口与玻璃门", description: "Inspect the arrival exit doors, glass panels, door rails, security cameras, clock, windows and seating.", x: 850, y: 0, width: 822, height: 460, targetScale: 2.55, labels: [
-        ["Customs arrivals exit doors", "海关入境出口门", 1270, 250, 0], ["Customs exit left door", "海关出口左门", 1220, 260, 1], ["Customs exit right door", "海关出口右门", 1320, 260, 1], ["Customs door pull handle", "海关出口门拉手", 1280, 280, 2], ["Customs exit door frame", "海关出口门框", 1200, 230, 2], ["Customs exit glass panel", "海关出口玻璃板", 1270, 220, 1], ["Customs door horizontal rail", "海关出口门横档", 1270, 180, 2], ["Customs door vertical stile", "海关出口门竖挺", 1300, 250, 2], ["Customs automatic door sensor", "海关自动门感应器", 1280, 150, 3], ["Customs overhead door track", "海关自动门导轨", 1260, 130, 2], ["Customs door threshold", "海关出口门槛", 1280, 320, 2], ["Customs lobby wall clock", "海关大厅挂钟", 1540, 165, 0], ["Customs clock face", "海关时钟表盘", 1540, 165, 2], ["Customs clock rim", "海关时钟外圈", 1540, 165, 3], ["Customs security camera", "海关监控摄像头", 1560, 35, 0], ["Customs camera dome", "海关摄像头半球罩", 1560, 35, 2], ["Customs high clerestory window", "海关高侧窗", 1420, 80, 1], ["Customs window mullion", "海关窗户竖框", 1400, 95, 2], ["Customs upper glazing bar", "海关上窗横档", 1440, 90, 2], ["Customs exit-side wall panel", "海关出口侧墙板", 1490, 250, 1], ["Customs waiting bench", "海关等候长椅", 1450, 380, 0], ["Customs bench seat", "海关长椅坐面", 1450, 390, 1], ["Customs bench leg", "海关长椅椅腿", 1490, 420, 3], ["Customs exit floor tile", "海关出口地砖", 1300, 360, 1], ["Customs fixed sidelight pane", "海关出口侧窗玻璃", 1390, 210, 3],
+      { id: "arrival-exit", title: "Arrivals exit and glazing", translation: "入境出口与玻璃门", description: "Look through the glass exit doors and find the planter, seats and ceiling camera.", x: 850, y: 0, width: 822, height: 460, targetScale: 2.55, labels: [
+        ["Customs arrivals exit doors", "海关入境出口门", 948, 212, 0, [14, 39]],
+        ["Customs exit left door", "海关出口左门", 925, 241, 1, [13, 26]],
+        ["Customs exit right door", "海关出口右门", 1008, 246, 1, [14, 26]],
+        ["Customs door pull handle", "海关出口门拉手"],
+        ["Customs exit door frame", "海关出口门框", 1054, 211, 2, [4, 39]],
+        ["Customs exit glass panel", "海关出口玻璃板", 1005, 211, 1, [21, 27]],
+        ["Customs door horizontal rail", "海关出口门横档", 1009, 347, 2, [32, 3]],
+        ["Customs door vertical stile", "海关出口门竖挺", 978, 233, 2, [4, 38]],
+        ["Customs automatic door sensor", "海关自动门感应器", 973, 169, 3, [11, 3]],
+        ["Customs overhead door track", "海关自动门导轨"],
+        ["Customs door threshold", "海关出口门槛", 1001, 408, 2, [28, 3]],
+        ["Customs lobby wall clock", "海关大厅挂钟"],
+        ["Customs clock face", "海关时钟表盘"],
+        ["Customs clock rim", "海关时钟外圈"],
+        ["Customs security camera", "海关监控摄像头", 1407, 10, 0, [25, 9]],
+        ["Customs camera dome", "海关摄像头半球罩", 1408, 22, 2, [11, 7, "Dark lens cover beneath the right-hand ceiling camera."]],
+        ["Customs high clerestory window", "海关高侧窗", 1247, 151, 1, [28, 10]],
+        ["Customs window mullion", "海关窗户竖框", 1247, 219, 2, [4, 35]],
+        ["Customs upper glazing bar", "海关上窗横档", 1234, 161, 2, [25, 2]],
+        ["Customs exit-side wall panel", "海关出口侧墙板", 1504, 154, 1, [50, 31]],
+        ["Customs waiting bench", "海关等候长椅", 1531, 314, 0, [18, 18]],
+        ["Customs bench seat", "海关长椅坐面", 1550, 338, 1, [14, 4]],
+        ["Customs bench leg", "海关长椅椅腿", 1500, 355, 3, [4, 7]],
+        ["Customs exit floor tile", "海关出口地砖", 996, 425, 1, [20, 10]],
+        ["Customs fixed sidelight pane", "海关出口侧窗玻璃"],
+        ["customs hall planter", "海关大厅花盆", 1442, 328, 1, [28, 40]],
+        ["indoor ornamental tree", "室内观赏树", 1457, 254, 0, [45, 40]],
+        ["exit door header", "出口门上框", 1003, 167, 3, [28, 4]],
+        ["way out", "出口"],
+        ["arrivals area", "抵达区"],
       ] },
       { id: "queue-and-room", title: "Queue and hall fittings", translation: "排队区与大厅设施", description: "Explore the queue posts, ceiling fixtures, glass partitions, side desk, wall panels and open circulation space.", x: 0, y: 0, width: 1_672, height: 941, targetScale: 2.5, labels: [
-        ["Arrivals queue barrier", "海关排队隔离栏", 650, 470, 0], ["Customs barrier post", "海关隔离柱", 650, 420, 1], ["Customs barrier belt", "海关隔离带", 720, 430, 1], ["Customs barrier post base", "海关隔离柱底座", 650, 510, 2], ["Customs second queue post", "海关第二根排队柱", 700, 495, 0], ["Customs queue-post belt clip", "海关隔离带卡扣", 680, 430, 3], ["Customs side inspection desk", "海关侧边检查桌", 150, 580, 0], ["Customs side desk support", "海关侧桌支架", 150, 670, 2], ["Customs metal chair", "海关金属椅", 95, 480, 0], ["Customs chair seat", "海关金属椅座面", 95, 500, 1], ["Customs chair backrest", "海关金属椅靠背", 95, 455, 1], ["Customs ceiling light panel", "海关天花灯板", 730, 45, 1], ["Customs recessed downlight", "海关嵌入式筒灯", 850, 40, 2], ["Customs ceiling air diffuser", "海关天花送风口", 700, 30, 2], ["Customs ceiling access panel", "海关天花检修板", 1200, 45, 3], ["Customs structural column", "海关结构立柱", 650, 270, 0], ["Customs column base", "海关立柱底座", 650, 500, 2], ["Customs glass partition wall", "海关玻璃隔断墙", 300, 200, 0], ["Customs partition glazing", "海关隔断玻璃", 300, 240, 1], ["Customs glass partition stile", "海关隔断竖框", 320, 240, 2], ["Customs wall skirting", "海关墙脚线", 150, 380, 2], ["Customs stainless wall trim", "海关不锈钢墙边条", 430, 260, 3], ["Customs hall floor joint", "海关大厅地面接缝", 600, 820, 3], ["Customs open circulation floor", "海关大厅通行地面", 800, 850, 0], ["Customs queue-lane carpet mat", "海关排队区地垫", 550, 700, 1],
+        ["Arrivals queue barrier", "海关排队隔离栏", 1264, 368, 0, [24, 5]],
+        ["Customs barrier post", "海关隔离柱", 1327, 480, 1, [6, 48]],
+        ["Customs barrier belt", "海关隔离带", 1214, 357, 1, [15, 4]],
+        ["Customs barrier post base", "海关隔离柱底座", 1322, 623, 2, [30, 5]],
+        ["Customs second queue post", "海关第二根排队柱", 1196, 447, 0, [5, 38]],
+        ["Customs queue-post belt clip", "海关隔离带卡扣", 1196, 353, 3, [7, 7]],
+        ["Customs side inspection desk", "海关侧边检查桌"],
+        ["Customs side desk support", "海关侧桌支架", 433, 586, 2, [6, 35]],
+        ["Customs metal chair", "海关金属椅"],
+        ["Customs chair seat", "海关金属椅座面"],
+        ["Customs chair backrest", "海关金属椅靠背"],
+        ["Customs ceiling light panel", "海关天花灯板"],
+        ["Customs recessed downlight", "海关嵌入式筒灯"],
+        ["Customs ceiling air diffuser", "海关天花送风口"],
+        ["Customs ceiling access panel", "海关天花检修板"],
+        ["Customs structural column", "海关结构立柱", 95, 81, 0, [54, 80]],
+        ["Customs column base", "海关立柱底座"],
+        ["Customs glass partition wall", "海关玻璃隔断墙", 195, 237, 0, [50, 56]],
+        ["Customs partition glazing", "海关隔断玻璃", 232, 298, 1, [27, 34]],
+        ["Customs glass partition stile", "海关隔断竖框", 282, 211, 2, [4, 45]],
+        ["Customs wall skirting", "海关墙脚线"],
+        ["Customs stainless wall trim", "海关不锈钢墙边条"],
+        ["Customs hall floor joint", "海关大厅地面接缝"],
+        ["Customs open circulation floor", "海关大厅通行地面", 829, 821, 0, [70, 55]],
+        ["Customs queue-lane carpet mat", "海关排队区地垫"],
+        ["queue post base plate", "排队柱底板", 754, 568, 3, [32, 6]],
+        ["linear ceiling light", "条形顶灯", 824, 67, 1, [65, 2]],
+        ["ceiling ventilation grille", "天花板通风格栅", 192, 32, 4, [14, 3]],
+        ["customs clearance", "清关"],
+        ["arriving passenger", "入境旅客"],
       ] },
     ],
   },
 ];
 
 const integrations = [
+  { parentId: "airport-customs-hall", childId: customsInspectionEntrance.childSceneId, title: "Customs baggage examination", description: customsInspectionEntranceDescription, portal: customsInspectionEntrance },
   { parentId: "emergency-department", childId: "hospital-inpatient-bedspace", title: "Hospital inpatient bedspace", description: "A clear patch over the visible examination couch in the right-hand emergency-department bay", portal: { id: "enter-hospital-inpatient-bedspace", label: "Explore the inpatient bedspace", translation: "探索住院床位区", childSceneId: "hospital-inpatient-bedspace", sourceVisualRegion: "portal-hospital-inpatient-bedspace", x: 1_220, y: 660, width: 70, height: 70, enterScale: 3.35 } },
   { parentId: "office-building", childId: "office-reception-lobby", title: "Office reception lobby", description: "The fluted wood face of the curved reception counter in the left foreground.", portal: { id: "enter-office-reception-lobby", label: "Explore the reception lobby", translation: "探索接待大厅", childSceneId: "office-reception-lobby", sourceVisualRegion: "portal-office-reception-lobby", portraitMarker: { x: 254, y: 731 }, x: 170, y: 663, width: 180, height: 70, enterScale: 3.3 } },
   { parentId: "office-reception-lobby", childId: "office-elevator-car", title: "Office elevator car", description: "Passenger-lift doors and adjacent call panel in the office reception lobby", portal: { id: "enter-office-elevator-car", label: "Enter the office elevator", translation: "进入写字楼电梯", childSceneId: "office-elevator-car", sourceVisualRegion: "portal-office-elevator-car", x: 1_044, y: 183, width: 152, height: 180, enterScale: 3.3 } },
-  { parentId: "baggage-claim", childId: "airport-customs-hall", title: "Airport customs hall", description: "The glazed arrivals exit doors at the upper-right end of the baggage-claim hall", portal: { id: "enter-airport-customs-hall", label: "Explore the customs hall", translation: "探索海关大厅", childSceneId: "airport-customs-hall", sourceVisualRegion: "portal-airport-customs-hall", x: 1_210, y: 75, width: 340, height: 320, enterScale: 3.3 } },
+  { parentId: "baggage-claim", childId: customsHallEntrance.childSceneId, title: "Airport customs hall", description: customsHallEntranceDescription, portal: customsHallEntrance },
 ];
 
 function hash(bytes) { return createHash("sha256").update(bytes).digest("hex"); }
@@ -261,7 +438,7 @@ function buildScene(config) {
       labels.push({ id, word, translation, ...center, priority, minLevel, sourceVisualRegion: regionId, semanticRealmId: config.semanticRealmId });
       if (photoBox) {
         const [width, height, description] = photoBox;
-        visualRegions.push({ id: regionId, description, kind: "object", x: x - width / 2, y: y - height / 2, width, height });
+        visualRegions.push({ id: regionId, description: description ?? `${word} in ${zone.title}`, kind: "object", x: x - width / 2, y: y - height / 2, width, height });
       } else {
         const sourceX = Math.max(0, Math.min(SOURCE_WIDTH - 44, x - 22));
         const sourceY = Math.max(0, Math.min(SOURCE_HEIGHT - 44, y - 22));
@@ -341,18 +518,22 @@ function addPortalsToBuiltScenes(built) {
 }
 
 export async function buildPracticalDeepScenes() {
-  if (process.argv.includes("--bedspace-data-only")) {
-    const config = configs.find(({ id }) => id === "hospital-inpatient-bedspace");
+  if (process.argv.includes("--bedspace-data-only") || process.argv.includes("--customs-hall-data-only")) {
+    const id = process.argv.includes("--customs-hall-data-only") ? "airport-customs-hall" : "hospital-inpatient-bedspace";
+    const config = configs.find(scene => scene.id === id);
     const image = await readFile(resolve(root, `public${config.asset}`));
-    if (hash(image) !== config.assetSha256) throw new Error("Bedspace photograph changed; review the label positions again");
+    if (hash(image) !== config.assetSha256) throw new Error(`${id} photograph changed; review the label positions again`);
     const scene = buildScene(config);
+    addPortalsToBuiltScenes([scene]);
     await writeIfChanged(resolve(sceneRoot, `${config.id}.json`), scene);
     return;
   }
   const built = configs.map(buildScene);
-  if (doIntegrate) addPortalsToBuiltScenes(built);
+  // Each generated scene owns its outgoing portals. The integration switch
+  // controls writes to parent files and the manifest outside this set.
+  addPortalsToBuiltScenes(built);
   for (const config of configs) {
-    if (config.zones.length !== 6 || config.zones.some(({ labels }) => labels.length !== 25)) throw new Error(`${config.id} must contain six vocabulary groups of 25 words`);
+    if (config.zones.length !== 6 || config.zones.some(({ labels }) => config.id === "airport-customs-hall" ? labels.length < 25 : labels.length !== 25)) throw new Error(`${config.id} has incomplete vocabulary groups`);
   }
   await assertUniqueWords(built);
   const rendered = await Promise.all(configs.map(renderAsset));
