@@ -1,5 +1,5 @@
 diff --git a/scripts/validate-scenes.ts b/scripts/validate-scenes.ts
-index 0989c6e..a7781d1 100644
+index 0989c6e..daa4b8c 100644
 --- a/scripts/validate-scenes.ts
 +++ b/scripts/validate-scenes.ts
 @@ -650,6 +650,16 @@ const FORBIDDEN_CONTEXTUAL_LEXEME_LINKS: Readonly<Record<string, readonly string
@@ -31,7 +31,7 @@ index 0989c6e..a7781d1 100644
 +      if (label.word !== printedCode) {
 +        throw new Error(`Label ${scene.id}/${label.id} must match the printed code ${printedCode}`);
 +      }
-+    } else if (!/^[a-z][a-z -]*$/i.test(label.word)) {
++    } else if (!/^[a-z]+(?:[ '’-][a-z]+)*$/i.test(label.word)) {
        throw new Error(`Label ${scene.id}/${label.id} is not a natural English display term`);
      }
      const region = regionById.get(label.sourceVisualRegion);

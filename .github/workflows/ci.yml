@@ -20,15 +20,17 @@ jobs:
         with:
           sha: ${{ env.PRODUCT }}
       - name: Apply the exact validator revision to the previously built product
+        id: validator
         working-directory: product
         run: |
           git apply ../.github/departure-board-codes.patch
           test "$(git diff --name-only)" = scripts/validate-scenes.ts
-          echo '1a778d05ef7baf9c278a9fcd5f2403c23d1dd6be8d2cdffa3e9c4ae874bb8940  scripts/validate-scenes.ts' | sha256sum -c -
+          echo '0502abe0dfdc173cd420de6a61f029431ecb38a2e062664186efa0c0182569a1  scripts/validate-scenes.ts' | sha256sum -c -
       - name: Verify the complete scene structure
         working-directory: product
         run: python ../.github/frozen-display.py structure
       - name: Run the strict release data gate
+        if: ${{ !cancelled() && steps.validator.outcome == 'success' }}
         working-directory: product
         run: python ../.github/frozen-display.py strict
       - name: Retain the gate reports and encrypt the command output
