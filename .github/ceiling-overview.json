@@ -1,0 +1,7 @@
+{
+  "file": "label-zoom-retention.spec.ts",
+  "title": "the apartment ceiling can be read directly from the top of the fitted photograph",
+  "scene": "apartment",
+  "wordId": "ceiling",
+  "mobileSkip": "This regression uses the desktop overview of the entire apartment."
+}

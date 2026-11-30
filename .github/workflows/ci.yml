@@ -1,4 +1,4 @@
-name: Verify the apartment soap bottle at minimum zoom and full frozen-product acceptance
+name: Verify the fitted apartment ceiling and full frozen-product acceptance
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: e271ccaf34d41b38b016aeb8675d7750772ddfb0
+  BASELINE: 2071cc1ef85a0791a1ad2842d0e9b89d1152b72c
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   build:
@@ -77,25 +77,25 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: "46392609847"
-          artifact-ids: "15365022175"
+          run-id: "46401945866"
+          artifact-ids: "15369951741"
           path: product
           merge-multiple: true
       - &browser
         name: Install the locked Chromium
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Require the exact missing soap bottle on the archived product
+      - name: Require the exact missing ceiling word on the archived product
         working-directory: product
         run: |
-          python ../.github/check-product-inventory.py "$BASELINE" c75c2f461a5b6cab01ced26a6814563e45360e2f46aee35a220fb5983dd7f8c0
-          contract=../.github/soap-overview.json
+          python ../.github/check-product-inventory.py "$BASELINE" 297dddd334f3164c8880195243472737ab28816c465b96b4c390c6b8e419c085
+          contract=../.github/ceiling-overview.json
           title=$(jq -er .title "$contract")
           file=$(jq -er .file "$contract")
           code=0
           ./node_modules/.bin/playwright test "tests/e2e/$file" --grep="$title$" \
             --project=chromium --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
-          jq -e --slurpfile spec "$contract" '.status=="failed" and .globalErrors==0 and (.cases|length)==1 and .planned==[.cases[0].id] and (.cases[0] | .target and .file==$spec[0].file and .title==$spec[0].title and .scene==$spec[0].scene and .wordId==$spec[0].wordId and .device=="chromium" and .status=="failed" and .retry==0 and .soapMissingAtClick and .otherErrorCount==0)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e --slurpfile spec "$contract" '.status=="failed" and .globalErrors==0 and (.cases|length)==1 and .planned==[.cases[0].id] and (.cases[0] | .target and .file==$spec[0].file and .title==$spec[0].title and .scene==$spec[0].scene and .wordId==$spec[0].wordId and .device=="chromium" and .status=="failed" and .retry==0 and .missingAtClick and .otherErrorCount==0)' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 1
       - *seal
       - *upload
@@ -166,7 +166,9 @@ jobs:
             --project="$DEVICE" --shard="$SHARD/4" --workers=1 --retries=0 \
             --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/after.log" 2>&1 || code=$?
           jq -e '.status=="passed" and .globalErrors==0 and (.cases|length)>0 and (.planned|sort)==([.cases[].id]|sort) and all(.cases[]; .retry==0 and (.status=="passed" or .status=="skipped"))' "$RUNNER_TEMP/evidence/browser.json"
-          jq -e --arg device "$DEVICE" --slurpfile spec ../.github/soap-overview.json 'all(.cases[] | select(.file==$spec[0].file and .title==$spec[0].title); .target and .scene==$spec[0].scene and .wordId==$spec[0].wordId and .otherErrorCount==0 and .device==$device and (if $device=="chromium" then .status=="passed" else .status=="skipped" and .soapWheelOnlySkip end))' "$RUNNER_TEMP/evidence/browser.json"
+          for contract in ../.github/ceiling-overview.json ../.github/soap-overview.json; do
+            jq -e --arg device "$DEVICE" --slurpfile spec "$contract" 'all(.cases[] | select(.file==$spec[0].file and .title==$spec[0].title); .target and .scene==$spec[0].scene and .wordId==$spec[0].wordId and .otherErrorCount==0 and .device==$device and (if $device=="chromium" then .status=="passed" else .status=="skipped" and .plannedMobileSkip end))' "$RUNNER_TEMP/evidence/browser.json"
+          done
           test "$code" = 0
       - *seal
       - *upload

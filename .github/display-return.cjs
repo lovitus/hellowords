@@ -3,7 +3,7 @@ const path = require("node:path");
 const {stripVTControlCharacters} = require("node:util");
 
 const targets = new Map(require("./return-window.json").map(entry => [entry.title, entry]));
-const soap = require("./soap-overview.json");
+const paintedWords = [require("./soap-overview.json"), require("./ceiling-overview.json")];
 const work = process.env.RUNNER_TEMP;
 
 function classifyReturnError(error, wordId) {
@@ -33,13 +33,13 @@ module.exports = class DisplayReturnReporter {
     const directory = path.join(work, "readings", `${this.cases.length + 1}-${device}`);
     fs.mkdirSync(directory, {recursive: true});
     const file = path.basename(test.location.file);
-    const isSoap = file === soap.file && test.title === soap.title;
-    const contract = isSoap ? soap : file === "label-zoom-retention.spec.ts" ? targets.get(test.title) : undefined;
+    const painted = paintedWords.find(spec => file === spec.file && test.title === spec.title);
+    const contract = painted ?? (file === "label-zoom-retention.spec.ts" ? targets.get(test.title) : undefined);
     const target = Boolean(contract);
-    const failures = contract && !isSoap ? result.errors.map(error => classifyReturnError(error, contract.wordId)).filter(Boolean) : [];
+    const failures = contract && !painted ? result.errors.map(error => classifyReturnError(error, contract.wordId)).filter(Boolean) : [];
     const firstError = stripVTControlCharacters(result.errors[0]?.message ?? "").split(/\r?\n/, 1)[0];
-    const exactMissingSoap = isSoap && result.status === "failed" && result.errors.length === 1
-      && firstError.replace(/^Error: /, "") === `word ${soap.wordId} must be painted on the label canvas`;
+    const missingAtClick = Boolean(painted) && result.status === "failed" && result.errors.length === 1
+      && firstError.replace(/^Error: /, "") === `word ${painted.wordId} must be painted on the label canvas`;
     this.cases.push({
       id: test.id,
       file,
@@ -50,12 +50,12 @@ module.exports = class DisplayReturnReporter {
       target,
       scene: contract?.scene,
       wordId: contract?.wordId,
-      soapMissingAtClick: exactMissingSoap,
-      soapWheelOnlySkip: isSoap && result.status === "skipped" && result.annotations.some(
-        ({ type, description }) => type === "skip" && description === soap.mobileSkip),
+      missingAtClick,
+      plannedMobileSkip: Boolean(painted) && result.status === "skipped" && result.annotations.some(
+        ({ type, description }) => type === "skip" && description === painted.mobileSkip),
       returnWindowFailed: result.status === "failed" && failures.length > 0,
       returnWindowFailures: failures,
-      otherErrorCount: result.errors.length - failures.length - Number(exactMissingSoap),
+      otherErrorCount: result.errors.length - failures.length - Number(missingAtClick),
     });
     if (result.errors.length) fs.writeFileSync(path.join(directory, "errors.json"), JSON.stringify(result.errors));
     if (!target && !result.errors.length) return;
