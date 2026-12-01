@@ -181,7 +181,7 @@ test("hospital exposes the radiology suite through the CT/MRI atrium crop", asyn
       y: 417,
       width: 78,
       height: 83,
-      portraitMarker: { x: 954, y: 429 },
+      portraitMarker: { x: 950, y: 448 },
       enterScale: 3.4,
     },
   );

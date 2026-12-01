@@ -41,11 +41,10 @@ The graph contains 43 reachable scenes and 42 parent-to-child portals. Four disj
 
 ## Vocabulary and LOD
 
-Spatial scenes now contain 7,226 human-verified anchors representing 6,157
-distinct English display terms. This expansion adds grounded anchors through
-richer, independently reviewed artwork rather than by restoring floating topic
-words. Global vocabulary remains available in the lexical world; a word only
-appears over a scene when the scene itself supplies visual evidence.
+The correctness report in `artifacts/correctness/scene-integrity.json` gives
+separate counts for human-verified anchors, model-reviewed anchors, and unique
+English display terms. The lexical world also makes unpictured vocabulary
+searchable. A spatial anchor needs visible evidence in its scene.
 
 Every scene JSON contains:
 
@@ -204,9 +203,21 @@ while replacing realm, topic, subcluster and word labels on the same plane.
 
 ## Authoring invariants
 
+The version-controlled `scripts/data/model-anchor-reviews.json` has `schemaVersion: 1`
+and a `reviews` array. Each accepted scene has one receipt with `sceneId`,
+`model`, `sceneSha256`, `assetSha256`, `labelCount`, `portalCount` and
+`evidenceSha256`. The first two SHA-256 digests cover the exact bytes of the
+scene JSON and the base image. The last digest identifies the retained visual
+review. It is recorded only after the model checks every anchor, English and
+Chinese caption, and child entrance against the image and resolves its findings.
+Changes to the source or image require renewed review. The public preflight and
+strict validator recompute the first two digests and coverage from the current
+files. The evidence digest lets a reviewer verify the retained record separately.
+The version 2 integrity report lists outstanding scene IDs in `pendingAnchorReview`.
+
 `scripts/validate-scenes.ts` rejects content when:
 
-- a scene lacks a human-verified `anchorAudit`, or its audit counts do not reconcile. For an unpublished candidate, `npm run validate:data -- --allow-image-reviewed` also accepts image-reviewed scenes and lists each one awaiting human signoff. Public releases use the default check;
+- a scene lacks a current anchor review, or its audit counts do not reconcile. A `human-verified` scene keeps its recorded human provenance. An `image-reviewed` scene requires a matching visual-model review in `scripts/data/model-anchor-reviews.json`. For work in progress, `npm run validate:data -- --allow-image-reviewed` reports scenes still awaiting review;
 - a premium audit hash differs from the exact raster bytes that were reviewed;
 - a label lacks `sourceVisualRegion`, or its authored point lies outside that visible region;
 - a portal lacks a visual source region, or its complete hit rectangle is not contained by that region;

@@ -529,21 +529,23 @@ export function paintLabelCanvas(
   const font = fontFor(canvas);
 
   // Leaders and anchors first, so every pill sits above every callout line.
-  for (const item of state.labels) {
-    if (item.opacity <= 0.025) continue;
-    if (item.opacity < 0.98) {
+  // Ordinary camera frames contain only opaque, placed words. Draw their
+  // existing array directly; only a mixed frame needs a separate solid batch.
+  let solid = state.labels;
+  if (state.labels.some(item => item.opacity < 0.98)) {
+    solid = state.labels.filter(item => item.opacity >= 0.98);
+    for (const item of state.labels) {
+      if (item.opacity <= 0.025 || item.opacity >= 0.98) continue;
       context.globalAlpha = item.opacity;
       paintLeaders(context, [item]);
       paintAnchors(context, [item], styles);
     }
   }
-  // Fully opaque words share one batched path per style, so a steady frame has
-  // a fixed number of canvas operations no matter how many words are shown.
-  const solid = state.labels.filter((item) => item.opacity >= 0.98);
   context.globalAlpha = 1;
   paintLeaders(context, solid);
   paintAnchors(context, solid, styles);
 
+  let spriteOpacity = 1;
   for (const item of state.labels) {
     if (item.opacity <= 0.025) continue;
     const palette = paletteFor(styles.get(item.id));
@@ -552,10 +554,13 @@ export function paintLabelCanvas(
     // Snap to device pixels so the pre-rasterized text stays crisp.
     const drawX = pillSpriteOrigin(item.centerX, item.width, dpr);
     const drawY = pillSpriteOrigin(item.centerY, item.height, dpr);
-    context.globalAlpha = item.opacity;
+    if (item.opacity !== spriteOpacity) {
+      spriteOpacity = item.opacity;
+      context.globalAlpha = spriteOpacity;
+    }
     // Draw at the sprite's own device-pixel size so every blit is 1:1 and
     // never resampled.
     context.drawImage(sprite, drawX, drawY, sprite.width / dpr, sprite.height / dpr);
   }
-  context.globalAlpha = 1;
+  if (spriteOpacity !== 1) context.globalAlpha = 1;
 }

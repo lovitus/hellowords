@@ -726,8 +726,8 @@
     },
     {
       "id": "turbine-fan",
-      "word": "turbine fan",
-      "translation": "涡轮风扇",
+      "word": "engine fan",
+      "translation": "发动机风扇",
       "x": 1267,
       "y": 475,
       "priority": 1.139,
@@ -1963,7 +1963,7 @@
     {
       "id": "luggage-bin-pro-1",
       "word": "luggage bin",
-      "translation": "行李箱"
+      "translation": "行李收纳箱"
     },
     {
       "id": "oversize-baggage-pro-1",

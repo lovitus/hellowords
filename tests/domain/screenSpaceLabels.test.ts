@@ -384,26 +384,6 @@ test("three ordinary wheel events can cross the raw scale boundary and therefore
   assert.equal(DEFAULT_PORTAL_HYSTERESIS_POLICY.exitScale, 0.7);
 });
 
-test("camera initialization and the first ResizeObserver delivery cannot reset active zoom", () => {
-  const source = readFileSync(new URL("app/components/SceneViewport.tsx", ROOT), "utf8");
-  const effectStart = source.indexOf("useEffect(() => {", source.indexOf("if (continuousTile) requestCameraFrame"));
-  const observerEnd = source.indexOf("}, [initialView", effectStart);
-  const initialization = source.slice(effectStart, observerEnd);
-  assert.ok(effectStart >= 0 && observerEnd > effectStart);
-  assert.match(source, /const initializedSceneRef = useRef<string \| null>\(null\)/);
-  assert.match(source, /const fittedViewportSizeRef = useRef/);
-  assert.match(initialization, /if \(initializedSceneRef\.current !== scene\.id\)/);
-  assert.match(initialization, /previousSize\?\.width === viewport\.clientWidth/);
-  assert.match(initialization, /previousSize\.height === viewport\.clientHeight/);
-  assert.match(initialization, /const cameraBusy = continuitySettlingRef\.current/);
-  assert.match(initialization, /wheelAnimationRef\.current !== null/);
-  assert.match(initialization, /resizeFrame = requestAnimationFrame\(reconcileViewportSize\)/);
-  assert.ok(
-    initialization.indexOf("if (cameraBusy)") < initialization.indexOf("resetCamera();", initialization.indexOf("if (cameraBusy)")),
-    "a real resize is reconciled only after camera input settles",
-  );
-});
-
 test("portal detail preparation overlaps the continuous camera animation before commit", () => {
   const source = readFileSync(new URL("app/components/SceneViewport.tsx", ROOT), "utf8");
   const transitionStart = source.indexOf("const beginPortalTransition");

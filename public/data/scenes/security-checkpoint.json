@@ -1870,7 +1870,7 @@
     {
       "id": "security-checkpoint-sterile-gate-latch",
       "word": "sterile gate latch",
-      "translation": "洁净区闸门插销"
+      "translation": "安检后区域闸门插销"
     },
     {
       "id": "security-checkpoint-jet-bridge-doorway",
@@ -1880,7 +1880,7 @@
     {
       "id": "security-checkpoint-sterile-gate-podium",
       "word": "sterile gate podium",
-      "translation": "洁净区登机台"
+      "translation": "安检后区域登机台"
     },
     {
       "id": "security-checkpoint-checkpoint-ceiling-light-panel",
@@ -1910,7 +1910,7 @@
     {
       "id": "security-checkpoint-sterile-exit-threshold",
       "word": "sterile exit threshold",
-      "translation": "洁净区出口门槛"
+      "translation": "安检后区域出口门槛"
     },
     {
       "id": "security-checkpoint-photo-identification",

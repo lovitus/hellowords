@@ -108,7 +108,7 @@ export interface Portal {
 }
 
 export interface SceneAnchorAudit {
-  /** Image-reviewed candidates still require human signoff before release. */
+  /** Release accepts image-reviewed scenes with a current, separately recorded visual-model review. */
   readonly status: "human-verified" | "image-reviewed";
   readonly policy: "visible-object-or-part-only";
   readonly reviewedAsset: string;

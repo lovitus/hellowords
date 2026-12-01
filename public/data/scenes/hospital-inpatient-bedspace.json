@@ -208,12 +208,12 @@
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-headboard-panel",
-      "description": "Bedspace headboard panel visible in Bed and linens",
+      "description": "Cream headboard above the rear handhold, between the left side rail and the pillow.",
       "kind": "object",
-      "x": 1117.703349,
-      "y": 356.74814,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 891,
+      "y": 334,
+      "width": 8,
+      "height": 4
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-footboard-panel",
@@ -298,12 +298,12 @@
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-bed-base",
-      "description": "Bedspace bed base visible in Bed frame and controls",
+      "description": "Lower grey base joining the caster uprights beneath the footboard and upper frame.",
       "kind": "object",
-      "x": 1175.119617,
-      "y": 629.330499,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 1188.5,
+      "y": 701,
+      "width": 45,
+      "height": 12
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-frame-support",
@@ -676,39 +676,39 @@
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-curtain-track",
-      "description": "Bedspace curtain track visible in Privacy and room fittings",
+      "description": "Sloping metal track along the top of the blue curtain.",
       "kind": "object",
-      "x": 677.511962,
-      "y": 69.819341,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 716,
+      "y": 16,
+      "width": 8,
+      "height": 2
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-curtain-runner",
-      "description": "Bedspace curtain runner visible in Privacy and room fittings",
+      "description": "Small hanger between the metal track and the mesh curtain heading.",
       "kind": "object",
-      "x": 677.511962,
-      "y": 74.601488,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 722.5,
+      "y": 22.5,
+      "width": 3,
+      "height": 3
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-curtain-hem",
-      "description": "Bedspace curtain hem visible in Privacy and room fittings",
+      "description": "Bottom stitched edge of the nearest blue curtain fold.",
       "kind": "object",
-      "x": 648.803828,
-      "y": 533.687566,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 639,
+      "y": 573,
+      "width": 10,
+      "height": 2
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-visitor-chair",
-      "description": "Bedspace visitor chair visible in Privacy and room fittings",
+      "description": "Blue visitor chair against the wall to the right of the patient bed.",
       "kind": "object",
-      "x": 1395.215311,
-      "y": 461.955367,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 1460,
+      "y": 404,
+      "width": 34,
+      "height": 16
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-chair-back",
@@ -721,30 +721,30 @@
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-chair-armrest",
-      "description": "Bedspace chair armrest visible in Privacy and room fittings",
+      "description": "Small dark arm pad above the chair's right front leg.",
       "kind": "object",
-      "x": 1409.569378,
-      "y": 433.262487,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 1508,
+      "y": 427,
+      "width": 12,
+      "height": 4
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-chair-cushion",
-      "description": "Bedspace chair cushion visible in Privacy and room fittings",
+      "description": "Exposed dark blue seat to the right of the bed footboard.",
       "kind": "object",
-      "x": 1400,
-      "y": 457.17322,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 1467,
+      "y": 479,
+      "width": 24,
+      "height": 12
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-chair-leg",
-      "description": "Bedspace chair leg visible in Privacy and room fittings",
+      "description": "Slim metal front leg below the right armrest.",
       "kind": "object",
-      "x": 1428.708134,
-      "y": 552.816153,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 1505.5,
+      "y": 547,
+      "width": 3,
+      "height": 40
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-right-window",
@@ -784,39 +784,39 @@
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-ceiling-light-panel",
-      "description": "Bedspace ceiling light panel visible in Privacy and room fittings",
+      "description": "Nearest illuminated rectangular panel above the corridor reception desk.",
       "kind": "object",
-      "x": 964.593301,
-      "y": 0,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 267,
+      "y": 60.5,
+      "width": 28,
+      "height": 3
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-recessed-ceiling-light",
-      "description": "Bedspace recessed ceiling light visible in Privacy and room fittings",
+      "description": "Smaller illuminated ceiling fixture behind the foreground corridor light.",
       "kind": "object",
-      "x": 352.15311,
-      "y": 12.433581,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 366,
+      "y": 100,
+      "width": 14,
+      "height": 2
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-corridor-doorway",
-      "description": "Bedspace corridor doorway visible in Privacy and room fittings",
+      "description": "Nearest wooden doorway along the right side of the corridor.",
       "kind": "object",
-      "x": 342.583732,
-      "y": 208.501594,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 448,
+      "y": 180,
+      "width": 6,
+      "height": 24
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-door-handle",
-      "description": "Bedspace door handle visible in Privacy and room fittings",
+      "description": "Short horizontal silver lever on the nearest corridor door.",
       "kind": "object",
-      "x": 376.076555,
-      "y": 261.105207,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 448,
+      "y": 281,
+      "width": 8,
+      "height": 2
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-corridor-counter",
@@ -824,15 +824,6 @@
       "kind": "object",
       "x": 294.736842,
       "y": 313.70882,
-      "width": 42.105263,
-      "height": 42.082891
-    },
-    {
-      "id": "hospital-inpatient-bedspace-region-bedspace-corridor-office-chair",
-      "description": "Bedspace corridor office chair visible in Privacy and room fittings",
-      "kind": "object",
-      "x": 242.105263,
-      "y": 280.233794,
       "width": 42.105263,
       "height": 42.082891
     },
@@ -847,12 +838,12 @@
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-corridor-plant",
-      "description": "Bedspace corridor plant visible in Privacy and room fittings",
+      "description": "Foliage in the vase on the curved reception desk.",
       "kind": "object",
-      "x": 304.30622,
-      "y": 213.283741,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 352,
+      "y": 244,
+      "width": 18,
+      "height": 14
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-rolling-linen-trolley",
@@ -865,12 +856,12 @@
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-trolley-shelf",
-      "description": "Bedspace trolley shelf visible in Privacy and room fittings",
+      "description": "Metal shelf immediately below the stack of white folded linen.",
       "kind": "object",
-      "x": 524.401914,
-      "y": 395.005313,
-      "width": 42.105263,
-      "height": 42.082891
+      "x": 570,
+      "y": 438.5,
+      "width": 20,
+      "height": 3
     },
     {
       "id": "hospital-inpatient-bedspace-region-bedspace-floor-tile",
@@ -1050,7 +1041,6 @@
         "hospital-inpatient-bedspace-bedspace-corridor-doorway",
         "hospital-inpatient-bedspace-bedspace-door-handle",
         "hospital-inpatient-bedspace-bedspace-corridor-counter",
-        "hospital-inpatient-bedspace-bedspace-corridor-office-chair",
         "hospital-inpatient-bedspace-bedspace-corridor-monitor",
         "hospital-inpatient-bedspace-bedspace-corridor-plant",
         "hospital-inpatient-bedspace-bedspace-rolling-linen-trolley",
@@ -1072,8 +1062,8 @@
     "reviewedAssetSha256": "237730a426a5b8406f6b152f1fd719e98c619685e28616eac4731c71fb4df54f",
     "rationale": "The finished photograph shows a separate overbed-table column, bed casters and a hanging blue blanket. The monitor has a black screen, a silver rim, a wall arm and a wire basket. The pole carries one pump and a clear bag. The cabinet top holds one handled pitcher and one blue-and-white cup. A tissue box, a separate diagnostic unit, concealed mechanisms and the gas identities of the wall fittings cannot be identified in this image and remain index terms.",
     "previousLabelCount": 158,
-    "retainedLabelCount": 97,
-    "removedLabelCount": 61,
+    "retainedLabelCount": 96,
+    "removedLabelCount": 62,
     "removedExamples": [
       "Bedspace horizontal utility rail",
       "Bedspace oxygen flowmeter",
@@ -1335,8 +1325,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-headboard-panel",
       "word": "Bedspace headboard panel",
       "translation": "床位区床头板",
-      "x": 1138.755981,
-      "y": 377.789586,
+      "x": 895,
+      "y": 336,
       "priority": 1.041,
       "minLevel": 1,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-headboard-panel",
@@ -1444,9 +1434,9 @@
     {
       "id": "hospital-inpatient-bedspace-bedspace-bed-base",
       "word": "Bedspace bed base",
-      "translation": "床位区床板底座",
-      "x": 1196.172249,
-      "y": 650.371945,
+      "translation": "床位区病床底座",
+      "x": 1211,
+      "y": 707,
       "priority": 1.053,
       "minLevel": 1,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-bed-base",
@@ -1895,7 +1885,7 @@
     {
       "id": "hospital-inpatient-bedspace-bedspace-curtain-pleat",
       "word": "Bedspace curtain pleat",
-      "translation": "床位区窗帘褶",
+      "translation": "床位区帘褶",
       "x": 660.287081,
       "y": 286.928799,
       "priority": 1.126,
@@ -1907,8 +1897,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-curtain-track",
       "word": "Bedspace curtain track",
       "translation": "床位区帘轨",
-      "x": 698.564593,
-      "y": 90.860786,
+      "x": 720,
+      "y": 17,
       "priority": 1.127,
       "minLevel": 1,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-curtain-track",
@@ -1917,9 +1907,9 @@
     {
       "id": "hospital-inpatient-bedspace-bedspace-curtain-runner",
       "word": "Bedspace curtain runner",
-      "translation": "床位区帘轨滑轮",
-      "x": 698.564593,
-      "y": 95.642933,
+      "translation": "床位区帘轨滑件",
+      "x": 724,
+      "y": 24,
       "priority": 1.128,
       "minLevel": 3,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-curtain-runner",
@@ -1929,8 +1919,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-curtain-hem",
       "word": "Bedspace curtain hem",
       "translation": "床位区帘摆",
-      "x": 669.856459,
-      "y": 554.729012,
+      "x": 644,
+      "y": 574,
       "priority": 1.129,
       "minLevel": 2,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-curtain-hem",
@@ -1940,8 +1930,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-visitor-chair",
       "word": "Bedspace visitor chair",
       "translation": "床位区访客椅",
-      "x": 1416.267943,
-      "y": 482.996812,
+      "x": 1477,
+      "y": 412,
       "priority": 1.13,
       "minLevel": 0,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-visitor-chair",
@@ -1962,8 +1952,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-chair-armrest",
       "word": "Bedspace chair armrest",
       "translation": "床位区访客椅扶手",
-      "x": 1430.62201,
-      "y": 454.303932,
+      "x": 1514,
+      "y": 429,
       "priority": 1.132,
       "minLevel": 2,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-chair-armrest",
@@ -1973,8 +1963,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-chair-cushion",
       "word": "Bedspace chair cushion",
       "translation": "床位区访客椅坐垫",
-      "x": 1421.052632,
-      "y": 478.214665,
+      "x": 1479,
+      "y": 485,
       "priority": 1.133,
       "minLevel": 1,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-chair-cushion",
@@ -1984,8 +1974,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-chair-leg",
       "word": "Bedspace chair leg",
       "translation": "床位区访客椅椅腿",
-      "x": 1449.760766,
-      "y": 573.857598,
+      "x": 1507,
+      "y": 567,
       "priority": 1.134,
       "minLevel": 3,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-chair-leg",
@@ -2039,8 +2029,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-ceiling-light-panel",
       "word": "Bedspace ceiling light panel",
       "translation": "床位区天花灯板",
-      "x": 985.645933,
-      "y": 14.34644,
+      "x": 281,
+      "y": 62,
       "priority": 1.139,
       "minLevel": 1,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-ceiling-light-panel",
@@ -2050,8 +2040,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-recessed-ceiling-light",
       "word": "Bedspace recessed ceiling light",
       "translation": "床位区嵌入式顶灯",
-      "x": 373.205742,
-      "y": 33.475027,
+      "x": 373,
+      "y": 101,
       "priority": 1.14,
       "minLevel": 2,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-recessed-ceiling-light",
@@ -2061,8 +2051,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-corridor-doorway",
       "word": "Bedspace corridor doorway",
       "translation": "床位区走廊门口",
-      "x": 363.636364,
-      "y": 229.543039,
+      "x": 451,
+      "y": 192,
       "priority": 1.141,
       "minLevel": 0,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-corridor-doorway",
@@ -2072,8 +2062,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-door-handle",
       "word": "Bedspace door handle",
       "translation": "床位区房门把手",
-      "x": 397.129187,
-      "y": 282.146652,
+      "x": 452,
+      "y": 282,
       "priority": 1.142,
       "minLevel": 3,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-door-handle",
@@ -2091,17 +2081,6 @@
       "semanticRealmId": "body-daily-life"
     },
     {
-      "id": "hospital-inpatient-bedspace-bedspace-corridor-office-chair",
-      "word": "Bedspace corridor office chair",
-      "translation": "床位区走廊办公椅",
-      "x": 263.157895,
-      "y": 301.275239,
-      "priority": 1.144,
-      "minLevel": 2,
-      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-corridor-office-chair",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
       "id": "hospital-inpatient-bedspace-bedspace-corridor-monitor",
       "word": "Bedspace corridor monitor",
       "translation": "床位区走廊显示器",
@@ -2116,8 +2095,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-corridor-plant",
       "word": "Bedspace corridor plant",
       "translation": "床位区走廊盆栽",
-      "x": 325.358852,
-      "y": 234.325186,
+      "x": 361,
+      "y": 251,
       "priority": 1.146,
       "minLevel": 1,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-corridor-plant",
@@ -2138,8 +2117,8 @@
       "id": "hospital-inpatient-bedspace-bedspace-trolley-shelf",
       "word": "Bedspace trolley shelf",
       "translation": "床位区布草车层架",
-      "x": 545.454545,
-      "y": 416.046759,
+      "x": 580,
+      "y": 440,
       "priority": 1.148,
       "minLevel": 2,
       "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-trolley-shelf",
@@ -2422,6 +2401,11 @@
       "id": "hospital-inpatient-bedspace-bedspace-tabletop-grain",
       "word": "Bedspace tabletop grain",
       "translation": "床位区柜台木纹"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-corridor-office-chair",
+      "word": "Bedspace corridor office chair",
+      "translation": "床位区走廊办公椅"
     }
   ],
   "portals": []
