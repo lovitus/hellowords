@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-BASE = json.loads((HERE / "zoom-baseline.json").read_bytes())["source"]
+BASE = "b7bb96fb91e44c338fd0367e7630743034a2c7d3"
 PUBLIC = ("public/data", "public/scenes")
 
 
@@ -37,14 +37,13 @@ def main():
         raise ValueError("Wrong parent for the frozen product")
     subprocess.run(["git","diff","--quiet",BASE,candidate,"--","tests/perf","playwright.config.ts",
                     "package.json","package-lock.json"],check=True)
-    if not git("diff","--name-only",BASE,candidate,"--","app/components/SceneViewport.tsx").strip():
-        raise ValueError("The candidate has no scene viewport change")
     old, new = (scene_files(sha) for sha in (BASE, candidate))
     changed = {p: [old.get(p), new.get(p)] for p in sorted(old.keys() | new.keys()) if old.get(p) != new.get(p)}
     changed_paths = [p.decode() for p in git("diff", "--name-only", "--no-renames", "-z", BASE, candidate).split(b"\0") if p]
-    folded_map = json.loads((HERE / "folded-map-case.json").read_bytes())
-    if "tests/e2e/" + folded_map["file"] not in changed_paths:
-        raise ValueError("The candidate does not contain the folded minimap regression")
+    required = {"scripts/data/model-anchor-reviews.json", "scripts/validate-scenes.ts", "scripts/check-public-release.mjs",
+                "tests/domain/anchorReviewRelease.test.ts"}
+    if not required.issubset(changed_paths):
+        raise ValueError("Frozen source lacks the model receipts, release checks or regression")
     def blobs(sha):
         entries = git("ls-tree", "-rz", sha, "--", *changed_paths).split(b"\0")
         return {p.decode(): head.split()[2].decode() for entry in entries if entry for head, p in [entry.split(b"\t", 1)]}

@@ -167,8 +167,8 @@ def diagnostics(stage, code):
         cause = "passed"
     elif "Error: Spatial realm index is stale;" in error:
         cause = "stale-spatial-vocabulary-index"
-    elif "Error: Human review required before release:" in error:
-        cause = "outstanding-human-image-reviews"
+    elif "Error: Anchor review required before release:" in error:
+        cause = "outstanding-anchor-reviews"
     elif "Error: Invalid scene graph:" in error:
         cause = "invalid-scene-graph"
     elif re.search(r"^Error: (?:Premium scene|Scene|Label|Portal|Manifest|Asset|World)\b", error, re.M):
@@ -341,10 +341,10 @@ def strict():
                 (OUT / f"{name}.json").write_text(stdout[match.start():match.start() + length] + "\n")
                 reports.append(name)
                 break
-    pending = re.search(r"^Error: Human review required before release: ([a-z0-9,-]+(?: [a-z0-9,-]+)*)$",
+    pending = re.search(r"^Error: Anchor review required before release: ([a-z0-9,-]+(?: [a-z0-9,-]+)*)$",
                         (TEMP / "strict.err").read_text(), re.M)
     save("strict-data.json", {**status, "reports": reports,
-                              "pendingHumanReview": pending.group(1).split(", ") if pending else None})
+                              "pendingAnchorReview": pending.group(1).split(", ") if pending else None})
     return code or (0 if len(reports) == 3 else 1)
 
 
