@@ -177,6 +177,67 @@ async function pinch(viewer: Locator, touch: CDPSession, center: { x: number; y:
   return { center, factor, fingers, frames };
 }
 
+test("folded airport minimap leaves the conveyor words readable after a pan", async ({ page, isMobile }, testInfo) => {
+  test.skip(isMobile, "The overlap was observed in the desktop conveyor view.");
+  await openAirportRoute(page, false, "baggage-drop-station");
+  const map = page.getByTestId("scene-minimap");
+  const viewer = page.locator(".viewer-shell:not([data-phase])");
+  for (const [title, id] of [
+    ["Airport baggage conveyor", "airport-baggage-conveyor"],
+    ["Airport conveyor drive unit", "airport-conveyor-drive-unit"],
+  ]) {
+    await map.getByRole("button", { name: `进入 ${title}`, exact: true }).click();
+    await expectScene(page, id);
+  }
+  await map.getByRole("button", { name: "收起小地图" }).click();
+  const viewport = (await viewer.getByTestId("world-viewport").boundingBox())!;
+  const x = viewport.x + viewport.width * 0.6;
+  const y = viewport.y + viewport.height * 0.73;
+  const image = viewer.locator("img.scene-art");
+  const before = (await image.boundingBox())!;
+  const drag = async (dx: number, dy: number) => {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 5 });
+    await page.mouse.up();
+  };
+  await drag(80, -106);
+  await expect.poll(async () => (await image.boundingBox())!.y).toBeCloseTo(before.y - 106, 0);
+  await (await image.elementHandle()).waitForElementState("stable");
+
+  const word = "Airport far belt edge";
+  await expect.poll(() => paintedPoint(viewer, word)).not.toBeNull();
+  const label = (await paintedPoint(viewer, word))!;
+  const title = (await map.boundingBox())!;
+  const overlapWidth = Math.min(label.clickX + label.width / 2, title.x + title.width)
+    - Math.max(label.clickX - label.width / 2, title.x);
+  const overlapHeight = Math.min(label.clickY + label.height / 2, title.y + title.height)
+    - Math.max(label.clickY - label.height / 2, title.y);
+  await testInfo.attach("folded-conveyor-label", {
+    body: JSON.stringify({ word, label, title, overlapWidth, overlapHeight }), contentType: "application/json",
+  });
+  expect(Math.min(overlapWidth, overlapHeight), "the folded minimap must leave the entire far belt edge caption visible").toBeLessThanOrEqual(0);
+  await page.mouse.click(label.clickX, label.clickY);
+  const card = page.getByRole("complementary", { name: `${word} word details`, exact: true });
+  await expect(card.getByText("机场远侧带边", { exact: true })).toBeVisible();
+  await card.getByRole("button", { name: "关闭单词卡" }).click();
+  await expect(card).toBeHidden();
+  // The splice caption fits into the narrow space above the inner sidewall caption.
+  await drag(60, -20);
+  await drag(-35, 12);
+  await expect.poll(async () => (await image.boundingBox())!.y).toBeCloseTo(before.y - 114, 0);
+  const splice = "Airport belt splice line";
+  await expect.poll(() => paintedPoint(viewer, splice)).not.toBeNull();
+  const point = (await paintedPoint(viewer, splice))!;
+  await page.mouse.click(point.clickX, point.clickY);
+  const spliceCard = page.getByRole("complementary", { name: `${splice} word details`, exact: true });
+  await expect(spliceCard.getByText("机场输送带接合线", { exact: true })).toBeVisible();
+  await spliceCard.getByRole("button", { name: "关闭单词卡" }).click();
+  await map.getByRole("button", { name: "展开小地图" }).click();
+  await page.getByRole("button", { name: /返回上一层/ }).click();
+  await expectScene(page, "airport-baggage-conveyor");
+});
+
 test("airport check-in opens the nearest self-service kiosk from its dot and reads the card reader without moving the photograph", async ({ page, isMobile }, testInfo) => {
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
   const viewer = page.locator(".viewer-shell:not([data-phase])");

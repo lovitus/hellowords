@@ -635,18 +635,16 @@ export function buildViewerChromeProtectedRegions(
   wordIndexOpen = false,
   minimapCollapsed = false,
   overlays: {
+    foldedMinimap?: SceneLabelProtectedRegion;
     upperControls?: readonly SceneLabelProtectedRegion[];
     mobileHintVisible?: boolean;
   } = {},
 ): SceneLabelProtectedRegion[] {
   const phone = width <= 560;
-  const minimap = minimapFootprint(width, minimapCollapsed);
-  const regions: SceneLabelProtectedRegion[] = [{
-    left: 0,
-    right: minimap.right,
-    top: 0,
-    bottom: minimap.bottom,
-  }, ...(overlays.upperControls ?? [])];
+  const minimap = minimapCollapsed && overlays.foldedMinimap
+    ? overlays.foldedMinimap
+    : { left: 0, top: 0, ...minimapFootprint(width, minimapCollapsed) };
+  const regions: SceneLabelProtectedRegion[] = [minimap, ...(overlays.upperControls ?? [])];
 
   if (VOCABULARY_HINTS_ENABLED && !phone) {
     regions.push({
@@ -836,6 +834,7 @@ export function SceneViewport({
   const focusedDetailZoneRef = useRef<HTMLDivElement>(null);
   const labelLayerRef = useRef<HTMLDivElement>(null);
   const minimapCollapsedRef = useRef(minimapCollapsed);
+  const foldedMinimapRef = useRef<SceneLabelProtectedRegion | undefined>(undefined);
   const legendRef = useRef<HTMLElement>(null);
   const upperControlsRef = useRef<SceneLabelProtectedRegion[]>([]);
   const labelCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -1439,6 +1438,7 @@ export function SceneViewport({
     }
     const protectedRegions = buildViewerChromeProtectedRegions(
       viewportWidth, viewportHeight, wordIndexOpen, minimapCollapsedRef.current, {
+        foldedMinimap: foldedMinimapRef.current,
         upperControls: upperControlsRef.current,
         mobileHintVisible: atlasOverviewMode || Boolean(previewPortalRef.current),
       },
@@ -1587,6 +1587,7 @@ export function SceneViewport({
       Math.round(view.x * 1e5), Math.round(view.y * 1e5), Math.round(view.scale * 1e8), view.fit,
       viewportWidth, viewportHeight, devicePixelRatio, meaningVisibleRef.current,
       minimapCollapsedRef.current, wordIndexOpen, activeFocusedDetailZone?.id, placementLabelId,
+      foldedMinimapRef.current,
     ]);
     const tracksSlots = !labelViewport.compact && !atlasOverviewMode;
     const layoutKey = settled && tracksSlots ? viewKey(camera) : null;
@@ -1623,6 +1624,7 @@ export function SceneViewport({
           : overviewLabelIds,
         // The four adjacent pastries share one shelf in the café overview.
         protectCompactOverviewAnchors: scene.id === "city-cafe" && Boolean(overviewLabelIds?.size),
+        allowShortLeaderFallback: minimapCollapsedRef.current && !atlasOverviewMode,
         preferredOffsets: tracksSlots && retainManualZoomSlotsRef.current
           ? labelPlacementOffsetsRef.current
           : undefined,
@@ -2172,12 +2174,27 @@ export function SceneViewport({
     const viewport = viewportRef.current;
     const legend = legendRef.current;
     if (!viewport || !legend) return;
-    const conversation = viewport.closest(".world-stage")?.querySelector<HTMLElement>(":scope > .scene-conversation-toggle");
+    const stage = viewport.closest(".world-stage");
+    const conversation = stage?.querySelector<HTMLElement>(":scope > .scene-conversation-toggle");
+    const foldedMap = minimapCollapsed ? stage?.querySelector<HTMLElement>(":scope > .scene-minimap") : null;
     const controls = conversation ? [legend, conversation] : [legend];
     // These controls are fixed over the photograph. Only mounting or resizing
     // them or the viewport requires reading their stage-relative bounds.
     const measure = () => {
       const origin = viewport.getBoundingClientRect();
+      // A folded map is sized by its actual scene title, including the current
+      // language and font. Read it only when the controls change size.
+      const box = foldedMap?.getBoundingClientRect();
+      const footprint = box && box.width && box.height ? {
+        left: box.left - origin.left - 2, right: box.right - origin.left + 2,
+        top: box.top - origin.top - 2, bottom: box.bottom - origin.top + 2,
+      } : undefined;
+      const previousFootprint = foldedMinimapRef.current;
+      if (previousFootprint?.left !== footprint?.left || previousFootprint?.right !== footprint?.right
+        || previousFootprint?.top !== footprint?.top || previousFootprint?.bottom !== footprint?.bottom) {
+        foldedMinimapRef.current = footprint;
+        requestCameraFrame();
+      }
       const regions = controls.flatMap(control => {
         const rect = control.getBoundingClientRect();
         if (!rect.width || !rect.height) return [];
@@ -2198,9 +2215,10 @@ export function SceneViewport({
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(viewport);
+    if (foldedMap) observer.observe(foldedMap);
     for (const control of controls) observer.observe(control);
     return () => observer.disconnect();
-  }, [viewerInteractive, requestCameraFrame]);
+  }, [viewerInteractive, minimapCollapsed, requestCameraFrame]);
 
   useLayoutEffect(() => {
     const previousPhase = transitionPhaseRef.current;

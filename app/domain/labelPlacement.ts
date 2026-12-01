@@ -23,6 +23,8 @@ export interface ScenePlacementOptions {
   readonly priorityLabelIds?: ReadonlySet<string>;
   /** Keep adjacent overview objects tappable when their captions share a narrow screen. */
   readonly protectCompactOverviewAnchors?: boolean;
+  /** Let a folded navigator reveal a word in the gap beside its object. */
+  readonly allowShortLeaderFallback?: boolean;
   /** On the district atlas, leave other landmarks at this detail level visible when a slot allows it. */
   readonly preserveAtlasAnchors?: boolean;
   readonly preferredOffsets?: ReadonlyMap<string, Pick<SceneLabelLayoutItem, "offsetX" | "offsetY" | "layoutOffset">>;
@@ -751,6 +753,25 @@ export function computeScenePlacements(
     }
   }
 
+  if (options.allowShortLeaderFallback && !viewport.compact) {
+    // A folded title can push a caption into its neighbour's usual slot.
+    // Fill remaining gaps without moving any caption already on the photo.
+    for (const candidate of candidates) {
+      if (placed.has(candidate.label.id) || anchorIsCovered(candidate.anchorX, candidate.anchorY)) continue;
+      for (const side of [1, -1]) {
+        const y = candidate.anchorY + side * (candidate.height / 2 + SHORT_LEADER_DISTANCE);
+        for (const fraction of [0, -0.125, 0.125, -0.25, 0.25, -0.5, 0.5]) {
+          const x = candidate.anchorX + candidate.width * fraction;
+          const slot = freeSlot(candidate, x, y, true);
+          if (slot) {
+            occupy(candidate, slot);
+            break;
+          }
+        }
+        if (placed.has(candidate.label.id)) break;
+      }
+    }
+  }
   return labels.map((label) => placed.get(label.id) ?? {
     id: label.id,
     lod: Math.min(4, Math.max(0, Math.round(label.minLevel ?? 0))) as SceneLabelLayoutItem["lod"],
