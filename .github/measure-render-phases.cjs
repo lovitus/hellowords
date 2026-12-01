@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
+const { gzipSync } = require("node:zlib");
 const { compileFunction } = require("node:vm");
 const fromProject = require("node:module").createRequire(path.resolve("package.json"));
 const { chromium, expect } = fromProject("@playwright/test");
@@ -33,7 +34,9 @@ async function measure() {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, serviceWorkers: "block" });
     const cdp = await page.context().newCDPSession(page);
     let points = null;
+    let traceRound = 0;
     const sample = async name => {
+      if (traceRound) await page.evaluate(mark => { performance.mark(mark); }, `pair-${traceRound}-${name}`);
       if (!points) return;
       const { metrics: all } = await cdp.send("Performance.getMetrics");
       points[name] = Object.fromEntries(metrics.map(key => [key, all.find(metric => metric.name === key).value * 1000]));
@@ -65,7 +68,35 @@ async function measure() {
         shrink: difference("firstOut", "nextOut"), returnHome: difference("nextOut", "returned"),
       });
     }
-    fs.writeFileSync(output, JSON.stringify({ sha, chunk: chunk.sha256, browser: browser.version(), rows }, null, 2), { flag: "wx", mode: 0o600 });
+    // The official 20 cycles and these three timing rounds are already complete.
+    // Profile separate trips so tracing and stack capture cannot inflate the gate.
+    points = null;
+    const events = [];
+    cdp.on("Tracing.dataCollected", ({ value }) => { for (const event of value) events.push(event); });
+    await cdp.send("Profiler.enable");
+    await cdp.send("Profiler.start");
+    await cdp.send("Tracing.start", { traceConfig: { recordMode: "recordAsMuchAsPossible", includedCategories: [
+      "toplevel", "devtools.timeline", "blink.user_timing", "v8", "disabled-by-default-devtools.timeline",
+      "disabled-by-default-devtools.timeline.stack", "disabled-by-default-devtools.timeline.invalidationTracking",
+    ] } });
+    for (traceRound = 1; traceRound <= 2; traceRound++) {
+      await sample("home");
+      await enter();
+      await sample("apartment");
+      await route.exitToParent(page, app, "world-map");
+      await sample("returned");
+    }
+    const done = new Promise(resolve => cdp.once("Tracing.tracingComplete", resolve));
+    await cdp.send("Tracing.end");
+    await done;
+    const {profile} = await cdp.send("Profiler.stop");
+    const identity = { sha, chunk: chunk.sha256, browser: browser.version() };
+    fs.writeFileSync(output + ".trace.json.gz", gzipSync(JSON.stringify({ ...identity, traceEvents: events })), {flag:"wx", mode:0o600});
+    fs.writeFileSync(output + ".cpuprofile.gz", gzipSync(JSON.stringify(profile)), {flag:"wx", mode:0o600});
+    fs.writeFileSync(output, JSON.stringify({ ...identity, rows }, null, 2), { flag: "wx", mode: 0o600 });
+    const markers = events.filter(e => /^pair-[12]-(home|apartment|firstOut|nextOut|returned)$/.test(e.name) && e.ph === "I");
+    assert.equal(new Set(markers.map(e => e.name)).size, 10, "profiled round trips must include all ten user-timing marks");
+    assert(profile.samples.length > 0 && profile.nodes.some(n => n.callFrame.url === chunkUrl), "the profile must include production application code");
     console.log(JSON.stringify(rows.map(record => Object.fromEntries(Object.entries(record).map(([name, value]) => [name, value.TaskDuration])))));
   } finally {
     await browser.close();

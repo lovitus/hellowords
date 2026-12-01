@@ -1,227 +1,82 @@
-name: Verify the milestone and model-reviewed photos on one frozen candidate
-on:
-  workflow_dispatch:
-    inputs:
-      candidate:
-        description: Exact product commit based on the last archived candidate
-        type: string
-        required: true
+name: Diagnose the two archived apartment journeys
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
 env:
   CI: "true"
   BASELINE: b7bb96fb91e44c338fd0367e7630743034a2c7d3
-  PRODUCT: ${{ inputs.candidate }}
+  PRODUCT: 054827dd6ce2933474196470eac1e2de1d9d7ec4
 jobs:
-  before:
+  pair:
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
-      - &control
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           sparse-checkout: .github
           persist-credentials: false
-      - &product
-        uses: ./.github/actions/product
+      - uses: ./.github/actions/product
         with:
-          sha: ${{ inputs.candidate }}
-      - name: Reproduce the original preflight accepting a scene without review
-        working-directory: product
-        run: python ../.github/original-preflight.py > "$RUNNER_TEMP/before.log" 2>&1
-      - name: Receive and verify the exact archived production build without rebuilding
-        id: original_archive
-        if: ${{ !cancelled() }}
+          sha: ${{ env.PRODUCT }}
+      - name: Receive the two pinned GitHub production ZIPs on this machine
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python .github/receive-zoom-baseline.py > "$RUNNER_TEMP/archive.log" 2>&1
-          python .github/receive-zoom-baseline.py --unpack product >> "$RUNNER_TEMP/archive.log" 2>&1
-      - name: Install Chromium for the original photograph
-        id: original_browser
-        if: ${{ !cancelled() && steps.original_archive.outcome == 'success' }}
-        working-directory: product
-        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Observe the original search on the verified transit photograph
-        if: ${{ !cancelled() && steps.original_browser.outcome == 'success' }}
-        working-directory: product
-        run: |
-          code=0
-          cp ../.github/transit-reading.ts tests/e2e/hosted-transit-reading.spec.ts
-          ./node_modules/.bin/playwright test tests/e2e/hosted-transit-reading.spec.ts --project=chromium \
-            --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/transit.log" 2>&1 || code=$?
-          python ../.github/transit-evidence.py before "$code" >> "$RUNNER_TEMP/transit.log" 2>&1
-      - &seal
-        name: Encrypt command logs and browser evidence
-        if: ${{ !cancelled() }}
-        run: |
-          cd "$RUNNER_TEMP"
-          mkdir -p evidence readings
-          find . -maxdepth 1 -type f \( -name '*.log' -o -name '*.out' -o -name '*.err' \) -print0 |
-            tar --null -czf commands.tgz -T -
-          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in commands.tgz \
-            -out evidence/commands.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
-          if [ -n "$(ls -A readings)" ]; then
-            tar -czf readings.tgz readings
-            openssl cms -encrypt -binary -aes-256-cbc -outform DER -in readings.tgz \
-              -out evidence/readings.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
-          fi
-      - &upload
-        uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: motion-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
-          path: ${{ runner.temp }}/evidence
-          retention-days: 7
-          if-no-files-found: error
-  checks:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - *control
-      - *product
-      - name: Run the clean milestone preflight
-        working-directory: product
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          test -z "$(git status --porcelain)"
-          code=0
-          npm run release:check -- --milestone > "$RUNNER_TEMP/milestone.log" 2>&1 || code=$?
-          jq -n --arg sha "$PRODUCT" --argjson exit "$code" '{gitSha:$sha,exit:$exit,clean:true,mode:"milestone"}' \
-            > "$RUNNER_TEMP/evidence/milestone.json"
-          test "$code" = 0
-      - name: Run lint, type checking, every unit suite and strict scene validation
-        if: ${{ !cancelled() }}
-        working-directory: product
-        run: |
-          code=0
-          for stage in lint types domain strict; do
-            python ../.github/frozen-display.py "$stage" || code=1
+          mkdir -p original-baseline "$RUNNER_TEMP/readings" "$RUNNER_TEMP/evidence"
+          git -C product diff --quiet "$BASELINE" "$PRODUCT" -- tests/perf playwright.config.ts package.json package-lock.json
+          for version in baseline candidate; do
+            dest=product
+            if [ "$version" = baseline ]; then dest=original-baseline; fi
+            export PAIR_VERSION="$version"
+            python .github/receive-zoom-baseline.py > "$RUNNER_TEMP/archive-$version.log" 2>&1
+            python .github/receive-zoom-baseline.py --unpack "$dest" >> "$RUNNER_TEMP/archive-$version.log" 2>&1
           done
-          cp "$RUNNER_TEMP/frozen-display-evidence"/*.json "$RUNNER_TEMP/evidence/"
-          if [ -f artifacts/correctness/scene-integrity.json ]; then
-            cp artifacts/correctness/scene-integrity.json "$RUNNER_TEMP/evidence/"
-          fi
-          exit "$code"
-      - *seal
-      - *upload
-  build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - *control
-      - *product
-      - name: Build once and compare shipped assets with the candidate source
+      - name: Run the retained screen-space domain file with the approved deletion
+        id: domain
         working-directory: product
         run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          test ! -e dist
-          GITHUB_SHA="$PRODUCT" npm run build > "$RUNNER_TEMP/build.log" 2>&1
-          GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/inventory.log" 2>&1
-          python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          python ../.github/check-zoom-content.py "$PRODUCT" --shipped > "$RUNNER_TEMP/evidence/content.json"
-      - uses: actions/upload-artifact@v5
-        with:
-          name: production-dist-${{ env.PRODUCT }}
-          path: |
-            product/dist
-            product/artifacts/build/dist-manifest.json
-          include-hidden-files: true
-          retention-days: 7
-          if-no-files-found: error
-      - *seal
-      - *upload
-  ssr:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - *control
-      - *product
-      - &frozen
-        uses: actions/download-artifact@v5
-        with:
-          name: production-dist-${{ env.PRODUCT }}
-          path: product
-      - name: Verify the built server and the received files
-        working-directory: product
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
+          file=tests/domain/screenSpaceLabels.test.ts
+          sha256sum "$file" > "$RUNNER_TEMP/original-domain.log"
+          test "$(cut -d' ' -f1 "$RUNNER_TEMP/original-domain.log")" = 4d7fd50c25d9e2df917566b1a1fa883e86998b08f9fb971cd199988f55ca9bac
+          git apply --unidiff-zero ../.github/domain-input.patch
+          actual=$(sha256sum "$file" | cut -d' ' -f1)
+          test "$actual" = 92dbc8d299a0332a6e199677aa3ab3305b49c409535f427617d3e6021e6e6d83
           code=0
-          npm run test:ssr > "$RUNNER_TEMP/ssr.log" 2>&1 || code=$?
-          jq -n --argjson code "$code" '{exit:$code}' > "$RUNNER_TEMP/evidence/ssr.json"
-          exit "$code"
-      - &browser
-        name: Install locked Chromium
+          ./node_modules/.bin/tsx --test --test-reporter=tap "$file" > "$RUNNER_TEMP/target-domain.log" 2>&1 || code=$?
+          count=$(awk '$1=="#" && $2=="tests" {print $3}' "$RUNNER_TEMP/target-domain.log")
+          passed=$(awk '$1=="#" && $2=="pass" {print $3}' "$RUNNER_TEMP/target-domain.log")
+          jq -n --arg src "$PRODUCT" --arg sha "$actual" --argjson exit "$code" --argjson tests "${count:-0}" --argjson pass "${passed:-0}" \
+            '{product:$src,input:$sha,exit:$exit,tests:$tests,pass:$pass}' > "$RUNNER_TEMP/evidence/domain.json"
+          test "$code" = 0 && test "${count:-0}" -gt 0 && test "$count" = "$passed"
+      - name: Install the exact Chromium used by the official test
+        id: browser
+        if: ${{ !cancelled() && (steps.domain.outcome == 'success' || steps.domain.outcome == 'failure') }}
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Read the pictured floor indicator on the revised transit route
-        working-directory: product
-        run: |
-          cp ../.github/transit-reading.ts tests/e2e/hosted-transit-reading.spec.ts
-          ./node_modules/.bin/playwright test tests/e2e/hosted-transit-reading.spec.ts --project=chromium \
-            --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/transit.log" 2>&1
-          python ../.github/transit-evidence.py after 0 >> "$RUNNER_TEMP/transit.log" 2>&1
-      - *seal
-      - *upload
-  journeys:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        device: [chromium, mobile-chromium]
-        shard: [1, 2, 3, 4]
-    env:
-      EVIDENCE_SUFFIX: -${{ matrix.device }}-${{ matrix.shard }}
-    steps:
-      - *control
-      - *product
-      - *frozen
-      - *browser
-      - name: Run the complete desktop and mobile E2E matrix against the received build
-        working-directory: product
-        env:
-          DEVICE: ${{ matrix.device }}
-          SHARD: ${{ matrix.shard }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          workers=1
-          if [ "$SHARD" = 1 ]; then workers=2; fi
-          ./node_modules/.bin/playwright test tests/e2e --project="$DEVICE" --shard="$SHARD/4" \
-            --workers="$workers" --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/after.log" 2>&1
-          jq -e '.status=="passed" and .globalErrors==0 and (.cases|length)>0 and (.planned|sort)==([.cases[].id]|sort) and all(.cases[]; .retry==0 and (.status=="passed" or .status=="skipped"))' "$RUNNER_TEMP/evidence/browser.json" > /dev/null
-      - *seal
-      - *upload
-  performance:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - *control
-      - *product
-      - *frozen
-      - *browser
-      - name: Run the full formal CPU, memory and 44-shard lexical tests on the received build
+      - name: Run each production journey, lexical test and separate profiled trips in sequence
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         working-directory: product
         env:
           PERF_RUN: "1"
           PERF_SCENE_CYCLES: "20"
-          PERF_SOURCE_SHA: ${{ env.PRODUCT }}
+          COMPARE_ORIGINAL: "true"
+        run: python ../.github/run-performance-pair.py > "$RUNNER_TEMP/pair.log" 2>&1
+      - name: Retain encrypted raw traces, profiles and command output
+        if: ${{ !cancelled() }}
         run: |
-          mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/readings"
-          python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          code=0
-          npm run test:perf > "$RUNNER_TEMP/performance.log" 2>&1 || code=$?
-          jq -n --argjson code "$code" '{exit:$code}' > "$RUNNER_TEMP/evidence/outcome.json"
-          for name in summary.json semantic-summary.json; do
-            if [ -f artifacts/perf/"$name" ]; then cp artifacts/perf/"$name" "$RUNNER_TEMP/evidence/"; fi
+          cd "$RUNNER_TEMP"
+          mkdir -p evidence readings
+          tar -czf readings.tgz readings
+          find . -maxdepth 1 -name '*.log' -type f -print0 | tar --null -czf commands.tgz -T -
+          for part in commands readings; do
+            openssl cms -encrypt -binary -aes-256-cbc -outform DER -in "$part.tgz" \
+              -out "evidence/$part.cms" "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
           done
-          if [ -d artifacts/perf ]; then mv artifacts/perf "$RUNNER_TEMP/readings/formal"; fi
-          test "$code" = 0
-      - *seal
-      - *upload
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: paired-apartment-diagnosis
+          path: ${{ runner.temp }}/evidence
+          retention-days: 7
+          if-no-files-found: error

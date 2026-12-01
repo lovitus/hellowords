@@ -12,7 +12,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 MANIFEST = "artifacts/build/dist-manifest.json"
-EXPECTED = json.loads((HERE / "zoom-baseline.json").read_bytes())
+EXPECTED = json.loads((HERE / ("revised-archive.json" if os.getenv("PAIR_VERSION") == "candidate" else "zoom-baseline.json")).read_bytes())
 API = "repos/lovitus/hellowords/actions/artifacts"
 
 
@@ -70,14 +70,14 @@ def main():
     temp = Path(os.environ["RUNNER_TEMP"])
     evidence = temp / "evidence"
     evidence.mkdir(exist_ok=True)
-    archive = temp / "original-baseline.zip"
+    archive = temp / f"archive-{EXPECTED['artifact']}.zip"
     if args.unpack is None:
         endpoint = f"{API}/{EXPECTED['artifact']}"
         verify_metadata(json.loads(subprocess.check_output(["gh", "api", endpoint], timeout=35)), EXPECTED)
         with archive.open("xb") as out:
             subprocess.run(["gh", "api", endpoint + "/zip"], check=True, stdout=out, timeout=150)
     receipt = verify_zip(archive, EXPECTED, args.unpack)
-    (evidence / "baseline-archive.json").write_text(json.dumps(receipt) + "\n")
+    (evidence / f"archive-{EXPECTED['artifact']}.json").write_text(json.dumps(receipt) + "\n")
 
 
 if __name__ == "__main__":
