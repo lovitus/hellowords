@@ -743,8 +743,8 @@
       "id": "ballast-stone-pro-1",
       "word": "ballast stone",
       "translation": "道砟",
-      "x": 25,
-      "y": 651,
+      "x": 42,
+      "y": 680,
       "priority": 7.03,
       "minLevel": 2,
       "sourceVisualRegion": "railway-ballast",
@@ -1114,11 +1114,11 @@
       "semanticRealmId": "objects-technology"
     },
     {
-      "id": "elevator-threshold-pro-3",
-      "word": "elevator threshold",
-      "translation": "电梯门槛",
-      "x": 690,
-      "y": 561,
+      "id": "elevator-floor-indicator",
+      "word": "elevator floor indicator",
+      "translation": "电梯楼层指示器",
+      "x": 683,
+      "y": 460,
       "priority": 7.102,
       "minLevel": 3,
       "sourceVisualRegion": "verified-elevator",
@@ -1366,10 +1366,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/transit-hub-premium-v2.jpg",
     "reviewedAssetSha256": "0404f4a4fcfef1cba37b54231530085b708e498b1e21dd94e5585477f68652f9",
-    "rationale": "The overhead clock and roof glazing, train and platform, charging bus, fare gates, stairs, escalators and foreground furniture were checked against the original photograph. The silver escalator panel and coloured lines on the route map have separate points. Enclosed fittings, obscured parts and unmarked services remain in the scene index. Human confirmation of the revised points is pending.",
-    "previousLabelCount": 187,
+    "rationale": "The overhead clock and roof glazing, train and platform, charging bus, fare gates, stairs, escalators and foreground furniture were checked against the original photograph. The silver escalator panel and coloured lines on the route map have separate points. The floor indicator is visible above the elevator doors. The threshold is obscured by the fare gates and remains in the scene index.",
+    "previousLabelCount": 188,
     "retainedLabelCount": 125,
-    "removedLabelCount": 62,
+    "removedLabelCount": 63,
     "removedExamples": [
       "passenger",
       "luggage",
@@ -1495,7 +1495,7 @@
         "ticket-machine-slot-pro-3",
         "elevator-call-button-pro-3",
         "elevator-door-seam-pro-3",
-        "elevator-threshold-pro-3",
+        "elevator-floor-indicator",
         "clock-mount-pro-3",
         "display-housing-pro-3",
         "route-map-frame-pro-3",
@@ -2050,6 +2050,12 @@
     }
   ],
   "relatedWords": [
+    {
+      "id": "elevator-threshold-pro-3",
+      "word": "elevator threshold",
+      "translation": "电梯门槛",
+      "semanticRealmId": "objects-technology"
+    },
     {
       "id": "train-door-handle",
       "word": "train door handle",

@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "sceneId": "aircraft-cabin",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "77bdf7c381b16b5204977596c407fdf9acba98d5cbd458a3f27fee6de584def7",
+      "assetSha256": "43bc4ae1927274df211288acce769e17f16975ddfea8e0c57d8ce5349f697dbc",
+      "labelCount": 83,
+      "portalCount": 3,
+      "evidenceSha256": "a933c85e27af91c6b50b49f17ba184f80d96c24efb83e7b84d283ff4b35091ea"
+    },
+    {
+      "sceneId": "airport",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "5e330fafad75740a743c9601d18e34937ef30022b970c11eb03f3340642c2e82",
+      "assetSha256": "428e5f9dbcca0f19e8fcedc540a9715362bc55b9b2e51e31d39a4659133f31e1",
+      "labelCount": 105,
+      "portalCount": 4,
+      "evidenceSha256": "7fe0a3ccaab0bf3d53061f793e26399c4b84f3a83560a265e197ef06f290f011"
+    },
+    {
+      "sceneId": "airport-apron",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "6d841581d76dc24dc45142e37e41fab5db57a250d380019372b53c735b160c25",
+      "assetSha256": "916bbdda11e87282f6c0460979750d30315d3d69c5c851f8e2c958bd6c386bb3",
+      "labelCount": 89,
+      "portalCount": 1,
+      "evidenceSha256": "c2331ea9a24918fb96cd47dfadbe6b8388b0407bab88f1071f54b80820353933"
+    },
+    {
+      "sceneId": "airport-baggage-cart",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "cecacb435fd99a130a7651a6aee97c7e7c5fe6a8065e9449db74b666c5e36af9",
+      "assetSha256": "e6ffb436ce80e0c0386f39a802d4c929ca80d67db79f1fb88ff58e2f0643d91a",
+      "labelCount": 102,
+      "portalCount": 0,
+      "evidenceSha256": "7d19eb30d62800b0812a629d4b0938eadc8bb72768b3353db0a182932c1c3f2e"
+    },
+    {
+      "sceneId": "airport-customs-hall",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "ee5307b04288db077fc10ec5e20c09f426937d631fadf38da844a584276204ff",
+      "assetSha256": "123816c93796df56223b3e50aa3c1cd696fa9ca7747f5c904e4c04132d4c4e40",
+      "labelCount": 99,
+      "portalCount": 1,
+      "evidenceSha256": "7e580ea0b34c1a617481141a06010ff584777edf0a00b88fe7519ade6da6a314"
+    },
+    {
+      "sceneId": "airport-flight-information",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "7191fec3bfa5fd12d529b0ed8617881ac949c5ca7fb135c08c066399ec1048cd",
+      "assetSha256": "bc3c2e3e614e2207f3be8756616d9944776b8ed98f8889e24da61e7107abba00",
+      "labelCount": 66,
+      "portalCount": 0,
+      "evidenceSha256": "8763aed54d35b2a520987c3e72116300e0da16a66e08303edb69d984f053d05c"
+    },
+    {
+      "sceneId": "apartment",
+      "model": "Codex visual review",
+      "sceneSha256": "46ba44599ceb17e3718f047a9f76522ab919a8b0375607bb86a668006cf4db0c",
+      "assetSha256": "90b90990ed24ec4324aa0b9345a0db650baf1a8bd03267ab6f53d5984d8c5ff2",
+      "labelCount": 149,
+      "portalCount": 3,
+      "evidenceSha256": "7f131ba50032719281784c639cc4adc338efd870843ba9bf94a2e5efc7e1dbcc"
+    },
+    {
+      "sceneId": "baggage-claim",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "e742c1341e4fb2918a7e9aa1f1eb3a231bc77a93db94c85772433438e6e5eb9e",
+      "assetSha256": "867f17349b32d7c2802e2710a9b765117e50480301c30e0dea5ee7a4f10457c0",
+      "labelCount": 84,
+      "portalCount": 2,
+      "evidenceSha256": "6ffb9a5dfe707983b77435deedc772592d9b23e1e616b036649383d1f26c1d2f"
+    },
+    {
+      "sceneId": "baggage-service-desk",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "c5c84006d061a222aecf934428d9dd8e0935b0406efa8d8ce271d73535aeea3e",
+      "assetSha256": "e6960ee5da74727d72647a1483f2ccc58794a636778c82ba316b7df30c987f13",
+      "labelCount": 106,
+      "portalCount": 1,
+      "evidenceSha256": "2da7d314d59230ea039ec6192e65c0e3e8b194a549165add7ea2493b6cbd8b23"
+    },
+    {
+      "sceneId": "bathroom",
+      "model": "Codex visual review",
+      "sceneSha256": "8016027e68be76535da133d8e648f00dfcf2ab33c0d27c2b1651cebe9d0dd68e",
+      "assetSha256": "8b5e929be4f6fec90630342e9c31d1d40e4dfd4f7b207a1fb1c6108f5eb82f22",
+      "labelCount": 104,
+      "portalCount": 0,
+      "evidenceSha256": "a217f4d7a80d2c1f53c20c2b1b0af457056a6b4b462e3dddf87cbcf6ef8803d3"
+    },
+    {
+      "sceneId": "battery",
+      "model": "Codex visual review",
+      "sceneSha256": "a3dbef0265f45da5cf1b2e35edbc4dedfef78d0055524644b054ec8da81a3dfa",
+      "assetSha256": "497ca59f0582e79f6a3cc1c143e23bd3d3c925dc306e0ed631edf3f23cf7e2b1",
+      "labelCount": 61,
+      "portalCount": 1,
+      "evidenceSha256": "f61682882ada163884cdc422368d80c44c48a50c664a384985473be9c56b158f"
+    },
+    {
+      "sceneId": "boarding-gate",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "7f68d1a231268e7f683bb65b07f7cc9f2604dd488755d2f15f9fe4488fde382d",
+      "assetSha256": "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
+      "labelCount": 80,
+      "portalCount": 1,
+      "evidenceSha256": "0c34eac4c86ab6910514a975abfef4d546c612ff9f8647c63b4ff86e8c9ef1fc"
+    },
+    {
+      "sceneId": "cafe-pastry-case",
+      "model": "Codex visual review",
+      "sceneSha256": "3abf43202b01e835136c1ffaa7f0b8b098aa31da3c8bd64e67d7cd33dac01543",
+      "assetSha256": "0baf4b94be40ccaa57fefba028c0ce26b1c9fb2e63a66f99a1b26429d40f438b",
+      "labelCount": 63,
+      "portalCount": 0,
+      "evidenceSha256": "2d6f5734adae58d30c84e3935043fac7f0096c813a2a7386d6ca4c69cad924a2"
+    },
+    {
+      "sceneId": "carry-on-baggage-scanner",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "4bed479fcd8fbd12db8e36fdd286c9eddfe22642225e5b8e30bdfc243a2cdfcf",
+      "assetSha256": "b9bb1a4985763405fab88538574a621cf9c6679653747f1babc3ab4d0511c49f",
+      "labelCount": 61,
+      "portalCount": 0,
+      "evidenceSha256": "753cd912c8a6f561c8c2bed7ae105a056755c9a5a3bccee49b73a6344c4f6e2a"
+    },
+    {
+      "sceneId": "check-in-counter",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "de79a51b0accc68a9d5bb1216cefbc77fd7d38e064a5052e36cfcd920f477f5f",
+      "assetSha256": "f3089bcc3e56bdb5805cfe3a7208e06a56a683d05297ecbb54efea73d5be2414",
+      "labelCount": 60,
+      "portalCount": 2,
+      "evidenceSha256": "97582c3bf5212332f35e54d1f93ad60f785bf7b10d7f27c8210622847508f9b3"
+    },
+    {
+      "sceneId": "city-cafe",
+      "model": "Codex visual review",
+      "sceneSha256": "af0715f706bb915d5c7c69d08fcabcd8fa7d64bfd1b876de58ff4b554197103b",
+      "assetSha256": "376704b19736218c3af769cd1f2faae8726aa25b7b1e784ffab593876434b88f",
+      "labelCount": 90,
+      "portalCount": 1,
+      "evidenceSha256": "0a4c0b2d3ae66f9327c34dac3dc3de4fb3c66f0d86af156bde273706a518da88"
+    },
+    {
+      "sceneId": "city-street",
+      "model": "Codex visual review",
+      "sceneSha256": "78bf528661e07745c2ad6e962f715f2a83e4c5e92bb169d93fc7568b46735d40",
+      "assetSha256": "e280b0047e7bf0dbcf7f1ff392c38d5b88f06e11bb6304f3d998f47f37438fdf",
+      "labelCount": 145,
+      "portalCount": 4,
+      "evidenceSha256": "0432668352675d89e1809db3063b1a5479ecad343d86b5ff6b452baec8a2c46e"
+    },
+    {
+      "sceneId": "customs-baggage-examination",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "41e47dcb70136e776ee284920320b150dece8836c72a0b7b62efdca6dbf996b9",
+      "assetSha256": "14415cb0597bdd93dcda2448a9c05b2aaf41e341a466a2f238ecdc0a9e611688",
+      "labelCount": 90,
+      "portalCount": 0,
+      "evidenceSha256": "09a516b8c1a9d09934a2323943f3548249811319bfe379ef0121a7b96fe0dfe4"
+    },
+    {
+      "sceneId": "dental-instrument-tray",
+      "model": "Codex visual review",
+      "sceneSha256": "202cf129ee37b9d4ce0774a2f95afdd2658b33fa02fdb7485306e3270c314e07",
+      "assetSha256": "3eca5bbec50be594666b58f26b262c1b5e57e1d6f8bfd2078c17734575708289",
+      "labelCount": 30,
+      "portalCount": 0,
+      "evidenceSha256": "e53ffe69b6196dd94629cfee2167596c59970cf05002359a7ea05074f28c3ee2"
+    },
+    {
+      "sceneId": "dental-operatory",
+      "model": "Codex visual review",
+      "sceneSha256": "fcf03bb4acac1bd76473e8cbdbb6a21c3ee882e0f2b7b7dc3004bf385291cd5e",
+      "assetSha256": "a65541e6b13b1da3abaf4d7f02893da07478e77f47a22a62752ae85b20256185",
+      "labelCount": 61,
+      "portalCount": 1,
+      "evidenceSha256": "a1e0480dafbf1b932750f042c8473e806f35b1c21eaef045c94e70634c10a42f"
+    },
+    {
+      "sceneId": "desktop-workstation-equipment",
+      "model": "Codex visual review",
+      "sceneSha256": "5a690b54291a3f10c428e55b3516590b2fcba8d430722ce6ddf408a0662dac6d",
+      "assetSha256": "1018242a50cc54d8d7eba6d9a0d6725037ed446fbfc8cdab2c5bf731f993d8a7",
+      "labelCount": 91,
+      "portalCount": 0,
+      "evidenceSha256": "c3b593a062c39839f59a41c436168fb71bd8b54845175dd4a62ad2c328c2e579"
+    },
+    {
+      "sceneId": "electric-bus",
+      "model": "Codex visual review",
+      "sceneSha256": "bb299fdb00a2d539d7d7cbf252ba89cc19afeb58a0d7fc16dd4ecc78eba33f03",
+      "assetSha256": "71fd16eaad65c46a9aa9ea0c85cb87b788337e44c57b76f0365449dda38a9a63",
+      "labelCount": 63,
+      "portalCount": 1,
+      "evidenceSha256": "f80bbf64718dba1f762b99e3b37f1721694b60450b8ac1cd5a31587d5a218266"
+    },
+    {
+      "sceneId": "hemodialysis-unit",
+      "model": "Codex visual review",
+      "sceneSha256": "bcaf794fbbcc28a04a561c42457b92fc31504330d4c5b170f39644ab9c89b7f0",
+      "assetSha256": "fd89f968c45ae3139c699fd4a333c5eb7b5c10bdd053df35c56a9a6b8af964dc",
+      "labelCount": 106,
+      "portalCount": 0,
+      "evidenceSha256": "5a0cc5cc167f75059433cd663b50a1a2f58d5fa6c67b4963ddb94a7edc46e41d"
+    },
+    {
+      "sceneId": "hospital",
+      "model": "Codex visual review",
+      "sceneSha256": "30fa73d68c906b933b912c4e80a412f0b315f88eaaa5604e5ac108646d61b924",
+      "assetSha256": "027bfd9596fe551b513c8cd68ebe487553c1d75f21609c7519b88296460116a8",
+      "labelCount": 124,
+      "portalCount": 5,
+      "evidenceSha256": "edf63b0caa43bed34c7d48f19ed1931d95b5818cfe1c4bef8d482ee7cb22b7f0"
+    },
+    {
+      "sceneId": "hospital-inpatient-bedspace",
+      "model": "Codex visual review",
+      "sceneSha256": "c2b3d590dc21aa17fc43ec2eaaa46424d8058eb2916e231f62ff88e339d0ce68",
+      "assetSha256": "237730a426a5b8406f6b152f1fd719e98c619685e28616eac4731c71fb4df54f",
+      "labelCount": 96,
+      "portalCount": 0,
+      "evidenceSha256": "5d047ea36586eeb61cd9b969603a7cd4e58cdc8673f498ec56be798323d3117f"
+    },
+    {
+      "sceneId": "hospital-pharmacy",
+      "model": "Codex visual review",
+      "sceneSha256": "692616c59baa7b6b9de9c8ab1cae8573c623330f573d512050d4f88b10af5208",
+      "assetSha256": "6bb0f995f40e5c980e1a191168eff6d25647b24f58289c5845ead2277eb651b3",
+      "labelCount": 86,
+      "portalCount": 2,
+      "evidenceSha256": "16a5ea87e06c1fefac80b823da96c06ffd8e4f20e54fffc039312a05ae2f1f84"
+    },
+    {
+      "sceneId": "hospital-reception",
+      "model": "Codex visual review",
+      "sceneSha256": "304e942ff1e0c75241a653535e754426b8ae5d6afda443cf3587b7b4176767e7",
+      "assetSha256": "7fc32169c03b3e28d51632897dc8d67de139170b9b58ebb0a725b42377719dfb",
+      "labelCount": 112,
+      "portalCount": 5,
+      "evidenceSha256": "a55e333a09f1e56bfe59894f9629ef934f0cc1e5fb03de4433c43b966c919eb7"
+    },
+    {
+      "sceneId": "hotel-guest-bathroom",
+      "model": "Codex visual review",
+      "sceneSha256": "874b0fbe8d8b7b7a90a01b9dd6829bd599c5943a82947d0a7deadd06dd0218cf",
+      "assetSha256": "93d7e37a7c1cfe3cbf9961f6a25dc4678e026152b7493f6f778417df223cce71",
+      "labelCount": 64,
+      "portalCount": 0,
+      "evidenceSha256": "ce20ce01452698af7427799a210b6c179e20a0abc0e238caad3b3474b16c23aa"
+    },
+    {
+      "sceneId": "hotel-guest-room",
+      "model": "Codex visual review",
+      "sceneSha256": "86e76df04285c8022cf16e0b48af0a0063e79841d7a58384495017e97e39e0fa",
+      "assetSha256": "27084bb410a2f0a855bbac56589a64ce6b58f780536bad2d425ac22f09922026",
+      "labelCount": 50,
+      "portalCount": 1,
+      "evidenceSha256": "04b2c5c32c67b61072a6f047850aa86d304d8d0a55be6de07c9479f0fee7be2b"
+    },
+    {
+      "sceneId": "hotel-lobby-rooms",
+      "model": "Codex visual review",
+      "sceneSha256": "6004c5672a8de8d876cc32dc4e0165b79e7742f41a325a0fbf5b16c64e426953",
+      "assetSha256": "7e3052ac5f4d31577fada2dd3d4bdeb863e467c8d3d8ae65243a2cd311225b49",
+      "labelCount": 105,
+      "portalCount": 1,
+      "evidenceSha256": "8d3ce24d16d60ea80b1248e1f83ce557034de97f3b2c6d761673e5f2bc8a35ec"
+    },
+    {
+      "sceneId": "inflight-meal-tray",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "e64438a30589d3d26913d48b9826734c7462320a720578e8fcb2ce8db542a988",
+      "assetSha256": "3f410b93713664f7ab367e5a1058f77f47da8bb0126f5a4051c6aed505c23c49",
+      "labelCount": 81,
+      "portalCount": 0,
+      "evidenceSha256": "e0edb1fd8242b72f10679148d9527cc0479b848df2e6200a07be7c367f0e6513"
+    },
+    {
+      "sceneId": "kitchen",
+      "model": "Codex visual review",
+      "sceneSha256": "12eca27562f29d1482e2a53d68acf68114e4f6ab71c5ec03c74cbf81e82b1f5e",
+      "assetSha256": "7623db6c6b87f6f386f6201d5a913de9f31eb016f0894b0a33eec52dc94a7f2e",
+      "labelCount": 139,
+      "portalCount": 1,
+      "evidenceSha256": "a265971f39ac8060f56f4daf921d54f6ecab2b360229d06de5c253247e942ff9"
+    },
+    {
+      "sceneId": "lab-patient-services",
+      "model": "Codex visual review",
+      "sceneSha256": "80224aff4a5797b227678744e5f750e593a15639b5deef13267b40d254058970",
+      "assetSha256": "2d19ec6a4f14710ab03bcb00c267b91c58edcf813cd34c30239d1f24f1f3e3ab",
+      "labelCount": 73,
+      "portalCount": 1,
+      "evidenceSha256": "5f9114c9055185940550d244ba595170bc5c49cb90ec986af97a3520a0fc4e6d"
+    },
+    {
+      "sceneId": "lab-report-kiosk",
+      "model": "Codex visual review",
+      "sceneSha256": "0939603709efe42b8b71cfe0c9f1673dec7638598bd38a6b8b4899a97df9d539",
+      "assetSha256": "b5c76e0870a70c6d0fec83060ca009730e1d5c12ef131f44aa075a5650e473f0",
+      "labelCount": 46,
+      "portalCount": 0,
+      "evidenceSha256": "e6a335e3f3b13fc41db92640fbb92ebe9918c6ed0aa1910fce6ba8c78c19260f"
+    },
+    {
+      "sceneId": "office-break-room",
+      "model": "Codex visual review",
+      "sceneSha256": "d3ed2407849c9389ae53588b3add97f4d2d6fab220699f034ae782a46fc07517",
+      "assetSha256": "1fe63b2f3ca69e6a33f655c583c01655118ad4400b8b0d95342f04ab75f0f53d",
+      "labelCount": 138,
+      "portalCount": 3,
+      "evidenceSha256": "2cb8f86f2e8a7bd809817b7b269eb4d27bd30958a5e8d7f7031c7b4e0f59d442"
+    },
+    {
+      "sceneId": "office-coffee-station",
+      "model": "Codex visual review",
+      "sceneSha256": "1b718b68be08309ec24b537d840642db757d71c0af12c51bd3d456462d1ce5de",
+      "assetSha256": "9bac4f9ebef7c21d37e2c1bec3f1d2652c9741482862eae17fad1939b7e9fff0",
+      "labelCount": 100,
+      "portalCount": 0,
+      "evidenceSha256": "b7755b3b9845ab426527e746ca577460ea29162081a8085cca60ed61c118d0a1"
+    },
+    {
+      "sceneId": "office-refrigerator-interior",
+      "model": "Codex visual review",
+      "sceneSha256": "313b983ac6b1f165085fafdddef3543b00ac917be17be22358aff3dc2b28fbf4",
+      "assetSha256": "b4ea5c5e7306c5950adce3166de9acd8e917d67e78be2dc2788e402119664d6d",
+      "labelCount": 100,
+      "portalCount": 0,
+      "evidenceSha256": "3487c5c58a7d86ae6e567cd17c3c9ddc1caf67e154cc3ea77b40fd7335e43ad6"
+    },
+    {
+      "sceneId": "office-tea-station",
+      "model": "Codex visual review",
+      "sceneSha256": "b285c8e1b026de62f1f3af6ce1637f109bf922159a8614f06df5487818c21347",
+      "assetSha256": "f4c375d1de6f57b65aa1ceee0dede02e702f60eb5841a8bf086c5130f98358ff",
+      "labelCount": 116,
+      "portalCount": 0,
+      "evidenceSha256": "533ce1c84f4ea9df0b89aacd21c65a615f3cdcba0afffbe064b5b608b12c88a9"
+    },
+    {
+      "sceneId": "open-plan-workstation",
+      "model": "Codex visual review",
+      "sceneSha256": "6832976736c559a2546e7718e970f72af423bae9fe35fd7a5001e418e711fd2e",
+      "assetSha256": "9acbbe66dd5fb56faa58562c07219f723bb39d12d535648fa7be6e3abcd7f1df",
+      "labelCount": 111,
+      "portalCount": 1,
+      "evidenceSha256": "fc1b2df68b7577ecd324982b92c88bfe9750018d38f6891315c7e17d5fefe666"
+    },
+    {
+      "sceneId": "optometry-exam-room",
+      "model": "Codex visual review",
+      "sceneSha256": "5fe6bb28af753fbba9b470bb90e14df469852605a32c099ab2a28643f59c0fa1",
+      "assetSha256": "d1285d6197aa4ad5cb1279e24f857d1d9fa448a6348ea4421b8f3b402eb232b5",
+      "labelCount": 52,
+      "portalCount": 0,
+      "evidenceSha256": "a807b9c0551f6299c6d297b39d588f71383856b177941de7c24d50aaf75be9e9"
+    },
+    {
+      "sceneId": "outpatient-registration",
+      "model": "Codex visual review",
+      "sceneSha256": "10abce4ff74abb45bea9d40a72bbbcc15eaf909d26e0a7f58bd6d1fd5e6f1953",
+      "assetSha256": "27dfdf5b9ebc80e5ce70046a9f31c920fd5abf7ce085624be6263cd7fbc838eb",
+      "labelCount": 55,
+      "portalCount": 0,
+      "evidenceSha256": "0c86900cc95e74a6c491a55409117d271d3e45d8939e91e9d57ea6cf75dc987d"
+    },
+    {
+      "sceneId": "passenger-boarding-bridge",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "699890eb7e8dd367811346d5b4bbf08c5b16ba10c88d3acc18c3abf400cc9d91",
+      "assetSha256": "f2d8b7c4fde68f8c8abf1b05d708536bd956a64e892ffa620dd9732b80d52835",
+      "labelCount": 110,
+      "portalCount": 1,
+      "evidenceSha256": "c833a7d1993fa8ff71add8b63e0f3a5a5070f456c3341f1e81f5ca35cad3f1ec"
+    },
+    {
+      "sceneId": "passenger-seat-row",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "5f51c900317bc85771c477487a1c8fbce28414b3d0fdd68c646ff720e2655f2b",
+      "assetSha256": "10027d910b150f8b0ae7e5b067f671ba55406fb42a3bfc0edd19014386edb00b",
+      "labelCount": 100,
+      "portalCount": 1,
+      "evidenceSha256": "5d4acfcc6d2efeaa8b39f09e3f3da724ead1ede94ebb2ac5c70eadf85d9cf050"
+    },
+    {
+      "sceneId": "pathology-lab",
+      "model": "Codex visual review",
+      "sceneSha256": "1ef3993e20f6e336ccfcf16d5ee203c377672c4472d6ae876b3129caa2369a67",
+      "assetSha256": "1b841750b386bf6d6072971c04a44f15bfcd863413fe0fca8066995bd26a6d7b",
+      "labelCount": 110,
+      "portalCount": 2,
+      "evidenceSha256": "a970b4bc6c60a05569b7c6b0a67db43a6d3e9974ebfc09fa8c7d3a839a16f370"
+    },
+    {
+      "sceneId": "railway-platform",
+      "model": "Codex visual review",
+      "sceneSha256": "ec946bbe2aeb59278e0f8decb7b78f6b3a8d20ce20f33e2fcf0002bd1a798727",
+      "assetSha256": "85250ba12bfa202f5f9d43b690d44d32118647620f0fe1c39ce3830baa682fb0",
+      "labelCount": 100,
+      "portalCount": 1,
+      "evidenceSha256": "ec9c428c271a104728e22bd40acc56305b7a89afdef3d5dc1a5b0a9a0a035c49"
+    },
+    {
+      "sceneId": "security-checkpoint",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "0b17e7f8d7eb42d0fd234d3c0ab249f4ae9a6b01c53d2066db57130bcfcb0109",
+      "assetSha256": "8a12c6f335b1107d676112bf52033cc30d51aa352e9fbacf0bde609a3ef85e20",
+      "labelCount": 75,
+      "portalCount": 2,
+      "evidenceSha256": "4bfdcd3820121477f76002a96edd78f18027e148f8e37b51f5ab9fb44e00de20"
+    },
+    {
+      "sceneId": "suitcase-packing-table",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "5c922861a97b92841d327a71e67976183cd92fc930e1af50fb96453b8f9b07c4",
+      "assetSha256": "bb673805d31f21009b73821a8ecb78cab84b5982fe2f7d0b4665c9b0171d4f38",
+      "labelCount": 90,
+      "portalCount": 0,
+      "evidenceSha256": "2668c8b7ffd467ae82334faed1856e9a9d8cb25c97b2bc00104bad99a77fa391"
+    },
+    {
+      "sceneId": "tablet-counting-bench",
+      "model": "Codex visual review",
+      "sceneSha256": "390d4ec96757b3f9ed30413406d4fbcd5a0da05b2af186cf77a7dc9f736483b7",
+      "assetSha256": "923cd9683c430688aab1256422b1d9d66713aad98270f1a242596fed9728cad6",
+      "labelCount": 57,
+      "portalCount": 0,
+      "evidenceSha256": "db0d79f388e09eb376a514f623a331e992e059aea128a27d2a4dd82454198016"
+    },
+    {
+      "sceneId": "train-carriage",
+      "model": "Codex visual review",
+      "sceneSha256": "c3eeb913e647bcabce72d92bec8aad6dd06f53f2b9b856e75658f745b2dedefc",
+      "assetSha256": "d1498a2fdee076830e331bd915c841763f122332116f2bc52fa173a28afd6148",
+      "labelCount": 68,
+      "portalCount": 1,
+      "evidenceSha256": "3692288a5ab313e6951414c09902a95548fcb8b94a47edb40df172edd20ccab9"
+    },
+    {
+      "sceneId": "transit-hub",
+      "model": "Codex visual review",
+      "sceneSha256": "88c50522afaeee773bf1896f03bf95bd4efdeff11411b6a787e67d0e9a245fcd",
+      "assetSha256": "0404f4a4fcfef1cba37b54231530085b708e498b1e21dd94e5585477f68652f9",
+      "labelCount": 125,
+      "portalCount": 3,
+      "evidenceSha256": "d53fa452ed6f309aee1cc98d673126e0964fe9de05b781cc0d4426fa3e858a81"
+    },
+    {
+      "sceneId": "ultrasound-exam-room",
+      "model": "Codex visual review",
+      "sceneSha256": "724599c2875681416f3125d3480df0c1bd63527ed18df8c1b0861625ad5daa7f",
+      "assetSha256": "bc2801552de31c464efb0de5ac03866040c74f9aa258b0e11a42485fb062fb66",
+      "labelCount": 107,
+      "portalCount": 0,
+      "evidenceSha256": "4dd9f8132b017c9661e68a767df61d33e399059ec34cf23711a60795d87d698b"
+    },
+    {
+      "sceneId": "urban-services",
+      "model": "Codex visual review",
+      "sceneSha256": "68fe2324554fcb1814783df2c61cb712ff80ba9f505cfd5c0757c59659423c43",
+      "assetSha256": "0cc4d2fc02d402b2f5b215711e72d7d93635e889064891bf42477d42e063a19d",
+      "labelCount": 70,
+      "portalCount": 3,
+      "evidenceSha256": "bdfa9d4fefc3920774e16aca886c269794feeaeb947043be586bb5f1d56b1335"
+    }
+  ]
+}

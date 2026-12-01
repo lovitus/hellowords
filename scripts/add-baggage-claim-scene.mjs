@@ -121,7 +121,6 @@ const sourceZones = [
       ["security camera dome", "半球安防摄像机", 1545, 40, 3],
       ["arrival floor tile", "到达厅地砖", 1210, 415, 2],
       ["arrival wall panel", "到达厅墙板", 306, 60, 3],
-      ["reclaim display screen", "行李提取显示屏", 200, 120, 1],
       ["baggage trolley", "行李手推车", 1395.1, 375.4, 1, [31, 36, "Basket of the frontmost metal baggage trolley beside the glass doors"]],
       ["drinking fountain spout", "饮水机出水嘴", 1546.1, 395.2, 3, [5, 15, "Short upright drinking spout at the back-left of the stainless basin"]],
       ["window", "窗户", 1139, 81.6, 1, [55, 23, "High window pane above the inspection booths, between the column and the first vertical mullion"], "en-44ff7b02c80d38b2"],
@@ -191,6 +190,7 @@ const indexTerms = [
   ["arrival floor joint", "到达厅地面接缝"], ["arrivals waste container", "到达厅废物容器"],
   ["baggage inspection table", "行李检查桌"], ["conveyor access door", "输送带通道门"],
   ["container handle", "集装箱把手"], ["sorting cart", "分拣推车"],
+  ["reclaim display screen", "行李提取显示屏"],
 ];
 
 const passengerPhrases = [
@@ -340,7 +340,7 @@ function buildScene(previousScene) {
       policy: "visible-object-or-part-only",
       reviewedAsset: "/scenes/baggage-claim-premium-v1.jpg",
       reviewedAssetSha256: PUBLIC_ASSET_SHA256,
-      rationale: "The original 95 terms include 76 photographed objects and 19 index terms. Seven additional objects are marked on the photograph, including the silver suitcase, backpack pocket, baggage trolley and high window. The backpack's fabric shoulder strap and the blue case's rounded corner have been re-anchored on those parts. Hidden conveyor hardware and uncertain functions stay in the index. Two further points identify the garment bag's front zipper and the backpack's top carry loop. Passenger phrases and terms for reclaim, transfers, special baggage and damage reports appear only in the index.",
+      rationale: "The wall display above the desk is blank. Its physical screen remains marked as arrival wall display, while reclaim display screen is searchable because its function is not visible. The carousel, checked bags, backpack shoulder strap and grab loop, garment bag zipper, trolley and high window have identifiable points. Hidden conveyor hardware, passenger phrases and service terms are available in the index.",
       previousLabelCount: labels.length + removedLabelCount,
       retainedLabelCount: labels.length,
       removedLabelCount,

@@ -1326,7 +1326,7 @@
     {
       "id": "check-in-counter-kiosk-floor-plate",
       "word": "kiosk floor plate",
-      "translation": "自助机地板板",
+      "translation": "自助机落地底板",
       "x": 1441,
       "y": 695,
       "priority": 1.058,
@@ -1583,7 +1583,7 @@
     {
       "id": "check-in-counter-baggage-bin",
       "word": "baggage bin",
-      "translation": "行李箱"
+      "translation": "行李收纳筐"
     },
     {
       "id": "check-in-counter-check-in-cart-dock",
@@ -1598,7 +1598,7 @@
     {
       "id": "check-in-counter-scale-floor-plate",
       "word": "scale floor plate",
-      "translation": "秤台地板板"
+      "translation": "秤台底板"
     },
     {
       "id": "check-in-counter-kiosk-frame",

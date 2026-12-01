@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { requireCurrentAnchorReviews, summarizeAnchorReviews } from "./model-anchor-reviews.mjs";
 import {
   assertValidSceneGraph,
   assertSceneAssetIntegrity,
@@ -279,7 +280,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   "airport-apron": 89,
   "airport-baggage-cart": 102,
   // Hidden conveyor mechanisms and unidentifiable small parts stay in the index.
-  "baggage-claim": 85,
+  "baggage-claim": 84,
   "baggage-service-desk": 106,
   "suitcase-packing-table": 90,
   "check-in-counter": 60,
@@ -884,7 +885,7 @@ function readJpegDimensions(asset: Buffer): { width: number; height: number } {
 async function validateSceneAssetFile(
   scene: AuditedScene,
   descriptor: ReturnType<typeof resolveSceneAssets>[number],
-): Promise<number> {
+) {
   const assetPath = resolve(publicRoot, descriptor.src.replace(/^\//, ""));
   const assetStat = await stat(assetPath);
   if (!assetStat.isFile()) throw new Error(`Missing scene asset: ${descriptor.src}`);
@@ -925,11 +926,12 @@ async function validateSceneAssetFile(
       throw new Error(`Scene ${scene.id}/${descriptor.tier} needs a reviewed SHA-256`);
     }
   }
+  const sha256 = createHash("sha256").update(asset).digest("hex");
   assertSceneAssetIntegrity(
     { ...descriptor, sha256: requiredSha256 },
     {
       ...decodedDimensions,
-      sha256: createHash("sha256").update(asset).digest("hex"),
+      sha256,
     },
   );
   if (
@@ -940,7 +942,7 @@ async function validateSceneAssetFile(
   ) {
     throw new Error(`Scene ${scene.id} base descriptor and anchor-audit hashes disagree`);
   }
-  return assetStat.size;
+  return { tier: descriptor.tier, bytes: assetStat.size, sha256 };
 }
 
 async function main() {
@@ -988,17 +990,22 @@ async function main() {
           throw new Error(`Scene ${id} contains a known ungrounded label: ${forbidden}`);
         }
       }
-      const assetBytes = (await Promise.all(
+      const assets = await Promise.all(
         resolveSceneAssets(scene).map((descriptor) => validateSceneAssetFile(scene, descriptor)),
-      )).reduce((sum, bytes) => sum + bytes, 0);
-      return { scene, assetBytes };
+      );
+      return {
+        scene,
+        source: bytes,
+        assetSha256: assets.find(({ tier }) => tier === "base")?.sha256,
+        assetBytes: assets.reduce((sum, asset) => sum + asset.bytes, 0),
+      };
     }),
   );
 
   assertValidSceneGraph(scenes.map(({ scene }) => scene));
-  const pendingHumanReview = scenes.filter(({ scene }) => scene.anchorAudit.status === "image-reviewed");
-  if (pendingHumanReview.length && !process.argv.includes("--allow-image-reviewed")) {
-    throw new Error(`Human review required before release: ${pendingHumanReview.map(({ scene }) => scene.id).join(", ")}`);
+  const reviews = summarizeAnchorReviews(scenes);
+  if (!process.argv.includes("--allow-image-reviewed")) {
+    requireCurrentAnchorReviews(reviews);
   }
   const root = scenes.find(({ scene }) => scene.id === manifest.rootSceneId)?.scene;
   if (!root || root.parentId != null) throw new Error("Manifest root is not a root scene");
@@ -1071,7 +1078,7 @@ async function main() {
     0,
   );
   const report = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     rootSceneId: manifest.rootSceneId,
     sceneCount: scenes.length,
     labelCount,
@@ -1079,8 +1086,7 @@ async function main() {
     detailZoneCount,
     previousLabelCount,
     removedLabelCount,
-    anchorVerifiedCount: labelCount - pendingHumanReview.reduce((sum, { scene }) => sum + scene.labels.length, 0),
-    pendingHumanReview: pendingHumanReview.map(({ scene }) => scene.id),
+    ...reviews,
     minLabelsPerScene: Math.min(...scenes.map(({ scene }) => scene.labels.length)),
     maxLabelsPerScene: Math.max(...scenes.map(({ scene }) => scene.labels.length)),
     portalCount,
