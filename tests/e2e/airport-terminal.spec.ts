@@ -80,3 +80,33 @@ test("the airport terminal reads the suitcase shell and carousel island and rest
   expect(await paintedWordCount(page, "suitcase lining")).toBe(0);
   await expect(app).toHaveAttribute("data-scene-id", "airport");
 });
+
+test("baggage claim reads the garment zipper and backpack loop and finds a passenger phrase without moving the photo", async ({ page, isMobile }, testInfo) => {
+  const sha256 = await openPhotographedRoute(page, isMobile, [["airport", "Airport"], ["baggage-claim", "Baggage claim"]],
+    "/scenes/baggage-claim-premium-v1.jpg", "867f17349b32d7c2802e2710a9b765117e50480301c30e0dea5ee7a4f10457c0");
+  const viewer = page.locator(".viewer-shell:not([data-phase])");
+  const surface = viewer.locator(".scene-surface");
+  const image = viewer.locator("img.scene-art");
+  await (await image.elementHandle()).waitForElementState("stable");
+  const initialView = await surface.evaluate(el => getComputedStyle(el).transform);
+  const activate = (control: Locator) => isMobile ? control.tap() : control.click();
+  await activate(page.getByTestId("scene-word-index-toggle"));
+  const index = page.getByTestId("scene-word-index");
+  const phrase = "I think we picked up each other's bags.";
+  await index.getByRole("searchbox").fill("拿错了对方的行李");
+  const result = index.getByRole("button").filter({ has: page.getByText(phrase, { exact: true }) });
+  await expect(result, "baggage claim offers the new passenger phrase in its own index").toBeVisible();
+  await activate(result);
+  const card = page.getByRole("complementary", { name: `${phrase} word details`, exact: true });
+  await expect(card.getByText("我们可能拿错了对方的行李。", { exact: true })).toBeVisible();
+  await expect(card.getByText("相关词 · 图中未标注", { exact: true })).toBeVisible();
+  await activate(card.getByRole("button", { name: "关闭单词卡" }));
+  await expect(card).toBeHidden();
+  await expect(surface).toHaveCSS("transform", initialView);
+  await checkPaintedWords(page, isMobile, testInfo, [
+    { word: "garment bag zipper", meaning: "衣物袋拉链",
+      outlines: [[[207, 549], [210, 549], [209, 561], [206, 561]]] },
+    { word: "backpack grab loop", meaning: "背包提环",
+      outlines: [[[1158, 586], [1160, 584], [1164, 584], [1166, 587], [1163, 588], [1160, 588]]] },
+  ], sha256);
+});

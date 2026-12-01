@@ -431,6 +431,28 @@ export function computeScenePlacements(
           return;
         }
       }
+      // Slide a grazing caption along the control before a canonical slot
+      // takes it around the corner and across its object on the next frame.
+      const oldRect = rectAt(oldX, oldY, width, height);
+      for (const region of chrome) {
+        if (!rectsOverlap(oldRect, region, 0)) continue;
+        const shifts = [
+          [region.left - oldRect.right, 0], [region.right - oldRect.left, 0],
+          [0, region.top - oldRect.bottom], [0, region.bottom - oldRect.top],
+        ];
+        shifts.sort(([ax, ay], [bx, by]) => Math.hypot(ax, ay) - Math.hypot(bx, by));
+        for (const [dx, dy] of shifts) {
+          if (Math.hypot(dx, dy) > LEADER_DISTANCES[0]) break;
+          const cx = oldX + dx, cy = oldY + dy;
+          if (pointInRect(anchorX, anchorY, rectAt(cx, cy, width, height), ANCHOR_CLEARANCE)
+            || Math.hypot(cx - anchorX - from.offsetX, cy - anchorY - from.offsetY) > MAX_SLOT_SHIFT) continue;
+          const slot = freeSlot(candidate, cx, cy);
+          if (slot) {
+            occupy(candidate, slot);
+            return;
+          }
+        }
+      }
     }
     let closest: Slot | null = null;
     let smallestShift = Infinity;

@@ -88,6 +88,8 @@ const sourceZones = [
       ["olive duffel bag", "橄榄绿色旅行袋", 1175.6, 486.2, 1, [44, 18, "Olive-green cylindrical bag between the navy and brown cases on the rear belt"]],
       ["coat hanger", "衣架", 223.6, 510.2, 2, [12, 4, "Exposed triangular hanger at the neckline of the black garment bag"]],
       ["pocket", "口袋", 1227, 715.2, 2, [17, 15, "Front pocket beneath the horizontal zip on the upright black backpack"], "en-62f5d588fd39c2bb"],
+      ["garment bag zipper", "衣物袋拉链", 217.36, 580.283333, 3, [3, 12, "Light vertical zipper down the front of the black garment bag below the hanger"], undefined, 1.083],
+      ["backpack grab loop", "背包提环", 1214.29, 612.695556, 3, [6, 2, "Top arc of the short black carry loop above the upright backpack"], undefined, 1.084],
     ],
   },
   {
@@ -191,6 +193,40 @@ const indexTerms = [
   ["container handle", "集装箱把手"], ["sorting cart", "分拣推车"],
 ];
 
+const passengerPhrases = [
+  ["I think we picked up each other's bags.", "我们可能拿错了对方的行李。"],
+  ["Can we compare the numbers on our bag tags?", "我们能核对一下行李标签上的号码吗？"],
+  ["Do I need to collect my bag before my next flight?", "转乘下一班飞机前，我需要先取行李吗？"],
+  ["Where can I pick up my stroller?", "我在哪里可以领取婴儿车？"],
+  ["One of the wheels broke off my suitcase.", "我的行李箱掉了一个轮子。"],
+  ["Could you help me lift this bag off the belt?", "您能帮我把这个包从传送带上提下来吗？"],
+];
+
+const passengerTerms = [
+  ["carousel number", "行李转盘编号"],
+  ["first bag", "首件行李"],
+  ["last bag", "末件行李"],
+  ["carousel change", "行李转盘变更"],
+  ["unattended baggage", "无人看管的行李"],
+  ["self-transfer", "自助中转"],
+  ["port of entry", "入境口岸"],
+  ["baggage recheck counter", "中转行李重新托运柜台"],
+  ["oversize pickup area", "大件行李领取区"],
+  ["golf bag", "高尔夫球包"],
+  ["surfboard bag", "冲浪板袋"],
+  ["mobility scooter", "电动代步车"],
+  ["missing contents", "行李内物品缺失"],
+  ["cracked shell", "开裂的箱壳"],
+  ["torn lining", "撕破的内衬"],
+  ["split seam", "开线的接缝"],
+  ["property irregularity report", "行李运输事故记录单"],
+  ["baggage inventory form", "行李物品清单表"],
+  ["repair estimate", "维修报价单"],
+  ["essential purchases", "临时购买的必需品"],
+  ["temporary address", "临时住址"],
+  ["courier tracking number", "快递运单号"],
+];
+
 function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
@@ -241,7 +277,7 @@ function buildScene(previousScene) {
   let priorityIndex = 0;
   for (const zone of sourceZones) {
     const labelIds = [];
-    for (const [word, translation, x, y, minLevel, detail, lexemeId] of zone.labels) {
+    for (const [word, translation, x, y, minLevel, detail, lexemeId, priority] of zone.labels) {
       const id = `baggage-claim-${slugify(word)}`;
       const sourceVisualRegion = visualRegionFor(word, x, y, zone.title, detail);
       labels.push({
@@ -250,7 +286,7 @@ function buildScene(previousScene) {
         translation,
         x: scenePoint(x, "x"),
         y: scenePoint(y, "y"),
-        priority: Number((1 + priorityIndex / 1000).toFixed(6)),
+        priority: priority ?? Number((1 + priorityIndex / 1000).toFixed(6)),
         minLevel,
         ...(lexemeId && { lexemeId }),
         sourceVisualRegion: sourceVisualRegion.id,
@@ -258,7 +294,8 @@ function buildScene(previousScene) {
       });
       visualRegions.push(sourceVisualRegion);
       labelIds.push(id);
-      priorityIndex += 1;
+      // Explicit priorities let later additions keep the original labels' ordering.
+      if (priority === undefined) priorityIndex += 1;
     }
     detailZones.push({
       id: `baggage-claim-zone-${zone.id}`,
@@ -285,6 +322,7 @@ function buildScene(previousScene) {
     description: "Honey-colored curved front panel beneath the pale countertop of the left arrivals desk",
     x, y, width, height,
   });
+  const removedLabelCount = 6 + indexTerms.length;
   return {
     id: "baggage-claim",
     title: "Baggage claim",
@@ -302,10 +340,10 @@ function buildScene(previousScene) {
       policy: "visible-object-or-part-only",
       reviewedAsset: "/scenes/baggage-claim-premium-v1.jpg",
       reviewedAssetSha256: PUBLIC_ASSET_SHA256,
-      rationale: "The original 95 terms include 76 photographed objects and 19 index terms. Seven additional objects are marked on the photograph, including the silver suitcase, backpack pocket, baggage trolley and high window. The backpack's fabric shoulder strap and the blue case's rounded corner have been re-anchored on those parts. Hidden conveyor hardware and uncertain functions stay in the index.",
-      previousLabelCount: 108,
+      rationale: "The original 95 terms include 76 photographed objects and 19 index terms. Seven additional objects are marked on the photograph, including the silver suitcase, backpack pocket, baggage trolley and high window. The backpack's fabric shoulder strap and the blue case's rounded corner have been re-anchored on those parts. Hidden conveyor hardware and uncertain functions stay in the index. Two further points identify the garment bag's front zipper and the backpack's top carry loop. Passenger phrases and terms for reclaim, transfers, special baggage and damage reports appear only in the index.",
+      previousLabelCount: labels.length + removedLabelCount,
       retainedLabelCount: labels.length,
-      removedLabelCount: 6 + indexTerms.length,
+      removedLabelCount,
       removedExamples: [
         "reclaim belt tensioner",
         "arrivals waste container",
@@ -318,7 +356,7 @@ function buildScene(previousScene) {
       ],
     },
     labels,
-    relatedWords: indexTerms.map(([word, translation]) => ({ id: `baggage-claim-${slugify(word)}`, word, translation })),
+    relatedWords: [...indexTerms, ...passengerPhrases, ...passengerTerms].map(([word, translation]) => ({ id: `baggage-claim-${slugify(word)}`, word, translation })),
     portals: [customsHallEntrance, ...portals, serviceDeskPortal],
   };
 }

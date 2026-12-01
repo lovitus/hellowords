@@ -2719,17 +2719,19 @@ export function SceneViewport({
       const height = viewport.clientHeight;
       const dpr = window.devicePixelRatio || 1;
       const target = clampCamera(nextTarget, width, height);
-      const currentScale = current.fit * current.scale;
-      const targetScale = target.fit * target.scale;
-      const dx = visibleAxisTravel(current.x, target.x, currentScale, targetScale, scene.width, width);
-      const dy = visibleAxisTravel(current.y, target.y, currentScale, targetScale, scene.height, height);
-      // Both axis maxima meet at a corner of the visible image rectangle.
       const progress = cameraAnimationProgress(now, motion.startedAt, WHEEL_SETTLE_MS);
-      const settled = progress === 1 || Math.hypot(dx, dy) * dpr < 1;
-      const camera = settled ? target : clampCamera({
+      const proposed = progress === 1 ? target : clampCamera({
         ...interpolateZoomCamera(motion.from, target, 1 - (1 - progress) ** 4),
         fit: target.fit,
       }, width, height);
+      // If this frame already lands within a device pixel, paint the exact
+      // resting view now, including its settled word positions.
+      const scale = proposed.fit * proposed.scale;
+      const targetScale = target.fit * target.scale;
+      const dx = visibleAxisTravel(proposed.x, target.x, scale, targetScale, scene.width, width);
+      const dy = visibleAxisTravel(proposed.y, target.y, scale, targetScale, scene.height, height);
+      const settled = progress === 1 || Math.hypot(dx, dy) * dpr < 1;
+      const camera = settled ? target : proposed;
       if (frameRef.current !== null) {
         cancelAnimationFrame(frameRef.current);
         frameRef.current = null;

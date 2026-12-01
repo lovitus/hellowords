@@ -17,7 +17,7 @@ async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(resolve(sceneRoot, file), "utf8")) as T;
 }
 
-test("baggage claim pairs 83 photographed objects with 19 index terms", async () => {
+test("baggage claim pairs 85 photographed objects and parts with 47 index entries", async () => {
   const scene = await readJson<{
     id: string;
     parentId: string;
@@ -41,21 +41,21 @@ test("baggage claim pairs 83 photographed objects with 19 index terms", async ()
   assert.equal(scene.id, "baggage-claim");
   assert.equal(scene.parentId, "airport");
   assert.deepEqual([scene.width, scene.height], [1_600, 900]);
-  assert.equal(scene.labels.length, 83);
-  assert.equal(scene.relatedWords.length, 19);
+  assert.equal(scene.labels.length, 85);
+  assert.equal(scene.relatedWords.length, 47);
   assert.ok(scene.relatedWords.every(word => !("x" in word) && !("y" in word)));
-  assert.equal(new Set([...scene.labels, ...scene.relatedWords].map(word => word.id)).size, 102);
+  assert.equal(new Set([...scene.labels, ...scene.relatedWords].map(word => word.id)).size, 132);
   assert.equal(scene.visualRegions.length, scene.labels.length + scene.portals.length);
   assert.deepEqual(scene.detailZones.map((zone) => [zone.id, zone.labelIds.length]), [
     ["baggage-claim-zone-reclaim-carousel", 13],
-    ["baggage-claim-zone-luggage-detail", 24],
+    ["baggage-claim-zone-luggage-detail", 26],
     ["baggage-claim-zone-arrival-facilities", 22],
     ["baggage-claim-zone-customs-inspection", 15],
     ["baggage-claim-zone-reception-and-architecture", 9],
   ]);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => scene.labels.filter((label) => label.minLevel === level).length),
-    [18, 22, 24, 12, 7],
+    [18, 22, 24, 14, 7],
   );
   assert.deepEqual(
     scene.portals.map(({ childSceneId }) => childSceneId),
@@ -63,8 +63,10 @@ test("baggage claim pairs 83 photographed objects with 19 index terms", async ()
   );
   assert.ok(["image-reviewed", "human-verified"].includes(scene.anchorAudit.status));
   assert.equal(scene.anchorAudit.policy, "visible-object-or-part-only");
-  assert.equal(scene.anchorAudit.previousLabelCount - scene.anchorAudit.retainedLabelCount, 6 + scene.relatedWords.length);
-  assert.equal(scene.anchorAudit.removedLabelCount, 6 + scene.relatedWords.length);
+  // The 19 original index terms and six historical removals once had anchors.
+  assert.equal(scene.anchorAudit.retainedLabelCount, scene.labels.length);
+  assert.equal(scene.anchorAudit.previousLabelCount - scene.anchorAudit.retainedLabelCount, 25);
+  assert.equal(scene.anchorAudit.removedLabelCount, 25);
 
   const assetPath = resolve(projectRoot, "public", scene.asset.replace(/^\//u, ""));
   const bytes = await readFile(assetPath);
@@ -80,7 +82,7 @@ test("baggage claim pairs 83 photographed objects with 19 index terms", async ()
     for (const label of other.labels) existingWords.add(label.word.toLocaleLowerCase());
   }
   const words = new Set([...scene.labels, ...scene.relatedWords].map((label) => label.word.toLocaleLowerCase()));
-  assert.equal(words.size, 102);
+  assert.equal(words.size, 132);
   const repeatedWords = [...words].filter(word => existingWords.has(word)).sort();
   assert.deepEqual(repeatedWords, ["pocket", "window"]);
   assert.deepEqual(

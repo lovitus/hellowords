@@ -279,7 +279,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   "airport-apron": 89,
   "airport-baggage-cart": 102,
   // Hidden conveyor mechanisms and unidentifiable small parts stay in the index.
-  "baggage-claim": 83,
+  "baggage-claim": 85,
   "baggage-service-desk": 106,
   "suitcase-packing-table": 90,
   "check-in-counter": 60,
