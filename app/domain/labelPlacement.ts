@@ -729,24 +729,36 @@ export function computeScenePlacements(
         continue;
       }
       ownSlot.released = true;
+      const tryReturnSlot = (ox: number, oy: number): Slot | null => {
+        if ((ox - old.offsetX) ** 2 + (oy - old.offsetY) ** 2 > MAX_SLOT_SHIFT ** 2
+          || Math.hypot(ox - home.offsetX, oy - home.offsetY) > remaining
+          || (Math.abs(ox) <= candidate.width / 2 + ANCHOR_CLEARANCE
+            && Math.abs(oy) <= candidate.height / 2 + ANCHOR_CLEARANCE)) return null;
+        const x = candidate.anchorX + ox;
+        const y = candidate.anchorY + oy;
+        blockingSlot = undefined;
+        const nearby = freeSlot(candidate, x, y);
+        if (!nearby && blockingSlot) return clearNeighbor(blockingSlot, candidate, x, y);
+        return nearby;
+      };
       let slot: Slot | null = null;
       const row = candidate.height + pillGap;
       for (const step of RETURN_APPROACH_DISTANCES) {
         for (const side of [0, -row / 2, row / 2, -row, row, -2 * row, 2 * row]) {
-          if (step * step + side * side > MAX_SLOT_SHIFT ** 2) continue;
           const ox = old.offsetX + (dx * step - dy * side) / distance;
           const oy = old.offsetY + (dy * step + dx * side) / distance;
-          if (Math.hypot(ox - home.offsetX, oy - home.offsetY) > remaining) continue;
-          if (Math.abs(ox) <= candidate.width / 2 + ANCHOR_CLEARANCE
-            && Math.abs(oy) <= candidate.height / 2 + ANCHOR_CLEARANCE) continue;
-          const x = candidate.anchorX + ox;
-          const y = candidate.anchorY + oy;
-          blockingSlot = undefined;
-          slot = freeSlot(candidate, x, y);
-          if (!slot && blockingSlot) slot = clearNeighbor(blockingSlot, candidate, x, y);
+          slot = tryReturnSlot(ox, oy);
           if (slot) break;
         }
         if (slot) break;
+      }
+      if (!slot) {
+        // Between the edge and a neighbour the only open row can be flush
+        // with the viewport, between the sampled paths towards the new slot.
+        for (const edgeY of [top + candidate.height / 2, bottom - candidate.height / 2]) {
+          slot = tryReturnSlot(old.offsetX, edgeY - candidate.anchorY);
+          if (slot) break;
+        }
       }
       if (slot) occupy(candidate, slot, current.layoutOffset ?? current);
       else ownSlot.released = false;

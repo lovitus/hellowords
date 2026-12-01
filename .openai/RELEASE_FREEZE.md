@@ -12,4 +12,6 @@ Before either release, run the matching preflight and then `npm run verify:full`
 - Milestone: `npm run release:check -- --milestone`
 - Explicit preview: `HELLOWORDS_EXPLICIT_PREVIEW_APPROVAL=YES npm run release:check -- --explicit-user-preview`
 
+Both preflights require current anchor reviews. A historical human review retains its provenance. An `image-reviewed` scene qualifies with a visual-model receipt for its exact scene JSON, photo and complete anchor and portal counts. The receipt identifies the retained evidence in `scripts/data/model-anchor-reviews.json`.
+
 One authorized batch produces one public version. A failed check, a partial batch, a single-scene completion, or an agent completion must not create a Sites version. Local development and local previews remain allowed.
