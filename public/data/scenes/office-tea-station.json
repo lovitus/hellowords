@@ -1161,8 +1161,8 @@
       "id": "office-tea-station-mesh-shell",
       "word": "mesh shell",
       "translation": "网状球壳",
-      "x": 1398,
-      "y": 766,
+      "x": 1366,
+      "y": 732,
       "priority": 1.113,
       "minLevel": 3,
       "sourceVisualRegion": "photo-office-tea-station-mesh-shell"
@@ -2294,8 +2294,8 @@
       "id": "photo-office-tea-station-mesh-shell",
       "description": "mesh shell in the mint and tea ball area",
       "kind": "part",
-      "x": 1391.5,
-      "y": 759.5,
+      "x": 1359.5,
+      "y": 725.5,
       "width": 13,
       "height": 13
     },

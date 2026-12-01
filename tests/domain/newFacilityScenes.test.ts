@@ -187,10 +187,10 @@ const contracts = [
     parentId: "emergency-department",
     asset: "/scenes/hospital-inpatient-bedspace-premium-v1.jpg",
     sha256: "237730a426a5b8406f6b152f1fd719e98c619685e28616eac4731c71fb4df54f",
-    labels: 97,
-    related: 53,
+    labels: 96,
+    related: 54,
     audit: "image-reviewed",
-    zoneSizes: [13, 16, 13, 17, 13, 25],
+    zoneSizes: [13, 16, 13, 17, 13, 24],
   },
   {
     id: "emergency-triage-reception",

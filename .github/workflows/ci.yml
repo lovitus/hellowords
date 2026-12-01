@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
       milestone_release_preflight:
-        description: Run the 10k public-release preflight and verify the clean commit; does not publish
+        description: Verify the 10k public-release candidate, scene review receipts and clean commit without publishing
         type: boolean
         default: false
 
@@ -38,7 +38,7 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - name: Check 10k milestone release preflight
+      - name: Check 10k milestone eligibility and current scene review receipts
         if: ${{ inputs.milestone_release_preflight }}
         run: npm run release:check -- --milestone
       - run: npm run lint

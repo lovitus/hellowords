@@ -1122,7 +1122,7 @@ export function SceneViewport({
   }, [scene.portals]);
 
   const viewerInteractive = transitionPhase === "active" && !interactionLocked && !motionFrozen;
-  const viewerInteractiveRef = useRef(viewerInteractive);
+  const viewerInteractiveRef = useRef(false);
   const meaningVisibleRef = useRef(meaningVisible);
   const canEncounterWords = viewerInteractive && !wordIndexOpen;
   const updateLabelDwell = useCallback(function advance(visibleIds: Iterable<string>) {
@@ -1157,7 +1157,7 @@ export function SceneViewport({
     if (canEncounterWords) return () => updateLabelDwell([]);
   }, [canEncounterWords, updateLabelDwell]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     onMotionFrozenChange?.(motionFrozen);
   }, [motionFrozen, onMotionFrozenChange]);
 
@@ -1418,7 +1418,7 @@ export function SceneViewport({
       && zoomDirectionRef.current === "out"
       && (wheelTargetRef.current?.scale ?? Number.POSITIVE_INFINITY) < EXIT_SCALE
     );
-    const frameMotionFrozen = committingRef.current
+    const frameMotionFrozen = motionFrozen || committingRef.current
       || continuitySettlingRef.current
       || imminentParentExit;
     syncMotionFrozenLayer(labelLayer, frameMotionFrozen);
@@ -2143,7 +2143,7 @@ export function SceneViewport({
       }
       setAttributeIfChanged(summaryElement, "aria-label", "继续放大，显示下一批词");
     }
-  }, [atlasOverviewMode, canEncounterWords, clampCamera, continuousTileDirection, continuousTileState, initialView, labelSemanticStyles, labelsById, onCameraFrame, positionAtlasCategories, reconcileSceneAssetForCamera, scene, sceneLabelIds, sceneWordCandidates, showPortalPreview, updateLabelDwell, vocabularyZoomCues, wordIndexOpen]);
+  }, [atlasOverviewMode, canEncounterWords, clampCamera, continuousTileDirection, continuousTileState, initialView, labelSemanticStyles, labelsById, motionFrozen, onCameraFrame, positionAtlasCategories, reconcileSceneAssetForCamera, scene, sceneLabelIds, sceneWordCandidates, showPortalPreview, updateLabelDwell, vocabularyZoomCues, wordIndexOpen]);
 
   useLayoutEffect(() => {
     if (pendingLabelWindowPaintRef.current) {
@@ -3057,7 +3057,9 @@ export function SceneViewport({
     requestCameraFrame();
   }, [focusedDetailZoneId, requestCameraFrame, wordIndexOpen]);
 
-  useEffect(() => {
+  // Install the entry camera before the first animation frame can paint or
+  // accept input. The authored image dimensions may exceed the viewport.
+  useLayoutEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     if (initializedSceneRef.current !== scene.id) {

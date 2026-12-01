@@ -857,7 +857,7 @@ test("transit hub preserves its expanded rail, concourse and mobility vocabulary
   const hub = scenes.find((scene) => scene.id === "transit-hub");
   assert.ok(hub);
   assert.equal(hub.labels.length, 125);
-  assert.equal(hub.relatedWords?.length, 50);
+  assert.equal(hub.relatedWords?.length, 51);
   assert.equal(new Set(hub.labels.map(label => `${label.x},${label.y}`)).size, hub.labels.length);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
@@ -902,6 +902,7 @@ test("transit hub preserves its expanded rail, concourse and mobility vocabulary
     "ticket validator",
     "ceiling beam joint",
     "escalator balustrade",
+    "elevator floor indicator",
     "fare gate pedestal",
     "route map frame",
   ]) {
@@ -909,7 +910,7 @@ test("transit hub preserves its expanded rail, concourse and mobility vocabulary
   }
   const index = new Set(hub.relatedWords?.map(({ word }) => word));
   for (const word of ["bicycle saddle", "bicycle pedal", "train door handle", "bus front grille",
-    "boarding marker", "escalator comb", "wayfinding panel", "overhead mast"]) {
+    "boarding marker", "escalator comb", "wayfinding panel", "overhead mast", "elevator threshold"]) {
     assert.ok(index.has(word) && !words.has(word), `${word} is searchable without an unsupported photographic marker`);
   }
   assert.deepEqual(
@@ -3205,7 +3206,7 @@ test("urban services adds hospital, airport and office vocabulary without breaki
     ["hospital-pharmacy", 86, 7, "hospital", ["medicine shelf", "dispensing counter", "tablet", "automated dispensing cabinet", "rolling cart", "computer terminal", "pill counting tray", "mortar bowl", "graduated cylinder", "medicine bin", "pump dispenser"]],
     ["tablet-counting-bench", 57, 6, "hospital-pharmacy", ["pill counting tray", "tablet", "counting spatula", "blister pack", "paper bag", "mortar", "pestle", "measuring cup", "label roll", "cardboard core", "bin", "fold", "shiny"]],
     ["airport", 105, 5, "urban-services", ["check in counter", "kiosk screen", "security screening", "detector arch", "jet bridge", "baggage carousel", "runway", "control tower", "aircraft fuselage", "carousel island", "luggage shell"]],
-    ["baggage-claim", 85, 5, "airport", ["reclaim carousel", "hard-shell suitcase", "silver suitcase", "claim tag", "arrival foyer", "cart bay", "customs booth", "inspection tray", "arrivals reception counter", "arrival wall clock", "security camera dome"]],
+    ["baggage-claim", 84, 5, "airport", ["reclaim carousel", "hard-shell suitcase", "silver suitcase", "claim tag", "arrival foyer", "cart bay", "customs booth", "inspection tray", "arrivals reception counter", "arrival wall clock", "security camera dome"]],
     ["baggage-service-desk", 106, 7, "baggage-claim", ["desk bell", "clipboard", "luggage tag", "open suitcase", "wooden counter"]],
     ["suitcase-packing-table", 90, 8, "baggage-service-desk", ["T-shirt", "scarf", "socks", "travel adapter", "sunglasses", "toothbrush"]],
     ["passenger-seat-row", 100, 7, "aircraft-cabin", ["seatback screen", "neck pillow", "headphones", "lap belt", "meal tray"]],

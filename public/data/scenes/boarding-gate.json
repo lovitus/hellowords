@@ -39,10 +39,10 @@
       "id": "boarding-gate-region-lounge-seat-cushion",
       "description": "Pixel-audited “lounge seat cushion” inside the Gate lounge crop of the airport photograph",
       "kind": "part",
-      "x": 49,
-      "y": 695,
-      "width": 40,
-      "height": 40
+      "x": 72,
+      "y": 710,
+      "width": 36,
+      "height": 14
     },
     {
       "id": "boarding-gate-region-gate-wall-panel",
@@ -534,19 +534,19 @@
       "id": "boarding-gate-region-aircraft-door-seal",
       "description": "Pixel-audited “aircraft door seal” inside the Aircraft doorway and cabin crop of the airport photograph",
       "kind": "part",
-      "x": 1447,
-      "y": 289,
-      "width": 40,
-      "height": 40
+      "x": 1374,
+      "y": 181,
+      "width": 12,
+      "height": 3
     },
     {
       "id": "boarding-gate-region-aircraft-handrail",
       "description": "Pixel-audited “aircraft handrail” inside the Aircraft doorway and cabin crop of the airport photograph",
       "kind": "part",
-      "x": 1435,
-      "y": 349,
-      "width": 40,
-      "height": 40
+      "x": 1448,
+      "y": 328,
+      "width": 5,
+      "height": 34
     },
     {
       "id": "boarding-gate-region-aircraft-galley-curtain",
@@ -949,8 +949,8 @@
       "id": "boarding-gate-lounge-seat-cushion",
       "word": "lounge seat cushion",
       "translation": "候机座椅坐垫",
-      "x": 69,
-      "y": 715,
+      "x": 90,
+      "y": 717,
       "priority": 1.005,
       "minLevel": 2,
       "sourceVisualRegion": "boarding-gate-region-lounge-seat-cushion"
@@ -1500,8 +1500,8 @@
       "id": "boarding-gate-aircraft-door-seal",
       "word": "aircraft door seal",
       "translation": "飞机舱门密封条",
-      "x": 1467,
-      "y": 309,
+      "x": 1380,
+      "y": 182,
       "priority": 1.084,
       "minLevel": 3,
       "sourceVisualRegion": "boarding-gate-region-aircraft-door-seal"
@@ -1510,8 +1510,8 @@
       "id": "boarding-gate-aircraft-handrail",
       "word": "aircraft handrail",
       "translation": "飞机舱门扶手",
-      "x": 1455,
-      "y": 369,
+      "x": 1450,
+      "y": 345,
       "priority": 1.085,
       "minLevel": 4,
       "sourceVisualRegion": "boarding-gate-region-aircraft-handrail"
