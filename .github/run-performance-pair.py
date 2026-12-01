@@ -16,7 +16,7 @@ import traceback
 
 CONTROL = Path(__file__).resolve().parent
 PRODUCT = Path.cwd()
-ORIGINAL = PRODUCT.parent / "original-4255"
+ORIGINAL = PRODUCT.parent / "original-baseline"
 STAGING = PRODUCT.parent / "performance-pair-staging"
 TEMP = Path(os.environ["RUNNER_TEMP"])
 READINGS = TEMP / "readings"

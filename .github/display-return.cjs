@@ -7,6 +7,7 @@ const paintedWords = [require("./soap-overview.json"), require("./ceiling-overvi
 const photographedWords = require("./photo-object-reading.json");
 const indexCase = require("./scene-index-case.json");
 const baggageCase = require("./baggage-claim-case.json");
+const foldedMapCase = require("./folded-map-case.json");
 const work = process.env.RUNNER_TEMP;
 
 function attachmentBytes(result, name, type) {
@@ -19,6 +20,28 @@ function observed(result, name) {
   const json = attachmentBytes(result, `${name}-result`, "application/json");
   const image = attachmentBytes(result, name, "image/png");
   return json && image?.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")) ? JSON.parse(json) : null;
+}
+
+function foldedMapReading(result, errors) {
+  const attachment = attachmentBytes(result, foldedMapCase.attachment, "application/json");
+  const data = attachment && JSON.parse(attachment);
+  const {label, title} = data ?? {};
+  if (data?.word !== foldedMapCase.word ||
+      ![label?.clickX, label?.clickY, title?.x, title?.y].every(Number.isFinite) ||
+      ![label?.width, label?.height, title?.width, title?.height].every(v => Number.isFinite(v) && v > 0)) {
+    return {foldedMapReading: true, foldedMapGreen: false, foldedMapRed: false};
+  }
+  const overlapWidth = Math.min(label.clickX + label.width / 2, title.x + title.width)
+    - Math.max(label.clickX - label.width / 2, title.x);
+  const overlapHeight = Math.min(label.clickY + label.height / 2, title.y + title.height)
+    - Math.max(label.clickY - label.height / 2, title.y);
+  const measured = overlapWidth === data.overlapWidth && overlapHeight === data.overlapHeight;
+  const covered = overlapWidth > 0 && overlapHeight > 0;
+  const screenshot = attachmentBytes(result, "screenshot", "image/png");
+  const foldedMapRed = measured && covered && result.status === "failed" && errors.length === 1
+    && errors[0] === foldedMapCase.error && screenshot?.subarray(0, 8).toString("hex") === "89504e470d0a1a0a";
+  return {foldedMapReading: true, foldedMapRed: Boolean(foldedMapRed),
+    foldedMapGreen: measured && !covered && result.status === "passed" && !errors.length, overlapWidth, overlapHeight};
 }
 
 function baggageReading(result, errors) {
@@ -126,14 +149,16 @@ module.exports = class DisplayReturnReporter {
     const object = photographedWords.find(spec => file === spec.file && test.title === spec.title && device === spec.device);
     const indexPagination = file === indexCase.file && test.title === indexCase.title && device === indexCase.device;
     const baggage = file === baggageCase.file && test.title === baggageCase.title;
+    const foldedMap = file === foldedMapCase.file && test.title === foldedMapCase.title;
     const returning = file === "label-zoom-retention.spec.ts" ? targets.get(test.title) : undefined;
-    const contract = object ?? painted ?? returning ?? (baggage ? baggageCase : undefined);
+    const contract = object ?? painted ?? returning ?? (baggage ? baggageCase : undefined) ?? (foldedMap ? foldedMapCase : undefined);
     const target = Boolean(contract || indexPagination);
     const failures = returning ? result.errors.map(error => classifyReturnError(error, returning.wordId)).filter(Boolean) : [];
     const errors = result.errors.map(e => stripVTControlCharacters(e.message ?? "").split(/\r?\n/, 1)[0].replace(/^Error: /, ""));
     const firstError = errors[0] ?? "";
     const tap = object && objectTap(result, object, errors);
     const luggage = baggage && baggageReading(result, errors);
+    const conveyor = foldedMap && device === foldedMapCase.device && foldedMapReading(result, errors);
     const paginationRed = indexPagination && result.status === "failed" && errors.length === 1 && firstError === indexCase.error;
     const missingAtClick = Boolean(painted) && result.status === "failed" && result.errors.length === 1
       && firstError.replace(/^Error: /, "") === `word ${painted.wordId} must be painted on the label canvas`;
@@ -148,17 +173,18 @@ module.exports = class DisplayReturnReporter {
       scene: contract?.scene,
       wordId: contract?.wordId,
       missingAtClick,
-      plannedMobileSkip: Boolean(painted) && result.status === "skipped" && result.annotations.some(
-        ({ type, description }) => type === "skip" && description === painted.mobileSkip),
+      plannedMobileSkip: Boolean(contract?.mobileSkip) && device === "mobile-chromium" && result.status === "skipped"
+        && result.annotations.some(({ type, description }) => type === "skip" && description === contract.mobileSkip),
       returnWindowFailed: result.status === "failed" && failures.length > 0,
       returnWindowFailures: failures,
       ...tap,
       ...luggage,
+      ...conveyor,
       indexPagination,
       paginationRed,
       gardenFrameCount: returning?.scene === "community-garden" && device === "chromium" ? gardenFrameCount(result) : undefined,
       otherErrorCount: result.errors.length - failures.length - Number(missingAtClick) - (tap?.photoErrors ?? 0) - Number(paginationRed)
-        - Number(Boolean(luggage?.baggageRed)),
+        - Number(Boolean(luggage?.baggageRed)) - Number(Boolean(conveyor?.foldedMapRed)),
     });
     if (result.errors.length) fs.writeFileSync(path.join(directory, "errors.json"), JSON.stringify(result.errors));
     if (!target && !result.errors.length) return;

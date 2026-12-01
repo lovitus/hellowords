@@ -1,0 +1,12 @@
+{
+  "file": "airport-bag-drop.spec.ts",
+  "title": "folded airport minimap leaves the conveyor words readable after a pan",
+  "device": "chromium",
+  "scene": "airport-conveyor-drive-unit",
+  "wordId": "airport-conveyor-drive-unit-far-belt-edge",
+  "word": "Airport far belt edge",
+  "meaning": "机场远侧带边",
+  "attachment": "folded-conveyor-label",
+  "error": "the folded minimap must leave the entire far belt edge caption visible",
+  "mobileSkip": "The overlap was observed in the desktop conveyor view."
+}

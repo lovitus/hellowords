@@ -40,7 +40,7 @@ def verify_zip(archive, spec, dest=None):
         require(hashlib.sha256(raw).hexdigest() == spec["manifest"], "Manifest digest differs")
         manifest = json.loads(raw)
         expected = {"dist/" + r["path"]: (r["bytes"], r["sha256"]) for r in manifest["files"]}
-        require(manifest["gitSha"] == spec["source"] and len(expected) == len(manifest["files"]) == 436,
+        require(manifest["gitSha"] == spec["source"] and len(expected) == len(manifest["files"]) == spec["files"],
                 "Source or number of production files differs")
         expected[MANIFEST] = (len(raw), spec["manifest"])
         require(len(zipped.namelist()) == len(expected) and set(zipped.namelist()) == expected.keys(),
@@ -59,7 +59,7 @@ def verify_zip(archive, spec, dest=None):
                 item.parent.mkdir(parents=True, exist_ok=True)
                 with zipped.open(member) as src, item.open("xb") as out:
                     shutil.copyfileobj(src, out)
-    return {**spec, "files": 436}
+    return spec
 
 
 def main():
@@ -70,7 +70,7 @@ def main():
     temp = Path(os.environ["RUNNER_TEMP"])
     evidence = temp / "evidence"
     evidence.mkdir(exist_ok=True)
-    archive = temp / "original-4255.zip"
+    archive = temp / "original-baseline.zip"
     if args.unpack is None:
         endpoint = f"{API}/{EXPECTED['artifact']}"
         verify_metadata(json.loads(subprocess.check_output(["gh", "api", endpoint], timeout=35)), EXPECTED)

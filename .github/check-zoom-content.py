@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 import subprocess
 
-BASE = "636f9ccb098993cd6347a72fb82cb3c235b532ea"
+HERE = Path(__file__).resolve().parent
+BASE = json.loads((HERE / "zoom-baseline.json").read_bytes())["source"]
 PUBLIC = ("public/data", "public/scenes")
 
 
@@ -41,6 +42,9 @@ def main():
     old, new = (scene_files(sha) for sha in (BASE, candidate))
     changed = {p: [old.get(p), new.get(p)] for p in sorted(old.keys() | new.keys()) if old.get(p) != new.get(p)}
     changed_paths = [p.decode() for p in git("diff", "--name-only", "--no-renames", "-z", BASE, candidate).split(b"\0") if p]
+    folded_map = json.loads((HERE / "folded-map-case.json").read_bytes())
+    if "tests/e2e/" + folded_map["file"] not in changed_paths:
+        raise ValueError("The candidate does not contain the folded minimap regression")
     def blobs(sha):
         entries = git("ls-tree", "-rz", sha, "--", *changed_paths).split(b"\0")
         return {p.decode(): head.split()[2].decode() for entry in entries if entry for head, p in [entry.split(b"\t", 1)]}
