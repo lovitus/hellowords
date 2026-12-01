@@ -349,6 +349,24 @@
       "height": 14.34644
     },
     {
+      "id": "baggage-claim-region-garment-bag-zipper",
+      "description": "Light vertical zipper down the front of the black garment bag below the hanger",
+      "kind": "part",
+      "x": 206.564593,
+      "y": 549.261424,
+      "width": 2.870813,
+      "height": 11.477152
+    },
+    {
+      "id": "baggage-claim-region-backpack-grab-loop",
+      "description": "Top arc of the short black carry loop above the upright backpack",
+      "kind": "part",
+      "x": 1159.129187,
+      "y": 585.043571,
+      "width": 5.741627,
+      "height": 1.912859
+    },
+    {
       "id": "baggage-claim-region-arrival-foyer",
       "description": "Pixel-audited “arrival foyer” inside the Arrival facilities crop of the baggage-claim photograph",
       "kind": "part",
@@ -842,7 +860,9 @@
         "baggage-claim-silver-suitcase",
         "baggage-claim-olive-duffel-bag",
         "baggage-claim-coat-hanger",
-        "baggage-claim-pocket"
+        "baggage-claim-pocket",
+        "baggage-claim-garment-bag-zipper",
+        "baggage-claim-backpack-grab-loop"
       ]
     },
     {
@@ -936,9 +956,9 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/baggage-claim-premium-v1.jpg",
     "reviewedAssetSha256": "867f17349b32d7c2802e2710a9b765117e50480301c30e0dea5ee7a4f10457c0",
-    "rationale": "The original 95 terms include 76 photographed objects and 19 index terms. Seven additional objects are marked on the photograph, including the silver suitcase, backpack pocket, baggage trolley and high window. The backpack's fabric shoulder strap and the blue case's rounded corner have been re-anchored on those parts. Hidden conveyor hardware and uncertain functions stay in the index.",
-    "previousLabelCount": 108,
-    "retainedLabelCount": 83,
+    "rationale": "The original 95 terms include 76 photographed objects and 19 index terms. Seven additional objects are marked on the photograph, including the silver suitcase, backpack pocket, baggage trolley and high window. The backpack's fabric shoulder strap and the blue case's rounded corner have been re-anchored on those parts. Hidden conveyor hardware and uncertain functions stay in the index. Two further points identify the garment bag's front zipper and the backpack's top carry loop. Passenger phrases and terms for reclaim, transfers, special baggage and damage reports appear only in the index.",
+    "previousLabelCount": 110,
+    "retainedLabelCount": 85,
     "removedLabelCount": 25,
     "removedExamples": [
       "reclaim belt tensioner",
@@ -1358,6 +1378,28 @@
       "minLevel": 2,
       "lexemeId": "en-62f5d588fd39c2bb",
       "sourceVisualRegion": "baggage-claim-region-pocket",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "baggage-claim-garment-bag-zipper",
+      "word": "garment bag zipper",
+      "translation": "衣物袋拉链",
+      "x": 208,
+      "y": 555,
+      "priority": 1.083,
+      "minLevel": 3,
+      "sourceVisualRegion": "baggage-claim-region-garment-bag-zipper",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "baggage-claim-backpack-grab-loop",
+      "word": "backpack grab loop",
+      "translation": "背包提环",
+      "x": 1162,
+      "y": 586,
+      "priority": 1.084,
+      "minLevel": 3,
+      "sourceVisualRegion": "baggage-claim-region-backpack-grab-loop",
       "semanticRealmId": "objects-technology"
     },
     {
@@ -1963,6 +2005,146 @@
       "id": "baggage-claim-sorting-cart",
       "word": "sorting cart",
       "translation": "分拣推车"
+    },
+    {
+      "id": "baggage-claim-i-think-we-picked-up-each-other-s-bags",
+      "word": "I think we picked up each other's bags.",
+      "translation": "我们可能拿错了对方的行李。"
+    },
+    {
+      "id": "baggage-claim-can-we-compare-the-numbers-on-our-bag-tags",
+      "word": "Can we compare the numbers on our bag tags?",
+      "translation": "我们能核对一下行李标签上的号码吗？"
+    },
+    {
+      "id": "baggage-claim-do-i-need-to-collect-my-bag-before-my-next-flight",
+      "word": "Do I need to collect my bag before my next flight?",
+      "translation": "转乘下一班飞机前，我需要先取行李吗？"
+    },
+    {
+      "id": "baggage-claim-where-can-i-pick-up-my-stroller",
+      "word": "Where can I pick up my stroller?",
+      "translation": "我在哪里可以领取婴儿车？"
+    },
+    {
+      "id": "baggage-claim-one-of-the-wheels-broke-off-my-suitcase",
+      "word": "One of the wheels broke off my suitcase.",
+      "translation": "我的行李箱掉了一个轮子。"
+    },
+    {
+      "id": "baggage-claim-could-you-help-me-lift-this-bag-off-the-belt",
+      "word": "Could you help me lift this bag off the belt?",
+      "translation": "您能帮我把这个包从传送带上提下来吗？"
+    },
+    {
+      "id": "baggage-claim-carousel-number",
+      "word": "carousel number",
+      "translation": "行李转盘编号"
+    },
+    {
+      "id": "baggage-claim-first-bag",
+      "word": "first bag",
+      "translation": "首件行李"
+    },
+    {
+      "id": "baggage-claim-last-bag",
+      "word": "last bag",
+      "translation": "末件行李"
+    },
+    {
+      "id": "baggage-claim-carousel-change",
+      "word": "carousel change",
+      "translation": "行李转盘变更"
+    },
+    {
+      "id": "baggage-claim-unattended-baggage",
+      "word": "unattended baggage",
+      "translation": "无人看管的行李"
+    },
+    {
+      "id": "baggage-claim-self-transfer",
+      "word": "self-transfer",
+      "translation": "自助中转"
+    },
+    {
+      "id": "baggage-claim-port-of-entry",
+      "word": "port of entry",
+      "translation": "入境口岸"
+    },
+    {
+      "id": "baggage-claim-baggage-recheck-counter",
+      "word": "baggage recheck counter",
+      "translation": "中转行李重新托运柜台"
+    },
+    {
+      "id": "baggage-claim-oversize-pickup-area",
+      "word": "oversize pickup area",
+      "translation": "大件行李领取区"
+    },
+    {
+      "id": "baggage-claim-golf-bag",
+      "word": "golf bag",
+      "translation": "高尔夫球包"
+    },
+    {
+      "id": "baggage-claim-surfboard-bag",
+      "word": "surfboard bag",
+      "translation": "冲浪板袋"
+    },
+    {
+      "id": "baggage-claim-mobility-scooter",
+      "word": "mobility scooter",
+      "translation": "电动代步车"
+    },
+    {
+      "id": "baggage-claim-missing-contents",
+      "word": "missing contents",
+      "translation": "行李内物品缺失"
+    },
+    {
+      "id": "baggage-claim-cracked-shell",
+      "word": "cracked shell",
+      "translation": "开裂的箱壳"
+    },
+    {
+      "id": "baggage-claim-torn-lining",
+      "word": "torn lining",
+      "translation": "撕破的内衬"
+    },
+    {
+      "id": "baggage-claim-split-seam",
+      "word": "split seam",
+      "translation": "开线的接缝"
+    },
+    {
+      "id": "baggage-claim-property-irregularity-report",
+      "word": "property irregularity report",
+      "translation": "行李运输事故记录单"
+    },
+    {
+      "id": "baggage-claim-baggage-inventory-form",
+      "word": "baggage inventory form",
+      "translation": "行李物品清单表"
+    },
+    {
+      "id": "baggage-claim-repair-estimate",
+      "word": "repair estimate",
+      "translation": "维修报价单"
+    },
+    {
+      "id": "baggage-claim-essential-purchases",
+      "word": "essential purchases",
+      "translation": "临时购买的必需品"
+    },
+    {
+      "id": "baggage-claim-temporary-address",
+      "word": "temporary address",
+      "translation": "临时住址"
+    },
+    {
+      "id": "baggage-claim-courier-tracking-number",
+      "word": "courier tracking number",
+      "translation": "快递运单号"
     }
   ],
   "portals": [

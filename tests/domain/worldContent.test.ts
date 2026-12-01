@@ -3205,7 +3205,7 @@ test("urban services adds hospital, airport and office vocabulary without breaki
     ["hospital-pharmacy", 86, 7, "hospital", ["medicine shelf", "dispensing counter", "tablet", "automated dispensing cabinet", "rolling cart", "computer terminal", "pill counting tray", "mortar bowl", "graduated cylinder", "medicine bin", "pump dispenser"]],
     ["tablet-counting-bench", 57, 6, "hospital-pharmacy", ["pill counting tray", "tablet", "counting spatula", "blister pack", "paper bag", "mortar", "pestle", "measuring cup", "label roll", "cardboard core", "bin", "fold", "shiny"]],
     ["airport", 105, 5, "urban-services", ["check in counter", "kiosk screen", "security screening", "detector arch", "jet bridge", "baggage carousel", "runway", "control tower", "aircraft fuselage", "carousel island", "luggage shell"]],
-    ["baggage-claim", 83, 5, "airport", ["reclaim carousel", "hard-shell suitcase", "silver suitcase", "claim tag", "arrival foyer", "cart bay", "customs booth", "inspection tray", "arrivals reception counter", "arrival wall clock", "security camera dome"]],
+    ["baggage-claim", 85, 5, "airport", ["reclaim carousel", "hard-shell suitcase", "silver suitcase", "claim tag", "arrival foyer", "cart bay", "customs booth", "inspection tray", "arrivals reception counter", "arrival wall clock", "security camera dome"]],
     ["baggage-service-desk", 106, 7, "baggage-claim", ["desk bell", "clipboard", "luggage tag", "open suitcase", "wooden counter"]],
     ["suitcase-packing-table", 90, 8, "baggage-service-desk", ["T-shirt", "scarf", "socks", "travel adapter", "sunglasses", "toothbrush"]],
     ["passenger-seat-row", 100, 7, "aircraft-cabin", ["seatback screen", "neck pillow", "headphones", "lap belt", "meal tray"]],
