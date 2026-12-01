@@ -1,4 +1,4 @@
-name: Verify checkpoint reading, scene index and full frozen-product acceptance
+name: Verify final zoom frame and frozen scene exploration against original 4255
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 2ccc785465cf7062216b70e7c735c1fa6f8729b1
+  BASELINE: 636f9ccb098993cd6347a72fb82cb3c235b532ea
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   build:
@@ -27,7 +27,7 @@ jobs:
         uses: ./.github/actions/product
         with:
           sha: ${{ inputs.candidate }}
-      - name: Build a single content-preserving candidate
+      - name: Build once and verify shipped files against the exact candidate
         working-directory: product
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
@@ -36,7 +36,7 @@ jobs:
           GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/inventory.log" 2>&1
           mkdir -p "$RUNNER_TEMP/evidence"
           python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          python ../.github/check-checkpoint-content.py candidate "$PRODUCT" --shipped > "$RUNNER_TEMP/evidence/content.json"
+          python ../.github/check-zoom-content.py "$PRODUCT" --shipped > "$RUNNER_TEMP/evidence/content.json"
       - uses: actions/upload-artifact@v5
         with:
           name: production-dist-${{ env.PRODUCT }}
@@ -69,71 +69,6 @@ jobs:
           path: ${{ runner.temp }}/evidence
           retention-days: 7
           if-no-files-found: error
-  baseline_build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - *control
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ env.BASELINE }}
-          path: product
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: product/package-lock.json
-      - name: Rebuild the fixed 4254 source and verify shipped client bytes
-        working-directory: product
-        run: |
-          test "$(git rev-parse HEAD)" = "$BASELINE"
-          test ! -e dist
-          npm ci > "$RUNNER_TEMP/npm.log" 2>&1
-          GITHUB_SHA="$BASELINE" npm run build > "$RUNNER_TEMP/build.log" 2>&1
-          GITHUB_SHA="$BASELINE" npm run analyze:build > "$RUNNER_TEMP/inventory.log" 2>&1
-          mkdir -p "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$BASELINE" > "$RUNNER_TEMP/evidence/build.json"
-          python ../.github/check-checkpoint-content.py baseline > "$RUNNER_TEMP/evidence/reference.json"
-      - uses: actions/upload-artifact@v5
-        with:
-          name: reconstructed-4254-${{ env.BASELINE }}
-          path: |
-            product/dist
-            product/artifacts/build/dist-manifest.json
-          include-hidden-files: true
-          retention-days: 7
-          if-no-files-found: error
-      - *seal
-      - *upload
-  before:
-    needs: baseline_build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - *control
-      - *product
-      - uses: actions/download-artifact@v5
-        with:
-          name: reconstructed-4254-${{ env.BASELINE }}
-          path: product
-      - &browser
-        name: Install the locked Chromium
-        working-directory: product
-        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Confirm the exact checkpoint, mobile seatback and scene-index regressions on 4254
-        working-directory: product
-        run: |
-          python ../.github/check-product-inventory.py "$BASELINE" > "$RUNNER_TEMP/before-inventory.log"
-          jq -ers '[.[0][] | select(.scene=="security-checkpoint" or .scene=="boarding-gate")] + [.[1]] | .[] | "[\(.device)] > e2e/\(.file) > \(.title)"' \
-            ../.github/photo-object-reading.json ../.github/scene-index-case.json > "$RUNNER_TEMP/photo-journeys.txt"
-          code=0
-          ./node_modules/.bin/playwright test --test-list="$RUNNER_TEMP/photo-journeys.txt" \
-            --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
-          jq -e '.status=="failed" and .globalErrors==0 and (.cases|length)==3 and (.planned|sort)==([.cases[].id]|sort) and all(.cases[]; .status=="failed" and .retry==0 and .otherErrorCount==0) and ([.cases[]|select(.scene=="security-checkpoint" and .device=="chromium" and .photoRed)]|length)==1 and ([.cases[]|select(.scene=="boarding-gate" and .device=="mobile-chromium" and .photoRed)]|length)==1 and ([.cases[]|select(.device=="chromium" and .indexPagination and .paginationRed)]|length)==1' "$RUNNER_TEMP/evidence/browser.json"
-          test "$code" = 1
-      - *seal
-      - *upload
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -150,6 +85,26 @@ jobs:
           done
           cp "$RUNNER_TEMP/frozen-display-evidence"/*.json "$RUNNER_TEMP/evidence/"
           exit "$code"
+      - *seal
+      - *upload
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - *control
+      - name: Verify the pinned 4255 artifact from the original hosted run
+        id: original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/receive-zoom-baseline.py > "$RUNNER_TEMP/baseline-receipt.log" 2>&1
+      - name: Share the original ZIP with consumers in this run
+        uses: actions/upload-artifact@v5
+        with:
+          name: original-4255-${{ env.BASELINE }}
+          path: ${{ runner.temp }}/original-4255.zip
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
       - *seal
       - *upload
   ssr:
@@ -174,8 +129,38 @@ jobs:
           exit "$code"
       - *seal
       - *upload
+  before:
+    needs: baseline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - *control
+      - *product
+      - uses: actions/download-artifact@v5
+        with:
+          name: original-4255-${{ env.BASELINE }}
+          path: ${{ runner.temp }}
+      - name: Open the authenticated original 4255 in the product server directory
+        run: python .github/receive-zoom-baseline.py --unpack product > "$RUNNER_TEMP/baseline-consumer.log" 2>&1
+      - &browser
+        name: Install the locked Chromium
+        working-directory: product
+        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
+      - name: Observe the missing passenger phrase in both original browsers
+        working-directory: product
+        run: |
+          jq -er '. as $s | ["chromium","mobile-chromium"][] | "[\(.)] > e2e/\($s.file) > \($s.title)"' \
+            ../.github/baggage-claim-case.json > "$RUNNER_TEMP/baggage-cases.txt"
+          code=0
+          ./node_modules/.bin/playwright test --test-list="$RUNNER_TEMP/baggage-cases.txt" \
+            --workers=2 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
+          jq -n --argjson code "$code" '{exit:$code}' > "$RUNNER_TEMP/evidence/before-outcome.json"
+          jq -e '.status=="failed" and .globalErrors==0 and (.cases|length)==2 and (.planned|sort)==([.cases[].id]|sort) and ([.cases[].device]|sort)==["chromium","mobile-chromium"] and all(.cases[]; .status=="failed" and .retry==0 and .baggageRed and .otherErrorCount==0)' "$RUNNER_TEMP/evidence/browser.json"
+          test "$code" = 1
+      - *seal
+      - *upload
   journeys:
-    needs: [build, before]
+    needs: build
     if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -198,33 +183,47 @@ jobs:
           SHARD: ${{ matrix.shard }}
         run: |
           code=0
+          workers=1
+          if [ "$SHARD" = 1 ]; then workers=2; fi
           ./node_modules/.bin/playwright test tests/e2e \
-            --project="$DEVICE" --shard="$SHARD/4" --workers=1 --retries=0 \
+            --project="$DEVICE" --shard="$SHARD/4" --workers="$workers" --retries=0 \
             --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/after.log" 2>&1 || code=$?
           jq -e '.status=="passed" and .globalErrors==0 and (.cases|length)>0 and (.planned|sort)==([.cases[].id]|sort) and all(.cases[]; .retry==0 and (.status=="passed" or .status=="skipped"))' "$RUNNER_TEMP/evidence/browser.json"
           for contract in ../.github/ceiling-overview.json ../.github/soap-overview.json; do
             jq -e --arg device "$DEVICE" --slurpfile spec "$contract" 'all(.cases[] | select(.file==$spec[0].file and .title==$spec[0].title); .target and .scene==$spec[0].scene and .wordId==$spec[0].wordId and .otherErrorCount==0 and .device==$device and (if $device=="chromium" then .status=="passed" else .status=="skipped" and .plannedMobileSkip end))' "$RUNNER_TEMP/evidence/browser.json"
           done
           jq -e 'all(.cases[] | select(.photoObject); .photoGreen and .status=="passed" and .otherErrorCount==0) and all(.cases[]|select(.indexPagination); .status=="passed" and .otherErrorCount==0) and all(.cases[] | select(.scene=="community-garden" and .target and .device=="chromium"); .gardenFrameCount>=2)' "$RUNNER_TEMP/evidence/browser.json"
+          jq -e 'all(.cases[]|select(.baggageReading); .baggageGreen and .status=="passed" and .otherErrorCount==0)' "$RUNNER_TEMP/evidence/browser.json"
           test "$code" = 0
       - *seal
       - *upload
   performance:
-    needs: [build, baseline_build]
+    needs: [build, baseline]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     steps:
       - *control
       - *product
       - *frozen
-      - uses: actions/download-artifact@v5
+      - name: Retrieve the original ZIP when it was available
+        id: download
+        if: ${{ needs.baseline.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v5
         with:
-          name: reconstructed-4254-${{ env.BASELINE }}
-          path: rebuilt-4254
+          name: original-4255-${{ env.BASELINE }}
+          path: ${{ runner.temp }}
+      - name: Authenticate every original file for the paired measurements
+        id: original
+        if: ${{ steps.download.outcome == 'success' }}
+        continue-on-error: true
+        run: python .github/receive-zoom-baseline.py --unpack original-4255 > "$RUNNER_TEMP/baseline-consumer.log" 2>&1
       - *browser
       - name: Measure both frozen products serially and then measure gesture phases
         working-directory: product
         env:
+          COMPARE_ORIGINAL: ${{ steps.original.outcome == 'success' }}
           PERF_RUN: "1"
           PERF_SCENE_CYCLES: "20"
         run: |

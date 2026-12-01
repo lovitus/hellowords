@@ -6,6 +6,7 @@ const targets = new Map(require("./return-window.json").map(entry => [entry.titl
 const paintedWords = [require("./soap-overview.json"), require("./ceiling-overview.json")];
 const photographedWords = require("./photo-object-reading.json");
 const indexCase = require("./scene-index-case.json");
+const baggageCase = require("./baggage-claim-case.json");
 const work = process.env.RUNNER_TEMP;
 
 function attachmentBytes(result, name, type) {
@@ -18,6 +19,31 @@ function observed(result, name) {
   const json = attachmentBytes(result, `${name}-result`, "application/json");
   const image = attachmentBytes(result, name, "image/png");
   return json && image?.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")) ? JSON.parse(json) : null;
+}
+
+function baggageReading(result, errors) {
+  function png(name) {
+    return attachmentBytes(result, name, "image/png")?.subarray(0, 8).toString("hex") === "89504e470d0a1a0a";
+  }
+  // Use only the recorded accessibility tree. The failure report also includes
+  // a code frame that mentions the query even if the search never happened.
+  const markdown = attachmentBytes(result, "error-context", "text/markdown")?.toString() ?? "";
+  const snapshots = [...markdown.matchAll(/^```yaml\r?\n([\s\S]*?)^```$/gm)].map(match => match[1]);
+  const emptyIndex = snapshots.some(snapshot => snapshot.includes(baggageCase.dialog)
+    && snapshot.includes(baggageCase.query) && snapshot.includes("没有匹配的场景词")
+    && /(?:^|\D)0 个匹配/u.test(snapshot));
+  const baggageRed = result.status === "failed" && errors.length === 1 && errors[0] === baggageCase.error
+    && png("screenshot") && emptyIndex;
+  const objects = baggageCase.objects.map(({word}) => {
+    const key = word.replaceAll(" ", "-");
+    const raw = attachmentBytes(result, `${key}-geometry`, "application/json");
+    const geometry = raw && JSON.parse(raw);
+    return {word, x: geometry?.x, y: geometry?.y, valid: Boolean(geometry?.sha256 === baggageCase.sha256 && geometry.word === word
+      && geometry.visible === true && geometry.inside === true && Number.isFinite(geometry.x) && Number.isFinite(geometry.y)
+      && png(`${key}-view`) && png(`${key}-painted-card`))};
+  });
+  return {baggageReading: true, baggageRed, baggageGreen: result.status === "passed" && !errors.length && objects.every(o => o.valid),
+    objects, indexQuery: emptyIndex ? baggageCase.query : undefined, indexMatches: emptyIndex ? 0 : undefined};
 }
 
 function objectTap(result, spec, errors) {
@@ -99,13 +125,15 @@ module.exports = class DisplayReturnReporter {
     const painted = paintedWords.find(spec => file === spec.file && test.title === spec.title);
     const object = photographedWords.find(spec => file === spec.file && test.title === spec.title && device === spec.device);
     const indexPagination = file === indexCase.file && test.title === indexCase.title && device === indexCase.device;
+    const baggage = file === baggageCase.file && test.title === baggageCase.title;
     const returning = file === "label-zoom-retention.spec.ts" ? targets.get(test.title) : undefined;
-    const contract = object ?? painted ?? returning;
+    const contract = object ?? painted ?? returning ?? (baggage ? baggageCase : undefined);
     const target = Boolean(contract || indexPagination);
     const failures = returning ? result.errors.map(error => classifyReturnError(error, returning.wordId)).filter(Boolean) : [];
     const errors = result.errors.map(e => stripVTControlCharacters(e.message ?? "").split(/\r?\n/, 1)[0].replace(/^Error: /, ""));
     const firstError = errors[0] ?? "";
     const tap = object && objectTap(result, object, errors);
+    const luggage = baggage && baggageReading(result, errors);
     const paginationRed = indexPagination && result.status === "failed" && errors.length === 1 && firstError === indexCase.error;
     const missingAtClick = Boolean(painted) && result.status === "failed" && result.errors.length === 1
       && firstError.replace(/^Error: /, "") === `word ${painted.wordId} must be painted on the label canvas`;
@@ -125,10 +153,12 @@ module.exports = class DisplayReturnReporter {
       returnWindowFailed: result.status === "failed" && failures.length > 0,
       returnWindowFailures: failures,
       ...tap,
+      ...luggage,
       indexPagination,
       paginationRed,
       gardenFrameCount: returning?.scene === "community-garden" && device === "chromium" ? gardenFrameCount(result) : undefined,
-      otherErrorCount: result.errors.length - failures.length - Number(missingAtClick) - (tap?.photoErrors ?? 0) - Number(paginationRed),
+      otherErrorCount: result.errors.length - failures.length - Number(missingAtClick) - (tap?.photoErrors ?? 0) - Number(paginationRed)
+        - Number(Boolean(luggage?.baggageRed)),
     });
     if (result.errors.length) fs.writeFileSync(path.join(directory, "errors.json"), JSON.stringify(result.errors));
     if (!target && !result.errors.length) return;

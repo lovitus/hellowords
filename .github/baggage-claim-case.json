@@ -1,0 +1,16 @@
+{
+  "file": "airport-terminal.spec.ts",
+  "title": "baggage claim reads the garment zipper and backpack loop and finds a passenger phrase without moving the photo",
+  "error": "baggage claim offers the new passenger phrase in its own index",
+  "scene": "baggage-claim",
+  "dialog": "搜索 Baggage claim 的场景词",
+  "query": "拿错了对方的行李",
+  "phrase": "I think we picked up each other's bags.",
+  "meaning": "我们可能拿错了对方的行李。",
+  "photo": "/scenes/baggage-claim-premium-v1.jpg",
+  "sha256": "867f17349b32d7c2802e2710a9b765117e50480301c30e0dea5ee7a4f10457c0",
+  "objects": [
+    {"word": "garment bag zipper", "meaning": "衣物袋拉链", "x": 208, "y": 555},
+    {"word": "backpack grab loop", "meaning": "背包提环", "x": 1162, "y": 586}
+  ]
+}

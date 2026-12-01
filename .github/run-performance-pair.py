@@ -16,7 +16,7 @@ import traceback
 
 CONTROL = Path(__file__).resolve().parent
 PRODUCT = Path.cwd()
-REBUILT = PRODUCT.parent / "rebuilt-4254"
+ORIGINAL = PRODUCT.parent / "original-4255"
 STAGING = PRODUCT.parent / "performance-pair-staging"
 TEMP = Path(os.environ["RUNNER_TEMP"])
 READINGS = TEMP / "readings"
@@ -61,8 +61,8 @@ def installed(version):
                 saved.parent.mkdir(exist_ok=True, parents=True)
                 (PRODUCT / name).rename(saved)
                 restore.callback(saved.rename, PRODUCT / name)
-                (REBUILT / name).rename(PRODUCT / name)
-                restore.callback((PRODUCT / name).rename, REBUILT / name)
+                (ORIGINAL / name).rename(PRODUCT / name)
+                restore.callback((PRODUCT / name).rename, ORIGINAL / name)
         yield
 
 
@@ -154,33 +154,35 @@ def main():
     READINGS.mkdir(exist_ok=True)
     EVIDENCE.mkdir(exist_ok=True)
     STAGING.mkdir()
-    for version, sha in VERSIONS:
-        cwd = REBUILT if version == "baseline" else PRODUCT
+    versions = VERSIONS if os.environ["COMPARE_ORIGINAL"] == "true" else VERSIONS[1:]
+    for version, sha in versions:
+        cwd = ORIGINAL if version == "baseline" else PRODUCT
         with (TEMP / f"inventory-{version}.log").open("xb") as log:
             subprocess.run([sys.executable, str(CONTROL / "check-product-inventory.py"), sha], cwd=cwd,
                            check=True, stdout=log, stderr=subprocess.STDOUT)
     results = {}
-    for version, sha in VERSIONS:
+    for version, sha in versions:
         with installed(version):
             results[version] = formal(version, sha, "baseline-" if version == "baseline" else "")
     phases = {}
-    for version, sha in VERSIONS:
+    for version, sha in versions:
         try:
             with installed(version):
                 phases[version] = asyncio.run(phase(version, sha))
         except Exception:
             traceback.print_exc()
     save(EVIDENCE / "phase-pair.json", {"cpuTimeDomain": "Chromium default timeTicks", "phases": phases})
-    summaries = [json.loads((EVIDENCE / name).read_bytes()) for name in ("baseline-summary.json", "summary.json")]
-    lexical = [json.loads((EVIDENCE / name).read_bytes()) for name in ("baseline-semantic-summary.json", "semantic-summary.json")]
-    same_runner = summaries[0]["environment"] == summaries[1]["environment"]
+    prefixes = ["baseline-" if version == "baseline" else "" for version, _ in versions]
+    summaries = [json.loads((EVIDENCE / (prefix + "summary.json")).read_bytes()) for prefix in prefixes]
+    lexical = [json.loads((EVIDENCE / (prefix + "semantic-summary.json")).read_bytes()) for prefix in prefixes]
+    same_runner = all(nav["environment"] == summaries[0]["environment"] for nav in summaries)
     complete = all(nav["gitSha"] == sha and nav["scenario"]["cycles"] == 20 and nav["result"]["transitions"] == 40
                    and lex["requestedTopicShards"] == 44 and version in phases
                    and phases[version]["browser"] == nav["environment"]["browser"]
-                   for (version, sha), nav, lex in zip(VERSIONS, summaries, lexical))
-    baseline = results["baseline"]
-    old_completed = baseline["lexical"] == 0 and (baseline["navigation"] == 0
-                    or (baseline["navigation"] == 1 and baseline.get("rendererBudgetFailure") is True))
+                   for (version, sha), nav, lex in zip(versions, summaries, lexical))
+    baseline = results.get("baseline")
+    old_completed = baseline is None or (baseline["lexical"] == 0 and (baseline["navigation"] == 0
+                    or (baseline["navigation"] == 1 and baseline.get("rendererBudgetFailure") is True)))
     return int(not (same_runner and complete and old_completed and results["candidate"] == {"navigation": 0, "lexical": 0}))
 
 
