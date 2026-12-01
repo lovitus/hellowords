@@ -56,7 +56,7 @@ const zones = [
       ["scanner inner liner", "扫描器内衬"],
       ["scanner corner guard", "扫描器护角"],
       ["scanner fastener", "扫描器紧固件"],
-      ["scanner floor plate", "扫描器地板板"],
+      ["scanner floor plate", "扫描器底板"],
     ],
   },
   {
@@ -86,7 +86,7 @@ const zones = [
       ["infeed belt guard", "入口传送带护板"],
       ["infeed spill plate", "入口溢出板"],
       ["infeed frame", "入口框架"],
-      ["infeed floor plate", "入口地板板"],
+      ["infeed floor plate", "进料端底板"],
       ["belt edge strip", "传送带边条"],
       ["bag entry guide", "行李入口导向板"],
       ["bag exit guide", "行李出口导向板"],

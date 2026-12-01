@@ -1406,7 +1406,7 @@
     {
       "id": "carry-on-baggage-scanner-scanner-floor-plate",
       "word": "scanner floor plate",
-      "translation": "扫描器地板板"
+      "translation": "扫描器底板"
     },
     {
       "id": "carry-on-baggage-scanner-infeed-roller-axle",
@@ -1431,7 +1431,7 @@
     {
       "id": "carry-on-baggage-scanner-infeed-floor-plate",
       "word": "infeed floor plate",
-      "translation": "入口地板板"
+      "translation": "进料端底板"
     },
     {
       "id": "carry-on-baggage-scanner-belt-edge-strip",
