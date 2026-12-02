@@ -7,7 +7,10 @@
   "width": 1600,
   "height": 900,
   "parentId": "urban-services",
-  "portraitOverviewLabelIds": ["reception-counter", "monitor", "glass-wall", "refrigerator", "server-rack"],
+  "portraitOverviewLabelIds": [
+    "reception-counter", "counter-edge", "wall-panel", "monitor", "conference-chair", "glass-wall",
+    "break-room", "refrigerator", "elevator", "server-rack", "air-duct", "chair-caster-pro-7"
+  ],
   "labels": [
     {
       "id": "directory-wall",
@@ -22,6 +25,8 @@
     },
     {
       "id": "reception-counter",
+      "portraitCaptionOffset": [194, 35],
+      "stackCompactTranslation": true,
       "word": "reception counter",
       "translation": "接待柜台",
       "x": 335,
@@ -44,8 +49,10 @@
     },
     {
       "id": "counter-edge",
+      "portraitCaptionOffset": [85, 52],
       "word": "counter edge",
       "translation": "柜台边缘",
+      "stackCompactTranslation": true,
       "x": 241,
       "y": 633,
       "priority": 1.018,
@@ -66,6 +73,7 @@
     },
     {
       "id": "wall-panel",
+      "portraitCaptionOffset": [51, -15],
       "word": "wall panel",
       "translation": "墙面板",
       "x": 246,
@@ -110,6 +118,8 @@
     },
     {
       "id": "monitor",
+      "portraitCaptionOffset": [-39, 12],
+      "stackCompactTranslation": true,
       "word": "monitor",
       "translation": "显示器",
       "x": 473,
@@ -286,6 +296,7 @@
     },
     {
       "id": "conference-chair",
+      "portraitCaptionOffset": [0, 30],
       "word": "conference chair",
       "translation": "会议椅",
       "x": 849,
@@ -297,6 +308,7 @@
     },
     {
       "id": "glass-wall",
+      "portraitCaptionOffset": [-69, -6],
       "word": "glass wall",
       "translation": "玻璃墙",
       "x": 706,
@@ -341,6 +353,8 @@
     },
     {
       "id": "break-room",
+      "portraitCaptionOffset": [0, -149],
+      "stackCompactTranslation": true,
       "word": "break room",
       "translation": "休息室",
       "x": 989,
@@ -363,6 +377,8 @@
     },
     {
       "id": "refrigerator",
+      "portraitCaptionOffset": [30, -52],
+      "stackCompactTranslation": true,
       "word": "refrigerator",
       "translation": "冰箱",
       "x": 1115,
@@ -484,6 +500,7 @@
     },
     {
       "id": "elevator",
+      "portraitCaptionOffset": [33, 15],
       "word": "elevator",
       "translation": "电梯",
       "x": 1224,
@@ -550,6 +567,8 @@
     },
     {
       "id": "server-rack",
+      "portraitCaptionOffset": [-20, -24],
+      "stackCompactTranslation": true,
       "word": "server rack",
       "translation": "服务器机架",
       "x": 1431,
@@ -561,6 +580,7 @@
     },
     {
       "id": "air-duct",
+      "portraitCaptionOffset": [-66, 5],
       "word": "air duct",
       "translation": "通风管道",
       "x": 1439,
@@ -825,6 +845,8 @@
     },
     {
       "id": "chair-caster-pro-7",
+      "portraitCaptionOffset": [-61, -149],
+      "stackCompactTranslation": true,
       "word": "chair caster",
       "translation": "椅脚轮",
       "x": 866,

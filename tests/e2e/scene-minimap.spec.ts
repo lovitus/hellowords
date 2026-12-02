@@ -206,7 +206,6 @@ test("the compact minimap exposes direct children, terminal state, and ancestor 
       height: bounds.height,
       background: style.backgroundColor,
       backgroundImage: style.backgroundImage,
-      imageVariable: element.getAttribute("style") ?? "",
       protectedRight: phone ? 240 : compact ? 340 : 262,
       protectedBottom: phone ? 144 : compact ? 160 : 178,
       rightInStage: bounds.right - (stage?.left ?? 0),
@@ -221,8 +220,12 @@ test("the compact minimap exposes direct children, terminal state, and ancestor 
   expect(visualContract.bottomInStage).toBeLessThanOrEqual(visualContract.protectedBottom);
   expect(visualContract.background).toMatch(/^rgba\(.+, 0\.42\)$/);
   expect(visualContract.backgroundImage).toContain("linear-gradient");
-  expect(visualContract.backgroundImage).toContain("world-mega-atlas-2604-v21.jpg");
-  expect(visualContract.imageVariable).toContain("--scene-minimap-image");
+  const atlasPhoto = await app.locator(".viewer-shell:not([data-phase]) img.scene-art")
+    .evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
+      return img.currentSrc;
+    });
+  expect(visualContract.backgroundImage).toContain(`url("${atlasPhoto}")`);
 
   const scienceDistrict = minimap.locator(
     '[data-testid="scene-minimap-district"][data-district-id="science"]',

@@ -39,32 +39,26 @@ const additions = {
     ["floor reflection", "地面倒影", 1420, 820, "verified-polished-floor", "foreground-mobility"],
   ],
   "potting-workbench": [
-    ["soil sack rim", "土袋袋口", 470, 615, "lower-storage", "lower-storage-zone"],
-    ["soil sack opening", "土袋开口", 475, 640, "lower-storage", "lower-storage-zone"],
+    ["soil sack rim", "土袋袋口", 472, 628, "lower-storage", "lower-storage-zone"],
+    ["soil sack opening", "土袋开口", 493, 604, "lower-storage", "lower-storage-zone"],
     ["soil sack side", "土袋侧面", 430, 680, "lower-storage", "lower-storage-zone"],
     ["bucket side", "桶身侧面", 660, 690, "lower-storage", "lower-storage-zone"],
     ["nursery pot base", "育苗盆底部", 770, 700, "lower-storage", "lower-storage-zone"],
     ["pot stack side", "盆摞侧面", 760, 670, "lower-storage", "lower-storage-zone"],
-    ["coir disc surface", "椰糠圆片表面", 980, 680, "lower-storage", "lower-storage-zone"],
-    ["coir fiber edge", "椰糠纤维边", 980, 700, "lower-storage", "lower-storage-zone"],
-    ["burlap mat fold", "粗麻垫折痕", 1110, 660, "lower-storage", "lower-storage-zone"],
+    ["coir disc surface", "椰糠圆片表面", 956, 682, "lower-storage", "lower-storage-zone"],
+    ["coir fiber edge", "椰糠纤维边", 974, 716, "lower-storage", "lower-storage-zone"],
+    ["burlap mat fold", "粗麻垫折痕", 1051, 721, "lower-storage", "lower-storage-zone"],
     ["burlap mat edge", "粗麻垫边缘", 1140, 700, "lower-storage", "lower-storage-zone"],
-    ["lower shelf board", "下层搁板", 800, 740, "lower-storage", "lower-storage-zone"],
-    ["shelf front edge", "搁板前沿", 900, 735, "lower-storage", "lower-storage-zone"],
+    ["lower shelf board", "下层搁板", 807, 661, "lower-storage", "lower-storage-zone"],
   ],
   "greenhouse-interior": [
-    ["propagation tray rim", "育苗盘边", 300, 430, "propagation-trays", "propagation-area"],
-    ["tray divider", "托盘隔格", 360, 435, "propagation-trays", "propagation-area"],
-    ["seedling plug", "幼苗穴块", 330, 470, "propagation-trays", "propagation-area"],
-    ["seedling stem", "幼苗茎", 460, 420, "propagation-trays", "propagation-area"],
-    ["cotyledon", "子叶", 465, 405, "propagation-trays", "propagation-area"],
-    ["seedling leaf pair", "幼苗叶对", 490, 410, "propagation-trays", "propagation-area"],
-    ["potting mix surface", "盆栽土表面", 350, 455, "propagation-trays", "propagation-area"],
-    ["nursery pot rim", "育苗盆边", 348, 458, "propagation-trays", "propagation-area"],
-    ["tray drainage hole", "托盘排水孔", 300, 510, "propagation-trays", "propagation-area"],
-    ["basil stem", "罗勒茎", 490, 390, "propagation-trays", "propagation-area"],
-    ["basil node", "罗勒节", 500, 420, "propagation-trays", "propagation-area"],
-    ["terracotta pot rim", "陶盆边", 575, 475, "propagation-trays", "propagation-area"],
+    // The last field preserves each published focus ID and zoom level after visual review.
+    ["propagation tray rim", "育苗盘边", 316, 520, "propagation-trays", "propagation-area", 1],
+    ["tray divider", "托盘隔格", 539, 848, "soil-station", "soil-station", 2],
+    ["seedling stem", "幼苗茎", 566, 841, "soil-station", "soil-station", 4],
+    ["seedling leaf pair", "幼苗叶对", 519, 829, "soil-station", "soil-station", 6],
+    ["nursery pot rim", "育苗盆边", 320, 435, "propagation-trays", "propagation-area", 8],
+    ["terracotta pot rim", "陶盆边", 503, 433, "propagation-trays", "propagation-area", 11],
   ],
   leaf: [
     ["leaf notch edge", "叶片缺口边", 1490, 330, "chewed-edge", "margin-damage-and-silk"],
@@ -103,7 +97,7 @@ function addSceneLabels(scene, rows) {
   const maxPriority = scene.labels.reduce((max, label) => Math.max(max, label.priority ?? 0), 0);
   let added = 0;
 
-  for (const [word, translation, x, y, regionId, zoneId] of rows) {
+  for (const [word, translation, x, y, regionId, zoneId, focusNumber = added + 1] of rows) {
     if (words.has(word.toLocaleLowerCase())) continue;
     const region = regions.get(regionId);
     const zone = zones.get(zoneId);
@@ -115,7 +109,7 @@ function addSceneLabels(scene, rows) {
     if (x < zone.x || x > zone.x + zone.width || y < zone.y || y > zone.y + zone.height) {
       throw new Error(`${scene.id}/${word} is outside detail zone ${zoneId}`);
     }
-    const baseId = `${slugify(word)}-focus-${added + 1}`;
+    const baseId = `${slugify(word)}-focus-${focusNumber}`;
     let id = baseId;
     let suffix = 2;
     while (ids.has(id)) id = `${baseId}-${suffix++}`;
@@ -126,7 +120,7 @@ function addSceneLabels(scene, rows) {
       x,
       y,
       priority: Number((maxPriority + (added + 1) / 1000).toFixed(6)),
-      minLevel: 2 + Math.floor(added / 4),
+      minLevel: 2 + Math.floor((focusNumber - 1) / 4),
       sourceVisualRegion: regionId,
       semanticRealmId: realmByScene[scene.id],
     });

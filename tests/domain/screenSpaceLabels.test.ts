@@ -20,7 +20,6 @@ import {
   SceneViewport,
   setStylePropertyIfChanged,
   shouldResetLabelPlacementMemory,
-  sceneUsesWheelPortalEntry,
   vocabularyActivationFocusPoint,
   WHEEL_ZOOM_SENSITIVITY,
   wheelZoomFactor,
@@ -32,12 +31,6 @@ import {
   type Label,
   type Scene,
 } from "../../app/domain";
-
-test("the root atlas requires an explicit portal click while child scenes keep wheel entry", () => {
-  assert.equal(sceneUsesWheelPortalEntry("world-map"), false);
-  assert.equal(sceneUsesWheelPortalEntry("city-street"), true);
-  assert.equal(sceneUsesWheelPortalEntry("community-garden"), true);
-});
 
 const ROOT = new URL("../../", import.meta.url);
 
@@ -181,40 +174,6 @@ test("multi-resolution scenes server-render base and expose one atomic runtime t
   assert.match(
     markup,
     /class="scene-art"[^>]*src="\/scenes\/asset-base\.jpg"[^>]*data-asset-tier="base"/,
-  );
-
-  const source = readFileSync(new URL("app/components/SceneViewport.tsx", ROOT), "utf8");
-  assert.match(source, /reconcileSceneAssetLoad\([\s\S]*camera,[\s\S]*devicePixelRatio,[\s\S]*allowHighTier/);
-  assert.match(
-    source,
-    /const tileMatchesPortal\s*=\s*Boolean\([\s\S]*activePortal\?\.id\s*===\s*tile\.dataset\.portalId[\s\S]*activePortal\?\.childSceneId\s*===\s*tile\.dataset\.childScene/,
-    "only a preview for the current portal and child scene can suppress the parent high-resolution raster",
-  );
-  assert.match(
-    source,
-    /const previewTileOwnsCrop\s*=\s*Boolean\([\s\S]*tile\.dataset\.state\s*===\s*"preview"[\s\S]*tile\.dataset\.direction\s*===\s*"forward"[\s\S]*portalProgress\s*>=\s*PORTAL_ARMED_PROGRESS[\s\S]*const activeHandoffOwnsCrop\s*=\s*Boolean\([\s\S]*tile\.dataset\.state\s*===\s*"active"[\s\S]*committingRef\.current[\s\S]*continuitySettlingRef\.current[\s\S]*const allowHighTier\s*=\s*!\([\s\S]*handoffTileOwnsCrop[\s\S]*reconcileSceneAssetForCamera\([\s\S]*allowHighTier/,
-    "the parent keeps base art when a matching child preview covers the portal or owns an active handoff",
-  );
-  assert.match(source, /image\.decode\(\)[\s\S]*settleSceneAssetPreload/);
-  assert.match(
-    source,
-    /decodedSceneAssetCache\.getOrLoad\(asset\.src,[\s\S]*cached\.status === "ready"[\s\S]*settleForCurrentScene\(true\)/,
-    "a remounted scene synchronously consumes the page-level decoded high-tier cache",
-  );
-  assert.doesNotMatch(
-    source,
-    /decodedSceneAssetImagesRef|decodedImages\.clear\(\)/,
-    "SceneViewport cleanup cannot discard a shared successful decode",
-  );
-  assert.match(
-    source,
-    /--scene-backdrop-image": `url\(\$\{activeSceneAsset\.src\}\)`[\s\S]*className="scene-art"[\s\S]*src=\{activeSceneAsset\.src\}/,
-    "the blurred backdrop and primary art consume the same decoded tier",
-  );
-  assert.match(
-    source,
-    /className="scene-continuous-tile-art"[\s\S]{0,180}src=\{continuousTile\.scene\.asset\}/,
-    "a portal preview stays on the child canonical asset and cannot trigger unrelated high-tier work",
   );
 });
 

@@ -360,7 +360,8 @@ export async function checkMagnifiedObject(page: Page, isMobile: boolean, testIn
   await expect(image).toHaveAttribute("src", asset);
   const point = await projectPhoto(image, x, y);
   await magnify(page, isMobile, point, 4);
-  // Save the result of a wrong transition as well as a successful gesture.
+  // Observe the scene reached by the physical gesture even if it was wrong,
+  // so the failure attachment retains the actual photograph and scene id.
   let previous = "";
   await expect.poll(async () => {
     const currentScene = await app.getAttribute("data-scene-id"), zoom = await scale();
@@ -368,19 +369,31 @@ export async function checkMagnifiedObject(page: Page, isMobile: boolean, testIn
     const current = `${currentScene}/${zoom}`, settled = ready && current === previous;
     previous = ready ? current : "";
     return settled;
-  }, { intervals: [150], message: "the magnified photograph or its destination has settled" }).toBe(true);
+  }, { intervals: [150], message: "the scene has settled after the gesture" }).toBe(true);
+  const entrance = viewer.getByTestId("scene-portal-preview");
   await testInfo.attach(`${object}-gesture`, {
-    body: JSON.stringify({ asset, x, y, screen: point, scene: await app.getAttribute("data-scene-id"), scale: await scale() }),
+    body: JSON.stringify({
+      asset, x, y, screen: point, scene: await app.getAttribute("data-scene-id"), scale: await scale(),
+      suggestedScene: await entrance.count() ? await entrance.getAttribute("data-target-scene") : null,
+    }),
     contentType: "application/json",
   });
   await testInfo.attach(`${object}-end`, { body: await page.screenshot(), contentType: "image/png" });
+  await expect(app, `inspecting ${object} keeps the parent photograph open until an explicit click`).toHaveAttribute("data-scene-id", scene);
   await expect(app).toHaveAttribute("data-transition-state", "idle");
-  await expect(app, `magnifying the photographed ${object} must leave ${destination} open`).toHaveAttribute("data-scene-id", destination);
-  await expect(image).toHaveAttribute("src", destination === scene ? asset : destinationAsset);
-  if (destination === scene) {
-    expect(await scale(), "the ordinary object was inspected past the entry threshold").toBeGreaterThanOrEqual(threshold);
-    expect((await projectPhoto(image, x, y)).visible, "the inspected object remains on screen").toBe(true);
-  } else {
-    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 1600)).toBe(true);
-  }
+  await expect(image).toHaveAttribute("src", asset);
+  expect(await scale(), "the gesture reached the photographed detail").toBeGreaterThanOrEqual(threshold);
+  expect((await projectPhoto(image, x, y)).visible, "the inspected object remains on screen").toBe(true);
+  if (destination === scene) return;
+
+  // Click the entrance identified by those image pixels. Looking up a
+  // destination in the minimap would bypass the photographed hit target.
+  await expect(entrance, `the ${object} pixels identify the correct entrance`).toHaveAttribute("data-target-scene", destination);
+  await activate(entrance);
+  await expect(app).toHaveAttribute("data-scene-id", destination);
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+  await expect(viewer).toHaveAttribute("data-interaction-locked", "false");
+  await expect(image).toHaveAttribute("src", destinationAsset);
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 1600)).toBe(true);
+  await testInfo.attach(`${object}-entered`, { body: await page.screenshot(), contentType: "image/png" });
 }

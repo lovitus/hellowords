@@ -58,11 +58,11 @@
     {
       "sceneId": "apartment",
       "model": "Codex visual review",
-      "sceneSha256": "46ba44599ceb17e3718f047a9f76522ab919a8b0375607bb86a668006cf4db0c",
+      "sceneSha256": "0585a5be4cae9bb04e882bfe4cbb4b04d98e8115dc4c893b96135f37e5e2ec51",
       "assetSha256": "90b90990ed24ec4324aa0b9345a0db650baf1a8bd03267ab6f53d5984d8c5ff2",
       "labelCount": 149,
       "portalCount": 3,
-      "evidenceSha256": "7f131ba50032719281784c639cc4adc338efd870843ba9bf94a2e5efc7e1dbcc"
+      "evidenceSha256": "0fbe846dbce2b92381d7ab588f53144fc45c277ade4037c35d2b3944f04a2eee"
     },
     {
       "sceneId": "baggage-claim",
@@ -101,13 +101,22 @@
       "evidenceSha256": "f61682882ada163884cdc422368d80c44c48a50c664a384985473be9c56b158f"
     },
     {
+      "sceneId": "bedroom",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "1e1727089cd25f3c51cc0e0cd70d371e6057ccd5bd156992f5b95ebe52201e7e",
+      "assetSha256": "d0f4321616d608d4fe3d6686c4e530da8bae8c166074b224c9774cd49ae9901a",
+      "labelCount": 97,
+      "portalCount": 1,
+      "evidenceSha256": "14fac91c440417f509ebf75e4d562e458e8c2aa988def5362b61cb0bad9c43d7"
+    },
+    {
       "sceneId": "boarding-gate",
       "model": "OpenAI Codex visual model",
-      "sceneSha256": "7f68d1a231268e7f683bb65b07f7cc9f2604dd488755d2f15f9fe4488fde382d",
+      "sceneSha256": "e2e451ed911c0a46b20f965d360cba63c46b26b679be0b98764ebbd3a5f00ceb",
       "assetSha256": "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
       "labelCount": 80,
       "portalCount": 1,
-      "evidenceSha256": "0c34eac4c86ab6910514a975abfef4d546c612ff9f8647c63b4ff86e8c9ef1fc"
+      "evidenceSha256": "2e8198213f016959bb206f1d47e2cddba2086a18afec7fd8dfb852222173354b"
     },
     {
       "sceneId": "cafe-pastry-case",
@@ -146,6 +155,15 @@
       "evidenceSha256": "0a4c0b2d3ae66f9327c34dac3dc3de4fb3c66f0d86af156bde273706a518da88"
     },
     {
+      "sceneId": "city-park",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "5f7268beb32089cbbd45717abe90a24300a3195c5214c62be3683b479c621337",
+      "assetSha256": "1c55bb1f7b24f1854d1de7507d903d6e730cfc6b9742078f327a3492b8e94782",
+      "labelCount": 105,
+      "portalCount": 2,
+      "evidenceSha256": "d7636a4fa89cb9724f54bf2b4256c96d7823ab8ccce2d2b361e4afb4bb8cce38"
+    },
+    {
       "sceneId": "city-street",
       "model": "Codex visual review",
       "sceneSha256": "78bf528661e07745c2ad6e962f715f2a83e4c5e92bb169d93fc7568b46735d40",
@@ -153,6 +171,15 @@
       "labelCount": 145,
       "portalCount": 4,
       "evidenceSha256": "0432668352675d89e1809db3063b1a5479ecad343d86b5ff6b452baec8a2c46e"
+    },
+    {
+      "sceneId": "community-garden",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "e2892fee695f348309a4454da0a0a5aab2d9992ee59ecaa281f651a48470a2a8",
+      "assetSha256": "391c7d0d1a1b065a0974f2fc7814fbeefec32cf5df727cf0a0c1a5d2feee49df",
+      "labelCount": 74,
+      "portalCount": 2,
+      "evidenceSha256": "f567e403c753dea988fcb989fda25d27cb963dea460cc704ee70145012b13109"
     },
     {
       "sceneId": "customs-baggage-examination",
@@ -200,6 +227,15 @@
       "evidenceSha256": "f80bbf64718dba1f762b99e3b37f1721694b60450b8ac1cd5a31587d5a218266"
     },
     {
+      "sceneId": "greenhouse-interior",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "425df054e6af9f1cd7d46c8d9494a69f4d43bc8b372628f3702c8b45b83d29be",
+      "assetSha256": "11410d1677366513fc642c948570e08ae66fe20d20f05b2e43bed4245cc78667",
+      "labelCount": 69,
+      "portalCount": 1,
+      "evidenceSha256": "2c6d067ee01ef6e8ad6a07ae2bf318b8e773afcdd7971519c28456f1564b7612"
+    },
+    {
       "sceneId": "hemodialysis-unit",
       "model": "Codex visual review",
       "sceneSha256": "bcaf794fbbcc28a04a561c42457b92fc31504330d4c5b170f39644ab9c89b7f0",
@@ -220,11 +256,11 @@
     {
       "sceneId": "hospital-inpatient-bedspace",
       "model": "Codex visual review",
-      "sceneSha256": "c2b3d590dc21aa17fc43ec2eaaa46424d8058eb2916e231f62ff88e339d0ce68",
+      "sceneSha256": "05c4b26bd902687a7d56435c6706c14d202477ddb2e77c7fbb4310772cf8e951",
       "assetSha256": "237730a426a5b8406f6b152f1fd719e98c619685e28616eac4731c71fb4df54f",
       "labelCount": 96,
       "portalCount": 0,
-      "evidenceSha256": "5d047ea36586eeb61cd9b969603a7cd4e58cdc8673f498ec56be798323d3117f"
+      "evidenceSha256": "fe325be4f36997139a5c939df8f3c413c6ba9be9a278fd277458fa3a3c0cb848"
     },
     {
       "sceneId": "hospital-pharmacy",
@@ -310,11 +346,11 @@
     {
       "sceneId": "office-break-room",
       "model": "Codex visual review",
-      "sceneSha256": "d3ed2407849c9389ae53588b3add97f4d2d6fab220699f034ae782a46fc07517",
+      "sceneSha256": "a909f6c6fd3de2e5b598318993115d2767ac7d74ebe32c4b20ee80bfe2ca6a0b",
       "assetSha256": "1fe63b2f3ca69e6a33f655c583c01655118ad4400b8b0d95342f04ab75f0f53d",
       "labelCount": 138,
       "portalCount": 3,
-      "evidenceSha256": "2cb8f86f2e8a7bd809817b7b269eb4d27bd30958a5e8d7f7031c7b4e0f59d442"
+      "evidenceSha256": "2277950348d500a2c1637cf2c0418591b077234f0a74aa2bdedb1a19b44630a0"
     },
     {
       "sceneId": "office-coffee-station",
@@ -398,6 +434,33 @@
       "evidenceSha256": "a970b4bc6c60a05569b7c6b0a67db43a6d3e9974ebfc09fa8c7d3a839a16f370"
     },
     {
+      "sceneId": "pond-edge",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "87d0b2f6147352262334e743487746090ac26810a2772e989210a6b2a90aa318",
+      "assetSha256": "e1afa77fd93b6d067ed69ab6f128247bd06657e9ee78f50a3d38d52c69bd78a7",
+      "labelCount": 62,
+      "portalCount": 1,
+      "evidenceSha256": "8c90d97a65aa5e31a9dbcc640ee74b027e7447df85bd5d41ece86648b1ed580b"
+    },
+    {
+      "sceneId": "potting-workbench",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "ace5299a85c0fa71e148d0f0689d613b48cb377e27446230aef33aa9d64b209d",
+      "assetSha256": "89194ade5be41c7a2e0baf98d61e64e1d6b3df85370b64623ec773691791c311",
+      "labelCount": 79,
+      "portalCount": 0,
+      "evidenceSha256": "09f4912e029c8d3ed78d8b5335b0a341d6175009babd57da7e180fb655b546d3"
+    },
+    {
+      "sceneId": "rail-bogie",
+      "model": "Codex visual review",
+      "sceneSha256": "d409ac4778704a62f9d8dad78d9c300715923b2c5b7366e936461ac0b5343ed8",
+      "assetSha256": "fadd480d16703de1cf273b433f46ab72f8786754ca146effaeaf4f739219b33b",
+      "labelCount": 49,
+      "portalCount": 0,
+      "evidenceSha256": "ea1c975e446657e288ec2e5bcfb1d90ce68850e9ceaadb93abd730e54c426a9d"
+    },
+    {
       "sceneId": "railway-platform",
       "model": "Codex visual review",
       "sceneSha256": "ec946bbe2aeb59278e0f8decb7b78f6b3a8d20ce20f33e2fcf0002bd1a798727",
@@ -405,6 +468,33 @@
       "labelCount": 100,
       "portalCount": 1,
       "evidenceSha256": "ec9c428c271a104728e22bd40acc56305b7a89afdef3d5dc1a5b0a9a0a035c49"
+    },
+    {
+      "sceneId": "school-music-room",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "b0b7bdd849463c76b1654c831e00b3d438d8555879943dca77fc381a7bcefff9",
+      "assetSha256": "1503d02240eaf3534d2df3bde51c2b7ca62e60477f932a4f80fff1a60ee2095b",
+      "labelCount": 150,
+      "portalCount": 0,
+      "evidenceSha256": "77f603717b2dc3f8623772d1ea17b8e821dec816154c35913421740b60b63b06"
+    },
+    {
+      "sceneId": "school-science-laboratory",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "2baca3365e602fabe63d1a9d13afa145d8983c0a0106bdbd3fed8df3ea2a1841",
+      "assetSha256": "baafd0b221a587705b595a40553582af48216c1ccdceb9657fc90a8f06bc6a36",
+      "labelCount": 108,
+      "portalCount": 0,
+      "evidenceSha256": "ef6f1edaf403c02f434510824b2da5cefec0fb0f0bd8f92570e64b90040f2b92"
+    },
+    {
+      "sceneId": "school-science-preparation-room",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "580c8ef3aac506bc392c2ccb39c188a997c2208b1c112b2022c3d004dac8b107",
+      "assetSha256": "d779047bc8c5bdfc3ffcd4d0a638d55d2abdcf50ff78d6a14c1c2f19c9a2131c",
+      "labelCount": 103,
+      "portalCount": 1,
+      "evidenceSha256": "9ca6c5922413f087096239df9791b4b41fe1ae54bf6c553c360eeb58520a4bd6"
     },
     {
       "sceneId": "security-checkpoint",
@@ -432,6 +522,15 @@
       "labelCount": 57,
       "portalCount": 0,
       "evidenceSha256": "db0d79f388e09eb376a514f623a331e992e059aea128a27d2a4dd82454198016"
+    },
+    {
+      "sceneId": "tomato-plant",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "d83787b4151036186c8f14b2c98f3cb838e3391b595b839fe55f0fe35c666bc4",
+      "assetSha256": "bf640f84a6e83c33bdcbca3857954857e918945507e2b1659fc9d958f5d0ad7c",
+      "labelCount": 58,
+      "portalCount": 0,
+      "evidenceSha256": "f65e0fd21b020a8ee40f9ceefcf68d1fcfa17be06b1c63fac96ac49443f9a3d0"
     },
     {
       "sceneId": "train-carriage",

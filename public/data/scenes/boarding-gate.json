@@ -2004,6 +2004,7 @@
     }
   ],
   "portraitOverviewLabelIds": [
-    "boarding-gate-gate-wall-clock"
+    "boarding-gate-gate-wall-clock",
+    "boarding-gate-seatback"
   ]
 }
