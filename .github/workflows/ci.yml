@@ -1,4 +1,4 @@
-name: Verify the milestone and model-reviewed photos on one frozen candidate
+name: Verify manual navigation, scene map and object reading
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: b7bb96fb91e44c338fd0367e7630743034a2c7d3
+  BASELINE: ccc78b8da122265aaabb44ef8bac43e5787c6f75
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   before:
@@ -27,31 +27,28 @@ jobs:
         uses: ./.github/actions/product
         with:
           sha: ${{ inputs.candidate }}
-      - name: Reproduce the original preflight accepting a scene without review
+      - name: Verify the live v2 baseline and install its browser
         working-directory: product
-        run: python ../.github/original-preflight.py > "$RUNNER_TEMP/before.log" 2>&1
-      - name: Receive and verify the exact archived production build without rebuilding
-        id: original_archive
-        if: ${{ !cancelled() }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          LIVE: https://hellowords-explore.lilifenghao44444.chatgpt.site
         run: |
-          python .github/receive-zoom-baseline.py > "$RUNNER_TEMP/archive.log" 2>&1
-          python .github/receive-zoom-baseline.py --unpack product >> "$RUNNER_TEMP/archive.log" 2>&1
-      - name: Install Chromium for the original photograph
-        id: original_browser
-        if: ${{ !cancelled() && steps.original_archive.outcome == 'success' }}
+          curl -fsS "$LIVE/" > "$RUNNER_TEMP/before.html"
+          grep -Fq 'href="/_next/static/chunks/index-COaPWX8A.js"' "$RUNNER_TEMP/before.html"
+          curl -fsS "$LIVE/_next/static/chunks/index-COaPWX8A.js" > "$RUNNER_TEMP/v2-entry"
+          echo "c898f3564886e095e01d0f6bf4a58fee99543d3ba517507be87050035a4ba17e  $RUNNER_TEMP/v2-entry" | sha256sum -c -
+          ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
+      - name: Observe the changed journeys on the live v2 product
         working-directory: product
-        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Observe the original search on the verified transit photograph
-        if: ${{ !cancelled() && steps.original_browser.outcome == 'success' }}
-        working-directory: product
+        env:
+          PLAYWRIGHT_EXTERNAL_SERVER: "1"
+          PLAYWRIGHT_BASE_URL: https://hellowords-explore.lilifenghao44444.chatgpt.site
         run: |
+          node ../.github/manual-world.cjs list > "$RUNNER_TEMP/manual-before-tests.txt"
           code=0
-          cp ../.github/transit-reading.ts tests/e2e/hosted-transit-reading.spec.ts
-          ./node_modules/.bin/playwright test tests/e2e/hosted-transit-reading.spec.ts --project=chromium \
-            --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/transit.log" 2>&1 || code=$?
-          python ../.github/transit-evidence.py before "$code" >> "$RUNNER_TEMP/transit.log" 2>&1
+          ./node_modules/.bin/playwright test --test-list "$RUNNER_TEMP/manual-before-tests.txt" --project=chromium \
+            --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
+          test "$code" = 1
+          node ../.github/manual-world.cjs before >> "$RUNNER_TEMP/before.log" 2>&1
       - &seal
         name: Encrypt command logs and browser evidence
         if: ${{ !cancelled() }}
@@ -120,7 +117,8 @@ jobs:
           GITHUB_SHA="$PRODUCT" npm run build > "$RUNNER_TEMP/build.log" 2>&1
           GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/inventory.log" 2>&1
           python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          python ../.github/check-zoom-content.py "$PRODUCT" --shipped > "$RUNNER_TEMP/evidence/content.json"
+          diff -qr public/data dist/client/data
+          diff -qr public/scenes dist/client/scenes
       - uses: actions/upload-artifact@v5
         with:
           name: production-dist-${{ env.PRODUCT }}
