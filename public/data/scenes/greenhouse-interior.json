@@ -719,336 +719,6 @@
       "sourceVisualRegion": "floor-equipment"
     },
     {
-      "id": "roof-frame-pro-1",
-      "word": "roof frame",
-      "translation": "屋顶框架",
-      "x": 133.33,
-      "y": 46,
-      "priority": 7.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "sidewall-panel-pro-1",
-      "word": "sidewall panel",
-      "translation": "侧墙板",
-      "x": 400,
-      "y": 46,
-      "priority": 7.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "glazing-bar-pro-1",
-      "word": "glazing bar",
-      "translation": "玻璃压条",
-      "x": 666.67,
-      "y": 46,
-      "priority": 7.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "glazing-seam-pro-1",
-      "word": "glazing seam",
-      "translation": "玻璃接缝",
-      "x": 933.33,
-      "y": 46,
-      "priority": 7.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "frame-post-pro-1",
-      "word": "frame post",
-      "translation": "框架立柱",
-      "x": 1200,
-      "y": 46,
-      "priority": 7.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "door-panel-pro-1",
-      "word": "door panel",
-      "translation": "门板",
-      "x": 1466.67,
-      "y": 46,
-      "priority": 7.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "door-latch-pro-1",
-      "word": "door latch",
-      "translation": "门闩",
-      "x": 133.33,
-      "y": 138,
-      "priority": 7.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "door-sweep-pro-1",
-      "word": "door sweep",
-      "translation": "门底扫条",
-      "x": 400,
-      "y": 138,
-      "priority": 7.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bench-post-pro-1",
-      "word": "bench post",
-      "translation": "种植台立柱",
-      "x": 666.67,
-      "y": 138,
-      "priority": 7.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bench-surface-pro-1",
-      "word": "bench surface",
-      "translation": "种植台台面",
-      "x": 933.33,
-      "y": 138,
-      "priority": 7.035,
-      "minLevel": 2,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bench-tray-pro-1",
-      "word": "bench tray",
-      "translation": "种植托盘",
-      "x": 1200,
-      "y": 138,
-      "priority": 7.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "propagation-dome-pro-1",
-      "word": "propagation dome",
-      "translation": "育苗罩",
-      "x": 1466.67,
-      "y": 138,
-      "priority": 7.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "propagation-lid-pro-1",
-      "word": "propagation lid",
-      "translation": "育苗盖",
-      "x": 133.33,
-      "y": 230,
-      "priority": 7.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "potting-cup-pro-1",
-      "word": "potting cup",
-      "translation": "育苗杯",
-      "x": 400,
-      "y": 230,
-      "priority": 7.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "crop-row-pro-1",
-      "word": "crop row",
-      "translation": "作物行",
-      "x": 666.67,
-      "y": 230,
-      "priority": 7.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "tomato-truss-pro-1",
-      "word": "tomato truss",
-      "translation": "番茄花序",
-      "x": 933.33,
-      "y": 230,
-      "priority": 7.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pepper-leaf-pro-1",
-      "word": "pepper leaf",
-      "translation": "辣椒叶",
-      "x": 1200,
-      "y": 230,
-      "priority": 7.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "basil-stem-pro-1",
-      "word": "basil stem",
-      "translation": "罗勒茎",
-      "x": 1466.67,
-      "y": 230,
-      "priority": 7.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "marigold-petal-pro-1",
-      "word": "marigold petal",
-      "translation": "万寿菊花瓣",
-      "x": 133.33,
-      "y": 322,
-      "priority": 7.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "irrigation-hose-pro-1",
-      "word": "irrigation hose",
-      "translation": "灌溉软管",
-      "x": 400,
-      "y": 322,
-      "priority": 7.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "hose-nozzle-pro-1",
-      "word": "hose nozzle",
-      "translation": "软管喷嘴",
-      "x": 666.67,
-      "y": 322,
-      "priority": 7.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "drip-line-pro-1",
-      "word": "drip line",
-      "translation": "滴灌管线",
-      "x": 933.33,
-      "y": 322,
-      "priority": 7.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "floor-drain-pro-1",
-      "word": "floor drain",
-      "translation": "地面排水口",
-      "x": 1200,
-      "y": 322,
-      "priority": 7.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "floor-mat-pro-1",
-      "word": "floor mat",
-      "translation": "地垫",
-      "x": 1466.67,
-      "y": 322,
-      "priority": 7.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shade-cloth-pro-1",
-      "word": "shade cloth",
-      "translation": "遮阳布",
-      "x": 133.33,
-      "y": 414,
-      "priority": 7.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "fan-guard-pro-1",
-      "word": "fan guard",
-      "translation": "风扇护罩",
-      "x": 400,
-      "y": 414,
-      "priority": 7.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "circulation-fan-pro-1",
-      "word": "circulation fan",
-      "translation": "循环风扇",
-      "x": 666.67,
-      "y": 414,
-      "priority": 7.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "thermometer-pro-1",
-      "word": "thermometer",
-      "translation": "温度计",
-      "x": 933.33,
-      "y": 414,
-      "priority": 7.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "humidity-gauge-pro-1",
-      "word": "humidity gauge",
-      "translation": "湿度表",
-      "x": 1200,
-      "y": 414,
-      "priority": 7.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "gravel-joint-pro-1",
-      "word": "gravel joint",
-      "translation": "砾石接缝",
-      "x": 1466.67,
-      "y": 414,
-      "priority": 7.055,
-      "minLevel": 4,
-      "sourceVisualRegion": "greenhouse-shell",
-      "semanticRealmId": "nature-life"
-    },
-    {
       "id": "propagation-tray-rim-focus-1",
       "word": "propagation tray rim",
       "translation": "育苗盘边",
@@ -1207,37 +877,7 @@
         "glass-door-handle",
         "door-threshold",
         "roof-glazing-bar",
-        "vent-latch",
-        "roof-frame-pro-1",
-        "sidewall-panel-pro-1",
-        "glazing-bar-pro-1",
-        "glazing-seam-pro-1",
-        "frame-post-pro-1",
-        "door-panel-pro-1",
-        "door-latch-pro-1",
-        "door-sweep-pro-1",
-        "bench-post-pro-1",
-        "bench-surface-pro-1",
-        "bench-tray-pro-1",
-        "propagation-dome-pro-1",
-        "propagation-lid-pro-1",
-        "potting-cup-pro-1",
-        "crop-row-pro-1",
-        "tomato-truss-pro-1",
-        "pepper-leaf-pro-1",
-        "basil-stem-pro-1",
-        "marigold-petal-pro-1",
-        "irrigation-hose-pro-1",
-        "hose-nozzle-pro-1",
-        "drip-line-pro-1",
-        "floor-drain-pro-1",
-        "floor-mat-pro-1",
-        "shade-cloth-pro-1",
-        "fan-guard-pro-1",
-        "circulation-fan-pro-1",
-        "thermometer-pro-1",
-        "humidity-gauge-pro-1",
-        "gravel-joint-pro-1"
+        "vent-latch"
       ]
     },
     {
@@ -1394,10 +1034,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/greenhouse-interior-premium-v1.jpg",
     "reviewedAssetSha256": "11410d1677366513fc642c948570e08ae66fe20d20f05b2e43bed4245cc78667",
-    "rationale": "Reviewed the final 1600 by 900 greenhouse interior at original resolution and retained only independently visible frame parts, glass details, benches, tools, containers, plants, floor materials and irrigation fittings; the complete right tomato plant remains an unobstructed real child entrance. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops. The focused detail batch adds 11 additional pixel-anchored parts inside previously reviewed crops.",
+    "rationale": "Reviewed the final 1600 by 900 greenhouse interior at original resolution and retained only independently visible frame parts, glass details, benches, tools, containers, plants, floor materials and irrigation fittings; the complete right tomato plant remains an unobstructed real child entrance. The focused detail batch adds 11 additional pixel-anchored parts inside previously reviewed crops. The scene index retains 30 professional terms whose former positions came from a layout grid.",
     "previousLabelCount": 119,
-    "retainedLabelCount": 112,
-    "removedLabelCount": 7,
+    "retainedLabelCount": 82,
+    "removedLabelCount": 37,
     "removedExamples": [
       "photosynthesis",
       "humidity",
@@ -1489,6 +1129,158 @@
       "y": 35,
       "width": 400,
       "height": 825
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "roof-frame-pro-1",
+      "word": "roof frame",
+      "translation": "屋顶框架"
+    },
+    {
+      "id": "sidewall-panel-pro-1",
+      "word": "sidewall panel",
+      "translation": "侧墙板"
+    },
+    {
+      "id": "glazing-bar-pro-1",
+      "word": "glazing bar",
+      "translation": "玻璃压条"
+    },
+    {
+      "id": "glazing-seam-pro-1",
+      "word": "glazing seam",
+      "translation": "玻璃接缝"
+    },
+    {
+      "id": "frame-post-pro-1",
+      "word": "frame post",
+      "translation": "框架立柱"
+    },
+    {
+      "id": "door-panel-pro-1",
+      "word": "door panel",
+      "translation": "门板"
+    },
+    {
+      "id": "door-latch-pro-1",
+      "word": "door latch",
+      "translation": "门闩"
+    },
+    {
+      "id": "door-sweep-pro-1",
+      "word": "door sweep",
+      "translation": "门底扫条"
+    },
+    {
+      "id": "bench-post-pro-1",
+      "word": "bench post",
+      "translation": "种植台立柱"
+    },
+    {
+      "id": "bench-surface-pro-1",
+      "word": "bench surface",
+      "translation": "种植台台面"
+    },
+    {
+      "id": "bench-tray-pro-1",
+      "word": "bench tray",
+      "translation": "种植托盘"
+    },
+    {
+      "id": "propagation-dome-pro-1",
+      "word": "propagation dome",
+      "translation": "育苗罩"
+    },
+    {
+      "id": "propagation-lid-pro-1",
+      "word": "propagation lid",
+      "translation": "育苗盖"
+    },
+    {
+      "id": "potting-cup-pro-1",
+      "word": "potting cup",
+      "translation": "育苗杯"
+    },
+    {
+      "id": "crop-row-pro-1",
+      "word": "crop row",
+      "translation": "作物行"
+    },
+    {
+      "id": "tomato-truss-pro-1",
+      "word": "tomato truss",
+      "translation": "番茄花序"
+    },
+    {
+      "id": "pepper-leaf-pro-1",
+      "word": "pepper leaf",
+      "translation": "辣椒叶"
+    },
+    {
+      "id": "basil-stem-pro-1",
+      "word": "basil stem",
+      "translation": "罗勒茎"
+    },
+    {
+      "id": "marigold-petal-pro-1",
+      "word": "marigold petal",
+      "translation": "万寿菊花瓣"
+    },
+    {
+      "id": "irrigation-hose-pro-1",
+      "word": "irrigation hose",
+      "translation": "灌溉软管"
+    },
+    {
+      "id": "hose-nozzle-pro-1",
+      "word": "hose nozzle",
+      "translation": "软管喷嘴"
+    },
+    {
+      "id": "drip-line-pro-1",
+      "word": "drip line",
+      "translation": "滴灌管线"
+    },
+    {
+      "id": "floor-drain-pro-1",
+      "word": "floor drain",
+      "translation": "地面排水口"
+    },
+    {
+      "id": "floor-mat-pro-1",
+      "word": "floor mat",
+      "translation": "地垫"
+    },
+    {
+      "id": "shade-cloth-pro-1",
+      "word": "shade cloth",
+      "translation": "遮阳布"
+    },
+    {
+      "id": "fan-guard-pro-1",
+      "word": "fan guard",
+      "translation": "风扇护罩"
+    },
+    {
+      "id": "circulation-fan-pro-1",
+      "word": "circulation fan",
+      "translation": "循环风扇"
+    },
+    {
+      "id": "thermometer-pro-1",
+      "word": "thermometer",
+      "translation": "温度计"
+    },
+    {
+      "id": "humidity-gauge-pro-1",
+      "word": "humidity gauge",
+      "translation": "湿度表"
+    },
+    {
+      "id": "gravel-joint-pro-1",
+      "word": "gravel joint",
+      "translation": "砾石接缝"
     }
   ]
 }

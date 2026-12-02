@@ -7,7 +7,10 @@
   "width": 1600,
   "height": 900,
   "parentId": "urban-services",
-  "portraitOverviewLabelIds": ["reception-counter", "monitor", "glass-wall", "refrigerator", "server-rack"],
+  "portraitOverviewLabelIds": [
+    "reception-counter", "counter-edge", "wall-panel", "monitor", "conference-chair", "glass-wall",
+    "break-room", "refrigerator", "elevator", "server-rack", "air-duct", "chair-caster-pro-7"
+  ],
   "labels": [
     {
       "id": "directory-wall",
@@ -46,6 +49,7 @@
       "id": "counter-edge",
       "word": "counter edge",
       "translation": "柜台边缘",
+      "stackCompactTranslation": true,
       "x": 241,
       "y": 633,
       "priority": 1.018,

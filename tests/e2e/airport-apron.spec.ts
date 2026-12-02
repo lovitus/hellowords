@@ -115,31 +115,32 @@ test("the airport ground vehicle leads through the apron to the baggage cart and
   await readPhoto("baggage-cart-first-object", "duffel bag", "旅行袋", 1155, 475);
 
   await expect(map).toHaveAttribute("data-terminal", "true");
-  const maximumScale = Number(await surface.getAttribute("data-maximum-scale"));
-  expect(maximumScale).toBeGreaterThan(await scale());
+  const detailScale = Number(await surface.getAttribute("data-detail-scale"));
+  expect(detailScale).toBeGreaterThan(await scale());
   const center = await viewer.getByTestId("world-viewport").evaluate(el => {
     const r = el.getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2, visible: true };
   });
   const zoomSteps: number[] = [];
-  for (let gesture = 0; gesture < 4 && await scale() < maximumScale - 0.021; gesture++) {
+  for (let gesture = 0; gesture < 4 && await scale() < detailScale - 0.021; gesture++) {
     const before = await scale();
     await magnify(page, isMobile, center, 4);
     await expect.poll(scale).toBeGreaterThan(before);
     await stable();
     zoomSteps.push(await scale());
   }
-  expect(Math.abs(await scale() - maximumScale), "the baggage cart reaches its zoom limit").toBeLessThan(0.021);
+  const beforeExtraZoom = await scale();
+  expect(beforeExtraZoom).toBeGreaterThanOrEqual(detailScale - 0.021);
   await magnify(page, isMobile, center, 2);
+  await expect.poll(scale).toBeGreaterThan(beforeExtraZoom);
   await stable();
   const progress = viewer.getByTestId("scene-word-progress");
   await expect(app).toHaveAttribute("data-scene-id", "airport-baggage-cart");
-  await expect(progress).toHaveAttribute("data-next-plane", "spatial-terminal");
+  await expect(progress).toHaveAttribute("data-next-plane", "spatial");
   await expect(app).toHaveAttribute("data-semantic-transition-state", "idle");
   const dialogs = await page.getByRole("dialog", { name: "一万个词的分层探索世界" }).count();
-  await save("baggage-cart-maximum-zoom", { maximumScale, zoomSteps, nextPlane: await progress.getAttribute("data-next-plane"), dialogs });
+  await save("baggage-cart-maximum-zoom", { detailScale, zoomSteps, nextPlane: await progress.getAttribute("data-next-plane"), dialogs });
   expect(dialogs).toBe(0);
-  expect(Math.abs(await scale() - maximumScale), "one more inward gesture preserves the maximum zoom").toBeLessThan(0.021);
 
   await readRelated("baggage allowance", "行李限额");
   await back("airport-apron", apronPhoto);

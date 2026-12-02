@@ -21,8 +21,8 @@ export interface ScenePlacementOptions {
   readonly photoSize?: Pick<SceneLabelViewport, "width" | "height">;
   /** Words of the focused detail zone, placed before other words of equal rank. */
   readonly priorityLabelIds?: ReadonlySet<string>;
-  /** Keep adjacent overview objects tappable when their captions share a narrow screen. */
-  readonly protectCompactOverviewAnchors?: boolean;
+  /** Keep nearby portrait landmarks clear; slide wide captions where edge room is tight. */
+  readonly compactLandmarkPlacement?: "protect" | "slide";
   /** Let a folded navigator reveal a word in the gap beside its object. */
   readonly allowShortLeaderFallback?: boolean;
   /** On the district atlas, leave other landmarks at this detail level visible when a slot allows it. */
@@ -84,6 +84,8 @@ const LEADER_DISTANCES = [14, 30, 52, 80] as const;
  * hides a neighbouring word.
  */
 const COMPACT_LEADER_DISTANCES = [8, 14, 30, 52, 80] as const;
+const LANDMARK_SIDES = [-1, 1] as const;
+const LANDMARK_OFFSETS = [0, -0.25, 0.25, -0.5, 0.5, -0.75, 0.75] as const;
 const SHORT_LEADER_DISTANCE = 8;
 // When a conflict would flip a word to the far side of its object, look for a
 // legal position around its previous pill within a single visible movement.
@@ -107,28 +109,32 @@ const ANCHOR_CLEARANCE = 3;
 const CULL_MARGIN = 120;
 const SLOT_CELL_SIZE = 64;
 
+export const LABEL_FONT_SIZE = 14;
+export const LABEL_ROW_HEIGHT = 17;
+export const LABEL_BODY_HEIGHT = 18;
+export const LABEL_LINE_WIDTH = 246;
 const CJK = /[\u3000-\u9fff\uf900-\ufaff]/;
 
-function glyphWidth(character: string): number {
-  return CJK.test(character) ? 11 : 6.6;
+function estimatedWidth(text: string): number {
+  let width = 0;
+  for (const character of text) width += CJK.test(character) ? LABEL_FONT_SIZE : 7.5;
+  return width;
 }
 
-/** Desktop pills are 12px tall; compact screens use 18px so dense scenes keep room for words. */
+/** Approximation for the server-rendered button window before the canvas can measure glyphs. */
 export function scenePlacementSize(
   label: Label,
   meaningVisible: boolean,
   compact: boolean,
 ): { width: number; height: number } {
-  let textWidth = 0;
-  for (const character of label.word) textWidth += glyphWidth(character);
-  if (meaningVisible && label.translation) {
-    let translationWidth = 0;
-    for (const character of label.translation) translationWidth += glyphWidth(character);
-    textWidth += 8 + translationWidth;
-  }
+  const word = estimatedWidth(label.word);
+  const meaning = meaningVisible && label.translation ? estimatedWidth(label.translation) : 0;
+  const inlineWidth = word + (meaning ? 5 + meaning : 0);
+  const wrap = inlineWidth > LABEL_LINE_WIDTH || (compact && meaning > 0 && label.stackCompactTranslation);
+  const rows = wrap ? Math.max(1, Math.ceil(word / LABEL_LINE_WIDTH)) + Math.ceil(meaning / LABEL_LINE_WIDTH) : 1;
   return {
-    width: Math.min(260, Math.max(28, Math.ceil(textWidth + 14))),
-    height: compact ? 18 : 12,
+    width: Math.max(24, Math.ceil(Math.min(LABEL_LINE_WIDTH, wrap ? Math.max(word, meaning) : inlineWidth)) + 12),
+    height: LABEL_BODY_HEIGHT + (rows - 1) * LABEL_ROW_HEIGHT,
   };
 }
 
@@ -276,6 +282,7 @@ export function computeScenePlacements(
   // slots. A nearby part such as a spout can otherwise hide the faucet itself.
   const focusByDistance = viewport.compact && !photo;
   candidates.sort((first, second) => compareLabels(first, second, focusByDistance));
+  const landmarks = options.compactLandmarkPlacement ? candidates.filter(candidate => candidate.priority) : candidates;
 
   const clearance = Math.max(pillGap, ANCHOR_CLEARANCE);
   const cellStride = Math.ceil((viewport.width + 2 * (CULL_MARGIN + clearance)) / SLOT_CELL_SIZE) + 1;
@@ -290,7 +297,7 @@ export function computeScenePlacements(
   let queryNumber = 0;
   const placed = new Map<string, SceneLabelLayoutItem>();
   const coversUnplacedAnchor = (rect: Rect, selfId: string, priorityOnly = false, maxLod = 4): boolean => (
-    candidates.some((other) => other.label.id !== selfId && (!priorityOnly || other.priority)
+    (priorityOnly ? landmarks : candidates).some((other) => other.label.id !== selfId && (!priorityOnly || other.priority)
       && other.lod <= maxLod && !placed.has(other.label.id) && pointInRect(other.anchorX, other.anchorY, rect, ANCHOR_CLEARANCE))
   );
 
@@ -494,7 +501,7 @@ export function computeScenePlacements(
           // own words. Keep the first legal slot if none leaves the dots clear.
           const coversLandmark = options.preserveAtlasAnchors && distance !== SHORT_LEADER_DISTANCE
             ? coversUnplacedAnchor(slot.rect, candidate.label.id, false, candidate.lod)
-            : candidate.priority && (!viewport.compact || options.protectCompactOverviewAnchors)
+            : candidate.priority && (!viewport.compact || options.compactLandmarkPlacement)
               && coversUnplacedAnchor(slot.rect, candidate.label.id, true);
           if (coversLandmark) {
             closest ??= slot;
@@ -506,6 +513,31 @@ export function computeScenePlacements(
         closest = slot;
         smallestShift = shift;
         closestInReach = inReach;
+      }
+    }
+    if (!preferred && candidate.priority && options.compactLandmarkPlacement === "slide") {
+      // Wide bilingual names beside the edge of a photo can fit by sliding
+      // their caption along a row or column. Keep a clear route to every
+      // entrance and other landmark before settling for a covered dot.
+      const tryLandmarkSlot = (x: number, y: number) => {
+        const slot = freeSlot(candidate, x, y);
+        if (!slot || photoPortals.some(cue => leaderPassesBehindPortal(slot.segment, cue))) return false;
+        if (coversUnplacedAnchor(slot.rect, candidate.label.id, true)) {
+          closest ??= slot;
+          return false;
+        }
+        occupy(candidate, slot);
+        return true;
+      };
+      for (const gap of COMPACT_LEADER_DISTANCES) {
+        for (const side of LANDMARK_SIDES) {
+          for (const fraction of LANDMARK_OFFSETS) {
+            const rowX = Math.max(left + width / 2, Math.min(right - width / 2, anchorX + width * fraction));
+            if (tryLandmarkSlot(rowX, anchorY + side * (height / 2 + gap))) return;
+            const columnY = Math.max(top + height / 2, Math.min(bottom - height / 2, anchorY + height * fraction));
+            if (tryLandmarkSlot(anchorX + side * (width / 2 + gap), columnY)) return;
+          }
+        }
       }
     }
     if (preferred && (!closestInReach || smallestShift > MAX_SLOT_SHIFT ** 2)) {

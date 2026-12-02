@@ -7,6 +7,12 @@ import type { LabelSemanticStyle } from "../domain/labelSemanticStyle";
 // Detached buttons have no event handlers or references to a viewport. Limit
 // reuse to one desktop window even after a long trip through many scenes.
 const spareButtons = new WeakMap<Document, Map<string, HTMLButtonElement>>();
+const wordOnButton = new WeakMap<HTMLButtonElement, {
+  label: Label;
+  style?: LabelSemanticStyle;
+  category?: string;
+  bilingual: boolean;
+}>();
 
 function recycle(button: HTMLButtonElement) {
   button.remove();
@@ -101,6 +107,7 @@ function InteractiveWordButtons({
       }
     }
     // Work backwards so newly inserted words never move a surviving, focused button.
+    const parent = elements.size ? host : host.ownerDocument.createDocumentFragment();
     let next: HTMLButtonElement | null = null;
     let mounted = false;
     for (let i = labels.length - 1; i >= 0; i--) {
@@ -121,11 +128,18 @@ function InteractiveWordButtons({
         reset(button);
         mounted = true;
       }
-      const attributes = wordAttributes(label, styles.get(label.id), category, bilingual);
-      for (const [name, value] of Object.entries(attributes)) attribute(button, name, value);
-      if (button.parentNode !== host || button.nextElementSibling !== next) host.insertBefore(button, next);
+      const style = styles.get(label.id);
+      const previous = wordOnButton.get(button);
+      if (previous?.label !== label || previous.style !== style
+        || previous.category !== category || previous.bilingual !== bilingual) {
+        const attributes = wordAttributes(label, style, category, bilingual);
+        for (const [name, value] of Object.entries(attributes)) attribute(button, name, value);
+        wordOnButton.set(button, { label, style, category, bilingual });
+      }
+      if (button.parentNode !== parent || button.nextElementSibling !== next) parent.insertBefore(button, next);
       next = button;
     }
+    if (parent !== host && next) host.appendChild(parent);
     if (mounted) onMountWords();
   }, [labels, styles, elementsRef, category, bilingual, reset, onMountWords]);
 

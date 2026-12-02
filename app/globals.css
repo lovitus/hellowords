@@ -346,9 +346,7 @@ a:focus-visible {
   pointer-events: none;
 }
 
-.scene-minimap button,
-.scene-minimap__children,
-.scene-minimap__districts[data-mode="zones"] {
+.scene-minimap button {
   pointer-events: auto;
 }
 
@@ -413,6 +411,7 @@ a:focus-visible {
 }
 
 .scene-minimap h1 {
+  flex: 1 1 auto;
   min-width: 0;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
@@ -879,6 +878,15 @@ a:focus-visible {
   -webkit-user-drag: none;
 }
 
+.magnified-scene-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .scene-continuous-tile {
   --tile-progress: 0;
   position: absolute;
@@ -893,7 +901,7 @@ a:focus-visible {
 }
 
 .scene-continuous-tile[data-state="preview"] {
-  opacity: calc(var(--tile-progress) * .92);
+  opacity: 0;
 }
 
 .scene-continuous-tile[data-state="active"] {
@@ -1491,7 +1499,7 @@ a:focus-visible {
   background: linear-gradient(145deg, rgba(243, 190, 83, 0.98), rgba(201, 132, 38, 0.98));
   box-shadow: 0 8px 26px rgba(92, 57, 12, 0.3), 0 0 0 3px rgba(255, 225, 158, 0.2);
   color: #3e2a0b;
-  cursor: zoom-in;
+  cursor: pointer;
   pointer-events: auto;
   touch-action: manipulation;
 }
@@ -1692,9 +1700,15 @@ a:focus-visible {
   background: rgba(73, 52, 21, 0.93);
   box-shadow: 0 13px 38px rgba(67, 40, 8, 0.3);
   color: #fff9e8;
-  pointer-events: none;
+  cursor: pointer;
+  text-align: left;
   transform: translateX(-50%);
   animation: portal-preview-in 170ms ease both;
+}
+
+.scene-portal-preview:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
 }
 
 @keyframes portal-preview-in {
@@ -1729,10 +1743,6 @@ a:focus-visible {
   z-index: 1;
   font-size: 16px;
   line-height: 1;
-}
-
-.scene-portal-preview[data-phase="armed"] .portal-progress-ring > span {
-  transform: rotate(45deg);
 }
 
 .portal-preview-copy {
@@ -2327,10 +2337,15 @@ a:focus-visible {
   }
 
   .scene-minimap {
+    top: 8px;
     width: min(220px, calc(100vw - 20px));
     border-radius: 14px;
     gap: 1px;
-    padding: 4px 7px 5px;
+    padding: 4px 7px;
+  }
+
+  .scene-minimap__heading {
+    align-items: center;
   }
 
   .world-stage:has(> .scene-conversation-toggle) .scene-minimap {

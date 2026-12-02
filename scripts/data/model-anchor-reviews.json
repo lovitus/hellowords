@@ -58,11 +58,11 @@
     {
       "sceneId": "apartment",
       "model": "Codex visual review",
-      "sceneSha256": "46ba44599ceb17e3718f047a9f76522ab919a8b0375607bb86a668006cf4db0c",
+      "sceneSha256": "0585a5be4cae9bb04e882bfe4cbb4b04d98e8115dc4c893b96135f37e5e2ec51",
       "assetSha256": "90b90990ed24ec4324aa0b9345a0db650baf1a8bd03267ab6f53d5984d8c5ff2",
       "labelCount": 149,
       "portalCount": 3,
-      "evidenceSha256": "7f131ba50032719281784c639cc4adc338efd870843ba9bf94a2e5efc7e1dbcc"
+      "evidenceSha256": "0fbe846dbce2b92381d7ab588f53144fc45c277ade4037c35d2b3944f04a2eee"
     },
     {
       "sceneId": "baggage-claim",
@@ -103,11 +103,11 @@
     {
       "sceneId": "boarding-gate",
       "model": "OpenAI Codex visual model",
-      "sceneSha256": "7f68d1a231268e7f683bb65b07f7cc9f2604dd488755d2f15f9fe4488fde382d",
+      "sceneSha256": "e2e451ed911c0a46b20f965d360cba63c46b26b679be0b98764ebbd3a5f00ceb",
       "assetSha256": "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
       "labelCount": 80,
       "portalCount": 1,
-      "evidenceSha256": "0c34eac4c86ab6910514a975abfef4d546c612ff9f8647c63b4ff86e8c9ef1fc"
+      "evidenceSha256": "2e8198213f016959bb206f1d47e2cddba2086a18afec7fd8dfb852222173354b"
     },
     {
       "sceneId": "cafe-pastry-case",
@@ -310,11 +310,11 @@
     {
       "sceneId": "office-break-room",
       "model": "Codex visual review",
-      "sceneSha256": "d3ed2407849c9389ae53588b3add97f4d2d6fab220699f034ae782a46fc07517",
+      "sceneSha256": "a909f6c6fd3de2e5b598318993115d2767ac7d74ebe32c4b20ee80bfe2ca6a0b",
       "assetSha256": "1fe63b2f3ca69e6a33f655c583c01655118ad4400b8b0d95342f04ab75f0f53d",
       "labelCount": 138,
       "portalCount": 3,
-      "evidenceSha256": "2cb8f86f2e8a7bd809817b7b269eb4d27bd30958a5e8d7f7031c7b4e0f59d442"
+      "evidenceSha256": "2277950348d500a2c1637cf2c0418591b077234f0a74aa2bdedb1a19b44630a0"
     },
     {
       "sceneId": "office-coffee-station",

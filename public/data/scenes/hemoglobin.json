@@ -517,336 +517,6 @@
       "priority": 5.024,
       "minLevel": 4,
       "sourceVisualRegion": "verified-proximal-histidine"
-    },
-    {
-      "id": "alpha-chain-pro-1",
-      "word": "alpha chain",
-      "translation": "α链",
-      "x": 863.75,
-      "y": 117,
-      "priority": 5.025,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "beta-chain-pro-1",
-      "word": "beta chain",
-      "translation": "β链",
-      "x": 931.25,
-      "y": 117,
-      "priority": 5.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "globin-helix-pro-1",
-      "word": "globin helix",
-      "translation": "珠蛋白螺旋",
-      "x": 998.75,
-      "y": 117,
-      "priority": 5.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "helix-turn-pro-1",
-      "word": "helix turn",
-      "translation": "螺旋转折",
-      "x": 1066.25,
-      "y": 117,
-      "priority": 5.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "helix-loop-pro-1",
-      "word": "helix loop",
-      "translation": "螺旋环",
-      "x": 1133.75,
-      "y": 117,
-      "priority": 5.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "ribbon-edge-pro-1",
-      "word": "ribbon edge",
-      "translation": "带状边缘",
-      "x": 1201.25,
-      "y": 117,
-      "priority": 5.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "subunit-seam-pro-1",
-      "word": "subunit seam",
-      "translation": "亚基接缝",
-      "x": 863.75,
-      "y": 191,
-      "priority": 5.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "tetramer-center-pro-1",
-      "word": "tetramer center",
-      "translation": "四聚体中心",
-      "x": 931.25,
-      "y": 191,
-      "priority": 5.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "heme-pocket-wall-pro-1",
-      "word": "heme pocket wall",
-      "translation": "血红素凹袋壁",
-      "x": 998.75,
-      "y": 191,
-      "priority": 5.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "heme-iron-pro-1",
-      "word": "heme iron",
-      "translation": "血红素铁",
-      "x": 1066.25,
-      "y": 191,
-      "priority": 5.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "porphyrin-plane-pro-1",
-      "word": "porphyrin plane",
-      "translation": "卟啉平面",
-      "x": 1133.75,
-      "y": 191,
-      "priority": 5.035,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "oxygen-contact-pro-1",
-      "word": "oxygen contact",
-      "translation": "氧接触点",
-      "x": 1201.25,
-      "y": 191,
-      "priority": 5.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "iron-coordination-pro-1",
-      "word": "iron coordination",
-      "translation": "铁配位",
-      "x": 863.75,
-      "y": 265,
-      "priority": 5.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "heme-propionate-pro-1",
-      "word": "heme propionate",
-      "translation": "血红素丙酸基",
-      "x": 931.25,
-      "y": 265,
-      "priority": 5.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "heme-methyl-pro-1",
-      "word": "heme methyl",
-      "translation": "血红素甲基",
-      "x": 998.75,
-      "y": 265,
-      "priority": 5.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "globin-surface-pro-1",
-      "word": "globin surface",
-      "translation": "珠蛋白表面",
-      "x": 1066.25,
-      "y": 265,
-      "priority": 5.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "chain-interface-pro-1",
-      "word": "chain interface",
-      "translation": "链界面",
-      "x": 1133.75,
-      "y": 265,
-      "priority": 5.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "subunit-groove-pro-1",
-      "word": "subunit groove",
-      "translation": "亚基沟槽",
-      "x": 1201.25,
-      "y": 265,
-      "priority": 5.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "protein-ridge-pro-1",
-      "word": "protein ridge",
-      "translation": "蛋白脊",
-      "x": 863.75,
-      "y": 339,
-      "priority": 5.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "ribbon-bend-pro-1",
-      "word": "ribbon bend",
-      "translation": "带状弯曲",
-      "x": 931.25,
-      "y": 339,
-      "priority": 5.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "ribbon-tip-pro-1",
-      "word": "ribbon tip",
-      "translation": "带状尖端",
-      "x": 998.75,
-      "y": 339,
-      "priority": 5.045,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "helix-cap-pro-1",
-      "word": "helix cap",
-      "translation": "螺旋帽",
-      "x": 1066.25,
-      "y": 339,
-      "priority": 5.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "loop-bridge-pro-1",
-      "word": "loop bridge",
-      "translation": "环桥",
-      "x": 1133.75,
-      "y": 339,
-      "priority": 5.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "tetramer-face-pro-1",
-      "word": "tetramer face",
-      "translation": "四聚体表面",
-      "x": 1201.25,
-      "y": 339,
-      "priority": 5.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "cavity-edge-pro-1",
-      "word": "cavity edge",
-      "translation": "空腔边缘",
-      "x": 863.75,
-      "y": 413,
-      "priority": 5.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "alpha-fold-pro-1",
-      "word": "alpha fold",
-      "translation": "α折叠",
-      "x": 931.25,
-      "y": 413,
-      "priority": 5.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "beta-fold-pro-1",
-      "word": "beta fold",
-      "translation": "β折叠",
-      "x": 998.75,
-      "y": 413,
-      "priority": 5.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "side-chain-pro-1",
-      "word": "side chain",
-      "translation": "侧链",
-      "x": 1066.25,
-      "y": 413,
-      "priority": 5.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "pocket-wall-pro-1",
-      "word": "pocket wall",
-      "translation": "凹袋壁",
-      "x": 1133.75,
-      "y": 413,
-      "priority": 5.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "fold-junction-pro-1",
-      "word": "fold junction",
-      "translation": "折叠连接",
-      "x": 1201.25,
-      "y": 413,
-      "priority": 5.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-globin-fold",
-      "semanticRealmId": "body-daily-life"
     }
   ],
   "portals": [
@@ -868,10 +538,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/hemoglobin-premium-v2.jpg",
     "reviewedAssetSha256": "205269cf39a7b57650cb8285bc42a68509349904eeb3b5419ca4b5487d5be266",
-    "rationale": "Re-audited the final molecular render across the four colored globin subunits, heme array, ribbon folds, central interfaces and enlarged coordination pocket; added only distinct visible structural parts while keeping affinity, disease, binding behavior and other invisible properties excluded. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
+    "rationale": "Re-audited the final molecular render across the four colored globin subunits, heme array, ribbon folds, central interfaces and enlarged coordination pocket; added only distinct visible structural parts while keeping affinity, disease, binding behavior and other invisible properties excluded. The scene index retains 30 professional terms whose former positions came from a layout grid.",
     "previousLabelCount": 107,
-    "retainedLabelCount": 81,
-    "removedLabelCount": 26,
+    "retainedLabelCount": 51,
+    "removedLabelCount": 56,
     "removedExamples": [
       "affinity",
       "cooperativity",
@@ -922,37 +592,7 @@
         "surface-loop",
         "ribbon-strand",
         "chain-bend",
-        "globin-loop",
-        "alpha-chain-pro-1",
-        "beta-chain-pro-1",
-        "globin-helix-pro-1",
-        "helix-turn-pro-1",
-        "helix-loop-pro-1",
-        "ribbon-edge-pro-1",
-        "subunit-seam-pro-1",
-        "tetramer-center-pro-1",
-        "heme-pocket-wall-pro-1",
-        "heme-iron-pro-1",
-        "porphyrin-plane-pro-1",
-        "oxygen-contact-pro-1",
-        "iron-coordination-pro-1",
-        "heme-propionate-pro-1",
-        "heme-methyl-pro-1",
-        "globin-surface-pro-1",
-        "chain-interface-pro-1",
-        "subunit-groove-pro-1",
-        "protein-ridge-pro-1",
-        "ribbon-bend-pro-1",
-        "ribbon-tip-pro-1",
-        "helix-cap-pro-1",
-        "loop-bridge-pro-1",
-        "tetramer-face-pro-1",
-        "cavity-edge-pro-1",
-        "alpha-fold-pro-1",
-        "beta-fold-pro-1",
-        "side-chain-pro-1",
-        "pocket-wall-pro-1",
-        "fold-junction-pro-1"
+        "globin-loop"
       ]
     },
     {
@@ -1231,6 +871,158 @@
       "y": 105,
       "width": 60,
       "height": 100
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "alpha-chain-pro-1",
+      "word": "alpha chain",
+      "translation": "α链"
+    },
+    {
+      "id": "beta-chain-pro-1",
+      "word": "beta chain",
+      "translation": "β链"
+    },
+    {
+      "id": "globin-helix-pro-1",
+      "word": "globin helix",
+      "translation": "珠蛋白螺旋"
+    },
+    {
+      "id": "helix-turn-pro-1",
+      "word": "helix turn",
+      "translation": "螺旋转折"
+    },
+    {
+      "id": "helix-loop-pro-1",
+      "word": "helix loop",
+      "translation": "螺旋环"
+    },
+    {
+      "id": "ribbon-edge-pro-1",
+      "word": "ribbon edge",
+      "translation": "带状边缘"
+    },
+    {
+      "id": "subunit-seam-pro-1",
+      "word": "subunit seam",
+      "translation": "亚基接缝"
+    },
+    {
+      "id": "tetramer-center-pro-1",
+      "word": "tetramer center",
+      "translation": "四聚体中心"
+    },
+    {
+      "id": "heme-pocket-wall-pro-1",
+      "word": "heme pocket wall",
+      "translation": "血红素凹袋壁"
+    },
+    {
+      "id": "heme-iron-pro-1",
+      "word": "heme iron",
+      "translation": "血红素铁"
+    },
+    {
+      "id": "porphyrin-plane-pro-1",
+      "word": "porphyrin plane",
+      "translation": "卟啉平面"
+    },
+    {
+      "id": "oxygen-contact-pro-1",
+      "word": "oxygen contact",
+      "translation": "氧接触点"
+    },
+    {
+      "id": "iron-coordination-pro-1",
+      "word": "iron coordination",
+      "translation": "铁配位"
+    },
+    {
+      "id": "heme-propionate-pro-1",
+      "word": "heme propionate",
+      "translation": "血红素丙酸基"
+    },
+    {
+      "id": "heme-methyl-pro-1",
+      "word": "heme methyl",
+      "translation": "血红素甲基"
+    },
+    {
+      "id": "globin-surface-pro-1",
+      "word": "globin surface",
+      "translation": "珠蛋白表面"
+    },
+    {
+      "id": "chain-interface-pro-1",
+      "word": "chain interface",
+      "translation": "链界面"
+    },
+    {
+      "id": "subunit-groove-pro-1",
+      "word": "subunit groove",
+      "translation": "亚基沟槽"
+    },
+    {
+      "id": "protein-ridge-pro-1",
+      "word": "protein ridge",
+      "translation": "蛋白脊"
+    },
+    {
+      "id": "ribbon-bend-pro-1",
+      "word": "ribbon bend",
+      "translation": "带状弯曲"
+    },
+    {
+      "id": "ribbon-tip-pro-1",
+      "word": "ribbon tip",
+      "translation": "带状尖端"
+    },
+    {
+      "id": "helix-cap-pro-1",
+      "word": "helix cap",
+      "translation": "螺旋帽"
+    },
+    {
+      "id": "loop-bridge-pro-1",
+      "word": "loop bridge",
+      "translation": "环桥"
+    },
+    {
+      "id": "tetramer-face-pro-1",
+      "word": "tetramer face",
+      "translation": "四聚体表面"
+    },
+    {
+      "id": "cavity-edge-pro-1",
+      "word": "cavity edge",
+      "translation": "空腔边缘"
+    },
+    {
+      "id": "alpha-fold-pro-1",
+      "word": "alpha fold",
+      "translation": "α折叠"
+    },
+    {
+      "id": "beta-fold-pro-1",
+      "word": "beta fold",
+      "translation": "β折叠"
+    },
+    {
+      "id": "side-chain-pro-1",
+      "word": "side chain",
+      "translation": "侧链"
+    },
+    {
+      "id": "pocket-wall-pro-1",
+      "word": "pocket wall",
+      "translation": "凹袋壁"
+    },
+    {
+      "id": "fold-junction-pro-1",
+      "word": "fold junction",
+      "translation": "折叠连接"
     }
   ]
 }
