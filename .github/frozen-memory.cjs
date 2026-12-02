@@ -152,31 +152,8 @@ async function collect(build, origin, trace, group, route) {
       const done = new Promise(resolve=>cdp.once("Tracing.tracingComplete",resolve));
       await cdp.send("Tracing.end");await done;
       await fs.writeFile(path.join(readings,`${group}-trace.json.gz`),gzipSync(JSON.stringify(events)));
-      report.snapshots = snapshots.map((s,index)=>{
-        const mark = events.find(e=>e.name===s.stage && e.cat?.includes("blink.user_timing"));
-        assert.ok(mark,s.stage);
-        const next = snapshots[index + 1];
-        const end = next ? events.find(e=>e.name===next.stage && e.cat?.includes("blink.user_timing")).ts : Infinity;
-        const matches = events.filter(e=>e.ts>=mark.ts && e.ts<end && e.pid===mark.pid && e.ph==="v" && e.args.dumps?.allocators?.["v8/main/heap"]);
-        assert.equal(new Set(matches.map(e=>e.id)).size,1,s.stage);
-        const first = matches[0];
-        const chunks = events.filter(e=>e.pid===mark.pid && e.ph==="v" && e.id===first.id);
-        const allocators = Object.assign({},...chunks.map(e=>e.args.dumps.allocators));
-        const fields = ["size","allocated_objects_size","committed_size","resident_size"];
-        const groups = ["cc/image_memory","cc/tile_memory","canvas","skia","gpu/transfer_buffer_memory",
-          "blink_gc/main/heap","v8/main/heap","malloc","partition_alloc"];
-        const allocations = Object.fromEntries(groups.map(name=>{
-          const bytes = Object.entries(allocators[name]?.attrs || {}).filter(([k,v])=>fields.includes(k)&&v.units==="bytes")
-            .map(([k,v])=>[k,parseInt(v.value,16)]);
-          return [name,bytes.length ? Object.fromEntries(bytes) : null];
-        }));
-        // Chromium omits the canvas provider entirely at some settled home paints.
-        // Preserve that observation as null, distinct from a measured zero.
-        for (const name of ["cc/image_memory","cc/tile_memory","v8/main/heap","blink_gc/main/heap"])
-          assert.ok(Number.isFinite(allocations[name]?.size),`${s.stage} missing ${name}`);
-        return {...s,event:first.id,pid:mark.pid,allocations};
-      });
-      assert.equal(new Set(report.snapshots.map(s=>s.event)).size,5);
+      report.snapshots = allocationSnapshots(events, snapshots);
+      assert.equal(report.snapshots.length,5);
       assert.ok(report.snapshots.some(s=>Number.isFinite(s.allocations.canvas?.size)),`${group} has no measured canvas provider`);
     }
     assert.deepEqual(failures,[]);
@@ -184,6 +161,35 @@ async function collect(build, origin, trace, group, route) {
   } finally {
     await browser.close();
   }
+}
+
+function allocationSnapshots(events, snapshots) {
+  const result = snapshots.map((s,index)=>{
+    const mark = events.find(e=>e.name===s.stage && e.cat?.includes("blink.user_timing"));
+    assert.ok(mark,s.stage);
+    const next = snapshots[index + 1];
+    const end = next ? events.find(e=>e.name===next.stage && e.cat?.includes("blink.user_timing")).ts : Infinity;
+    const matches = events.filter(e=>e.ts>=mark.ts && e.ts<end && e.pid===mark.pid && e.ph==="v" && e.args.dumps?.allocators?.["v8/main/heap"]);
+    assert.equal(new Set(matches.map(e=>e.id)).size,1,s.stage);
+    const first = matches[0];
+    const chunks = events.filter(e=>e.pid===mark.pid && e.ph==="v" && e.id===first.id);
+    const allocators = Object.assign({},...chunks.map(e=>e.args.dumps.allocators));
+    const fields = ["size","allocated_objects_size","committed_size","resident_size","effective_size"];
+    const groups = ["cc/image_memory","cc/tile_memory","canvas","skia","gpu/transfer_buffer_memory",
+      "blink_gc/main/heap","v8/main/heap","malloc","partition_alloc"];
+    const allocations = Object.fromEntries(groups.map(name=>{
+      const bytes = Object.entries(allocators[name]?.attrs || {}).filter(([k,v])=>fields.includes(k)&&v.units==="bytes")
+        .map(([k,v])=>[k,parseInt(v.value,16)]);
+      return [name,bytes.length ? Object.fromEntries(bytes) : null];
+    }));
+    // Chromium omits the canvas provider entirely at some settled home paints.
+    // Preserve that observation as null, distinct from a measured zero.
+    for (const name of ["cc/image_memory","cc/tile_memory","v8/main/heap","blink_gc/main/heap"])
+      assert.ok(Number.isFinite(allocations[name]?.size),`${s.stage} missing ${name}`);
+    return {...s,event:first.id,pid:mark.pid,markToDumpMs:(first.ts-mark.ts)/1000,allocations};
+  });
+  assert.equal(new Set(result.map(s=>s.event)).size,snapshots.length);
+  return result;
 }
 async function main() {
   const manifest = JSON.parse(await fs.readFile("artifacts/build/dist-manifest.json"));
@@ -218,4 +224,5 @@ async function main() {
     before.server.close();after.server.close();
   }
 }
-main().catch(error=>{console.error(error);process.exitCode=1;});
+module.exports = { serve, productHomepage, allocationSnapshots };
+if (require.main === module) main().catch(error=>{console.error(error);process.exitCode=1;});

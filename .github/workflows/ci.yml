@@ -1,4 +1,4 @@
-name: Compare memory ownership on the two frozen scene journeys
+name: Locate memory changes around the frozen apartment zoom gesture
 on: workflow_dispatch
 permissions:
   contents: read
@@ -25,16 +25,15 @@ jobs:
           artifact-ids: 15599774818
           merge-multiple: true
           path: product
-      - name: Identify the exact candidate and prepare both local origins
+      - name: Verify the original candidate artifact
         working-directory: product
         run: |
-          mkdir -p "$RUNNER_TEMP/readings" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/v2"
-          git archive "$BASELINE" public | tar -x -C "$RUNNER_TEMP/v2"
+          mkdir -p "$RUNNER_TEMP/readings" "$RUNNER_TEMP/evidence"
           python ../.github/check-product-inventory.py "$PRODUCT" fb482fe438426a8f75b422a568cf1f9006f99efe57252ae0402030df35739a90 > "$RUNNER_TEMP/candidate.log"
           ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Complete the allocation dumps on both frozen versions
+      - name: Compare normal and delayed wheel delivery with a separate allocation trace
         working-directory: product
-        run: node ../.github/frozen-memory.cjs > "$RUNNER_TEMP/profile.log" 2>&1
+        run: node ../.github/frozen-gesture.cjs > "$RUNNER_TEMP/profile.log" 2>&1
       - name: Seal private measurements and command output
         if: ${{ !cancelled() }}
         run: |
@@ -45,7 +44,7 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: frozen-memory-comparison
+          name: frozen-gesture-comparison
           path: ${{ runner.temp }}/evidence
           retention-days: 7
           if-no-files-found: error
