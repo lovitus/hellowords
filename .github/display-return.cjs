@@ -156,7 +156,7 @@ module.exports = class DisplayReturnReporter {
     const officeReturn = file === "office-conference.spec.ts" &&
       test.title === "returning to the office restores the atrium photograph and its own object labels";
     const target = Boolean(contract || indexPagination || officeReturn || file === "hosted-transit-reading.spec.ts"
-      || manualWorld.target(file, test.title));
+      || ["atlas-overview.spec.ts", "bedroom-photo-reading.spec.ts"].includes(file) || manualWorld.target(file, test.title));
     const failures = returning ? result.errors.map(error => classifyReturnError(error, returning.wordId)).filter(Boolean) : [];
     const errors = result.errors.map(e => stripVTControlCharacters(e.message ?? "").split(/\r?\n/, 1)[0].replace(/^Error: /, ""));
     const firstError = errors[0] ?? "";

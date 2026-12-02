@@ -12,6 +12,7 @@ permissions:
 env:
   CI: "true"
   BASELINE: ccc78b8da122265aaabb44ef8bac43e5787c6f75
+  ATLAS_BEFORE: 3b8822501d5a9f9ecc9a0c0b9e419bccc7920beb
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   before:
@@ -72,6 +73,53 @@ jobs:
           path: ${{ runner.temp }}/evidence
           retention-days: 7
           if-no-files-found: error
+  atlas-before:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - *control
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.ATLAS_BEFORE }}
+          path: product
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.PRODUCT }}
+          path: candidate-tests
+          sparse-checkout: tests/e2e
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: product/package-lock.json
+      - name: Build the original atlas and bedroom before adding the candidate's browser tests
+        working-directory: product
+        run: |
+          test "$(git rev-parse HEAD)" = "$ATLAS_BEFORE"
+          test "$(git -C ../candidate-tests rev-parse HEAD)" = "$PRODUCT"
+          npm ci > "$RUNNER_TEMP/baseline-install.log" 2>&1
+          test ! -e dist
+          GITHUB_SHA="$ATLAS_BEFORE" npm run build > "$RUNNER_TEMP/baseline-build.log" 2>&1
+          for spec in atlas-overview bedroom-photo-reading; do
+            file="tests/e2e/$spec.spec.ts"
+            git -C ../candidate-tests show "$PRODUCT:$file" > "$file"
+            test "$(git hash-object "$file")" = "$(git -C ../candidate-tests rev-parse "$PRODUCT:$file")"
+          done
+          ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
+      - name: Verify the original atlas download and the misidentified bedroom objects
+        working-directory: product
+        run: |
+          code=0
+          ./node_modules/.bin/playwright test tests/e2e/atlas-overview.spec.ts tests/e2e/bedroom-photo-reading.spec.ts --project=chromium \
+            --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/atlas-before.log" 2>&1 || code=$?
+          test "$code" = 1
+          python ../.github/atlas-before.py >> "$RUNNER_TEMP/atlas-before.log" 2>&1
+      - *seal
+      - *upload
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 16
