@@ -1172,13 +1172,13 @@ test("city park exposes its expanded nature and fixture vocabulary without losin
   await expect(app).toHaveAttribute("data-scene-loading", "false");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
 
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "114");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "105");
   for (const [zoneId, word] of [
-    ["pond-habitat-detail", "pond basin"],
+    ["pond-habitat-detail", "pond water"],
     ["oak-tree-detail", "acorn stem"],
     ["playground-detail", "playground rail"],
     ["fountain-garden-detail", "fountain nozzle"],
-    ["park-foreground-detail", "root flare"],
+    ["park-foreground-detail", "path stone"],
   ] as const) {
     const zone = page.locator(
       `[data-testid="scene-minimap-zone"][data-zone-id="${zoneId}"]`,
@@ -1200,6 +1200,10 @@ test("city park exposes its expanded nature and fixture vocabulary without losin
   await expect(page.locator(
     '[data-testid="scene-hotspot"][data-target-scene="pond-edge"]',
   )).toBeVisible();
+  await page.getByTestId("scene-word-index-toggle").click();
+  const index = page.getByTestId("scene-word-index");
+  await index.getByRole("searchbox").fill("pond basin");
+  await expect(index.getByRole("button", { name: /pond basin，.+，图中未标注/ })).toBeVisible();
 });
 
 test("urban services exposes hospital, airport and office vocabulary through the transit path", async ({ page }, testInfo) => {

@@ -21,21 +21,45 @@ async function waitForScene(page: Page, id: string) {
   return photo;
 }
 
-function sample(photo: Locator) {
+function sample(photo: Locator, sampleCenter = apartmentCenter) {
   return photo.evaluate((image: HTMLImageElement, center) => {
     const { left, top, width, height } = image.getBoundingClientRect();
     const viewport = image.closest(".world-viewport")!.getBoundingClientRect();
     const marker = image.closest(".viewer-shell")!
       .querySelector<HTMLElement>('.scene-hotspot-region[data-portal-id="enter-home"]')!.getBoundingClientRect();
+    // Read native pixels. Browser downsampling can pick different roof and window
+    // details when reducing the two JPEG crops directly to a 12 × 8 thumbnail.
+    const cropX = image.naturalWidth * (center.x - 0.04);
+    const cropY = image.naturalHeight * (center.y - 0.07);
+    const cellWidth = image.naturalWidth * 0.08 / 12;
+    const cellHeight = image.naturalHeight * 0.14 / 8;
+    const originX = Math.floor(cropX);
+    const originY = Math.floor(cropY);
     const canvas = document.createElement("canvas");
-    canvas.width = 12;
-    canvas.height = 8;
+    canvas.width = Math.ceil(cropX + 12 * cellWidth) - originX;
+    canvas.height = Math.ceil(cropY + 8 * cellHeight) - originY;
     const ctx = canvas.getContext("2d")!;
-    ctx.imageSmoothingQuality = "high";
-    // Compare the actual pixels surrounding the illustrated apartment at both resolutions.
-    ctx.drawImage(image, image.naturalWidth * (center.x - 0.04), image.naturalHeight * (center.y - 0.07),
-      image.naturalWidth * 0.08, image.naturalHeight * 0.14, 0, 0, canvas.width, canvas.height);
-    const pixels = [...ctx.getImageData(0, 0, canvas.width, canvas.height).data].filter((_, i) => i % 4 !== 3);
+    ctx.drawImage(image, originX, originY, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+    const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const pixels: number[] = [];
+    for (let row = 0; row < 8; row++) {
+      const y0 = cropY - originY + row * cellHeight;
+      const y1 = y0 + cellHeight;
+      for (let column = 0; column < 12; column++) {
+        const x0 = cropX - originX + column * cellWidth;
+        const x1 = x0 + cellWidth;
+        const rgb = [0, 0, 0];
+        for (let y = Math.floor(y0); y < y1; y++) {
+          const overlapY = Math.min(y1, y + 1) - Math.max(y0, y);
+          for (let x = Math.floor(x0); x < x1; x++) {
+            const area = overlapY * (Math.min(x1, x + 1) - Math.max(x0, x));
+            const offset = 4 * (y * canvas.width + x);
+            for (let channel = 0; channel < 3; channel++) rgb[channel] += area * rgba[offset + channel];
+          }
+        }
+        pixels.push(...rgb.map(value => value / (cellWidth * cellHeight)));
+      }
+    }
     return {
       src: new URL(image.currentSrc).pathname, decoded: [image.naturalWidth, image.naturalHeight],
       rect: { left, top, width, height }, dpr: window.devicePixelRatio,
@@ -45,7 +69,11 @@ function sample(photo: Locator) {
       paintedCenter: { x: left + width * center.x, y: top + height * center.y },
       portalCenter: { x: marker.left + marker.width / 2, y: marker.top + marker.height / 2 }, pixels,
     };
-  }, apartmentCenter);
+  }, sampleCenter);
+}
+
+function meanColorDifference(first: number[], second: number[]) {
+  return first.reduce((sum, value, i) => sum + Math.abs(value - second[i]), 0) / first.length;
 }
 
 async function record(info: TestInfo, page: Page, phase: string, observation: object) {
@@ -133,8 +161,9 @@ test("the atlas photograph survives an apartment round trip and sharpens in plac
       }
     }
     expect(Math.max(...sharp.pixels) - Math.min(...sharp.pixels)).toBeGreaterThan(32);
-    const difference = sharp.pixels.reduce((sum, v, i) => sum + Math.abs(v - held.pixels[i]), 0);
-    expect(difference / sharp.pixels.length, "the same photograph surrounds the apartment entrance").toBeLessThan(8);
+    expect(meanColorDifference(held.pixels, sharp.pixels), "the same photograph surrounds the apartment entrance").toBeLessThan(8);
+    const shifted = await sample(photo, { x: apartmentCenter.x + 16 / base.width, y: apartmentCenter.y });
+    expect(meanColorDifference(held.pixels, shifted.pixels), "a 16-pixel shift is distinguishable at the entrance").toBeGreaterThanOrEqual(8);
   } finally {
     release();
   }

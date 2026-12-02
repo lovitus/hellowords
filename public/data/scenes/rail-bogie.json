@@ -22,8 +22,8 @@
       "id": "bogie-frame",
       "word": "bogie frame",
       "translation": "转向架构架",
-      "x": 880,
-      "y": 390,
+      "x": 855,
+      "y": 111,
       "priority": 1.001,
       "minLevel": 0,
       "sourceVisualRegion": "verified-bogie-frame"
@@ -32,8 +32,8 @@
       "id": "side-frame",
       "word": "side frame",
       "translation": "侧构架",
-      "x": 1160,
-      "y": 415,
+      "x": 1251,
+      "y": 364,
       "priority": 1.002,
       "minLevel": 0,
       "sourceVisualRegion": "verified-side-frame"
@@ -52,8 +52,8 @@
       "id": "wheelset",
       "word": "wheelset",
       "translation": "轮对",
-      "x": 310,
-      "y": 490,
+      "x": 166,
+      "y": 550,
       "priority": 1.004,
       "minLevel": 0,
       "sourceVisualRegion": "verified-wheelset"
@@ -62,8 +62,8 @@
       "id": "wheel",
       "word": "wheel",
       "translation": "车轮",
-      "x": 1335,
-      "y": 560,
+      "x": 1272,
+      "y": 580,
       "priority": 1.005,
       "minLevel": 0,
       "sourceVisualRegion": "verified-wheel",
@@ -103,8 +103,8 @@
       "id": "axlebox",
       "word": "axlebox",
       "translation": "轴箱",
-      "x": 525,
-      "y": 690,
+      "x": 492,
+      "y": 661,
       "priority": 2.009,
       "minLevel": 1,
       "sourceVisualRegion": "verified-axlebox"
@@ -113,8 +113,8 @@
       "id": "primary-suspension-spring",
       "word": "primary suspension spring",
       "translation": "一系悬挂弹簧",
-      "x": 625,
-      "y": 610,
+      "x": 646,
+      "y": 595,
       "priority": 2.01,
       "minLevel": 1,
       "sourceVisualRegion": "verified-primary-suspension-spring"
@@ -123,8 +123,8 @@
       "id": "brake-disc",
       "word": "brake disc",
       "translation": "制动盘",
-      "x": 280,
-      "y": 425,
+      "x": 270,
+      "y": 407,
       "priority": 2.011,
       "minLevel": 1,
       "sourceVisualRegion": "verified-brake-disc"
@@ -160,41 +160,21 @@
       "sourceVisualRegion": "verified-secondary-suspension"
     },
     {
-      "id": "gearbox",
-      "word": "gearbox",
-      "translation": "齿轮箱",
-      "x": 448,
-      "y": 420,
-      "priority": 2.015,
-      "minLevel": 1,
-      "sourceVisualRegion": "verified-gearbox"
-    },
-    {
       "id": "wheel-tread",
       "word": "wheel tread",
       "translation": "车轮踏面",
-      "x": 1340,
-      "y": 605,
+      "x": 221,
+      "y": 335,
       "priority": 3.016,
       "minLevel": 2,
       "sourceVisualRegion": "verified-wheel-tread"
     },
     {
-      "id": "wheel-flange",
-      "word": "wheel flange",
-      "translation": "轮缘",
-      "x": 1265,
-      "y": 515,
-      "priority": 3.017,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wheel-flange"
-    },
-    {
       "id": "bearing-cover",
       "word": "bearing cover",
       "translation": "轴承端盖",
-      "x": 525,
-      "y": 690,
+      "x": 561,
+      "y": 707,
       "priority": 3.018,
       "minLevel": 2,
       "sourceVisualRegion": "verified-bearing-cover"
@@ -203,8 +183,8 @@
       "id": "motor-housing",
       "word": "motor housing",
       "translation": "电机外壳",
-      "x": 575,
-      "y": 395,
+      "x": 645,
+      "y": 350,
       "priority": 3.019,
       "minLevel": 2,
       "sourceVisualRegion": "verified-motor-housing"
@@ -213,21 +193,11 @@
       "id": "cooling-fin",
       "word": "cooling fin",
       "translation": "散热片",
-      "x": 610,
-      "y": 360,
+      "x": 629,
+      "y": 386,
       "priority": 3.02,
       "minLevel": 2,
       "sourceVisualRegion": "verified-cooling-fin"
-    },
-    {
-      "id": "brake-pad",
-      "word": "brake pad",
-      "translation": "制动片",
-      "x": 372,
-      "y": 408,
-      "priority": 3.021,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-brake-pad"
     },
     {
       "id": "vertical-damper",
@@ -240,21 +210,11 @@
       "sourceVisualRegion": "verified-vertical-damper"
     },
     {
-      "id": "yaw-damper",
-      "word": "yaw damper",
-      "translation": "抗蛇行减振器",
-      "x": 1190,
-      "y": 260,
-      "priority": 3.023,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-yaw-damper"
-    },
-    {
       "id": "air-spring-bellows",
       "word": "air spring bellows",
       "translation": "空气弹簧气囊",
-      "x": 430,
-      "y": 225,
+      "x": 456,
+      "y": 249,
       "priority": 4.024,
       "minLevel": 3,
       "sourceVisualRegion": "verified-air-spring-bellows"
@@ -273,48 +233,18 @@
       "id": "flexible-coupling",
       "word": "flexible coupling",
       "translation": "弹性联轴器",
-      "x": 448,
-      "y": 425,
+      "x": 472,
+      "y": 438,
       "priority": 4.026,
       "minLevel": 3,
       "sourceVisualRegion": "verified-flexible-coupling"
     },
     {
-      "id": "traction-link",
-      "word": "traction link",
-      "translation": "牵引拉杆",
-      "x": 1020,
-      "y": 620,
-      "priority": 4.027,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-traction-link"
-    },
-    {
-      "id": "anti-roll-bar",
-      "word": "anti-roll bar",
-      "translation": "抗侧滚扭杆",
-      "x": 1080,
-      "y": 650,
-      "priority": 4.028,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-anti-roll-bar"
-    },
-    {
-      "id": "brake-hose",
-      "word": "brake hose",
-      "translation": "制动软管",
-      "x": 1245,
-      "y": 315,
-      "priority": 4.029,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-brake-hose"
-    },
-    {
       "id": "cable-conduit",
       "word": "cable conduit",
       "translation": "电缆导管",
-      "x": 875,
-      "y": 190,
+      "x": 674,
+      "y": 169,
       "priority": 4.03,
       "minLevel": 3,
       "sourceVisualRegion": "verified-cable-conduit"
@@ -323,8 +253,8 @@
       "id": "grounding-strap",
       "word": "grounding strap",
       "translation": "接地编织带",
-      "x": 1095,
-      "y": 465,
+      "x": 1087,
+      "y": 464,
       "priority": 4.031,
       "minLevel": 3,
       "sourceVisualRegion": "verified-grounding-strap"
@@ -333,8 +263,8 @@
       "id": "mounting-bracket",
       "word": "mounting bracket",
       "translation": "安装支架",
-      "x": 800,
-      "y": 340,
+      "x": 803,
+      "y": 377,
       "priority": 5.032,
       "minLevel": 4,
       "sourceVisualRegion": "verified-mounting-bracket"
@@ -343,8 +273,8 @@
       "id": "frame-bolt",
       "word": "frame bolt",
       "translation": "构架螺栓",
-      "x": 967,
-      "y": 390,
+      "x": 774,
+      "y": 401,
       "priority": 5.033,
       "minLevel": 4,
       "sourceVisualRegion": "verified-frame-bolt"
@@ -353,8 +283,8 @@
       "id": "frame-cutout",
       "word": "frame cutout",
       "translation": "构架开孔",
-      "x": 995,
-      "y": 300,
+      "x": 1003,
+      "y": 284,
       "priority": 5.034,
       "minLevel": 4,
       "sourceVisualRegion": "verified-frame-cutout"
@@ -363,8 +293,8 @@
       "id": "rail",
       "word": "rail",
       "translation": "钢轨",
-      "x": 825,
-      "y": 780,
+      "x": 823,
+      "y": 768,
       "priority": 5.035,
       "minLevel": 4,
       "sourceVisualRegion": "verified-rail",
@@ -374,8 +304,8 @@
       "id": "rail-head",
       "word": "rail head",
       "translation": "轨头",
-      "x": 1020,
-      "y": 740,
+      "x": 918,
+      "y": 699,
       "priority": 5.036,
       "minLevel": 4,
       "sourceVisualRegion": "verified-rail-head"
@@ -384,8 +314,8 @@
       "id": "sleeper",
       "word": "sleeper",
       "translation": "轨枕",
-      "x": 1045,
-      "y": 825,
+      "x": 1005,
+      "y": 817,
       "priority": 5.037,
       "minLevel": 4,
       "sourceVisualRegion": "verified-sleeper"
@@ -394,8 +324,8 @@
       "id": "rail-clip",
       "word": "rail clip",
       "translation": "钢轨扣件",
-      "x": 1100,
-      "y": 760,
+      "x": 1105,
+      "y": 715,
       "priority": 5.038,
       "minLevel": 4,
       "sourceVisualRegion": "verified-rail-clip"
@@ -404,282 +334,190 @@
       "id": "ballast",
       "word": "ballast",
       "translation": "道砟",
-      "x": 1220,
-      "y": 840,
+      "x": 850,
+      "y": 811,
       "priority": 5.039,
       "minLevel": 4,
       "sourceVisualRegion": "verified-ballast"
     },
     {
-      "id": "frame-weld",
-      "word": "frame weld",
-      "translation": "构架焊缝",
-      "x": 650,
-      "y": 300,
-      "priority": 6.001,
-      "minLevel": 1,
-      "sourceVisualRegion": "verified-bogie-frame"
-    },
-    {
-      "id": "side-frame-rib",
-      "word": "side frame rib",
-      "translation": "侧构架加强筋",
-      "x": 1160,
-      "y": 415,
-      "priority": 6.002,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-side-frame"
-    },
-    {
       "id": "cross-member-plate",
       "word": "cross member plate",
       "translation": "横梁板",
-      "x": 780,
-      "y": 325,
+      "x": 870,
+      "y": 295,
       "priority": 6.003,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-cross-member"
+      "sourceVisualRegion": "verified-cross-member-plate"
     },
     {
       "id": "air-spring-rib",
       "word": "air spring rib",
       "translation": "空气弹簧褶筋",
-      "x": 430,
-      "y": 225,
+      "x": 419,
+      "y": 232,
       "priority": 6.004,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-air-spring"
+      "sourceVisualRegion": "verified-air-spring-rib"
     },
     {
       "id": "pivot-cap",
       "word": "pivot cap",
       "translation": "中心销盖",
-      "x": 790,
-      "y": 245,
+      "x": 788,
+      "y": 217,
       "priority": 6.005,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-center-pivot"
+      "sourceVisualRegion": "verified-pivot-cap"
     },
     {
       "id": "conduit-clip",
       "word": "conduit clip",
       "translation": "导管卡箍",
-      "x": 875,
-      "y": 190,
+      "x": 718,
+      "y": 164,
       "priority": 6.006,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-cable-conduit"
+      "sourceVisualRegion": "verified-conduit-clip"
     },
     {
       "id": "bracket-bolt",
       "word": "bracket bolt",
       "translation": "支架螺栓",
-      "x": 800,
-      "y": 340,
+      "x": 941,
+      "y": 355,
       "priority": 6.007,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-mounting-bracket"
+      "sourceVisualRegion": "verified-bracket-bolt"
     },
     {
       "id": "wheel-hub",
       "word": "wheel hub",
       "translation": "轮毂",
-      "x": 280,
-      "y": 470,
+      "x": 281,
+      "y": 454,
       "priority": 6.008,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-wheelset"
+      "sourceVisualRegion": "verified-wheel-hub"
     },
     {
       "id": "wheel-rim",
       "word": "wheel rim",
       "translation": "轮辋",
-      "x": 250,
-      "y": 420,
+      "x": 1313,
+      "y": 611,
       "priority": 6.009,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-brake-disc"
+      "sourceVisualRegion": "verified-wheel-rim"
     },
     {
       "id": "disc-hole",
       "word": "disc hole",
       "translation": "制动盘孔",
-      "x": 280,
-      "y": 425,
+      "x": 294,
+      "y": 394,
       "priority": 6.01,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-brake-disc"
-    },
-    {
-      "id": "motor-shaft",
-      "word": "motor shaft",
-      "translation": "电机轴",
-      "x": 540,
-      "y": 395,
-      "priority": 6.011,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-motor-housing"
-    },
-    {
-      "id": "gear-tooth",
-      "word": "gear tooth",
-      "translation": "齿轮齿",
-      "x": 448,
-      "y": 420,
-      "priority": 6.012,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-gearbox"
+      "sourceVisualRegion": "verified-disc-hole"
     },
     {
       "id": "coupling-ring",
       "word": "coupling ring",
       "translation": "联轴器环",
-      "x": 448,
-      "y": 425,
+      "x": 483,
+      "y": 431,
       "priority": 6.013,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-flexible-coupling"
+      "sourceVisualRegion": "verified-coupling-ring"
     },
     {
       "id": "motor-endcap",
       "word": "motor endcap",
       "translation": "电机端盖",
-      "x": 575,
-      "y": 395,
+      "x": 519,
+      "y": 406,
       "priority": 6.014,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-motor-housing"
-    },
-    {
-      "id": "bearing-seal",
-      "word": "bearing seal",
-      "translation": "轴承密封",
-      "x": 525,
-      "y": 690,
-      "priority": 6.015,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bearing-cover"
+      "sourceVisualRegion": "verified-motor-endcap"
     },
     {
       "id": "spring-seat",
       "word": "spring seat",
       "translation": "弹簧座",
-      "x": 625,
-      "y": 610,
+      "x": 653,
+      "y": 540,
       "priority": 6.016,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-primary-suspension-spring"
+      "sourceVisualRegion": "verified-spring-seat"
     },
     {
       "id": "damper-mount",
       "word": "damper mount",
       "translation": "减振器座",
-      "x": 925,
-      "y": 520,
+      "x": 1200,
+      "y": 377,
       "priority": 6.017,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-vertical-damper"
-    },
-    {
-      "id": "wheel-hub-cap",
-      "word": "wheel hub cap",
-      "translation": "轮毂盖",
-      "x": 1335,
-      "y": 560,
-      "priority": 6.018,
-      "minLevel": 1,
-      "sourceVisualRegion": "verified-wheel"
-    },
-    {
-      "id": "traction-link-pin",
-      "word": "traction link pin",
-      "translation": "牵引拉杆销",
-      "x": 1020,
-      "y": 620,
-      "priority": 6.019,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-traction-link"
-    },
-    {
-      "id": "anti-roll-joint",
-      "word": "anti-roll joint",
-      "translation": "抗侧滚关节",
-      "x": 1080,
-      "y": 650,
-      "priority": 6.02,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-anti-roll-bar"
-    },
-    {
-      "id": "brake-hose-fitting",
-      "word": "brake hose fitting",
-      "translation": "制动软管接头",
-      "x": 1245,
-      "y": 315,
-      "priority": 6.021,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-brake-hose"
+      "sourceVisualRegion": "verified-damper-mount"
     },
     {
       "id": "rail-foot",
       "word": "rail foot",
       "translation": "轨底",
-      "x": 825,
-      "y": 810,
+      "x": 900,
+      "y": 774,
       "priority": 6.022,
       "minLevel": 1,
-      "sourceVisualRegion": "verified-rail"
+      "sourceVisualRegion": "verified-rail-foot"
     },
     {
       "id": "sleeper-edge",
       "word": "sleeper edge",
       "translation": "轨枕边缘",
-      "x": 1045,
-      "y": 825,
+      "x": 1053,
+      "y": 832,
       "priority": 6.023,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-sleeper"
+      "sourceVisualRegion": "verified-sleeper-edge"
     },
     {
       "id": "ballast-stone",
       "word": "ballast stone",
       "translation": "道砟石",
-      "x": 1220,
-      "y": 840,
+      "x": 1049,
+      "y": 860,
       "priority": 6.024,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-ballast"
+      "sourceVisualRegion": "verified-ballast-stone"
     },
     {
       "id": "sleeper-fastener",
       "word": "sleeper fastener",
       "translation": "轨枕扣件",
-      "x": 1100,
-      "y": 760,
+      "x": 949,
+      "y": 750,
       "priority": 6.025,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-rail-clip"
+      "sourceVisualRegion": "verified-sleeper-fastener"
     }
   ],
   "portals": [],
   "anchorAudit": {
-    "status": "human-verified",
+    "status": "image-reviewed",
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/rail-bogie-premium-v2.jpg",
     "reviewedAssetSha256": "fadd480d16703de1cf273b433f46ab72f8786754ca146effaeaf4f739219b33b",
-    "rationale": "Re-anchored independently pointable parts on the final bright powered-bogie photograph, separating its structural frame, wheelset and axlebox hardware, primary and secondary suspension, motor drive, disc brakes, linkages and the actual supporting track bed. The added welds, ribs, caps, shafts, hub and rim details, suspension seats, linkage pins and track fasteners remain visible; maintenance actions, failure states and hidden load or alignment concepts remain excluded. The scene index retains 30 professional terms whose former positions came from a layout grid.",
+    "rationale": "A visual model reviewed all 65 original labels against the powered bogie photograph. Visible axlebox and bearing-cover surfaces, drilled disc holes, the spring seat and external coupling rings have separate points. Internal drive parts and the unsupported identities of several links and hoses remain available in the scene index.",
     "previousLabelCount": 103,
-    "retainedLabelCount": 65,
-    "removedLabelCount": 38,
+    "retainedLabelCount": 49,
+    "removedLabelCount": 54,
     "removedExamples": [
-      "lubricant",
-      "alignment",
-      "vibration",
-      "accelerate",
-      "inspect",
-      "misaligned",
-      "load bearing",
-      "derailment"
+      "gear tooth",
+      "bearing seal",
+      "motor shaft",
+      "yaw damper",
+      "anti-roll joint",
+      "wheel hub cap"
     ]
   },
   "detailZones": [
@@ -687,7 +525,7 @@
       "id": "frame-and-secondary-suspension",
       "title": "Frame and upper suspension",
       "translation": "构架与二系悬挂",
-      "description": "Complete structural frame, central pivot, paired air springs, upper damping and routed cabling",
+      "description": "Welded frame and central pivot with the paired air springs, their plates and the clipped cable on the rear beam.",
       "x": 40,
       "y": 70,
       "width": 1520,
@@ -701,15 +539,12 @@
         "air-spring",
         "center-pivot",
         "secondary-suspension",
-        "yaw-damper",
         "air-spring-bellows",
         "air-spring-top-plate",
         "cable-conduit",
         "mounting-bracket",
         "frame-bolt",
         "frame-cutout",
-        "frame-weld",
-        "side-frame-rib",
         "cross-member-plate",
         "air-spring-rib",
         "pivot-cap",
@@ -721,7 +556,7 @@
       "id": "powered-wheelset",
       "title": "Powered wheelset",
       "translation": "动力轮对",
-      "description": "Left visible wheelset with axle, motor drive, gearbox, coupling and ventilated disc brake",
+      "description": "Exposed axle and rear wheel with the ventilated brake disc, caliper, motor housing and blue-ringed coupling.",
       "x": 80,
       "y": 300,
       "width": 760,
@@ -733,16 +568,12 @@
         "axle",
         "brake-disc",
         "brake-caliper",
-        "gearbox",
+        "wheel-tread",
         "motor-housing",
         "cooling-fin",
-        "brake-pad",
         "flexible-coupling",
         "wheel-hub",
-        "wheel-rim",
         "disc-hole",
-        "motor-shaft",
-        "gear-tooth",
         "coupling-ring",
         "motor-endcap"
       ]
@@ -751,7 +582,7 @@
       "id": "axlebox-and-primary-suspension",
       "title": "Axlebox and primary suspension",
       "translation": "轴箱与一系悬挂",
-      "description": "Foreground bearing housing, coil spring and vertical damping hardware beside the wheel",
+      "description": "Foreground axlebox and round end cover beside the upright coil spring, upper spring seat and vertical damper.",
       "x": 430,
       "y": 430,
       "width": 580,
@@ -762,16 +593,14 @@
         "primary-suspension-spring",
         "bearing-cover",
         "vertical-damper",
-        "bearing-seal",
-        "spring-seat",
-        "damper-mount"
+        "spring-seat"
       ]
     },
     {
       "id": "right-running-gear",
       "title": "Running gear and linkages",
       "translation": "走行与连杆机构",
-      "description": "Right wheel profile, lower traction and anti-roll links, hoses and braided grounding strap",
+      "description": "Right wheel web and rim, the upper damper mount and the braided copper grounding strap on the side frame.",
       "x": 820,
       "y": 300,
       "width": 660,
@@ -779,16 +608,9 @@
       "targetScale": 3.2,
       "labelIds": [
         "wheel",
-        "wheel-tread",
-        "wheel-flange",
-        "traction-link",
-        "anti-roll-bar",
-        "brake-hose",
         "grounding-strap",
-        "wheel-hub-cap",
-        "traction-link-pin",
-        "anti-roll-joint",
-        "brake-hose-fitting"
+        "wheel-rim",
+        "damper-mount"
       ]
     },
     {
@@ -817,363 +639,444 @@
   "visualRegions": [
     {
       "id": "whole-bogie",
-      "description": "Complete powered railway bogie on a short track section",
+      "description": "Front structural beam within the complete railway bogie, clear of its attachments.",
       "kind": "whole",
-      "x": 45,
-      "y": 80,
-      "width": 1515,
-      "height": 730
+      "x": 53,
+      "y": 95,
+      "width": 1504,
+      "height": 720
     },
     {
       "id": "verified-bogie-frame",
-      "description": "Complete dark welded structural bogie frame",
+      "description": "Upper face of the rear structural frame at its central crest.",
       "kind": "object",
-      "x": 50,
-      "y": 90,
-      "width": 1500,
-      "height": 500
+      "x": 63,
+      "y": 95,
+      "width": 1484,
+      "height": 460
     },
     {
       "id": "verified-side-frame",
-      "description": "Long dark outer side frame above the right wheel",
+      "description": "Broad dark face of the near longitudinal side beam above the right wheel.",
       "kind": "part",
-      "x": 470,
-      "y": 320,
-      "width": 1050,
-      "height": 255
+      "x": 980,
+      "y": 281,
+      "width": 525,
+      "height": 164
     },
     {
       "id": "verified-cross-member",
-      "description": "Broad central transverse member joining both side frames",
+      "description": "Flat transverse steel member spanning from the rear frame towards the central pivot.",
       "kind": "part",
-      "x": 490,
+      "x": 602,
       "y": 205,
-      "width": 620,
-      "height": 250
+      "width": 345,
+      "height": 144
     },
     {
       "id": "verified-wheelset",
-      "description": "Left wheel pair visibly joined by a solid steel axle",
+      "description": "Rear wheel of the exposed left-hand wheel-and-axle assembly.",
       "kind": "object",
       "x": 110,
-      "y": 300,
+      "y": 303,
       "width": 500,
-      "height": 410
+      "height": 511
     },
     {
       "id": "verified-wheel",
-      "description": "Complete right steel railway wheel",
+      "description": "Exposed dark wheel web beneath the silver right-hand brake caliper.",
       "kind": "object",
-      "x": 1200,
+      "x": 1202,
       "y": 405,
-      "width": 300,
-      "height": 245
+      "width": 283,
+      "height": 226
     },
     {
       "id": "verified-traction-motor",
-      "description": "Large ribbed silver traction motor beside the left wheelset",
+      "description": "Ribbed traction motor body visible between the rear wheel and near side beam.",
       "kind": "object",
-      "x": 445,
-      "y": 315,
-      "width": 320,
-      "height": 180
+      "x": 459,
+      "y": 327,
+      "width": 276,
+      "height": 147
     },
     {
       "id": "verified-air-spring",
-      "description": "Complete black rubber air spring at upper left",
+      "description": "Left black rubber air spring immediately below its metal upper plate.",
       "kind": "object",
-      "x": 320,
-      "y": 130,
-      "width": 235,
-      "height": 175
+      "x": 338,
+      "y": 156,
+      "width": 199,
+      "height": 127
     },
     {
       "id": "verified-axle",
-      "description": "Polished cylindrical axle between the left wheels",
+      "description": "Smooth cylindrical axle ahead of the rear-left brake disc.",
       "kind": "part",
-      "x": 235,
-      "y": 430,
-      "width": 260,
-      "height": 115
+      "x": 268,
+      "y": 451,
+      "width": 105,
+      "height": 90
     },
     {
       "id": "verified-axlebox",
-      "description": "Large circular axlebox on the foreground wheelset",
+      "description": "Cast axlebox housing around the central silver cover on the foreground axle end.",
       "kind": "object",
-      "x": 430,
-      "y": 590,
-      "width": 205,
-      "height": 190
+      "x": 451,
+      "y": 608,
+      "width": 176,
+      "height": 170
     },
     {
       "id": "verified-primary-suspension-spring",
-      "description": "Black coil spring directly above the foreground axlebox",
+      "description": "Black foreground helical suspension spring with open gaps between the coils.",
       "kind": "part",
-      "x": 555,
-      "y": 500,
-      "width": 150,
-      "height": 220
+      "x": 603,
+      "y": 540,
+      "width": 100,
+      "height": 174
     },
     {
       "id": "verified-brake-disc",
-      "description": "Large perforated ventilated brake disc on the left axle",
+      "description": "Solid ventilated disc face on the rear-left wheel around the rows of holes.",
       "kind": "part",
-      "x": 145,
-      "y": 320,
-      "width": 255,
-      "height": 265
+      "x": 191,
+      "y": 375,
+      "width": 176,
+      "height": 204
     },
     {
       "id": "verified-brake-caliper",
-      "description": "Silver brake caliper gripping the left disc",
+      "description": "Silver caliper body straddling the right edge of the left brake disc.",
       "kind": "object",
-      "x": 340,
-      "y": 350,
-      "width": 100,
-      "height": 145
+      "x": 351,
+      "y": 379,
+      "width": 71,
+      "height": 113
     },
     {
       "id": "verified-center-pivot",
-      "description": "Raised round central pivot on the frame cross member",
+      "description": "Raised dark central pivot cylinder, below its top cap.",
       "kind": "part",
-      "x": 700,
-      "y": 180,
-      "width": 185,
-      "height": 150
+      "x": 718,
+      "y": 204,
+      "width": 148,
+      "height": 75
     },
     {
       "id": "verified-secondary-suspension",
-      "description": "Upper-right air-spring secondary suspension assembly",
+      "description": "Upper right rubber air spring in the secondary suspension assembly.",
       "kind": "object",
-      "x": 895,
-      "y": 75,
-      "width": 230,
-      "height": 190
-    },
-    {
-      "id": "verified-gearbox",
-      "description": "Dark gear housing between the motor coupling and axle",
-      "kind": "object",
-      "x": 390,
-      "y": 370,
-      "width": 130,
-      "height": 120
+      "x": 920,
+      "y": 103,
+      "width": 205,
+      "height": 130
     },
     {
       "id": "verified-wheel-tread",
-      "description": "Bright polished running tread on the right wheel",
+      "description": "Broad shiny running band across the crown of the rear-left wheel.",
       "kind": "part",
-      "x": 1240,
-      "y": 470,
-      "width": 210,
-      "height": 175
-    },
-    {
-      "id": "verified-wheel-flange",
-      "description": "Raised inner flange beside the right wheel tread",
-      "kind": "part",
-      "x": 1200,
-      "y": 450,
-      "width": 170,
-      "height": 155
+      "x": 173,
+      "y": 314,
+      "width": 89,
+      "height": 68
     },
     {
       "id": "verified-bearing-cover",
-      "description": "Round silver bolted cover on the foreground axlebox",
+      "description": "Silver circular bearing cover in the centre of the foreground axlebox.",
       "kind": "part",
-      "x": 455,
-      "y": 625,
-      "width": 155,
-      "height": 130
+      "x": 515,
+      "y": 664,
+      "width": 94,
+      "height": 87
     },
     {
       "id": "verified-motor-housing",
-      "description": "Silver cylindrical body of the traction motor",
+      "description": "Top of the silver motor housing above its deep horizontal cooling fins.",
       "kind": "part",
-      "x": 470,
-      "y": 330,
-      "width": 275,
-      "height": 155
+      "x": 490,
+      "y": 327,
+      "width": 227,
+      "height": 132
     },
     {
       "id": "verified-cooling-fin",
-      "description": "Parallel raised cooling fins along the motor housing",
+      "description": "One long projecting horizontal cooling fin on the motor side.",
       "kind": "part",
-      "x": 520,
-      "y": 325,
-      "width": 210,
-      "height": 105
-    },
-    {
-      "id": "verified-brake-pad",
-      "description": "Dark friction pad visible inside the silver brake caliper",
-      "kind": "part",
-      "x": 350,
+      "x": 561,
       "y": 375,
-      "width": 75,
-      "height": 75
+      "width": 130,
+      "height": 30
     },
     {
       "id": "verified-vertical-damper",
-      "description": "Tall black vertical damper on the foreground side frame",
+      "description": "Large black cylinder of the near vertical damper below its exposed rod.",
       "kind": "object",
-      "x": 875,
-      "y": 425,
-      "width": 105,
-      "height": 210
-    },
-    {
-      "id": "verified-yaw-damper",
-      "description": "Horizontal black yaw damper mounted along the upper-right frame",
-      "kind": "object",
-      "x": 1090,
-      "y": 205,
-      "width": 255,
-      "height": 115
+      "x": 898,
+      "y": 411,
+      "width": 59,
+      "height": 238
     },
     {
       "id": "verified-air-spring-bellows",
-      "description": "Ribbed rubber bellows body of the left air spring",
+      "description": "Lower flexible rubber wall on the left air spring beneath its molded ridges.",
       "kind": "part",
-      "x": 330,
-      "y": 170,
-      "width": 210,
-      "height": 115
+      "x": 339,
+      "y": 198,
+      "width": 193,
+      "height": 79
     },
     {
       "id": "verified-air-spring-top-plate",
-      "description": "Round bolted steel plate above the left air bellows",
+      "description": "Flat gray steel cap above the left air spring between the fasteners.",
       "kind": "part",
-      "x": 345,
-      "y": 130,
-      "width": 180,
-      "height": 80
+      "x": 349,
+      "y": 155,
+      "width": 176,
+      "height": 44
     },
     {
       "id": "verified-flexible-coupling",
-      "description": "Blue-ringed flexible shaft coupling beside the traction motor",
+      "description": "Dark flexible coupling body between the two blue bands at the motor end.",
       "kind": "part",
-      "x": 400,
-      "y": 390,
-      "width": 100,
-      "height": 75
-    },
-    {
-      "id": "verified-traction-link",
-      "description": "Long lower longitudinal link transferring traction force",
-      "kind": "object",
-      "x": 845,
-      "y": 570,
-      "width": 360,
-      "height": 100
-    },
-    {
-      "id": "verified-anti-roll-bar",
-      "description": "Lower transverse anti-roll bar with articulated end joints",
-      "kind": "object",
-      "x": 870,
-      "y": 600,
-      "width": 400,
-      "height": 90
-    },
-    {
-      "id": "verified-brake-hose",
-      "description": "Black flexible brake hose routed across the right frame",
-      "kind": "object",
-      "x": 1090,
-      "y": 265,
-      "width": 300,
-      "height": 100
+      "x": 438,
+      "y": 407,
+      "width": 63,
+      "height": 61
     },
     {
       "id": "verified-cable-conduit",
-      "description": "Bundled black and orange cable conduit across the upper frame",
+      "description": "Black sheathed cable routed across the top assembly above the orange wire.",
       "kind": "object",
-      "x": 550,
-      "y": 135,
-      "width": 530,
-      "height": 135
+      "x": 626,
+      "y": 157,
+      "width": 94,
+      "height": 25
     },
     {
       "id": "verified-grounding-strap",
-      "description": "Copper-colored braided grounding strap hanging from the side frame",
+      "description": "Hanging copper braid on the near side frame, distinct from the neighboring black hoses.",
       "kind": "object",
-      "x": 1060,
-      "y": 370,
-      "width": 90,
-      "height": 205
+      "x": 1077,
+      "y": 398,
+      "width": 20,
+      "height": 158
     },
     {
       "id": "verified-mounting-bracket",
-      "description": "Triangular black mounting bracket near the center cross member",
+      "description": "Triangular upright lug on the cross member below its drilled mounting hole.",
       "kind": "part",
-      "x": 730,
-      "y": 285,
-      "width": 145,
-      "height": 130
+      "x": 769,
+      "y": 333,
+      "width": 88,
+      "height": 67
     },
     {
       "id": "verified-frame-bolt",
-      "description": "Large silver bolt fastening the foreground frame joint",
+      "description": "Exposed silver hex fastener on the upper face of the near beam.",
       "kind": "part",
-      "x": 925,
-      "y": 345,
-      "width": 95,
-      "height": 95
+      "x": 759,
+      "y": 390,
+      "width": 31,
+      "height": 22
     },
     {
       "id": "verified-frame-cutout",
-      "description": "Large shaped service cutout in the upper frame plate",
+      "description": "Open centre of the large shaped cutout through the upper frame plate.",
       "kind": "part",
-      "x": 900,
-      "y": 240,
-      "width": 210,
-      "height": 135
+      "x": 958,
+      "y": 254,
+      "width": 148,
+      "height": 64
     },
     {
       "id": "verified-rail",
-      "description": "Complete foreground steel running rail",
+      "description": "Rust-colored vertical web of the foreground running rail.",
       "kind": "object",
-      "x": 0,
-      "y": 680,
-      "width": 1450,
-      "height": 220
+      "x": 727,
+      "y": 733,
+      "width": 167,
+      "height": 73
     },
     {
       "id": "verified-rail-head",
-      "description": "Polished upper head of the foreground rail",
+      "description": "Shiny upper running face of the foreground rail, above its brown web.",
       "kind": "part",
-      "x": 500,
-      "y": 700,
-      "width": 900,
-      "height": 90
+      "x": 886,
+      "y": 688,
+      "width": 71,
+      "height": 26
     },
     {
       "id": "verified-sleeper",
-      "description": "Concrete railway sleeper beneath the foreground rail",
+      "description": "Broad concrete top of the sleeper immediately below the near rail.",
       "kind": "object",
-      "x": 910,
-      "y": 760,
-      "width": 285,
-      "height": 140
+      "x": 952,
+      "y": 785,
+      "width": 105,
+      "height": 61
     },
     {
       "id": "verified-rail-clip",
-      "description": "Dark elastic rail clip fastened to a sleeper",
+      "description": "Curved brown clamp arch over the rail foot on the near sleeper.",
       "kind": "part",
-      "x": 1050,
-      "y": 715,
-      "width": 115,
-      "height": 90
+      "x": 1082,
+      "y": 699,
+      "width": 49,
+      "height": 43
     },
     {
       "id": "verified-ballast",
-      "description": "Angular gray ballast stones between the sleepers",
+      "description": "Cluster of angular gray stone between the adjacent concrete sleepers.",
       "kind": "object",
-      "x": 0,
-      "y": 700,
-      "width": 1600,
-      "height": 200
+      "x": 820,
+      "y": 795,
+      "width": 71,
+      "height": 65
+    },
+    {
+      "id": "verified-cross-member-plate",
+      "description": "Exposed flat steel cross-member plate beside the central pivot flange.",
+      "kind": "part",
+      "x": 829,
+      "y": 272,
+      "width": 126,
+      "height": 58
+    },
+    {
+      "id": "verified-air-spring-rib",
+      "description": "A raised horizontal molded rib across the front face of the left black air spring.",
+      "kind": "part",
+      "x": 384,
+      "y": 227,
+      "width": 74,
+      "height": 13
+    },
+    {
+      "id": "verified-pivot-cap",
+      "description": "Flat top disk of the central pivot, above its cylindrical neck.",
+      "kind": "part",
+      "x": 734,
+      "y": 205,
+      "width": 104,
+      "height": 29
+    },
+    {
+      "id": "verified-conduit-clip",
+      "description": "Silver wraparound clip holding the sheathed cable against the rear upper beam.",
+      "kind": "part",
+      "x": 708,
+      "y": 155,
+      "width": 16,
+      "height": 20
+    },
+    {
+      "id": "verified-bracket-bolt",
+      "description": "Silver fastener securing the narrow bracket atop the near side beam.",
+      "kind": "part",
+      "x": 931,
+      "y": 349,
+      "width": 23,
+      "height": 17
+    },
+    {
+      "id": "verified-wheel-hub",
+      "description": "Dark annular hub immediately around the polished axle on the left wheelset.",
+      "kind": "part",
+      "x": 245,
+      "y": 426,
+      "width": 92,
+      "height": 53
+    },
+    {
+      "id": "verified-wheel-rim",
+      "description": "Solid outer steel rim on the right-hand wheel beneath its brake disc.",
+      "kind": "part",
+      "x": 1269,
+      "y": 597,
+      "width": 83,
+      "height": 32
+    },
+    {
+      "id": "verified-disc-hole",
+      "description": "Individual dark drilled hole in the outer row of the left brake disc.",
+      "kind": "part",
+      "x": 289,
+      "y": 389,
+      "width": 10,
+      "height": 11
+    },
+    {
+      "id": "verified-coupling-ring",
+      "description": "Blue annular band at the motor-side end of the flexible coupling.",
+      "kind": "part",
+      "x": 477,
+      "y": 412,
+      "width": 20,
+      "height": 46
+    },
+    {
+      "id": "verified-motor-endcap",
+      "description": "Silver cast end cover between the ribbed motor body and the blue-ringed coupling.",
+      "kind": "part",
+      "x": 493,
+      "y": 373,
+      "width": 66,
+      "height": 93
+    },
+    {
+      "id": "verified-spring-seat",
+      "description": "Top support plate directly above the foreground coil spring.",
+      "kind": "part",
+      "x": 612,
+      "y": 525,
+      "width": 88,
+      "height": 28
+    },
+    {
+      "id": "verified-damper-mount",
+      "description": "Upper mounting eye and fastening pin of the right-hand vertical damper.",
+      "kind": "part",
+      "x": 1170,
+      "y": 359,
+      "width": 45,
+      "height": 42
+    },
+    {
+      "id": "verified-rail-foot",
+      "description": "Splayed lower brown rail edge immediately behind the neighboring track fastening.",
+      "kind": "part",
+      "x": 874,
+      "y": 766,
+      "width": 47,
+      "height": 18
+    },
+    {
+      "id": "verified-sleeper-edge",
+      "description": "Exposed front corner of the same light-gray concrete sleeper.",
+      "kind": "part",
+      "x": 1044,
+      "y": 820,
+      "width": 18,
+      "height": 25
+    },
+    {
+      "id": "verified-ballast-stone",
+      "description": "Single pale angular ballast stone just beyond the adjacent sleeper end.",
+      "kind": "part",
+      "x": 1039,
+      "y": 851,
+      "width": 23,
+      "height": 18
+    },
+    {
+      "id": "verified-sleeper-fastener",
+      "description": "Steel fastener seated over the next concrete sleeper, distinct from the neighboring rail clip.",
+      "kind": "part",
+      "x": 927,
+      "y": 739,
+      "width": 56,
+      "height": 47
     }
   ],
   "relatedWords": [
@@ -1326,6 +1229,86 @@
       "id": "brake-bracket-pro-1",
       "word": "brake bracket",
       "translation": "制动支架"
+    },
+    {
+      "id": "gearbox",
+      "word": "gearbox",
+      "translation": "齿轮箱"
+    },
+    {
+      "id": "wheel-flange",
+      "word": "wheel flange",
+      "translation": "轮缘"
+    },
+    {
+      "id": "brake-pad",
+      "word": "brake pad",
+      "translation": "制动片"
+    },
+    {
+      "id": "yaw-damper",
+      "word": "yaw damper",
+      "translation": "抗蛇行减振器"
+    },
+    {
+      "id": "traction-link",
+      "word": "traction link",
+      "translation": "牵引拉杆"
+    },
+    {
+      "id": "anti-roll-bar",
+      "word": "anti-roll bar",
+      "translation": "抗侧滚扭杆"
+    },
+    {
+      "id": "brake-hose",
+      "word": "brake hose",
+      "translation": "制动软管"
+    },
+    {
+      "id": "frame-weld",
+      "word": "frame weld",
+      "translation": "构架焊缝"
+    },
+    {
+      "id": "side-frame-rib",
+      "word": "side frame rib",
+      "translation": "侧构架加强筋"
+    },
+    {
+      "id": "motor-shaft",
+      "word": "motor shaft",
+      "translation": "电机轴"
+    },
+    {
+      "id": "gear-tooth",
+      "word": "gear tooth",
+      "translation": "齿轮齿"
+    },
+    {
+      "id": "bearing-seal",
+      "word": "bearing seal",
+      "translation": "轴承密封"
+    },
+    {
+      "id": "wheel-hub-cap",
+      "word": "wheel hub cap",
+      "translation": "轮毂盖"
+    },
+    {
+      "id": "traction-link-pin",
+      "word": "traction link pin",
+      "translation": "牵引拉杆销"
+    },
+    {
+      "id": "anti-roll-joint",
+      "word": "anti-roll joint",
+      "translation": "抗侧滚关节"
+    },
+    {
+      "id": "brake-hose-fitting",
+      "word": "brake hose fitting",
+      "translation": "制动软管接头"
     }
   ]
 }

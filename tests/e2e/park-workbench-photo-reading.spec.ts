@@ -35,6 +35,18 @@ const scenes = [
     object: { word: "ladybird", meaning: "瓢虫", x: 811, y: 475 },
     related: { word: "bamboo tip", meaning: "竹竿尖端" }, evidence: "tomato",
   },
+  {
+    id: "pond-edge", title: "池塘边缘 Pond edge", photo: "/scenes/pond-edge-premium-v1.jpg",
+    sha256: "e1afa77fd93b6d067ed69ab6f128247bd06657e9ee78f50a3d38d52c69bd78a7",
+    object: { word: "surface bubble", meaning: "水面气泡", x: 643, y: 508 },
+    related: { word: "snail foot", meaning: "蜗牛足" }, evidence: "pond",
+  },
+  {
+    id: "rail-bogie", title: "铁路转向架 Rail bogie", photo: "/scenes/rail-bogie-premium-v2.jpg",
+    sha256: "fadd480d16703de1cf273b433f46ab72f8786754ca146effaeaf4f739219b33b",
+    object: { word: "bearing cover", meaning: "轴承端盖", x: 560, y: 708 },
+    related: { word: "gear tooth", meaning: "齿轮齿" }, evidence: "bogie",
+  },
 ];
 
 for (const scene of scenes) {

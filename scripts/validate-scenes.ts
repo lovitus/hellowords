@@ -350,7 +350,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The bright pond raster resolves distinct emergent leaves and seed heads,
   // floating-garden parts, water ripples, shallow-water life, bank textures and
   // external frog details; the ceiling blocks absent wildlife and behaviors.
-  "pond-edge": 65,
+  "pond-edge": 62,
   // The bright frog portrait resolves separate head, skin, limb, toe and
   // supporting-stone details; the ceiling blocks internal anatomy, life stages
   // and behavior that are not visible in the single resting frame.
@@ -366,10 +366,9 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The cabin, underfloor cabinet and exposed running gear have 68 distinct
   // photo points. The slab has no separate sleeper, and bearings are hidden.
   "train-carriage": 68,
-  // The bright bogie raster resolves frame welds/ribs, wheel and motor
-  // subparts, suspension seats, linkage pins and track fasteners; the ceiling
-  // blocks maintenance actions, failure states and hidden load concepts.
-  "rail-bogie": 65,
+  // The bogie photo exposes the brake disc, coupling and spring seats.
+  // Concealed bearings, drive internals and unidentified links stay in the index.
+  "rail-bogie": 49,
   // The photo supports 100 platform, train, catenary and track points.
   // The scene index also includes fasteners and joints too small to identify.
   "railway-platform": 100,

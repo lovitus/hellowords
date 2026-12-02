@@ -434,6 +434,15 @@
       "evidenceSha256": "a970b4bc6c60a05569b7c6b0a67db43a6d3e9974ebfc09fa8c7d3a839a16f370"
     },
     {
+      "sceneId": "pond-edge",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "87d0b2f6147352262334e743487746090ac26810a2772e989210a6b2a90aa318",
+      "assetSha256": "e1afa77fd93b6d067ed69ab6f128247bd06657e9ee78f50a3d38d52c69bd78a7",
+      "labelCount": 62,
+      "portalCount": 1,
+      "evidenceSha256": "8c90d97a65aa5e31a9dbcc640ee74b027e7447df85bd5d41ece86648b1ed580b"
+    },
+    {
       "sceneId": "potting-workbench",
       "model": "OpenAI Codex visual model",
       "sceneSha256": "ace5299a85c0fa71e148d0f0689d613b48cb377e27446230aef33aa9d64b209d",
@@ -441,6 +450,15 @@
       "labelCount": 79,
       "portalCount": 0,
       "evidenceSha256": "09f4912e029c8d3ed78d8b5335b0a341d6175009babd57da7e180fb655b546d3"
+    },
+    {
+      "sceneId": "rail-bogie",
+      "model": "Codex visual review",
+      "sceneSha256": "d409ac4778704a62f9d8dad78d9c300715923b2c5b7366e936461ac0b5343ed8",
+      "assetSha256": "fadd480d16703de1cf273b433f46ab72f8786754ca146effaeaf4f739219b33b",
+      "labelCount": 49,
+      "portalCount": 0,
+      "evidenceSha256": "ea1c975e446657e288ec2e5bcfb1d90ce68850e9ceaadb93abd730e54c426a9d"
     },
     {
       "sceneId": "railway-platform",

@@ -1475,23 +1475,24 @@ test("premium pond edge grounds its freshwater life and keeps one real frog port
   assert.ok(pondEdge);
   assert.equal(pondEdge.asset, "/scenes/pond-edge-premium-v1.jpg");
   assert.equal(pondEdge.parentId, "city-park");
-  assert.equal(pondEdge.labels.length, 65);
+  assert.equal(pondEdge.labels.length, 62);
+  assert.deepEqual(pondEdge.relatedWords?.map(({ word }) => word), ["cattail bract", "snail foot", "frog toe pad"]);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       pondEdge.labels.filter((label) => label.minLevel === level).length
     )),
-    [12, 15, 17, 12, 9],
+    [12, 15, 16, 11, 8],
   );
   assert.equal(pondEdge.detailZones?.length, 6);
   assert.deepEqual(
     pondEdge.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["emergent-plants-insects", 14],
-      ["floating-garden", 12],
+      ["emergent-plants-insects", 13],
+      ["floating-garden", 11],
       ["open-water", 8],
       ["clear-shallows", 10],
       ["bank-textures", 13],
-      ["frog-portrait", 7],
+      ["frog-portrait", 6],
     ],
   );
   assert.deepEqual(pondEdge.portals, [
@@ -1526,7 +1527,6 @@ test("premium pond edge grounds its freshwater life and keeps one real frog port
     "mud bank",
     "air bubble",
     "cattail stem",
-    "cattail bract",
     "reed blade tip",
     "dragonfly body",
     "damselfly wing",
@@ -1534,7 +1534,6 @@ test("premium pond edge grounds its freshwater life and keeps one real frog port
     "lily pad notch",
     "water lily center",
     "lily bud sepal",
-    "snail foot",
     "ripple ring",
     "water reflection line",
     "water strider leg",
@@ -1548,17 +1547,16 @@ test("premium pond edge grounds its freshwater life and keeps one real frog port
     "mud bank stone",
     "fallen twig tip",
     "frog tympanum",
-    "frog toe pad",
     "frog dorsal stripe",
   ]) {
     assert.ok(words.has(required), `pond edge visibly grounds ${required}`);
   }
   for (const [id, point] of [
-    ["cattail-stem", [260, 230]],
-    ["water-lily-center", [350, 455]],
-    ["minnow-fin", [625, 765]],
-    ["shoreline-pebble", [1210, 650]],
-    ["frog-tympanum", [1280, 470]],
+    ["cattail-stem", [217, 221]],
+    ["water-lily-center", [350, 438]],
+    ["minnow-fin", [655, 748]],
+    ["shoreline-pebble", [1141, 482]],
+    ["frog-tympanum", [1287, 446]],
   ] as const) {
     const anchor: Scene["labels"][number] | undefined = pondEdge.labels.find(
       (candidate) => candidate.id === id,
@@ -1677,21 +1675,25 @@ test("premium rail bogie grounds powered running gear without maintenance claims
   assert.ok(bogie);
   assert.equal(bogie.parentId, "train-carriage");
   assert.equal(bogie.asset, "/scenes/rail-bogie-premium-v2.jpg");
-  assert.equal(bogie.labels.length, 65);
+  assert.equal(bogie.labels.length, 49);
+  const index = bogie.relatedWords ?? [];
+  assert.equal(index.length, 46);
+  assert.equal(new Set([...bogie.labels, ...index].map((label) => label.id)).size, 95);
+  assert.equal(new Set(bogie.labels.map((label) => `${label.x},${label.y}`)).size, 49);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       bogie.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 13, 16, 15, 13],
+    [8, 10, 9, 11, 11],
   );
   assert.equal(bogie.detailZones?.length, 5);
   assert.deepEqual(
     bogie.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["frame-and-secondary-suspension", 21],
-      ["powered-wheelset", 17],
-      ["axlebox-and-primary-suspension", 7],
-      ["right-running-gear", 11],
+      ["frame-and-secondary-suspension", 18],
+      ["powered-wheelset", 13],
+      ["axlebox-and-primary-suspension", 5],
+      ["right-running-gear", 4],
       ["track-interface", 9],
     ],
   );
@@ -1707,13 +1709,10 @@ test("premium rail bogie grounds powered running gear without maintenance claims
     "primary suspension spring",
     "air spring",
     "traction motor",
-    "gearbox",
     "brake disc",
     "brake caliper",
     "vertical damper",
     "rail clip",
-    "frame weld",
-    "side frame rib",
     "cross member plate",
     "air spring rib",
     "pivot cap",
@@ -1722,17 +1721,12 @@ test("premium rail bogie grounds powered running gear without maintenance claims
     "wheel hub",
     "wheel rim",
     "disc hole",
-    "motor shaft",
-    "gear tooth",
     "coupling ring",
     "motor endcap",
-    "bearing seal",
+    "bearing cover",
     "spring seat",
     "damper mount",
-    "wheel hub cap",
-    "traction link pin",
-    "anti-roll joint",
-    "brake hose fitting",
+    "grounding strap",
     "rail foot",
     "sleeper edge",
     "ballast stone",
@@ -1741,17 +1735,27 @@ test("premium rail bogie grounds powered running gear without maintenance claims
     assert.ok(words.has(visible), `rail bogie visibly grounds ${visible}`);
   }
   for (const [id, point] of [
-    ["frame-weld", [650, 300]],
-    ["wheel-hub", [280, 470]],
-    ["bearing-seal", [525, 690]],
-    ["wheel-hub-cap", [1335, 560]],
-    ["rail-foot", [825, 810]],
+    ["grounding-strap", [1087, 464]],
+    ["wheel-hub", [281, 454]],
+    ["bearing-cover", [561, 707]],
+    ["disc-hole", [294, 394]],
+    ["spring-seat", [653, 540]],
+    ["damper-mount", [1200, 377]],
+    ["rail-foot", [900, 774]],
   ] as const) {
     const anchor: Scene["labels"][number] | undefined = bogie.labels.find(
       (candidate) => candidate.id === id,
     );
     assert.ok(anchor, `rail bogie keeps ${id} label`);
     assert.deepEqual([anchor.x, anchor.y], point, `rail bogie anchors ${id}`);
+  }
+  const indexed = new Set(index.map((label) => label.word));
+  for (const concealed of [
+    "gearbox", "wheel flange", "brake pad", "yaw damper", "traction link", "anti-roll bar",
+    "brake hose", "frame weld", "side frame rib", "motor shaft", "gear tooth", "bearing seal",
+    "wheel hub cap", "traction link pin", "anti-roll joint", "brake hose fitting",
+  ]) {
+    assert.ok(indexed.has(concealed) && !words.has(concealed), `rail bogie indexes ${concealed}`);
   }
   for (const inferred of [
     "lubricant",
