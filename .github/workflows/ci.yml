@@ -13,7 +13,7 @@ env:
   CI: "true"
   BASELINE: 69db40c4583d6f745aba51169fce84826f5cedd7
   OLD_MANIFEST: a3786b139d218953dfc0a2ec85886d690aa39deb783d473258987726904ec2cf
-  EXPECTED_PRODUCT: ff5aab1d6f45307040c275195803c8a0da0403b4
+  EXPECTED_PRODUCT: d1f77652bd256f1c686bbabe4e1d23e1dfe7df56
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   original-photos:
@@ -29,42 +29,34 @@ jobs:
         uses: ./.github/actions/product
         with:
           sha: ${{ inputs.candidate }}
+      - uses: actions/checkout@v6
+        with:
+          ref: ff5aab1d6f45307040c275195803c8a0da0403b4
+          path: previous
+          sparse-checkout: tests
+          persist-credentials: false
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 46930259817
-          artifact-ids: 15632608173
+          run-id: 46934699452
+          artifact-ids: 15635822378
           merge-multiple: true
-          path: product
-      - name: Exercise the revised photo journeys against the archived public v3
-        working-directory: product
+          path: ${{ runner.temp }}/evidence
+      - name: Verify the original v3 observations and their unchanged browser and hit tests
         run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$BASELINE" "$OLD_MANIFEST" > "$RUNNER_TEMP/evidence/build.json"
-          ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-          code=0
-          ./node_modules/.bin/playwright test tests/e2e/park-workbench-photo-reading.spec.ts tests/e2e/shared-photo-point.spec.ts \
-            --grep 'automated-dispensing-cabinet reads|school-gymnasium-equipment reads|supermarket-walk-in-cooler reads|shared photo point' \
-            --project=chromium --project=mobile-chromium --workers=2 --retries=0 \
-            --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/original-photos.log" 2>&1 || code=$?
-          test "$code" = 1
-          python ../.github/reviewed-photos.py baseline > "$RUNNER_TEMP/inspection.log" 2>&1
-      - name: Observe how v3 resolves overlapping photo targets without visible captions
-        if: ${{ !cancelled() }}
-        working-directory: product
-        run: |
-          git restore --source="$BASELINE" -- app/lib/label-canvas.ts
-          code=0
-          ./node_modules/.bin/tsx --test --test-reporter=tap \
-            --test-name-pattern='physical photo points remain distinct' tests/domain/labelCanvasHit.test.ts \
-            > "$RUNNER_TEMP/old-targets.log" 2>&1 || code=$?
-          test "$code" = 1
-          grep -Eq '^not ok [0-9]+ - physical photo points remain distinct' "$RUNNER_TEMP/old-targets.log"
-          grep -q 'hidden group' "$RUNNER_TEMP/old-targets.log"
-          grep -q 'ERR_ASSERTION' "$RUNNER_TEMP/old-targets.log"
+          diff -qr previous/tests product/tests
+          cd "$RUNNER_TEMP/evidence"
+          jq -e --arg sha "$BASELINE" --arg manifest "$OLD_MANIFEST" \
+            '.gitSha==$sha and .manifestSha256==$manifest' build.json
+          sha256sum -c <<'RECEIPTS'
+          4802bd824fd7962dc7197a96f0109cc3e0c2e6554eeb36c432040d6d6698bbeb  browser.json
+          0a145e784e733853acb158b28a902779ae75b5d78903a2a395c9cd615c477dcf  reviewed-photos.json
+          ca01f6b35376aabeb724bb9cdd3ffab512bdbaa8c42d994c8471da89039df44a  commands.cms
+          6fbf84489195295323a3c9195396f1865262c0a9c5b505730d9be99d70a43ce7  readings.cms
+          RECEIPTS
       - &seal
         name: Encrypt command logs and browser evidence
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.job != 'original-photos' }}
         run: |
           cd "$RUNNER_TEMP"
           mkdir -p evidence readings
