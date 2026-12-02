@@ -1,11 +1,11 @@
-name: Locate memory changes around the frozen apartment zoom gesture
+name: Attribute allocations during the last apartment visit
 on: workflow_dispatch
 permissions:
   contents: read
   actions: read
 env:
   BASELINE: ccc78b8da122265aaabb44ef8bac43e5787c6f75
-  PRODUCT: d4eaaf52182e620454c91142ef3dbb748a3547c5
+  PRODUCT: 4236d904a84a336ac100772f27aa12ff11ff103c
 jobs:
   allocations:
     runs-on: ubuntu-24.04
@@ -21,17 +21,17 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 46878679472
-          artifact-ids: 15599774818
+          run-id: 46908148164
+          artifact-ids: 15619199214
           merge-multiple: true
           path: product
       - name: Verify the original candidate artifact
         working-directory: product
         run: |
           mkdir -p "$RUNNER_TEMP/readings" "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$PRODUCT" fb482fe438426a8f75b422a568cf1f9006f99efe57252ae0402030df35739a90 > "$RUNNER_TEMP/candidate.log"
+          python ../.github/check-product-inventory.py "$PRODUCT" ddd9036cc902cb180dcd0177ccfea13f580eb92da40868856b380781d2bf454e > "$RUNNER_TEMP/candidate.log"
           ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Compare normal and delayed wheel delivery with a separate allocation trace
+      - name: Measure the final apartment visit with and without allocation tracing
         working-directory: product
         run: node ../.github/frozen-gesture.cjs > "$RUNNER_TEMP/profile.log" 2>&1
       - name: Seal private measurements and command output

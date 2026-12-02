@@ -12,7 +12,8 @@ const { chromium, expect } = load("@playwright/test");
 const ts = load("typescript");
 const { RUNNER_TEMP: temp, PRODUCT: candidate } = process.env;
 const out = path.join(temp, "readings");
-const observed = new Set([11, 12, 20]);
+const lastRound = 20;
+const observed = new Set([lastRound]);
 const save = (file, value) => fs.writeFile(path.join(out, file), JSON.stringify(value), {flag:"wx"});
 
 async function compileRoute() {
@@ -87,7 +88,7 @@ async function measure(origin, buildRoute, group, extraDelay, traced) {
     }
     const route = buildRoute(expect,'[data-testid="world-app"]','[data-testid="world-viewport"]',
       async wheel => {
-        if (round !== 12) return;
+        if (round !== lastRound) return;
         if (wheel === 1) {
           plannedWheelAt = await page.evaluate(()=>performance.now());
           if (extraDelay) await delay(extraDelay);
@@ -95,7 +96,7 @@ async function measure(origin, buildRoute, group, extraDelay, traced) {
         } else if (traced) await snapshot("before-return-wheel");
       },
       async () => {
-        if (!traced || round !== 12) return;
+        if (!traced || round !== lastRound) return;
         await page.waitForFunction(() => {
           const scale = document.querySelector(".viewer-shell:not([data-phase]) .scene-surface")?.dataset.sceneScale;
           return scale && Number(scale) < 1;
@@ -109,15 +110,16 @@ async function measure(origin, buildRoute, group, extraDelay, traced) {
     // The formal cold sampler does this once before the unmeasured warm-up.
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     await cdp.send("HeapProfiler.collectGarbage");
-    for (round = 0; round <= 20; round++) {
-      const entered = await route.enterFirstChild(page,app);
-      assert.equal(entered.target,"apartment");
-      await route.waitForFittedHandoff(app,"apartment");
-      if (traced && round === 12) {
+    for (round = 0; round <= lastRound; round++) {
+      if (traced && round === lastRound) {
         cdp.on("Tracing.dataCollected",({value})=>{for (const event of value) events.push(event);});
         await cdp.send("Tracing.start",{traceConfig:{recordMode:"recordAsMuchAsPossible",
           includedCategories:["disabled-by-default-memory-infra","blink.user_timing"],memoryDumpConfig:{triggers:[]}}});
+        await snapshot("home-before-final-entry");
       }
+      const entered = await route.enterFirstChild(page,app);
+      assert.equal(entered.target,"apartment");
+      await route.waitForFittedHandoff(app,"apartment");
       const clip = observed.has(round);
       const current = round;
       let finished = false, sampleError;
@@ -151,13 +153,15 @@ async function measure(origin, buildRoute, group, extraDelay, traced) {
         window.__WORLD_PERF__.longTasks = [];
         window.__WORLD_PERF__.sceneTransitions = [];
       });
-      if (traced && round === 12) {
+      if (traced && round === lastRound) {
+        await route.waitForFittedHandoff(app,"world-map");
+        await snapshot("home-after-final-return");
         const done = new Promise(resolve=>cdp.once("Tracing.tracingComplete",resolve));
         await cdp.send("Tracing.end");
         await done;
         await fs.writeFile(path.join(out,`${group}-trace.json.gz`),gzipSync(JSON.stringify(events)),{flag:"wx"});
         report.allocations = allocationSnapshots(events,snapshots);
-        assert.equal(report.allocations.length,3);
+        assert.equal(report.allocations.length,5);
       }
     }
     await route.waitForFittedHandoff(app,"world-map");
@@ -180,7 +184,7 @@ async function measure(origin, buildRoute, group, extraDelay, traced) {
         second.at <= back.startTime && back.startTime < returned.at);
       const stages = {round:i,enterAt:enter.startTime,apartmentSettledAt:entered.at,
         firstWheelAt:first.at,secondWheelAt:second.at,returnAt:back.startTime,homeSettledAt:returned.at};
-      if (i===12) {
+      if (i===lastRound) {
         stages.firstWheelDueAt = plannedWheelAt;
         assert.ok(first.at-plannedWheelAt >= extraDelay-2);
       }
@@ -192,13 +196,13 @@ async function measure(origin, buildRoute, group, extraDelay, traced) {
           if (sample.at >= returned.at) sample.phase = "home-settled";
           else if (sample.at >= second.at) sample.phase = "return-gesture";
           else if (sample.at >= first.at) sample.phase = "overview-gesture";
-          else if (i===12 && sample.at >= plannedWheelAt) sample.phase = "wheel-due";
+          else if (i===lastRound && sample.at >= plannedWheelAt) sample.phase = "wheel-due";
           else sample.phase = "apartment-fitted";
         }
         const samples = tripSamples.filter(s=>s.scene==="apartment" && Number.isFinite(s.readable));
         assert.ok(samples.some(s=>s.at<first.at && s.scale===1),`round ${i} missing pre-wheel reading`);
         assert.ok(samples.some(s=>s.at>first.at && s.at<second.at && s.scale<1),`round ${i} missing shrinking reading`);
-        if (i===12 && extraDelay) assert.ok(samples.some(s=>s.at>plannedWheelAt && s.at<first.at && s.scale===1),
+        if (i===lastRound && extraDelay) assert.ok(samples.some(s=>s.at>plannedWheelAt && s.at<first.at && s.scale===1),
           "delayed group must record the apartment while the extra hold is in effect");
       }
     }
@@ -219,7 +223,7 @@ async function main() {
   const origin = await serve(null,html,path.resolve("dist/client"));
   try {
     const route = await compileRoute();
-    const order = [0,350,350,0];
+    const order = [0];
     const failures = [];
     const groups = order.map((ms,index)=>({name:`plain-${index}-${ms}`,ms,traced:false}));
     groups.push({name:"allocation-plain-timing",ms:0,traced:true});
@@ -237,8 +241,8 @@ async function main() {
     await save("identity.json",{candidate,chunk:chunk.sha256,html:createHash("sha256").update(html).digest("hex")});
     assert.deepEqual(failures,[]);
     await fs.writeFile(path.join(temp,"evidence","outcome.json"),JSON.stringify({
-      candidate,orderMs:order,ordinaryGroups:4,diagnosticTraceGroups:1,roundTripsPerGroup:20,warmupTripsPerGroup:1,
-      purpose:"frozen gesture diagnosis",
+      candidate,orderMs:order,ordinaryGroups:1,diagnosticTraceGroups:1,roundTripsPerGroup:lastRound,warmupTripsPerGroup:1,
+      purpose:"resource allocation during the final apartment visit",
     }));
   } finally {
     origin.server.close();
