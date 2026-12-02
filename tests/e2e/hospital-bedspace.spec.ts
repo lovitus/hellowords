@@ -1,7 +1,8 @@
+import { createHash } from "node:crypto";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { PaintedLabel } from "../../app/lib/label-canvas";
 import { clickPaintedWord } from "./canvas-words";
-import { checkMagnifiedObject, checkPaintedWords, openPhotographedRoute, projectPhoto, zoomBack, type PhotographedWord } from "./photo-journey";
+import { checkMagnifiedObject, checkPaintedWords, openPhotographedRoute, photoReader, projectPhoto, zoomBack, type PhotographedWord } from "./photo-journey";
 
 const bedspace = "hospital-inpatient-bedspace";
 const emergency = "emergency-department";
@@ -146,3 +147,37 @@ for (const target of bedsideObjects) {
     await checkPaintedWords(page, isMobile, testInfo, [target], bedPhotoHash);
   });
 }
+
+test("the infusion pump rack opens the photographed suction canister and keeps the oxygen outlet in the index", async ({ page, isMobile }, testInfo) => {
+  const activate = (control: Locator) => isMobile ? control.tap() : control.click();
+  const asset = "/scenes/infusion-pump-rack-premium-v1.jpg";
+  const photoHash = "5396395e45e4a1721f5bfa949e68bd9d3289d59cbb87941deae54e5b408ec724";
+  const served = page.waitForResponse(response => response.ok() && new URL(response.url()).pathname === asset);
+  await page.goto("/");
+  const app = page.getByTestId("world-app");
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+  await activate(page.getByRole("button", { name: /打开场景结构图/ }));
+  const tree = page.getByRole("dialog", { name: "场景结构图" });
+  await tree.getByRole("searchbox", { name: "搜索场景" }).fill("输液泵架");
+  await activate(tree.getByRole("button", { name: "输液泵架 Infusion pump rack", exact: true }));
+  await expect(app).toHaveAttribute("data-scene-id", "infusion-pump-rack");
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+  const viewer = page.locator(".viewer-shell:not([data-phase])");
+  await expect(viewer).toHaveAttribute("data-interaction-locked", "false");
+  const image = viewer.locator("img.scene-art");
+  await expect(image).toHaveAttribute("src", asset);
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight])).toEqual([1600, 900]);
+  expect(createHash("sha256").update(await (await served).body()).digest("hex")).toBe(photoHash);
+  const collapse = page.getByRole("button", { name: "收起小地图", exact: true });
+  if (await collapse.isVisible()) await activate(collapse);
+
+  // The index brings the right-hand equipment into the portrait viewport.
+  // The outline follows the clear jar below the green cap, inside the metal hanger.
+  await checkPaintedWords(page, isMobile, testInfo, [{
+    word: "Transparent suction canister", meaning: "透明吸引罐", openFromDot: true,
+    outlines: [[[1120, 642], [1177, 645], [1174, 702], [1166, 735], [1130, 736], [1123, 724]]],
+    assertion: "the exposed anchor is on the clear jar body below the green lid",
+  }], photoHash);
+  await photoReader(page, isMobile, testInfo).readIndex("headwall-oxygen", "Headwall oxygen outlet", "床头墙氧气接口");
+  await expect(app).toHaveAttribute("data-scene-id", "infusion-pump-rack");
+});

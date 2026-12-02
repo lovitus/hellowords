@@ -28,6 +28,8 @@ export interface Label extends SceneWord {
   readonly priority: number;
   /** Put the translation below the word when a wide compact caption would cover a nearby object. */
   readonly stackCompactTranslation?: boolean;
+  /** Caption-center offset from the object on a 390 CSS pixel wide portrait overview. */
+  readonly portraitCaptionOffset?: readonly [number, number];
   /**
    * Authored level-of-detail band. Five bands let a scene progress from its
    * overview vocabulary to fine material/process words without a single large
@@ -121,7 +123,7 @@ export interface SceneAnchorAudit {
   readonly removedExamples: readonly string[];
 }
 
-export type SceneAssetTier = "base" | "high";
+export type SceneAssetTier = "overview" | "base" | "high";
 
 /** Immutable raster bytes reviewed for one spatial-scene resolution. */
 export interface SceneAssetDescriptor {
@@ -138,6 +140,8 @@ export interface SceneAssetDescriptor {
  * descriptor is mapped into the shared logical coordinate space.
  */
 export interface SceneAssetSet {
+  /** Full-frame desktop overview, sampled on a smaller integer pixel grid. */
+  readonly overview?: SceneAssetDescriptor;
   readonly base: SceneAssetDescriptor;
   readonly high?: SceneAssetDescriptor;
 }

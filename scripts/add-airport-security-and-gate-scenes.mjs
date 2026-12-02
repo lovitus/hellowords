@@ -706,7 +706,7 @@ function makeBoardingGateScene() {
       parentId: "security-checkpoint",
       portals: [boardingBridgePortal],
       portalRegions: [boardingBridgePortalRegion],
-      portraitOverviewLabelIds: ["boarding-gate-gate-wall-clock"],
+      portraitOverviewLabelIds: ["boarding-gate-gate-wall-clock", "boarding-gate-seatback"],
       keepOriginalGateRanks: true,
       pointOverrides: {
         "gate wall clock": { priority: 0.5, minLevel: 0 },

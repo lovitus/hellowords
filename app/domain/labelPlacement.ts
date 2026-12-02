@@ -21,8 +21,8 @@ export interface ScenePlacementOptions {
   readonly photoSize?: Pick<SceneLabelViewport, "width" | "height">;
   /** Words of the focused detail zone, placed before other words of equal rank. */
   readonly priorityLabelIds?: ReadonlySet<string>;
-  /** Keep adjacent overview objects tappable when their captions share a narrow screen. */
-  readonly protectCompactOverviewAnchors?: boolean;
+  /** Keep nearby portrait landmarks clear; slide wide captions where edge room is tight. */
+  readonly compactLandmarkPlacement?: "protect" | "slide";
   /** Let a folded navigator reveal a word in the gap beside its object. */
   readonly allowShortLeaderFallback?: boolean;
   /** On the district atlas, leave other landmarks at this detail level visible when a slot allows it. */
@@ -84,6 +84,8 @@ const LEADER_DISTANCES = [14, 30, 52, 80] as const;
  * hides a neighbouring word.
  */
 const COMPACT_LEADER_DISTANCES = [8, 14, 30, 52, 80] as const;
+const LANDMARK_SIDES = [-1, 1] as const;
+const LANDMARK_OFFSETS = [0, -0.25, 0.25, -0.5, 0.5, -0.75, 0.75] as const;
 const SHORT_LEADER_DISTANCE = 8;
 // When a conflict would flip a word to the far side of its object, look for a
 // legal position around its previous pill within a single visible movement.
@@ -107,28 +109,32 @@ const ANCHOR_CLEARANCE = 3;
 const CULL_MARGIN = 120;
 const SLOT_CELL_SIZE = 64;
 
+export const LABEL_FONT_SIZE = 14;
+export const LABEL_ROW_HEIGHT = 17;
+export const LABEL_BODY_HEIGHT = 18;
+export const LABEL_LINE_WIDTH = 246;
 const CJK = /[\u3000-\u9fff\uf900-\ufaff]/;
 
-function glyphWidth(character: string): number {
-  return CJK.test(character) ? 11 : 6.6;
+function estimatedWidth(text: string): number {
+  let width = 0;
+  for (const character of text) width += CJK.test(character) ? LABEL_FONT_SIZE : 7.5;
+  return width;
 }
 
-/** Desktop pills are 12px tall; compact screens use 18px so dense scenes keep room for words. */
+/** Approximation for the server-rendered button window before the canvas can measure glyphs. */
 export function scenePlacementSize(
   label: Label,
   meaningVisible: boolean,
   compact: boolean,
 ): { width: number; height: number } {
-  let textWidth = 0;
-  for (const character of label.word) textWidth += glyphWidth(character);
-  if (meaningVisible && label.translation) {
-    let translationWidth = 0;
-    for (const character of label.translation) translationWidth += glyphWidth(character);
-    textWidth += 8 + translationWidth;
-  }
+  const word = estimatedWidth(label.word);
+  const meaning = meaningVisible && label.translation ? estimatedWidth(label.translation) : 0;
+  const inlineWidth = word + (meaning ? 5 + meaning : 0);
+  const wrap = inlineWidth > LABEL_LINE_WIDTH || (compact && meaning > 0 && label.stackCompactTranslation);
+  const rows = wrap ? Math.max(1, Math.ceil(word / LABEL_LINE_WIDTH)) + Math.ceil(meaning / LABEL_LINE_WIDTH) : 1;
   return {
-    width: Math.min(260, Math.max(28, Math.ceil(textWidth + 14))),
-    height: compact ? 18 : 12,
+    width: Math.max(24, Math.ceil(Math.min(LABEL_LINE_WIDTH, wrap ? Math.max(word, meaning) : inlineWidth)) + 12),
+    height: LABEL_BODY_HEIGHT + (rows - 1) * LABEL_ROW_HEIGHT,
   };
 }
 
@@ -276,6 +282,7 @@ export function computeScenePlacements(
   // slots. A nearby part such as a spout can otherwise hide the faucet itself.
   const focusByDistance = viewport.compact && !photo;
   candidates.sort((first, second) => compareLabels(first, second, focusByDistance));
+  const landmarks = options.compactLandmarkPlacement ? candidates.filter(candidate => candidate.priority) : candidates;
 
   const clearance = Math.max(pillGap, ANCHOR_CLEARANCE);
   const cellStride = Math.ceil((viewport.width + 2 * (CULL_MARGIN + clearance)) / SLOT_CELL_SIZE) + 1;
@@ -290,7 +297,7 @@ export function computeScenePlacements(
   let queryNumber = 0;
   const placed = new Map<string, SceneLabelLayoutItem>();
   const coversUnplacedAnchor = (rect: Rect, selfId: string, priorityOnly = false, maxLod = 4): boolean => (
-    candidates.some((other) => other.label.id !== selfId && (!priorityOnly || other.priority)
+    (priorityOnly ? landmarks : candidates).some((other) => other.label.id !== selfId && (!priorityOnly || other.priority)
       && other.lod <= maxLod && !placed.has(other.label.id) && pointInRect(other.anchorX, other.anchorY, rect, ANCHOR_CLEARANCE))
   );
 
@@ -310,9 +317,9 @@ export function computeScenePlacements(
     return false;
   }
 
-  function anchorIsCovered(x: number, y: number): boolean {
+  function slotCoveringAnchor(x: number, y: number): IndexedSlot | undefined {
     const key = Math.floor(y / SLOT_CELL_SIZE) * cellStride + Math.floor(x / SLOT_CELL_SIZE);
-    return slotCells.get(key)?.some(slot => !slot.released && pointInRect(x, y, slot.rect, ANCHOR_CLEARANCE)) ?? false;
+    return slotCells.get(key)?.find(slot => !slot.released && pointInRect(x, y, slot.rect, ANCHOR_CLEARANCE));
   }
 
   // Rejected trials never escape this layout. Only a legal slot needs its own geometry.
@@ -400,7 +407,7 @@ export function computeScenePlacements(
 
   function placeInFreeSlot(candidate: Candidate) {
     const { anchorX, anchorY, width, height } = candidate;
-    if (!candidate.priority && anchorIsCovered(anchorX, anchorY)) return;
+    if (!candidate.priority && slotCoveringAnchor(anchorX, anchorY)) return;
     const previous = retainedOffset(candidate.label.id);
     const destination = options.returningOffsets?.get(candidate.label.id);
     // A newly readable word may already have a remembered side of its object.
@@ -494,7 +501,7 @@ export function computeScenePlacements(
           // own words. Keep the first legal slot if none leaves the dots clear.
           const coversLandmark = options.preserveAtlasAnchors && distance !== SHORT_LEADER_DISTANCE
             ? coversUnplacedAnchor(slot.rect, candidate.label.id, false, candidate.lod)
-            : candidate.priority && (!viewport.compact || options.protectCompactOverviewAnchors)
+            : candidate.priority && (!viewport.compact || options.compactLandmarkPlacement)
               && coversUnplacedAnchor(slot.rect, candidate.label.id, true);
           if (coversLandmark) {
             closest ??= slot;
@@ -506,6 +513,31 @@ export function computeScenePlacements(
         closest = slot;
         smallestShift = shift;
         closestInReach = inReach;
+      }
+    }
+    if (!preferred && candidate.priority && options.compactLandmarkPlacement === "slide") {
+      // Wide bilingual names beside the edge of a photo can fit by sliding
+      // their caption along a row or column. Keep a clear route to every
+      // entrance and other landmark before settling for a covered dot.
+      const tryLandmarkSlot = (x: number, y: number) => {
+        const slot = freeSlot(candidate, x, y);
+        if (!slot || photoPortals.some(cue => leaderPassesBehindPortal(slot.segment, cue))) return false;
+        if (coversUnplacedAnchor(slot.rect, candidate.label.id, true)) {
+          closest ??= slot;
+          return false;
+        }
+        occupy(candidate, slot);
+        return true;
+      };
+      for (const gap of COMPACT_LEADER_DISTANCES) {
+        for (const side of LANDMARK_SIDES) {
+          for (const fraction of LANDMARK_OFFSETS) {
+            const rowX = Math.max(left + width / 2, Math.min(right - width / 2, anchorX + width * fraction));
+            if (tryLandmarkSlot(rowX, anchorY + side * (height / 2 + gap))) return;
+            const columnY = Math.max(top + height / 2, Math.min(bottom - height / 2, anchorY + height * fraction));
+            if (tryLandmarkSlot(anchorX + side * (width / 2 + gap), columnY)) return;
+          }
+        }
       }
     }
     if (preferred && (!closestInReach || smallestShift > MAX_SLOT_SHIFT ** 2)) {
@@ -569,6 +601,20 @@ export function computeScenePlacements(
     if (closest) occupy(candidate, closest);
   }
 
+  if (options.compactLandmarkPlacement === "slide" && meaningVisible && !options.selectedLabelId && !reserved) {
+    // Reserve the photographed landmarks together before ordinary captions
+    // take up the lanes between their objects and the scene entrances.
+    const widthRatio = viewport.width / 390;
+    for (const candidate of landmarks) {
+      const offset = candidate.label.portraitCaptionOffset;
+      if (!offset) continue;
+      const x = Math.max(left + candidate.width / 2, Math.min(right - candidate.width / 2, candidate.anchorX + offset[0] * widthRatio));
+      const y = Math.max(top + candidate.height / 2, Math.min(bottom - candidate.height / 2, candidate.anchorY + offset[1] * widthRatio));
+      const slot = freeSlot(candidate, x, y);
+      if (slot && !landmarks.some(other => pointInRect(other.anchorX, other.anchorY, slot.rect, ANCHOR_CLEARANCE))
+        && !photoPortals.some(cue => leaderPassesBehindPortal(slot.segment, cue))) occupy(candidate, slot);
+    }
+  }
   if (reserved && options.returningOffsets) {
     // Resolve the returning words in their original collision order. A word
     // may keep its current slot unless that would cover a neighbour's known
@@ -576,7 +622,7 @@ export function computeScenePlacements(
     const byId = new Map(candidates.map(candidate => [candidate.label.id, candidate]));
     for (const [id, offset] of options.returningOffsets) {
       const candidate = byId.get(id);
-      if (!candidate || anchorIsCovered(candidate.anchorX, candidate.anchorY)) continue;
+      if (!candidate || slotCoveringAnchor(candidate.anchorX, candidate.anchorY)) continue;
       const slot = freeSlot(candidate, candidate.anchorX + offset.offsetX, candidate.anchorY + offset.offsetY);
       if (slot) occupy(candidate, slot);
     }
@@ -657,7 +703,7 @@ export function computeScenePlacements(
     for (const candidate of candidates) {
       if (placed.has(candidate.label.id)) continue;
       const previous = retainedOffset(candidate.label.id);
-      if (previous && (candidate.priority || !anchorIsCovered(candidate.anchorX, candidate.anchorY))) {
+      if (previous && (candidate.priority || !slotCoveringAnchor(candidate.anchorX, candidate.anchorY))) {
         const slot = freeSlot(candidate, candidate.anchorX + previous.offsetX, candidate.anchorY + previous.offsetY);
         if (slot) {
           occupy(candidate, slot);
@@ -676,15 +722,17 @@ export function computeScenePlacements(
   // neighbour. Both pills and their leaders must still clear the whole frame.
   if (reserved && preferredOffsets && options.returningOffsets) {
     const remaining = options.remainingReturnTravel ?? Infinity;
-    const clearNeighbor = (otherSlot: IndexedSlot, candidate: Candidate, x: number, y: number): Slot | null => {
+    const clearNeighbor = (
+      otherSlot: IndexedSlot, candidate: Candidate, x: number, y: number, rememberOriginal = true,
+    ): Slot | null => {
       const neighbor = otherSlot.candidate;
       const otherId = neighbor.label.id;
       const prior = preferredOffsets.get(otherId);
-      // The neighbour's dot stays on the photograph even if its caption moves.
-      if (!prior || neighbor.selected || pointInRect(neighbor.anchorX, neighbor.anchorY, trialRect, ANCHOR_CLEARANCE)) return null;
+      if (!prior || neighbor.selected) return null;
       otherSlot.released = true;
       const restored = freeSlot(candidate, x, y);
-      if (restored) {
+      // The neighbour's dot stays on the photograph even if its caption moves.
+      if (restored && !pointInRect(neighbor.anchorX, neighbor.anchorY, restored.rect, ANCHOR_CLEARANCE)) {
         const dest = options.returningOffsets?.get(otherId);
         for (const step of COMPACT_LEADER_DISTANCES) {
           for (const dir of DIRECTIONS) {
@@ -699,7 +747,7 @@ export function computeScenePlacements(
             const slot = freeSlot(neighbor, nx, ny);
             if (slot && !conflictsWithSlot(slot.rect, slot.segment, restored)) {
               const original = placed.get(otherId)!;
-              occupy(neighbor, slot, original.layoutOffset ?? original);
+              occupy(neighbor, slot, rememberOriginal ? original.layoutOffset ?? original : undefined);
               return restored;
             }
           }
@@ -763,13 +811,45 @@ export function computeScenePlacements(
       if (slot) occupy(candidate, slot, current.layoutOffset ?? current);
       else ownSlot.released = false;
     }
+
+    // A detail and its neighbour may both leave the fitted view. While they
+    // are still in view, a long caption can cover the other detail's dot.
+    // Try clearing just that caption after every ordinary slot has been taken.
+    if (remaining > MAX_SLOT_SHIFT) {
+      for (const candidate of candidates) {
+        const { label, anchorX, anchorY } = candidate;
+        if (!label.sourceVisualRegion || placed.has(label.id) || options.returningOffsets.has(label.id)
+          || anchorX < 0 || anchorX > viewport.width || anchorY < 0 || anchorY > viewport.height) continue;
+        const covering = slotCoveringAnchor(anchorX, anchorY);
+        if (!covering || covering.candidate.lod !== candidate.lod
+          || covering.candidate.label.sourceVisualRegion !== label.sourceVisualRegion
+          || options.returningOffsets.has(covering.candidate.label.id)) continue;
+
+        // Present a corner of the new caption to its dot, leaving the
+        // original dot uncovered. Keep this pair's actual painted offsets
+        // for the next frame so the neighbour doesn't immediately move back.
+        const old = preferredOffsets.get(label.id);
+        let recovered: Slot | null = null;
+        for (const sideX of [-1, 1]) {
+          for (const sideY of [1, -1]) {
+            const dx = sideX * (candidate.width / 2 + ANCHOR_CLEARANCE + 1);
+            const dy = sideY * (candidate.height / 2 + ANCHOR_CLEARANCE + 1);
+            if (old && Math.hypot(dx - old.offsetX, dy - old.offsetY) > MAX_SLOT_SHIFT) continue;
+            recovered = clearNeighbor(covering, candidate, anchorX + dx, anchorY + dy, false);
+            if (recovered) break;
+          }
+          if (recovered) break;
+        }
+        if (recovered) occupy(candidate, recovered);
+      }
+    }
   }
 
   if (options.allowShortLeaderFallback && !viewport.compact) {
     // A folded title can push a caption into its neighbour's usual slot.
     // Fill remaining gaps without moving any caption already on the photo.
     for (const candidate of candidates) {
-      if (placed.has(candidate.label.id) || anchorIsCovered(candidate.anchorX, candidate.anchorY)) continue;
+      if (placed.has(candidate.label.id) || slotCoveringAnchor(candidate.anchorX, candidate.anchorY)) continue;
       for (const side of [1, -1]) {
         const y = candidate.anchorY + side * (candidate.height / 2 + SHORT_LEADER_DISTANCE);
         for (const fraction of [0, -0.125, 0.125, -0.25, 0.25, -0.5, 0.5]) {
