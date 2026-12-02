@@ -1,9 +1,9 @@
-name: Verify the reviewed garden route on the frozen product
+name: Verify pond and bogie readings on the frozen product
 on:
   workflow_dispatch:
     inputs:
       candidate:
-        description: Full product commit containing the three garden scenes and their photo journeys
+        description: Full product commit containing both reviewed scenes and their photo journeys
         required: true
         type: string
 permissions:
@@ -11,14 +11,14 @@ permissions:
   actions: read
 env:
   CI: "true"
-  FROZEN: d4eaaf52182e620454c91142ef3dbb748a3547c5
-  BASELINE: 6c6fb3175c1ca98ad0d3dce088427605381ef9a8
+  FROZEN: 4236d904a84a336ac100772f27aa12ff11ff103c
+  BASELINE: 4236d904a84a336ac100772f27aa12ff11ff103c
   PRODUCT: ${{ inputs.candidate }}
-  INVENTORY: fb482fe438426a8f75b422a568cf1f9006f99efe57252ae0402030df35739a90
+  INVENTORY: ddd9036cc902cb180dcd0177ccfea13f580eb92da40868856b380781d2bf454e
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,12 +29,6 @@ jobs:
         run: '[[ "$PRODUCT" =~ ^[0-9a-f]{40}$ ]]'
       - uses: actions/checkout@v6
         with:
-          ref: ${{ env.FROZEN }}
-          path: frozen-source
-          sparse-checkout: public/data/scenes
-          persist-credentials: false
-      - uses: actions/checkout@v6
-        with:
           ref: ${{ env.BASELINE }}
           path: reference
           sparse-checkout: public/data/scenes
@@ -43,6 +37,7 @@ jobs:
         with:
           ref: ${{ env.PRODUCT }}
           path: product
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -52,53 +47,56 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 46878679472
-          artifact-ids: 15599774818
+          run-id: 46908148164
+          artifact-ids: 15619199214
           merge-multiple: true
           path: product
       - name: Verify the frozen build and both runtime source trees
         id: ready
         working-directory: product
         run: |
-          mkdir -p "$RUNNER_TEMP/photo-proof"
-          python ../.github/check-product-inventory.py "$FROZEN" "$INVENTORY" > "$RUNNER_TEMP/photo-proof/inventory.log" 2>&1
-          python ../.github/garden-route-proof.py sources > "$RUNNER_TEMP/photo-proof/sources.log" 2>&1
-          npm ci > "$RUNNER_TEMP/photo-proof/npm.log" 2>&1
-          ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/photo-proof/browser.log" 2>&1
-          {
-            node --version
-            npm --version
-            ./node_modules/.bin/playwright --version
-            jq '.browsers[] | select(.name == "chromium" or .name == "chromium-headless-shell")' node_modules/playwright-core/browsers.json
-          } > "$RUNNER_TEMP/photo-proof/tool-versions.log"
-          cp ../.github/park-workbench.config.ts ./park-workbench.config.ts
-      - name: Record both original readings and require a real regression for each scene and device
-        working-directory: product
-        env:
-          PHASE: before
-        run: bash ../.github/garden-route-stage.sh
-      - name: Check the candidate world content and strict scene registry
+          source ../.github/pond-bogie-evidence.sh
+          record_exit inventory python ../.github/check-product-inventory.py "$FROZEN" "$INVENTORY"
+          record_exit sources python ../.github/pond-bogie-proof.py sources
+          record_exit npm npm ci
+          record_exit browser ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Check candidate types, world content and strict data validation
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
         working-directory: product
         run: |
+          source ../.github/pond-bogie-evidence.sh
           status=0
-          ./node_modules/.bin/tsx --test tests/domain/worldContent.test.ts > "$RUNNER_TEMP/photo-proof/world-content.log" 2>&1 || status=1
-          npm run validate:data > "$RUNNER_TEMP/photo-proof/validate-data.log" 2>&1 || status=1
+          record_exit types npm run typecheck || status=1
+          record_exit world-content ./node_modules/.bin/tsx --test tests/domain/worldContent.test.ts || status=1
+          record_exit validate-data npm run validate:data || status=1
           exit "$status"
+      - name: Record both original readings and require a real regression for each scene and device
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        working-directory: product
+        env:
+          PHASE: before
+        run: bash ../.github/pond-bogie-stage.sh
       - name: Require candidate physical readings and unmarked index cards on both devices
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
         working-directory: product
         env:
           PHASE: after
-        run: bash ../.github/garden-route-stage.sh
-      - name: Verify the desktop garden zoom return on the candidate
+        run: bash ../.github/pond-bogie-stage.sh
+      - name: Check the atlas image swap and expanded city park on both devices
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
         working-directory: product
         env:
-          PHASE: return
-        run: bash ../.github/garden-route-stage.sh
+          PHASE: atlas-park
+        run: bash ../.github/pond-bogie-stage.sh
+      - name: Measure only the 44-shard lexical search on the candidate
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        working-directory: product
+        env:
+          PHASE: lexical
+          PERF_RUN: "1"
+        run: bash ../.github/pond-bogie-stage.sh
       - name: Encrypt raw reports, screenshots and process logs
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         shell: bash
         run: |
           set -o pipefail
@@ -107,9 +105,9 @@ jobs:
             openssl cms -encrypt -binary -aes-256-cbc -outform DER \
               -out "$RUNNER_TEMP/photo-sealed/evidence.cms" "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
       - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         with:
-          name: reviewed-garden-photo-proof-${{ github.run_id }}
+          name: pond-bogie-photo-proof-${{ github.run_id }}
           path: ${{ runner.temp }}/photo-sealed/evidence.cms
           if-no-files-found: error
           retention-days: 7
