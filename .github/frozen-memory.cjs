@@ -170,11 +170,14 @@ async function collect(build, origin, trace, group, route) {
             .map(([k,v])=>[k,parseInt(v.value,16)]);
           return [name,bytes.length ? Object.fromEntries(bytes) : null];
         }));
-        for (const name of ["cc/image_memory","cc/tile_memory","canvas","v8/main/heap","blink_gc/main/heap"])
+        // Chromium omits the canvas provider entirely at some settled home paints.
+        // Preserve that observation as null, distinct from a measured zero.
+        for (const name of ["cc/image_memory","cc/tile_memory","v8/main/heap","blink_gc/main/heap"])
           assert.ok(Number.isFinite(allocations[name]?.size),`${s.stage} missing ${name}`);
         return {...s,event:first.id,pid:mark.pid,allocations};
       });
       assert.equal(new Set(report.snapshots.map(s=>s.event)).size,5);
+      assert.ok(report.snapshots.some(s=>Number.isFinite(s.allocations.canvas?.size)),`${group} has no measured canvas provider`);
     }
     assert.deepEqual(failures,[]);
     await write(`${group}.json`,report);
@@ -197,12 +200,9 @@ async function main() {
     const helpers = ts.transpile(source.slice(start,end),{target:ts.ScriptTarget.ES2022});
     const route = compileFunction(helpers+"\nreturn {preparePage,waitForWorld,enterFirstChild,exitToParent,waitForFittedHandoff};",
       ["expect","APP","VIEWPORT"])(expect,'[data-testid="world-app"]','[data-testid="world-viewport"]');
-    // Two fresh processes per version per mode. The memory dumps never run in the ordinary groups.
-    for (const trace of [false,true]) {
-      const prefix = trace?"dump":"plain";
-      for (const [i,version] of ["v2","candidate","candidate","v2"].entries()) {
-        await collect(version,version==="v2"?before:after,trace,`${prefix}-${i}-${version}`,route);
-      }
+    // The complete uninstrumented ABBA results are retained in run 46883870088.
+    for (const [i,version] of ["v2","candidate","candidate","v2"].entries()) {
+      await collect(version,version==="v2"?before:after,true,`dump-${i}-${version}`,route);
     }
     for (const [i,origin] of [before,after].entries()) {
       assert.deepEqual(origin.bad,[]);
@@ -213,7 +213,7 @@ async function main() {
     }
     await write("identity.json",{candidate,baseline,oldHtml:sha(origHtml),candidateHtml:sha(newHtml),
       requests:{v2:[...before.requests],candidate:[...after.requests]}});
-    await fs.writeFile(path.join(temp,"evidence","outcome.json"),JSON.stringify({candidate,baseline,runs:8,roundTrips:160}));
+    await fs.writeFile(path.join(temp,"evidence","outcome.json"),JSON.stringify({candidate,baseline,runs:4,roundTrips:80,plainRun:"46883870088"}));
   } finally {
     before.server.close();after.server.close();
   }

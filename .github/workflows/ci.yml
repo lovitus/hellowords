@@ -32,7 +32,7 @@ jobs:
           git archive "$BASELINE" public | tar -x -C "$RUNNER_TEMP/v2"
           python ../.github/check-product-inventory.py "$PRODUCT" fb482fe438426a8f75b422a568cf1f9006f99efe57252ae0402030df35739a90 > "$RUNNER_TEMP/candidate.log"
           ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Measure uninstrumented and instrumented round trips independently
+      - name: Complete the allocation dumps on both frozen versions
         working-directory: product
         run: node ../.github/frozen-memory.cjs > "$RUNNER_TEMP/profile.log" 2>&1
       - name: Seal private measurements and command output
