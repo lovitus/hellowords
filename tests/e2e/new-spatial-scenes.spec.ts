@@ -669,14 +669,14 @@ async function assertTerminalSceneDoesNotOpenSemanticWorld(
 ): Promise<void> {
   await expect(page.getByTestId("scene-minimap")).toHaveAttribute("data-terminal", "true");
   const surface = page.locator(".viewer-shell:not([data-phase]) .scene-surface");
-  await expect(surface).toHaveAttribute("data-maximum-scale", /\d/u);
-  const maximumScale = Number(await surface.getAttribute("data-maximum-scale"));
+  await expect(surface).toHaveAttribute("data-detail-scale", /\d/u);
+  const detailScale = Number(await surface.getAttribute("data-detail-scale"));
   const bounds = await page.locator(VIEWPORT).boundingBox();
   expect(bounds).not.toBeNull();
   const point = { x: bounds!.x + bounds!.width / 2, y: bounds!.y + bounds!.height / 2 };
   await page.mouse.move(point.x, point.y);
   await page.waitForTimeout(INDEPENDENT_WHEEL_GESTURE_GAP_MS);
-  const requiredScale = maximumScale - 0.021;
+  const requiredScale = detailScale - 0.021;
   await expect.poll(async () => {
     const scale = Number(await surface.getAttribute("data-scene-scale"));
     if (Number.isFinite(scale) && scale < requiredScale) await wheelSceneAt(page, point, -480);
@@ -684,18 +684,18 @@ async function assertTerminalSceneDoesNotOpenSemanticWorld(
   }, { intervals: [45], timeout: 8_000 }).toBeGreaterThanOrEqual(requiredScale);
 
   const progress = page.getByTestId("scene-word-progress");
-  await expect(progress).toHaveAttribute("data-next-plane", "spatial-terminal");
-  await expect(progress).toContainText("已到最大倍率");
+  await expect(progress).toHaveAttribute("data-next-plane", "spatial");
   const dialog = page.getByRole("dialog", { name: DIALOG_NAME });
   await expect(dialog).toHaveCount(0);
   await expect(app).toHaveAttribute("data-scene-id", sceneId);
   await expect(app).toHaveAttribute("data-semantic-transition-state", "idle");
 
+  const beforeExtraZoom = Number(await surface.getAttribute("data-scene-scale"));
   for (let index = 0; index < 3; index += 1) await wheelSceneAt(page, point, -240);
-  await page.waitForTimeout(300);
+  await expect.poll(async () => Number(await surface.getAttribute("data-scene-scale"))).toBeGreaterThan(beforeExtraZoom);
   await expect(dialog).toHaveCount(0);
   await expect(app).toHaveAttribute("data-scene-id", sceneId);
-  await expect(progress).toHaveAttribute("data-next-plane", "spatial-terminal");
+  await expect(progress).toHaveAttribute("data-next-plane", "spatial");
 }
 
 async function navigateToParent(

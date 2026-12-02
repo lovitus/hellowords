@@ -1477,6 +1477,7 @@
     },
     {
       "id": "hospital-inpatient-bedspace-bedspace-foot-end-caster",
+      "portraitCaptionOffset": [-126, 19],
       "word": "Bedspace foot-end caster",
       "translation": "床位区床尾脚轮",
       "x": 1346,
