@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   createSceneAssetLoadState,
-  maximumSceneCameraScale,
+  sceneDetailScale,
   reconcileSceneAssetLoad,
   resolveSceneAssets,
   retrySceneAssetPreload,
@@ -184,7 +184,7 @@ test("camera fit, logical scale and DPR select the smallest sufficient raster", 
     "demand above every candidate clamps to the highest available tier",
   );
   const mobileAtlasFit = 390 / 1_600;
-  const responsiveMaximum = maximumSceneCameraScale(mobileAtlasFit);
+  const responsiveMaximum = sceneDetailScale(mobileAtlasFit);
   assert.ok(Math.abs(sceneAssetPixelDemand({
     fit: mobileAtlasFit,
     scale: responsiveMaximum,

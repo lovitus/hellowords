@@ -697,336 +697,6 @@
       "priority": 7.025,
       "minLevel": 3,
       "sourceVisualRegion": "support-base"
-    },
-    {
-      "id": "leaf-rachilla-pro-1",
-      "word": "leaf rachilla",
-      "translation": "小叶轴",
-      "x": 170,
-      "y": 360,
-      "priority": 7.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-serration-pro-1",
-      "word": "leaflet serration",
-      "translation": "小叶锯齿",
-      "x": 270,
-      "y": 360,
-      "priority": 7.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-margin-tooth-pro-1",
-      "word": "leaf margin tooth",
-      "translation": "叶缘齿",
-      "x": 370,
-      "y": 360,
-      "priority": 7.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-vein-branch-pro-1",
-      "word": "leaf vein branch",
-      "translation": "叶脉分支",
-      "x": 470,
-      "y": 360,
-      "priority": 7.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-tip-hair-pro-1",
-      "word": "leaf tip hair",
-      "translation": "叶尖毛",
-      "x": 570,
-      "y": 360,
-      "priority": 7.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "petiole-base-pro-1",
-      "word": "petiole base",
-      "translation": "叶柄基部",
-      "x": 670,
-      "y": 360,
-      "priority": 7.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "petiole-groove-pro-1",
-      "word": "petiole groove",
-      "translation": "叶柄沟",
-      "x": 170,
-      "y": 480,
-      "priority": 7.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-curl-pro-1",
-      "word": "leaf curl",
-      "translation": "叶片卷曲",
-      "x": 270,
-      "y": 480,
-      "priority": 7.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "veinlet-pro-1",
-      "word": "veinlet",
-      "translation": "细脉",
-      "x": 370,
-      "y": 480,
-      "priority": 7.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-pair-pro-1",
-      "word": "leaflet pair",
-      "translation": "小叶对",
-      "x": 470,
-      "y": 480,
-      "priority": 7.035,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-stalk-pro-1",
-      "word": "leaflet stalk",
-      "translation": "小叶柄",
-      "x": 570,
-      "y": 480,
-      "priority": 7.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-joint-pro-1",
-      "word": "leaflet joint",
-      "translation": "小叶连接处",
-      "x": 670,
-      "y": 480,
-      "priority": 7.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-lobe-edge-pro-1",
-      "word": "leaflet lobe edge",
-      "translation": "小叶裂片边",
-      "x": 170,
-      "y": 600,
-      "priority": 7.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-veinlet-pro-1",
-      "word": "leaflet veinlet",
-      "translation": "小叶细脉",
-      "x": 270,
-      "y": 600,
-      "priority": 7.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-hair-pro-1",
-      "word": "leaflet hair",
-      "translation": "小叶毛",
-      "x": 370,
-      "y": 600,
-      "priority": 7.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-fold-pro-1",
-      "word": "leaf fold",
-      "translation": "叶片折痕",
-      "x": 470,
-      "y": 600,
-      "priority": 7.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-crease-pro-1",
-      "word": "leaf crease",
-      "translation": "叶片褶皱",
-      "x": 570,
-      "y": 600,
-      "priority": 7.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-shadow-pro-1",
-      "word": "leaf shadow",
-      "translation": "叶片阴影",
-      "x": 670,
-      "y": 600,
-      "priority": 7.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-cluster-pro-1",
-      "word": "leaf cluster",
-      "translation": "叶簇",
-      "x": 170,
-      "y": 720,
-      "priority": 7.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-segment-pro-1",
-      "word": "leaf segment",
-      "translation": "叶片段",
-      "x": 270,
-      "y": 720,
-      "priority": 7.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-branch-pro-1",
-      "word": "leaf branch",
-      "translation": "叶片分支",
-      "x": 370,
-      "y": 720,
-      "priority": 7.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-surface-sheen-pro-1",
-      "word": "leaf surface sheen",
-      "translation": "叶面光泽",
-      "x": 470,
-      "y": 720,
-      "priority": 7.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-edge-pro-1",
-      "word": "leaf edge",
-      "translation": "叶片边缘",
-      "x": 570,
-      "y": 720,
-      "priority": 7.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-tip-notch-pro-1",
-      "word": "leaf tip notch",
-      "translation": "叶尖缺口",
-      "x": 670,
-      "y": 720,
-      "priority": 7.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-spot-edge-pro-1",
-      "word": "leaf spot edge",
-      "translation": "叶斑边缘",
-      "x": 170,
-      "y": 840,
-      "priority": 7.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-vein-junction-pro-1",
-      "word": "leaf vein junction",
-      "translation": "叶脉交汇",
-      "x": 270,
-      "y": 840,
-      "priority": 7.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-underside-pro-1",
-      "word": "leaf underside",
-      "translation": "叶片背面",
-      "x": 370,
-      "y": 840,
-      "priority": 7.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-base-crease-pro-1",
-      "word": "leaf base crease",
-      "translation": "叶基褶痕",
-      "x": 470,
-      "y": 840,
-      "priority": 7.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-midrib-pro-1",
-      "word": "leaflet midrib",
-      "translation": "小叶中脉",
-      "x": 570,
-      "y": 840,
-      "priority": 7.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-tip-notch-pro-1",
-      "word": "leaflet tip notch",
-      "translation": "小叶尖缺口",
-      "x": 670,
-      "y": 840,
-      "priority": 7.055,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
     }
   ],
   "portals": [],
@@ -1077,37 +747,7 @@
         "leaflet-base",
         "leaf-midrib",
         "leaf-lobe",
-        "leaf-trichome",
-        "leaf-rachilla-pro-1",
-        "leaflet-serration-pro-1",
-        "leaf-margin-tooth-pro-1",
-        "leaf-vein-branch-pro-1",
-        "leaf-tip-hair-pro-1",
-        "petiole-base-pro-1",
-        "petiole-groove-pro-1",
-        "leaf-curl-pro-1",
-        "veinlet-pro-1",
-        "leaflet-pair-pro-1",
-        "leaflet-stalk-pro-1",
-        "leaflet-joint-pro-1",
-        "leaflet-lobe-edge-pro-1",
-        "leaflet-veinlet-pro-1",
-        "leaflet-hair-pro-1",
-        "leaf-fold-pro-1",
-        "leaf-crease-pro-1",
-        "leaf-shadow-pro-1",
-        "leaf-cluster-pro-1",
-        "leaf-segment-pro-1",
-        "leaf-branch-pro-1",
-        "leaf-surface-sheen-pro-1",
-        "leaf-edge-pro-1",
-        "leaf-tip-notch-pro-1",
-        "leaf-spot-edge-pro-1",
-        "leaf-vein-junction-pro-1",
-        "leaf-underside-pro-1",
-        "leaf-base-crease-pro-1",
-        "leaflet-midrib-pro-1",
-        "leaflet-tip-notch-pro-1"
+        "leaf-trichome"
       ]
     },
     {
@@ -1214,10 +854,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/tomato-plant-premium-v1.jpg",
     "reviewedAssetSha256": "bf640f84a6e83c33bdcbca3857954857e918945507e2b1659fc9d958f5d0ad7c",
-    "rationale": "Reviewed the final 1600 by 900 tomato study at original resolution and retained only externally visible plant architecture, leaf and flower parts, fruit stages, support hardware, substrate, irrigation fittings, insects and physical feeding traces; no invisible physiology or underground process is represented. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
+    "rationale": "Reviewed the final 1600 by 900 tomato study at original resolution and retained only externally visible plant architecture, leaf and flower parts, fruit stages, support hardware, substrate, irrigation fittings, insects and physical feeding traces; no invisible physiology or underground process is represented. The scene index retains 30 professional terms whose former positions came from a layout grid.",
     "previousLabelCount": 106,
-    "retainedLabelCount": 99,
-    "removedLabelCount": 7,
+    "retainedLabelCount": 69,
+    "removedLabelCount": 37,
     "removedExamples": [
       "photosynthesis",
       "pollination",
@@ -1309,6 +949,158 @@
       "y": 530,
       "width": 240,
       "height": 310
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "leaf-rachilla-pro-1",
+      "word": "leaf rachilla",
+      "translation": "小叶轴"
+    },
+    {
+      "id": "leaflet-serration-pro-1",
+      "word": "leaflet serration",
+      "translation": "小叶锯齿"
+    },
+    {
+      "id": "leaf-margin-tooth-pro-1",
+      "word": "leaf margin tooth",
+      "translation": "叶缘齿"
+    },
+    {
+      "id": "leaf-vein-branch-pro-1",
+      "word": "leaf vein branch",
+      "translation": "叶脉分支"
+    },
+    {
+      "id": "leaf-tip-hair-pro-1",
+      "word": "leaf tip hair",
+      "translation": "叶尖毛"
+    },
+    {
+      "id": "petiole-base-pro-1",
+      "word": "petiole base",
+      "translation": "叶柄基部"
+    },
+    {
+      "id": "petiole-groove-pro-1",
+      "word": "petiole groove",
+      "translation": "叶柄沟"
+    },
+    {
+      "id": "leaf-curl-pro-1",
+      "word": "leaf curl",
+      "translation": "叶片卷曲"
+    },
+    {
+      "id": "veinlet-pro-1",
+      "word": "veinlet",
+      "translation": "细脉"
+    },
+    {
+      "id": "leaflet-pair-pro-1",
+      "word": "leaflet pair",
+      "translation": "小叶对"
+    },
+    {
+      "id": "leaflet-stalk-pro-1",
+      "word": "leaflet stalk",
+      "translation": "小叶柄"
+    },
+    {
+      "id": "leaflet-joint-pro-1",
+      "word": "leaflet joint",
+      "translation": "小叶连接处"
+    },
+    {
+      "id": "leaflet-lobe-edge-pro-1",
+      "word": "leaflet lobe edge",
+      "translation": "小叶裂片边"
+    },
+    {
+      "id": "leaflet-veinlet-pro-1",
+      "word": "leaflet veinlet",
+      "translation": "小叶细脉"
+    },
+    {
+      "id": "leaflet-hair-pro-1",
+      "word": "leaflet hair",
+      "translation": "小叶毛"
+    },
+    {
+      "id": "leaf-fold-pro-1",
+      "word": "leaf fold",
+      "translation": "叶片折痕"
+    },
+    {
+      "id": "leaf-crease-pro-1",
+      "word": "leaf crease",
+      "translation": "叶片褶皱"
+    },
+    {
+      "id": "leaf-shadow-pro-1",
+      "word": "leaf shadow",
+      "translation": "叶片阴影"
+    },
+    {
+      "id": "leaf-cluster-pro-1",
+      "word": "leaf cluster",
+      "translation": "叶簇"
+    },
+    {
+      "id": "leaf-segment-pro-1",
+      "word": "leaf segment",
+      "translation": "叶片段"
+    },
+    {
+      "id": "leaf-branch-pro-1",
+      "word": "leaf branch",
+      "translation": "叶片分支"
+    },
+    {
+      "id": "leaf-surface-sheen-pro-1",
+      "word": "leaf surface sheen",
+      "translation": "叶面光泽"
+    },
+    {
+      "id": "leaf-edge-pro-1",
+      "word": "leaf edge",
+      "translation": "叶片边缘"
+    },
+    {
+      "id": "leaf-tip-notch-pro-1",
+      "word": "leaf tip notch",
+      "translation": "叶尖缺口"
+    },
+    {
+      "id": "leaf-spot-edge-pro-1",
+      "word": "leaf spot edge",
+      "translation": "叶斑边缘"
+    },
+    {
+      "id": "leaf-vein-junction-pro-1",
+      "word": "leaf vein junction",
+      "translation": "叶脉交汇"
+    },
+    {
+      "id": "leaf-underside-pro-1",
+      "word": "leaf underside",
+      "translation": "叶片背面"
+    },
+    {
+      "id": "leaf-base-crease-pro-1",
+      "word": "leaf base crease",
+      "translation": "叶基褶痕"
+    },
+    {
+      "id": "leaflet-midrib-pro-1",
+      "word": "leaflet midrib",
+      "translation": "小叶中脉"
+    },
+    {
+      "id": "leaflet-tip-notch-pro-1",
+      "word": "leaflet tip notch",
+      "translation": "小叶尖缺口"
     }
   ]
 }

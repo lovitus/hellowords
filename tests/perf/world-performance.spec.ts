@@ -96,12 +96,7 @@ async function enterFirstChild(page: Page, app: Locator) {
   );
   await expect
     .poll(
-      async () => {
-        if ((await app.getAttribute("data-scene-id")) !== target) {
-          await page.mouse.wheel(0, -24);
-        }
-        return app.getAttribute("data-scene-id");
-      },
+      () => app.getAttribute("data-scene-id"),
       { intervals: [220], timeout: 8_000 },
     )
     .toBe(target);

@@ -274,20 +274,25 @@ test("known floating-label regressions stay removed and critical portals match v
 
   const cityPark = byId.get("city-park");
   assert.ok(cityPark);
-  assert.equal(cityPark.labels.length, 174, "city park keeps its expanded final-pixel vocabulary");
+  assert.equal(cityPark.labels.length, 105, "city park keeps its independently visible anchors");
+  assert.equal(
+    new Set(cityPark.labels.map(({ x, y }) => `${x},${y}`)).size,
+    cityPark.labels.length,
+    "each park object or detail has its own point in the illustration",
+  );
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => cityPark.labels.filter((label) => label.minLevel === level).length),
-    [13, 22, 59, 46, 34],
+    [10, 22, 38, 23, 12],
   );
   assert.deepEqual(
     cityPark.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["pond-habitat-detail", 89],
-      ["oak-tree-detail", 24],
-      ["playground-detail", 13],
-      ["picnic-detail", 5],
-      ["fountain-garden-detail", 23],
-      ["park-foreground-detail", 20],
+      ["pond-habitat-detail", 26],
+      ["oak-tree-detail", 22],
+      ["playground-detail", 10],
+      ["picnic-detail", 4],
+      ["fountain-garden-detail", 22],
+      ["park-foreground-detail", 21],
     ],
   );
   const cityParkWords = new Set(cityPark.labels.map((label) => label.word));
@@ -308,7 +313,6 @@ test("known floating-label regressions stay removed and critical portals match v
     "reed blade",
     "tree branch fork",
     "swing seat",
-    "swing hook",
     "slide rail",
     "climbing rung",
     "bench seat",
@@ -320,14 +324,10 @@ test("known floating-label regressions stay removed and critical portals match v
     "picnic basket weave",
     "flower stalk",
     "grass blade",
-    "acorn cap",
     "root bark",
-    "pond basin",
-    "park bridge",
     "bridge arch",
     "pond waterline",
     "lily pad vein",
-    "reed stem",
     "duck wing",
     "oak canopy",
     "squirrel tail",
@@ -340,23 +340,24 @@ test("known floating-label regressions stay removed and critical portals match v
     "gazebo arch",
     "bench leg",
     "lamp globe",
-    "slide handrail",
     "acorn tip",
     "leaf margin",
     "root ridge",
-    "bridge rail post",
-    "bridge deck plank",
-    "lily pad rim",
-    "duck bill",
-    "water surface",
-    "shoreline stone",
   ]) {
     assert.ok(cityParkWords.has(term), `city park shows ${term}`);
   }
+  for (const term of [
+    "bridge rail post", "bridge deck plank", "lily pad rim", "duck bill", "water surface", "shoreline stone",
+    "swing chain", "swing hook", "pond basin", "park bridge", "flower garden",
+    "reed stem", "picnic cloth", "slide handrail", "acorn cap",
+  ]) {
+    assert.ok(!cityParkWords.has(term), `city-park keeps ${term} off the illustration`);
+    assert.ok(cityPark.relatedWords?.some(({ word }) => word === term), `city-park indexes ${term}`);
+  }
   for (const [id, point] of [
-    ["bridge-plank", [170, 635]],
-    ["oak-leaf-vein", [1470, 170]],
-    ["picnic-basket-weave", [978, 535]],
+    ["bridge-plank", [115, 619]],
+    ["oak-leaf-vein", [1428, 313]],
+    ["picnic-basket-weave", [960, 552]],
   ] as const) {
     const anchor: Scene["labels"][number] | undefined = cityPark.labels.find(
       (candidate) => candidate.id === id,
@@ -733,12 +734,12 @@ test("bedroom preserves its expanded bedding, study and storage vocabulary", asy
   const { scenes } = await loadWorld();
   const bedroom = scenes.find((scene) => scene.id === "bedroom");
   assert.ok(bedroom);
-  assert.equal(bedroom.labels.length, 164);
+  assert.equal(bedroom.labels.length, 106);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       bedroom.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 8, 33, 52, 63],
+    [8, 8, 15, 32, 43],
   );
   const words = new Set(bedroom.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
@@ -757,21 +758,19 @@ test("bedroom preserves its expanded bedding, study and storage vocabulary", asy
     "wardrobe hinge",
     "basket weave",
     "floor plank",
-    "wardrobe door panel",
-    "hanger hook",
-    "shirt collar",
-    "jacket lapel",
-    "wardrobe floor",
   ]) {
     assert.ok(words.has(required), `bedroom visibly grounds ${required}`);
+  }
+  for (const term of ["wardrobe door panel", "hanger hook", "shirt collar", "jacket lapel", "wardrobe floor"]) {
+    assert.ok(bedroom.relatedWords?.some(({ word }) => word === term), `bedroom indexes ${term}`);
   }
   assert.deepEqual(
     bedroom.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["sleeping-area", 58],
+      ["sleeping-area", 30],
       ["study-area", 19],
       ["window-wall", 14],
-      ["storage-area", 67],
+      ["storage-area", 37],
       ["room-structure", 5],
     ],
   );
@@ -1674,18 +1673,18 @@ test("premium rail bogie grounds powered running gear without maintenance claims
   assert.ok(bogie);
   assert.equal(bogie.parentId, "train-carriage");
   assert.equal(bogie.asset, "/scenes/rail-bogie-premium-v2.jpg");
-  assert.equal(bogie.labels.length, 95);
+  assert.equal(bogie.labels.length, 65);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       bogie.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 13, 26, 25, 23],
+    [8, 13, 16, 15, 13],
   );
   assert.equal(bogie.detailZones?.length, 5);
   assert.deepEqual(
     bogie.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["frame-and-secondary-suspension", 51],
+      ["frame-and-secondary-suspension", 21],
       ["powered-wheelset", 17],
       ["axlebox-and-primary-suspension", 7],
       ["right-running-gear", 11],
@@ -2024,7 +2023,7 @@ test("premium oxygen scene expands the visible exchange path without process pad
   assert.ok(oxygen);
   assert.equal(oxygen.asset, "/scenes/oxygen-molecule-premium-v2.jpg");
   assert.deepEqual(oxygen.portals, []);
-  assert.equal(oxygen.labels.length, 90);
+  assert.equal(oxygen.labels.length, 60);
   const displayWords = new Set(oxygen.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
     "alveolar network",
@@ -2059,7 +2058,7 @@ test("premium hemoglobin expands its grounded structure vocabulary and preserves
   const hemoglobin = scenes.find((scene) => scene.id === "hemoglobin");
   assert.ok(hemoglobin);
   assert.equal(hemoglobin.asset, "/scenes/hemoglobin-premium-v2.jpg");
-  assert.equal(hemoglobin.labels.length, 81);
+  assert.equal(hemoglobin.labels.length, 51);
   assert.deepEqual(
     hemoglobin.portals.map(({ childSceneId, sourceVisualRegion }) => (
       [childSceneId, sourceVisualRegion]
@@ -2272,10 +2271,10 @@ test("dinosaur hall is a grounded terminal branch with a separate museum portal"
 
   const museum = byId.get("science-museum");
   assert.ok(museum);
-  assert.equal(museum.labels.length, 206, "science museum keeps its expanded final-pixel vocabulary");
+  assert.equal(museum.labels.length, 149, "science museum keeps its expanded final-pixel vocabulary");
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => museum.labels.filter((label) => label.minLevel === level).length),
-    [8, 18, 47, 61, 72],
+    [8, 18, 29, 41, 53],
   );
   const museumWords = new Set(museum.labels.map((label) => label.word));
   for (const term of [
@@ -2294,13 +2293,12 @@ test("dinosaur hall is a grounded terminal branch with a separate museum portal"
     "ammonite chamber",
     "prism edge",
     "anatomy leg",
-    "zygomatic arch",
     "cervical vertebra",
-    "femoral head",
-    "skeletal mount",
-    "bone surface",
   ]) {
     assert.ok(museumWords.has(term), `science museum shows ${term}`);
+  }
+  for (const term of ["zygomatic arch", "femoral head", "skeletal mount", "bone surface"]) {
+    assert.ok(museum.relatedWords?.some(({ word }) => word === term), `science-museum indexes ${term}`);
   }
   const dinosaurPortal = museum.portals.find(({ childSceneId }) => childSceneId === "dinosaur-hall");
   const humanPortal = museum.portals.find(({ childSceneId }) => childSceneId === "human-body");
@@ -2402,12 +2400,12 @@ test("premium human body keeps a truthful heart portal and six grounded anatomy 
   assert.ok(humanBody);
   assert.equal(humanBody.parentId, "science-museum");
   assert.equal(humanBody.asset, "/scenes/human-body-premium-v2.jpg");
-  assert.equal(humanBody.labels.length, 90);
+  assert.equal(humanBody.labels.length, 60);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       humanBody.labels.filter((label) => label.minLevel === level).length
     )),
-    [12, 12, 22, 22, 22],
+    [12, 12, 12, 12, 12],
     "every zoom band reveals an equal batch of grounded anatomy words",
   );
   assert.equal(humanBody.detailZones?.length, 6);
@@ -2480,12 +2478,12 @@ test("premium heart exposes four chambers and one isolated blood-cell portal", a
   assert.ok(heart);
   assert.equal(heart.parentId, "human-body");
   assert.equal(heart.asset, "/scenes/heart-premium-v2.jpg");
-  assert.equal(heart.labels.length, 91);
+  assert.equal(heart.labels.length, 61);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       heart.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 12, 27, 25, 19],
+    [8, 12, 17, 15, 9],
   );
   assert.equal(heart.detailZones?.length, 5);
   assert.deepEqual(
@@ -2495,7 +2493,7 @@ test("premium heart exposes four chambers and one isolated blood-cell portal", a
       ["atria-and-valves-zone", 11],
       ["ventricles-zone", 16],
       ["coronary-surface-zone", 8],
-      ["artery-cutaway-zone", 42],
+      ["artery-cutaway-zone", 12],
     ],
   );
   assert.deepEqual(heart.portals, [{
@@ -2590,12 +2588,12 @@ test("premium blood cell connects capillary structure to one visible hemoglobin 
   assert.ok(bloodCell);
   assert.equal(bloodCell.parentId, "heart");
   assert.equal(bloodCell.asset, "/scenes/blood-cell-premium-v2.jpg");
-  assert.equal(bloodCell.labels.length, 91);
+  assert.equal(bloodCell.labels.length, 61);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       bloodCell.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 13, 25, 24, 21],
+    [8, 13, 15, 14, 11],
   );
   assert.equal(bloodCell.detailZones?.length, 5);
   assert.deepEqual(
@@ -2603,7 +2601,7 @@ test("premium blood cell connects capillary structure to one visible hemoglobin 
     [
       ["capillary-wall-zone", 13],
       ["blood-field-zone", 10],
-      ["red-cell-cutaway-zone", 51],
+      ["red-cell-cutaway-zone", 21],
       ["neutrophil-zone", 10],
       ["platelet-zone", 7],
     ],
@@ -2703,19 +2701,19 @@ test("community garden adds one disjoint root portal and two grounded local bran
   assert.ok(garden);
   assert.equal(garden.parentId, "world-map");
   assert.equal(garden.asset, "/scenes/community-garden-premium-v1.jpg");
-  assert.equal(garden.labels.length, 163);
+  assert.equal(garden.labels.length, 78);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       garden.labels.filter((label) => label.minLevel === level).length
     )),
-    [10, 10, 45, 54, 44],
+    [10, 10, 20, 24, 14],
   );
   assert.deepEqual(
     garden.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
       ["garden-overview", 6],
-      ["greenhouse-zone", 73],
-      ["raised-bed-zone", 42],
+      ["greenhouse-zone", 18],
+      ["raised-bed-zone", 12],
       ["potting-zone", 13],
       ["water-zone", 11],
       ["compost-zone", 10],
@@ -2818,18 +2816,11 @@ test("community garden adds one disjoint root portal and two grounded local bran
     "butterfly wing",
     "fence post",
     "greenhouse frame joint",
-    "glazing clip",
-    "vent louver",
-    "seedling cotyledon",
-    "tomato pedicel",
-    "drip emitter",
-    "bed soil surface",
-    "kale stalk",
-    "trellis clip",
-    "tomato stem",
-    "crop stake",
   ]) {
     assert.ok(words.has(visible), `community garden visibly grounds ${visible}`);
+  }
+  for (const term of ["glazing clip", "vent louver", "seedling cotyledon", "tomato pedicel", "drip emitter", "bed soil surface", "kale stalk", "trellis clip", "tomato stem", "crop stake"]) {
+    assert.ok(garden.relatedWords?.some(({ word }) => word === term), `community-garden indexes ${term}`);
   }
   for (const inferred of [
     "volunteering",
@@ -2865,18 +2856,18 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
 
   assert.equal(greenhouse.parentId, "community-garden");
   assert.equal(greenhouse.asset, "/scenes/greenhouse-interior-premium-v1.jpg");
-  assert.equal(greenhouse.labels.length, 112);
+  assert.equal(greenhouse.labels.length, 82);
   assert.deepEqual(
     greenhouse.labels.reduce<number[]>((counts, label) => {
       counts[label.minLevel ?? 0] += 1;
       return counts;
     }, [0, 0, 0, 0, 0]),
-    [9, 11, 35, 31, 26],
+    [9, 11, 25, 21, 16],
   );
   assert.deepEqual(
     greenhouse.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["greenhouse-structure", 42],
+      ["greenhouse-structure", 12],
       ["potting-workbench", 17],
       ["propagation-area", 17],
       ["soil-station", 6],
@@ -2900,19 +2891,19 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
 
   assert.equal(tomato.parentId, "greenhouse-interior");
   assert.equal(tomato.asset, "/scenes/tomato-plant-premium-v1.jpg");
-  assert.equal(tomato.labels.length, 99);
+  assert.equal(tomato.labels.length, 69);
   assert.equal(tomato.portals.length, 0);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       tomato.labels.filter((label) => label.minLevel === level).length
     )),
-    [9, 11, 31, 29, 19],
+    [9, 11, 21, 19, 9],
   );
   assert.deepEqual(
     tomato.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
       ["plant-architecture", 8],
-      ["leaf-anatomy", 45],
+      ["leaf-anatomy", 15],
       ["flower-anatomy", 10],
       ["fruit-anatomy", 14],
       ["support-and-base", 18],
@@ -2922,23 +2913,24 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
 
   assert.equal(workbench.parentId, "community-garden");
   assert.equal(workbench.asset, "/scenes/potting-workbench-premium-v1.jpg");
-  assert.equal(workbench.labels.length, 116);
+  assert.equal(workbench.labels.length, 79);
+  assert.equal(workbench.relatedWords?.length, 37);
   assert.equal(workbench.portals.length, 0);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       workbench.labels.filter((label) => label.minLevel === level).length
     )),
-    [10, 10, 29, 34, 33],
+    [10, 10, 18, 23, 18],
   );
   assert.deepEqual(
     workbench.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["bench-structure-zone", 11],
-      ["watering-zone", 9],
-      ["seedling-potting-zone", 16],
-      ["hand-tool-zone", 44],
+      ["bench-structure-zone", 10],
+      ["watering-zone", 8],
+      ["seedling-potting-zone", 14],
+      ["hand-tool-zone", 12],
       ["tying-supplies-zone", 9],
-      ["lower-storage-zone", 20],
+      ["lower-storage-zone", 19],
       ["side-tool-zone", 5],
     ],
   );
@@ -3026,13 +3018,10 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
       "pot rim",
       "worktop edge",
       "scoop bowl",
-      "mister trigger",
       "tomato leaf",
       "bamboo tip",
       "sieve mesh",
       "soil sack fold",
-      "trowel blade",
-      "pruner spring",
       "soil sack rim",
       "soil sack opening",
       "soil sack side",
@@ -3044,11 +3033,16 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
       "burlap mat fold",
       "burlap mat edge",
       "lower shelf board",
-      "shelf front edge",
     ]],
   ] as const) {
     const words = new Set(scene.labels.map(({ word }) => word));
     for (const word of required) assert.ok(words.has(word), `${scene.id} visibly grounds ${word}`);
+  }
+  for (const term of [
+    "trowel blade", "pruner spring", "shear blade", "apron panel",
+    "mix surface", "glove cuff", "mister trigger", "shelf front edge", "seed leaves",
+  ]) {
+    assert.ok(workbench.relatedWords?.some(({ word }) => word === term), `potting workbench indexes ${term}`);
   }
   const workbenchLabels = new Map(workbench.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
@@ -3057,7 +3051,7 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[362, 240], [800, 483], [1435, 624]],
+    [[357, 270], [739, 511], [1370, 630]],
     "new potting workbench parts stay anchored on their reviewed pixels",
   );
   const greenhouseLabels = new Map(greenhouse.labels.map((label) => [label.id, label] as const));
@@ -3198,7 +3192,7 @@ test("urban services adds hospital, airport and office vocabulary without breaki
     ["hospital", 124, 7, "urban-services", ["emergency department", "patient bed", "pathology laboratory", "microscope", "bore opening", "pharmacy", "medication shelf", "operating table", "surgical light", "circle", "bench"]],
     ["radiology-suite", 74, 6, "hospital", ["ct bay", "mri bay", "radiography room", "mammography room", "ultrasound bay", "ultrasound monitor", "radiation indicator", "wall clock face", "x-ray collimator", "ultrasound cart wheel", "sink basin drain", "exam couch cushion"]],
     ["emergency-department", 108, 5, "hospital", ["triage bay", "triage workstation", "ed resuscitation bay", "ed examination couch", "clinical pass-through", "ed door vision panel"]],
-    ["emergency-triage-reception", 302, 7, "emergency-department", ["triage-left registration monitor", "patient check-in station", "triage patient chair", "triage-reception wheelchair", "triage-room door handle", "open circulation floor"]],
+    ["emergency-triage-reception", 291, 7, "emergency-department", ["triage-left registration monitor", "patient check-in station", "triage patient chair", "triage-reception wheelchair", "triage-room door handle", "open circulation floor"]],
     ["emergency-assessment-bay", 148, 7, "emergency-triage-reception", ["assessment couch", "vitals monitor", "bedhead panel", "bay supply cart", "bay sink", "bay privacy curtain"]],
     ["operating-theatre", 109, 5, "emergency-department", ["operating room", "theatre operating table", "theatre anesthesia machine", "scrub bay", "sterile ceiling panel", "recovery vacuum outlet"]],
     ["pathology-lab", 110, 7, "hospital", ["microtome", "microscope", "pipette", "pipette plunger", "beaker", "staining tray", "blade holder", "desktop keyboard", "sample tray", "interior window", "glass-fronted cabinet"]],

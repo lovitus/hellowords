@@ -1,0 +1,62 @@
+import { createHash } from "node:crypto";
+import { expect, test } from "@playwright/test";
+import { photoReader } from "./photo-journey";
+
+// Independently located on the original 1600 × 900 photographs. The click
+// must still land on the physical object if the scene moves its label.
+const scenes = [
+  {
+    id: "city-park", title: "城市公园 City park", photo: "/scenes/city-park-bright-v2.jpg",
+    sha256: "1c55bb1f7b24f1854d1de7507d903d6e730cfc6b9742078f327a3492b8e94782",
+    object: { word: "swing seat", meaning: "秋千座椅", x: 242, y: 498 },
+    related: { word: "swing hook", meaning: "秋千挂钩" }, evidence: "park",
+  },
+  {
+    id: "potting-workbench", title: "园艺工作台 Potting workbench", photo: "/scenes/potting-workbench-premium-v1.jpg",
+    sha256: "89194ade5be41c7a2e0baf98d61e64e1d6b3df85370b64623ec773691791c311",
+    object: { word: "spray nozzle", meaning: "喷水枪头", x: 1073, y: 477 },
+    related: { word: "seed leaves", meaning: "子叶" }, evidence: "bench",
+  },
+];
+
+for (const scene of scenes) {
+  test(`${scene.id} reads the photographed ${scene.object.word} and keeps ${scene.related.word} in the index`, async ({ page, isMobile }, testInfo) => {
+    await page.goto("/");
+    const app = page.getByTestId("world-app");
+    await expect(app).toHaveAttribute("data-scene-id", "world-map");
+    await page.getByRole("button", { name: /打开场景结构图/ }).click();
+    const tree = page.getByRole("dialog", { name: "场景结构图" });
+    await tree.getByRole("searchbox", { name: "搜索场景" }).fill(scene.title.split(" ")[0]);
+    await tree.getByRole("button", { name: scene.title, exact: true }).click();
+    await expect(app).toHaveAttribute("data-scene-id", scene.id);
+    await expect(app).toHaveAttribute("data-transition-state", "idle");
+    const viewer = page.locator(".viewer-shell:not([data-phase])");
+    await expect(viewer).toHaveAttribute("data-interaction-locked", "false");
+    const image = viewer.locator("img.scene-art");
+    await expect(image).toHaveAttribute("src", scene.photo);
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]))
+      .toEqual([1600, 900]);
+    const asset = await page.request.get(scene.photo);
+    expect(asset.ok()).toBe(true);
+    expect(createHash("sha256").update(await asset.body()).digest("hex")).toBe(scene.sha256);
+
+    // The index brings the object into view even on a narrow screen. Close
+    // the card before clicking the fixed photograph pixel to get a fresh read.
+    const collapse = page.getByRole("button", { name: "收起小地图", exact: true });
+    if (await collapse.isVisible()) await collapse.click();
+    await page.getByTestId("scene-word-index-toggle").click();
+    const index = page.getByTestId("scene-word-index");
+    await index.getByRole("searchbox").fill(scene.object.word);
+    await index.getByRole("button").filter({ has: page.getByText(scene.object.word, { exact: true }) }).click();
+    const card = page.getByRole("complementary", { name: `${scene.object.word} word details`, exact: true });
+    await expect(card.getByText(scene.object.meaning, { exact: true })).toBeVisible();
+    await (await image.elementHandle()).waitForElementState("stable");
+    await card.getByRole("button", { name: "关闭单词卡" }).click();
+    await expect(card).toBeHidden();
+
+    const reader = photoReader(page, isMobile, testInfo);
+    await reader.read(`${scene.evidence}-object`, scene.object);
+    await reader.readIndex(`${scene.evidence}-index`, scene.related.word, scene.related.meaning);
+    await expect(app).toHaveAttribute("data-scene-id", scene.id);
+  });
+}

@@ -317,7 +317,7 @@ test("hospital pharmacy reads the photographed rolling cart and keeps amoxicilli
       scene: pharmacy, asset, destination: pharmacy, destinationAsset: asset, threshold: 3.4,
     }));
 
-  await test.step("zoom through the counting tray, inspect the blister pack, and read the cart back in the pharmacy", async () => {
+  await test.step("activate the photographed counting tray entrance, inspect the blister pack, and read the cart back in the pharmacy", async () => {
     const bench = "tablet-counting-bench", benchAsset = "/scenes/tablet-counting-bench-premium-v1.jpg";
     await checkMagnifiedObject(page, isMobile, testInfo, {
       object: "pharmacy-counting-tray", x: 530, y: 590,

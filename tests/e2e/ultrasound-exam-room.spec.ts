@@ -45,8 +45,8 @@ async function inspectTerminal(page: Page, viewer: Locator, isMobile: boolean, t
   const image = viewer.locator("img.scene-art");
   const surface = viewer.locator(".scene-surface");
   await expect(page.getByTestId("scene-minimap")).toHaveAttribute("data-terminal", "true");
-  await expect(surface).toHaveAttribute("data-maximum-scale", /\d/);
-  const max = Number(await surface.getAttribute("data-maximum-scale"));
+  await expect(surface).toHaveAttribute("data-detail-scale", /\d/);
+  const max = Number(await surface.getAttribute("data-detail-scale"));
   const scale = async () => Number(await surface.getAttribute("data-scene-scale"));
   const center = await room.evaluate(el => {
     const { x, y, width, height } = el.getBoundingClientRect();
@@ -58,9 +58,11 @@ async function inspectTerminal(page: Page, viewer: Locator, isMobile: boolean, t
     await expect.poll(scale, { message: "an inward gesture zooms into the exam-room photograph" }).toBeGreaterThan(before);
     await (await image.elementHandle()).waitForElementState("stable");
   }
-  expect(await scale(), "the photograph reaches its responsive zoom limit").toBeGreaterThanOrEqual(max - 0.021);
-  await expect(viewer.getByTestId("scene-word-progress")).toHaveAttribute("data-next-plane", "spatial-terminal");
+  const beforeExtraZoom = await scale();
+  expect(beforeExtraZoom).toBeGreaterThanOrEqual(max - 0.021);
+  await expect(viewer.getByTestId("scene-word-progress")).toHaveAttribute("data-next-plane", "spatial");
   await magnify(page, isMobile, center, 2);
+  await expect.poll(scale).toBeGreaterThan(beforeExtraZoom);
   await (await image.elementHandle()).waitForElementState("stable");
   await expect(app).toHaveAttribute("data-scene-id", "ultrasound-exam-room");
   await expect(app).toHaveAttribute("data-semantic-transition-state", "idle");
@@ -68,7 +70,7 @@ async function inspectTerminal(page: Page, viewer: Locator, isMobile: boolean, t
   await testInfo.attach("exam-room-at-maximum-zoom-result", {
     body: JSON.stringify({
       scene: await app.getAttribute("data-scene-id"), photo: await image.getAttribute("src"),
-      maximumScale: max, scale: await scale(), semanticState: await app.getAttribute("data-semantic-transition-state"),
+      detailScale: max, scale: await scale(), semanticState: await app.getAttribute("data-semantic-transition-state"),
       nextPlane: await viewer.getByTestId("scene-word-progress").getAttribute("data-next-plane"),
     }),
     contentType: "application/json",
