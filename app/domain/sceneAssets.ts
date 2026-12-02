@@ -123,6 +123,19 @@ export function validateSceneAssetContract(
   }
 
   const baseValid = descriptorIssues(scene.assets.base, "assets.base", issues);
+  const overview = scene.assets.overview;
+  if (overview !== undefined && descriptorIssues(overview, "assets.overview", issues) && baseValid) {
+    const base = scene.assets.base;
+    if (overview.src === base.src || overview.src === scene.assets.high?.src) {
+      issue(issues, "asset.duplicate-src", "assets.overview.src", "Overview source must be distinct");
+    }
+    if (hasPositiveDimensions(base) && hasPositiveDimensions(overview) && (
+      overview.width >= base.width || overview.height >= base.height
+      || overview.height !== Math.round(overview.width * base.height / base.width)
+    )) {
+      issue(issues, "asset.invalid-overview-size", "assets.overview", "Overview must downsample the full base frame to the nearest pixel row");
+    }
+  }
   const highValid = scene.assets.high === undefined
     ? false
     : descriptorIssues(scene.assets.high, "assets.high", issues);
@@ -223,7 +236,7 @@ export function assertSceneAssetContract(
   throw new Error(issues.map(({ path, message }) => `${path}: ${message}`).join("; "));
 }
 
-/** Resolves legacy scenes to one base candidate and enhanced scenes to base/high candidates. */
+/** Resolves each raster in order of increasing source density. */
 export function resolveSceneAssets(
   scene: Pick<Scene, "asset" | "width" | "height" | "assets" | "anchorAudit">,
 ): readonly ResolvedSceneAsset[] {
@@ -250,6 +263,13 @@ export function resolveSceneAssets(
     ...base,
     pixelRatio: Math.min(base.width / scene.width, base.height / scene.height),
   }];
+  if (scene.assets?.overview) {
+    const overview = scene.assets.overview;
+    resolved.unshift({
+      tier: "overview", ...overview,
+      pixelRatio: Math.min(overview.width / scene.width, overview.height / scene.height),
+    });
+  }
   if (scene.assets?.high) {
     resolved.push({
       tier: "high",
@@ -323,19 +343,28 @@ export function selectSceneAsset(
   camera: SceneAssetCamera,
   devicePixelRatio: number,
   allowHighTier = true,
+  allowOverview = false,
 ): ResolvedSceneAsset {
-  const assets = resolveSceneAssets(scene);
-  const demand = sceneAssetPixelDemand(camera, devicePixelRatio);
-  const selected = assets.find(({ pixelRatio }) => pixelRatio >= demand) ?? assets.at(-1)!;
-  return !allowHighTier && selected.tier === "high" ? assets[0]! : selected;
+  return selectResolvedAsset(resolveSceneAssets(scene), camera, devicePixelRatio, allowHighTier, allowOverview);
 }
 
-export function createSceneAssetLoadState(): SceneAssetLoadState {
+function selectResolvedAsset(
+  assets: readonly ResolvedSceneAsset[], camera: SceneAssetCamera, devicePixelRatio: number,
+  allowHighTier: boolean, allowOverview: boolean,
+): ResolvedSceneAsset {
+  const demand = sceneAssetPixelDemand(camera, devicePixelRatio);
+  const selected = assets.find(({ tier, pixelRatio }) => (
+    (tier !== "overview" || allowOverview) && pixelRatio >= demand
+  )) ?? assets.at(-1)!;
+  return !allowHighTier && selected.tier === "high" ? assets.find(({ tier }) => tier === "base")! : selected;
+}
+
+export function createSceneAssetLoadState(initialTier: SceneAssetTier = "base"): SceneAssetLoadState {
   return {
-    activeTier: "base",
-    desiredTier: "base",
+    activeTier: initialTier,
+    desiredTier: initialTier,
     preloadingTier: null,
-    readyTiers: ["base"],
+    readyTiers: [initialTier],
     failedTiers: [],
   };
 }
@@ -355,8 +384,15 @@ export function reconcileSceneAssetLoad(
   camera: SceneAssetCamera,
   devicePixelRatio: number,
   allowHighTier = true,
+  allowOverview = false,
+  assets = resolveSceneAssets(scene),
 ): SceneAssetLoadTransition {
-  const desired = selectSceneAsset(scene, camera, devicePixelRatio, allowHighTier);
+  let desired = selectResolvedAsset(assets, camera, devicePixelRatio, allowHighTier, allowOverview);
+  if (scene.assets?.overview && current.failedTiers.includes(desired.tier)) {
+    const fallback = assets.find(({ tier }) => tier !== "overview"
+      && (tier !== "high" || allowHighTier) && !current.failedTiers.includes(tier));
+    if (fallback) desired = fallback;
+  }
   if (current.readyTiers.includes(desired.tier)) {
     return {
       state: {

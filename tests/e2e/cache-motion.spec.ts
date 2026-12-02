@@ -213,11 +213,12 @@ test("a decoded parent stays hot when entering a child and zooming back out", as
       asset: string;
       width: number;
       height: number;
-      assets?: { base: { src: string; width: number; height: number }; high?: { src: string } };
+      assets?: { overview?: { src: string }; base: { src: string; width: number; height: number }; high?: { src: string } };
     };
     return {
       manifest: `/data/scenes/${sceneId}.json`,
       base: new URL(scene.assets?.base.src ?? scene.asset, window.location.href).pathname,
+      overview: scene.assets?.overview?.src,
       baseWidth: scene.assets?.base.width ?? scene.width,
       baseHeight: scene.assets?.base.height ?? scene.height,
       high: scene.assets?.high
@@ -225,7 +226,7 @@ test("a decoded parent stays hot when entering a child and zooming back out", as
         : null,
     };
   }, parent);
-  expect(parentAsset).toBe(parentAssetContract.base);
+  expect([parentAssetContract.base, parentAssetContract.overview]).toContain(parentAsset);
   const child = await activateFirstPortal(page, app);
   await expect(app).toHaveAttribute("data-transition-state", "idle");
   await expect(page.locator(".viewer-shell[data-phase]")).toHaveCount(0);
@@ -262,9 +263,9 @@ test("a decoded parent stays hot when entering a child and zooming back out", as
   const firstReturnRequests = sceneRequests.slice(requestsBeforeReturn).map((url) => new URL(url).pathname);
   expect(
     firstReturnRequests.filter((path) => (
-      path === parentAssetContract.manifest || path === parentAssetContract.base
+      path === parentAssetContract.manifest || path === parentAssetContract.base || path === parentAsset
     )),
-    "returning to the retained parent must not refetch its manifest or already-hot base image",
+    "returning to the retained parent must reuse its manifest and photograph",
   ).toEqual([]);
   const firstHighRequests = parentAssetContract.high
     ? firstReturnRequests.filter((path) => path === parentAssetContract.high)
@@ -319,6 +320,7 @@ test("a decoded parent stays hot when entering a child and zooming back out", as
       .map((url) => new URL(url).pathname)
       .filter((path) => (
         path === parentAssetContract.manifest
+        || path === parentAsset
         || path === parentAssetContract.base
         || path === parentAssetContract.high
       )),

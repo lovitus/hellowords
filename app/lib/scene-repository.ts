@@ -1,10 +1,11 @@
-import { assertSceneAssetContract, type Scene } from "../domain";
+import { assertSceneAssetContract, selectSceneAsset, type Scene, type SceneAssetTier } from "../domain";
 
 export type { Scene } from "../domain";
 
 export interface SceneManifestEntry {
   id: string;
   title: string;
+  translation?: string;
   parentId: string | null;
 }
 
@@ -24,6 +25,7 @@ interface SceneCacheEntry {
   status: CacheStatus;
   asset?: string;
   value?: Scene;
+  overviewUnavailable?: boolean;
 }
 
 interface ImageCacheEntry {
@@ -286,6 +288,33 @@ export function decodeSceneImage(asset: string, signal?: AbortSignal): Promise<v
   return waitFor(entry.promise, signal);
 }
 
+/** Touch devices keep their current photograph, including the cover-sized portrait backdrop. */
+export function canUseSceneOverview(scene: Scene, width: number, height: number): boolean {
+  return Boolean(scene.assets?.overview && width > 560 && height > 0 && height <= width * 1.25
+    && typeof navigator !== "undefined" && navigator.maxTouchPoints === 0
+    && !sceneCache.get(scene.id)?.overviewUnavailable);
+}
+
+function entryAsset(scene: Scene): string {
+  if (!scene.assets?.overview || typeof document === "undefined") return scene.asset;
+  const stage = document.getElementById("world");
+  if (!stage) return scene.asset;
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
+  if (!canUseSceneOverview(scene, width, height)) return scene.asset;
+  const fit = Math.min(width / scene.width, height / scene.height);
+  return selectSceneAsset(scene, { fit, scale: 1 }, Math.max(1, window.devicePixelRatio || 1), false, true).src;
+}
+
+/** The exact resident first-paint source, including fallback from a missing optional image. */
+export function preparedSceneAsset(scene: Scene): { src: string; tier: SceneAssetTier } {
+  const overview = scene.assets?.overview;
+  if (overview && sceneCache.get(scene.id)?.asset === overview.src && imageCache.get(overview.src)?.status === "resolved") {
+    return { src: overview.src, tier: "overview" };
+  }
+  return { src: scene.asset, tier: "base" };
+}
+
 export async function prepareScene(sceneId: string, signal?: AbortSignal): Promise<Scene> {
   const scene = await loadScene(sceneId, signal);
   // A speculative child can be replaced while its JSON is in flight. Do not
@@ -293,8 +322,39 @@ export async function prepareScene(sceneId: string, signal?: AbortSignal): Promi
   // neighborhood slot. If it becomes preferred again, the current request for
   // that ID will warm it normally.
   if (residentSceneIds.size > 0 && !residentSceneIds.has(sceneId)) return scene;
-  await decodeSceneImage(scene.asset, signal);
-  return scene;
+  const entry = sceneCache.get(sceneId);
+  let requested = entryAsset(scene);
+  if (entry && entry.asset !== requested) {
+    entry.asset = requested;
+    pruneCaches();
+  }
+  for (;;) {
+    try {
+      await decodeSceneImage(requested, signal);
+      const overview = scene.assets?.overview;
+      const decoded = overview?.src === requested ? imageCache.get(requested)?.image : undefined;
+      if (overview && decoded && (decoded.naturalWidth !== overview.width || decoded.naturalHeight !== overview.height)) {
+        throw new Error(`Unexpected dimensions for ${requested}`);
+      }
+    } catch (error) {
+      if (signal?.aborted || !entry || entry !== sceneCache.get(sceneId)) throw error;
+      if (entry.asset === requested) {
+        if (requested === scene.asset) {
+          // Neither entry image is usable. A new navigation or an explicit
+          // retry can start with the best fit again after connectivity returns.
+          entry.overviewUnavailable = false;
+          throw error;
+        }
+        entry.overviewUnavailable = true;
+        entry.asset = scene.asset;
+        pruneCaches();
+      }
+    }
+    // A second caller can select another size or start a fallback while this
+    // decoder is running. Both wait for the same currently selected image.
+    if (!entry?.asset || entry !== sceneCache.get(sceneId) || entry.asset === requested) return scene;
+    requested = entry.asset;
+  }
 }
 
 export function prefetchScene(sceneId: string): void {
@@ -318,6 +378,7 @@ export function getPreparedScene(sceneId: string): Scene | null {
     || !sceneEntry.value
     || !sceneEntry.asset
     || imageCache.get(sceneEntry.asset)?.status !== "resolved"
+    || (sceneEntry.value.assets?.overview && sceneEntry.asset !== entryAsset(sceneEntry.value))
   ) {
     return null;
   }

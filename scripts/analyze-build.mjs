@@ -73,7 +73,7 @@ for (const scene of scenes) {
     width: scene.width,
     height: scene.height,
   };
-  for (const [tier, descriptor] of [["base", base], ["high", scene.assets?.high]]) {
+  for (const [tier, descriptor] of [["overview", scene.assets?.overview], ["base", base], ["high", scene.assets?.high]]) {
     if (
       typeof descriptor?.src !== "string"
       || !Number.isFinite(descriptor.width)

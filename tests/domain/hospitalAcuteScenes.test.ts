@@ -32,9 +32,9 @@ const expected = {
     sourceSha256: "dc848c9957e3095e390478367ffe5ed80800e246aca34c5094ecf591900a06d9",
   },
   "emergency-triage-reception": {
-    labels: 302,
+    labels: 291,
     zones: 7,
-    lod: [7, 60, 24, 144, 67],
+    lod: [7, 59, 24, 135, 66],
     parentId: "emergency-department",
     children: ["emergency-assessment-bay"],
     asset: "/scenes/emergency-triage-reception-premium-v1.jpg",
@@ -132,7 +132,7 @@ function rectangleContains(rectangle: Region | Zone | Portal, x: number, y: numb
   );
 }
 
-test("the hospital acute scene chain provides 667 distinct pixel-audited anchors", async () => {
+test("the hospital acute scene chain preserves the distinct photographed objects in each department", async () => {
   const scenes = new Map<string, Scene>();
   for (const id of sceneIds) scenes.set(id, await readJson<Scene>(`${id}.json`));
 
@@ -201,7 +201,7 @@ test("the hospital acute scene chain provides 667 distinct pixel-audited anchors
       );
     }
   }
-  assert.equal(words.size, 667);
+  assert.equal(words.size, Object.values(expected).reduce((sum, scene) => sum + scene.labels, 0));
 });
 
 test("the acute scene chain continues to theatre, PACU, ICU and inpatient bedspace", async () => {

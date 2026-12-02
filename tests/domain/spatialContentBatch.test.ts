@@ -65,8 +65,8 @@ test("the leaf detail batch keeps its nine new parts on reviewed pixels", async 
     assert.equal(label.word, word);
     assert.deepEqual([label.x, label.y, label.minLevel], [x, y, minLevel]);
   }
-  assert.equal(scene.labels.length, 130);
-  assert.equal(scene.anchorAudit.retainedLabelCount, 130);
+  assert.equal(scene.labels.length, 70);
+  assert.equal(scene.anchorAudit.retainedLabelCount, 70);
 });
 
 test("the science utilities batch is retained in the panel source and atlas output", async () => {

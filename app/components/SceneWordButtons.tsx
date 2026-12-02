@@ -7,16 +7,21 @@ import type { LabelSemanticStyle } from "../domain/labelSemanticStyle";
 // Detached buttons have no event handlers or references to a viewport. Limit
 // reuse to one desktop window even after a long trip through many scenes.
 const spareButtons = new WeakMap<Document, Map<string, HTMLButtonElement>>();
+const wordOnButton = new WeakMap<HTMLButtonElement, {
+  label: Label;
+  style?: LabelSemanticStyle;
+  category?: string;
+  bilingual: boolean;
+}>();
 
-function recycle(button: HTMLButtonElement) {
-  button.remove();
+function recycle(id: string, button: HTMLButtonElement) {
   const document = button.ownerDocument;
   let spares = spareButtons.get(document);
   if (!spares) {
     spares = new Map();
     spareButtons.set(document, spares);
   }
-  spares.set(button.dataset.labelId!, button);
+  spares.set(id, button);
   if (spares.size > DESKTOP_SCENE_LABEL_MOUNT_LIMIT) {
     spares.delete(spares.keys().next().value!);
   }
@@ -83,9 +88,11 @@ function InteractiveWordButtons({
 }: Props) {
   const group = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
+    const host = group.current!;
     const elements = elementsRef.current;
     return () => {
-      for (const button of elements.values()) recycle(button);
+      host.replaceChildren();
+      for (const [id, button] of elements) recycle(id, button);
       elements.clear();
     };
   }, [elementsRef]);
@@ -97,10 +104,13 @@ function InteractiveWordButtons({
     for (const [id, button] of elements) {
       if (!wanted.has(id)) {
         elements.delete(id);
-        recycle(button);
+        button.remove();
+        recycle(id, button);
       }
     }
-    // Work backwards so newly inserted words never move a surviving, focused button.
+    // A fresh scene can attach its entire ordered window in one DOM call.
+    // An update keeps surviving, focused buttons in place.
+    const initial: HTMLButtonElement[] | null = elements.size ? null : [];
     let next: HTMLButtonElement | null = null;
     let mounted = false;
     for (let i = labels.length - 1; i >= 0; i--) {
@@ -121,11 +131,19 @@ function InteractiveWordButtons({
         reset(button);
         mounted = true;
       }
-      const attributes = wordAttributes(label, styles.get(label.id), category, bilingual);
-      for (const [name, value] of Object.entries(attributes)) attribute(button, name, value);
-      if (button.parentNode !== host || button.nextElementSibling !== next) host.insertBefore(button, next);
+      const style = styles.get(label.id);
+      const previous = wordOnButton.get(button);
+      if (previous?.label !== label || previous.style !== style
+        || previous.category !== category || previous.bilingual !== bilingual) {
+        const attributes = wordAttributes(label, style, category, bilingual);
+        for (const [name, value] of Object.entries(attributes)) attribute(button, name, value);
+        wordOnButton.set(button, { label, style, category, bilingual });
+      }
+      if (initial) initial[i] = button;
+      else if (button.parentNode !== host || button.nextElementSibling !== next) host.insertBefore(button, next);
       next = button;
     }
+    if (initial?.length) host.append(...initial);
     if (mounted) onMountWords();
   }, [labels, styles, elementsRef, category, bilingual, reset, onMountWords]);
 

@@ -13,15 +13,15 @@ interface Region{id:string;x:number;y:number;width:number;height:number}
 interface CheckoutScene{id:string;parentId:string;asset:string;width:number;height:number;labels:{id:string;word:string;x:number;y:number;sourceVisualRegion:string}[];visualRegions:Region[];detailZones:{id:string;labelIds:string[]}[];portals:unknown[];anchorAudit:{status:string;retainedLabelCount:number;reviewedAssetSha256:string}}
 interface ParentScene{portals:{childSceneId:string;sourceVisualRegion:string;x:number;y:number;width:number;height:number}[];visualRegions:Region[]}
 
-test("the supermarket checkout station grounds 144 distinct visible workstation terms",async()=>{
+test("the supermarket checkout station places 123 workstation terms and indexes 21 unresolved components",async()=>{
   const scene=await readJson<CheckoutScene>("supermarket-checkout-station.json");
   assert.deepEqual([scene.id,scene.parentId,scene.asset],["supermarket-checkout-station","supermarket-grocery","/scenes/supermarket-checkout-station-premium-v1.jpg"]);
-  assert.deepEqual([scene.width,scene.height],[1600,900]);assert.equal(scene.labels.length,144);assert.equal(new Set(scene.labels.map(({word})=>word)).size,144);
+  assert.deepEqual([scene.width,scene.height],[1600,900]);assert.equal(scene.labels.length,123);assert.equal(new Set(scene.labels.map(({word})=>word)).size,123);
   assert.deepEqual(scene.detailZones.map(({id,labelIds})=>[id,labelIds.length]),[
-    ["supermarket-checkout-station-zone-infeed-conveyor",24],["supermarket-checkout-station-zone-scanner-scale",24],["supermarket-checkout-station-zone-operator-controls",24],
+    ["supermarket-checkout-station-zone-infeed-conveyor",13],["supermarket-checkout-station-zone-scanner-scale",14],["supermarket-checkout-station-zone-operator-controls",24],
     ["supermarket-checkout-station-zone-payment-receipt",24],["supermarket-checkout-station-zone-bagging-area",24],["supermarket-checkout-station-zone-cabinet-ergonomics",24],
   ]);
-  assert.deepEqual(scene.portals,[]);assert.equal(scene.anchorAudit.status,"human-verified");assert.equal(scene.anchorAudit.retainedLabelCount,144);
+  assert.deepEqual(scene.portals,[]);assert.equal(scene.anchorAudit.status,"human-verified");assert.equal(scene.anchorAudit.retainedLabelCount,123);
   const regions=new Map(scene.visualRegions.map(region=>[region.id,region]));
   for(const label of scene.labels){const region=regions.get(label.sourceVisualRegion);assert.ok(region,`${label.word} region`);assert.ok(label.x>=region.x&&label.x<=region.x+region.width);assert.ok(label.y>=region.y&&label.y<=region.y+region.height);}
   const bytes=await readFile(resolve(root,`public${scene.asset}`));assert.equal(createHash("sha256").update(bytes).digest("hex"),scene.anchorAudit.reviewedAssetSha256);

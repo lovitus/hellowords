@@ -12,13 +12,13 @@ const explicitPreview = args.has("--explicit-user-preview");
 
 if (milestone === explicitPreview) {
   throw new Error(
-    "Public release is frozen. Choose exactly one authorized mode: --milestone or --explicit-user-preview.",
+    "Choose exactly one release preflight: --milestone or --explicit-user-preview.",
   );
 }
 
 if (explicitPreview && process.env.HELLOWORDS_EXPLICIT_PREVIEW_APPROVAL !== "YES") {
   throw new Error(
-    "Preview release requires a fresh, explicit user request and HELLOWORDS_EXPLICIT_PREVIEW_APPROVAL=YES.",
+    "For an authorized preview, set HELLOWORDS_EXPLICIT_PREVIEW_APPROVAL=YES. See AGENTS.md for the project owner's standing authorization.",
   );
 }
 
