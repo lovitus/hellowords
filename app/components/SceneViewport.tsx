@@ -32,7 +32,8 @@ import {
   DEFAULT_PORTAL_HYSTERESIS_POLICY,
   LABEL_ENCOUNTER_OPACITY,
   interpolateZoomCamera,
-  maximumSceneCameraScale,
+  cameraPrecisionLimit,
+  sceneDetailScale,
   prioritizeCurrentLabelOrder,
   reconcileSceneAssetLoad,
   resolveSceneAssets,
@@ -192,6 +193,14 @@ interface SettledWordLayout {
   readonly layout: SceneLabelLayoutItem[];
   offsets?: Map<string, SceneLabelLayoutItem>;
 }
+
+// A return visit can reuse the fitted photograph's collision layout. Keep one
+// entry per immutable scene, with the measured font and overlay bounds that produced it.
+const fittedWordLayouts = new WeakMap<Scene, {
+  key: string;
+  measureLabel: ReturnType<typeof canvasLabelSizer>;
+  layout: SceneLabelLayoutItem[];
+}>();
 
 function stationaryLabelView(state: PaintedSceneView, pointerLabelId?: string): LabelView {
   return {
@@ -598,10 +607,6 @@ export function shouldWriteContinuousTileProgress(
   return state === "preview" || direction === "back";
 }
 
-/** The dense root atlas stays on one canvas until a portal is explicitly clicked. */
-export function sceneUsesWheelPortalEntry(sceneId: string): boolean {
-  return sceneId !== "world-map";
-}
 const VOCABULARY_REVEAL_SCALE: Readonly<Record<2 | 3 | 4, number>> = {
   2: 1.42,
   3: 2.2,
@@ -746,6 +751,12 @@ function portraitOverviewLabelIds(scene: Scene, viewport: FrameSize, scale: numb
   }
 }
 
+function compactLandmarkPlacement(sceneId: string, landmarks?: ReadonlySet<string>): "protect" | "slide" | undefined {
+  if (!landmarks?.size) return;
+  if (sceneId === "city-cafe") return "protect";
+  if (sceneId === "office-building" || sceneId === "office-break-room" || sceneId === "hospital-inpatient-bedspace") return "slide";
+}
+
 function portalAtScreenPoint(portals: readonly ScenePortal[], camera: Camera, point: Point): ScenePortal | undefined {
   const effectiveScale = camera.fit * camera.scale;
   const sceneX = (point.x - camera.x) / effectiveScale;
@@ -760,15 +771,51 @@ function portalAtScreenPoint(portals: readonly ScenePortal[], camera: Camera, po
     .sort((first, second) => first.width * first.height - second.width * second.height)[0];
 }
 
+// Beyond a million projected pixels, compositor transforms lose precision.
+// At that magnification only a few source pixels span the visible photograph.
+// Clip their projected edges before passing coordinates to the graphics API.
+function paintMagnifiedPhoto(
+  canvas: HTMLCanvasElement, image: HTMLImageElement, scene: FrameSize,
+  camera: Camera, width: number, height: number, dpr: number,
+) {
+  const context = canvas.getContext("2d");
+  if (!context || !image.complete || !image.naturalWidth || !image.naturalHeight) return false;
+  const pixelWidth = scene.width * camera.fit * camera.scale / image.naturalWidth;
+  const pixelHeight = scene.height * camera.fit * camera.scale / image.naturalHeight;
+  const firstX = Math.max(0, Math.floor(-camera.x / pixelWidth));
+  const firstY = Math.max(0, Math.floor(-camera.y / pixelHeight));
+  const lastX = Math.min(image.naturalWidth, Math.ceil((width - camera.x) / pixelWidth));
+  const lastY = Math.min(image.naturalHeight, Math.ceil((height - camera.y) / pixelHeight));
+  const rasterWidth = Math.round(width * dpr);
+  const rasterHeight = Math.round(height * dpr);
+  if (canvas.width !== rasterWidth) canvas.width = rasterWidth;
+  if (canvas.height !== rasterHeight) canvas.height = rasterHeight;
+  context.clearRect(0, 0, rasterWidth, rasterHeight);
+  context.imageSmoothingEnabled = false;
+  const column = (x: number) => Math.max(0, Math.min(rasterWidth, Math.round((camera.x + x * pixelWidth) * dpr)));
+  const row = (y: number) => Math.max(0, Math.min(rasterHeight, Math.round((camera.y + y * pixelHeight) * dpr)));
+  for (let y = firstY; y < lastY; y++) {
+    const top = row(y);
+    const cellHeight = row(y + 1) - top;
+    for (let x = firstX; x < lastX; x++) {
+      const left = column(x);
+      context.drawImage(image, x, y, 1, 1, left, top, column(x + 1) - left, cellHeight);
+    }
+  }
+  return true;
+}
+
 // A directly rendered scene needs the same bounded seed for SSR and hydration.
 // Navigation already supplies a real camera, so it can skip this provisional layout.
 const INITIAL_LABEL_MOUNT_VIEWPORT = { width: 390, height: 780, compact: true } as const;
 function initialSceneLabelMountWindow(scene: Scene, meaningVisible: boolean, selectedLabelId: string | null) {
   const viewport = INITIAL_LABEL_MOUNT_VIEWPORT;
   const camera = sceneEntryCamera(scene, viewport);
+  const overviewLabelIds = portraitOverviewLabelIds(scene, viewport, camera.scale);
   const layout = computeScenePlacements(scene.labels, camera, viewport, meaningVisible, {
     photoSize: usesPortraitPhotoBounds(scene, viewport) ? scene : undefined,
-    priorityLabelIds: portraitOverviewLabelIds(scene, viewport, camera.scale),
+    priorityLabelIds: overviewLabelIds,
+    compactLandmarkPlacement: compactLandmarkPlacement(scene.id, overviewLabelIds),
     selectedLabelId,
     protectedRegions: buildViewerChromeProtectedRegions(viewport.width, viewport.height),
     portalCueRegions: buildPortalCueProtectedRegions(scene.portals, camera, viewport),
@@ -830,6 +877,8 @@ export function SceneViewport({
   const queuedKeyboardFocusLabelIdRef = useRef<string | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
+  const sceneArtRef = useRef<HTMLImageElement>(null);
+  const magnifiedPhotoRef = useRef<HTMLCanvasElement>(null);
   const continuousTileRef = useRef<HTMLDivElement>(null);
   const focusedDetailZoneRef = useRef<HTMLDivElement>(null);
   const labelLayerRef = useRef<HTMLDivElement>(null);
@@ -898,7 +947,8 @@ export function SceneViewport({
     lastInputAt: number;
   } | null>(null);
   const previewPortalRef = useRef<ScenePortal | null>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
+  const previewDismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const previewRef = useRef<HTMLButtonElement>(null);
   const vocabularyAnnouncementRef = useRef<HTMLParagraphElement>(null);
   const vocabularySummaryRef = useRef<HTMLButtonElement>(null);
   const sceneWordProgressRef = useRef<HTMLParagraphElement>(null);
@@ -1250,6 +1300,10 @@ export function SceneViewport({
   }, [scene.id]);
 
   const showPortalPreview = useCallback((portal: ScenePortal | null) => {
+    if (previewDismissTimer.current !== null) {
+      clearTimeout(previewDismissTimer.current);
+      previewDismissTimer.current = null;
+    }
     if (
       committingRef.current
       && portalCandidateRef.current?.id !== portal?.id
@@ -1260,6 +1314,17 @@ export function SceneViewport({
     setPreviewPhase("preview");
     setPreviewPortal(portal);
   }, []);
+
+  const leavePortalPreview = (portal: ScenePortal) => {
+    if (previewDismissTimer.current !== null) clearTimeout(previewDismissTimer.current);
+    previewDismissTimer.current = setTimeout(() => {
+      previewDismissTimer.current = null;
+      if (previewPortalRef.current?.id !== portal.id || portalCandidateRef.current?.id === portal.id) return;
+      if (previewRef.current?.matches(":hover, :focus") || document.activeElement?.closest(".scene-hotspot")) return;
+      showPortalPreview(null);
+      requestCameraFrame();
+    }, 550);
+  };
 
   const requestContinuousTile = useCallback((portal: ScenePortal) => {
     if (
@@ -1324,49 +1389,44 @@ export function SceneViewport({
     const viewportHeight = wheelFrame?.height ?? viewport.clientHeight;
     const camera = wheelFrame?.camera ?? clampCamera(cameraRef.current, viewportWidth, viewportHeight);
     cameraRef.current = camera;
-    const maximumScale = maximumSceneCameraScale(camera.fit);
+    const maximumScale = sceneDetailScale(camera.fit);
     const effectiveScale = camera.fit * camera.scale;
+    const devicePixelRatio = Math.max(1, wheelFrame?.dpr ?? (window.devicePixelRatio || 1));
+    const magnifiedPhoto = magnifiedPhotoRef.current;
+    const sceneArt = sceneArtRef.current;
+    const drawCrop = Boolean(magnifiedPhoto && sceneArt && Math.max(scene.width, scene.height) * effectiveScale > 2 ** 20
+      && paintMagnifiedPhoto(magnifiedPhoto, sceneArt, scene, camera, viewportWidth, viewportHeight, devicePixelRatio));
+    if (magnifiedPhoto && !drawCrop !== magnifiedPhoto.hidden) {
+      magnifiedPhoto.hidden = !drawCrop;
+      // An ordinary view has no need for a second viewport-sized bitmap.
+      if (!drawCrop) {
+        magnifiedPhoto.width = 0;
+        magnifiedPhoto.height = 0;
+      }
+    }
     const zoomLevel = sceneLodLevel(camera.scale);
     const sceneScaleValue = camera.scale.toFixed(3);
     setStylePropertyIfChanged(
       surface.style,
       "transform",
-      `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${effectiveScale})`,
+      drawCrop ? "none" : `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${effectiveScale})`,
     );
+    setStylePropertyIfChanged(surface.style, "visibility", drawCrop ? "hidden" : "");
     setDatasetValueIfChanged(surface, "zoomLevel", String(zoomLevel));
     setDatasetValueIfChanged(surface, "lodLevel", String(zoomLevel));
     setDatasetValueIfChanged(surface, "sceneScale", sceneScaleValue);
-    setDatasetValueIfChanged(surface, "maximumScale", maximumScale.toFixed(3));
+    setDatasetValueIfChanged(surface, "detailScale", maximumScale.toFixed(3));
     const activePortal = portalCandidateRef.current ?? previewPortalRef.current;
     const enterScale = activePortal?.enterScale ?? 3.6;
     const portalProgress = activePortal
       ? portalRevealProgress(camera.scale, enterScale)
       : 0;
-    const devicePixelRatio = Math.max(1, wheelFrame?.dpr ?? (window.devicePixelRatio || 1));
-    // Once a matching child preview covers most of the portal, high-resolution
-    // parent art is immediately hidden beneath that tile. Avoid decoding and
-    // rasterizing it for the final approach and handoff; ordinary inspection
-    // still regains automatic high-tier selection as soon as the preview recedes.
+    // Keep using the best parent photograph until the reader activates the entrance.
     const tile = continuousTileRef.current;
-    const tileMatchesPortal = Boolean(
-      tile
-      && activePortal?.id === tile.dataset.portalId
-      && activePortal?.childSceneId === tile.dataset.childScene,
-    );
-    const previewTileOwnsCrop = Boolean(
-      tile
-      && tileMatchesPortal
-      && tile.dataset.state === "preview"
-      && tile.dataset.direction === "forward"
-      && portalProgress >= PORTAL_ARMED_PROGRESS
-    );
-    const activeHandoffOwnsCrop = Boolean(
-      tile
-      && tile.dataset.state === "active"
+    const allowHighTier = !(
+      tile?.dataset.state === "active"
       && (committingRef.current || continuitySettlingRef.current)
     );
-    const handoffTileOwnsCrop = previewTileOwnsCrop || activeHandoffOwnsCrop;
-    const allowHighTier = !(handoffTileOwnsCrop);
     // While returning through a child tile the enlarged parent camera is
     // transient. Choose the raster that the settled view actually needs.
     const returningToParent = initialView?.direction === "back"
@@ -1504,14 +1564,13 @@ export function SceneViewport({
           setStylePropertyIfChanged(region.style, "--portal-button-size", size === undefined ? "" : `${size}px`);
         }
         // The button and its label exclusion share the same snapped grid origin.
-        const cue = portalCueProtectedRegion(
-          (left + right) / 2 + markerOffset.x, (top + bottom) / 2 + markerOffset.y, labelViewport,
-          size === undefined ? undefined : size + 2,
-        );
+        const markerX = (left + right) / 2 + markerOffset.x;
+        const markerY = (top + bottom) / 2 + markerOffset.y;
+        const cue = portalCueProtectedRegion(markerX, markerY, labelViewport, size === undefined ? undefined : size + 2);
         if (cue) portalCueRegions.push(cue);
         if (portal.portraitMarker && hotspot) {
-          setStylePropertyIfChanged(hotspot.style, "left", `${markerOffset.x.toFixed(2)}px`);
-          setStylePropertyIfChanged(hotspot.style, "top", `${markerOffset.y.toFixed(2)}px`);
+          setStylePropertyIfChanged(hotspot.style, "left", drawCrop ? "0px" : `${markerOffset.x.toFixed(2)}px`);
+          setStylePropertyIfChanged(hotspot.style, "top", drawCrop ? "0px" : `${markerOffset.y.toFixed(2)}px`);
         }
         const captionWidth = Math.min(
           viewportWidth <= 700 ? 180 : 190,
@@ -1525,10 +1584,13 @@ export function SceneViewport({
               viewportWidth,
             ))
           : 0;
-        setStylePropertyIfChanged(region.style, "left", `${left.toFixed(2)}px`);
-        setStylePropertyIfChanged(region.style, "top", `${top.toFixed(2)}px`);
-        setStylePropertyIfChanged(region.style, "width", `${Math.max(0, right - left).toFixed(2)}px`);
-        setStylePropertyIfChanged(region.style, "height", `${Math.max(0, bottom - top).toFixed(2)}px`);
+        // At pixel-level magnification the rectangle itself may exceed the
+        // browser's layout range. Keep its screen-sized entrance at the anchor.
+        setStylePropertyIfChanged(region.style, "visibility", drawCrop && !cue ? "hidden" : "");
+        setStylePropertyIfChanged(region.style, "left", `${(drawCrop ? (cue ? markerX : 0) : left).toFixed(2)}px`);
+        setStylePropertyIfChanged(region.style, "top", `${(drawCrop ? (cue ? markerY : 0) : top).toFixed(2)}px`);
+        setStylePropertyIfChanged(region.style, "width", drawCrop ? "0px" : `${Math.max(0, right - left).toFixed(2)}px`);
+        setStylePropertyIfChanged(region.style, "height", drawCrop ? "0px" : `${Math.max(0, bottom - top).toFixed(2)}px`);
         setStylePropertyIfChanged(
           region.style,
           "--portal-caption-shift-x",
@@ -1609,21 +1671,29 @@ export function SceneViewport({
         .sort((a, b) => a.placementOrder - b.placementOrder);
       returning.offsets = new Map(visible.map(item => [item.id, item]));
     }
-    const layout = restored?.layout ?? computeScenePlacements(
+    const measureLabel = canvasLabelSizer(labelCanvasRef.current);
+    const fittedKey = settled && !atlasOverviewMode && camera.scale === 1
+      && !retainManualZoomSlotsRef.current && !activeFocusedDetailZone && !placementLabelId && !wordIndexOpen
+      ? JSON.stringify([camera.x, camera.y, camera.fit, viewportWidth, viewportHeight, devicePixelRatio,
+        meaningVisibleRef.current, minimapCollapsedRef.current, protectedRegions, portalCueRegions])
+      : null;
+    const fitted = fittedKey ? fittedWordLayouts.get(scene) : undefined;
+    const reusableLayout = fitted && fitted.key === fittedKey && fitted.measureLabel === measureLabel
+      ? fitted.layout : undefined;
+    const layout = restored?.layout ?? reusableLayout ?? computeScenePlacements(
       sceneWordCandidates,
       camera,
       labelViewport,
       meaningVisibleRef.current,
       {
-        measureLabel: canvasLabelSizer(labelCanvasRef.current),
+        measureLabel,
         photoSize: usesPortraitPhotoBounds(scene, labelViewport) ? scene : undefined,
         selectedLabelId: placementLabelId,
         preserveAtlasAnchors: atlasOverviewMode && !activeFocusedDetailZone,
         priorityLabelIds: activeFocusedDetailZone
           ? new Set(activeFocusedDetailZone.labelIds)
           : overviewLabelIds,
-        // The four adjacent pastries share one shelf in the café overview.
-        protectCompactOverviewAnchors: scene.id === "city-cafe" && Boolean(overviewLabelIds?.size),
+        compactLandmarkPlacement: compactLandmarkPlacement(scene.id, overviewLabelIds),
         allowShortLeaderFallback: minimapCollapsedRef.current && !atlasOverviewMode,
         preferredOffsets: tracksSlots && retainManualZoomSlotsRef.current
           ? labelPlacementOffsetsRef.current
@@ -1639,6 +1709,9 @@ export function SceneViewport({
         portalCueRegions,
       },
     );
+    if (fittedKey && measureLabel && !reusableLayout && !restored) {
+      fittedWordLayouts.set(scene, { key: fittedKey, measureLabel, layout });
+    }
     if (layoutKey && !restored) {
       // Keep the initial view plus the last few places where the reader stopped.
       // An arbitrarily long wheel stream must not evict the original overview.
@@ -1754,6 +1827,7 @@ export function SceneViewport({
       meaningVisible: meaningVisibleRef.current,
       focusedId: focusedLabelId,
       hoveredId: hoveredLabelIdRef.current,
+      selectedId: selectedLabelIdRef.current,
     };
     labelPaintStateRef.current = paintState;
     paintLabelCanvas(labelCanvasRef.current, paintState, labelSemanticStyles);
@@ -1844,23 +1918,16 @@ export function SceneViewport({
       sceneWordProgress.hidden = wordIndexOpen || !(atlasOverviewMode || VOCABULARY_HINTS_ENABLED);
       const total = scene.labels.length;
       const remaining = atlasOverviewMode ? total : Math.max(0, total - visibleCount);
-      const maximumZoom = camera.scale >= maximumScale - 0.02;
       const action = atlasOverviewMode
         ? (visibleCount > 0 ? "点圆点或单词看释义" : "点分区名查看单词")
         : remaining === 0
-          ? maximumZoom
-            ? "本景词汇已全部在当前视野，已到最大倍率"
-            : "本景词汇已全部在当前视野"
-          : maximumZoom
-            ? `拖动探索其余 ${remaining} 个词，已到最大倍率`
-            : `放大或拖动探索其余 ${remaining} 个词`;
+          ? "本景词汇已全部在当前视野"
+          : `放大或拖动探索其余 ${remaining} 个词`;
       const compact = viewportWidth <= 560;
       const text = atlasOverviewMode
         ? action
         : compact
-          ? `视野 ${visibleCount}/${total} · ${maximumZoom
-            ? "拖动看词 / 已到最大倍率"
-            : remaining === 0 ? "已全部展开" : `放大/拖动看其余 ${remaining}`}`
+          ? `视野 ${visibleCount}/${total} · ${remaining === 0 ? "已全部展开" : `放大/拖动看其余 ${remaining}`}`
           : `当前视野 ${visibleCount} / 本景 ${total} 个词 · ${action}`;
       if (sceneWordProgress.textContent !== text) sceneWordProgress.textContent = text;
       setAttributeIfChanged(
@@ -1876,14 +1943,14 @@ export function SceneViewport({
       setDatasetValueIfChanged(
         sceneWordProgress,
         "cameraMode",
-        atlasOverviewMode ? "atlas-overview" : maximumZoom ? "pan" : "zoom-or-pan",
+        atlasOverviewMode ? "atlas-overview" : "zoom-or-pan",
       );
       setDatasetValueIfChanged(
         sceneWordProgress,
         "nextPlane",
         atlasOverviewMode
           ? "atlas-category"
-          : maximumZoom ? "spatial-terminal" : "spatial",
+          : "spatial",
       );
     }
 
@@ -2358,7 +2425,7 @@ export function SceneViewport({
 
   const beginPortalTransition = useCallback((
     portal: ScenePortal,
-    source: "zoom" | "pointer" | "keyboard",
+    source: "pointer" | "keyboard",
   ) => {
     const viewport = viewportRef.current;
     if (!viewport || committingRef.current || interactionLocked) return;
@@ -2410,7 +2477,6 @@ export function SceneViewport({
       viewport.clientHeight / portal.height,
     ) / start.fit;
     const targetScale = Math.max(
-      start.scale + 0.28,
       (portal.enterScale ?? 3.6) + 0.38,
       portalCoverScale * 1.025,
     );
@@ -2424,17 +2490,12 @@ export function SceneViewport({
     // The three explicit compositor yields below already preserve the exact
     // portal-cover frame. Keep the visible approach brisk; the independent
     // 180ms wheel guard still prevents the entering gesture from reversing.
-    const duration = source === "zoom" ? 90 : readiness === "warm" ? 110 : 130;
+    const duration = readiness === "warm" ? 110 : 130;
     const startedAt = performance.now();
     const animate = (now: number) => {
       const linear = cameraAnimationProgress(now, startedAt, duration);
       const eased = 1 - (1 - linear) ** 3;
-      cameraRef.current = {
-        fit: start.fit,
-        scale: start.scale + (target.scale - start.scale) * eased,
-        x: start.x + (target.x - start.x) * eased,
-        y: start.y + (target.y - start.y) * eased,
-      };
+      cameraRef.current = { ...interpolateZoomCamera(start, target, eased), fit: start.fit };
       requestCameraFrame();
       if (linear < 1) {
         cameraAnimationRef.current = requestAnimationFrame(animate);
@@ -2543,20 +2604,6 @@ export function SceneViewport({
     const now = performance.now();
     if (now - lastNavigationRef.current < 350) return;
     const camera = cameraRef.current;
-    // Only the zoom gesture can nominate a portal. A minimap focus can
-    // center the same object at entry scale while the user reads its words.
-    const candidate = portalCandidateRef.current;
-    const portal = sceneUsesWheelPortalEntry(scene.id)
-      && zoomDirectionRef.current === "in"
-      && candidate
-      && camera.scale >= (candidate.enterScale ?? 3.6)
-      ? candidate
-      : undefined;
-    if (portal) {
-      lastNavigationRef.current = now;
-      beginPortalTransition(portal, "zoom");
-      return;
-    }
     if (
       scene.parentId
       && parentExitReadyRef.current
@@ -2567,7 +2614,7 @@ export function SceneViewport({
       resetParentExitHysteresis();
       onExitScene();
     }
-  }, [beginPortalTransition, onExitScene, resetParentExitHysteresis, scene.id, scene.parentId]);
+  }, [onExitScene, resetParentExitHysteresis, scene.parentId]);
 
   const scheduleNavigationCheck = useCallback(() => {
     if (navigationFrameRef.current !== null) return;
@@ -2602,7 +2649,7 @@ export function SceneViewport({
       const camera = cameraRef.current;
       const minimum = scene.parentId ? 0.68 : 0.9;
       const nextScale = Math.min(
-        maximumSceneCameraScale(camera.fit),
+        cameraPrecisionLimit(camera.fit, scene.width, scene.height),
         Math.max(minimum, camera.scale * factor),
       );
       sampleParentExitHysteresis(factor, nextScale);
@@ -2657,7 +2704,7 @@ export function SceneViewport({
       if (input === "pinch") evaluateNavigation();
       else scheduleNavigationCheck();
     },
-    [cancelCameraAnimation, evaluateNavigation, portalForZoom, sampleParentExitHysteresis, viewerInteractive, onPrefetchScene, requestCameraFrame, requestContinuousTile, scene.parentId, scheduleNavigationCheck, showPortalPreview, stopWheelAnimation, updateZoomDirection],
+    [cancelCameraAnimation, evaluateNavigation, portalForZoom, sampleParentExitHysteresis, viewerInteractive, onPrefetchScene, requestCameraFrame, requestContinuousTile, scene.width, scene.height, scene.parentId, scheduleNavigationCheck, showPortalPreview, stopWheelAnimation, updateZoomDirection],
   );
 
   const queueWheelZoom = useCallback((point: Point, factor: number, input: "wheel" | "step") => {
@@ -2671,7 +2718,7 @@ export function SceneViewport({
     const base = wheelTargetRef.current ?? cameraRef.current;
     const minimum = scene.parentId ? 0.68 : 0.9;
     const nextScale = Math.min(
-      maximumSceneCameraScale(base.fit),
+      cameraPrecisionLimit(base.fit, scene.width, scene.height),
       Math.max(minimum, base.scale * factor),
     );
     sampleParentExitHysteresis(factor, nextScale);
@@ -2712,9 +2759,7 @@ export function SceneViewport({
       }
     }
 
-    // Coalesce threshold checks to the next paint. There is no post-input
-    // dwell: once the camera crosses a portal/exit threshold the navigation
-    // can commit on that frame.
+    // The independent outward gesture commits when the painted camera reaches the overview.
     scheduleNavigationCheck();
 
     if (wheelAnimationRef.current !== null) return;
@@ -2812,7 +2857,7 @@ export function SceneViewport({
     const defaultRevealScale = nextLod >= 2
       ? VOCABULARY_REVEAL_SCALE[nextLod as 2 | 3 | 4]
       : start.scale + 0.28;
-    const maximumScale = maximumSceneCameraScale(start.fit);
+    const maximumScale = sceneDetailScale(start.fit);
     const targetScale = element.dataset.cueSource === "authored-zone"
       ? Math.min(maximumScale, Math.max(start.scale + 0.28, authoredTarget))
       : Math.min(
@@ -2921,7 +2966,7 @@ export function SceneViewport({
     const detailScale = focusTarget.kind === "word" && usesPortraitPhotoBounds(scene, viewportSize)
       ? sceneEntryCamera(scene, viewportSize).scale * 1.2 : 1;
     let targetScale = Math.min(
-      maximumSceneCameraScale(start.fit),
+      cameraPrecisionLimit(start.fit, scene.width, scene.height),
       Math.max(start.scale, focusTarget.targetScale, detailScale),
     );
     const focusedZone = scene.detailZones?.find(({ id }) => id === focusTarget.zoneId);
@@ -3243,6 +3288,7 @@ export function SceneViewport({
       if (wheelAnimationRef.current !== null) cancelAnimationFrame(wheelAnimationRef.current);
       if (pinchFrameRef.current !== null) cancelAnimationFrame(pinchFrameRef.current);
       if (navigationFrameRef.current !== null) cancelAnimationFrame(navigationFrameRef.current);
+      if (previewDismissTimer.current !== null) clearTimeout(previewDismissTimer.current);
     },
     [],
   );
@@ -3316,6 +3362,7 @@ export function SceneViewport({
     stopWheelAnimation();
     portalCandidateRef.current = null;
     cancelCameraAnimation();
+    if (!button) showPortalPreview(null);
     // Keep the native button click target while its gestures bubble to the viewport.
     (button ? target : event.currentTarget).setPointerCapture(event.pointerId);
     const point = { x: event.clientX, y: event.clientY };
@@ -3468,7 +3515,7 @@ export function SceneViewport({
       }
       if (event.type === "pointerup") evaluateNavigation();
       portalGestureRef.current = null;
-      if (!committingRef.current) {
+      if (event.type === "pointercancel" && !committingRef.current) {
         portalCandidateRef.current = null;
         showPortalPreview(null);
       }
@@ -3506,8 +3553,7 @@ export function SceneViewport({
       : { x: 0, y: 0 };
   };
 
-  const requestSteppedZoom = (factor: number) => {
-    const point = viewportCenter();
+  const requestSteppedZoom = (factor: number, point = viewportCenter()) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       zoomAt(point, factor, "step");
     } else {
@@ -3543,6 +3589,11 @@ export function SceneViewport({
         onPointerUp={releasePointer}
         onPointerCancel={releasePointer}
         onLostPointerCapture={releasePointer}
+        onDoubleClick={(event) => {
+          if ((event.target as Element).closest("button, a, input")) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          requestSteppedZoom(2, { x: event.clientX - bounds.left, y: event.clientY - bounds.top });
+        }}
       >
         <div
           ref={surfaceRef}
@@ -3559,11 +3610,13 @@ export function SceneViewport({
           } as CSSProperties}
         >
           <img
+            ref={sceneArtRef}
             className="scene-art"
             src={activeSceneAsset.src}
             data-asset-tier={renderSceneAssetLoadState.activeTier}
             alt=""
             draggable={false}
+            onLoad={requestCameraFrame}
           />
           {continuousTile ? (
             <div
@@ -3595,6 +3648,7 @@ export function SceneViewport({
             </div>
           ) : null}
         </div>
+        <canvas ref={magnifiedPhotoRef} className="magnified-scene-art" width={0} height={0} hidden aria-hidden="true" />
         <div
           ref={interactionLayerRef}
           className="scene-interaction-layer"
@@ -3716,7 +3770,7 @@ export function SceneViewport({
               key={portal.id}
               className="scene-hotspot-region"
               data-portal-id={portal.id}
-              data-portal-entry-mode={sceneUsesWheelPortalEntry(scene.id) ? "zoom-or-click" : "click"}
+              data-portal-entry-mode="click"
               data-visual-region={portal.sourceVisualRegion}
               data-candidate="false"
             >
@@ -3742,28 +3796,18 @@ export function SceneViewport({
                   requestCameraFrame();
                   requestContinuousTile(portal);
                 }}
-                onBlur={() => {
-                  if (portalCandidateRef.current?.id !== portal.id) {
-                    showPortalPreview(null);
-                    requestCameraFrame();
-                  }
-                }}
                 onPointerEnter={() => {
                   showPortalPreview(portal);
                   requestCameraFrame();
                   requestContinuousTile(portal);
                 }}
-                onPointerLeave={() => {
-                  if (portalCandidateRef.current?.id !== portal.id) {
-                    showPortalPreview(null);
-                    requestCameraFrame();
-                  }
-                }}
+                onPointerLeave={() => leavePortalPreview(portal)}
+                onBlur={() => leavePortalPreview(portal)}
                 aria-label={`进入 ${portalTargetTitles[portal.childSceneId] ?? portal.label}${meaningVisible && portal.translation ? `，${portal.translation}` : ""}`}
               >
-                <span className="scene-hotspot-icon" aria-hidden="true">↘</span>
+                <span className="scene-hotspot-icon" aria-hidden="true">🚪</span>
                 <span className="scene-hotspot-caption" aria-hidden="true">
-                  {sceneUsesWheelPortalEntry(scene.id) ? "继续放大" : "点击进入"}
+                  点击进入
                   {" · "}{portalTargetTitles[portal.childSceneId] ?? portal.label}
                 </span>
               </button>
@@ -3816,7 +3860,7 @@ export function SceneViewport({
           <aside ref={legendRef} className="scene-cue-legend" data-testid="scene-cue-legend" aria-label="缩放提示图例">
             {scene.portals.length > 0 && (
               <span><i data-kind="portal" aria-hidden="true" />
-                {sceneUsesWheelPortalEntry(scene.id) ? "继续放大进入细节" : "点击入口进入细节"}
+                点击入口进入细节
               </span>
             )}
             <span><i data-kind="vocabulary" aria-hidden="true" />
@@ -3830,7 +3874,8 @@ export function SceneViewport({
             <button type="button" onClick={() => resetCamera()} aria-label="Fit scene">⌂</button>
           </div>
           {previewPortal ? (
-            <div
+            <button
+              type="button"
               id={`portal-preview-${scene.id}`}
               ref={previewRef}
               className="scene-portal-preview"
@@ -3840,16 +3885,17 @@ export function SceneViewport({
               data-phase={previewPhase}
               data-progress="0.000"
               aria-live="polite"
+              onPointerLeave={() => leavePortalPreview(previewPortal)}
+              onBlur={() => leavePortalPreview(previewPortal)}
+              onClick={(event) => beginPortalTransition(previewPortal, event.detail === 0 ? "keyboard" : "pointer")}
             >
-              <span className="portal-progress-ring" aria-hidden="true"><span>＋</span></span>
+              <span className="portal-progress-ring" aria-hidden="true"><span>🚪</span></span>
               <span className="portal-preview-copy">
-                <small>{sceneUsesWheelPortalEntry(scene.id)
-                  ? previewPhase === "armed" ? "正在展开细节" : "继续放大"
-                  : "点击进入细节"}</small>
+                <small>点击进入</small>
                 <strong>{portalTargetTitles[previewPortal.childSceneId] ?? previewPortal.label}</strong>
                 {meaningVisible && previewPortal.translation ? <em>{previewPortal.translation}</em> : null}
               </span>
-            </div>
+            </button>
           ) : (
             <p
               ref={sceneWordProgressRef}

@@ -228,7 +228,7 @@ scenes.push(
           ["belt guide rail", "输送带导轨", 767, 390, 1], ["guide-rail top lip", "导轨上唇", 785, 411, 2],
           ["drive belt retaining flange", "驱动输送带限位翻边", 682, 420, 3], ["belt skirt strip", "输送带裙边", 389, 399, 2],
           ["stainless side plate", "不锈钢侧板", 632, 438, 1], ["side-plate seam", "侧板接缝", 616, 449, 3],
-          ["belt splice line", "输送带接合线", 294, 271, 3], ["belt backing edge", "输送带背衬边", 335, 390, 2],
+          ["belt splice line", "输送带接合线", 294, 271, 1], ["belt backing edge", "输送带背衬边", 335, 390, 2],
           ["transfer nose plate", "转接鼻端板", 835, 407, 1], ["transfer lip", "转接唇边", 870, 419, 2],
           ["discharge end", "输送带出料端", 916, 385, 1], ["roller entry", "滚筒床入口", 984, 370, 0],
           ["infeed frame corner", "进料机架角", 60, 328, 2], ["belt-side trim strip", "带侧包边条", 478, 414, 3],
