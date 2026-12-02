@@ -1,9 +1,9 @@
-name: Compare park and workbench photo readings on the frozen product
+name: Verify the reviewed garden route on the frozen product
 on:
   workflow_dispatch:
     inputs:
       candidate:
-        description: Full product commit containing both scene corrections and their photo journeys
+        description: Full product commit containing the three garden scenes and their photo journeys
         required: true
         type: string
 permissions:
@@ -11,7 +11,8 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: d4eaaf52182e620454c91142ef3dbb748a3547c5
+  FROZEN: d4eaaf52182e620454c91142ef3dbb748a3547c5
+  BASELINE: 6c6fb3175c1ca98ad0d3dce088427605381ef9a8
   PRODUCT: ${{ inputs.candidate }}
   INVENTORY: fb482fe438426a8f75b422a568cf1f9006f99efe57252ae0402030df35739a90
 jobs:
@@ -28,12 +29,15 @@ jobs:
         run: '[[ "$PRODUCT" =~ ^[0-9a-f]{40}$ ]]'
       - uses: actions/checkout@v6
         with:
+          ref: ${{ env.FROZEN }}
+          path: frozen-source
+          sparse-checkout: public/data/scenes
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
           ref: ${{ env.BASELINE }}
           path: reference
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /public/data/scenes/city-park.json
-            /public/data/scenes/potting-workbench.json
+          sparse-checkout: public/data/scenes
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
@@ -57,8 +61,8 @@ jobs:
         working-directory: product
         run: |
           mkdir -p "$RUNNER_TEMP/photo-proof"
-          python ../.github/check-product-inventory.py "$BASELINE" "$INVENTORY" > "$RUNNER_TEMP/photo-proof/inventory.log" 2>&1
-          python ../.github/park-workbench-proof.py sources > "$RUNNER_TEMP/photo-proof/sources.log" 2>&1
+          python ../.github/check-product-inventory.py "$FROZEN" "$INVENTORY" > "$RUNNER_TEMP/photo-proof/inventory.log" 2>&1
+          python ../.github/garden-route-proof.py sources > "$RUNNER_TEMP/photo-proof/sources.log" 2>&1
           npm ci > "$RUNNER_TEMP/photo-proof/npm.log" 2>&1
           ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/photo-proof/browser.log" 2>&1
           {
@@ -68,25 +72,31 @@ jobs:
             jq '.browsers[] | select(.name == "chromium" or .name == "chromium-headless-shell")' node_modules/playwright-core/browsers.json
           } > "$RUNNER_TEMP/photo-proof/tool-versions.log"
           cp ../.github/park-workbench.config.ts ./park-workbench.config.ts
-      - name: Require both original photo readings to fail on each device
+      - name: Record both original readings and require a real regression for each scene and device
         working-directory: product
         env:
           PHASE: before
-        run: bash ../.github/park-workbench-stage.sh
+        run: bash ../.github/garden-route-stage.sh
       - name: Check the candidate world content and strict scene registry
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
         working-directory: product
         run: |
           status=0
           ./node_modules/.bin/tsx --test tests/domain/worldContent.test.ts > "$RUNNER_TEMP/photo-proof/world-content.log" 2>&1 || status=1
-          ./node_modules/.bin/tsx scripts/validate-scenes.ts > "$RUNNER_TEMP/photo-proof/strict-scenes.log" 2>&1 || status=1
+          npm run validate:data > "$RUNNER_TEMP/photo-proof/validate-data.log" 2>&1 || status=1
           exit "$status"
-      - name: Require both candidate photo readings and index entries on each device
+      - name: Require candidate physical readings and unmarked index cards on both devices
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
         working-directory: product
         env:
           PHASE: after
-        run: bash ../.github/park-workbench-stage.sh
+        run: bash ../.github/garden-route-stage.sh
+      - name: Verify the desktop garden zoom return on the candidate
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        working-directory: product
+        env:
+          PHASE: return
+        run: bash ../.github/garden-route-stage.sh
       - name: Encrypt raw reports, screenshots and process logs
         if: ${{ !cancelled() }}
         shell: bash
@@ -99,7 +109,7 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: park-workbench-photo-proof-${{ github.run_id }}
+          name: reviewed-garden-photo-proof-${{ github.run_id }}
           path: ${{ runner.temp }}/photo-sealed/evidence.cms
           if-no-files-found: error
           retention-days: 7

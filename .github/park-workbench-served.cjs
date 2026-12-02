@@ -10,7 +10,7 @@ module.exports = async function verifyServedFiles(config) {
   const revision = PHASE === "before" ? BASELINE : PRODUCT;
   const baseURL = config.projects[0].use.baseURL;
   const served = {};
-  for (const scene of ["city-park", "potting-workbench"]) {
+  for (const scene of ["city-park", "potting-workbench", "community-garden", "greenhouse-interior", "tomato-plant"]) {
     const route = `/data/scenes/${scene}.json`;
     const root = PHASE === "before" ? "../reference" : ".";
     const expected = execFileSync("git", ["-C", root, "show", `${revision}:public${route}`]);

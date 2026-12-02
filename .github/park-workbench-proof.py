@@ -194,11 +194,12 @@ def check_results(phase, code, stdout=False):
         (folder / "verdict.json").write_text(verdict + "\n")
 
 
-if sys.argv[1] == "sources":
-    check_sources()
-elif sys.argv[1] == "results":
-    if sys.argv[4:] not in ([], ["--stdout"]):
-        raise SystemExit("Expected results PHASE EXIT_CODE [--stdout]")
-    check_results(sys.argv[2], int(sys.argv[3]), stdout=sys.argv[4:] == ["--stdout"])
-else:
-    raise SystemExit("Expected sources or results")
+if __name__ == "__main__":
+    if sys.argv[1] == "sources":
+        check_sources()
+    elif sys.argv[1] == "results":
+        if sys.argv[4:] not in ([], ["--stdout"]):
+            raise SystemExit("Expected results PHASE EXIT_CODE [--stdout]")
+        check_results(sys.argv[2], int(sys.argv[3]), stdout=sys.argv[4:] == ["--stdout"])
+    else:
+        raise SystemExit("Expected sources or results")
