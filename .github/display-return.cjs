@@ -155,7 +155,9 @@ module.exports = class DisplayReturnReporter {
     const contract = object ?? painted ?? returning ?? (baggage ? baggageCase : undefined) ?? (foldedMap ? foldedMapCase : undefined);
     const officeReturn = file === "office-conference.spec.ts" &&
       test.title === "returning to the office restores the atrium photograph and its own object labels";
-    const target = Boolean(contract || indexPagination || officeReturn || file === "hosted-transit-reading.spec.ts"
+    const infusionPump = file === "hospital-bedspace.spec.ts"
+      && test.title === "the infusion pump rack opens the photographed suction canister and keeps the oxygen outlet in the index";
+    const target = Boolean(contract || indexPagination || officeReturn || infusionPump || file === "hosted-transit-reading.spec.ts"
       || ["atlas-overview.spec.ts", "bedroom-photo-reading.spec.ts"].includes(file) || manualWorld.target(file, test.title));
     const failures = returning ? result.errors.map(error => classifyReturnError(error, returning.wordId)).filter(Boolean) : [];
     const errors = result.errors.map(e => stripVTControlCharacters(e.message ?? "").split(/\r?\n/, 1)[0].replace(/^Error: /, ""));
