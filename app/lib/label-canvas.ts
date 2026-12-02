@@ -1,6 +1,6 @@
 import type { Label, Scene, SceneLabelCamera } from "../domain";
 import type { LabelSemanticStyle } from "../domain/labelSemanticStyle";
-import { scenePlacementSize } from "../domain/labelPlacement";
+import { LABEL_BODY_HEIGHT, LABEL_FONT_SIZE, LABEL_LINE_WIDTH, LABEL_ROW_HEIGHT } from "../domain/labelPlacement";
 
 /**
  * Canvas painter for scene word callouts.
@@ -33,36 +33,34 @@ export interface LabelPaintState {
   readonly meaningVisible: boolean;
   readonly focusedId: string | null;
   readonly hoveredId: string | null;
+  readonly selectedId?: string | null;
 }
 
 interface Palette {
   readonly surface: string;
   readonly border: string;
-  readonly ink: string;
-  readonly muted: string;
   readonly dot: string;
 }
 
 const DEFAULT_PALETTE: Palette = {
   surface: "#f6f3ed",
   border: "#d2c9ba",
-  ink: "#34312a",
-  muted: "#605a4f",
   dot: "#7d7567",
 };
 
-const PILL_SURFACE_ALPHA = 0.34;
-const PILL_SURFACE_ALPHA_ACTIVE = 0.9;
+// The lightest point on a photo needs no extra treatment; over black, even
+// the darkest surface still gives both text colors more than 4.5:1 contrast.
+const PILL_SURFACE_ALPHA = 0.63;
+const PILL_SURFACE_ALPHA_ACTIVE = 0.94;
+const WORD_INK = "#17251f";
+const MEANING_INK = "#202d29";
+const ACTIVE_ACCENT = "#994419";
 const HIT_PADDING = 2;
 const MIN_TOUCH_TARGET = 28;
 const ANCHOR_RADIUS = 4;
 const ANCHOR_OUTER_RADIUS = ANCHOR_RADIUS + 1;
-const SINGLE_LINE_DESKTOP_HEIGHT = 12;
-const SINGLE_LINE_COMPACT_HEIGHT = 18;
 const TEXT_INSET = 5;
 const TEXT_GAP = 5;
-const LINE_HEIGHT = 13;
-const MAX_LINE_WIDTH = 246;
 /** Room around a pill for the focus ring; sprites are sized to it once. */
 const SPRITE_PAD = 4;
 const SPRITE_CACHE_LIMIT = 500;
@@ -82,7 +80,7 @@ export function releaseLabelCanvas(canvas: HTMLCanvasElement): void {
 
 function labelCornerRadius(height: number): number {
   // Keep the first and last lines on the tinted surface of a multiline label.
-  return height > SINGLE_LINE_COMPACT_HEIGHT ? TEXT_INSET : height / 2;
+  return height > LABEL_BODY_HEIGHT ? TEXT_INSET : height / 2;
 }
 
 function pillSpriteOrigin(center: number, size: number, dpr: number): number {
@@ -200,8 +198,6 @@ function paletteFor(style: LabelSemanticStyle | undefined): Palette {
   const palette: Palette = {
     surface: variables["--label-semantic-surface"],
     border: variables["--label-semantic-border"],
-    ink: variables["--label-semantic-ink"],
-    muted: variables["--label-semantic-muted"],
     dot: variables["--label-semantic-dot"],
   };
   paletteCache.set(variables, palette);
@@ -212,7 +208,7 @@ function fontFor(canvas: HTMLCanvasElement): string {
   const cached = fontCache.get(canvas);
   if (cached) return cached;
   const family = getComputedStyle(canvas).fontFamily || "system-ui, sans-serif";
-  const font = `750 10.5px ${family}`;
+  const font = `600 ${LABEL_FONT_SIZE}px ${family}`;
   fontCache.set(canvas, font);
   return font;
 }
@@ -225,20 +221,20 @@ interface LabelTextRun {
 }
 
 function wrapLabelText(text: string, widthOf: (text: string) => number): string[] {
-  if (widthOf(text) <= MAX_LINE_WIDTH) return [text];
+  if (widthOf(text) <= LABEL_LINE_WIDTH) return [text];
   const lines: string[] = [];
   let line = "";
   for (const token of text.match(/\s*\p{Script=Han}|\s*[^\s\p{Script=Han}]+/gu) ?? []) {
-    if (line && widthOf(line + token) > MAX_LINE_WIDTH) {
+    if (line && widthOf(line + token) > LABEL_LINE_WIDTH) {
       lines.push(line);
       line = "";
     }
     const next = line ? token : token.trimStart();
-    if (widthOf(next) <= MAX_LINE_WIDTH) {
+    if (widthOf(next) <= LABEL_LINE_WIDTH) {
       line += next;
     } else {
       for (const char of next) {
-        if (line && widthOf(line + char) > MAX_LINE_WIDTH) {
+        if (line && widthOf(line + char) > LABEL_LINE_WIDTH) {
           lines.push(line);
           line = "";
         }
@@ -264,9 +260,8 @@ function createLabelTypography(font: string) {
     const inlineWidth = englishWidth + (translation ? TEXT_GAP + widthOf(translation) : 0);
     let width: number;
     let rows = 1;
-    if (!stacked && inlineWidth <= MAX_LINE_WIDTH) {
-      const original = scenePlacementSize(label, bilingual, false);
-      width = Math.max(original.width, Math.ceil(inlineWidth) + 12);
+    if (!stacked && inlineWidth <= LABEL_LINE_WIDTH) {
+      width = Math.max(24, Math.ceil(inlineWidth) + 2 * (TEXT_INSET + 1));
       runs.push({ text: label.word, x: TEXT_INSET, row: 0, translation: false });
       if (translation) runs.push({ text: translation, x: TEXT_INSET + englishWidth + TEXT_GAP, row: 0, translation: true });
     } else {
@@ -276,15 +271,13 @@ function createLabelTypography(font: string) {
         runs.push({ text, x: TEXT_INSET, row, translation: row >= english.length });
       }
       rows = runs.length;
-      width = Math.ceil(Math.max(...runs.map(run => widthOf(run.text)))) + (stacked ? 2 * (TEXT_INSET + 1) : 14);
+      width = Math.ceil(Math.max(...runs.map(run => widthOf(run.text)))) + 2 * (TEXT_INSET + 1);
     }
-    const extraHeight = (rows - 1) * LINE_HEIGHT;
+    const extraHeight = (rows - 1) * LABEL_ROW_HEIGHT;
     return {
       rows,
       runs,
-      desktop: { width, height: SINGLE_LINE_DESKTOP_HEIGHT + extraHeight },
-      // Two lines already give the compact pill room to tap with its normal hit padding.
-      compact: { width, height: (stacked ? SINGLE_LINE_DESKTOP_HEIGHT : SINGLE_LINE_COMPACT_HEIGHT) + extraHeight },
+      size: { width, height: LABEL_BODY_HEIGHT + extraHeight },
     };
   }
   const englishPlans = new WeakMap<Label, ReturnType<typeof plan>>();
@@ -304,7 +297,7 @@ function createLabelTypography(font: string) {
     textLayout,
     size(label: Label, bilingual: boolean, compact: boolean) {
       const layout = textLayout(label, bilingual, compact);
-      return compact ? layout.compact : layout.desktop;
+      return layout.size;
     },
   };
 }
@@ -364,8 +357,7 @@ function pillSprite(
     active ? 1 : 0,
     palette.surface,
     palette.border,
-    palette.ink,
-    palette.muted,
+    compact && item.label.stackCompactTranslation ? 1 : 0,
     item.width,
     item.height,
     item.word,
@@ -433,35 +425,37 @@ function drawPill(
     traceRoundRect(context, -2, -2, item.width + 4, item.height + 4, radius + 2);
     context.globalAlpha = 0.95;
     context.lineWidth = 1.5;
-    context.strokeStyle = "rgba(222, 158, 66, 0.95)";
+    context.strokeStyle = ACTIVE_ACCENT;
     context.stroke();
   }
   context.globalAlpha = 1;
   const layout = typographyFor(font)?.textLayout(item.label, meaningVisible, compact);
   if (!layout) return;
-  const firstY = (item.height - (layout.rows - 1) * LINE_HEIGHT) / 2 + 0.5;
+  const firstY = (item.height - (layout.rows - 1) * LABEL_ROW_HEIGHT) / 2 + 0.5;
   context.lineWidth = 2;
   context.strokeStyle = "#ffffff";
   for (const run of layout.runs) {
-    const y = firstY + run.row * LINE_HEIGHT;
+    const y = firstY + run.row * LABEL_ROW_HEIGHT;
     context.strokeText(run.text, run.x, y);
-    context.fillStyle = run.translation ? palette.muted : palette.ink;
+    context.fillStyle = run.translation ? MEANING_INK : WORD_INK;
     context.fillText(run.text, run.x, y);
   }
 }
 
+function addLeader(context: CanvasRenderingContext2D, item: PaintedLabel): void {
+  const dx = item.anchorX - item.centerX, dy = item.anchorY - item.centerY;
+  const extent = Math.max(Math.abs(dx) / (item.width / 2), Math.abs(dy) / (item.height / 2));
+  if (extent <= 1) return;
+  // Stop at the label's edge. A line drawn all the way to the center shows
+  // through the translucent backing and cuts across the word.
+  context.moveTo(item.anchorX, item.anchorY);
+  context.lineTo(item.centerX + dx / extent, item.centerY + dy / extent);
+}
+
 function paintLeaders(context: CanvasRenderingContext2D, items: readonly PaintedLabel[]): void {
-  let started = false;
-  for (const item of items) {
-    if (Math.hypot(item.centerX - item.anchorX, item.centerY - item.anchorY) <= 5) continue;
-    if (!started) {
-      context.beginPath();
-      started = true;
-    }
-    context.moveTo(item.anchorX, item.anchorY);
-    context.lineTo(item.centerX, item.centerY);
-  }
-  if (!started) return;
+  if (!items.length) return;
+  context.beginPath();
+  for (const item of items) addLeader(context, item);
   context.strokeStyle = "rgba(70, 48, 18, 0.34)";
   context.lineWidth = 3;
   context.stroke();
@@ -545,11 +539,32 @@ export function paintLabelCanvas(
   paintLeaders(context, solid);
   paintAnchors(context, solid, styles);
 
+  const activeId = state.hoveredId ?? state.focusedId ?? state.selectedId;
+  if (activeId) {
+    const active = state.labels.find(item => item.id === activeId && item.interactive);
+    if (active) {
+      context.beginPath();
+      addLeader(context, active);
+      context.strokeStyle = ACTIVE_ACCENT;
+      context.lineWidth = 2;
+      context.stroke();
+      // A hollow ring marks the photographed part without covering more of it.
+      context.beginPath();
+      context.arc(active.anchorX, active.anchorY, ANCHOR_RADIUS + 2, 0, 2 * Math.PI);
+      context.strokeStyle = "#fff";
+      context.lineWidth = 3;
+      context.stroke();
+      context.strokeStyle = ACTIVE_ACCENT;
+      context.lineWidth = 1.5;
+      context.stroke();
+    }
+  }
+
   let spriteOpacity = 1;
   for (const item of state.labels) {
     if (item.opacity <= 0.025) continue;
     const palette = paletteFor(styles.get(item.id));
-    const active = item.id === state.focusedId || item.id === state.hoveredId;
+    const active = item.id === activeId || item.id === state.focusedId;
     const sprite = pillSprite(item, state.meaningVisible, state.compact, active, palette, font, dpr);
     // Snap to device pixels so the pre-rasterized text stays crisp.
     const drawX = pillSpriteOrigin(item.centerX, item.width, dpr);

@@ -230,8 +230,8 @@ test("airport branch exposes a truthful security-to-boarding path", async () => 
 
   const manifest = await readJson<{ readonly scenes: readonly { readonly id: string; readonly title: string; readonly parentId: string | null }[] }>("manifest.json");
   assert.deepEqual(manifest.scenes.filter(({ id }) => ["security-checkpoint", "boarding-gate", "passenger-boarding-bridge"].includes(id)), [
-    { id: "security-checkpoint", title: "Security checkpoint", parentId: "airport" },
-    { id: "boarding-gate", title: "Boarding gate", parentId: "security-checkpoint" },
-    { id: "passenger-boarding-bridge", title: "Passenger boarding bridge", parentId: "boarding-gate" },
+    { id: "security-checkpoint", title: "Security checkpoint", translation: "机场安检区", parentId: "airport" },
+    { id: "boarding-gate", title: "Boarding gate", translation: "登机口", parentId: "security-checkpoint" },
+    { id: "passenger-boarding-bridge", title: "Passenger boarding bridge", translation: "旅客登机廊桥", parentId: "boarding-gate" },
   ]);
 });

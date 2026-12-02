@@ -89,29 +89,30 @@ test("the hospital reception desk leads through its dialysis doorway and both ph
 
   await expect(page.getByTestId("scene-minimap")).toHaveAttribute("data-terminal", "true");
   const progress = viewer.getByTestId("scene-word-progress");
-  await expect(surface).toHaveAttribute("data-maximum-scale", /\d/);
-  const maximumScale = Number(await surface.getAttribute("data-maximum-scale"));
+  await expect(surface).toHaveAttribute("data-detail-scale", /\d/);
+  const detailScale = Number(await surface.getAttribute("data-detail-scale"));
   const scale = async () => Number(await surface.getAttribute("data-scene-scale"));
   const center = await viewer.getByTestId("world-viewport").evaluate(el => {
     const r = el.getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2, visible: true };
   });
-  for (let gesture = 0; gesture < 4 && await scale() < maximumScale - 0.021; gesture++) {
+  for (let gesture = 0; gesture < 4 && await scale() < detailScale - 0.021; gesture++) {
     const before = await scale();
     await magnify(page, isMobile, center, 4);
     await expect.poll(scale).toBeGreaterThan(before);
     await stable();
   }
-  expect(await scale(), "inward gestures reach the treatment room's responsive zoom limit").toBeGreaterThanOrEqual(maximumScale - 0.021);
+  const beforeExtraZoom = await scale();
+  expect(beforeExtraZoom).toBeGreaterThanOrEqual(detailScale - 0.021);
   await magnify(page, isMobile, center, 2);
+  await expect.poll(scale).toBeGreaterThan(beforeExtraZoom);
   await stable();
   await expect(app).toHaveAttribute("data-scene-id", dialysis.id);
-  await expect(progress).toHaveAttribute("data-next-plane", "spatial-terminal");
+  await expect(progress).toHaveAttribute("data-next-plane", "spatial");
   await expect(app).toHaveAttribute("data-semantic-transition-state", "idle");
   await expect(page.getByRole("dialog", { name: "一万个词的分层探索世界" })).toHaveCount(0);
   const finalScale = await scale();
-  expect(finalScale, "another inward gesture keeps the camera at its zoom limit").toBeCloseTo(maximumScale, 1);
-  await save("dialysis-maximum-zoom", { maximumScale, scale: finalScale, nextPlane: await progress.getAttribute("data-next-plane") });
+  await save("dialysis-maximum-zoom", { detailScale, scale: finalScale, nextPlane: await progress.getAttribute("data-next-plane") });
 
   const camera = () => surface.evaluate(element => getComputedStyle(element).transform);
   const cameraBefore = await camera();
