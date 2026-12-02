@@ -65,6 +65,15 @@
       "evidenceSha256": "0fbe846dbce2b92381d7ab588f53144fc45c277ade4037c35d2b3944f04a2eee"
     },
     {
+      "sceneId": "automated-dispensing-cabinet",
+      "model": "Codex visual review",
+      "sceneSha256": "d7dc39b4a75fabe4c3025fd063637e527807a606c864bc6449e4f7500d7bb1ad",
+      "assetSha256": "ffad54c64be1bcb601c5ea1483a93786adf1bfb18e351a4260dcfaedaa47fdad",
+      "labelCount": 97,
+      "portalCount": 0,
+      "evidenceSha256": "99c92a08975b70fb854fb2ea14f6a04a5819e7ecd86e77b13fe0e36771b89817"
+    },
+    {
       "sceneId": "baggage-claim",
       "model": "OpenAI Codex visual model",
       "sceneSha256": "e742c1341e4fb2918a7e9aa1f1eb3a231bc77a93db94c85772433438e6e5eb9e",
@@ -479,6 +488,15 @@
       "evidenceSha256": "ec9c428c271a104728e22bd40acc56305b7a89afdef3d5dc1a5b0a9a0a035c49"
     },
     {
+      "sceneId": "school-gymnasium-equipment",
+      "model": "Codex visual review",
+      "sceneSha256": "100f0c93758610a083f5adb15df869750ada10868c966be1bf49e69b0d5c4518",
+      "assetSha256": "406402409959fbbdd3b1b5cb2283d3b43506802de99cf7a6f307ecdbfd31a053",
+      "labelCount": 121,
+      "portalCount": 0,
+      "evidenceSha256": "08ce4a3e5abb9f20426cd68b1c5a94869262fdba84549083ff6faefde6f820b1"
+    },
+    {
       "sceneId": "school-music-room",
       "model": "OpenAI Codex visual model",
       "sceneSha256": "b0b7bdd849463c76b1654c831e00b3d438d8555879943dca77fc381a7bcefff9",
@@ -522,6 +540,15 @@
       "labelCount": 90,
       "portalCount": 0,
       "evidenceSha256": "2668c8b7ffd467ae82334faed1856e9a9d8cb25c97b2bc00104bad99a77fa391"
+    },
+    {
+      "sceneId": "supermarket-walk-in-cooler",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "555662e7f4facff188aa93885aa08ebb7cb949dd86ace9b907ab4a898118c9c1",
+      "assetSha256": "efa6b81519ae88ad40713303792d610212c6b3faa5b4bc61fa7bea3fe9b2d34a",
+      "labelCount": 113,
+      "portalCount": 0,
+      "evidenceSha256": "314ca814ff49e53708fb8f86d3338324b1e694bee53024f6cb686267d44be4cd"
     },
     {
       "sceneId": "tablet-counting-bench",

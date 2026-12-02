@@ -23,6 +23,9 @@ off by default, and the experience intentionally avoids quiz and streak pressure
 - English labels with optional Chinese meanings. The scene word index also
   includes related terms marked “图中未标注”. Opening one of those terms keeps
   the photograph in place;
+- when several words share one spot in a photograph, tap its dot to see the
+  English names and Chinese meanings, then choose a word to open its card.
+  Tapping a named label opens that word directly;
 - a single semantic zoom plane where all 10,000 ranked English words remain
   reachable through four scale-dependent levels: 10 realms, 44 topics, 704
   subclusters and individual words, with collision-free screen-space bubbles;

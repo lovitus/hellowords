@@ -844,16 +844,30 @@ export function computeScenePlacements(
         // original dot uncovered. Keep this pair's actual painted offsets
         // for the next frame so the neighbour doesn't immediately move back.
         const old = preferredOffsets.get(label.id);
+        const tryOffset = (dx: number, dy: number): Slot | null => {
+          if (old && Math.hypot(dx - old.offsetX, dy - old.offsetY) > MAX_SLOT_SHIFT) return null;
+          return clearNeighbor(covering, candidate, anchorX + dx, anchorY + dy, false);
+        };
         let recovered: Slot | null = null;
         for (const sideX of [-1, 1]) {
           for (const sideY of [1, -1]) {
             const dx = sideX * (candidate.width / 2 + ANCHOR_CLEARANCE + 1);
             const dy = sideY * (candidate.height / 2 + ANCHOR_CLEARANCE + 1);
-            if (old && Math.hypot(dx - old.offsetX, dy - old.offsetY) > MAX_SLOT_SHIFT) continue;
-            recovered = clearNeighbor(covering, candidate, anchorX + dx, anchorY + dy, false);
+            recovered = tryOffset(dx, dy);
             if (recovered) break;
           }
           if (recovered) break;
+        }
+        // At the viewport edge, a longer leader can leave room for both captions.
+        if (!recovered) {
+          for (const distance of LEADER_DISTANCES) {
+            for (const { x, y } of DIRECTIONS) {
+              const reach = distance + (candidate.width * Math.abs(x) + candidate.height * Math.abs(y)) / 2;
+              recovered = tryOffset(x * reach, y * reach);
+              if (recovered) break;
+            }
+            if (recovered) break;
+          }
         }
         if (recovered) occupy(candidate, recovered);
       }

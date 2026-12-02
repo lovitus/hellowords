@@ -63,6 +63,7 @@ import {
   paintLabelCanvas,
   releaseLabelCanvas,
   sceneWordAtPoint,
+  sharedPhotoPoints,
   type LabelPaintState,
   type PaintedLabel,
 } from "../lib/label-canvas";
@@ -87,6 +88,7 @@ interface SceneViewportProps {
   onLabelsEncountered: (labels: readonly Label[]) => void;
   onLabelEncountered: (label: Label) => void;
   onSelectWord: (label: Label) => void;
+  onSelectSharedPoint?: (labels: readonly Label[], select: (label: Label) => void) => void;
   onPrefetchScene: (
     sceneId: string,
   ) => void | Scene | null | Promise<Scene | null>;
@@ -206,10 +208,10 @@ const fittedWordLayouts = new WeakMap<Scene, {
   layout: SceneLabelLayoutItem[];
 }>();
 
-function stationaryLabelView(state: PaintedSceneView, pointerLabelId?: string): LabelView {
+function stationaryLabelView(state: PaintedSceneView): LabelView {
   return {
     camera: state.camera, viewportWidth: state.width, viewportHeight: state.height,
-    meaningVisible: state.meaningVisible, placementLabelId: state.placementLabelId, pointerLabelId,
+    meaningVisible: state.meaningVisible, placementLabelId: state.placementLabelId,
   };
 }
 
@@ -840,6 +842,7 @@ export function SceneViewport({
   onLabelsEncountered,
   onLabelEncountered,
   onSelectWord,
+  onSelectSharedPoint,
   onPrefetchScene,
   initialView,
   onCameraFrame,
@@ -1018,6 +1021,7 @@ export function SceneViewport({
   const [interactionPositioned, setInteractionPositioned] = useState(false);
   const interactionPositionedRef = useRef(false);
   const { labelsById, labelSemanticStyles, vocabularyZoomCues } = getScenePresentation(scene);
+  const sharedById = sharedPhotoPoints(scene)?.byId;
   const focusedDetailZone = useMemo(
     () => focusedDetailZoneId
       ? scene.detailZones?.find((zone) => zone.id === focusedDetailZoneId) ?? null
@@ -1184,6 +1188,15 @@ export function SceneViewport({
   const viewerInteractiveRef = useRef(false);
   const meaningVisibleRef = useRef(meaningVisible);
   const canEncounterWords = viewerInteractive && !wordIndexOpen;
+  const reportClickedLabel = useCallback((label: Label) => {
+    visibleSinceRef.current = new Map(
+      [...visibleSinceRef.current].filter(([id]) => id !== label.id),
+    );
+    if (encounteredLabelIdsRef.current.has(label.id)) return;
+    encounteredLabelIdsRef.current.add(label.id);
+    onLabelEncountered(label);
+  }, [onLabelEncountered]);
+
   const updateLabelDwell = useCallback(function advance(visibleIds: Iterable<string>) {
     if (encounterDwellRef.current !== null) {
       clearTimeout(encounterDwellRef.current);
@@ -1764,14 +1777,6 @@ export function SceneViewport({
         queuedKeyboardFocusLabelIdRef.current = null;
       }
     }
-    // Only visible desktop words need a claim on the next zoom frame.
-    const previousSlots = labelPlacementOffsetsRef.current;
-    previousSlots.clear();
-    if (!labelViewport.compact && !atlasOverviewMode) {
-      for (const item of layout) {
-        if (item.interactive) previousSlots.set(item.id, item);
-      }
-    }
     // Words are painted by the canvas, so every word of an ordinary scene keeps
     // its keyboard mirror mounted. A camera-driven window would commit a React
     // update (re-rendering every mirror) each time a word crossed the edge.
@@ -1797,30 +1802,33 @@ export function SceneViewport({
       pendingLabelWindowPaintRef.current = true;
       setMountedLabelIds(nextMountedLabelIds);
     }
+    const previousSlots = labelPlacementOffsetsRef.current;
+    previousSlots.clear();
     const byId = new Map<string, SceneLabelLayoutItem>();
-    for (const item of layout) byId.set(item.id, item);
     let visibleCount = 0;
     let emergingCount = 0;
+    let readableCount = 0;
     const dwellEligibleLabelIds: string[] = [];
-    for (const item of layout) {
-      const ownsFocus = item.id === retainedFocusLabelId;
-      const opacity = ownsFocus ? Math.max(1, item.opacity) : item.opacity;
-      if (opacity >= LABEL_ENCOUNTER_OPACITY) visibleCount += 1;
-      else if (opacity > 0.025) emergingCount += 1;
-    }
     // Every placed word is painted from the layout result, including words
     // whose DOM mirror is not mounted. The DOM buttons only carry state for
     // keyboard and assistive technology; they no longer move per frame.
     const cameraScale = camera.fit * camera.scale;
     const paintedLabels: PaintedLabel[] = [];
     for (const item of layout) {
-      const label = labelsById.get(item.id);
-      if (!label || !Number.isFinite(item.screenX) || !Number.isFinite(item.screenY)) continue;
+      byId.set(item.id, item);
+      if (tracksSlots && item.interactive) previousSlots.set(item.id, item);
       const ownsFocus = item.id === retainedFocusLabelId;
       const opacity = ownsFocus ? Math.max(1, item.opacity) : item.opacity;
+      if (opacity >= LABEL_ENCOUNTER_OPACITY) visibleCount += 1;
+      else if (opacity > 0.025) emergingCount += 1;
       if (opacity <= 0.025) continue;
+      const label = labelsById.get(item.id);
+      if (!label || !Number.isFinite(item.screenX) || !Number.isFinite(item.screenY)) continue;
       const interactive = !wordIndexOpen && viewerInteractiveRef.current && (ownsFocus || item.interactive);
-      if (interactive && opacity >= LABEL_ENCOUNTER_OPACITY) dwellEligibleLabelIds.push(item.id);
+      if (interactive && opacity >= LABEL_ENCOUNTER_OPACITY) {
+        readableCount++;
+        if (!sharedById?.has(item.id)) dwellEligibleLabelIds.push(item.id);
+      }
       paintedLabels.push({
         id: item.id,
         label,
@@ -1860,7 +1868,7 @@ export function SceneViewport({
       setDatasetValueIfChanged(
         labelCanvasRef.current,
         "readableCount",
-        String(paintedLabels.filter((label) => label.interactive && label.opacity >= 0.52).length),
+        String(readableCount),
       );
       // The painted geometry stays on the element object (not in the DOM) so
       // browser tests can aim real pointer clicks at a word's drawn position.
@@ -2232,7 +2240,7 @@ export function SceneViewport({
       }
       setAttributeIfChanged(summaryElement, "aria-label", "继续放大，显示下一批词");
     }
-  }, [atlasOverviewMode, canEncounterWords, clampCamera, continuousTileDirection, continuousTileState, initialView, labelSemanticStyles, labelsById, motionFrozen, onCameraFrame, positionAtlasCategories, reconcileSceneAssetForCamera, scene, sceneLabelIds, sceneWordCandidates, showPortalPreview, updateLabelDwell, vocabularyZoomCues, wordIndexOpen]);
+  }, [atlasOverviewMode, canEncounterWords, clampCamera, continuousTileDirection, continuousTileState, initialView, labelSemanticStyles, labelsById, motionFrozen, onCameraFrame, positionAtlasCategories, reconcileSceneAssetForCamera, scene, sceneLabelIds, sceneWordCandidates, sharedById, showPortalPreview, updateLabelDwell, vocabularyZoomCues, wordIndexOpen]);
 
   useLayoutEffect(() => {
     if (pendingLabelWindowPaintRef.current) {
@@ -3003,6 +3011,10 @@ export function SceneViewport({
       || !Number.isFinite(focusTarget.targetScale)
     ) return false;
 
+    if (focusTarget.kind === "word" && sharedById?.has(focusTarget.labelId)) {
+      const label = labelsById.get(focusTarget.labelId);
+      if (label) reportClickedLabel(label);
+    }
     if (focusTarget.atlasDistrictId) activateAtlasCategory(focusTarget.atlasDistrictId);
     stopWheelAnimation();
     cancelCameraAnimation();
@@ -3109,7 +3121,7 @@ export function SceneViewport({
     };
     cameraAnimationRef.current = requestAnimationFrame(animate);
     return true;
-  }, [activateAtlasCategory, atlasOverviewMode, cancelCameraAnimation, clampCamera, labelsById, requestCameraFrame, resetParentExitHysteresis, scene, showPortalPreview, stopWheelAnimation, updateZoomDirection, viewerInteractive]);
+  }, [activateAtlasCategory, atlasOverviewMode, cancelCameraAnimation, clampCamera, labelsById, reportClickedLabel, requestCameraFrame, resetParentExitHysteresis, scene, sharedById, showPortalPreview, stopWheelAnimation, updateZoomDirection, viewerInteractive]);
 
   useEffect(() => {
     if (!onFocusTargetNavigatorReady) return;
@@ -3349,15 +3361,6 @@ export function SceneViewport({
     [],
   );
 
-  const reportClickedLabel = useCallback((label: Label) => {
-    visibleSinceRef.current = new Map(
-      [...visibleSinceRef.current].filter(([id]) => id !== label.id),
-    );
-    if (encounteredLabelIdsRef.current.has(label.id)) return;
-    encounteredLabelIdsRef.current.add(label.id);
-    onLabelEncountered(label);
-  }, [onLabelEncountered]);
-
   const paintWordFocus = useCallback((focusedId: string | null) => {
     const state = labelPaintStateRef.current;
     if (!state || state.focusedId === focusedId) return;
@@ -3438,7 +3441,7 @@ export function SceneViewport({
       event.clientY - bounds.top, "mouse", state.placementLabelId);
     setStylePropertyIfChanged(event.currentTarget.style, "cursor", hit ? "pointer" : "");
     // An object without a caption needs the pointer cue, but has no pill to repaint.
-    const nextId = hit && state.labels.some(item => item.id === hit.id) ? hit.id : null;
+    const nextId = hit && !hit.choices && state.labels.some(item => item.id === hit.label.id) ? hit.label.id : null;
     if (nextId === hoveredLabelIdRef.current) return;
     hoveredLabelIdRef.current = nextId;
     const next = { ...state, hoveredId: nextId };
@@ -3453,16 +3456,23 @@ export function SceneViewport({
     if (!state || state.scene !== scene || wordIndexOpen) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
-    const label = sceneWordAtPoint(scene, state.camera, state, x, y, event.pointerType, state.placementLabelId);
-    if (!label) return;
-    if (atlasOverviewMode) cancelAtlasHover();
-    else {
-      stationaryWordViewRef.current = stationaryLabelView(state, label.id);
+    const hit = sceneWordAtPoint(scene, state.camera, state, x, y, event.pointerType, state.placementLabelId);
+    if (!hit) return;
+    const view = stationaryLabelView(state);
+    const select = (label: Label) => {
+      if (atlasOverviewMode) cancelAtlasHover();
+      else stationaryWordViewRef.current = { ...view, pointerLabelId: label.id };
+      selectedLabelIdRef.current = label.id;
+      requestCameraFrame();
+      reportClickedLabel(label);
+      onSelectWord(label);
+    };
+    if (hit.choices) {
+      stationaryWordViewRef.current = view;
+      onSelectSharedPoint?.(hit.choices, select);
+    } else {
+      select(hit.label);
     }
-    selectedLabelIdRef.current = label.id;
-    requestCameraFrame();
-    reportClickedLabel(label);
-    onSelectWord(label);
   };
 
   const updateAtlasCategoryHover = (event: React.PointerEvent<HTMLDivElement>) => {
