@@ -1,23 +1,50 @@
-name: Locate memory changes around the frozen apartment zoom gesture
-on: workflow_dispatch
+name: Compare park and workbench photo readings on the frozen product
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Full product commit containing both scene corrections and their photo journeys
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
 env:
-  BASELINE: ccc78b8da122265aaabb44ef8bac43e5787c6f75
-  PRODUCT: d4eaaf52182e620454c91142ef3dbb748a3547c5
+  CI: "true"
+  BASELINE: d4eaaf52182e620454c91142ef3dbb748a3547c5
+  PRODUCT: ${{ inputs.candidate }}
+  INVENTORY: fb482fe438426a8f75b422a568cf1f9006f99efe57252ae0402030df35739a90
 jobs:
-  allocations:
+  compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v6
         with:
-          sparse-checkout: .github
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/
           persist-credentials: false
-      - uses: ./.github/actions/product
+      - name: Require an exact candidate commit
+        run: '[[ "$PRODUCT" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@v6
         with:
-          sha: ${{ env.PRODUCT }}
+          ref: ${{ env.BASELINE }}
+          path: reference
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /public/data/scenes/city-park.json
+            /public/data/scenes/potting-workbench.json
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.PRODUCT }}
+          path: product
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: product/package-lock.json
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
@@ -25,26 +52,54 @@ jobs:
           artifact-ids: 15599774818
           merge-multiple: true
           path: product
-      - name: Verify the original candidate artifact
+      - name: Verify the frozen build and both runtime source trees
+        id: ready
         working-directory: product
         run: |
-          mkdir -p "$RUNNER_TEMP/readings" "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$PRODUCT" fb482fe438426a8f75b422a568cf1f9006f99efe57252ae0402030df35739a90 > "$RUNNER_TEMP/candidate.log"
-          ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Compare normal and delayed wheel delivery with a separate allocation trace
+          mkdir -p "$RUNNER_TEMP/photo-proof"
+          python ../.github/check-product-inventory.py "$BASELINE" "$INVENTORY" > "$RUNNER_TEMP/photo-proof/inventory.log" 2>&1
+          python ../.github/park-workbench-proof.py sources > "$RUNNER_TEMP/photo-proof/sources.log" 2>&1
+          npm ci > "$RUNNER_TEMP/photo-proof/npm.log" 2>&1
+          ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/photo-proof/browser.log" 2>&1
+          {
+            node --version
+            npm --version
+            ./node_modules/.bin/playwright --version
+            jq '.browsers[] | select(.name == "chromium" or .name == "chromium-headless-shell")' node_modules/playwright-core/browsers.json
+          } > "$RUNNER_TEMP/photo-proof/tool-versions.log"
+          cp ../.github/park-workbench.config.ts ./park-workbench.config.ts
+      - name: Require both original photo readings to fail on each device
         working-directory: product
-        run: node ../.github/frozen-gesture.cjs > "$RUNNER_TEMP/profile.log" 2>&1
-      - name: Seal private measurements and command output
+        env:
+          PHASE: before
+        run: bash ../.github/park-workbench-stage.sh
+      - name: Check the candidate world content and strict scene registry
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        working-directory: product
+        run: |
+          status=0
+          ./node_modules/.bin/tsx --test tests/domain/worldContent.test.ts > "$RUNNER_TEMP/photo-proof/world-content.log" 2>&1 || status=1
+          ./node_modules/.bin/tsx scripts/validate-scenes.ts > "$RUNNER_TEMP/photo-proof/strict-scenes.log" 2>&1 || status=1
+          exit "$status"
+      - name: Require both candidate photo readings and index entries on each device
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        working-directory: product
+        env:
+          PHASE: after
+        run: bash ../.github/park-workbench-stage.sh
+      - name: Encrypt raw reports, screenshots and process logs
         if: ${{ !cancelled() }}
+        shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/readings" "$RUNNER_TEMP/evidence"
-          cert="$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
-          cd "$RUNNER_TEMP"
-          tar czf - readings *.log | openssl cms -encrypt -binary -aes-256-cbc -outform DER -out evidence/profile.cms "$cert"
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/photo-proof" "$RUNNER_TEMP/photo-sealed"
+          tar -C "$RUNNER_TEMP" -czf - photo-proof |
+            openssl cms -encrypt -binary -aes-256-cbc -outform DER \
+              -out "$RUNNER_TEMP/photo-sealed/evidence.cms" "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: frozen-gesture-comparison
-          path: ${{ runner.temp }}/evidence
-          retention-days: 7
+          name: park-workbench-photo-proof-${{ github.run_id }}
+          path: ${{ runner.temp }}/photo-sealed/evidence.cms
           if-no-files-found: error
+          retention-days: 7
