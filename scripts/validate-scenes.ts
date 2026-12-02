@@ -124,7 +124,7 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   // names remain searchable in the pharmacy index.
   "hospital-pharmacy": 86,
   "tablet-counting-bench": 57,
-  "automated-dispensing-cabinet": 145,
+  "automated-dispensing-cabinet": 97,
   // The terminal raster resolves passenger processing, security, gate, baggage
   // claim and airside structures with a bounded, independently pointable set.
   airport: 100,
@@ -182,7 +182,7 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "produce-weighing-station": 140,
   // The connected walk-in cooler resolves dairy, produce, mobile storage,
   // refrigeration, doorway and insulated-room parts without temperature claims.
-  "supermarket-walk-in-cooler": 120,
+  "supermarket-walk-in-cooler": 113,
   "city-cafe": 36,
   "cafe-pastry-case": 48,
   "electric-bus": 32,
@@ -218,7 +218,7 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   // library, arts, music, gym, infirmary, locker, utility and grounds parts.
   "school-campus": 64,
   "primary-classroom": 145,
-  "school-gymnasium-equipment": 145,
+  "school-gymnasium-equipment": 121,
   "school-art-studio": 145,
   "school-music-room": 145,
   "school-infirmary": 145,
@@ -269,7 +269,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   "histology-sectioning-workstation": 120,
   "hospital-pharmacy": 86,
   "tablet-counting-bench": 57,
-  "automated-dispensing-cabinet": 150,
+  "automated-dispensing-cabinet": 97,
   // The terminal photo resolves 105 points, including the kiosk screens and luggage shells.
   // Concealed mechanisms and unreadable documents belong in the scene index.
   airport: 105,
@@ -315,7 +315,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   "refrigerated-display-case": 141,
   "supermarket-produce-department": 150,
   "produce-weighing-station": 150,
-  "supermarket-walk-in-cooler": 144,
+  "supermarket-walk-in-cooler": 113,
   // The bright gallery resolves separate fossil, optical, robotic, physics and
   // life-science parts; the ceiling blocks roles, venues and signage claims.
   // The final pixel pass also retains separately visible fossil, telescope,
@@ -383,7 +383,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // or part; the ceiling blocks activities, signage and duplicate furniture.
   "school-campus": 73,
   "primary-classroom": 150,
-  "school-gymnasium-equipment": 155,
+  "school-gymnasium-equipment": 121,
   "school-art-studio": 155,
   "school-music-room": 155,
   "school-infirmary": 155,

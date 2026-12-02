@@ -87,13 +87,43 @@ function pillSpriteOrigin(center: number, size: number, dpr: number): number {
   return Math.round((center - size / 2 - SPRITE_PAD) * dpr) / dpr;
 }
 
+// Look up a dot's other names without grouping the scene on pointer moves or camera frames.
+interface PhotoPoints {
+  readonly points: readonly (readonly Label[])[];
+  readonly sharedById: ReadonlyMap<string, readonly Label[]>;
+}
+
+const pointsByScene = new WeakMap<Scene, PhotoPoints>();
+
+export function photoPoints(scene: Scene): PhotoPoints {
+  const cached = pointsByScene.get(scene);
+  if (cached) return cached;
+  const sharedById = new Map<string, readonly Label[]>();
+  const byPosition = new Map<string, Label[]>();
+  if (scene.id !== "world-map") {
+    for (const label of scene.labels) {
+      const key = `${label.x},${label.y}`;
+      const group = byPosition.get(key);
+      if (group) group.push(label);
+      else byPosition.set(key, [label]);
+    }
+    for (const group of byPosition.values()) {
+      if (group.length < 2) continue;
+      for (const label of group) sharedById.set(label.id, group);
+    }
+  }
+  const index = { sharedById, points: [...byPosition.values()] };
+  pointsByScene.set(scene, index);
+  return index;
+}
+
 function paintedTargetAt(
   labels: readonly PaintedLabel[],
   x: number,
   y: number,
   pointerType = "mouse",
   preferredAnchorId?: string | null,
-): { item: PaintedLabel; onInk: boolean } | null {
+): { item: PaintedLabel; part: "pill" | "dot"; onInk: boolean } | null {
   let nearest: PaintedLabel | null = null;
   let nearestDistance = Infinity;
   let nearestAnchor: PaintedLabel | null = null;
@@ -115,13 +145,11 @@ function paintedTargetAt(
       const top = pillSpriteOrigin(item.centerY, item.height, dpr) + SPRITE_PAD;
       const capX = Math.max(0, left + radius - x, x - (left + item.width - radius));
       const capY = Math.max(0, top + radius - y, y - (top + item.height - radius));
-      if (capX * capX + capY * capY <= (radius + 0.5) ** 2) return { item, onInk: true };
+      if (capX * capX + capY * capY <= (radius + 0.5) ** 2) return { item, part: "pill", onInk: true };
     }
     const anchorDx = x - item.anchorX;
     const anchorDy = y - item.anchorY;
     const distanceToAnchor = anchorDx * anchorDx + anchorDy * anchorDy;
-    // Some photographs name a button and its face at exactly the same point.
-    // A repeat tap there should reopen the word the reader just located.
     if (distanceToAnchor <= anchorHitRadius * anchorHitRadius && (
       distanceToAnchor < anchorDistanceSquared
       || (distanceToAnchor === anchorDistanceSquared && item.id === preferredAnchorId)
@@ -140,10 +168,10 @@ function paintedTargetAt(
   // A visible dot wins over invisible padding. A visible pill, painted above
   // the dots, already won inside the loop. Keep the existing pill touch area.
   if (nearestAnchor && anchorDistanceSquared <= ANCHOR_OUTER_RADIUS * ANCHOR_OUTER_RADIUS) {
-    return { item: nearestAnchor, onInk: true };
+    return { item: nearestAnchor, part: "dot", onInk: true };
   }
-  const padded = nearest ?? nearestAnchor;
-  return padded ? { item: padded, onInk: false } : null;
+  if (nearest) return { item: nearest, part: "pill", onInk: false };
+  return nearestAnchor ? { item: nearestAnchor, part: "dot", onInk: false } : null;
 }
 
 export function hitPaintedLabel(
@@ -154,38 +182,71 @@ export function hitPaintedLabel(
   return target && (target.onInk || includePadding) ? target.item : null;
 }
 
+interface SceneWordHit {
+  readonly label: Label;
+  readonly choices?: readonly Label[];
+}
+
 export function sceneWordAtPoint(
   scene: Scene, camera: SceneLabelCamera, state: LabelPaintState, x: number, y: number,
   pointerType: string, preferredAnchorId: string | null,
-): Label | null {
-  if (scene.id === "world-map") {
-    return hitPaintedLabel(state.labels, x, y, pointerType, preferredAnchorId)?.label ?? null;
-  }
+): SceneWordHit | null {
   const target = paintedTargetAt(state.labels, x, y, pointerType, preferredAnchorId);
-  if (target?.onInk) return target.item.label;
-  // A unique photo anchor outranks the invisible hit padding of a nearby word.
-  return uniqueUnpaintedPhotoAnchor(scene, camera, state, x, y) ?? target?.item.label ?? null;
+  if (scene.id === "world-map") return target ? { label: target.item.label } : null;
+  if (target?.onInk && target.part === "pill") return { label: target.item.label };
+  const { sharedById, points } = photoPoints(scene);
+  // At overview scale, the edge of another dot can also cover this photo point.
+  // Keep a painted dot's hit unless an unseen point in that cluster is strictly closer.
+  const paintedDistance = target?.onInk
+    ? (target.item.anchorX - x) ** 2 + (target.item.anchorY - y) ** 2 : Infinity;
+  if (!target?.onInk || (sharedById.size && paintedDistance > 0)) {
+    const point = unpaintedPhotoAnchor(scene, camera, state, x, y, points, paintedDistance);
+    if (point) return point;
+  }
+  if (!target) return null;
+  return { label: target.item.label, choices: target.part === "dot" ? sharedById.get(target.item.id) : undefined };
 }
 
-export function uniqueUnpaintedPhotoAnchor(
+function unpaintedPhotoAnchor(
   scene: Scene, camera: SceneLabelCamera, viewport: LabelPaintState, x: number, y: number,
-): Label | null {
+  points: PhotoPoints["points"], paintedDistance: number,
+): SceneWordHit | null {
   const scale = camera.fit * camera.scale;
   const left = Math.max(0, camera.x), right = Math.min(viewport.width, camera.x + scene.width * scale);
   const top = Math.max(0, camera.y), bottom = Math.min(viewport.height, camera.y + scene.height * scale);
   if (x < left || x >= right || y < top || y >= bottom) return null;
-  let match: Label | null = null;
-  for (const label of scene.labels) {
-    if (label.minScale !== undefined && camera.scale < label.minScale) continue;
-    if (label.maxScale !== undefined && camera.scale > label.maxScale) continue;
+  let closest: readonly Label[] | null = null;
+  let bestDistance = Infinity;
+  let candidates = 0;
+  let nearSharedPoint = false;
+  for (const group of points) {
+    const label = group[0];
+    if (group.length === 1 && (
+      (label.minScale !== undefined && camera.scale < label.minScale)
+      || (label.maxScale !== undefined && camera.scale > label.maxScale)
+    )) continue;
     const ax = camera.x + label.x * scale, ay = camera.y + label.y * scale;
     if (ax < left || ax >= right || ay < top || ay >= bottom) continue;
-    if ((ax - x) ** 2 + (ay - y) ** 2 > ANCHOR_OUTER_RADIUS ** 2) continue;
-    if (match) return null;
-    match = label;
+    const distance = (ax - x) ** 2 + (ay - y) ** 2;
+    if (distance > ANCHOR_OUTER_RADIUS ** 2) continue;
+    candidates++;
+    if (group.length > 1) nearSharedPoint = true;
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      closest = group;
+    } else if (distance === bestDistance) {
+      closest = null;
+    }
   }
-  // Fading or disabled painted words still follow the canvas interaction rules.
-  return match && !viewport.labels.some(item => item.id === match?.id) ? match : null;
+  if (!closest || bestDistance >= paintedDistance) return null;
+  const label = closest[0];
+  if (closest.length > 1) return { label, choices: closest };
+  // Preserve the existing unique-point fallback for uncrowded, unpainted single words.
+  if ((nearSharedPoint || (candidates === 1 && paintedDistance === Infinity))
+    && !viewport.labels.some(item => item.id === label.id)) {
+    return { label };
+  }
+  return null;
 }
 
 const paletteCache = new WeakMap<object, Palette>();

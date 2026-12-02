@@ -69,6 +69,13 @@ interface LexicalWorldEntryState {
 
 type SemanticTransitionState = "idle" | "open" | "returning";
 
+type WordDock = { kind: "word"; word: SceneWord }
+  | { kind: "point"; choices: readonly Label[]; select: (label: Label) => void };
+
+function dismissPointChoices(dock: WordDock | null) {
+  return dock?.kind === "point" ? null : dock;
+}
+
 function isSpatialWord(word: SceneWord): word is Label {
   return "priority" in word;
 }
@@ -322,7 +329,9 @@ export function WorldApp() {
   const [transitionTarget, setTransitionTarget] = useState<string | null>(null);
   const [transitionCache, setTransitionCache] = useState<"idle" | SceneTransitionCacheReadiness>("idle");
   const [announcedSceneTitle, setAnnouncedSceneTitle] = useState<string | null>(null);
-  const [selectedWord, setSelectedWord] = useState<SceneWord | null>(null);
+  const [wordDock, setWordDock] = useState<WordDock | null>(null);
+  const selectedWord = wordDock?.kind === "word" ? wordDock.word : null;
+  const pointDock = wordDock?.kind === "point" ? wordDock : null;
   const selectedLabel = selectedWord && isSpatialWord(selectedWord) ? selectedWord : null;
   const [sceneContinuityView, setSceneContinuityView] = useState<SceneContinuityView | undefined>();
   const [continuousTransitionActive, setContinuousTransitionActive] = useState(false);
@@ -397,6 +406,19 @@ export function WorldApp() {
     }
   }, [sceneWordIndexOpen]);
 
+  useLayoutEffect(() => {
+    const panel = wordDockRef.current;
+    if (!pointDock || !panel) return;
+    panel.focus({ preventScroll: true });
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setWordDock(null);
+      sceneHeadingRef.current?.focus({ preventScroll: true });
+    };
+    panel.addEventListener("keydown", dismissOnEscape);
+    return () => panel.removeEventListener("keydown", dismissOnEscape);
+  }, [pointDock]);
+
   useEffect(() => {
     const storedMeaningVisible = window.localStorage.getItem(MEANING_KEY) === "true";
     const discoveredEntries = parseDiscoveredEntries(window.localStorage.getItem(DISCOVERED_KEY));
@@ -450,7 +472,7 @@ export function WorldApp() {
     let active = true;
     queueMicrotask(() => {
       if (!active) return;
-      setSelectedWord(null);
+      setWordDock(null);
     });
     return () => {
       active = false;
@@ -511,6 +533,7 @@ export function WorldApp() {
     portal?: Portal,
   ): false | "warm" | "cold" => {
     if (navigationPhaseRef.current !== "idle") return false;
+    setWordDock(dismissPointChoices);
     setFocusedSceneDetailZoneId(null);
     setSceneWordIndexOpen(false);
     setSceneWordIndexQuery("");
@@ -765,6 +788,7 @@ export function WorldApp() {
 
   const focusSceneDetailZone = useCallback((zone: RootAtlasZone, source: "pointer" | "keyboard") => {
     if (sceneControlsLocked || !scene || scene.id === "world-map") return false;
+    setWordDock(dismissPointChoices);
     setFocusedSceneDetailZoneId(zone.id);
     const target: SceneFocusTarget = {
       kind: "region",
@@ -796,7 +820,7 @@ export function WorldApp() {
       if (scene.id !== "world-map") setFocusedSceneDetailZoneId(zone?.id ?? null);
     }
     keyboardIndexSelectionRef.current = source === "keyboard";
-    setSelectedWord(word);
+    setWordDock({ kind: "word", word });
     setSceneWordIndexOpen(false);
     setSceneWordIndexQuery("");
     return true;
@@ -804,7 +828,12 @@ export function WorldApp() {
 
   const selectViewportWord = useCallback((label: Label) => {
     keyboardIndexSelectionRef.current = false;
-    setSelectedWord(label);
+    setWordDock({ kind: "word", word: label });
+  }, []);
+
+  const selectSharedPoint = useCallback((choices: readonly Label[], select: (label: Label) => void) => {
+    keyboardIndexSelectionRef.current = false;
+    setWordDock({ kind: "point", choices, select });
   }, []);
 
   const handleViewportMotionFrozen = useCallback((frozen: boolean) => {
@@ -854,6 +883,7 @@ export function WorldApp() {
       window.clearTimeout(semanticReturnTimerRef.current);
       semanticReturnTimerRef.current = null;
     }
+    setWordDock(dismissPointChoices);
     setSceneWordIndexOpen(false);
     setSceneWordIndexQuery("");
     setLexicalWorldEntry({ mode: "global" });
@@ -976,7 +1006,10 @@ export function WorldApp() {
             aria-controls="scene-word-index"
             aria-label={`搜索当前场景的 ${sceneWordCount} 个词`}
             disabled={sceneControlsLocked || !scene}
-            onClick={() => setSceneWordIndexOpen((open) => !open)}
+            onClick={() => {
+              setWordDock(dismissPointChoices);
+              setSceneWordIndexOpen((open) => !open);
+            }}
           >
             <span aria-hidden="true">⌕</span>
             <span>本景词</span>
@@ -1040,7 +1073,10 @@ export function WorldApp() {
               <button
                 className="scene-directory-trigger"
                 type="button"
-                onClick={() => setDirectoryOpen(true)}
+                onClick={() => {
+                  setWordDock(dismissPointChoices);
+                  setDirectoryOpen(true);
+                }}
                 disabled={!scene || sceneControlsLocked}
                 aria-label={`打开场景结构图，当前位置 ${sceneTitle}`}
                 title="打开场景结构图"
@@ -1356,6 +1392,7 @@ export function WorldApp() {
               onLabelsEncountered={recordEncounteredLabels}
               onLabelEncountered={recordEncounteredLabel}
               onSelectWord={selectViewportWord}
+              onSelectSharedPoint={selectSharedPoint}
               onPrefetchScene={prefetchPreferredScene}
               initialView={sceneContinuityView}
               onCameraFrame={recordViewportSnapshot}
@@ -1419,7 +1456,7 @@ export function WorldApp() {
                   sceneWordIndexToggleRef.current?.focus({ preventScroll: true });
                 }
                 keyboardIndexSelectionRef.current = false;
-                setSelectedWord(null);
+                setWordDock(null);
               }}
               aria-label="关闭单词卡"
             >
@@ -1458,6 +1495,33 @@ export function WorldApp() {
                 从这个实景词进入相关词域
               </button>
             ) : null}
+          </aside>
+        ) : pointDock ? (
+          <aside
+            ref={wordDockRef}
+            className="word-dock photo-point-choices"
+            tabIndex={-1}
+            aria-labelledby="photo-point-heading"
+          >
+            <button type="button" className="word-dock-close" aria-label="关闭选词"
+              onClick={event => {
+                setWordDock(null);
+                if (event.detail === 0) sceneHeadingRef.current?.focus({ preventScroll: true });
+              }}>×</button>
+            <h2 id="photo-point-heading">此处有多个词</h2>
+            <div className="scene-word-index__results">
+              {pointDock.choices.map(label => (
+                <button key={label.id} type="button" className="scene-word-index__result"
+                  aria-label={`${label.word}，${label.translation}`}
+                  onClick={event => {
+                    if (event.detail === 0) wordDockRef.current?.focus({ preventScroll: true });
+                    pointDock.select(label);
+                  }}>
+                  <strong>{label.word}</strong>
+                  <span>{label.translation}</span>
+                </button>
+              ))}
+            </div>
           </aside>
         ) : null}
       </section>

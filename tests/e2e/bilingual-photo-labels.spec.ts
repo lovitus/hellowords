@@ -206,7 +206,7 @@ async function waitForPhotoToSettle(image: HTMLImageElement) {
 }
 
 const targets = [
-  { name: "long-button", word: "Elevator-car upper-middle raised center", meaning: "电梯轿厢上中排按钮凸面", x: 1305, y: 374 },
+  { name: "long-button", word: "Elevator-car upper-middle raised center", meaning: "电梯轿厢上中排按钮凸面", x: 1305, y: 374, shared: true },
   { name: "short-button", word: "Elevator-car center button", meaning: "电梯轿厢中排按钮", x: 1305, y: 423 },
 ];
 
@@ -286,6 +286,10 @@ test("the elevator photograph keeps the full bilingual button labels readable wh
     if (isMobile) await page.touchscreen.tap(point.x, point.y);
     else await page.mouse.click(point.x, point.y);
     try {
+      if (target.shared) {
+        const choices = page.getByRole("complementary", { name: "此处有多个词" });
+        await activate(choices.getByRole("button", { name: `${target.word}，${target.meaning}`, exact: true }));
+      }
       await expect(cards.locator("strong"), `the photographed button opens ${target.word}`).toHaveText(target.word);
       await expect(cards.locator("p").first()).toHaveText(target.meaning);
     } finally {

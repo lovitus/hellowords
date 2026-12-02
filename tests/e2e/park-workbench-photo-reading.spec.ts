@@ -47,6 +47,28 @@ const scenes = [
     object: { word: "bearing cover", meaning: "轴承端盖", x: 560, y: 708 },
     related: { word: "gear tooth", meaning: "齿轮齿" }, evidence: "bogie",
   },
+  {
+    id: "automated-dispensing-cabinet", title: "自动发药柜 Automated dispensing cabinet",
+    photo: "/scenes/automated-dispensing-cabinet-premium-v1.jpg",
+    sha256: "ffad54c64be1bcb601c5ea1483a93786adf1bfb18e351a4260dcfaedaa47fdad",
+    object: { word: "adc touchscreen", meaning: "自动药柜触控屏", x: 608, y: 223 },
+    related: { word: "adc blank screen", meaning: "自动药柜空白屏幕" }, evidence: "cabinet",
+  },
+  {
+    id: "school-gymnasium-equipment", title: "学校体育馆器材 School gymnasium equipment",
+    photo: "/scenes/school-gymnasium-equipment-premium-v1.jpg",
+    sha256: "406402409959fbbdd3b1b5cb2283d3b43506802de99cf7a6f307ecdbfd31a053",
+    object: { word: "Blue wall pad", meaning: "蓝色墙垫", x: 191, y: 439 },
+    related: { word: "Hoop anchor bolt", meaning: "篮圈锚栓" }, evidence: "gym",
+  },
+  {
+    id: "supermarket-walk-in-cooler", title: "超市步入式冷库 Supermarket walk-in cooler",
+    photo: "/scenes/supermarket-walk-in-cooler-premium-v1.jpg",
+    sha256: "efa6b81519ae88ad40713303792d610212c6b3faa5b4bc61fa7bea3fe9b2d34a",
+    focus: { word: "dairy rack shelf collar", meaning: "乳品架层板卡箍" },
+    object: { word: "blank shelf card", meaning: "空白货架卡", x: 196, y: 440 },
+    related: { word: "cooler cucumber", meaning: "冷库黄瓜" }, evidence: "cooler",
+  },
 ];
 
 for (const scene of scenes) {
@@ -76,10 +98,11 @@ for (const scene of scenes) {
     if (await collapse.isVisible()) await collapse.click();
     await page.getByTestId("scene-word-index-toggle").click();
     const index = page.getByTestId("scene-word-index");
-    await index.getByRole("searchbox").fill(scene.object.word);
-    await index.getByRole("button").filter({ has: page.getByText(scene.object.word, { exact: true }) }).click();
-    const card = page.getByRole("complementary", { name: `${scene.object.word} word details`, exact: true });
-    await expect(card.getByText(scene.object.meaning, { exact: true })).toBeVisible();
+    const focus = scene.focus ?? scene.object;
+    await index.getByRole("searchbox").fill(focus.word);
+    await index.getByRole("button").filter({ has: page.getByText(focus.word, { exact: true }) }).click();
+    const card = page.getByRole("complementary", { name: `${focus.word} word details`, exact: true });
+    await expect(card.getByText(focus.meaning, { exact: true })).toBeVisible();
     await (await image.elementHandle()).waitForElementState("stable");
     await card.getByRole("button", { name: "关闭单词卡" }).click();
     await expect(card).toBeHidden();
