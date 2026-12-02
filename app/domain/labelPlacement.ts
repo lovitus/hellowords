@@ -107,28 +107,32 @@ const ANCHOR_CLEARANCE = 3;
 const CULL_MARGIN = 120;
 const SLOT_CELL_SIZE = 64;
 
+export const LABEL_FONT_SIZE = 14;
+export const LABEL_ROW_HEIGHT = 17;
+export const LABEL_BODY_HEIGHT = 18;
+export const LABEL_LINE_WIDTH = 246;
 const CJK = /[\u3000-\u9fff\uf900-\ufaff]/;
 
-function glyphWidth(character: string): number {
-  return CJK.test(character) ? 11 : 6.6;
+function estimatedWidth(text: string): number {
+  let width = 0;
+  for (const character of text) width += CJK.test(character) ? LABEL_FONT_SIZE : 7.5;
+  return width;
 }
 
-/** Desktop pills are 12px tall; compact screens use 18px so dense scenes keep room for words. */
+/** Approximation for the server-rendered button window before the canvas can measure glyphs. */
 export function scenePlacementSize(
   label: Label,
   meaningVisible: boolean,
   compact: boolean,
 ): { width: number; height: number } {
-  let textWidth = 0;
-  for (const character of label.word) textWidth += glyphWidth(character);
-  if (meaningVisible && label.translation) {
-    let translationWidth = 0;
-    for (const character of label.translation) translationWidth += glyphWidth(character);
-    textWidth += 8 + translationWidth;
-  }
+  const word = estimatedWidth(label.word);
+  const meaning = meaningVisible && label.translation ? estimatedWidth(label.translation) : 0;
+  const inlineWidth = word + (meaning ? 5 + meaning : 0);
+  const wrap = inlineWidth > LABEL_LINE_WIDTH || (compact && meaning > 0 && label.stackCompactTranslation);
+  const rows = wrap ? Math.max(1, Math.ceil(word / LABEL_LINE_WIDTH)) + Math.ceil(meaning / LABEL_LINE_WIDTH) : 1;
   return {
-    width: Math.min(260, Math.max(28, Math.ceil(textWidth + 14))),
-    height: compact ? 18 : 12,
+    width: Math.max(24, Math.ceil(Math.min(LABEL_LINE_WIDTH, wrap ? Math.max(word, meaning) : inlineWidth)) + 12),
+    height: LABEL_BODY_HEIGHT + (rows - 1) * LABEL_ROW_HEIGHT,
   };
 }
 

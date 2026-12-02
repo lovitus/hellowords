@@ -15,20 +15,17 @@ const PUBLIC_SHA256 = "44d9ef20a386aa57eeddebbd51419a8353131a9aeb4759d6bbc0b95bf
 
 const zones = [
   { id: "infeed-conveyor", title: "In-feed conveyor", translation: "进货输送带", x: 40, y: 260, width: 700, height: 560, targetScale: 2.7, labels: [
-    ["checkout in-feed conveyor","收银台进货输送带",360,430,0],["checkout conveyor belt","收银输送带面",360,430,0],["rubber belt texture","输送带橡胶纹理",360,430,3],["conveyor belt seam","输送带接缝",250,430,4],
-    ["in-feed conveyor nose","进货输送带前端",80,500,1],["conveyor nose roller","输送带前滚筒",90,500,3],["conveyor side rail","输送带侧轨",360,345,1],["stainless conveyor edge","不锈钢输送带边",360,565,2],
-    ["conveyor corner bumper","输送带转角缓冲件",85,565,3],["checkout divider bar","收银分隔棒",580,375,0],["divider-bar end cap","分隔棒端帽",580,375,3],["conveyor photo eye","输送带光电眼",575,465,1],
-    ["photo-eye lens","光电眼镜片",575,465,4],["conveyor control switch","输送带控制开关",525,550,2],["checkout conveyor access panel","收银输送带检修板",390,650,1],["access-panel pull","检修板拉手",390,650,3],
-    ["conveyor cabinet hinge","输送带柜铰链",310,650,4],["in-feed end trim","进货端饰条",125,570,3],["checkout lane guide rail","收银通道导轨",190,300,1],["lane-guide post","通道导轨立柱",185,320,2],
-    ["lane-guide base","通道导轨底座",185,510,3],["stacked shopping basket","堆叠购物篮",280,735,0],["checkout basket rim","收银区购物篮上沿",280,700,3],["basket lattice wall","购物篮格栅壁",280,760,4],
+    ["checkout in-feed conveyor","收银台进货输送带",401,365,0],["checkout conveyor belt","收银输送带面",195,434,0],
+    ["in-feed conveyor nose","进货输送带前端",149,471,1],["conveyor side rail","输送带侧轨",412,396,1],["stainless conveyor edge","不锈钢输送带边",284,484,2],
+    ["checkout divider bar","收银分隔棒",239,409,0],["divider-bar end cap","分隔棒端帽",151,388,3],
+    ["checkout conveyor access panel","收银输送带检修板",594,603,1],["access-panel pull","检修板拉手",596,505,3],
+    ["in-feed end trim","进货端饰条",178,505,3],["stacked shopping basket","堆叠购物篮",340,754,0],["checkout basket rim","收银区购物篮上沿",331,721,3],["basket lattice wall","购物篮格栅壁",260,642,4],
   ]},
   { id: "scanner-scale", title: "Scanner and scale", translation: "扫描秤台", x: 520, y: 80, width: 450, height: 520, targetScale: 3.05, labels: [
-    ["checkout scanner scale","收银扫描秤",690,390,0],["horizontal scan glass","水平扫描玻璃",680,420,0],["scan-glass bevel","扫描玻璃斜边",680,420,3],["scan-glass frame","扫描玻璃框",680,420,2],
-    ["vertical scan window","垂直扫描窗",670,330,0],["red scan illumination","红色扫描照明",670,340,2],["vertical scanner hood","垂直扫描器罩",670,320,1],["scanner hood sidewall","扫描器罩侧壁",620,340,3],
-    ["scale platter","秤台承载盘",745,430,1],["scale-platter corner","秤台盘角",760,445,4],["scanner-scale leveling screw","扫描秤调平螺钉",620,465,4],["scanner bucket rim","扫描器安装槽边",700,455,3],
-    ["checkout product sweep","收银商品滑移面",560,445,1],["sweep-plate edge","滑移板边缘",560,450,3],["scanner indicator lamp","扫描器指示灯",720,365,2],["scanner status bezel","扫描状态框",720,365,4],
-    ["scanner service latch","扫描器检修锁扣",625,385,3],["customer coupon scanner","顾客优惠码扫描器",560,335,1],["coupon scanner aperture","优惠码扫描孔",560,335,4],["scanner mounting flange","扫描器安装法兰",620,445,3],
-    ["scale display pole","秤重显示杆",610,205,1],["blank scale display","空白秤重显示屏",655,125,0],["scale-display bezel","秤重显示屏框",655,125,3],["scale-display pedestal","秤重显示屏底座",655,220,3],
+    ["checkout scanner scale","收银扫描秤",680,288,0],["horizontal scan glass","水平扫描玻璃",729,307,0],["scan-glass bevel","扫描玻璃斜边",754,317,3],["scan-glass frame","扫描玻璃框",781,305,2],
+    ["vertical scan window","垂直扫描窗",713,267,0],["red scan illumination","红色扫描照明",688,260,2],["vertical scanner hood","垂直扫描器罩",629,232,1],["scanner hood sidewall","扫描器罩侧壁",620,272,3],
+    ["scale platter","秤台承载盘",689,326,1],["scale-platter corner","秤台盘角",810,307,4],
+    ["scale display pole","秤重显示杆",685,196,1],["blank scale display","空白秤重显示屏",650,126,0],["scale-display bezel","秤重显示屏框",755,142,3],["scale-display pedestal","秤重显示屏底座",680,229,3],
   ]},
   { id: "operator-controls", title: "Operator controls", translation: "收银员控制区", x: 730, y: 130, width: 440, height: 500, targetScale: 2.95, labels: [
     ["checkout operator display","收银员显示器",900,240,0],["operator screen panel","收银屏幕面板",900,240,2],["operator display bezel","收银显示器边框",900,240,3],["display support arm","显示器支撑臂",900,300,2],
@@ -67,7 +64,53 @@ const zones = [
 function sha(bytes){return createHash("sha256").update(bytes).digest("hex");}
 function slug(value){return value.toLowerCase().replace(/[^a-z0-9]+/gu,"-").replace(/^-|-$/gu,"");}
 function region(word,x,y,zone){const size=42;return{id:`supermarket-checkout-station-region-${slug(word)}`,description:`Pixel-audited “${word}” in the ${zone} crop`,kind:"part",x:Math.max(0,Math.min(WIDTH-size,x-21)),y:Math.max(0,Math.min(HEIGHT-size,y-21)),width:size,height:size};}
-function buildScene(){const labels=[];const visualRegions=[];const detailZones=[];let priority=0;for(const zone of zones){const labelIds=[];for(const [word,translation,x,y,minLevel] of zone.labels){const id=`supermarket-checkout-station-${slug(word)}`;const source=region(word,x,y,zone.title);labels.push({id,word,translation,x,y,priority:Number((1+priority++/1000).toFixed(6)),minLevel,sourceVisualRegion:source.id,semanticRealmId:"body-daily-life"});visualRegions.push(source);labelIds.push(id);}detailZones.push({id:`supermarket-checkout-station-zone-${zone.id}`,title:zone.title,translation:zone.translation,description:`Inspect independently visible parts of the ${zone.title.toLowerCase()}.`,x:zone.x,y:zone.y,width:zone.width,height:zone.height,targetScale:zone.targetScale,labelIds});}return{id:"supermarket-checkout-station",title:"Supermarket checkout station",translation:"超市收银台工位",subtitle:"Conveyor, scanner, controls, payment and bagging",asset:"/scenes/supermarket-checkout-station-premium-v1.jpg",width:WIDTH,height:HEIGHT,parentId:"supermarket-grocery",visualRegions,detailZones,anchorAudit:{status:"human-verified",policy:"visible-object-or-part-only",reviewedAsset:"/scenes/supermarket-checkout-station-premium-v1.jpg",reviewedAssetSha256:PUBLIC_SHA256,rationale:"The source and 1600×900 output were inspected at native pixels. Every retained term points to a visible conveyor, scanner-scale, operator control, payment, bagging, cabinet or ergonomic component. Brands, printed copy, prices, payment state and operating claims are excluded.",previousLabelCount:labels.length+8,retainedLabelCount:labels.length,removedLabelCount:8,removedExamples:["brand name","screen text","price","payment status","receipt text","promotion","cash amount","operator action"]},labels,portals:[]};}
+function buildScene() {
+  const labels = [];
+  const visualRegions = [];
+  const detailZones = [];
+  const relatedWords = [
+    ["rubber belt texture", "输送带橡胶纹理"], ["conveyor belt seam", "输送带接缝"],
+    ["conveyor nose roller", "输送带前滚筒"], ["conveyor corner bumper", "输送带转角缓冲件"],
+    ["conveyor photo eye", "输送带光电眼"], ["photo-eye lens", "光电眼镜片"],
+    ["conveyor control switch", "输送带控制开关"], ["conveyor cabinet hinge", "输送带柜铰链"],
+    ["checkout lane guide rail", "收银通道导轨"], ["lane-guide post", "通道导轨立柱"],
+    ["lane-guide base", "通道导轨底座"], ["scanner-scale leveling screw", "扫描秤调平螺钉"],
+    ["scanner bucket rim", "扫描器安装槽边"], ["checkout product sweep", "收银商品滑移面"],
+    ["sweep-plate edge", "滑移板边缘"], ["scanner indicator lamp", "扫描器指示灯"],
+    ["scanner status bezel", "扫描状态框"], ["scanner service latch", "扫描器检修锁扣"],
+    ["customer coupon scanner", "顾客优惠码扫描器"], ["coupon scanner aperture", "优惠码扫描孔"],
+    ["scanner mounting flange", "扫描器安装法兰"],
+  ].map(([word, translation]) => ({ id: `supermarket-checkout-station-${slug(word)}`, word, translation }));
+  for (const zone of zones) {
+    const labelIds = [];
+    for (const [word, translation, x, y, minLevel] of zone.labels) {
+      const id = `supermarket-checkout-station-${slug(word)}`;
+      const source = region(word, x, y, zone.title);
+      const priority = Number((1 + labels.length / 1000).toFixed(6));
+      labels.push({ id, word, translation, x, y, priority, minLevel, sourceVisualRegion: source.id, semanticRealmId: "body-daily-life" });
+      visualRegions.push(source);
+      labelIds.push(id);
+    }
+    detailZones.push({
+      id: `supermarket-checkout-station-zone-${zone.id}`, title: zone.title, translation: zone.translation,
+      description: `Inspect independently visible parts of the ${zone.title.toLowerCase()}.`,
+      x: zone.x, y: zone.y, width: zone.width, height: zone.height, targetScale: zone.targetScale, labelIds,
+    });
+  }
+  const asset = "/scenes/supermarket-checkout-station-premium-v1.jpg";
+  return {
+    id: "supermarket-checkout-station", title: "Supermarket checkout station", translation: "超市收银台工位",
+    subtitle: "Conveyor, scanner, controls, payment and bagging", asset,
+    width: WIDTH, height: HEIGHT, parentId: "supermarket-grocery", visualRegions, detailZones,
+    anchorAudit: {
+      status: "human-verified", policy: "visible-object-or-part-only", reviewedAsset: asset, reviewedAssetSha256: PUBLIC_SHA256,
+      rationale: "The final checkout image was reviewed again for the belt, divider, access panel, baskets, scanner windows, light and scale display. Unresolved in-feed and scanner components are available in the scene index.",
+      previousLabelCount: 152, retainedLabelCount: labels.length, removedLabelCount: 152 - labels.length,
+      removedExamples: ["brand name", "screen text", "price", "payment status", "receipt text", "promotion", "cash amount", "operator action"],
+    },
+    labels, relatedWords, portals: [],
+  };
+}
 async function writeJson(path,value){const next=Buffer.from(`${JSON.stringify(value,null,2)}\n`);try{if(Buffer.compare(await readFile(path),next)===0)return false;}catch(error){if(error.code!=="ENOENT")throw error;}await writeFile(path,next);return true;}
 async function ensureAsset(){const source=await readFile(sourceAsset);if(sha(source)!==SOURCE_SHA256)throw new Error("checkout source changed; repeat pixel audit");const output=await sharp(source).resize(WIDTH,HEIGHT,{fit:"cover",position:"centre"}).jpeg({quality:88,chromaSubsampling:"4:4:4",progressive:true}).toBuffer();if(sha(output)!==PUBLIC_SHA256)throw new Error(`checkout JPEG changed: ${sha(output)}`);await writeFile(publicAsset,output);}
 const parentPortal={id:"enter-supermarket-checkout-station",label:"Enter the supermarket checkout station",translation:"进入超市收银台工位",childSceneId:"supermarket-checkout-station",sourceVisualRegion:"portal-supermarket-checkout-station",x:850,y:440,width:390,height:450,enterScale:3.25};

@@ -647,11 +647,17 @@ test("airport bag drop keeps photographed scale, platform and suitcase words on 
   await fitScene();
   await expectScene(page, station);
   await expect.poll(async () => {
-    if (await app.getAttribute("data-scene-id") === station && await viewer.getAttribute("data-interaction-locked") === "false") {
-      await magnifyAt(1080, 551);
-    }
-    return app.getAttribute("data-scene-id");
-  }, { intervals: [400], timeout: 8_000, message: "magnifying the silver rollers enters the baggage conveyor" }).toBe(conveyor);
+    await expect(app).toHaveAttribute("data-scene-id", station);
+    await magnifyAt(1080, 551);
+    return Number(await surface.getAttribute("data-scene-scale"));
+  }, { intervals: [400], timeout: 8_000, message: "the photographed silver rollers magnify past their old entry threshold" }).toBeGreaterThan(3.5);
+  await (await image.elementHandle()).waitForElementState("stable");
+  await expectScene(page, station);
+  await expect(image).toHaveAttribute("src", original);
+  expect((await photoPoint(image, 1080, 551)).visible).toBe(true);
+  const entrance = viewer.getByTestId("scene-portal-preview");
+  await expect(entrance).toHaveAttribute("data-target-scene", conveyor);
+  await activate(entrance);
   await expectScene(page, conveyor);
   await expect(image).toHaveAttribute("src", "/scenes/airport-baggage-conveyor-premium-v1.jpg");
   await screenshot("silver-rollers-conveyor-entry");
@@ -696,7 +702,7 @@ test.describe("portrait airport route", () => {
     await expectScene(page, "check-in-counter");
   });
 
-  test("one fixed-midpoint pinch enters the silver rollers and a fresh pinch on the right suitcase stays at baggage drop", async ({ page }, testInfo) => {
+  test("pinching the photographed rollers keeps baggage drop until its entrance is tapped", async ({ page }, testInfo) => {
     const station = "baggage-drop-station";
     await openAirportRoute(page, true, station);
     await page.getByRole("button", { name: "收起小地图" }).tap();
@@ -720,8 +726,10 @@ test.describe("portrait airport route", () => {
       await fit();
       await gesture("fixed-midpoint-rollers", 1080, 551, 3.65, 24);
       await testInfo.attach("fixed-midpoint-rollers-end", { body: await page.screenshot(), contentType: "image/png" });
-      await expect(page.getByTestId("world-app"), "one fixed-midpoint pinch on the silver rollers enters the baggage conveyor")
-        .toHaveAttribute("data-scene-id", "airport-baggage-conveyor");
+      await expectScene(page, station);
+      const entrance = viewer.getByTestId("scene-portal-preview");
+      await expect(entrance).toHaveAttribute("data-target-scene", "airport-baggage-conveyor");
+      await entrance.tap();
       await expectScene(page, "airport-baggage-conveyor");
       await page.getByRole("button", { name: /返回上一层/ }).tap();
       await expectScene(page, station);

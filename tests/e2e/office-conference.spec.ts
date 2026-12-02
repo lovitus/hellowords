@@ -234,7 +234,7 @@ test("office console keeps the painted microphone, touch screen and video bar on
   expect(roomFit.crop, "Fit reveals all four edges of the conference room photograph").toBeLessThanOrEqual(1);
 });
 
-test("office conference room keeps the bare tabletop and wall in view while magnifying the wall display opens its console", async ({ page, isMobile }, testInfo) => {
+test("conference room keeps the tabletop, wall and display in view until the display entrance is activated", async ({ page, isMobile }, testInfo) => {
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
   await openPhotographedRoute(page, isMobile, roomRoute, roomAsset, roomHash);
   await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
@@ -314,7 +314,7 @@ test("open-plan workstation labels its photographed mouse, drawer handle and sha
   await expect(page.locator(".viewer-shell:not([data-phase]) img.scene-art")).toHaveAttribute("src", "/scenes/office-atrium-premium-v1.jpg");
 });
 
-test("open-plan workstation zoom keeps the printer and chair caster in the room and opens desktop equipment from the keyboard", async ({ page, isMobile }, testInfo) => {
+test("workstation zoom keeps the printer and caster in view and the photographed keyboard offers its equipment entrance", async ({ page, isMobile }, testInfo) => {
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
   const equipment = "desktop-workstation-equipment";
   const app = page.getByTestId("world-app");
@@ -421,7 +421,7 @@ test("phone returns to the furnished room before Fit", async ({ page, isMobile }
   expect((await projectPhoto(image, 940, 280)).crop, "Fit shows all four edges").toBeLessThanOrEqual(1);
 });
 
-test("zooming into the office counter and rear monitor follows the photographed entrances", async ({ page, isMobile }, testInfo) => {
+test("magnifying the office counter and rear monitor identifies their entrances and only a click opens them", async ({ page, isMobile }, testInfo) => {
   const office = "office-building";
   const officeAsset = "/scenes/office-atrium-premium-v1.jpg";
   const app = page.getByTestId("world-app");

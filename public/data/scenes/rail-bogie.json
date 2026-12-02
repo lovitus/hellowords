@@ -659,336 +659,6 @@
       "priority": 6.025,
       "minLevel": 4,
       "sourceVisualRegion": "verified-rail-clip"
-    },
-    {
-      "id": "frame-gusset-pro-1",
-      "word": "frame gusset",
-      "translation": "构架角撑",
-      "x": 175,
-      "y": 131,
-      "priority": 6.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "frame-rib-plate-pro-1",
-      "word": "frame rib plate",
-      "translation": "构架肋板",
-      "x": 425,
-      "y": 131,
-      "priority": 6.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "weld-bead-pro-1",
-      "word": "weld bead",
-      "translation": "焊缝凸起",
-      "x": 675,
-      "y": 131,
-      "priority": 6.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "side-frame-pocket-pro-1",
-      "word": "side frame pocket",
-      "translation": "侧架凹槽",
-      "x": 925,
-      "y": 131,
-      "priority": 6.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "cross-beam-bolt-pro-1",
-      "word": "cross beam bolt",
-      "translation": "横梁螺栓",
-      "x": 1175,
-      "y": 131,
-      "priority": 6.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "pivot-bushing-pro-1",
-      "word": "pivot bushing",
-      "translation": "中心销衬套",
-      "x": 1425,
-      "y": 131,
-      "priority": 6.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "pivot-washer-pro-1",
-      "word": "pivot washer",
-      "translation": "中心销垫圈",
-      "x": 175,
-      "y": 213,
-      "priority": 6.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "spring-coil-pro-1",
-      "word": "spring coil",
-      "translation": "弹簧线圈",
-      "x": 425,
-      "y": 213,
-      "priority": 6.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "spring-guide-pro-1",
-      "word": "spring guide",
-      "translation": "弹簧导向件",
-      "x": 675,
-      "y": 213,
-      "priority": 6.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "damper-eye-pro-1",
-      "word": "damper eye",
-      "translation": "减振器环眼",
-      "x": 925,
-      "y": 213,
-      "priority": 6.035,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "damper-rod-pro-1",
-      "word": "damper rod",
-      "translation": "减振器杆",
-      "x": 1175,
-      "y": 213,
-      "priority": 6.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "air-spring-plate-pro-1",
-      "word": "air spring plate",
-      "translation": "空气弹簧板",
-      "x": 1425,
-      "y": 213,
-      "priority": 6.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "air-spring-bolt-pro-1",
-      "word": "air spring bolt",
-      "translation": "空气弹簧螺栓",
-      "x": 175,
-      "y": 295,
-      "priority": 6.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "axle-guide-pro-1",
-      "word": "axle guide",
-      "translation": "车轴导向件",
-      "x": 425,
-      "y": 295,
-      "priority": 6.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "bearing-cap-pro-1",
-      "word": "bearing cap",
-      "translation": "轴承盖",
-      "x": 675,
-      "y": 295,
-      "priority": 6.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "bearing-retainer-pro-1",
-      "word": "bearing retainer",
-      "translation": "轴承保持架",
-      "x": 925,
-      "y": 295,
-      "priority": 6.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "brake-hose-clamp-pro-1",
-      "word": "brake hose clamp",
-      "translation": "制动软管卡箍",
-      "x": 1175,
-      "y": 295,
-      "priority": 6.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "cable-lug-pro-1",
-      "word": "cable lug",
-      "translation": "电缆接线耳",
-      "x": 1425,
-      "y": 295,
-      "priority": 6.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "conduit-saddle-pro-1",
-      "word": "conduit saddle",
-      "translation": "导管鞍座",
-      "x": 175,
-      "y": 377,
-      "priority": 6.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "grounding-lug-pro-1",
-      "word": "grounding lug",
-      "translation": "接地接线耳",
-      "x": 425,
-      "y": 377,
-      "priority": 6.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "frame-corner-pro-1",
-      "word": "frame corner",
-      "translation": "构架角",
-      "x": 675,
-      "y": 377,
-      "priority": 6.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "frame-rail-pro-1",
-      "word": "frame rail",
-      "translation": "构架纵梁",
-      "x": 925,
-      "y": 377,
-      "priority": 6.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "cross-brace-pro-1",
-      "word": "cross brace",
-      "translation": "交叉撑杆",
-      "x": 1175,
-      "y": 377,
-      "priority": 6.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "bolster-plate-pro-1",
-      "word": "bolster plate",
-      "translation": "摇枕板",
-      "x": 1425,
-      "y": 377,
-      "priority": 6.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "suspension-seat-pro-1",
-      "word": "suspension seat",
-      "translation": "悬挂座",
-      "x": 175,
-      "y": 459,
-      "priority": 6.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "suspension-pin-pro-1",
-      "word": "suspension pin",
-      "translation": "悬挂销",
-      "x": 425,
-      "y": 459,
-      "priority": 6.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "wheelset-guard-pro-1",
-      "word": "wheelset guard",
-      "translation": "轮对护罩",
-      "x": 675,
-      "y": 459,
-      "priority": 6.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "gearbox-flange-pro-1",
-      "word": "gearbox flange",
-      "translation": "齿轮箱法兰",
-      "x": 925,
-      "y": 459,
-      "priority": 6.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "motor-bracket-pro-1",
-      "word": "motor bracket",
-      "translation": "电机支架",
-      "x": 1175,
-      "y": 459,
-      "priority": 6.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
-    },
-    {
-      "id": "brake-bracket-pro-1",
-      "word": "brake bracket",
-      "translation": "制动支架",
-      "x": 1425,
-      "y": 459,
-      "priority": 6.055,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bogie-frame",
-      "semanticRealmId": "objects-technology"
     }
   ],
   "portals": [],
@@ -997,10 +667,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/rail-bogie-premium-v2.jpg",
     "reviewedAssetSha256": "fadd480d16703de1cf273b433f46ab72f8786754ca146effaeaf4f739219b33b",
-    "rationale": "Re-anchored independently pointable parts on the final bright powered-bogie photograph, separating its structural frame, wheelset and axlebox hardware, primary and secondary suspension, motor drive, disc brakes, linkages and the actual supporting track bed. The added welds, ribs, caps, shafts, hub and rim details, suspension seats, linkage pins and track fasteners remain visible; maintenance actions, failure states and hidden load or alignment concepts remain excluded. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
+    "rationale": "Re-anchored independently pointable parts on the final bright powered-bogie photograph, separating its structural frame, wheelset and axlebox hardware, primary and secondary suspension, motor drive, disc brakes, linkages and the actual supporting track bed. The added welds, ribs, caps, shafts, hub and rim details, suspension seats, linkage pins and track fasteners remain visible; maintenance actions, failure states and hidden load or alignment concepts remain excluded. The scene index retains 30 professional terms whose former positions came from a layout grid.",
     "previousLabelCount": 103,
-    "retainedLabelCount": 95,
-    "removedLabelCount": 8,
+    "retainedLabelCount": 65,
+    "removedLabelCount": 38,
     "removedExamples": [
       "lubricant",
       "alignment",
@@ -1044,37 +714,7 @@
         "air-spring-rib",
         "pivot-cap",
         "conduit-clip",
-        "bracket-bolt",
-        "frame-gusset-pro-1",
-        "frame-rib-plate-pro-1",
-        "weld-bead-pro-1",
-        "side-frame-pocket-pro-1",
-        "cross-beam-bolt-pro-1",
-        "pivot-bushing-pro-1",
-        "pivot-washer-pro-1",
-        "spring-coil-pro-1",
-        "spring-guide-pro-1",
-        "damper-eye-pro-1",
-        "damper-rod-pro-1",
-        "air-spring-plate-pro-1",
-        "air-spring-bolt-pro-1",
-        "axle-guide-pro-1",
-        "bearing-cap-pro-1",
-        "bearing-retainer-pro-1",
-        "brake-hose-clamp-pro-1",
-        "cable-lug-pro-1",
-        "conduit-saddle-pro-1",
-        "grounding-lug-pro-1",
-        "frame-corner-pro-1",
-        "frame-rail-pro-1",
-        "cross-brace-pro-1",
-        "bolster-plate-pro-1",
-        "suspension-seat-pro-1",
-        "suspension-pin-pro-1",
-        "wheelset-guard-pro-1",
-        "gearbox-flange-pro-1",
-        "motor-bracket-pro-1",
-        "brake-bracket-pro-1"
+        "bracket-bolt"
       ]
     },
     {
@@ -1534,6 +1174,158 @@
       "y": 700,
       "width": 1600,
       "height": 200
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "frame-gusset-pro-1",
+      "word": "frame gusset",
+      "translation": "构架角撑"
+    },
+    {
+      "id": "frame-rib-plate-pro-1",
+      "word": "frame rib plate",
+      "translation": "构架肋板"
+    },
+    {
+      "id": "weld-bead-pro-1",
+      "word": "weld bead",
+      "translation": "焊缝凸起"
+    },
+    {
+      "id": "side-frame-pocket-pro-1",
+      "word": "side frame pocket",
+      "translation": "侧架凹槽"
+    },
+    {
+      "id": "cross-beam-bolt-pro-1",
+      "word": "cross beam bolt",
+      "translation": "横梁螺栓"
+    },
+    {
+      "id": "pivot-bushing-pro-1",
+      "word": "pivot bushing",
+      "translation": "中心销衬套"
+    },
+    {
+      "id": "pivot-washer-pro-1",
+      "word": "pivot washer",
+      "translation": "中心销垫圈"
+    },
+    {
+      "id": "spring-coil-pro-1",
+      "word": "spring coil",
+      "translation": "弹簧线圈"
+    },
+    {
+      "id": "spring-guide-pro-1",
+      "word": "spring guide",
+      "translation": "弹簧导向件"
+    },
+    {
+      "id": "damper-eye-pro-1",
+      "word": "damper eye",
+      "translation": "减振器环眼"
+    },
+    {
+      "id": "damper-rod-pro-1",
+      "word": "damper rod",
+      "translation": "减振器杆"
+    },
+    {
+      "id": "air-spring-plate-pro-1",
+      "word": "air spring plate",
+      "translation": "空气弹簧板"
+    },
+    {
+      "id": "air-spring-bolt-pro-1",
+      "word": "air spring bolt",
+      "translation": "空气弹簧螺栓"
+    },
+    {
+      "id": "axle-guide-pro-1",
+      "word": "axle guide",
+      "translation": "车轴导向件"
+    },
+    {
+      "id": "bearing-cap-pro-1",
+      "word": "bearing cap",
+      "translation": "轴承盖"
+    },
+    {
+      "id": "bearing-retainer-pro-1",
+      "word": "bearing retainer",
+      "translation": "轴承保持架"
+    },
+    {
+      "id": "brake-hose-clamp-pro-1",
+      "word": "brake hose clamp",
+      "translation": "制动软管卡箍"
+    },
+    {
+      "id": "cable-lug-pro-1",
+      "word": "cable lug",
+      "translation": "电缆接线耳"
+    },
+    {
+      "id": "conduit-saddle-pro-1",
+      "word": "conduit saddle",
+      "translation": "导管鞍座"
+    },
+    {
+      "id": "grounding-lug-pro-1",
+      "word": "grounding lug",
+      "translation": "接地接线耳"
+    },
+    {
+      "id": "frame-corner-pro-1",
+      "word": "frame corner",
+      "translation": "构架角"
+    },
+    {
+      "id": "frame-rail-pro-1",
+      "word": "frame rail",
+      "translation": "构架纵梁"
+    },
+    {
+      "id": "cross-brace-pro-1",
+      "word": "cross brace",
+      "translation": "交叉撑杆"
+    },
+    {
+      "id": "bolster-plate-pro-1",
+      "word": "bolster plate",
+      "translation": "摇枕板"
+    },
+    {
+      "id": "suspension-seat-pro-1",
+      "word": "suspension seat",
+      "translation": "悬挂座"
+    },
+    {
+      "id": "suspension-pin-pro-1",
+      "word": "suspension pin",
+      "translation": "悬挂销"
+    },
+    {
+      "id": "wheelset-guard-pro-1",
+      "word": "wheelset guard",
+      "translation": "轮对护罩"
+    },
+    {
+      "id": "gearbox-flange-pro-1",
+      "word": "gearbox flange",
+      "translation": "齿轮箱法兰"
+    },
+    {
+      "id": "motor-bracket-pro-1",
+      "word": "motor bracket",
+      "translation": "电机支架"
+    },
+    {
+      "id": "brake-bracket-pro-1",
+      "word": "brake bracket",
+      "translation": "制动支架"
     }
   ]
 }

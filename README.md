@@ -15,10 +15,14 @@ off by default, and the experience intentionally avoids quiz and streak pressure
 - authored local detail zones across the scene world, grouping
   word batches around visible regions of each illustration;
 - mouse, touch, wheel and pinch camera controls;
-- typed scene portals with recursive high-resolution tile handoff,
-  continuous zoom entry and reverse zoom-out return, plus a compact translucent
-  minimap for the current path and direct child scenes;
-- English labels with a Chinese-meaning toggle that is off by default;
+- photo magnification by wheel, pinch, or zoom buttons. Click or tap the door
+  on an object to enter its scene. A fresh outward gesture at the overview
+  returns to the parent;
+- a searchable scene tree under the minimap title. Choose a Chinese or English
+  scene name to jump to it, with its full path available for the return trip;
+- English labels with optional Chinese meanings. The scene word index also
+  includes related terms marked “图中未标注”. Opening one of those terms keeps
+  the photograph in place;
 - a single semantic zoom plane where all 10,000 ranked English words remain
   reachable through four scale-dependent levels: 10 realms, 44 topics, 704
   subclusters and individual words, with collision-free screen-space bubbles;

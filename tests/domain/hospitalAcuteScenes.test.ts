@@ -32,9 +32,9 @@ const expected = {
     sourceSha256: "dc848c9957e3095e390478367ffe5ed80800e246aca34c5094ecf591900a06d9",
   },
   "emergency-triage-reception": {
-    labels: 302,
+    labels: 291,
     zones: 7,
-    lod: [7, 60, 24, 144, 67],
+    lod: [7, 59, 24, 135, 66],
     parentId: "emergency-department",
     children: ["emergency-assessment-bay"],
     asset: "/scenes/emergency-triage-reception-premium-v1.jpg",
