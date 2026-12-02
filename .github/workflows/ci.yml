@@ -1,225 +1,51 @@
-name: Verify manual navigation, scene map and object reading
-on:
-  workflow_dispatch:
-    inputs:
-      candidate:
-        description: Exact product commit based on the last archived candidate
-        type: string
-        required: true
+name: Compare memory ownership on the two frozen scene journeys
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
 env:
-  CI: "true"
   BASELINE: ccc78b8da122265aaabb44ef8bac43e5787c6f75
-  PRODUCT: ${{ inputs.candidate }}
+  PRODUCT: d4eaaf52182e620454c91142ef3dbb748a3547c5
 jobs:
-  before:
+  allocations:
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 15
     steps:
-      - &control
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           sparse-checkout: .github
           persist-credentials: false
-      - &product
-        uses: ./.github/actions/product
+      - uses: ./.github/actions/product
         with:
-          sha: ${{ inputs.candidate }}
-      - name: Verify the live v2 baseline and install its browser
+          sha: ${{ env.PRODUCT }}
+      - uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46878679472
+          artifact-ids: 15599774818
+          merge-multiple: true
+          path: product
+      - name: Identify the exact candidate and prepare both local origins
         working-directory: product
-        env:
-          LIVE: https://hellowords-explore.lilifenghao44444.chatgpt.site
         run: |
-          curl -fsS "$LIVE/" > "$RUNNER_TEMP/before.html"
-          grep -Fq 'href="/_next/static/chunks/index-COaPWX8A.js"' "$RUNNER_TEMP/before.html"
-          curl -fsS "$LIVE/_next/static/chunks/index-COaPWX8A.js" > "$RUNNER_TEMP/v2-entry"
-          echo "c898f3564886e095e01d0f6bf4a58fee99543d3ba517507be87050035a4ba17e  $RUNNER_TEMP/v2-entry" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/readings" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/v2"
+          git archive "$BASELINE" public | tar -x -C "$RUNNER_TEMP/v2"
+          python ../.github/check-product-inventory.py "$PRODUCT" fb482fe438426a8f75b422a568cf1f9006f99efe57252ae0402030df35739a90 > "$RUNNER_TEMP/candidate.log"
           ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Observe the changed journeys on the live v2 product
+      - name: Measure uninstrumented and instrumented round trips independently
         working-directory: product
-        env:
-          PLAYWRIGHT_EXTERNAL_SERVER: "1"
-          PLAYWRIGHT_BASE_URL: https://hellowords-explore.lilifenghao44444.chatgpt.site
-        run: |
-          node ../.github/manual-world.cjs list > "$RUNNER_TEMP/manual-before-tests.txt"
-          code=0
-          ./node_modules/.bin/playwright test --test-list "$RUNNER_TEMP/manual-before-tests.txt" --project=chromium \
-            --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/before.log" 2>&1 || code=$?
-          test "$code" = 1
-          node ../.github/manual-world.cjs before >> "$RUNNER_TEMP/before.log" 2>&1
-      - &seal
-        name: Encrypt command logs and browser evidence
+        run: node ../.github/frozen-memory.cjs > "$RUNNER_TEMP/profile.log" 2>&1
+      - name: Seal private measurements and command output
         if: ${{ !cancelled() }}
         run: |
+          mkdir -p "$RUNNER_TEMP/readings" "$RUNNER_TEMP/evidence"
+          cert="$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
           cd "$RUNNER_TEMP"
-          mkdir -p evidence readings
-          find . -maxdepth 1 -type f \( -name '*.log' -o -name '*.out' -o -name '*.err' \) -print0 |
-            tar --null -czf commands.tgz -T -
-          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in commands.tgz \
-            -out evidence/commands.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
-          if [ -n "$(ls -A readings)" ]; then
-            tar -czf readings.tgz readings
-            openssl cms -encrypt -binary -aes-256-cbc -outform DER -in readings.tgz \
-              -out evidence/readings.cms "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
-          fi
-      - &upload
-        uses: actions/upload-artifact@v5
+          tar czf - readings *.log | openssl cms -encrypt -binary -aes-256-cbc -outform DER -out evidence/profile.cms "$cert"
+      - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: motion-${{ github.job }}${{ env.EVIDENCE_SUFFIX }}
+          name: frozen-memory-comparison
           path: ${{ runner.temp }}/evidence
           retention-days: 7
           if-no-files-found: error
-  checks:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - *control
-      - *product
-      - name: Run the clean milestone preflight
-        working-directory: product
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          test -z "$(git status --porcelain)"
-          code=0
-          npm run release:check -- --milestone > "$RUNNER_TEMP/milestone.log" 2>&1 || code=$?
-          jq -n --arg sha "$PRODUCT" --argjson exit "$code" '{gitSha:$sha,exit:$exit,clean:true,mode:"milestone"}' \
-            > "$RUNNER_TEMP/evidence/milestone.json"
-          test "$code" = 0
-      - name: Run lint, type checking, every unit suite and strict scene validation
-        if: ${{ !cancelled() }}
-        working-directory: product
-        run: |
-          code=0
-          for stage in lint types domain strict; do
-            python ../.github/frozen-display.py "$stage" || code=1
-          done
-          cp "$RUNNER_TEMP/frozen-display-evidence"/*.json "$RUNNER_TEMP/evidence/"
-          if [ -f artifacts/correctness/scene-integrity.json ]; then
-            cp artifacts/correctness/scene-integrity.json "$RUNNER_TEMP/evidence/"
-          fi
-          exit "$code"
-      - *seal
-      - *upload
-  build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - *control
-      - *product
-      - name: Build once and compare shipped assets with the candidate source
-        working-directory: product
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          test ! -e dist
-          GITHUB_SHA="$PRODUCT" npm run build > "$RUNNER_TEMP/build.log" 2>&1
-          GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/inventory.log" 2>&1
-          python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          diff -qr public/data dist/client/data
-          diff -qr public/scenes dist/client/scenes
-      - uses: actions/upload-artifact@v5
-        with:
-          name: production-dist-${{ env.PRODUCT }}
-          path: |
-            product/dist
-            product/artifacts/build/dist-manifest.json
-          include-hidden-files: true
-          retention-days: 7
-          if-no-files-found: error
-      - *seal
-      - *upload
-  ssr:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - *control
-      - *product
-      - &frozen
-        uses: actions/download-artifact@v5
-        with:
-          name: production-dist-${{ env.PRODUCT }}
-          path: product
-      - name: Verify the built server and the received files
-        working-directory: product
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          code=0
-          npm run test:ssr > "$RUNNER_TEMP/ssr.log" 2>&1 || code=$?
-          jq -n --argjson code "$code" '{exit:$code}' > "$RUNNER_TEMP/evidence/ssr.json"
-          exit "$code"
-      - &browser
-        name: Install locked Chromium
-        working-directory: product
-        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-      - name: Read the pictured floor indicator on the revised transit route
-        working-directory: product
-        run: |
-          cp ../.github/transit-reading.ts tests/e2e/hosted-transit-reading.spec.ts
-          ./node_modules/.bin/playwright test tests/e2e/hosted-transit-reading.spec.ts --project=chromium \
-            --workers=1 --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/transit.log" 2>&1
-          python ../.github/transit-evidence.py after 0 >> "$RUNNER_TEMP/transit.log" 2>&1
-      - *seal
-      - *upload
-  journeys:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        device: [chromium, mobile-chromium]
-        shard: [1, 2, 3, 4]
-    env:
-      EVIDENCE_SUFFIX: -${{ matrix.device }}-${{ matrix.shard }}
-    steps:
-      - *control
-      - *product
-      - *frozen
-      - *browser
-      - name: Run the complete desktop and mobile E2E matrix against the received build
-        working-directory: product
-        env:
-          DEVICE: ${{ matrix.device }}
-          SHARD: ${{ matrix.shard }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          workers=1
-          if [ "$SHARD" = 1 ]; then workers=2; fi
-          ./node_modules/.bin/playwright test tests/e2e --project="$DEVICE" --shard="$SHARD/4" \
-            --workers="$workers" --retries=0 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/after.log" 2>&1
-          jq -e '.status=="passed" and .globalErrors==0 and (.cases|length)>0 and (.planned|sort)==([.cases[].id]|sort) and all(.cases[]; .retry==0 and (.status=="passed" or .status=="skipped"))' "$RUNNER_TEMP/evidence/browser.json" > /dev/null
-      - *seal
-      - *upload
-  performance:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - *control
-      - *product
-      - *frozen
-      - *browser
-      - name: Run the full formal CPU, memory and 44-shard lexical tests on the received build
-        working-directory: product
-        env:
-          PERF_RUN: "1"
-          PERF_SCENE_CYCLES: "20"
-          PERF_SOURCE_SHA: ${{ env.PRODUCT }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/readings"
-          python ../.github/check-product-inventory.py "$PRODUCT" > "$RUNNER_TEMP/evidence/build.json"
-          code=0
-          npm run test:perf > "$RUNNER_TEMP/performance.log" 2>&1 || code=$?
-          jq -n --argjson code "$code" '{exit:$code}' > "$RUNNER_TEMP/evidence/outcome.json"
-          for name in summary.json semantic-summary.json; do
-            if [ -f artifacts/perf/"$name" ]; then cp artifacts/perf/"$name" "$RUNNER_TEMP/evidence/"; fi
-          done
-          if [ -d artifacts/perf ]; then mv artifacts/perf "$RUNNER_TEMP/readings/formal"; fi
-          test "$code" = 0
-      - *seal
-      - *upload
