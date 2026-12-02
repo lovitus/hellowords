@@ -13,7 +13,7 @@ env:
   CI: "true"
   BASELINE: 0712c74fe0d430aae27be4cf36ddabb2f4ea1841
   OLD_MANIFEST: ff48522e772fa685dfd3b351375446f0e3449df2f0467f87f1e5738cd861fe11
-  EXPECTED_PRODUCT: 70003a25cdfd9cd6faef9d506d2e8d289bb30131
+  EXPECTED_PRODUCT: 69db40c4583d6f745aba51169fce84826f5cedd7
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   original-pump:
