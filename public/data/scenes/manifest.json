@@ -5,627 +5,752 @@
     {
       "id": "world-map",
       "title": "World atlas",
-      "parentId": null
+      "parentId": null,
+      "translation": "万物词境"
     },
     {
       "id": "supermarket-grocery",
       "title": "Supermarket grocery",
-      "parentId": "world-map"
+      "parentId": "world-map",
+      "translation": "超市食品区"
     },
     {
       "id": "supermarket-produce-department",
       "title": "Supermarket produce department",
-      "parentId": "supermarket-grocery"
+      "parentId": "supermarket-grocery",
+      "translation": "超市果蔬区"
     },
     {
       "id": "produce-weighing-station",
       "title": "Produce weighing station",
-      "parentId": "supermarket-produce-department"
+      "parentId": "supermarket-produce-department",
+      "translation": "果蔬称重台"
     },
     {
       "id": "refrigerated-display-case",
       "title": "Refrigerated display case",
-      "parentId": "supermarket-grocery"
+      "parentId": "supermarket-grocery",
+      "translation": "冷藏陈列柜"
     },
     {
       "id": "supermarket-checkout-station",
       "title": "Supermarket checkout station",
-      "parentId": "supermarket-grocery"
+      "parentId": "supermarket-grocery",
+      "translation": "超市收银台工位"
     },
     {
       "id": "supermarket-backroom",
       "title": "Supermarket backroom",
-      "parentId": "supermarket-grocery"
+      "parentId": "supermarket-grocery",
+      "translation": "超市后场库房"
     },
     {
       "id": "supermarket-walk-in-cooler",
       "title": "Supermarket walk-in cooler",
-      "parentId": "supermarket-backroom"
+      "parentId": "supermarket-backroom",
+      "translation": "超市步入式冷库"
     },
     {
       "id": "apartment",
       "title": "Apartment",
-      "parentId": "world-map"
+      "parentId": "world-map",
+      "translation": "公寓"
     },
     {
       "id": "kitchen",
       "title": "Kitchen",
-      "parentId": "apartment"
+      "parentId": "apartment",
+      "translation": "厨房"
     },
     {
       "id": "coffee-machine",
       "title": "Coffee machine",
-      "parentId": "kitchen"
+      "parentId": "kitchen",
+      "translation": "咖啡机"
     },
     {
       "id": "water-tank",
       "title": "Water tank",
-      "parentId": "coffee-machine"
+      "parentId": "coffee-machine",
+      "translation": "水箱"
     },
     {
       "id": "polymer",
       "title": "Polymer",
-      "parentId": "water-tank"
+      "parentId": "water-tank",
+      "translation": "聚合物"
     },
     {
       "id": "bedroom",
       "title": "Bedroom",
-      "parentId": "apartment"
+      "parentId": "apartment",
+      "translation": "卧室"
     },
     {
       "id": "bathroom",
       "title": "Bathroom",
-      "parentId": "apartment"
+      "parentId": "apartment",
+      "translation": "浴室"
     },
     {
       "id": "wardrobe-interior",
       "title": "Wardrobe interior",
-      "parentId": "bedroom"
+      "parentId": "bedroom",
+      "translation": "衣柜内部"
     },
     {
       "id": "cotton-shirt",
       "title": "Cotton shirt",
-      "parentId": "wardrobe-interior"
+      "parentId": "wardrobe-interior",
+      "translation": "棉衬衫"
     },
     {
       "id": "city-street",
       "title": "City street",
-      "parentId": "world-map"
+      "parentId": "world-map",
+      "translation": "城市街道"
     },
     {
       "id": "urban-services",
       "title": "Urban services",
-      "parentId": "transit-hub"
+      "parentId": "transit-hub",
+      "translation": "城市服务区"
     },
     {
       "id": "hospital",
       "title": "Hospital",
-      "parentId": "urban-services"
+      "parentId": "urban-services",
+      "translation": "医院"
     },
     {
       "id": "hospital-reception",
       "title": "Hospital reception",
-      "parentId": "hospital"
+      "parentId": "hospital",
+      "translation": "医院服务台"
     },
     {
       "id": "lab-patient-services",
       "title": "Laboratory patient services",
-      "parentId": "hospital-reception"
+      "parentId": "hospital-reception",
+      "translation": "检验科患者服务区"
     },
     {
       "id": "lab-report-kiosk",
       "title": "Lab report kiosk",
-      "parentId": "lab-patient-services"
+      "parentId": "lab-patient-services",
+      "translation": "检验报告自助机"
     },
     {
       "id": "outpatient-registration",
       "title": "Outpatient registration and billing",
-      "parentId": "hospital-reception"
+      "parentId": "hospital-reception",
+      "translation": "门诊挂号与缴费"
     },
     {
       "id": "hemodialysis-unit",
       "title": "Hemodialysis unit",
-      "parentId": "hospital-reception"
+      "parentId": "hospital-reception",
+      "translation": "血液透析室"
     },
     {
       "id": "optometry-exam-room",
       "title": "Optometry exam room",
-      "parentId": "hospital-reception"
+      "parentId": "hospital-reception",
+      "translation": "眼科验光室"
     },
     {
       "id": "dental-operatory",
       "title": "Dental operatory",
-      "parentId": "hospital-reception"
+      "parentId": "hospital-reception",
+      "translation": "牙科诊室"
     },
     {
       "id": "dental-instrument-tray",
       "title": "Dental instrument tray",
-      "parentId": "dental-operatory"
+      "parentId": "dental-operatory",
+      "translation": "牙科器械托盘"
     },
     {
       "id": "emergency-department",
       "title": "Emergency department",
-      "parentId": "hospital"
+      "parentId": "hospital",
+      "translation": "急诊科"
     },
     {
       "id": "emergency-triage-reception",
       "title": "Emergency triage reception",
-      "parentId": "emergency-department"
+      "parentId": "emergency-department",
+      "translation": "急诊分诊接待区"
     },
     {
       "id": "emergency-assessment-bay",
       "title": "Emergency assessment bay",
-      "parentId": "emergency-triage-reception"
+      "parentId": "emergency-triage-reception",
+      "translation": "急诊评估床位"
     },
     {
       "id": "intensive-care-unit",
       "title": "Intensive care unit",
-      "parentId": "emergency-department"
+      "parentId": "emergency-department",
+      "translation": "重症监护室"
     },
     {
       "id": "hospital-inpatient-bedspace",
       "title": "Hospital inpatient bedspace",
-      "parentId": "emergency-department"
+      "parentId": "emergency-department",
+      "translation": "医院住院床位区"
     },
     {
       "id": "bedside-monitor-station",
       "title": "Bedside monitor station",
-      "parentId": "intensive-care-unit"
+      "parentId": "intensive-care-unit",
+      "translation": "床旁监护台"
     },
     {
       "id": "infusion-pump-rack",
       "title": "Infusion pump rack",
-      "parentId": "bedside-monitor-station"
+      "parentId": "bedside-monitor-station",
+      "translation": "输液泵架"
     },
     {
       "id": "operating-theatre",
       "title": "Operating theatre",
-      "parentId": "emergency-department"
+      "parentId": "emergency-department",
+      "translation": "手术室"
     },
     {
       "id": "post-anesthesia-care-unit",
       "title": "Post-anesthesia care unit",
-      "parentId": "operating-theatre"
+      "parentId": "operating-theatre",
+      "translation": "麻醉后恢复室"
     },
     {
       "id": "radiology-suite",
       "title": "Radiology suite",
-      "parentId": "hospital"
+      "parentId": "hospital",
+      "translation": "放射影像科"
     },
     {
       "id": "ultrasound-exam-room",
       "title": "Ultrasound exam room",
-      "parentId": "radiology-suite"
+      "parentId": "radiology-suite",
+      "translation": "超声检查室"
     },
     {
       "id": "pathology-lab",
       "title": "Pathology lab",
-      "parentId": "hospital"
+      "parentId": "hospital",
+      "translation": "病理实验室"
     },
     {
       "id": "microscope-workstation",
       "title": "Microscope workstation",
-      "parentId": "pathology-lab"
+      "parentId": "pathology-lab",
+      "translation": "显微镜工作台"
     },
     {
       "id": "histology-sectioning-workstation",
       "title": "Histology sectioning workstation",
-      "parentId": "pathology-lab"
+      "parentId": "pathology-lab",
+      "translation": "组织切片工作台"
     },
     {
       "id": "hospital-pharmacy",
       "title": "Hospital pharmacy",
-      "parentId": "hospital"
+      "parentId": "hospital",
+      "translation": "医院药房"
     },
     {
       "id": "automated-dispensing-cabinet",
       "title": "Automated dispensing cabinet",
-      "parentId": "hospital-pharmacy"
+      "parentId": "hospital-pharmacy",
+      "translation": "自动发药柜"
     },
     {
       "id": "tablet-counting-bench",
       "title": "Tablet counting bench",
-      "parentId": "hospital-pharmacy"
+      "parentId": "hospital-pharmacy",
+      "translation": "数片操作台"
     },
     {
       "id": "airport",
       "title": "Airport",
-      "parentId": "urban-services"
+      "parentId": "urban-services",
+      "translation": "机场"
     },
     {
       "id": "airport-apron",
       "title": "Airport apron",
-      "parentId": "airport"
+      "parentId": "airport",
+      "translation": "机场停机坪"
     },
     {
       "id": "airport-baggage-cart",
       "title": "Baggage cart",
-      "parentId": "airport-apron"
+      "parentId": "airport-apron",
+      "translation": "行李拖车"
     },
     {
       "id": "check-in-counter",
       "title": "Check-in counter",
-      "parentId": "airport"
+      "parentId": "airport",
+      "translation": "值机柜台"
     },
     {
       "id": "airport-flight-information",
       "title": "Airport departures board",
-      "parentId": "check-in-counter"
+      "parentId": "check-in-counter",
+      "translation": "出发航班信息屏"
     },
     {
       "id": "baggage-drop-station",
       "title": "Baggage-drop station",
-      "parentId": "check-in-counter"
+      "parentId": "check-in-counter",
+      "translation": "行李托运工位"
     },
     {
       "id": "airport-baggage-conveyor",
       "title": "Airport baggage conveyor",
-      "parentId": "baggage-drop-station"
+      "parentId": "baggage-drop-station",
+      "translation": "机场行李输送带"
     },
     {
       "id": "airport-conveyor-drive-unit",
       "title": "Airport conveyor drive unit",
-      "parentId": "airport-baggage-conveyor"
+      "parentId": "airport-baggage-conveyor",
+      "translation": "机场行李输送驱动单元"
     },
     {
       "id": "baggage-claim",
       "title": "Baggage claim",
-      "parentId": "airport"
+      "parentId": "airport",
+      "translation": "行李提取区"
     },
     {
       "id": "baggage-service-desk",
       "title": "Baggage service desk",
-      "parentId": "baggage-claim"
+      "parentId": "baggage-claim",
+      "translation": "行李服务台"
     },
     {
       "id": "suitcase-packing-table",
       "title": "Suitcase packing table",
-      "parentId": "baggage-service-desk"
+      "parentId": "baggage-service-desk",
+      "translation": "行李整理台"
     },
     {
       "id": "airport-customs-hall",
       "title": "Airport customs hall",
-      "parentId": "baggage-claim"
+      "parentId": "baggage-claim",
+      "translation": "机场海关大厅"
     },
     {
       "id": "customs-baggage-examination",
       "title": "Customs baggage examination",
-      "parentId": "airport-customs-hall"
+      "parentId": "airport-customs-hall",
+      "translation": "海关行李检查"
     },
     {
       "id": "office-building",
       "title": "Office building",
-      "parentId": "urban-services"
+      "parentId": "urban-services",
+      "translation": "写字楼"
     },
     {
       "id": "open-plan-workstation",
       "title": "Open-plan workstation",
-      "parentId": "office-building"
+      "parentId": "office-building",
+      "translation": "开放式办公工位"
     },
     {
       "id": "office-reception-lobby",
       "title": "Office reception lobby",
-      "parentId": "office-building"
+      "parentId": "office-building",
+      "translation": "写字楼接待大厅"
     },
     {
       "id": "office-elevator-car",
       "title": "Office elevator car",
-      "parentId": "office-reception-lobby"
+      "parentId": "office-reception-lobby",
+      "translation": "写字楼电梯轿厢"
     },
     {
       "id": "office-break-room",
       "title": "Office break room",
-      "parentId": "office-building"
+      "parentId": "office-building",
+      "translation": "写字楼休息区"
     },
     {
       "id": "office-refrigerator-interior",
       "title": "Office refrigerator interior",
-      "parentId": "office-break-room"
+      "parentId": "office-break-room",
+      "translation": "办公室冰箱内部"
     },
     {
       "id": "office-coffee-station",
       "title": "Office coffee station",
-      "parentId": "office-break-room"
+      "parentId": "office-break-room",
+      "translation": "办公室咖啡台"
     },
     {
       "id": "office-tea-station",
       "title": "Office tea station",
-      "parentId": "office-break-room"
+      "parentId": "office-break-room",
+      "translation": "办公室泡茶台"
     },
     {
       "id": "desktop-workstation-equipment",
       "title": "Desktop workstation equipment",
-      "parentId": "open-plan-workstation"
+      "parentId": "open-plan-workstation",
+      "translation": "桌面工位设备"
     },
     {
       "id": "conference-room",
       "title": "Conference room",
-      "parentId": "office-building"
+      "parentId": "office-building",
+      "translation": "会议室"
     },
     {
       "id": "video-conferencing-console",
       "title": "Video-conferencing console",
-      "parentId": "conference-room"
+      "parentId": "conference-room",
+      "translation": "视频会议控制台"
     },
     {
       "id": "city-cafe",
       "title": "City cafe",
-      "parentId": "city-street"
+      "parentId": "city-street",
+      "translation": "城市咖啡馆"
     },
     {
       "id": "cafe-pastry-case",
       "title": "Cafe pastry case",
-      "parentId": "city-cafe"
+      "parentId": "city-cafe",
+      "translation": "咖啡馆糕点柜"
     },
     {
       "id": "transit-hub",
       "title": "Transit hub",
-      "parentId": "city-street"
+      "parentId": "city-street",
+      "translation": "交通枢纽"
     },
     {
       "id": "electric-bus",
       "title": "Electric bus",
-      "parentId": "transit-hub"
+      "parentId": "transit-hub",
+      "translation": "电动公交车"
     },
     {
       "id": "battery",
       "title": "Battery pack",
-      "parentId": "electric-bus"
+      "parentId": "electric-bus",
+      "translation": "电池组"
     },
     {
       "id": "lithium-ion-cell",
       "title": "Lithium-ion cell",
-      "parentId": "battery"
+      "parentId": "battery",
+      "translation": "锂离子电芯"
     },
     {
       "id": "railway-platform",
       "title": "Railway platform",
-      "parentId": "transit-hub"
+      "parentId": "transit-hub",
+      "translation": "铁路站台"
     },
     {
       "id": "train-carriage",
       "title": "Train carriage",
-      "parentId": "railway-platform"
+      "parentId": "railway-platform",
+      "translation": "列车车厢"
     },
     {
       "id": "rail-bogie",
       "title": "Rail bogie",
-      "parentId": "train-carriage"
+      "parentId": "train-carriage",
+      "translation": "铁路转向架"
     },
     {
       "id": "science-museum",
       "title": "Science museum",
-      "parentId": "city-street"
+      "parentId": "city-street",
+      "translation": "科学馆"
     },
     {
       "id": "dinosaur-hall",
       "title": "Dinosaur hall",
-      "parentId": "science-museum"
+      "parentId": "science-museum",
+      "translation": "恐龙展厅"
     },
     {
       "id": "human-body",
       "title": "Human body",
-      "parentId": "science-museum"
+      "parentId": "science-museum",
+      "translation": "人体"
     },
     {
       "id": "heart",
       "title": "Heart",
-      "parentId": "human-body"
+      "parentId": "human-body",
+      "translation": "心脏"
     },
     {
       "id": "blood-cell",
       "title": "Blood cell",
-      "parentId": "heart"
+      "parentId": "heart",
+      "translation": "血细胞"
     },
     {
       "id": "hemoglobin",
       "title": "Hemoglobin",
-      "parentId": "blood-cell"
+      "parentId": "blood-cell",
+      "translation": "血红蛋白"
     },
     {
       "id": "oxygen-molecule",
       "title": "Oxygen molecule",
-      "parentId": "hemoglobin"
+      "parentId": "hemoglobin",
+      "translation": "氧分子"
     },
     {
       "id": "city-park",
       "title": "City park",
-      "parentId": "world-map"
+      "parentId": "world-map",
+      "translation": "城市公园"
     },
     {
       "id": "oak-tree",
       "title": "Oak tree",
-      "parentId": "city-park"
+      "parentId": "city-park",
+      "translation": "橡树"
     },
     {
       "id": "leaf",
       "title": "Leaf",
-      "parentId": "oak-tree"
+      "parentId": "oak-tree",
+      "translation": "叶片"
     },
     {
       "id": "plant-cell",
       "title": "Plant cell",
-      "parentId": "leaf"
+      "parentId": "leaf",
+      "translation": "植物细胞"
     },
     {
       "id": "chloroplast-interior",
       "title": "Chloroplast interior",
-      "parentId": "plant-cell"
+      "parentId": "plant-cell",
+      "translation": "叶绿体内部"
     },
     {
       "id": "pond-edge",
       "title": "Pond edge",
-      "parentId": "city-park"
+      "parentId": "city-park",
+      "translation": "池塘边缘"
     },
     {
       "id": "frog",
       "title": "Frog",
-      "parentId": "pond-edge"
+      "parentId": "pond-edge",
+      "translation": "青蛙"
     },
     {
       "id": "community-garden",
       "title": "Community garden",
-      "parentId": "world-map"
+      "parentId": "world-map",
+      "translation": "社区花园"
     },
     {
       "id": "greenhouse-interior",
       "title": "Greenhouse interior",
-      "parentId": "community-garden"
+      "parentId": "community-garden",
+      "translation": "温室内部"
     },
     {
       "id": "tomato-plant",
       "title": "Tomato plant",
-      "parentId": "greenhouse-interior"
+      "parentId": "greenhouse-interior",
+      "translation": "番茄植株"
     },
     {
       "id": "potting-workbench",
       "title": "Potting workbench",
-      "parentId": "community-garden"
+      "parentId": "community-garden",
+      "translation": "园艺工作台"
     },
     {
       "id": "school-campus",
       "title": "School campus",
-      "parentId": "world-map"
+      "parentId": "world-map",
+      "translation": "校园"
     },
     {
       "id": "primary-classroom",
       "title": "Primary classroom",
-      "parentId": "school-campus"
+      "parentId": "school-campus",
+      "translation": "小学教室"
     },
     {
       "id": "school-art-studio",
       "title": "School art studio",
-      "parentId": "school-campus"
+      "parentId": "school-campus",
+      "translation": "学校美术教室"
     },
     {
       "id": "school-music-room",
       "title": "School music room",
-      "parentId": "school-campus"
+      "parentId": "school-campus",
+      "translation": "学校音乐教室"
     },
     {
       "id": "school-gymnasium-equipment",
       "title": "School gymnasium equipment",
-      "parentId": "school-campus"
+      "parentId": "school-campus",
+      "translation": "学校体育馆器材"
     },
     {
       "id": "school-infirmary",
       "title": "School infirmary",
-      "parentId": "school-campus"
+      "parentId": "school-campus",
+      "translation": "学校医务室"
     },
     {
       "id": "school-science-preparation-room",
       "title": "School science preparation room",
-      "parentId": "school-campus"
+      "parentId": "school-campus",
+      "translation": "学校科学准备室"
     },
     {
       "id": "school-science-laboratory",
       "title": "School science laboratory",
-      "parentId": "school-science-preparation-room"
+      "parentId": "school-science-preparation-room",
+      "translation": "学校科学实验室"
     },
     {
       "id": "school-corridor",
       "title": "School corridor",
-      "parentId": "school-campus"
+      "parentId": "school-campus",
+      "translation": "学校走廊"
     },
     {
       "id": "school-locker-bank",
       "title": "School locker bank",
-      "parentId": "school-corridor"
+      "parentId": "school-corridor",
+      "translation": "学校储物柜区"
     },
     {
       "id": "school-dining-hall",
       "title": "School dining hall",
-      "parentId": "school-corridor"
+      "parentId": "school-corridor",
+      "translation": "学校餐厅"
     },
     {
       "id": "school-catering-kitchen",
       "title": "School catering kitchen",
-      "parentId": "school-dining-hall"
+      "parentId": "school-dining-hall",
+      "translation": "学校餐饮后厨"
     },
     {
       "id": "service-core",
       "title": "Office service core",
-      "parentId": "office-building"
+      "parentId": "office-building",
+      "translation": "写字楼设备核心"
     },
     {
       "id": "warehouse-loading-dock",
       "title": "Warehouse loading dock",
-      "parentId": "service-core"
+      "parentId": "service-core",
+      "translation": "仓库装卸中心"
     },
     {
       "id": "office-network-rack",
       "title": "Office network rack",
-      "parentId": "service-core"
+      "parentId": "service-core",
+      "translation": "写字楼网络机柜"
     },
     {
       "id": "hotel-exterior",
       "title": "Hotel exterior",
-      "parentId": "city-street"
+      "parentId": "city-street",
+      "translation": "酒店外立面"
     },
     {
       "id": "hotel-lobby-rooms",
       "title": "Hotel lobby and rooms",
-      "parentId": "hotel-exterior"
+      "parentId": "hotel-exterior",
+      "translation": "酒店大堂与客房"
     },
     {
       "id": "hotel-guest-room",
       "title": "Hotel guest room",
-      "parentId": "hotel-lobby-rooms"
+      "parentId": "hotel-lobby-rooms",
+      "translation": "酒店客房"
     },
     {
       "id": "hotel-guest-bathroom",
       "title": "Hotel guest bathroom",
-      "parentId": "hotel-guest-room"
+      "parentId": "hotel-guest-room",
+      "translation": "酒店客房浴室"
     },
     {
       "id": "library-reading-room",
       "title": "School library",
-      "parentId": "school-campus"
+      "parentId": "school-campus",
+      "translation": "学校图书馆"
     },
     {
       "id": "security-checkpoint",
       "title": "Security checkpoint",
-      "parentId": "airport"
+      "parentId": "airport",
+      "translation": "机场安检区"
     },
     {
       "id": "carry-on-baggage-scanner",
       "title": "Carry-on baggage scanner",
-      "parentId": "security-checkpoint"
+      "parentId": "security-checkpoint",
+      "translation": "随身行李扫描器"
     },
     {
       "id": "boarding-gate",
       "title": "Boarding gate",
-      "parentId": "security-checkpoint"
+      "parentId": "security-checkpoint",
+      "translation": "登机口"
     },
     {
       "id": "passenger-boarding-bridge",
       "title": "Passenger boarding bridge",
-      "parentId": "boarding-gate"
+      "parentId": "boarding-gate",
+      "translation": "旅客登机廊桥"
     },
     {
       "id": "aircraft-cabin",
       "title": "Aircraft cabin",
-      "parentId": "passenger-boarding-bridge"
+      "parentId": "passenger-boarding-bridge",
+      "translation": "飞机客舱"
     },
     {
       "id": "passenger-seat-row",
       "title": "Passenger seat row",
-      "parentId": "aircraft-cabin"
+      "parentId": "aircraft-cabin",
+      "translation": "乘客座位"
     },
     {
       "id": "inflight-meal-tray",
       "title": "Inflight meal tray",
-      "parentId": "passenger-seat-row"
+      "parentId": "passenger-seat-row",
+      "translation": "机上餐盘"
     },
     {
       "id": "aircraft-galley-equipment",
       "title": "Aircraft galley equipment",
-      "parentId": "aircraft-cabin"
+      "parentId": "aircraft-cabin",
+      "translation": "飞机厨房设备"
     },
     {
       "id": "aircraft-lavatory",
       "title": "Aircraft lavatory",
-      "parentId": "aircraft-cabin"
+      "parentId": "aircraft-cabin",
+      "translation": "飞机卫生间"
     }
   ]
 }

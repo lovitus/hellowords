@@ -5,6 +5,7 @@ export type { Scene } from "../domain";
 export interface SceneManifestEntry {
   id: string;
   title: string;
+  translation?: string;
   parentId: string | null;
 }
 

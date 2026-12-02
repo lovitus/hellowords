@@ -132,6 +132,8 @@ const contracts = [
     asset: "/scenes/school-music-room-premium-v1.jpg",
     sha256: "1503d02240eaf3534d2df3bde51c2b7ca62e60477f932a4f80fff1a60ee2095b",
     labels: 150,
+    related: 21,
+    audit: "image-reviewed",
     zoneSizes: [25, 25, 25, 25, 25, 25],
   },
   {
@@ -199,8 +201,9 @@ const contracts = [
     sha256: "0b4a4f85f57c172fdac61cfa99be5f762b8953ac366094f71422740572d373b8",
     source: "scripts/assets/emergency-triage-reception-v1.png",
     sourceSha256: "0b58f34f842e8e72b89e4bbb30dfb82ce0ebacabffdc46639d2cddffdb8cded0",
-    labels: 302,
-    zoneSizes: [44, 44, 43, 43, 45, 44, 39],
+    labels: 291,
+    related: 11,
+    zoneSizes: [39, 38, 43, 43, 45, 44, 39],
   },
   {
     id: "emergency-assessment-bay",

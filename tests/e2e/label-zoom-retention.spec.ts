@@ -230,21 +230,38 @@ function expectContinuousLastZoomFrame(frames: readonly LabelZoomFrame[]) {
     "last zoom frame must not relocate a readable word").toEqual([]);
 }
 
-function expectTrackableReturningWord(frames: readonly LabelZoomFrame[], id: string) {
+function expectTrackableReturningWord(
+  frames: readonly LabelZoomFrame[],
+  id: string,
+  detailPoint?: { readonly x: number; readonly y: number },
+) {
   const last = frames.at(-1);
   const home = last?.labels.find(label => label.id === id && label.interactive);
-  if (!last || !home) throw new Error(`Missing ${id} from the returned overview`);
-  const worldX = (home.anchorX - last.camera.x) / last.camera.scale;
-  const worldY = (home.anchorY - last.camera.y) / last.camera.scale;
+  const point = detailPoint ?? (last && home && {
+    x: (home.anchorX - last.camera.x) / last.camera.scale,
+    y: (home.anchorY - last.camera.y) / last.camera.scale,
+  });
+  if (!point) throw new Error(`Missing ${id} from the returned overview`);
+  const readableWord = (frame: LabelZoomFrame) =>
+    frame.labels.find(label => label.id === id && label.interactive && label.opacity >= 0.52);
+  // A detail may enter and leave the layout during zoom. Include all frames
+  // between its first and last readable paint so a mid-gesture dropout fails.
+  const tracked = detailPoint
+    ? frames.slice(frames.findIndex(readableWord), frames.findLastIndex(readableWord) + 1)
+    : frames;
   let previous: TraceLabel | undefined;
   let movingPairs = 0;
   let largest = { distance: 0, scale: 0 };
+  let largestAnchorError = 0;
   let previousScale = 0;
   const missing: number[] = [];
-  for (const frame of frames) {
-    const word = frame.labels.find(label => label.id === id && label.interactive && label.opacity >= 0.52);
-    const anchorX = frame.camera.x + worldX * frame.camera.scale;
-    const anchorY = frame.camera.y + worldY * frame.camera.scale;
+  for (const frame of tracked) {
+    const word = readableWord(frame);
+    const anchorX = frame.camera.x + point.x * frame.camera.scale;
+    const anchorY = frame.camera.y + point.y * frame.camera.scale;
+    if (detailPoint && word) {
+      largestAnchorError = Math.max(largestAnchorError, Math.hypot(word.anchorX - anchorX, word.anchorY - anchorY));
+    }
     if (!word && anchorX >= 0 && anchorX <= frame.viewport.right
       && anchorY >= 0 && anchorY <= frame.viewport.bottom) missing.push(frame.scale);
     if (word && previous) {
@@ -258,6 +275,9 @@ function expectTrackableReturningWord(frames: readonly LabelZoomFrame[], id: str
   }
   expect.soft(missing, `${id} must stay readable while its object is in the viewport`).toEqual([]);
   expect(movingPairs, `${id} must be readable across moving frames`).toBeGreaterThan(1);
+  if (detailPoint) {
+    expect.soft(largestAnchorError, `${id}'s projected anchor must stay on the authored object`).toBeLessThanOrEqual(1);
+  }
   expect.soft(largest.distance, `${id}'s largest object-relative jump, at ${largest.scale}×`)
     .toBeLessThanOrEqual(120);
 }
@@ -390,32 +410,30 @@ async function zoomThroughScales(page: Page, targets: readonly number[]): Promis
   expect(box, "world viewport must have a rendered hit area").not.toBeNull();
   await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
 
-  await expect(surface).toHaveAttribute("data-maximum-scale", /\d/u);
-  const maximumScale = Number(await surface.getAttribute("data-maximum-scale"));
-  expect(maximumScale).toBeGreaterThanOrEqual(AUTHORED_MAX_SCALE);
+  await expect(surface).toHaveAttribute("data-detail-scale", /\d/u);
+  const detailScale = Number(await surface.getAttribute("data-detail-scale"));
+  expect(detailScale).toBeGreaterThanOrEqual(AUTHORED_MAX_SCALE);
   const responsiveTargets = [...new Set([
-    ...targets.filter((target) => target < maximumScale - 0.005),
-    maximumScale,
+    ...targets.filter((target) => target < detailScale - 0.005),
+    detailScale,
   ])];
 
-  for (const target of responsiveTargets) {
-    await expect.poll(async () => {
-      const scale = Number(await surface.getAttribute("data-scene-scale"));
-      if (Number.isFinite(scale) && scale < target * 0.998) {
-        const factor = Math.min(1.12, target / Math.max(0.01, scale));
-        await page.mouse.wheel(0, -Math.log(factor) / 0.00145);
-      }
-      return Number(await surface.getAttribute("data-scene-scale"));
-    }, {
-      intervals: [34],
-      timeout: 5_000,
-      message: `scene zoom must reach ${target.toFixed(2)}`,
-    }).toBeGreaterThanOrEqual(target * 0.995);
+  let previous = Number(await surface.getAttribute("data-scene-scale"));
+  for (const target of responsiveTargets.filter(value => value > previous)) {
+    // Each wheel event accumulates on the requested camera while its animation
+    // is catching up. Split the exact gesture instead of measuring mid-frame.
+    const logChange = Math.log(target / previous);
+    const steps = Math.ceil(logChange / Math.log(1.12));
+    for (let i = 0; i < steps; i++) {
+      await viewport.dispatchEvent("wheel", {
+        clientX: box!.x + box!.width / 2, clientY: box!.y + box!.height / 2,
+        deltaY: -logChange / (steps * 0.00145), bubbles: true, cancelable: true,
+      });
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+    }
+    await expect(surface).toHaveAttribute("data-scene-scale", target.toFixed(3));
+    previous = target;
   }
-  await expect.poll(
-    async () => Number(await surface.getAttribute("data-scene-scale")),
-    { message: "scene zoom reaches its responsive maximum-mode threshold" },
-  ).toBeGreaterThanOrEqual(maximumScale - 0.02);
 }
 
 async function waitForCameraSettled(page: Page): Promise<void> {
@@ -599,7 +617,16 @@ test("returning to the garden overview restores each readable word without press
     body: JSON.stringify(frames),
     contentType: "application/json",
   });
-  expectTrackableReturningWord(frames, "greenhouse-frame-joint-pro-2");
+  // The greenhouse is an overview object. Its frame joint is a level-two
+  // detail at the photographed eave and need not be legible at fit.
+  expect(initial.labels.some(label => label.id === "greenhouse")).toBe(true);
+  expectTrackableReturningWord(frames, "greenhouse");
+  const response = await page.request.get(`/data/scenes/${TARGET_SCENE}.json`);
+  expect(response.ok()).toBe(true);
+  const garden: SceneContract = await response.json();
+  const joint = garden.labels.find(label => label.id === "greenhouse-frame-joint-pro-2");
+  if (!joint) throw new Error("The garden photograph must include its greenhouse frame joint");
+  expectTrackableReturningWord(frames, joint.id, joint);
   expectContinuousLastZoomFrame(frames);
   expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
 });
@@ -712,8 +739,8 @@ test("continuous zoom retains grounded labels and their object-relative slots", 
 
   await expect(app).toHaveAttribute("data-scene-id", TARGET_SCENE);
   expect(new Set(frames.map((frame) => frame.scale)).size, "rAF trace must cover multiple continuous camera frames").toBeGreaterThan(12);
-  const maximumScale = Number(await page.locator(SURFACE).getAttribute("data-maximum-scale"));
-  expect(frames.at(-1)?.scale).toBeCloseTo(maximumScale, 3);
+  const detailScale = Number(await page.locator(SURFACE).getAttribute("data-detail-scale"));
+  expect(frames.at(-1)?.scale).toBeCloseTo(detailScale, 3);
   expect(frames.some((frame) => frame.lodLevel === 4), "trace must reach the deepest LOD").toBe(true);
 
   const legalViewportDepartures = new Set<string>();
@@ -887,5 +914,5 @@ test("ordinary scenes hide the progress hint while the canvas counts only the cu
   await waitForCameraSettled(page);
   const detail = await captureCrop();
   expect(detail.ids, "zooming to a new crop must change which words are visible").not.toEqual(overview.ids);
-  await expect(progress).toHaveAttribute("data-camera-mode", "pan");
+  await expect(progress).toHaveAttribute("data-camera-mode", "zoom-or-pan");
 });

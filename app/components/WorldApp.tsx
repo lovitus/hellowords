@@ -3,6 +3,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { LexicalWorld } from "./LexicalWorld";
 import { SceneConversation } from "./SceneConversation";
+import { SceneDirectory } from "./SceneDirectory";
 import {
   childCameraFromPortalTile,
   sceneEntryCamera,
@@ -22,6 +23,8 @@ import {
   prepareScene,
   retainSceneNeighborhood,
   type Scene,
+  type SceneManifest,
+  type SceneManifestEntry,
 } from "../lib/scene-repository";
 import {
   parseDiscoveredEntries,
@@ -282,8 +285,23 @@ declare global {
 export function WorldApp() {
   const [scene, setScene] = useState<Scene | null>(null);
   const [outgoingScene, setOutgoingScene] = useState<Scene | null>(null);
-  const [history, setHistory] = useState<Scene[]>([]);
-  const [sceneTitles, setSceneTitles] = useState<Record<string, string>>({});
+  const [manifest, setManifest] = useState<SceneManifest | null>(null);
+  const [directoryOpen, setDirectoryOpen] = useState(false);
+  const sceneEntries = useMemo(() => new Map(manifest?.scenes.map(entry => [entry.id, entry])), [manifest]);
+  const sceneTitles = useMemo(() => Object.fromEntries(
+    [...sceneEntries.values()].map(entry => [entry.id, entry.title]),
+  ), [sceneEntries]);
+  const history = useMemo(() => {
+    const path: SceneManifestEntry[] = [];
+    const seen = new Set<string>();
+    let entry = scene ? sceneEntries.get(scene.id) : undefined;
+    while (entry && !seen.has(entry.id)) {
+      path.push(entry);
+      seen.add(entry.id);
+      entry = entry.parentId ? sceneEntries.get(entry.parentId) : undefined;
+    }
+    return path.reverse();
+  }, [scene, sceneEntries]);
   const [meaningVisible, setMeaningVisible] = useState(false);
   const [lexicalWorldOpen, setLexicalWorldOpen] = useState(false);
   const [lexicalWorldInitialFocus, setLexicalWorldInitialFocus] = useState<"auto" | "search" | "dialog">("auto");
@@ -381,7 +399,7 @@ export function WorldApp() {
     const controller = new AbortController();
     void loadSceneManifest(controller.signal)
       .then((manifest) => {
-        setSceneTitles(Object.fromEntries(manifest.scenes.map((item) => [item.id, item.title])));
+        setManifest(manifest);
         retainSceneNeighborhood(manifest.rootSceneId, null);
         return prepareScene(manifest.rootSceneId, controller.signal);
       })
@@ -394,7 +412,6 @@ export function WorldApp() {
         );
         if (preferredChildRef.current) prefetchScene(preferredChildRef.current);
         setScene(initialScene);
-        setHistory([initialScene]);
         setAnnouncedSceneTitle(initialScene.title);
       })
       .catch((error: unknown) => {
@@ -509,7 +526,7 @@ export function WorldApp() {
   const navigate = useCallback(
     async (
       targetId: string,
-      direction: "forward" | "back",
+      direction: "forward" | "back" | "jump",
       source: "zoom" | "pointer" | "keyboard" = "pointer",
       historyIndex?: number,
     ): Promise<boolean> => {
@@ -527,8 +544,7 @@ export function WorldApp() {
       const cacheReadiness: SceneTransitionCacheReadiness = wasWarm ? "warm" : "cold";
       let usesContinuity = transitionUsesContinuityRef.current;
       const transitionSequence = transitionSequenceRef.current;
-      const historyTarget = history.find((item) => item.id === targetId);
-      const targetParentId = direction === "forward" ? scene.id : historyTarget?.parentId ?? null;
+      const targetParentId = sceneEntries.get(targetId)?.parentId ?? null;
       const backPreferredChild = direction === "back"
         ? historyIndex === undefined ? scene.id : history[historyIndex + 1]?.id ?? null
         : null;
@@ -575,7 +591,7 @@ export function WorldApp() {
                 settledCamera: sceneEntryCamera(nextScene, viewportSize),
               };
             }
-          } else {
+          } else if (direction === "back") {
             const returnPortal = nextScene.portals.find((portal) => portal.childSceneId === scene.id);
             if (returnPortal) {
               nextContinuityView = {
@@ -601,11 +617,6 @@ export function WorldApp() {
         setSceneContinuityView(nextContinuityView);
         setOutgoingScene(wasWarm || usesContinuity ? null : scene);
         setScene(nextScene);
-        setHistory((current) =>
-          direction === "forward"
-            ? [...current, nextScene]
-            : current.slice(0, historyIndex === undefined ? -1 : historyIndex + 1),
-        );
         if (!wasWarm && !usesContinuity) {
           setTransitionState("incoming");
           await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -671,7 +682,7 @@ export function WorldApp() {
         if (navigationRef.current === controller) navigationRef.current = null;
       }
     },
-    [beginSceneCommit, history, scene, settleScene],
+    [beginSceneCommit, history, scene, sceneEntries, settleScene],
   );
 
   const goBack = useCallback((source: "zoom" | "pointer" | "keyboard" = "pointer") => {
@@ -1005,14 +1016,26 @@ export function WorldApp() {
           aria-label="场景小地图"
         >
           <div className="scene-minimap__heading">
-            <span aria-hidden="true">{String(history.length).padStart(2, "0")}</span>
             <h1
               key={`title-${scene?.id ?? "loading"}`}
               ref={sceneHeadingRef}
-              data-testid="scene-minimap-title"
+              aria-label={sceneTitle}
               tabIndex={-1}
             >
-              {sceneTitle}
+              <button
+                className="scene-directory-trigger"
+                type="button"
+                onClick={() => setDirectoryOpen(true)}
+                disabled={!scene || sceneControlsLocked}
+                aria-label={`打开场景结构图，当前位置 ${sceneTitle}`}
+                title="打开场景结构图"
+                aria-haspopup="dialog"
+                aria-expanded={directoryOpen}
+              >
+                <span className="directory-glyph" aria-hidden="true" />
+                <span className="directory-trigger-name" data-testid="scene-minimap-title">{sceneTitle}</span>
+                <small aria-hidden="true">结构图</small>
+              </button>
             </h1>
             <button
               type="button"
@@ -1223,6 +1246,17 @@ export function WorldApp() {
             ) : null}
           </div>
         </aside>
+        {directoryOpen && manifest && scene && (
+          <SceneDirectory
+            manifest={manifest}
+            path={history}
+            onDismiss={() => setDirectoryOpen(false)}
+            onSelect={(id, source) => {
+              setDirectoryOpen(false);
+              if (id !== scene.id) void navigate(id, "jump", source);
+            }}
+          />
+        )}
         {scene && sceneWordIndexOpen ? (
           <aside
             id="scene-word-index"

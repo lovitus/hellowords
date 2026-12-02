@@ -749,336 +749,6 @@
       "sourceVisualRegion": "lower-storage"
     },
     {
-      "id": "trowel-blade-pro-1",
-      "word": "trowel blade",
-      "translation": "小铲刃",
-      "x": 371.67,
-      "y": 392.5,
-      "priority": 7.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "trowel-ferrule-pro-1",
-      "word": "trowel ferrule",
-      "translation": "小铲箍",
-      "x": 475,
-      "y": 392.5,
-      "priority": 7.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "hand-fork-handle-pro-1",
-      "word": "hand fork handle",
-      "translation": "手叉把手",
-      "x": 578.33,
-      "y": 392.5,
-      "priority": 7.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "rake-head-pro-1",
-      "word": "rake head",
-      "translation": "耙头",
-      "x": 681.67,
-      "y": 392.5,
-      "priority": 7.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "rake-handle-pro-1",
-      "word": "rake handle",
-      "translation": "耙柄",
-      "x": 785,
-      "y": 392.5,
-      "priority": 7.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pruner-spring-pro-1",
-      "word": "pruner spring",
-      "translation": "修枝剪弹簧",
-      "x": 888.33,
-      "y": 392.5,
-      "priority": 7.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pruner-blade-pro-1",
-      "word": "pruner blade",
-      "translation": "修枝剪刃",
-      "x": 371.67,
-      "y": 417.5,
-      "priority": 7.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shear-pivot-pro-1",
-      "word": "shear pivot",
-      "translation": "剪刀转轴",
-      "x": 475,
-      "y": 417.5,
-      "priority": 7.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shear-handle-pro-1",
-      "word": "shear handle",
-      "translation": "剪刀把手",
-      "x": 578.33,
-      "y": 417.5,
-      "priority": 7.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "brush-bristle-pro-1",
-      "word": "brush bristle",
-      "translation": "刷毛",
-      "x": 681.67,
-      "y": 417.5,
-      "priority": 7.035,
-      "minLevel": 2,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "brush-handle-pro-1",
-      "word": "brush handle",
-      "translation": "刷柄",
-      "x": 785,
-      "y": 417.5,
-      "priority": 7.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "dibber-tip-pro-1",
-      "word": "dibber tip",
-      "translation": "移苗锥尖",
-      "x": 888.33,
-      "y": 417.5,
-      "priority": 7.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "dibber-shaft-pro-1",
-      "word": "dibber shaft",
-      "translation": "移苗锥杆",
-      "x": 371.67,
-      "y": 442.5,
-      "priority": 7.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "mister-body-pro-1",
-      "word": "mister body",
-      "translation": "喷雾壶壶身",
-      "x": 475,
-      "y": 442.5,
-      "priority": 7.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "mister-cap-pro-1",
-      "word": "mister cap",
-      "translation": "喷雾壶盖",
-      "x": 578.33,
-      "y": 442.5,
-      "priority": 7.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "spray-trigger-pro-1",
-      "word": "spray trigger",
-      "translation": "喷壶扳机",
-      "x": 681.67,
-      "y": 442.5,
-      "priority": 7.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "watering-handle-pro-1",
-      "word": "watering handle",
-      "translation": "浇水壶把手",
-      "x": 785,
-      "y": 442.5,
-      "priority": 7.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "can-lid-pro-1",
-      "word": "can lid",
-      "translation": "浇水壶盖",
-      "x": 888.33,
-      "y": 442.5,
-      "priority": 7.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "hose-coupling-pro-1",
-      "word": "hose coupling",
-      "translation": "软管接头",
-      "x": 371.67,
-      "y": 467.5,
-      "priority": 7.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "tool-hook-mount-pro-1",
-      "word": "tool hook mount",
-      "translation": "工具挂钩座",
-      "x": 475,
-      "y": 467.5,
-      "priority": 7.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "rail-bracket-pro-1",
-      "word": "rail bracket",
-      "translation": "工具轨支架",
-      "x": 578.33,
-      "y": 467.5,
-      "priority": 7.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "rail-cap-pro-1",
-      "word": "rail cap",
-      "translation": "工具轨端盖",
-      "x": 681.67,
-      "y": 467.5,
-      "priority": 7.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "handle-loop-pro-1",
-      "word": "handle loop",
-      "translation": "把手环",
-      "x": 785,
-      "y": 467.5,
-      "priority": 7.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "glove-palm-pro-1",
-      "word": "glove palm",
-      "translation": "手套掌面",
-      "x": 888.33,
-      "y": 467.5,
-      "priority": 7.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "glove-finger-pro-1",
-      "word": "glove finger",
-      "translation": "手套指部",
-      "x": 371.67,
-      "y": 492.5,
-      "priority": 7.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "apron-tie-pro-1",
-      "word": "apron tie",
-      "translation": "围裙系带",
-      "x": 475,
-      "y": 492.5,
-      "priority": 7.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bench-crossbar-pro-1",
-      "word": "bench crossbar",
-      "translation": "工作台横梁",
-      "x": 578.33,
-      "y": 492.5,
-      "priority": 7.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bench-brace-pro-1",
-      "word": "bench brace",
-      "translation": "工作台撑杆",
-      "x": 681.67,
-      "y": 492.5,
-      "priority": 7.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bench-peg-pro-1",
-      "word": "bench peg",
-      "translation": "工作台插销",
-      "x": 785,
-      "y": 492.5,
-      "priority": 7.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shelf-bracket-pro-1",
-      "word": "shelf bracket",
-      "translation": "搁板支架",
-      "x": 888.33,
-      "y": 492.5,
-      "priority": 7.055,
-      "minLevel": 4,
-      "sourceVisualRegion": "hand-tool-row",
-      "semanticRealmId": "nature-life"
-    },
-    {
       "id": "soil-sack-rim-focus-1",
       "word": "soil sack rim",
       "translation": "土袋袋口",
@@ -1217,10 +887,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/potting-workbench-premium-v1.jpg",
     "reviewedAssetSha256": "89194ade5be41c7a2e0baf98d61e64e1d6b3df85370b64623ec773691791c311",
-    "rationale": "Reviewed the final bright 1600 by 900 JPEG pixel by pixel and retained only separately pointable bench structures, containers, seedlings, soil, watering equipment, tying supplies, pruning parts and hand tools; the terminal scene contains no portal and no label depends on printed text, a person, an action or an inferred quality. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops. The focused detail batch adds 12 additional pixel-anchored parts inside previously reviewed crops.",
+    "rationale": "Reviewed the final bright 1600 by 900 JPEG pixel by pixel and retained only separately pointable bench structures, containers, seedlings, soil, watering equipment, tying supplies, pruning parts and hand tools; the terminal scene contains no portal and no label depends on printed text, a person, an action or an inferred quality. The focused detail batch adds 12 additional pixel-anchored parts inside previously reviewed crops. The scene index retains 30 professional terms whose former positions came from a layout grid.",
     "previousLabelCount": 125,
-    "retainedLabelCount": 116,
-    "removedLabelCount": 9,
+    "retainedLabelCount": 86,
+    "removedLabelCount": 39,
     "removedExamples": [
       "potting",
       "repotting",
@@ -1333,37 +1003,7 @@
         "fork-tine",
         "rake-tine",
         "shear-blade",
-        "glove-cuff",
-        "trowel-blade-pro-1",
-        "trowel-ferrule-pro-1",
-        "hand-fork-handle-pro-1",
-        "rake-head-pro-1",
-        "rake-handle-pro-1",
-        "pruner-spring-pro-1",
-        "pruner-blade-pro-1",
-        "shear-pivot-pro-1",
-        "shear-handle-pro-1",
-        "brush-bristle-pro-1",
-        "brush-handle-pro-1",
-        "dibber-tip-pro-1",
-        "dibber-shaft-pro-1",
-        "mister-body-pro-1",
-        "mister-cap-pro-1",
-        "spray-trigger-pro-1",
-        "watering-handle-pro-1",
-        "can-lid-pro-1",
-        "hose-coupling-pro-1",
-        "tool-hook-mount-pro-1",
-        "rail-bracket-pro-1",
-        "rail-cap-pro-1",
-        "handle-loop-pro-1",
-        "glove-palm-pro-1",
-        "glove-finger-pro-1",
-        "apron-tie-pro-1",
-        "bench-crossbar-pro-1",
-        "bench-brace-pro-1",
-        "bench-peg-pro-1",
-        "shelf-bracket-pro-1"
+        "glove-cuff"
       ]
     },
     {
@@ -1539,6 +1179,158 @@
       "y": 495,
       "width": 190,
       "height": 175
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "trowel-blade-pro-1",
+      "word": "trowel blade",
+      "translation": "小铲刃"
+    },
+    {
+      "id": "trowel-ferrule-pro-1",
+      "word": "trowel ferrule",
+      "translation": "小铲箍"
+    },
+    {
+      "id": "hand-fork-handle-pro-1",
+      "word": "hand fork handle",
+      "translation": "手叉把手"
+    },
+    {
+      "id": "rake-head-pro-1",
+      "word": "rake head",
+      "translation": "耙头"
+    },
+    {
+      "id": "rake-handle-pro-1",
+      "word": "rake handle",
+      "translation": "耙柄"
+    },
+    {
+      "id": "pruner-spring-pro-1",
+      "word": "pruner spring",
+      "translation": "修枝剪弹簧"
+    },
+    {
+      "id": "pruner-blade-pro-1",
+      "word": "pruner blade",
+      "translation": "修枝剪刃"
+    },
+    {
+      "id": "shear-pivot-pro-1",
+      "word": "shear pivot",
+      "translation": "剪刀转轴"
+    },
+    {
+      "id": "shear-handle-pro-1",
+      "word": "shear handle",
+      "translation": "剪刀把手"
+    },
+    {
+      "id": "brush-bristle-pro-1",
+      "word": "brush bristle",
+      "translation": "刷毛"
+    },
+    {
+      "id": "brush-handle-pro-1",
+      "word": "brush handle",
+      "translation": "刷柄"
+    },
+    {
+      "id": "dibber-tip-pro-1",
+      "word": "dibber tip",
+      "translation": "移苗锥尖"
+    },
+    {
+      "id": "dibber-shaft-pro-1",
+      "word": "dibber shaft",
+      "translation": "移苗锥杆"
+    },
+    {
+      "id": "mister-body-pro-1",
+      "word": "mister body",
+      "translation": "喷雾壶壶身"
+    },
+    {
+      "id": "mister-cap-pro-1",
+      "word": "mister cap",
+      "translation": "喷雾壶盖"
+    },
+    {
+      "id": "spray-trigger-pro-1",
+      "word": "spray trigger",
+      "translation": "喷壶扳机"
+    },
+    {
+      "id": "watering-handle-pro-1",
+      "word": "watering handle",
+      "translation": "浇水壶把手"
+    },
+    {
+      "id": "can-lid-pro-1",
+      "word": "can lid",
+      "translation": "浇水壶盖"
+    },
+    {
+      "id": "hose-coupling-pro-1",
+      "word": "hose coupling",
+      "translation": "软管接头"
+    },
+    {
+      "id": "tool-hook-mount-pro-1",
+      "word": "tool hook mount",
+      "translation": "工具挂钩座"
+    },
+    {
+      "id": "rail-bracket-pro-1",
+      "word": "rail bracket",
+      "translation": "工具轨支架"
+    },
+    {
+      "id": "rail-cap-pro-1",
+      "word": "rail cap",
+      "translation": "工具轨端盖"
+    },
+    {
+      "id": "handle-loop-pro-1",
+      "word": "handle loop",
+      "translation": "把手环"
+    },
+    {
+      "id": "glove-palm-pro-1",
+      "word": "glove palm",
+      "translation": "手套掌面"
+    },
+    {
+      "id": "glove-finger-pro-1",
+      "word": "glove finger",
+      "translation": "手套指部"
+    },
+    {
+      "id": "apron-tie-pro-1",
+      "word": "apron tie",
+      "translation": "围裙系带"
+    },
+    {
+      "id": "bench-crossbar-pro-1",
+      "word": "bench crossbar",
+      "translation": "工作台横梁"
+    },
+    {
+      "id": "bench-brace-pro-1",
+      "word": "bench brace",
+      "translation": "工作台撑杆"
+    },
+    {
+      "id": "bench-peg-pro-1",
+      "word": "bench peg",
+      "translation": "工作台插销"
+    },
+    {
+      "id": "shelf-bracket-pro-1",
+      "word": "shelf bracket",
+      "translation": "搁板支架"
     }
   ]
 }
