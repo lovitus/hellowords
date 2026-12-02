@@ -390,32 +390,30 @@ async function zoomThroughScales(page: Page, targets: readonly number[]): Promis
   expect(box, "world viewport must have a rendered hit area").not.toBeNull();
   await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
 
-  await expect(surface).toHaveAttribute("data-maximum-scale", /\d/u);
-  const maximumScale = Number(await surface.getAttribute("data-maximum-scale"));
-  expect(maximumScale).toBeGreaterThanOrEqual(AUTHORED_MAX_SCALE);
+  await expect(surface).toHaveAttribute("data-detail-scale", /\d/u);
+  const detailScale = Number(await surface.getAttribute("data-detail-scale"));
+  expect(detailScale).toBeGreaterThanOrEqual(AUTHORED_MAX_SCALE);
   const responsiveTargets = [...new Set([
-    ...targets.filter((target) => target < maximumScale - 0.005),
-    maximumScale,
+    ...targets.filter((target) => target < detailScale - 0.005),
+    detailScale,
   ])];
 
-  for (const target of responsiveTargets) {
-    await expect.poll(async () => {
-      const scale = Number(await surface.getAttribute("data-scene-scale"));
-      if (Number.isFinite(scale) && scale < target * 0.998) {
-        const factor = Math.min(1.12, target / Math.max(0.01, scale));
-        await page.mouse.wheel(0, -Math.log(factor) / 0.00145);
-      }
-      return Number(await surface.getAttribute("data-scene-scale"));
-    }, {
-      intervals: [34],
-      timeout: 5_000,
-      message: `scene zoom must reach ${target.toFixed(2)}`,
-    }).toBeGreaterThanOrEqual(target * 0.995);
+  let previous = Number(await surface.getAttribute("data-scene-scale"));
+  for (const target of responsiveTargets.filter(value => value > previous)) {
+    // Each wheel event accumulates on the requested camera while its animation
+    // is catching up. Split the exact gesture instead of measuring mid-frame.
+    const logChange = Math.log(target / previous);
+    const steps = Math.ceil(logChange / Math.log(1.12));
+    for (let i = 0; i < steps; i++) {
+      await viewport.dispatchEvent("wheel", {
+        clientX: box!.x + box!.width / 2, clientY: box!.y + box!.height / 2,
+        deltaY: -logChange / (steps * 0.00145), bubbles: true, cancelable: true,
+      });
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+    }
+    await expect(surface).toHaveAttribute("data-scene-scale", target.toFixed(3));
+    previous = target;
   }
-  await expect.poll(
-    async () => Number(await surface.getAttribute("data-scene-scale")),
-    { message: "scene zoom reaches its responsive maximum-mode threshold" },
-  ).toBeGreaterThanOrEqual(maximumScale - 0.02);
 }
 
 async function waitForCameraSettled(page: Page): Promise<void> {
@@ -712,8 +710,8 @@ test("continuous zoom retains grounded labels and their object-relative slots", 
 
   await expect(app).toHaveAttribute("data-scene-id", TARGET_SCENE);
   expect(new Set(frames.map((frame) => frame.scale)).size, "rAF trace must cover multiple continuous camera frames").toBeGreaterThan(12);
-  const maximumScale = Number(await page.locator(SURFACE).getAttribute("data-maximum-scale"));
-  expect(frames.at(-1)?.scale).toBeCloseTo(maximumScale, 3);
+  const detailScale = Number(await page.locator(SURFACE).getAttribute("data-detail-scale"));
+  expect(frames.at(-1)?.scale).toBeCloseTo(detailScale, 3);
   expect(frames.some((frame) => frame.lodLevel === 4), "trace must reach the deepest LOD").toBe(true);
 
   const legalViewportDepartures = new Set<string>();
@@ -887,5 +885,5 @@ test("ordinary scenes hide the progress hint while the canvas counts only the cu
   await waitForCameraSettled(page);
   const detail = await captureCrop();
   expect(detail.ids, "zooming to a new crop must change which words are visible").not.toEqual(overview.ids);
-  await expect(progress).toHaveAttribute("data-camera-mode", "pan");
+  await expect(progress).toHaveAttribute("data-camera-mode", "zoom-or-pan");
 });

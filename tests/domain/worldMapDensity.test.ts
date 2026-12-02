@@ -7,7 +7,7 @@ import sharpModule from "sharp";
 import {
   buildPortalCueProtectedRegions,
   computeSceneLabelLayout,
-  maximumSceneCameraScale,
+  sceneDetailScale,
   type Scene,
   type SceneLabelCamera,
   type SceneLabelLayoutItem,
@@ -178,7 +178,7 @@ function explorationScales(maximumScale: number): readonly number[] {
 function explorationCameras(scene: Scene, viewport: SceneLabelViewport): readonly SceneLabelCamera[] {
   const fit = Math.min(viewport.width / scene.width, viewport.height / scene.height);
   const margin = Math.min(viewport.width, viewport.height) * 0.18;
-  return explorationScales(maximumSceneCameraScale(fit)).flatMap((scale) => {
+  return explorationScales(sceneDetailScale(fit)).flatMap((scale) => {
     const effectiveScale = fit * scale;
     const horizontalTranslations = sampleCameraAxis(
       viewport.width,

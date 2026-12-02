@@ -617,336 +617,6 @@
       "priority": 6.025,
       "minLevel": 3,
       "sourceVisualRegion": "platelet-region"
-    },
-    {
-      "id": "membrane-pore-pro-1",
-      "word": "membrane pore",
-      "translation": "膜孔",
-      "x": 395,
-      "y": 216,
-      "priority": 6.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "lipid-tail-pro-1",
-      "word": "lipid tail",
-      "translation": "脂质尾",
-      "x": 545,
-      "y": 216,
-      "priority": 6.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "membrane-channel-pro-1",
-      "word": "membrane channel",
-      "translation": "膜通道",
-      "x": 695,
-      "y": 216,
-      "priority": 6.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "spectrin-node-pro-1",
-      "word": "spectrin node",
-      "translation": "血影蛋白节点",
-      "x": 845,
-      "y": 216,
-      "priority": 6.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "actin-filament-pro-1",
-      "word": "actin filament",
-      "translation": "肌动蛋白丝",
-      "x": 995,
-      "y": 216,
-      "priority": 6.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "ankyrin-link-pro-1",
-      "word": "ankyrin link",
-      "translation": "锚蛋白连接",
-      "x": 1145,
-      "y": 216,
-      "priority": 6.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "cytoskeleton-mesh-pro-1",
-      "word": "cytoskeleton mesh",
-      "translation": "细胞骨架网",
-      "x": 395,
-      "y": 328,
-      "priority": 6.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "cytoplasm-vesicle-pro-1",
-      "word": "cytoplasm vesicle",
-      "translation": "细胞质囊泡",
-      "x": 545,
-      "y": 328,
-      "priority": 6.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "cell-edge-pro-1",
-      "word": "cell edge",
-      "translation": "细胞边缘",
-      "x": 695,
-      "y": 328,
-      "priority": 6.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "cell-contour-pro-1",
-      "word": "cell contour",
-      "translation": "细胞轮廓",
-      "x": 845,
-      "y": 328,
-      "priority": 6.035,
-      "minLevel": 2,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "rim-highlight-pro-1",
-      "word": "rim highlight",
-      "translation": "边缘高光",
-      "x": 995,
-      "y": 328,
-      "priority": 6.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "central-dimple-pro-1",
-      "word": "central dimple",
-      "translation": "中央凹陷",
-      "x": 1145,
-      "y": 328,
-      "priority": 6.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "membrane-fold-pro-1",
-      "word": "membrane fold",
-      "translation": "膜褶皱",
-      "x": 395,
-      "y": 440,
-      "priority": 6.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "bilayer-edge-pro-1",
-      "word": "bilayer edge",
-      "translation": "双层膜边缘",
-      "x": 545,
-      "y": 440,
-      "priority": 6.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "protein-channel-pro-1",
-      "word": "protein channel",
-      "translation": "蛋白通道",
-      "x": 695,
-      "y": 440,
-      "priority": 6.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "hemoglobin-pocket-pro-1",
-      "word": "hemoglobin pocket",
-      "translation": "血红蛋白凹袋",
-      "x": 845,
-      "y": 440,
-      "priority": 6.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "protein-cluster-pro-1",
-      "word": "protein cluster",
-      "translation": "蛋白簇",
-      "x": 995,
-      "y": 440,
-      "priority": 6.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "cytosol-pocket-pro-1",
-      "word": "cytosol pocket",
-      "translation": "细胞质基质凹袋",
-      "x": 1145,
-      "y": 440,
-      "priority": 6.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "red-cell-disc-pro-1",
-      "word": "red cell disc",
-      "translation": "红细胞圆盘",
-      "x": 395,
-      "y": 552,
-      "priority": 6.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "red-cell-edge-pro-1",
-      "word": "red cell edge",
-      "translation": "红细胞边缘",
-      "x": 545,
-      "y": 552,
-      "priority": 6.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "neutrophil-granule-pro-1",
-      "word": "neutrophil granule",
-      "translation": "中性粒细胞颗粒",
-      "x": 695,
-      "y": 552,
-      "priority": 6.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "neutrophil-nucleus-pro-1",
-      "word": "neutrophil nucleus",
-      "translation": "中性粒细胞细胞核",
-      "x": 845,
-      "y": 552,
-      "priority": 6.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "nuclear-bridge-pro-1",
-      "word": "nuclear bridge",
-      "translation": "细胞核连接",
-      "x": 995,
-      "y": 552,
-      "priority": 6.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "granule-membrane-pro-1",
-      "word": "granule membrane",
-      "translation": "颗粒膜",
-      "x": 1145,
-      "y": 552,
-      "priority": 6.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "platelet-vesicle-pro-1",
-      "word": "platelet vesicle",
-      "translation": "血小板囊泡",
-      "x": 395,
-      "y": 664,
-      "priority": 6.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "platelet-process-pro-1",
-      "word": "platelet process",
-      "translation": "血小板突起",
-      "x": 545,
-      "y": 664,
-      "priority": 6.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "plasma-stream-pro-1",
-      "word": "plasma stream",
-      "translation": "血浆流带",
-      "x": 695,
-      "y": 664,
-      "priority": 6.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "cell-overlap-pro-1",
-      "word": "cell overlap",
-      "translation": "细胞重叠",
-      "x": 845,
-      "y": 664,
-      "priority": 6.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "surface-highlight-pro-1",
-      "word": "surface highlight",
-      "translation": "表面高光",
-      "x": 995,
-      "y": 664,
-      "priority": 6.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "cell-interior-pro-1",
-      "word": "cell interior",
-      "translation": "细胞内部",
-      "x": 1145,
-      "y": 664,
-      "priority": 6.055,
-      "minLevel": 4,
-      "sourceVisualRegion": "red-cell-cutaway",
-      "semanticRealmId": "body-daily-life"
     }
   ],
   "portals": [
@@ -968,10 +638,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/blood-cell-premium-v2.jpg",
     "reviewedAssetSha256": "bfa25f344ebb831bcfd9fc073635b6170aa2cbdfdd666b1e8990400fa8f357e7",
-    "rationale": "Reviewed the bright capillary cutaway pixel by pixel and retained only visible vessel layers, red-cell surfaces and membrane structures, one neutrophil, separate platelets and the connected enlarged hemoglobin model. The added endothelial, membrane, cytoskeletal, blood-field, neutrophil and platelet parts remain separately visible; unsupported immune processes and molecular claims stay excluded. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
+    "rationale": "Reviewed the bright capillary cutaway pixel by pixel and retained only visible vessel layers, red-cell surfaces and membrane structures, one neutrophil, separate platelets and the connected enlarged hemoglobin model. The added endothelial, membrane, cytoskeletal, blood-field, neutrophil and platelet parts remain separately visible; unsupported immune processes and molecular claims stay excluded. The scene index retains 30 professional terms whose former positions came from a layout grid.",
     "previousLabelCount": 111,
-    "retainedLabelCount": 91,
-    "removedLabelCount": 20,
+    "retainedLabelCount": 61,
+    "removedLabelCount": 50,
     "removedExamples": [
       "antibody",
       "bacteria",
@@ -1062,37 +732,7 @@
         "hemoglobin-cluster",
         "tetramer-interface",
         "cytoplasm-pocket",
-        "cutaway-rim",
-        "membrane-pore-pro-1",
-        "lipid-tail-pro-1",
-        "membrane-channel-pro-1",
-        "spectrin-node-pro-1",
-        "actin-filament-pro-1",
-        "ankyrin-link-pro-1",
-        "cytoskeleton-mesh-pro-1",
-        "cytoplasm-vesicle-pro-1",
-        "cell-edge-pro-1",
-        "cell-contour-pro-1",
-        "rim-highlight-pro-1",
-        "central-dimple-pro-1",
-        "membrane-fold-pro-1",
-        "bilayer-edge-pro-1",
-        "protein-channel-pro-1",
-        "hemoglobin-pocket-pro-1",
-        "protein-cluster-pro-1",
-        "cytosol-pocket-pro-1",
-        "red-cell-disc-pro-1",
-        "red-cell-edge-pro-1",
-        "neutrophil-granule-pro-1",
-        "neutrophil-nucleus-pro-1",
-        "nuclear-bridge-pro-1",
-        "granule-membrane-pro-1",
-        "platelet-vesicle-pro-1",
-        "platelet-process-pro-1",
-        "plasma-stream-pro-1",
-        "cell-overlap-pro-1",
-        "surface-highlight-pro-1",
-        "cell-interior-pro-1"
+        "cutaway-rim"
       ]
     },
     {
@@ -1202,6 +842,158 @@
       "y": 310,
       "width": 360,
       "height": 350
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "membrane-pore-pro-1",
+      "word": "membrane pore",
+      "translation": "膜孔"
+    },
+    {
+      "id": "lipid-tail-pro-1",
+      "word": "lipid tail",
+      "translation": "脂质尾"
+    },
+    {
+      "id": "membrane-channel-pro-1",
+      "word": "membrane channel",
+      "translation": "膜通道"
+    },
+    {
+      "id": "spectrin-node-pro-1",
+      "word": "spectrin node",
+      "translation": "血影蛋白节点"
+    },
+    {
+      "id": "actin-filament-pro-1",
+      "word": "actin filament",
+      "translation": "肌动蛋白丝"
+    },
+    {
+      "id": "ankyrin-link-pro-1",
+      "word": "ankyrin link",
+      "translation": "锚蛋白连接"
+    },
+    {
+      "id": "cytoskeleton-mesh-pro-1",
+      "word": "cytoskeleton mesh",
+      "translation": "细胞骨架网"
+    },
+    {
+      "id": "cytoplasm-vesicle-pro-1",
+      "word": "cytoplasm vesicle",
+      "translation": "细胞质囊泡"
+    },
+    {
+      "id": "cell-edge-pro-1",
+      "word": "cell edge",
+      "translation": "细胞边缘"
+    },
+    {
+      "id": "cell-contour-pro-1",
+      "word": "cell contour",
+      "translation": "细胞轮廓"
+    },
+    {
+      "id": "rim-highlight-pro-1",
+      "word": "rim highlight",
+      "translation": "边缘高光"
+    },
+    {
+      "id": "central-dimple-pro-1",
+      "word": "central dimple",
+      "translation": "中央凹陷"
+    },
+    {
+      "id": "membrane-fold-pro-1",
+      "word": "membrane fold",
+      "translation": "膜褶皱"
+    },
+    {
+      "id": "bilayer-edge-pro-1",
+      "word": "bilayer edge",
+      "translation": "双层膜边缘"
+    },
+    {
+      "id": "protein-channel-pro-1",
+      "word": "protein channel",
+      "translation": "蛋白通道"
+    },
+    {
+      "id": "hemoglobin-pocket-pro-1",
+      "word": "hemoglobin pocket",
+      "translation": "血红蛋白凹袋"
+    },
+    {
+      "id": "protein-cluster-pro-1",
+      "word": "protein cluster",
+      "translation": "蛋白簇"
+    },
+    {
+      "id": "cytosol-pocket-pro-1",
+      "word": "cytosol pocket",
+      "translation": "细胞质基质凹袋"
+    },
+    {
+      "id": "red-cell-disc-pro-1",
+      "word": "red cell disc",
+      "translation": "红细胞圆盘"
+    },
+    {
+      "id": "red-cell-edge-pro-1",
+      "word": "red cell edge",
+      "translation": "红细胞边缘"
+    },
+    {
+      "id": "neutrophil-granule-pro-1",
+      "word": "neutrophil granule",
+      "translation": "中性粒细胞颗粒"
+    },
+    {
+      "id": "neutrophil-nucleus-pro-1",
+      "word": "neutrophil nucleus",
+      "translation": "中性粒细胞细胞核"
+    },
+    {
+      "id": "nuclear-bridge-pro-1",
+      "word": "nuclear bridge",
+      "translation": "细胞核连接"
+    },
+    {
+      "id": "granule-membrane-pro-1",
+      "word": "granule membrane",
+      "translation": "颗粒膜"
+    },
+    {
+      "id": "platelet-vesicle-pro-1",
+      "word": "platelet vesicle",
+      "translation": "血小板囊泡"
+    },
+    {
+      "id": "platelet-process-pro-1",
+      "word": "platelet process",
+      "translation": "血小板突起"
+    },
+    {
+      "id": "plasma-stream-pro-1",
+      "word": "plasma stream",
+      "translation": "血浆流带"
+    },
+    {
+      "id": "cell-overlap-pro-1",
+      "word": "cell overlap",
+      "translation": "细胞重叠"
+    },
+    {
+      "id": "surface-highlight-pro-1",
+      "word": "surface highlight",
+      "translation": "表面高光"
+    },
+    {
+      "id": "cell-interior-pro-1",
+      "word": "cell interior",
+      "translation": "细胞内部"
     }
   ]
 }

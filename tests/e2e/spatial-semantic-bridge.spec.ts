@@ -162,12 +162,12 @@ test("zooming into ordinary terrain in a scene with portals keeps the spatial ca
   await page.waitForTimeout(INDEPENDENT_WHEEL_GESTURE_GAP_MS);
   await aimAtOpenTerrain(page);
   const surface = page.locator(".viewer-shell:not([data-phase]) .scene-surface");
-  await expect(surface).toHaveAttribute("data-maximum-scale", /\d/u);
-  const maximumScale = Number(await surface.getAttribute("data-maximum-scale"));
+  await expect(surface).toHaveAttribute("data-detail-scale", /\d/u);
+  const detailScale = Number(await surface.getAttribute("data-detail-scale"));
   // The runtime publishes camera values rounded to three decimals. Keep one
   // extra 0.001 tolerance so binary floating-point representation cannot turn
   // an exact boundary into a false failure.
-  const requiredScale = maximumScale - 0.021;
+  const requiredScale = detailScale - 0.021;
   await expect.poll(async () => {
     const scale = Number(await surface.getAttribute("data-scene-scale"));
     if (Number.isFinite(scale) && scale < requiredScale) {
@@ -177,20 +177,26 @@ test("zooming into ordinary terrain in a scene with portals keeps the spatial ca
   }, {
     intervals: [45],
     timeout: 8_000,
-    message: "scene camera must reach its responsive maximum scale",
+    message: "the photograph reaches its authored detail scale",
   }).toBeGreaterThanOrEqual(requiredScale);
-  await expect(progress).toHaveAttribute("data-camera-mode", "pan");
+  await expect(progress).toHaveAttribute("data-camera-mode", "zoom-or-pan");
 
-  const maximum = await sceneProgress(progress);
-  expect(maximum.current).toBeGreaterThan(0);
-  expect(maximum.current + maximum.remaining).toBe(maximum.total);
-  expect(maximum.cameraMode).toBe("pan");
-  expect(maximum.nextPlane).toBe("spatial-terminal");
+  const detail = await sceneProgress(progress);
+  expect(detail.current).toBeGreaterThan(0);
+  expect(detail.current + detail.remaining).toBe(detail.total);
+  expect(detail.cameraMode).toBe("zoom-or-pan");
+  expect(detail.nextPlane).toBe("spatial");
+  const scale = async () => Number(await surface.getAttribute("data-scene-scale"));
+  const beforeExtraZoom = await scale();
   for (let i = 0; i < 3; i += 1) await page.mouse.wheel(0, -240);
+  await expect.poll(scale).toBeGreaterThan(beforeExtraZoom);
+  const photo = await page.locator(".viewer-shell:not([data-phase]) .scene-art").elementHandle();
+  await photo.waitForElementState("stable");
+  const beforeZoomOut = await scale();
   await expect(app).toHaveAttribute("data-scene-id", "community-garden");
   await expect(page.getByRole("dialog", { name: DIALOG_NAME })).toHaveCount(0);
   await page.mouse.wheel(0, 360);
-  await expect.poll(async () => Number(await surface.getAttribute("data-scene-scale"))).toBeLessThan(requiredScale);
+  await expect.poll(scale).toBeLessThan(beforeZoomOut);
   await expect(app).toHaveAttribute("data-scene-id", "community-garden");
 });
 
@@ -208,9 +214,9 @@ test("continued zoom at a terminal spatial scene stays in the scene", async ({ p
   await page.waitForTimeout(INDEPENDENT_WHEEL_GESTURE_GAP_MS);
   await aimAtOpenTerrain(page);
   const surface = page.locator(".viewer-shell:not([data-phase]) .scene-surface");
-  await expect(surface).toHaveAttribute("data-maximum-scale", /\d/u);
-  const maximumScale = Number(await surface.getAttribute("data-maximum-scale"));
-  const requiredScale = maximumScale - 0.021;
+  await expect(surface).toHaveAttribute("data-detail-scale", /\d/u);
+  const detailScale = Number(await surface.getAttribute("data-detail-scale"));
+  const requiredScale = detailScale - 0.021;
   await expect.poll(async () => {
     const scale = Number(await surface.getAttribute("data-scene-scale"));
     if (Number.isFinite(scale) && scale < requiredScale) {
@@ -221,20 +227,19 @@ test("continued zoom at a terminal spatial scene stays in the scene", async ({ p
 
   const progress = page.getByTestId("scene-word-progress");
   await expect(progress).toBeHidden();
-  await expect(progress).toHaveAttribute("data-camera-mode", "pan");
-  await expect(progress).toHaveAttribute("data-next-plane", "spatial-terminal");
+  await expect(progress).toHaveAttribute("data-camera-mode", "zoom-or-pan");
+  await expect(progress).toHaveAttribute("data-next-plane", "spatial");
   const dialog = page.getByRole("dialog", { name: DIALOG_NAME });
   await expect(dialog).toHaveCount(0);
   await expect(app).toHaveAttribute("data-scene-id", "potting-workbench");
   await expect(app).toHaveAttribute("data-semantic-transition-state", "idle");
 
-  // Additional inward wheel samples at the hard spatial ceiling must remain
-  // inert rather than opening a second plane behind the learner's back.
+  const beforeExtraZoom = Number(await surface.getAttribute("data-scene-scale"));
   for (let index = 0; index < 3; index += 1) await page.mouse.wheel(0, -240);
-  await page.waitForTimeout(300);
+  await expect.poll(async () => Number(await surface.getAttribute("data-scene-scale"))).toBeGreaterThan(beforeExtraZoom);
   await expect(dialog).toHaveCount(0);
   await expect(app).toHaveAttribute("data-scene-id", "potting-workbench");
-  await expect(progress).toHaveAttribute("data-next-plane", "spatial-terminal");
+  await expect(progress).toHaveAttribute("data-next-plane", "spatial");
 
   // One continuous outward gesture returns to the workbench overview. Only
   // a fresh gesture at that boundary should take the learner to the garden.
