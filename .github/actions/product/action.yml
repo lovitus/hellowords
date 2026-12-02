@@ -2,7 +2,7 @@ name: Prepare the frozen product
 description: Check out the exact candidate and install its locked dependencies
 inputs:
   sha:
-    description: Candidate commit immediately following the frozen baseline
+    description: Exact product commit approved for this comparison
     required: true
 runs:
   using: composite
@@ -17,7 +17,7 @@ runs:
       working-directory: product
       run: |
         test "$(git rev-parse HEAD)" = "$PRODUCT"
-        test "$(git show -s --format=%P HEAD)" = "$BASELINE"
+        test "$PRODUCT" = "$EXPECTED_PRODUCT"
     - uses: actions/setup-node@v7
       with:
         node-version: "22"
