@@ -1,9 +1,9 @@
-name: Verify the infusion photograph, garden return and complete release
+name: Verify shared photo points, three reviewed rooms and the complete release
 on:
   workflow_dispatch:
     inputs:
       candidate:
-        description: Frozen product commit containing the garden and infusion pump changes
+        description: Frozen product commit for the reviewed photo locations
         type: string
         required: true
 permissions:
@@ -11,12 +11,12 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 0712c74fe0d430aae27be4cf36ddabb2f4ea1841
-  OLD_MANIFEST: ff48522e772fa685dfd3b351375446f0e3449df2f0467f87f1e5738cd861fe11
-  EXPECTED_PRODUCT: 69db40c4583d6f745aba51169fce84826f5cedd7
+  BASELINE: 69db40c4583d6f745aba51169fce84826f5cedd7
+  OLD_MANIFEST: a3786b139d218953dfc0a2ec85886d690aa39deb783d473258987726904ec2cf
+  EXPECTED_PRODUCT: ff5aab1d6f45307040c275195803c8a0da0403b4
   PRODUCT: ${{ inputs.candidate }}
 jobs:
-  original-pump:
+  original-photos:
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -32,23 +32,36 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 46922925013
-          artifact-ids: 15631070730
+          run-id: 46930259817
+          artifact-ids: 15632608173
           merge-multiple: true
           path: product
-      - name: Reproduce the misplaced canister in the intact archived build on both devices
+      - name: Exercise the revised photo journeys against the archived public v3
         working-directory: product
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
           python ../.github/check-product-inventory.py "$BASELINE" "$OLD_MANIFEST" > "$RUNNER_TEMP/evidence/build.json"
           ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
           code=0
-          ./node_modules/.bin/playwright test tests/e2e/hospital-bedspace.spec.ts \
-            --grep 'the infusion pump rack opens the photographed suction canister' \
-            --project=chromium --project=mobile-chromium --workers=1 --retries=0 \
-            --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/original-pump.log" 2>&1 || code=$?
+          ./node_modules/.bin/playwright test tests/e2e/park-workbench-photo-reading.spec.ts tests/e2e/shared-photo-point.spec.ts \
+            --grep 'automated-dispensing-cabinet reads|school-gymnasium-equipment reads|supermarket-walk-in-cooler reads|shared photo point' \
+            --project=chromium --project=mobile-chromium --workers=2 --retries=0 \
+            --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/original-photos.log" 2>&1 || code=$?
           test "$code" = 1
-          python ../.github/garden-infusion.py baseline > "$RUNNER_TEMP/inspection.log" 2>&1
+          python ../.github/reviewed-photos.py baseline > "$RUNNER_TEMP/inspection.log" 2>&1
+      - name: Observe how v3 resolves overlapping photo targets without visible captions
+        if: ${{ !cancelled() }}
+        working-directory: product
+        run: |
+          git restore --source="$BASELINE" -- app/lib/label-canvas.ts
+          code=0
+          ./node_modules/.bin/tsx --test --test-reporter=tap \
+            --test-name-pattern='physical photo points remain distinct' tests/domain/labelCanvasHit.test.ts \
+            > "$RUNNER_TEMP/old-targets.log" 2>&1 || code=$?
+          test "$code" = 1
+          grep -Eq '^not ok [0-9]+ - physical photo points remain distinct' "$RUNNER_TEMP/old-targets.log"
+          grep -q 'hidden group' "$RUNNER_TEMP/old-targets.log"
+          grep -q 'ERR_ASSERTION' "$RUNNER_TEMP/old-targets.log"
       - &seal
         name: Encrypt command logs and browser evidence
         if: ${{ !cancelled() }}
@@ -88,6 +101,27 @@ jobs:
           jq -n --arg sha "$PRODUCT" --argjson exit "$code" '{gitSha:$sha,exit:$exit,clean:true,mode:"milestone"}' \
             > "$RUNNER_TEMP/evidence/milestone.json"
           test "$code" = 0
+      - name: Reproduce the three reviewed scene files from their authoring data
+        working-directory: product
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {readFile} from 'node:fs/promises';
+          import {loadReviewedPhotoScene} from './scripts/reviewed-photo-scene.mjs';
+          for (const id of ['automated-dispensing-cabinet','school-gymnasium-equipment','supermarket-walk-in-cooler']) {
+            const path = `public/data/scenes/${id}.json`;
+            const scene = await loadReviewedPhotoScene(id);
+            assert.equal(JSON.stringify(scene, null, 2) + '\n', await readFile(path, 'utf8'), id);
+            const previous = JSON.parse(execFileSync('git', ['show', `${process.env.BASELINE}:${path}`], {encoding: 'utf8'}));
+            function vocabulary(room) {
+              return [...room.labels, ...(room.relatedWords ?? [])].map(({id, word, translation, lexemeId, senseId}) =>
+                [id, word, translation, lexemeId, senseId]).sort(([a], [b]) => a.localeCompare(b));
+            }
+            assert.deepEqual(vocabulary(scene), vocabulary(previous), id);
+            assert.equal(new Set(scene.labels.map(({x, y}) => `${x},${y}`)).size, scene.labels.length, id);
+          }
+          JS
       - name: Run lint, type checking, every unit suite and strict scene validation
         if: ${{ !cancelled() }}
         working-directory: product
@@ -196,11 +230,13 @@ jobs:
       - name: Read the recorded candidate photo and return trajectories
         if: ${{ !cancelled() }}
         working-directory: product
-        run: python ../.github/garden-infusion.py candidate > "$RUNNER_TEMP/inspection.log" 2>&1
+        run: |
+          python ../.github/garden-infusion.py candidate > "$RUNNER_TEMP/inspection.log" 2>&1
+          python ../.github/reviewed-photos.py candidate >> "$RUNNER_TEMP/inspection.log" 2>&1
       - *seal
       - *upload
   reading-coverage:
-    needs: [original-pump, journeys]
+    needs: [original-photos, journeys]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -210,7 +246,9 @@ jobs:
           pattern: motion-journeys-*
           path: shards
       - name: Check both pump journeys and both recorded desktop returns
-        run: python .github/garden-infusion.py coverage
+        run: |
+          python .github/garden-infusion.py coverage
+          python .github/reviewed-photos.py coverage
   performance:
     needs: build
     runs-on: ubuntu-24.04
