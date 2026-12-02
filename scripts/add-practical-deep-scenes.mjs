@@ -27,6 +27,7 @@ const configs = [
     sourceSha256: "12545b36661cb09bd7a9c184a9ab2894dc5fb1bd414c0ba3a5e2f082a9ee489a",
     asset: "/scenes/hospital-inpatient-bedspace-premium-v1.jpg", assetSha256: "237730a426a5b8406f6b152f1fd719e98c619685e28616eac4731c71fb4df54f",
     overviewWords: ["Bedspace table support leg", "Bedspace foot-end caster", "Bedspace white pillow", "Bedspace blue blanket"],
+    portraitCaptionOffsets: { "Bedspace foot-end caster": [-126, 19] },
     photoReview: "The finished photograph shows a separate overbed-table column, bed casters and a hanging blue blanket. The monitor has a black screen, a silver rim, a wall arm and a wire basket. The pole carries one pump and a clear bag. The cabinet top holds one handled pitcher and one blue-and-white cup. A tissue box, a separate diagnostic unit, concealed mechanisms and the gas identities of the wall fittings cannot be identified in this image and remain index terms.",
     removed: ["patient identity", "diagnosis", "vital signs", "medicine name", "treatment status", "device reading", "brand", "screen text"],
     zones: [
@@ -459,7 +460,8 @@ function buildScene(config) {
       const overviewIndex = overviewWords.indexOf(word);
       const priority = overviewIndex < 0 ? originalPriority : (overviewIndex + 1) / 10;
       const center = photoBox ? { x, y } : { x: point(x, "x"), y: point(y, "y") };
-      labels.push({ id, word, translation, ...center, priority, minLevel, sourceVisualRegion: regionId, semanticRealmId: config.semanticRealmId });
+      const portraitCaptionOffset = config.portraitCaptionOffsets?.[word];
+      labels.push({ id, ...(portraitCaptionOffset && { portraitCaptionOffset }), word, translation, ...center, priority, minLevel, sourceVisualRegion: regionId, semanticRealmId: config.semanticRealmId });
       if (photoBox) {
         const [width, height, description] = photoBox;
         visualRegions.push({ id: regionId, description: description ?? `${word} in ${zone.title}`, kind: "object", x: x - width / 2, y: y - height / 2, width, height });

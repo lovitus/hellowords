@@ -15,6 +15,12 @@
     },
     "asset": "/scenes/world-mega-atlas-2604-v21.jpg",
     "assets": {
+      "overview": {
+        "src": "/scenes/world-mega-atlas-1664-v21.jpg",
+        "width": 1664,
+        "height": 632,
+        "sha256": "a9703b7fb48b87aac2b5bb5c27e6944cd417dcd5834887639ad13079bbe92d51"
+      },
       "base": {
         "src": "/scenes/world-mega-atlas-2604-v21.jpg",
         "width": 2604,

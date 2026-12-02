@@ -24,8 +24,8 @@
       "word": "bed",
       "translation": "床",
       "lexemeId": "en-c5052532c2206140",
-      "x": 650,
-      "y": 620,
+      "x": 758,
+      "y": 726,
       "priority": 1.001,
       "minLevel": 0,
       "sourceVisualRegion": "verified-bed"
@@ -35,8 +35,8 @@
       "word": "window",
       "translation": "窗户",
       "lexemeId": "en-44ff7b02c80d38b2",
-      "x": 175,
-      "y": 260,
+      "x": 162,
+      "y": 306,
       "priority": 1.002,
       "minLevel": 0,
       "sourceVisualRegion": "verified-window"
@@ -46,8 +46,8 @@
       "word": "wardrobe",
       "translation": "衣柜",
       "lexemeId": "en-7d4b47cf84bb52b6",
-      "x": 1340,
-      "y": 350,
+      "x": 1242,
+      "y": 316,
       "priority": 1.003,
       "minLevel": 0,
       "sourceVisualRegion": "verified-wardrobe"
@@ -56,8 +56,8 @@
       "id": "dresser",
       "word": "dresser",
       "translation": "斗柜",
-      "x": 1020,
-      "y": 545,
+      "x": 1101,
+      "y": 527,
       "priority": 1.004,
       "minLevel": 0,
       "sourceVisualRegion": "verified-dresser"
@@ -67,8 +67,8 @@
       "word": "desk",
       "translation": "书桌",
       "lexemeId": "en-49be417ad74080a0",
-      "x": 120,
-      "y": 610,
+      "x": 93,
+      "y": 672,
       "priority": 1.005,
       "minLevel": 0,
       "sourceVisualRegion": "verified-desk"
@@ -87,8 +87,8 @@
       "id": "ceiling-light",
       "word": "ceiling light",
       "translation": "吊灯",
-      "x": 720,
-      "y": 90,
+      "x": 724,
+      "y": 32,
       "priority": 1.007,
       "minLevel": 0,
       "sourceVisualRegion": "verified-ceiling-light"
@@ -97,8 +97,8 @@
       "id": "headboard",
       "word": "headboard",
       "translation": "床头板",
-      "x": 580,
-      "y": 410,
+      "x": 407,
+      "y": 383,
       "priority": 2.008,
       "minLevel": 1,
       "sourceVisualRegion": "verified-headboard"
@@ -107,8 +107,8 @@
       "id": "duvet",
       "word": "duvet",
       "translation": "羽绒被",
-      "x": 675,
-      "y": 700,
+      "x": 897,
+      "y": 636,
       "priority": 2.009,
       "minLevel": 1,
       "sourceVisualRegion": "verified-duvet"
@@ -117,8 +117,8 @@
       "id": "nightstand",
       "word": "nightstand",
       "translation": "床头柜",
-      "x": 340,
-      "y": 590,
+      "x": 399,
+      "y": 568,
       "priority": 2.01,
       "minLevel": 1,
       "sourceVisualRegion": "verified-nightstand"
@@ -127,8 +127,8 @@
       "id": "bedside-lamp",
       "word": "bedside lamp",
       "translation": "床头灯",
-      "x": 350,
-      "y": 435,
+      "x": 348,
+      "y": 471,
       "priority": 2.011,
       "minLevel": 1,
       "sourceVisualRegion": "verified-bedside-lamp"
@@ -148,8 +148,8 @@
       "word": "chair",
       "translation": "椅子",
       "lexemeId": "en-3d7eb3d3dab17ee5",
-      "x": 225,
-      "y": 740,
+      "x": 270,
+      "y": 670,
       "priority": 2.013,
       "minLevel": 1,
       "sourceVisualRegion": "verified-chair"
@@ -159,8 +159,8 @@
       "word": "mirror",
       "translation": "镜子",
       "lexemeId": "en-00154761637ca746",
-      "x": 1015,
-      "y": 340,
+      "x": 990,
+      "y": 285,
       "priority": 2.014,
       "minLevel": 1,
       "sourceVisualRegion": "verified-mirror"
@@ -169,8 +169,8 @@
       "id": "laundry-basket",
       "word": "laundry basket",
       "translation": "洗衣篮",
-      "x": 1450,
-      "y": 730,
+      "x": 1412,
+      "y": 726,
       "priority": 2.015,
       "minLevel": 1,
       "sourceVisualRegion": "verified-laundry-basket"
@@ -180,8 +180,8 @@
       "word": "pillow",
       "translation": "枕头",
       "lexemeId": "en-f6000d4ef895fd96",
-      "x": 525,
-      "y": 475,
+      "x": 492,
+      "y": 478,
       "priority": 3.016,
       "minLevel": 2,
       "sourceVisualRegion": "verified-pillow"
@@ -190,8 +190,8 @@
       "id": "cushion",
       "word": "cushion",
       "translation": "靠垫",
-      "x": 665,
-      "y": 475,
+      "x": 622,
+      "y": 490,
       "priority": 3.017,
       "minLevel": 2,
       "sourceVisualRegion": "verified-cushion"
@@ -211,8 +211,8 @@
       "word": "drawer",
       "translation": "抽屉",
       "lexemeId": "en-d329f11d9a60de9b",
-      "x": 1015,
-      "y": 510,
+      "x": 924,
+      "y": 474,
       "priority": 3.019,
       "minLevel": 2,
       "sourceVisualRegion": "verified-drawer"
@@ -221,8 +221,8 @@
       "id": "potted-plant",
       "word": "potted plant",
       "translation": "盆栽",
-      "x": 280,
-      "y": 470,
+      "x": 309,
+      "y": 503,
       "priority": 3.02,
       "minLevel": 2,
       "sourceVisualRegion": "verified-potted-plant"
@@ -243,8 +243,8 @@
       "word": "artwork",
       "translation": "装饰画",
       "lexemeId": "en-1322ce8bd7553ad0",
-      "x": 545,
-      "y": 270,
+      "x": 519,
+      "y": 273,
       "priority": 3.022,
       "minLevel": 2,
       "sourceVisualRegion": "verified-artwork"
@@ -253,8 +253,8 @@
       "id": "hardwood-floor",
       "word": "hardwood floor",
       "translation": "木地板",
-      "x": 1230,
-      "y": 780,
+      "x": 1280,
+      "y": 695,
       "priority": 3.023,
       "minLevel": 2,
       "sourceVisualRegion": "verified-hardwood-floor"
@@ -263,8 +263,8 @@
       "id": "curtain-rod",
       "word": "curtain rod",
       "translation": "窗帘杆",
-      "x": 185,
-      "y": 60,
+      "x": 158,
+      "y": 38,
       "priority": 4.024,
       "minLevel": 3,
       "sourceVisualRegion": "verified-curtain-rod"
@@ -273,7 +273,7 @@
       "id": "drawer-pull",
       "word": "drawer pull",
       "translation": "抽屉拉手",
-      "x": 985,
+      "x": 1015,
       "y": 510,
       "priority": 4.025,
       "minLevel": 3,
@@ -283,8 +283,8 @@
       "id": "vase",
       "word": "vase",
       "translation": "花瓶",
-      "x": 930,
-      "y": 410,
+      "x": 921,
+      "y": 405,
       "priority": 4.026,
       "minLevel": 3,
       "sourceVisualRegion": "verified-vase"
@@ -294,8 +294,8 @@
       "word": "books",
       "translation": "书籍",
       "lexemeId": "en-6e317bcd6839e887",
-      "x": 1025,
-      "y": 420,
+      "x": 984,
+      "y": 419,
       "priority": 4.027,
       "minLevel": 3,
       "sourceVisualRegion": "verified-books"
@@ -304,8 +304,8 @@
       "id": "tissue-box",
       "word": "tissue box",
       "translation": "纸巾盒",
-      "x": 850,
-      "y": 500,
+      "x": 838,
+      "y": 482,
       "priority": 4.028,
       "minLevel": 3,
       "sourceVisualRegion": "verified-tissue-box"
@@ -314,8 +314,8 @@
       "id": "drinking-glass",
       "word": "drinking glass",
       "translation": "玻璃杯",
-      "x": 375,
-      "y": 500,
+      "x": 380,
+      "y": 510,
       "priority": 4.029,
       "minLevel": 3,
       "sourceVisualRegion": "verified-drinking-glass"
@@ -324,8 +324,8 @@
       "id": "pencil-cup",
       "word": "pencil cup",
       "translation": "笔筒",
-      "x": 52,
-      "y": 510,
+      "x": 51,
+      "y": 538,
       "priority": 4.03,
       "minLevel": 3,
       "sourceVisualRegion": "verified-pencil-cup"
@@ -334,8 +334,8 @@
       "id": "coat-hook",
       "word": "coat hook",
       "translation": "挂衣钩",
-      "x": 1530,
-      "y": 230,
+      "x": 1534,
+      "y": 210,
       "priority": 4.031,
       "minLevel": 3,
       "sourceVisualRegion": "verified-coat-hook"
@@ -364,8 +364,8 @@
       "id": "hanging-rail",
       "word": "hanging rail",
       "translation": "挂衣杆",
-      "x": 1360,
-      "y": 260,
+      "x": 1350,
+      "y": 259,
       "priority": 5.034,
       "minLevel": 4,
       "sourceVisualRegion": "verified-hanging-rail"
@@ -374,8 +374,8 @@
       "id": "hanger",
       "word": "hanger",
       "translation": "衣架",
-      "x": 1375,
-      "y": 290,
+      "x": 1327,
+      "y": 281,
       "priority": 5.035,
       "minLevel": 4,
       "sourceVisualRegion": "verified-hanger"
@@ -385,8 +385,8 @@
       "word": "shirt",
       "translation": "衬衫",
       "lexemeId": "en-a52514252adf8606",
-      "x": 1350,
-      "y": 345,
+      "x": 1353,
+      "y": 324,
       "priority": 5.036,
       "minLevel": 4,
       "sourceVisualRegion": "verified-shirt"
@@ -396,8 +396,8 @@
       "word": "shelf",
       "translation": "搁板",
       "lexemeId": "en-3eefa42d52064c48",
-      "x": 1345,
-      "y": 180,
+      "x": 1360,
+      "y": 239,
       "priority": 5.037,
       "minLevel": 4,
       "sourceVisualRegion": "verified-shelf"
@@ -406,8 +406,8 @@
       "id": "folded-clothes",
       "word": "folded clothes",
       "translation": "叠好的衣物",
-      "x": 1370,
-      "y": 185,
+      "x": 1326,
+      "y": 221,
       "priority": 5.038,
       "minLevel": 4,
       "sourceVisualRegion": "verified-folded-clothes"
@@ -416,8 +416,8 @@
       "id": "shoes",
       "word": "shoes",
       "translation": "鞋子",
-      "x": 1370,
-      "y": 505,
+      "x": 1373,
+      "y": 511,
       "priority": 5.039,
       "minLevel": 4,
       "sourceVisualRegion": "verified-shoes"
@@ -426,8 +426,8 @@
       "id": "window-pane",
       "word": "window pane",
       "translation": "窗格",
-      "x": 170,
-      "y": 200,
+      "x": 189,
+      "y": 184,
       "priority": 6.001,
       "minLevel": 2,
       "sourceVisualRegion": "verified-window"
@@ -436,8 +436,8 @@
       "id": "window-sill",
       "word": "window sill",
       "translation": "窗台",
-      "x": 175,
-      "y": 450,
+      "x": 184,
+      "y": 513,
       "priority": 6.002,
       "minLevel": 3,
       "sourceVisualRegion": "verified-window"
@@ -447,7 +447,7 @@
       "word": "window blind",
       "translation": "百叶帘",
       "x": 170,
-      "y": 90,
+      "y": 133,
       "priority": 6.003,
       "minLevel": 3,
       "sourceVisualRegion": "verified-window"
@@ -456,8 +456,8 @@
       "id": "curtain-fold",
       "word": "curtain fold",
       "translation": "窗帘褶",
-      "x": 280,
-      "y": 250,
+      "x": 318,
+      "y": 258,
       "priority": 6.004,
       "minLevel": 4,
       "sourceVisualRegion": "verified-curtains"
@@ -466,8 +466,8 @@
       "id": "curtain-ring",
       "word": "curtain ring",
       "translation": "窗帘环",
-      "x": 185,
-      "y": 60,
+      "x": 96,
+      "y": 16,
       "priority": 6.005,
       "minLevel": 4,
       "sourceVisualRegion": "verified-curtain-rod"
@@ -476,28 +476,18 @@
       "id": "desk-drawer",
       "word": "desk drawer",
       "translation": "书桌抽屉",
-      "x": 150,
-      "y": 665,
+      "x": 206,
+      "y": 619,
       "priority": 6.006,
       "minLevel": 3,
       "sourceVisualRegion": "verified-desk"
     },
     {
-      "id": "laptop-screen",
-      "word": "laptop screen",
-      "translation": "笔记本屏幕",
-      "x": 135,
-      "y": 575,
-      "priority": 6.007,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-laptop"
-    },
-    {
       "id": "desk-book",
       "word": "desk book",
       "translation": "书桌上的书",
-      "x": 100,
-      "y": 680,
+      "x": 60,
+      "y": 620,
       "priority": 6.008,
       "minLevel": 4,
       "sourceVisualRegion": "verified-desk"
@@ -506,8 +496,8 @@
       "id": "chair-back",
       "word": "chair back",
       "translation": "椅背",
-      "x": 230,
-      "y": 650,
+      "x": 291,
+      "y": 603,
       "priority": 6.009,
       "minLevel": 3,
       "sourceVisualRegion": "verified-chair"
@@ -516,8 +506,8 @@
       "id": "chair-seat",
       "word": "chair seat",
       "translation": "椅座",
-      "x": 215,
-      "y": 730,
+      "x": 196,
+      "y": 738,
       "priority": 6.01,
       "minLevel": 3,
       "sourceVisualRegion": "verified-chair"
@@ -526,8 +516,8 @@
       "id": "chair-leg",
       "word": "chair leg",
       "translation": "椅腿",
-      "x": 180,
-      "y": 840,
+      "x": 326,
+      "y": 842,
       "priority": 6.011,
       "minLevel": 4,
       "sourceVisualRegion": "verified-chair"
@@ -536,48 +526,28 @@
       "id": "pencil",
       "word": "pencil",
       "translation": "铅笔",
-      "x": 50,
-      "y": 505,
+      "x": 54,
+      "y": 501,
       "priority": 6.012,
       "minLevel": 4,
       "sourceVisualRegion": "verified-pencil-cup"
     },
     {
-      "id": "mattress",
-      "word": "mattress",
-      "translation": "床垫",
-      "x": 650,
-      "y": 620,
-      "priority": 6.013,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
       "id": "pillowcase",
       "word": "pillowcase",
       "translation": "枕套",
-      "x": 525,
-      "y": 475,
+      "x": 456,
+      "y": 513,
       "priority": 6.014,
       "minLevel": 4,
       "sourceVisualRegion": "verified-pillow"
     },
     {
-      "id": "bed-sheet",
-      "word": "bed sheet",
-      "translation": "床单",
-      "x": 650,
-      "y": 680,
-      "priority": 6.015,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-duvet"
-    },
-    {
       "id": "blanket-edge",
       "word": "blanket edge",
       "translation": "毛毯边缘",
-      "x": 650,
-      "y": 690,
+      "x": 639,
+      "y": 658,
       "priority": 6.016,
       "minLevel": 4,
       "sourceVisualRegion": "verified-throw-blanket"
@@ -586,8 +556,8 @@
       "id": "headboard-panel",
       "word": "headboard panel",
       "translation": "床头板面",
-      "x": 580,
-      "y": 390,
+      "x": 611,
+      "y": 383,
       "priority": 6.017,
       "minLevel": 3,
       "sourceVisualRegion": "verified-headboard"
@@ -596,8 +566,8 @@
       "id": "bedside-drawer",
       "word": "bedside drawer",
       "translation": "床头柜抽屉",
-      "x": 340,
-      "y": 625,
+      "x": 374,
+      "y": 552,
       "priority": 6.018,
       "minLevel": 4,
       "sourceVisualRegion": "verified-nightstand"
@@ -606,8 +576,8 @@
       "id": "lampshade",
       "word": "lampshade",
       "translation": "灯罩",
-      "x": 350,
-      "y": 410,
+      "x": 336,
+      "y": 405,
       "priority": 6.019,
       "minLevel": 3,
       "sourceVisualRegion": "verified-bedside-lamp"
@@ -616,38 +586,18 @@
       "id": "lamp-base",
       "word": "lamp base",
       "translation": "灯座",
-      "x": 350,
-      "y": 500,
+      "x": 351,
+      "y": 516,
       "priority": 6.02,
       "minLevel": 4,
       "sourceVisualRegion": "verified-bedside-lamp"
     },
     {
-      "id": "bedroom-rug",
-      "word": "bedroom rug",
-      "translation": "卧室地毯",
-      "x": 1000,
-      "y": 780,
-      "priority": 6.021,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-rug"
-    },
-    {
-      "id": "rug-fringe",
-      "word": "rug fringe",
-      "translation": "地毯流苏",
-      "x": 1100,
-      "y": 885,
-      "priority": 6.022,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-rug"
-    },
-    {
       "id": "dresser-drawer",
       "word": "dresser drawer",
       "translation": "斗柜抽屉",
-      "x": 1020,
-      "y": 510,
+      "x": 1033,
+      "y": 519,
       "priority": 6.023,
       "minLevel": 3,
       "sourceVisualRegion": "verified-drawer"
@@ -656,8 +606,8 @@
       "id": "dresser-handle",
       "word": "dresser handle",
       "translation": "斗柜把手",
-      "x": 1010,
-      "y": 510,
+      "x": 924,
+      "y": 499,
       "priority": 6.024,
       "minLevel": 4,
       "sourceVisualRegion": "verified-drawer"
@@ -666,7 +616,7 @@
       "id": "dresser-top",
       "word": "dresser top",
       "translation": "斗柜台面",
-      "x": 1020,
+      "x": 1047,
       "y": 435,
       "priority": 6.025,
       "minLevel": 3,
@@ -676,8 +626,8 @@
       "id": "mirror-frame",
       "word": "mirror frame",
       "translation": "镜框",
-      "x": 1015,
-      "y": 250,
+      "x": 1010,
+      "y": 240,
       "priority": 6.026,
       "minLevel": 3,
       "sourceVisualRegion": "verified-mirror"
@@ -686,8 +636,8 @@
       "id": "vase-branch",
       "word": "vase branch",
       "translation": "花瓶枝条",
-      "x": 930,
-      "y": 350,
+      "x": 956,
+      "y": 344,
       "priority": 6.027,
       "minLevel": 4,
       "sourceVisualRegion": "verified-vase"
@@ -696,8 +646,8 @@
       "id": "tissue",
       "word": "tissue",
       "translation": "纸巾",
-      "x": 850,
-      "y": 470,
+      "x": 840,
+      "y": 455,
       "priority": 6.028,
       "minLevel": 4,
       "sourceVisualRegion": "verified-tissue-box"
@@ -706,8 +656,8 @@
       "id": "plant-leaf",
       "word": "plant leaf",
       "translation": "植物叶片",
-      "x": 280,
-      "y": 450,
+      "x": 319,
+      "y": 492,
       "priority": 6.029,
       "minLevel": 3,
       "sourceVisualRegion": "verified-potted-plant"
@@ -716,8 +666,8 @@
       "id": "plant-pot",
       "word": "plant pot",
       "translation": "花盆",
-      "x": 280,
-      "y": 505,
+      "x": 314,
+      "y": 516,
       "priority": 6.03,
       "minLevel": 4,
       "sourceVisualRegion": "verified-potted-plant"
@@ -726,8 +676,8 @@
       "id": "wardrobe-door",
       "word": "wardrobe door",
       "translation": "衣柜门",
-      "x": 1140,
-      "y": 400,
+      "x": 1161,
+      "y": 356,
       "priority": 6.031,
       "minLevel": 3,
       "sourceVisualRegion": "verified-wardrobe"
@@ -736,8 +686,8 @@
       "id": "wardrobe-handle",
       "word": "wardrobe handle",
       "translation": "衣柜把手",
-      "x": 1150,
-      "y": 350,
+      "x": 1157,
+      "y": 437,
       "priority": 6.032,
       "minLevel": 4,
       "sourceVisualRegion": "verified-wardrobe"
@@ -746,78 +696,48 @@
       "id": "closet-shelf",
       "word": "closet shelf",
       "translation": "衣柜搁板",
-      "x": 1345,
-      "y": 180,
+      "x": 1315,
+      "y": 476,
       "priority": 6.033,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-shelf"
-    },
-    {
-      "id": "rail-bracket",
-      "word": "rail bracket",
-      "translation": "衣杆支架",
-      "x": 1250,
-      "y": 250,
-      "priority": 6.034,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-hanging-rail"
+      "sourceVisualRegion": "shoe-shelf"
     },
     {
       "id": "coat",
       "word": "coat",
       "translation": "外套",
-      "x": 1450,
-      "y": 340,
+      "x": 1475,
+      "y": 441,
       "priority": 6.035,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "sweater",
-      "word": "sweater",
-      "translation": "毛衣",
-      "x": 1300,
-      "y": 180,
-      "priority": 6.036,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-folded-clothes"
+      "sourceVisualRegion": "hanging-coat"
     },
     {
       "id": "shoe-sole",
       "word": "shoe sole",
       "translation": "鞋底",
-      "x": 1340,
-      "y": 500,
+      "x": 1371,
+      "y": 474,
       "priority": 6.037,
       "minLevel": 4,
       "sourceVisualRegion": "verified-shoes"
     },
     {
-      "id": "basket-handle",
-      "word": "basket handle",
-      "translation": "篮子把手",
-      "x": 1440,
-      "y": 700,
-      "priority": 6.038,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-laundry-basket"
-    },
-    {
       "id": "door-hinge",
       "word": "door hinge",
       "translation": "门铰链",
-      "x": 1550,
-      "y": 400,
+      "x": 1557,
+      "y": 450,
       "priority": 6.039,
       "minLevel": 4,
-      "sourceVisualRegion": "whole-bedroom"
+      "sourceVisualRegion": "room-door-hinge"
     },
     {
       "id": "wall-trim",
       "word": "wall trim",
       "translation": "墙饰线",
-      "x": 1500,
-      "y": 60,
+      "x": 1480,
+      "y": 51,
       "priority": 6.04,
       "minLevel": 4,
       "sourceVisualRegion": "whole-bedroom"
@@ -836,8 +756,8 @@
       "id": "floorboard",
       "word": "floorboard",
       "translation": "地板条",
-      "x": 1100,
-      "y": 700,
+      "x": 1218,
+      "y": 680,
       "priority": 6.042,
       "minLevel": 3,
       "sourceVisualRegion": "verified-hardwood-floor"
@@ -846,18 +766,18 @@
       "id": "plant-branch",
       "word": "plant branch",
       "translation": "植物枝条",
-      "x": 300,
-      "y": 430,
+      "x": 218,
+      "y": 464,
       "priority": 6.043,
       "minLevel": 4,
-      "sourceVisualRegion": "verified-potted-plant"
+      "sourceVisualRegion": "sill-plant"
     },
     {
       "id": "pillow-seam",
       "word": "pillow seam",
       "translation": "枕头接缝",
-      "x": 560,
-      "y": 485,
+      "x": 443,
+      "y": 451,
       "priority": 7.001,
       "minLevel": 4,
       "sourceVisualRegion": "verified-pillow"
@@ -866,8 +786,8 @@
       "id": "duvet-fold",
       "word": "duvet fold",
       "translation": "被子褶皱",
-      "x": 675,
-      "y": 700,
+      "x": 700,
+      "y": 531,
       "priority": 7.002,
       "minLevel": 3,
       "sourceVisualRegion": "verified-duvet"
@@ -876,8 +796,8 @@
       "id": "headboard-tuft",
       "word": "headboard tuft",
       "translation": "床头板绗缝",
-      "x": 580,
-      "y": 410,
+      "x": 591,
+      "y": 389,
       "priority": 7.003,
       "minLevel": 4,
       "sourceVisualRegion": "verified-headboard"
@@ -886,7 +806,7 @@
       "id": "rug-border",
       "word": "rug border",
       "translation": "地毯边缘",
-      "x": 1100,
+      "x": 1180,
       "y": 820,
       "priority": 7.004,
       "minLevel": 4,
@@ -896,8 +816,8 @@
       "id": "nightstand-top",
       "word": "nightstand top",
       "translation": "床头柜台面",
-      "x": 340,
-      "y": 560,
+      "x": 394,
+      "y": 525,
       "priority": 7.005,
       "minLevel": 3,
       "sourceVisualRegion": "verified-nightstand"
@@ -906,8 +826,8 @@
       "id": "glass-rim",
       "word": "glass rim",
       "translation": "玻璃杯口",
-      "x": 375,
-      "y": 500,
+      "x": 379,
+      "y": 492,
       "priority": 7.006,
       "minLevel": 4,
       "sourceVisualRegion": "verified-drinking-glass"
@@ -916,8 +836,8 @@
       "id": "desk-top",
       "word": "desk top",
       "translation": "书桌台面",
-      "x": 120,
-      "y": 610,
+      "x": 172,
+      "y": 599,
       "priority": 7.007,
       "minLevel": 2,
       "sourceVisualRegion": "verified-desk"
@@ -926,8 +846,8 @@
       "id": "desk-edge",
       "word": "desk edge",
       "translation": "书桌边缘",
-      "x": 120,
-      "y": 690,
+      "x": 95,
+      "y": 652,
       "priority": 7.008,
       "minLevel": 4,
       "sourceVisualRegion": "verified-desk"
@@ -936,28 +856,18 @@
       "id": "chair-cushion",
       "word": "chair cushion",
       "translation": "椅垫",
-      "x": 225,
-      "y": 740,
+      "x": 207,
+      "y": 730,
       "priority": 7.009,
       "minLevel": 4,
       "sourceVisualRegion": "verified-chair"
     },
     {
-      "id": "laptop-hinge",
-      "word": "laptop hinge",
-      "translation": "笔记本铰链",
-      "x": 135,
-      "y": 585,
-      "priority": 7.01,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-laptop"
-    },
-    {
       "id": "artwork-frame",
       "word": "artwork frame",
       "translation": "装饰画画框",
-      "x": 545,
-      "y": 210,
+      "x": 518,
+      "y": 207,
       "priority": 7.011,
       "minLevel": 3,
       "sourceVisualRegion": "verified-artwork"
@@ -966,8 +876,8 @@
       "id": "ceiling-shade",
       "word": "ceiling shade",
       "translation": "吊灯灯罩",
-      "x": 720,
-      "y": 90,
+      "x": 688,
+      "y": 93,
       "priority": 7.012,
       "minLevel": 2,
       "sourceVisualRegion": "verified-ceiling-light"
@@ -976,8 +886,8 @@
       "id": "curtain-hem",
       "word": "curtain hem",
       "translation": "窗帘下摆",
-      "x": 300,
-      "y": 500,
+      "x": 35,
+      "y": 804,
       "priority": 7.013,
       "minLevel": 3,
       "sourceVisualRegion": "verified-curtains"
@@ -986,8 +896,8 @@
       "id": "window-mullion",
       "word": "window mullion",
       "translation": "窗中梃",
-      "x": 170,
-      "y": 200,
+      "x": 161,
+      "y": 262,
       "priority": 7.014,
       "minLevel": 4,
       "sourceVisualRegion": "verified-window"
@@ -996,8 +906,8 @@
       "id": "dresser-knob",
       "word": "dresser knob",
       "translation": "斗柜圆钮",
-      "x": 1020,
-      "y": 545,
+      "x": 1016,
+      "y": 463,
       "priority": 7.015,
       "minLevel": 4,
       "sourceVisualRegion": "verified-dresser"
@@ -1006,48 +916,28 @@
       "id": "garment-sleeve",
       "word": "garment sleeve",
       "translation": "衣物袖子",
-      "x": 1350,
-      "y": 345,
+      "x": 1345,
+      "y": 384,
       "priority": 7.016,
       "minLevel": 3,
       "sourceVisualRegion": "verified-shirt"
     },
     {
-      "id": "shoe-heel",
-      "word": "shoe heel",
-      "translation": "鞋跟",
-      "x": 1370,
-      "y": 505,
-      "priority": 7.017,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-shoes"
-    },
-    {
       "id": "shelf-basket",
       "word": "shelf basket",
       "translation": "搁板篮",
-      "x": 1370,
-      "y": 185,
+      "x": 1392,
+      "y": 218,
       "priority": 7.018,
       "minLevel": 3,
-      "sourceVisualRegion": "verified-folded-clothes"
-    },
-    {
-      "id": "wardrobe-hinge",
-      "word": "wardrobe hinge",
-      "translation": "衣柜铰链",
-      "x": 1140,
-      "y": 400,
-      "priority": 7.019,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
+      "sourceVisualRegion": "storage-basket"
     },
     {
       "id": "basket-weave",
       "word": "basket weave",
       "translation": "篮子编织纹",
-      "x": 1450,
-      "y": 730,
+      "x": 1507,
+      "y": 699,
       "priority": 7.02,
       "minLevel": 4,
       "sourceVisualRegion": "verified-laundry-basket"
@@ -1056,611 +946,51 @@
       "id": "floor-plank",
       "word": "floor plank",
       "translation": "地板条",
-      "x": 1230,
-      "y": 780,
+      "x": 1450,
+      "y": 868,
       "priority": 7.021,
       "minLevel": 3,
       "sourceVisualRegion": "verified-hardwood-floor"
     },
     {
-      "id": "mattress-seam-pro-1",
-      "word": "mattress seam",
-      "translation": "床垫缝",
-      "x": 415,
-      "y": 398.5,
-      "priority": 7.022,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "fitted-sheet-pro-1",
-      "word": "fitted sheet",
-      "translation": "床笠",
-      "x": 515,
-      "y": 398.5,
-      "priority": 7.023,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "sheet-corner-pro-1",
-      "word": "sheet corner",
-      "translation": "床单角",
-      "x": 615,
-      "y": 398.5,
-      "priority": 7.024,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "duvet-cover-pro-1",
-      "word": "duvet cover",
-      "translation": "被套",
-      "x": 715,
-      "y": 398.5,
-      "priority": 7.025,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "duvet-seam-pro-1",
-      "word": "duvet seam",
-      "translation": "被套缝",
-      "x": 815,
-      "y": 398.5,
-      "priority": 7.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
       "id": "blanket-fringe-pro-1",
       "word": "blanket fringe",
       "translation": "毯子流苏",
-      "x": 915,
-      "y": 398.5,
+      "x": 578,
+      "y": 698,
       "priority": 7.027,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "pillow-insert-pro-1",
-      "word": "pillow insert",
-      "translation": "枕芯",
-      "x": 415,
-      "y": 495.5,
-      "priority": 7.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "pillow-edge-pro-1",
-      "word": "pillow edge",
-      "translation": "枕边",
-      "x": 515,
-      "y": 495.5,
-      "priority": 7.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "pillow-piping-pro-1",
-      "word": "pillow piping",
-      "translation": "枕头滚边",
-      "x": 615,
-      "y": 495.5,
-      "priority": 7.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
+      "sourceVisualRegion": "verified-throw-blanket"
     },
     {
       "id": "bed-runner-pro-1",
       "word": "bed runner",
       "translation": "床尾巾",
-      "x": 715,
-      "y": 495.5,
+      "x": 701,
+      "y": 565,
       "priority": 7.031,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-bed"
+      "sourceVisualRegion": "verified-throw-blanket"
     },
     {
-      "id": "bedspread-pro-1",
-      "word": "bedspread",
-      "translation": "床罩",
-      "x": 815,
-      "y": 495.5,
-      "priority": 7.032,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
+      "id": "alarm-clock",
+      "word": "alarm clock",
+      "translation": "闹钟",
+      "priority": 2.1,
+      "minLevel": 1,
+      "sourceVisualRegion": "bedside-clock",
+      "x": 787,
+      "y": 484
     },
     {
-      "id": "bolster-pro-1",
-      "word": "bolster",
-      "translation": "长枕",
-      "x": 915,
-      "y": 495.5,
-      "priority": 7.033,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "headboard-rail-pro-1",
-      "word": "headboard rail",
-      "translation": "床头板横梁",
-      "x": 415,
-      "y": 592.5,
-      "priority": 7.034,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "headboard-button-pro-1",
-      "word": "headboard button",
-      "translation": "床头扣",
-      "x": 515,
-      "y": 592.5,
-      "priority": 7.035,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "bed-slat-pro-1",
-      "word": "bed slat",
-      "translation": "床板条",
-      "x": 615,
-      "y": 592.5,
-      "priority": 7.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "bedside-shelf-pro-1",
-      "word": "bedside shelf",
-      "translation": "床头搁板",
-      "x": 715,
-      "y": 592.5,
-      "priority": 7.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "bedside-drawer-pull-pro-1",
-      "word": "bedside drawer pull",
-      "translation": "床头抽屉拉手",
-      "x": 815,
-      "y": 592.5,
-      "priority": 7.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "reading-lamp-pro-1",
-      "word": "reading lamp",
-      "translation": "阅读灯",
-      "x": 915,
-      "y": 592.5,
-      "priority": 7.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "lamp-cord-pro-1",
-      "word": "lamp cord",
-      "translation": "灯线",
-      "x": 415,
-      "y": 689.5,
-      "priority": 7.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "curtain-tie-pro-1",
-      "word": "curtain tie",
-      "translation": "窗帘绑带",
-      "x": 515,
-      "y": 689.5,
-      "priority": 7.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "curtain-lining-pro-1",
-      "word": "curtain lining",
-      "translation": "窗帘衬",
-      "x": 615,
-      "y": 689.5,
-      "priority": 7.042,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "rug-pile-pro-1",
-      "word": "rug pile",
-      "translation": "地毯绒面",
-      "x": 715,
-      "y": 689.5,
-      "priority": 7.043,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "rug-corner-pro-1",
-      "word": "rug corner",
-      "translation": "地毯角",
-      "x": 815,
-      "y": 689.5,
-      "priority": 7.044,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "floor-knot-pro-1",
-      "word": "floor knot",
-      "translation": "地板纹理",
-      "x": 915,
-      "y": 689.5,
-      "priority": 7.045,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "wall-molding-pro-1",
-      "word": "wall molding",
-      "translation": "墙面线脚",
-      "x": 415,
-      "y": 786.5,
-      "priority": 7.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "window-latch-pro-1",
-      "word": "window latch",
-      "translation": "窗锁",
-      "x": 515,
-      "y": 786.5,
-      "priority": 7.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "window-frame-pro-1",
-      "word": "window frame",
-      "translation": "窗框",
-      "x": 615,
-      "y": 786.5,
-      "priority": 7.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "coat-hook-plate-pro-1",
-      "word": "coat hook plate",
-      "translation": "衣帽钩底板",
-      "x": 715,
-      "y": 786.5,
-      "priority": 7.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "laundry-rim-pro-1",
-      "word": "laundry rim",
-      "translation": "洗衣篮边",
-      "x": 815,
-      "y": 786.5,
-      "priority": 7.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "plant-pot-rim-pro-1",
-      "word": "plant pot rim",
-      "translation": "花盆边",
-      "x": 915,
-      "y": 786.5,
-      "priority": 7.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-bed"
-    },
-    {
-      "id": "wardrobe-door-panel-pro-2",
-      "word": "wardrobe door panel",
-      "translation": "衣柜门板",
-      "x": 1157.08,
-      "y": 157,
-      "priority": 7.052,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "wardrobe-door-edge-pro-2",
-      "word": "wardrobe door edge",
-      "translation": "衣柜门边",
-      "x": 1221.25,
-      "y": 157,
-      "priority": 7.053,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "door-handle-plate-pro-2",
-      "word": "door handle plate",
-      "translation": "门把手底板",
-      "x": 1285.42,
-      "y": 157,
-      "priority": 7.054,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "hinge-leaf-pro-2",
-      "word": "hinge leaf",
-      "translation": "铰链页片",
-      "x": 1349.58,
-      "y": 157,
-      "priority": 7.055,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "hinge-pin-pro-2",
-      "word": "hinge pin",
-      "translation": "铰链销",
-      "x": 1413.75,
-      "y": 157,
-      "priority": 7.056,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "shelf-support-pro-2",
-      "word": "shelf support",
-      "translation": "搁板支撑",
-      "x": 1477.92,
-      "y": 157,
-      "priority": 7.057,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "shelf-divider-pro-2",
-      "word": "shelf divider",
-      "translation": "搁板隔板",
-      "x": 1157.08,
-      "y": 271,
-      "priority": 7.058,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "shelf-edge-pro-2",
-      "word": "shelf edge",
-      "translation": "搁板边缘",
-      "x": 1221.25,
-      "y": 271,
-      "priority": 7.059,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "clothes-rail-end-pro-2",
-      "word": "clothes rail end",
-      "translation": "衣杆端头",
-      "x": 1285.42,
-      "y": 271,
-      "priority": 7.06,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "hanger-hook-pro-2",
-      "word": "hanger hook",
-      "translation": "衣架挂钩",
-      "x": 1349.58,
-      "y": 271,
-      "priority": 7.061,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "hanger-shoulder-pro-2",
-      "word": "hanger shoulder",
-      "translation": "衣架肩",
-      "x": 1413.75,
-      "y": 271,
-      "priority": 7.062,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "shirt-collar-pro-2",
-      "word": "shirt collar",
-      "translation": "衬衫领",
-      "x": 1477.92,
-      "y": 271,
-      "priority": 7.063,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "shirt-cuff-pro-2",
-      "word": "shirt cuff",
-      "translation": "衬衫袖口",
-      "x": 1157.08,
-      "y": 385,
-      "priority": 7.064,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "garment-hem-pro-2",
-      "word": "garment hem",
-      "translation": "衣物下摆",
-      "x": 1221.25,
-      "y": 385,
-      "priority": 7.065,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "jacket-lapel-pro-2",
-      "word": "jacket lapel",
-      "translation": "夹克翻领",
-      "x": 1285.42,
-      "y": 385,
-      "priority": 7.066,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "jacket-sleeve-pro-2",
-      "word": "jacket sleeve",
-      "translation": "夹克袖",
-      "x": 1349.58,
-      "y": 385,
-      "priority": 7.067,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "trouser-waistband-pro-2",
-      "word": "trouser waistband",
-      "translation": "裤腰",
-      "x": 1413.75,
-      "y": 385,
-      "priority": 7.068,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "trouser-hem-pro-2",
-      "word": "trouser hem",
-      "translation": "裤脚",
-      "x": 1477.92,
-      "y": 385,
-      "priority": 7.069,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "skirt-fold-pro-2",
-      "word": "skirt fold",
-      "translation": "裙褶",
-      "x": 1157.08,
-      "y": 499,
-      "priority": 7.07,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "sweater-cuff-pro-2",
-      "word": "sweater cuff",
-      "translation": "毛衣袖口",
-      "x": 1221.25,
-      "y": 499,
-      "priority": 7.071,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "belt-loop-pro-2",
-      "word": "belt loop",
-      "translation": "皮带环",
-      "x": 1285.42,
-      "y": 499,
-      "priority": 7.072,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "belt-buckle-pro-2",
-      "word": "belt buckle",
-      "translation": "皮带扣",
-      "x": 1349.58,
-      "y": 499,
-      "priority": 7.073,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "shoe-lace-pro-2",
-      "word": "shoe lace",
-      "translation": "鞋带",
-      "x": 1413.75,
-      "y": 499,
-      "priority": 7.074,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "shoe-sole-edge-pro-2",
-      "word": "shoe sole edge",
-      "translation": "鞋底边",
-      "x": 1477.92,
-      "y": 499,
-      "priority": 7.075,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "shoebox-lid-pro-2",
-      "word": "shoebox lid",
-      "translation": "鞋盒盖",
-      "x": 1157.08,
-      "y": 613,
-      "priority": 7.076,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "storage-basket-pro-2",
-      "word": "storage basket",
-      "translation": "收纳篮",
-      "x": 1221.25,
-      "y": 613,
-      "priority": 7.077,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "drawer-front-pro-2",
-      "word": "drawer front",
-      "translation": "抽屉面",
-      "x": 1285.42,
-      "y": 613,
-      "priority": 7.078,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "drawer-handle-pro-2",
-      "word": "drawer handle",
-      "translation": "抽屉把手",
-      "x": 1349.58,
-      "y": 613,
-      "priority": 7.079,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "wardrobe-side-panel-pro-2",
-      "word": "wardrobe side panel",
-      "translation": "衣柜侧板",
-      "x": 1413.75,
-      "y": 613,
-      "priority": 7.08,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
-    },
-    {
-      "id": "wardrobe-floor-pro-2",
-      "word": "wardrobe floor",
-      "translation": "衣柜底板",
-      "x": 1477.92,
-      "y": 613,
-      "priority": 7.081,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-wardrobe"
+      "id": "slippers",
+      "word": "slippers",
+      "translation": "拖鞋",
+      "priority": 2.2,
+      "minLevel": 1,
+      "sourceVisualRegion": "floor-slippers",
+      "x": 1339,
+      "y": 841
     }
   ],
   "portals": [
@@ -1678,20 +1008,29 @@
     }
   ],
   "anchorAudit": {
-    "status": "human-verified",
+    "status": "image-reviewed",
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/bedroom-premium-v2.jpg",
     "reviewedAssetSha256": "d0f4321616d608d4fe3d6686c4e530da8bae8c166074b224c9774cd49ae9901a",
-    "rationale": "Re-anchored every retained term to a distinct object or part in the bright bedroom photograph; the expanded set names readable bedding, desk, storage, textile and room-structure details without restoring activity words, and the portal remains bounded to the complete open wardrobe entrance on the right. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
+    "rationale": "The bedroom photograph was checked against all 106 former image words. The twin-bell clock and grey slippers have been restored. Visible parts are distinguished from the closed laptop screen and hinge, hidden mattress, concealed wardrobe hardware and the bound rug edge. The entrance covers the open wardrobe.",
     "previousLabelCount": 175,
-    "retainedLabelCount": 164,
-    "removedLabelCount": 11,
+    "retainedLabelCount": 97,
+    "removedLabelCount": 78,
     "removedExamples": [
       "sleep",
       "dream",
       "cozy",
-      "alarm clock",
-      "slippers"
+      "laptop screen",
+      "mattress",
+      "bed sheet",
+      "bedroom rug",
+      "rug fringe",
+      "rail bracket",
+      "sweater",
+      "basket handle",
+      "laptop hinge",
+      "shoe heel",
+      "wardrobe hinge"
     ]
   },
   "detailZones": [
@@ -1718,52 +1057,22 @@
         "drinking-glass",
         "bed-frame",
         "bed-leg",
-        "mattress",
         "pillowcase",
-        "bed-sheet",
         "blanket-edge",
         "headboard-panel",
         "bedside-drawer",
         "lampshade",
         "lamp-base",
-        "bedroom-rug",
-        "rug-fringe",
         "pillow-seam",
         "duvet-fold",
         "headboard-tuft",
-        "rug-border",
         "nightstand-top",
         "glass-rim",
-        "mattress-seam-pro-1",
-        "fitted-sheet-pro-1",
-        "sheet-corner-pro-1",
-        "duvet-cover-pro-1",
-        "duvet-seam-pro-1",
         "blanket-fringe-pro-1",
-        "pillow-insert-pro-1",
-        "pillow-edge-pro-1",
-        "pillow-piping-pro-1",
         "bed-runner-pro-1",
-        "bedspread-pro-1",
-        "bolster-pro-1",
-        "headboard-rail-pro-1",
-        "headboard-button-pro-1",
-        "bed-slat-pro-1",
-        "bedside-shelf-pro-1",
-        "bedside-drawer-pull-pro-1",
-        "reading-lamp-pro-1",
-        "lamp-cord-pro-1",
-        "curtain-tie-pro-1",
-        "curtain-lining-pro-1",
-        "rug-pile-pro-1",
-        "rug-corner-pro-1",
-        "floor-knot-pro-1",
-        "wall-molding-pro-1",
-        "window-latch-pro-1",
-        "window-frame-pro-1",
-        "coat-hook-plate-pro-1",
-        "laundry-rim-pro-1",
-        "plant-pot-rim-pro-1"
+        "tissue",
+        "tissue-box",
+        "alarm-clock"
       ]
     },
     {
@@ -1783,7 +1092,6 @@
         "pencil-cup",
         "potted-plant",
         "desk-drawer",
-        "laptop-screen",
         "desk-book",
         "chair-back",
         "chair-seat",
@@ -1791,11 +1099,9 @@
         "pencil",
         "plant-leaf",
         "plant-pot",
-        "window-sill",
         "desk-top",
         "desk-edge",
-        "chair-cushion",
-        "laptop-hinge"
+        "chair-cushion"
       ]
     },
     {
@@ -1806,7 +1112,7 @@
       "x": 0,
       "y": 0,
       "width": 730,
-      "height": 535,
+      "height": 814,
       "targetScale": 2.2,
       "labelIds": [
         "window",
@@ -1822,7 +1128,8 @@
         "artwork-frame",
         "ceiling-shade",
         "curtain-hem",
-        "window-mullion"
+        "window-mullion",
+        "window-sill"
       ]
     },
     {
@@ -1845,7 +1152,6 @@
         "drawer-pull",
         "vase",
         "books",
-        "tissue-box",
         "coat-hook",
         "hanging-rail",
         "hanger",
@@ -1858,51 +1164,15 @@
         "dresser-top",
         "mirror-frame",
         "vase-branch",
-        "tissue",
         "wardrobe-door",
         "wardrobe-handle",
         "closet-shelf",
-        "rail-bracket",
         "coat",
-        "sweater",
         "shoe-sole",
-        "basket-handle",
         "dresser-knob",
         "garment-sleeve",
-        "shoe-heel",
         "shelf-basket",
-        "wardrobe-hinge",
-        "basket-weave",
-        "wardrobe-door-panel-pro-2",
-        "wardrobe-door-edge-pro-2",
-        "door-handle-plate-pro-2",
-        "hinge-leaf-pro-2",
-        "hinge-pin-pro-2",
-        "shelf-support-pro-2",
-        "shelf-divider-pro-2",
-        "shelf-edge-pro-2",
-        "clothes-rail-end-pro-2",
-        "hanger-hook-pro-2",
-        "hanger-shoulder-pro-2",
-        "shirt-collar-pro-2",
-        "shirt-cuff-pro-2",
-        "garment-hem-pro-2",
-        "jacket-lapel-pro-2",
-        "jacket-sleeve-pro-2",
-        "trouser-waistband-pro-2",
-        "trouser-hem-pro-2",
-        "skirt-fold-pro-2",
-        "sweater-cuff-pro-2",
-        "belt-loop-pro-2",
-        "belt-buckle-pro-2",
-        "shoe-lace-pro-2",
-        "shoe-sole-edge-pro-2",
-        "shoebox-lid-pro-2",
-        "storage-basket-pro-2",
-        "drawer-front-pro-2",
-        "drawer-handle-pro-2",
-        "wardrobe-side-panel-pro-2",
-        "wardrobe-floor-pro-2"
+        "basket-weave"
       ]
     },
     {
@@ -1920,7 +1190,9 @@
         "wall-trim",
         "ceiling",
         "floorboard",
-        "floor-plank"
+        "floor-plank",
+        "rug-border",
+        "slippers"
       ]
     }
   ],
@@ -1947,19 +1219,19 @@
       "id": "verified-bed",
       "description": "Complete upholstered bed at center left",
       "kind": "object",
-      "x": 365,
+      "x": 382,
       "y": 350,
-      "width": 600,
-      "height": 485
+      "width": 684,
+      "height": 487
     },
     {
       "id": "verified-window",
       "description": "Large multi-pane daylight window on the left",
       "kind": "object",
-      "x": 70,
-      "y": 70,
-      "width": 235,
-      "height": 415
+      "x": 66,
+      "y": 64,
+      "width": 216,
+      "height": 470
     },
     {
       "id": "verified-wardrobe",
@@ -1992,10 +1264,10 @@
       "id": "verified-rug",
       "description": "Large patterned rug beneath the bed",
       "kind": "object",
-      "x": 265,
-      "y": 665,
-      "width": 1125,
-      "height": 235
+      "x": 271,
+      "y": 640,
+      "width": 1122,
+      "height": 260
     },
     {
       "id": "verified-ceiling-light",
@@ -2047,9 +1319,9 @@
       "description": "Cream curtains framing the left window",
       "kind": "object",
       "x": 0,
-      "y": 20,
-      "width": 340,
-      "height": 515
+      "y": 0,
+      "width": 365,
+      "height": 813
     },
     {
       "id": "verified-chair",
@@ -2064,10 +1336,10 @@
       "id": "verified-mirror",
       "description": "Round wall mirror above the dresser",
       "kind": "object",
-      "x": 900,
-      "y": 240,
-      "width": 190,
-      "height": 200
+      "x": 936,
+      "y": 236,
+      "width": 140,
+      "height": 170
     },
     {
       "id": "verified-laundry-basket",
@@ -2100,19 +1372,19 @@
       "id": "verified-throw-blanket",
       "description": "Green woven throw blanket across the duvet",
       "kind": "object",
-      "x": 430,
-      "y": 540,
-      "width": 390,
-      "height": 170
+      "x": 441,
+      "y": 536,
+      "width": 552,
+      "height": 184
     },
     {
       "id": "verified-drawer",
       "description": "Upper wooden drawer in the dresser",
       "kind": "part",
-      "x": 890,
-      "y": 455,
-      "width": 215,
-      "height": 85
+      "x": 883,
+      "y": 438,
+      "width": 186,
+      "height": 150
     },
     {
       "id": "verified-potted-plant",
@@ -2154,19 +1426,19 @@
       "id": "verified-curtain-rod",
       "description": "Dark metal rod above the window",
       "kind": "part",
-      "x": 0,
-      "y": 25,
-      "width": 370,
-      "height": 60
+      "x": 42,
+      "y": 0,
+      "width": 316,
+      "height": 115
     },
     {
       "id": "verified-drawer-pull",
       "description": "Round black pull on the dresser drawer",
       "kind": "part",
-      "x": 955,
-      "y": 480,
-      "width": 60,
-      "height": 55
+      "x": 1009,
+      "y": 503,
+      "width": 15,
+      "height": 14
     },
     {
       "id": "verified-vase",
@@ -2271,10 +1543,10 @@
       "id": "verified-shelf",
       "description": "Upper wooden wardrobe shelf",
       "kind": "part",
-      "x": 1220,
-      "y": 145,
-      "width": 265,
-      "height": 55
+      "x": 1278,
+      "y": 228,
+      "width": 143,
+      "height": 22
     },
     {
       "id": "verified-folded-clothes",
@@ -2293,6 +1565,416 @@
       "y": 450,
       "width": 230,
       "height": 105
+    },
+    {
+      "id": "bedside-clock",
+      "description": "Twin-bell alarm clock on the right-hand bedside table",
+      "kind": "object",
+      "x": 771,
+      "y": 455,
+      "width": 34,
+      "height": 48
+    },
+    {
+      "id": "floor-slippers",
+      "description": "Pair of grey house slippers on the oak floor",
+      "kind": "object",
+      "x": 1260,
+      "y": 793,
+      "width": 147,
+      "height": 72
+    },
+    {
+      "id": "sill-plant",
+      "description": "Leafy potted plant on the white window sill",
+      "kind": "object",
+      "x": 164,
+      "y": 406,
+      "width": 114,
+      "height": 98
+    },
+    {
+      "id": "shoe-shelf",
+      "description": "Upper shoe rack board directly under the light shoes",
+      "kind": "part",
+      "x": 1280,
+      "y": 464,
+      "width": 143,
+      "height": 21
+    },
+    {
+      "id": "storage-basket",
+      "description": "Woven basket above the wardrobe hanging rail",
+      "kind": "object",
+      "x": 1354,
+      "y": 193,
+      "width": 71,
+      "height": 42
+    },
+    {
+      "id": "hanging-coat",
+      "description": "Green outer garment underneath the black wall hooks",
+      "kind": "object",
+      "x": 1438,
+      "y": 216,
+      "width": 81,
+      "height": 315
+    },
+    {
+      "id": "room-door-hinge",
+      "description": "Middle dark hinge on the far-right room door",
+      "kind": "part",
+      "x": 1553,
+      "y": 430,
+      "width": 11,
+      "height": 43
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "mattress-seam-pro-1",
+      "word": "mattress seam",
+      "translation": "床垫缝"
+    },
+    {
+      "id": "fitted-sheet-pro-1",
+      "word": "fitted sheet",
+      "translation": "床笠"
+    },
+    {
+      "id": "sheet-corner-pro-1",
+      "word": "sheet corner",
+      "translation": "床单角"
+    },
+    {
+      "id": "duvet-cover-pro-1",
+      "word": "duvet cover",
+      "translation": "被套"
+    },
+    {
+      "id": "duvet-seam-pro-1",
+      "word": "duvet seam",
+      "translation": "被套缝"
+    },
+    {
+      "id": "pillow-insert-pro-1",
+      "word": "pillow insert",
+      "translation": "枕芯"
+    },
+    {
+      "id": "pillow-edge-pro-1",
+      "word": "pillow edge",
+      "translation": "枕边"
+    },
+    {
+      "id": "pillow-piping-pro-1",
+      "word": "pillow piping",
+      "translation": "枕头滚边"
+    },
+    {
+      "id": "bedspread-pro-1",
+      "word": "bedspread",
+      "translation": "床罩"
+    },
+    {
+      "id": "bolster-pro-1",
+      "word": "bolster",
+      "translation": "长枕"
+    },
+    {
+      "id": "headboard-rail-pro-1",
+      "word": "headboard rail",
+      "translation": "床头板横梁"
+    },
+    {
+      "id": "headboard-button-pro-1",
+      "word": "headboard button",
+      "translation": "床头扣"
+    },
+    {
+      "id": "bed-slat-pro-1",
+      "word": "bed slat",
+      "translation": "床板条"
+    },
+    {
+      "id": "bedside-shelf-pro-1",
+      "word": "bedside shelf",
+      "translation": "床头搁板"
+    },
+    {
+      "id": "bedside-drawer-pull-pro-1",
+      "word": "bedside drawer pull",
+      "translation": "床头抽屉拉手"
+    },
+    {
+      "id": "reading-lamp-pro-1",
+      "word": "reading lamp",
+      "translation": "阅读灯"
+    },
+    {
+      "id": "lamp-cord-pro-1",
+      "word": "lamp cord",
+      "translation": "灯线"
+    },
+    {
+      "id": "curtain-tie-pro-1",
+      "word": "curtain tie",
+      "translation": "窗帘绑带"
+    },
+    {
+      "id": "curtain-lining-pro-1",
+      "word": "curtain lining",
+      "translation": "窗帘衬"
+    },
+    {
+      "id": "rug-pile-pro-1",
+      "word": "rug pile",
+      "translation": "地毯绒面"
+    },
+    {
+      "id": "rug-corner-pro-1",
+      "word": "rug corner",
+      "translation": "地毯角"
+    },
+    {
+      "id": "floor-knot-pro-1",
+      "word": "floor knot",
+      "translation": "地板纹理"
+    },
+    {
+      "id": "wall-molding-pro-1",
+      "word": "wall molding",
+      "translation": "墙面线脚"
+    },
+    {
+      "id": "window-latch-pro-1",
+      "word": "window latch",
+      "translation": "窗锁"
+    },
+    {
+      "id": "window-frame-pro-1",
+      "word": "window frame",
+      "translation": "窗框"
+    },
+    {
+      "id": "coat-hook-plate-pro-1",
+      "word": "coat hook plate",
+      "translation": "衣帽钩底板"
+    },
+    {
+      "id": "laundry-rim-pro-1",
+      "word": "laundry rim",
+      "translation": "洗衣篮边"
+    },
+    {
+      "id": "plant-pot-rim-pro-1",
+      "word": "plant pot rim",
+      "translation": "花盆边"
+    },
+    {
+      "id": "wardrobe-door-panel-pro-2",
+      "word": "wardrobe door panel",
+      "translation": "衣柜门板"
+    },
+    {
+      "id": "wardrobe-door-edge-pro-2",
+      "word": "wardrobe door edge",
+      "translation": "衣柜门边"
+    },
+    {
+      "id": "door-handle-plate-pro-2",
+      "word": "door handle plate",
+      "translation": "门把手底板"
+    },
+    {
+      "id": "hinge-leaf-pro-2",
+      "word": "hinge leaf",
+      "translation": "铰链页片"
+    },
+    {
+      "id": "hinge-pin-pro-2",
+      "word": "hinge pin",
+      "translation": "铰链销"
+    },
+    {
+      "id": "shelf-support-pro-2",
+      "word": "shelf support",
+      "translation": "搁板支撑"
+    },
+    {
+      "id": "shelf-divider-pro-2",
+      "word": "shelf divider",
+      "translation": "搁板隔板"
+    },
+    {
+      "id": "shelf-edge-pro-2",
+      "word": "shelf edge",
+      "translation": "搁板边缘"
+    },
+    {
+      "id": "clothes-rail-end-pro-2",
+      "word": "clothes rail end",
+      "translation": "衣杆端头"
+    },
+    {
+      "id": "hanger-hook-pro-2",
+      "word": "hanger hook",
+      "translation": "衣架挂钩"
+    },
+    {
+      "id": "hanger-shoulder-pro-2",
+      "word": "hanger shoulder",
+      "translation": "衣架肩"
+    },
+    {
+      "id": "shirt-collar-pro-2",
+      "word": "shirt collar",
+      "translation": "衬衫领"
+    },
+    {
+      "id": "shirt-cuff-pro-2",
+      "word": "shirt cuff",
+      "translation": "衬衫袖口"
+    },
+    {
+      "id": "garment-hem-pro-2",
+      "word": "garment hem",
+      "translation": "衣物下摆"
+    },
+    {
+      "id": "jacket-lapel-pro-2",
+      "word": "jacket lapel",
+      "translation": "夹克翻领"
+    },
+    {
+      "id": "jacket-sleeve-pro-2",
+      "word": "jacket sleeve",
+      "translation": "夹克袖"
+    },
+    {
+      "id": "trouser-waistband-pro-2",
+      "word": "trouser waistband",
+      "translation": "裤腰"
+    },
+    {
+      "id": "trouser-hem-pro-2",
+      "word": "trouser hem",
+      "translation": "裤脚"
+    },
+    {
+      "id": "skirt-fold-pro-2",
+      "word": "skirt fold",
+      "translation": "裙褶"
+    },
+    {
+      "id": "sweater-cuff-pro-2",
+      "word": "sweater cuff",
+      "translation": "毛衣袖口"
+    },
+    {
+      "id": "belt-loop-pro-2",
+      "word": "belt loop",
+      "translation": "皮带环"
+    },
+    {
+      "id": "belt-buckle-pro-2",
+      "word": "belt buckle",
+      "translation": "皮带扣"
+    },
+    {
+      "id": "shoe-lace-pro-2",
+      "word": "shoe lace",
+      "translation": "鞋带"
+    },
+    {
+      "id": "shoe-sole-edge-pro-2",
+      "word": "shoe sole edge",
+      "translation": "鞋底边"
+    },
+    {
+      "id": "shoebox-lid-pro-2",
+      "word": "shoebox lid",
+      "translation": "鞋盒盖"
+    },
+    {
+      "id": "storage-basket-pro-2",
+      "word": "storage basket",
+      "translation": "收纳篮"
+    },
+    {
+      "id": "drawer-front-pro-2",
+      "word": "drawer front",
+      "translation": "抽屉面"
+    },
+    {
+      "id": "drawer-handle-pro-2",
+      "word": "drawer handle",
+      "translation": "抽屉把手"
+    },
+    {
+      "id": "wardrobe-side-panel-pro-2",
+      "word": "wardrobe side panel",
+      "translation": "衣柜侧板"
+    },
+    {
+      "id": "wardrobe-floor-pro-2",
+      "word": "wardrobe floor",
+      "translation": "衣柜底板"
+    },
+    {
+      "id": "laptop-screen",
+      "word": "laptop screen",
+      "translation": "笔记本屏幕"
+    },
+    {
+      "id": "mattress",
+      "word": "mattress",
+      "translation": "床垫"
+    },
+    {
+      "id": "bed-sheet",
+      "word": "bed sheet",
+      "translation": "床单"
+    },
+    {
+      "id": "bedroom-rug",
+      "word": "bedroom rug",
+      "translation": "卧室地毯"
+    },
+    {
+      "id": "rug-fringe",
+      "word": "rug fringe",
+      "translation": "地毯流苏"
+    },
+    {
+      "id": "rail-bracket",
+      "word": "rail bracket",
+      "translation": "衣杆支架"
+    },
+    {
+      "id": "sweater",
+      "word": "sweater",
+      "translation": "毛衣"
+    },
+    {
+      "id": "basket-handle",
+      "word": "basket handle",
+      "translation": "篮子把手"
+    },
+    {
+      "id": "laptop-hinge",
+      "word": "laptop hinge",
+      "translation": "笔记本铰链"
+    },
+    {
+      "id": "shoe-heel",
+      "word": "shoe heel",
+      "translation": "鞋跟"
+    },
+    {
+      "id": "wardrobe-hinge",
+      "word": "wardrobe hinge",
+      "translation": "衣柜铰链"
     }
   ]
 }

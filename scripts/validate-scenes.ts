@@ -109,7 +109,7 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   // Acute-care scenes retain only visible triage, resuscitation, examination,
   // theatre, scrub, sterile-store and recovery fixtures.
   "emergency-department": 90,
-  "emergency-triage-reception": 302,
+  "emergency-triage-reception": 291,
   "emergency-assessment-bay": 145,
   "operating-theatre": 90,
   "post-anesthesia-care-unit": 120,
@@ -222,9 +222,9 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "school-art-studio": 145,
   "school-music-room": 145,
   "school-infirmary": 145,
-  "school-science-preparation-room": 145,
+  "school-science-preparation-room": 103,
   "school-corridor": 145,
-  "school-science-laboratory": 145,
+  "school-science-laboratory": 108,
   "school-dining-hall": 145,
   "school-catering-kitchen": 145,
   // The terminal locker crop supports 75 individually placed hardware,
@@ -236,12 +236,9 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "chloroplast-interior": 32,
 };
 const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
-  // The final bright park raster resolves separate bridge, pond, playground,
-  // fountain, gazebo, oak, bench, daisy and picnic parts without activity or
-  // wildlife inference; the ceiling blocks ornamental padding.
-  // The final park raster also resolves bridge arches, pond waterlines, plant
-  // veins, bark grooves, root forks and small fixture parts for 174 anchors.
-  "city-park": 174,
+  // The park illustration resolves 105 separate points. The nine additional
+  // names for obscured details and already-labelled objects live in its index.
+  "city-park": 105,
   "city-street": 145,
   // The remaining 24 home terms are searchable without a pin on the cutaway.
   apartment: 149,
@@ -259,7 +256,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The remaining clinical and concealed equipment terms belong in the index.
   "hemodialysis-unit": 106,
   "emergency-department": 108,
-  "emergency-triage-reception": 302,
+  "emergency-triage-reception": 291,
   // Keep the assessment scene bounded to its seven visually reviewed object groups.
   "emergency-assessment-bay": 148,
   "operating-theatre": 109,
@@ -314,7 +311,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   "hotel-exterior": 69,
   "hotel-lobby-rooms": 107,
   "supermarket-backroom": 143,
-  "supermarket-checkout-station": 144,
+  "supermarket-checkout-station": 123,
   "refrigerated-display-case": 141,
   "supermarket-produce-department": 150,
   "produce-weighing-station": 150,
@@ -322,8 +319,8 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The bright gallery resolves separate fossil, optical, robotic, physics and
   // life-science parts; the ceiling blocks roles, venues and signage claims.
   // The final pixel pass also retains separately visible fossil, telescope,
-  // microscope, robot, optics and anatomy subparts for a 206-anchor set.
-  "science-museum": 206,
+  // microscope, robot, optics and anatomy subparts for a 149-anchor set.
+  "science-museum": 149,
   // The reviewed photograph grounds 139 objects and parts. The scene index
   // also retains vocabulary for objects that cannot be identified here.
   kitchen: 139,
@@ -334,9 +331,8 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The closed toilet, cabinet and shower hardware support 104 photo points.
   // The index retains the other words, including concealed hinges and drains.
   bathroom: 104,
-  // The bright bedroom resolves separate bedding, study, window, storage and
-  // room-finish parts; the ceiling blocks moods, actions and hidden routines.
-  bedroom: 164,
+  // The clock and slippers are visible. Concealed hardware and bedding stay in the index.
+  bedroom: 97,
   // Fifty further railway and concourse terms are available in the index.
   "transit-hub": 125,
   // The wide cafe photo and its pastry close-up each have their own reviewed anchors.
@@ -354,7 +350,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The bright pond raster resolves distinct emergent leaves and seed heads,
   // floating-garden parts, water ripples, shallow-water life, bank textures and
   // external frog details; the ceiling blocks absent wildlife and behaviors.
-  "pond-edge": 65,
+  "pond-edge": 62,
   // The bright frog portrait resolves separate head, skin, limb, toe and
   // supporting-stone details; the ceiling blocks internal anatomy, life stages
   // and behavior that are not visible in the single resting frame.
@@ -366,14 +362,13 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The cutaway exposes 63 distinct parts and surfaces. Hidden equipment
   // such as the brake disc and emergency hammer stays in the scene index.
   "electric-bus": 63,
-  "human-body": 90,
+  "human-body": 60,
   // The cabin, underfloor cabinet and exposed running gear have 68 distinct
   // photo points. The slab has no separate sleeper, and bearings are hidden.
   "train-carriage": 68,
-  // The bright bogie raster resolves frame welds/ribs, wheel and motor
-  // subparts, suspension seats, linkage pins and track fasteners; the ceiling
-  // blocks maintenance actions, failure states and hidden load concepts.
-  "rail-bogie": 95,
+  // The bogie photo exposes the brake disc, coupling and spring seats.
+  // Concealed bearings, drive internals and unidentified links stay in the index.
+  "rail-bogie": 49,
   // The photo supports 100 platform, train, catenary and track points.
   // The scene index also includes fasteners and joints too small to identify.
   "railway-platform": 100,
@@ -392,9 +387,9 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   "school-art-studio": 155,
   "school-music-room": 155,
   "school-infirmary": 155,
-  "school-science-preparation-room": 155,
+  "school-science-preparation-room": 103,
   "school-corridor": 155,
-  "school-science-laboratory": 155,
+  "school-science-laboratory": 108,
   "school-dining-hall": 155,
   "school-catering-kitchen": 155,
   // Lock the visible-object ceiling to the reviewed 75-label crop; do not pad
@@ -403,29 +398,24 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The bright cutaway resolves chamber walls, individual cusps, connected
   // vessel openings, coronary surface branches and a readable red-cell rim;
   // the ceiling still excludes invisible physiology and conduction claims.
-  heart: 91,
+  heart: 61,
   // The bright capillary cutaway resolves endothelial boundaries, distinct
   // red-cell surfaces, a membrane/cytoskeleton mesh, neutrophil granules and
   // platelet projections; the ceiling blocks unsupported immune processes.
-  "blood-cell": 91,
+  "blood-cell": 61,
   // The bright garden resolves greenhouse fittings, raised-bed crops, tools,
   // compost, rain collection and a flowering border; the ceiling blocks
   // gardening activities and inferred ecological processes.
-  "community-garden": 163,
-  // The greenhouse raster resolves shell hardware, benches, propagation trays,
-  // soil, aisle equipment and the complete tomato portal; the ceiling blocks
-  // invisible growing processes and climate claims. The focused propagation
-  // crop adds eleven individually visible tray, seedling and pot parts.
-  "greenhouse-interior": 112,
-  // The close tomato raster resolves external stem, leaf, flower, fruit,
-  // support, substrate and pest evidence; the ceiling blocks invisible plant
-  // physiology and unsupported underground structures.
-  "tomato-plant": 99,
-  // The final workbench raster resolves timber joints, containers, seedlings,
-  // tool edges and watering fittings; the ceiling blocks actions and claims
-  // about plant health or material quality. The focused lower-shelf crop adds
-  // twelve visible sack, pot, fibre and shelf parts.
-  "potting-workbench": 116,
+  "community-garden": 74,
+  // The upper workbench and lower seedling flat have distinct visible parts.
+  // Unseen tray undersides and unresolved glasshouse hardware stay in the index.
+  "greenhouse-interior": 69,
+  // The tomato study has 58 distinct visible anchors. Cropped tips,
+  // indistinct fittings and alternate names for the same part stay in the index.
+  "tomato-plant": 58,
+  // The workbench review separates tools, timber edges and eleven focused
+  // lower-shelf parts. Alternate names for the same part stay in the index.
+  "potting-workbench": 79,
   // The photographed wardrobe resolves a complete cabinet, garment rack,
   // shirt construction and accessory shelf; the ceiling blocks fabric and
   // stitching claims while allowing the reviewed 60-anchor set.
@@ -438,11 +428,11 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The final gas-exchange cutaway resolves airway, alveolar, barrier,
   // capillary, erythrocyte and molecular parts; the ceiling blocks invisible
   // gas metrics and process claims.
-  "oxygen-molecule": 90,
+  "oxygen-molecule": 60,
   // The alpha2-beta2 render resolves four hemes, colored globin ribbons,
   // central interfaces and one enlarged coordination pocket; the ceiling
   // blocks invisible affinity, disease and binding-behavior claims.
-  hemoglobin: 81,
+  hemoglobin: 51,
   // The final chloroplast raster resolves separate grana, lamella, DNA,
   // stromal-particle and membrane-complex details without process padding.
   "chloroplast-interior": 51,
@@ -498,7 +488,7 @@ const FORBIDDEN_UNGROUNDED: Readonly<Record<string, readonly string[]>> = {
     "watertight",
   ],
   "pond-edge": ["heron", "kingfisher", "turtle", "fish jumping", "swimming", "hunting"],
-  bedroom: ["sleep", "dream", "cozy", "alarm clock", "slippers"],
+  bedroom: ["sleep", "dream", "cozy", "laptop screen", "laptop hinge", "wardrobe hinge", "rug fringe", "bed sheet", "mattress"],
   bathroom: ["humidity", "cleanliness", "hot water"],
   "railway-platform": ["bicycle", "drainage channel", "station sign"],
   "electric-bus": [
@@ -661,10 +651,31 @@ const DEPARTURE_BOARD_CODES = new Map([
   ["airport-flight-information-region-a04", "A04"],
 ]);
 
+function rejectLegacyProfessionalGrids(scene: AuditedScene): void {
+  const batches = new Map<string, Label[]>();
+  for (const label of scene.labels) {
+    const batch = /-pro-(\d+)$/.exec(label.id)?.[1];
+    if (!batch) continue;
+    const labels = batches.get(batch) ?? [];
+    labels.push(label);
+    batches.set(batch, labels);
+  }
+  for (const [batch, labels] of batches) {
+    if (labels.length !== 30) continue;
+    const columns = new Set(labels.map(label => label.x));
+    const rows = new Set(labels.map(label => label.y));
+    const points = new Set(labels.map(label => `${label.x},${label.y}`));
+    if (columns.size === 6 && rows.size === 5 && points.size === 30) {
+      throw new Error(`${scene.id}/pro-${batch} still uses the legacy 6×5 term grid. Put unlocated terms in relatedWords.`);
+    }
+  }
+}
+
 function validateAnchorAudit(
   scene: AuditedScene,
   lexiconById: ReadonlyMap<string, SemanticNode>,
 ): void {
+  rejectLegacyProfessionalGrids(scene);
   const { anchorAudit } = scene;
   if (!anchorAudit || !["human-verified", "image-reviewed"].includes(anchorAudit.status)) {
     throw new Error(`Scene ${scene.id} has no recognized visual audit`);

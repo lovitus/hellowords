@@ -12,8 +12,8 @@
       "id": "supermarket-checkout-station-region-checkout-in-feed-conveyor",
       "description": "Pixel-audited “checkout in-feed conveyor” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 339,
-      "y": 409,
+      "x": 380,
+      "y": 344,
       "width": 42,
       "height": 42
     },
@@ -21,26 +21,8 @@
       "id": "supermarket-checkout-station-region-checkout-conveyor-belt",
       "description": "Pixel-audited “checkout conveyor belt” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 339,
-      "y": 409,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-rubber-belt-texture",
-      "description": "Pixel-audited “rubber belt texture” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 339,
-      "y": 409,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-conveyor-belt-seam",
-      "description": "Pixel-audited “conveyor belt seam” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 229,
-      "y": 409,
+      "x": 174,
+      "y": 413,
       "width": 42,
       "height": 42
     },
@@ -48,17 +30,8 @@
       "id": "supermarket-checkout-station-region-in-feed-conveyor-nose",
       "description": "Pixel-audited “in-feed conveyor nose” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 59,
-      "y": 479,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-conveyor-nose-roller",
-      "description": "Pixel-audited “conveyor nose roller” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 69,
-      "y": 479,
+      "x": 128,
+      "y": 450,
       "width": 42,
       "height": 42
     },
@@ -66,8 +39,8 @@
       "id": "supermarket-checkout-station-region-conveyor-side-rail",
       "description": "Pixel-audited “conveyor side rail” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 339,
-      "y": 324,
+      "x": 391,
+      "y": 375,
       "width": 42,
       "height": 42
     },
@@ -75,17 +48,8 @@
       "id": "supermarket-checkout-station-region-stainless-conveyor-edge",
       "description": "Pixel-audited “stainless conveyor edge” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 339,
-      "y": 544,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-conveyor-corner-bumper",
-      "description": "Pixel-audited “conveyor corner bumper” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 64,
-      "y": 544,
+      "x": 263,
+      "y": 463,
       "width": 42,
       "height": 42
     },
@@ -93,8 +57,8 @@
       "id": "supermarket-checkout-station-region-checkout-divider-bar",
       "description": "Pixel-audited “checkout divider bar” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 559,
-      "y": 354,
+      "x": 218,
+      "y": 388,
       "width": 42,
       "height": 42
     },
@@ -102,35 +66,8 @@
       "id": "supermarket-checkout-station-region-divider-bar-end-cap",
       "description": "Pixel-audited “divider-bar end cap” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 559,
-      "y": 354,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-conveyor-photo-eye",
-      "description": "Pixel-audited “conveyor photo eye” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 554,
-      "y": 444,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-photo-eye-lens",
-      "description": "Pixel-audited “photo-eye lens” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 554,
-      "y": 444,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-conveyor-control-switch",
-      "description": "Pixel-audited “conveyor control switch” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 504,
-      "y": 529,
+      "x": 130,
+      "y": 367,
       "width": 42,
       "height": 42
     },
@@ -138,8 +75,8 @@
       "id": "supermarket-checkout-station-region-checkout-conveyor-access-panel",
       "description": "Pixel-audited “checkout conveyor access panel” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 369,
-      "y": 629,
+      "x": 573,
+      "y": 582,
       "width": 42,
       "height": 42
     },
@@ -147,17 +84,8 @@
       "id": "supermarket-checkout-station-region-access-panel-pull",
       "description": "Pixel-audited “access-panel pull” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 369,
-      "y": 629,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-conveyor-cabinet-hinge",
-      "description": "Pixel-audited “conveyor cabinet hinge” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 289,
-      "y": 629,
+      "x": 575,
+      "y": 484,
       "width": 42,
       "height": 42
     },
@@ -165,35 +93,8 @@
       "id": "supermarket-checkout-station-region-in-feed-end-trim",
       "description": "Pixel-audited “in-feed end trim” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 104,
-      "y": 549,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-checkout-lane-guide-rail",
-      "description": "Pixel-audited “checkout lane guide rail” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 169,
-      "y": 279,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-lane-guide-post",
-      "description": "Pixel-audited “lane-guide post” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 164,
-      "y": 299,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-lane-guide-base",
-      "description": "Pixel-audited “lane-guide base” in the In-feed conveyor crop",
-      "kind": "part",
-      "x": 164,
-      "y": 489,
+      "x": 157,
+      "y": 484,
       "width": 42,
       "height": 42
     },
@@ -201,8 +102,8 @@
       "id": "supermarket-checkout-station-region-stacked-shopping-basket",
       "description": "Pixel-audited “stacked shopping basket” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 259,
-      "y": 714,
+      "x": 319,
+      "y": 733,
       "width": 42,
       "height": 42
     },
@@ -210,8 +111,8 @@
       "id": "supermarket-checkout-station-region-checkout-basket-rim",
       "description": "Pixel-audited “checkout basket rim” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 259,
-      "y": 679,
+      "x": 310,
+      "y": 700,
       "width": 42,
       "height": 42
     },
@@ -219,8 +120,8 @@
       "id": "supermarket-checkout-station-region-basket-lattice-wall",
       "description": "Pixel-audited “basket lattice wall” in the In-feed conveyor crop",
       "kind": "part",
-      "x": 259,
-      "y": 739,
+      "x": 239,
+      "y": 621,
       "width": 42,
       "height": 42
     },
@@ -228,8 +129,8 @@
       "id": "supermarket-checkout-station-region-checkout-scanner-scale",
       "description": "Pixel-audited “checkout scanner scale” in the Scanner and scale crop",
       "kind": "part",
-      "x": 669,
-      "y": 369,
+      "x": 659,
+      "y": 267,
       "width": 42,
       "height": 42
     },
@@ -237,8 +138,8 @@
       "id": "supermarket-checkout-station-region-horizontal-scan-glass",
       "description": "Pixel-audited “horizontal scan glass” in the Scanner and scale crop",
       "kind": "part",
-      "x": 659,
-      "y": 399,
+      "x": 708,
+      "y": 286,
       "width": 42,
       "height": 42
     },
@@ -246,8 +147,8 @@
       "id": "supermarket-checkout-station-region-scan-glass-bevel",
       "description": "Pixel-audited “scan-glass bevel” in the Scanner and scale crop",
       "kind": "part",
-      "x": 659,
-      "y": 399,
+      "x": 733,
+      "y": 296,
       "width": 42,
       "height": 42
     },
@@ -255,8 +156,8 @@
       "id": "supermarket-checkout-station-region-scan-glass-frame",
       "description": "Pixel-audited “scan-glass frame” in the Scanner and scale crop",
       "kind": "part",
-      "x": 659,
-      "y": 399,
+      "x": 760,
+      "y": 284,
       "width": 42,
       "height": 42
     },
@@ -264,8 +165,8 @@
       "id": "supermarket-checkout-station-region-vertical-scan-window",
       "description": "Pixel-audited “vertical scan window” in the Scanner and scale crop",
       "kind": "part",
-      "x": 649,
-      "y": 309,
+      "x": 692,
+      "y": 246,
       "width": 42,
       "height": 42
     },
@@ -273,8 +174,8 @@
       "id": "supermarket-checkout-station-region-red-scan-illumination",
       "description": "Pixel-audited “red scan illumination” in the Scanner and scale crop",
       "kind": "part",
-      "x": 649,
-      "y": 319,
+      "x": 667,
+      "y": 239,
       "width": 42,
       "height": 42
     },
@@ -282,8 +183,8 @@
       "id": "supermarket-checkout-station-region-vertical-scanner-hood",
       "description": "Pixel-audited “vertical scanner hood” in the Scanner and scale crop",
       "kind": "part",
-      "x": 649,
-      "y": 299,
+      "x": 608,
+      "y": 211,
       "width": 42,
       "height": 42
     },
@@ -292,7 +193,7 @@
       "description": "Pixel-audited “scanner hood sidewall” in the Scanner and scale crop",
       "kind": "part",
       "x": 599,
-      "y": 319,
+      "y": 251,
       "width": 42,
       "height": 42
     },
@@ -300,8 +201,8 @@
       "id": "supermarket-checkout-station-region-scale-platter",
       "description": "Pixel-audited “scale platter” in the Scanner and scale crop",
       "kind": "part",
-      "x": 724,
-      "y": 409,
+      "x": 668,
+      "y": 305,
       "width": 42,
       "height": 42
     },
@@ -309,98 +210,8 @@
       "id": "supermarket-checkout-station-region-scale-platter-corner",
       "description": "Pixel-audited “scale-platter corner” in the Scanner and scale crop",
       "kind": "part",
-      "x": 739,
-      "y": 424,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-scanner-scale-leveling-screw",
-      "description": "Pixel-audited “scanner-scale leveling screw” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 599,
-      "y": 444,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-scanner-bucket-rim",
-      "description": "Pixel-audited “scanner bucket rim” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 679,
-      "y": 434,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-checkout-product-sweep",
-      "description": "Pixel-audited “checkout product sweep” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 539,
-      "y": 424,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-sweep-plate-edge",
-      "description": "Pixel-audited “sweep-plate edge” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 539,
-      "y": 429,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-scanner-indicator-lamp",
-      "description": "Pixel-audited “scanner indicator lamp” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 699,
-      "y": 344,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-scanner-status-bezel",
-      "description": "Pixel-audited “scanner status bezel” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 699,
-      "y": 344,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-scanner-service-latch",
-      "description": "Pixel-audited “scanner service latch” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 604,
-      "y": 364,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-customer-coupon-scanner",
-      "description": "Pixel-audited “customer coupon scanner” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 539,
-      "y": 314,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-coupon-scanner-aperture",
-      "description": "Pixel-audited “coupon scanner aperture” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 539,
-      "y": 314,
-      "width": 42,
-      "height": 42
-    },
-    {
-      "id": "supermarket-checkout-station-region-scanner-mounting-flange",
-      "description": "Pixel-audited “scanner mounting flange” in the Scanner and scale crop",
-      "kind": "part",
-      "x": 599,
-      "y": 424,
+      "x": 789,
+      "y": 286,
       "width": 42,
       "height": 42
     },
@@ -408,8 +219,8 @@
       "id": "supermarket-checkout-station-region-scale-display-pole",
       "description": "Pixel-audited “scale display pole” in the Scanner and scale crop",
       "kind": "part",
-      "x": 589,
-      "y": 184,
+      "x": 664,
+      "y": 175,
       "width": 42,
       "height": 42
     },
@@ -417,8 +228,8 @@
       "id": "supermarket-checkout-station-region-blank-scale-display",
       "description": "Pixel-audited “blank scale display” in the Scanner and scale crop",
       "kind": "part",
-      "x": 634,
-      "y": 104,
+      "x": 629,
+      "y": 105,
       "width": 42,
       "height": 42
     },
@@ -426,8 +237,8 @@
       "id": "supermarket-checkout-station-region-scale-display-bezel",
       "description": "Pixel-audited “scale-display bezel” in the Scanner and scale crop",
       "kind": "part",
-      "x": 634,
-      "y": 104,
+      "x": 734,
+      "y": 121,
       "width": 42,
       "height": 42
     },
@@ -435,8 +246,8 @@
       "id": "supermarket-checkout-station-region-scale-display-pedestal",
       "description": "Pixel-audited “scale-display pedestal” in the Scanner and scale crop",
       "kind": "part",
-      "x": 634,
-      "y": 199,
+      "x": 659,
+      "y": 208,
       "width": 42,
       "height": 42
     },
@@ -1319,25 +1130,14 @@
       "labelIds": [
         "supermarket-checkout-station-checkout-in-feed-conveyor",
         "supermarket-checkout-station-checkout-conveyor-belt",
-        "supermarket-checkout-station-rubber-belt-texture",
-        "supermarket-checkout-station-conveyor-belt-seam",
         "supermarket-checkout-station-in-feed-conveyor-nose",
-        "supermarket-checkout-station-conveyor-nose-roller",
         "supermarket-checkout-station-conveyor-side-rail",
         "supermarket-checkout-station-stainless-conveyor-edge",
-        "supermarket-checkout-station-conveyor-corner-bumper",
         "supermarket-checkout-station-checkout-divider-bar",
         "supermarket-checkout-station-divider-bar-end-cap",
-        "supermarket-checkout-station-conveyor-photo-eye",
-        "supermarket-checkout-station-photo-eye-lens",
-        "supermarket-checkout-station-conveyor-control-switch",
         "supermarket-checkout-station-checkout-conveyor-access-panel",
         "supermarket-checkout-station-access-panel-pull",
-        "supermarket-checkout-station-conveyor-cabinet-hinge",
         "supermarket-checkout-station-in-feed-end-trim",
-        "supermarket-checkout-station-checkout-lane-guide-rail",
-        "supermarket-checkout-station-lane-guide-post",
-        "supermarket-checkout-station-lane-guide-base",
         "supermarket-checkout-station-stacked-shopping-basket",
         "supermarket-checkout-station-checkout-basket-rim",
         "supermarket-checkout-station-basket-lattice-wall"
@@ -1364,16 +1164,6 @@
         "supermarket-checkout-station-scanner-hood-sidewall",
         "supermarket-checkout-station-scale-platter",
         "supermarket-checkout-station-scale-platter-corner",
-        "supermarket-checkout-station-scanner-scale-leveling-screw",
-        "supermarket-checkout-station-scanner-bucket-rim",
-        "supermarket-checkout-station-checkout-product-sweep",
-        "supermarket-checkout-station-sweep-plate-edge",
-        "supermarket-checkout-station-scanner-indicator-lamp",
-        "supermarket-checkout-station-scanner-status-bezel",
-        "supermarket-checkout-station-scanner-service-latch",
-        "supermarket-checkout-station-customer-coupon-scanner",
-        "supermarket-checkout-station-coupon-scanner-aperture",
-        "supermarket-checkout-station-scanner-mounting-flange",
         "supermarket-checkout-station-scale-display-pole",
         "supermarket-checkout-station-blank-scale-display",
         "supermarket-checkout-station-scale-display-bezel",
@@ -1534,10 +1324,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/supermarket-checkout-station-premium-v1.jpg",
     "reviewedAssetSha256": "44d9ef20a386aa57eeddebbd51419a8353131a9aeb4759d6bbc0b95bfc61fe81",
-    "rationale": "The source and 1600×900 output were inspected at native pixels. Every retained term points to a visible conveyor, scanner-scale, operator control, payment, bagging, cabinet or ergonomic component. Brands, printed copy, prices, payment state and operating claims are excluded.",
+    "rationale": "The final checkout image was reviewed again for the belt, divider, access panel, baskets, scanner windows, light and scale display. Unresolved in-feed and scanner components are available in the scene index.",
     "previousLabelCount": 152,
-    "retainedLabelCount": 144,
-    "removedLabelCount": 8,
+    "retainedLabelCount": 123,
+    "removedLabelCount": 29,
     "removedExamples": [
       "brand name",
       "screen text",
@@ -1554,8 +1344,8 @@
       "id": "supermarket-checkout-station-checkout-in-feed-conveyor",
       "word": "checkout in-feed conveyor",
       "translation": "收银台进货输送带",
-      "x": 360,
-      "y": 430,
+      "x": 401,
+      "y": 365,
       "priority": 1,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-in-feed-conveyor",
@@ -1565,64 +1355,31 @@
       "id": "supermarket-checkout-station-checkout-conveyor-belt",
       "word": "checkout conveyor belt",
       "translation": "收银输送带面",
-      "x": 360,
-      "y": 430,
+      "x": 195,
+      "y": 434,
       "priority": 1.001,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-conveyor-belt",
       "semanticRealmId": "body-daily-life"
     },
     {
-      "id": "supermarket-checkout-station-rubber-belt-texture",
-      "word": "rubber belt texture",
-      "translation": "输送带橡胶纹理",
-      "x": 360,
-      "y": 430,
-      "priority": 1.002,
-      "minLevel": 3,
-      "sourceVisualRegion": "supermarket-checkout-station-region-rubber-belt-texture",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-conveyor-belt-seam",
-      "word": "conveyor belt seam",
-      "translation": "输送带接缝",
-      "x": 250,
-      "y": 430,
-      "priority": 1.003,
-      "minLevel": 4,
-      "sourceVisualRegion": "supermarket-checkout-station-region-conveyor-belt-seam",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
       "id": "supermarket-checkout-station-in-feed-conveyor-nose",
       "word": "in-feed conveyor nose",
       "translation": "进货输送带前端",
-      "x": 80,
-      "y": 500,
-      "priority": 1.004,
+      "x": 149,
+      "y": 471,
+      "priority": 1.002,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-in-feed-conveyor-nose",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-conveyor-nose-roller",
-      "word": "conveyor nose roller",
-      "translation": "输送带前滚筒",
-      "x": 90,
-      "y": 500,
-      "priority": 1.005,
-      "minLevel": 3,
-      "sourceVisualRegion": "supermarket-checkout-station-region-conveyor-nose-roller",
       "semanticRealmId": "body-daily-life"
     },
     {
       "id": "supermarket-checkout-station-conveyor-side-rail",
       "word": "conveyor side rail",
       "translation": "输送带侧轨",
-      "x": 360,
-      "y": 345,
-      "priority": 1.006,
+      "x": 412,
+      "y": 396,
+      "priority": 1.003,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-conveyor-side-rail",
       "semanticRealmId": "body-daily-life"
@@ -1631,31 +1388,20 @@
       "id": "supermarket-checkout-station-stainless-conveyor-edge",
       "word": "stainless conveyor edge",
       "translation": "不锈钢输送带边",
-      "x": 360,
-      "y": 565,
-      "priority": 1.007,
+      "x": 284,
+      "y": 484,
+      "priority": 1.004,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-stainless-conveyor-edge",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-conveyor-corner-bumper",
-      "word": "conveyor corner bumper",
-      "translation": "输送带转角缓冲件",
-      "x": 85,
-      "y": 565,
-      "priority": 1.008,
-      "minLevel": 3,
-      "sourceVisualRegion": "supermarket-checkout-station-region-conveyor-corner-bumper",
       "semanticRealmId": "body-daily-life"
     },
     {
       "id": "supermarket-checkout-station-checkout-divider-bar",
       "word": "checkout divider bar",
       "translation": "收银分隔棒",
-      "x": 580,
-      "y": 375,
-      "priority": 1.009,
+      "x": 239,
+      "y": 409,
+      "priority": 1.005,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-divider-bar",
       "semanticRealmId": "body-daily-life"
@@ -1664,53 +1410,20 @@
       "id": "supermarket-checkout-station-divider-bar-end-cap",
       "word": "divider-bar end cap",
       "translation": "分隔棒端帽",
-      "x": 580,
-      "y": 375,
-      "priority": 1.01,
+      "x": 151,
+      "y": 388,
+      "priority": 1.006,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-divider-bar-end-cap",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-conveyor-photo-eye",
-      "word": "conveyor photo eye",
-      "translation": "输送带光电眼",
-      "x": 575,
-      "y": 465,
-      "priority": 1.011,
-      "minLevel": 1,
-      "sourceVisualRegion": "supermarket-checkout-station-region-conveyor-photo-eye",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-photo-eye-lens",
-      "word": "photo-eye lens",
-      "translation": "光电眼镜片",
-      "x": 575,
-      "y": 465,
-      "priority": 1.012,
-      "minLevel": 4,
-      "sourceVisualRegion": "supermarket-checkout-station-region-photo-eye-lens",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-conveyor-control-switch",
-      "word": "conveyor control switch",
-      "translation": "输送带控制开关",
-      "x": 525,
-      "y": 550,
-      "priority": 1.013,
-      "minLevel": 2,
-      "sourceVisualRegion": "supermarket-checkout-station-region-conveyor-control-switch",
       "semanticRealmId": "body-daily-life"
     },
     {
       "id": "supermarket-checkout-station-checkout-conveyor-access-panel",
       "word": "checkout conveyor access panel",
       "translation": "收银输送带检修板",
-      "x": 390,
-      "y": 650,
-      "priority": 1.014,
+      "x": 594,
+      "y": 603,
+      "priority": 1.007,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-conveyor-access-panel",
       "semanticRealmId": "body-daily-life"
@@ -1719,75 +1432,31 @@
       "id": "supermarket-checkout-station-access-panel-pull",
       "word": "access-panel pull",
       "translation": "检修板拉手",
-      "x": 390,
-      "y": 650,
-      "priority": 1.015,
+      "x": 596,
+      "y": 505,
+      "priority": 1.008,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-access-panel-pull",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-conveyor-cabinet-hinge",
-      "word": "conveyor cabinet hinge",
-      "translation": "输送带柜铰链",
-      "x": 310,
-      "y": 650,
-      "priority": 1.016,
-      "minLevel": 4,
-      "sourceVisualRegion": "supermarket-checkout-station-region-conveyor-cabinet-hinge",
       "semanticRealmId": "body-daily-life"
     },
     {
       "id": "supermarket-checkout-station-in-feed-end-trim",
       "word": "in-feed end trim",
       "translation": "进货端饰条",
-      "x": 125,
-      "y": 570,
-      "priority": 1.017,
+      "x": 178,
+      "y": 505,
+      "priority": 1.009,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-in-feed-end-trim",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-checkout-lane-guide-rail",
-      "word": "checkout lane guide rail",
-      "translation": "收银通道导轨",
-      "x": 190,
-      "y": 300,
-      "priority": 1.018,
-      "minLevel": 1,
-      "sourceVisualRegion": "supermarket-checkout-station-region-checkout-lane-guide-rail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-lane-guide-post",
-      "word": "lane-guide post",
-      "translation": "通道导轨立柱",
-      "x": 185,
-      "y": 320,
-      "priority": 1.019,
-      "minLevel": 2,
-      "sourceVisualRegion": "supermarket-checkout-station-region-lane-guide-post",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-lane-guide-base",
-      "word": "lane-guide base",
-      "translation": "通道导轨底座",
-      "x": 185,
-      "y": 510,
-      "priority": 1.02,
-      "minLevel": 3,
-      "sourceVisualRegion": "supermarket-checkout-station-region-lane-guide-base",
       "semanticRealmId": "body-daily-life"
     },
     {
       "id": "supermarket-checkout-station-stacked-shopping-basket",
       "word": "stacked shopping basket",
       "translation": "堆叠购物篮",
-      "x": 280,
-      "y": 735,
-      "priority": 1.021,
+      "x": 340,
+      "y": 754,
+      "priority": 1.01,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-stacked-shopping-basket",
       "semanticRealmId": "body-daily-life"
@@ -1796,9 +1465,9 @@
       "id": "supermarket-checkout-station-checkout-basket-rim",
       "word": "checkout basket rim",
       "translation": "收银区购物篮上沿",
-      "x": 280,
-      "y": 700,
-      "priority": 1.022,
+      "x": 331,
+      "y": 721,
+      "priority": 1.011,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-basket-rim",
       "semanticRealmId": "body-daily-life"
@@ -1807,9 +1476,9 @@
       "id": "supermarket-checkout-station-basket-lattice-wall",
       "word": "basket lattice wall",
       "translation": "购物篮格栅壁",
-      "x": 280,
-      "y": 760,
-      "priority": 1.023,
+      "x": 260,
+      "y": 642,
+      "priority": 1.012,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-basket-lattice-wall",
       "semanticRealmId": "body-daily-life"
@@ -1818,9 +1487,9 @@
       "id": "supermarket-checkout-station-checkout-scanner-scale",
       "word": "checkout scanner scale",
       "translation": "收银扫描秤",
-      "x": 690,
-      "y": 390,
-      "priority": 1.024,
+      "x": 680,
+      "y": 288,
+      "priority": 1.013,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-scanner-scale",
       "semanticRealmId": "body-daily-life"
@@ -1829,9 +1498,9 @@
       "id": "supermarket-checkout-station-horizontal-scan-glass",
       "word": "horizontal scan glass",
       "translation": "水平扫描玻璃",
-      "x": 680,
-      "y": 420,
-      "priority": 1.025,
+      "x": 729,
+      "y": 307,
+      "priority": 1.014,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-horizontal-scan-glass",
       "semanticRealmId": "body-daily-life"
@@ -1840,9 +1509,9 @@
       "id": "supermarket-checkout-station-scan-glass-bevel",
       "word": "scan-glass bevel",
       "translation": "扫描玻璃斜边",
-      "x": 680,
-      "y": 420,
-      "priority": 1.026,
+      "x": 754,
+      "y": 317,
+      "priority": 1.015,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-scan-glass-bevel",
       "semanticRealmId": "body-daily-life"
@@ -1851,9 +1520,9 @@
       "id": "supermarket-checkout-station-scan-glass-frame",
       "word": "scan-glass frame",
       "translation": "扫描玻璃框",
-      "x": 680,
-      "y": 420,
-      "priority": 1.027,
+      "x": 781,
+      "y": 305,
+      "priority": 1.016,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-scan-glass-frame",
       "semanticRealmId": "body-daily-life"
@@ -1862,9 +1531,9 @@
       "id": "supermarket-checkout-station-vertical-scan-window",
       "word": "vertical scan window",
       "translation": "垂直扫描窗",
-      "x": 670,
-      "y": 330,
-      "priority": 1.028,
+      "x": 713,
+      "y": 267,
+      "priority": 1.017,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-vertical-scan-window",
       "semanticRealmId": "body-daily-life"
@@ -1873,9 +1542,9 @@
       "id": "supermarket-checkout-station-red-scan-illumination",
       "word": "red scan illumination",
       "translation": "红色扫描照明",
-      "x": 670,
-      "y": 340,
-      "priority": 1.029,
+      "x": 688,
+      "y": 260,
+      "priority": 1.018,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-red-scan-illumination",
       "semanticRealmId": "body-daily-life"
@@ -1884,9 +1553,9 @@
       "id": "supermarket-checkout-station-vertical-scanner-hood",
       "word": "vertical scanner hood",
       "translation": "垂直扫描器罩",
-      "x": 670,
-      "y": 320,
-      "priority": 1.03,
+      "x": 629,
+      "y": 232,
+      "priority": 1.019,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-vertical-scanner-hood",
       "semanticRealmId": "body-daily-life"
@@ -1896,8 +1565,8 @@
       "word": "scanner hood sidewall",
       "translation": "扫描器罩侧壁",
       "x": 620,
-      "y": 340,
-      "priority": 1.031,
+      "y": 272,
+      "priority": 1.02,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-scanner-hood-sidewall",
       "semanticRealmId": "body-daily-life"
@@ -1906,9 +1575,9 @@
       "id": "supermarket-checkout-station-scale-platter",
       "word": "scale platter",
       "translation": "秤台承载盘",
-      "x": 745,
-      "y": 430,
-      "priority": 1.032,
+      "x": 689,
+      "y": 326,
+      "priority": 1.021,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-scale-platter",
       "semanticRealmId": "body-daily-life"
@@ -1917,130 +1586,20 @@
       "id": "supermarket-checkout-station-scale-platter-corner",
       "word": "scale-platter corner",
       "translation": "秤台盘角",
-      "x": 760,
-      "y": 445,
-      "priority": 1.033,
+      "x": 810,
+      "y": 307,
+      "priority": 1.022,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-scale-platter-corner",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-scanner-scale-leveling-screw",
-      "word": "scanner-scale leveling screw",
-      "translation": "扫描秤调平螺钉",
-      "x": 620,
-      "y": 465,
-      "priority": 1.034,
-      "minLevel": 4,
-      "sourceVisualRegion": "supermarket-checkout-station-region-scanner-scale-leveling-screw",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-scanner-bucket-rim",
-      "word": "scanner bucket rim",
-      "translation": "扫描器安装槽边",
-      "x": 700,
-      "y": 455,
-      "priority": 1.035,
-      "minLevel": 3,
-      "sourceVisualRegion": "supermarket-checkout-station-region-scanner-bucket-rim",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-checkout-product-sweep",
-      "word": "checkout product sweep",
-      "translation": "收银商品滑移面",
-      "x": 560,
-      "y": 445,
-      "priority": 1.036,
-      "minLevel": 1,
-      "sourceVisualRegion": "supermarket-checkout-station-region-checkout-product-sweep",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-sweep-plate-edge",
-      "word": "sweep-plate edge",
-      "translation": "滑移板边缘",
-      "x": 560,
-      "y": 450,
-      "priority": 1.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "supermarket-checkout-station-region-sweep-plate-edge",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-scanner-indicator-lamp",
-      "word": "scanner indicator lamp",
-      "translation": "扫描器指示灯",
-      "x": 720,
-      "y": 365,
-      "priority": 1.038,
-      "minLevel": 2,
-      "sourceVisualRegion": "supermarket-checkout-station-region-scanner-indicator-lamp",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-scanner-status-bezel",
-      "word": "scanner status bezel",
-      "translation": "扫描状态框",
-      "x": 720,
-      "y": 365,
-      "priority": 1.039,
-      "minLevel": 4,
-      "sourceVisualRegion": "supermarket-checkout-station-region-scanner-status-bezel",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-scanner-service-latch",
-      "word": "scanner service latch",
-      "translation": "扫描器检修锁扣",
-      "x": 625,
-      "y": 385,
-      "priority": 1.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "supermarket-checkout-station-region-scanner-service-latch",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-customer-coupon-scanner",
-      "word": "customer coupon scanner",
-      "translation": "顾客优惠码扫描器",
-      "x": 560,
-      "y": 335,
-      "priority": 1.041,
-      "minLevel": 1,
-      "sourceVisualRegion": "supermarket-checkout-station-region-customer-coupon-scanner",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-coupon-scanner-aperture",
-      "word": "coupon scanner aperture",
-      "translation": "优惠码扫描孔",
-      "x": 560,
-      "y": 335,
-      "priority": 1.042,
-      "minLevel": 4,
-      "sourceVisualRegion": "supermarket-checkout-station-region-coupon-scanner-aperture",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "supermarket-checkout-station-scanner-mounting-flange",
-      "word": "scanner mounting flange",
-      "translation": "扫描器安装法兰",
-      "x": 620,
-      "y": 445,
-      "priority": 1.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "supermarket-checkout-station-region-scanner-mounting-flange",
       "semanticRealmId": "body-daily-life"
     },
     {
       "id": "supermarket-checkout-station-scale-display-pole",
       "word": "scale display pole",
       "translation": "秤重显示杆",
-      "x": 610,
-      "y": 205,
-      "priority": 1.044,
+      "x": 685,
+      "y": 196,
+      "priority": 1.023,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-scale-display-pole",
       "semanticRealmId": "body-daily-life"
@@ -2049,9 +1608,9 @@
       "id": "supermarket-checkout-station-blank-scale-display",
       "word": "blank scale display",
       "translation": "空白秤重显示屏",
-      "x": 655,
-      "y": 125,
-      "priority": 1.045,
+      "x": 650,
+      "y": 126,
+      "priority": 1.024,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-blank-scale-display",
       "semanticRealmId": "body-daily-life"
@@ -2060,9 +1619,9 @@
       "id": "supermarket-checkout-station-scale-display-bezel",
       "word": "scale-display bezel",
       "translation": "秤重显示屏框",
-      "x": 655,
-      "y": 125,
-      "priority": 1.046,
+      "x": 755,
+      "y": 142,
+      "priority": 1.025,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-scale-display-bezel",
       "semanticRealmId": "body-daily-life"
@@ -2071,9 +1630,9 @@
       "id": "supermarket-checkout-station-scale-display-pedestal",
       "word": "scale-display pedestal",
       "translation": "秤重显示屏底座",
-      "x": 655,
-      "y": 220,
-      "priority": 1.047,
+      "x": 680,
+      "y": 229,
+      "priority": 1.026,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-scale-display-pedestal",
       "semanticRealmId": "body-daily-life"
@@ -2084,7 +1643,7 @@
       "translation": "收银员显示器",
       "x": 900,
       "y": 240,
-      "priority": 1.048,
+      "priority": 1.027,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-operator-display",
       "semanticRealmId": "body-daily-life"
@@ -2095,7 +1654,7 @@
       "translation": "收银屏幕面板",
       "x": 900,
       "y": 240,
-      "priority": 1.049,
+      "priority": 1.028,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-operator-screen-panel",
       "semanticRealmId": "body-daily-life"
@@ -2106,7 +1665,7 @@
       "translation": "收银显示器边框",
       "x": 900,
       "y": 240,
-      "priority": 1.05,
+      "priority": 1.029,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-operator-display-bezel",
       "semanticRealmId": "body-daily-life"
@@ -2117,7 +1676,7 @@
       "translation": "显示器支撑臂",
       "x": 900,
       "y": 300,
-      "priority": 1.051,
+      "priority": 1.03,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-display-support-arm",
       "semanticRealmId": "body-daily-life"
@@ -2128,7 +1687,7 @@
       "translation": "显示器旋转接头",
       "x": 900,
       "y": 310,
-      "priority": 1.052,
+      "priority": 1.031,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-display-swivel-joint",
       "semanticRealmId": "body-daily-life"
@@ -2139,7 +1698,7 @@
       "translation": "收银键盘",
       "x": 900,
       "y": 360,
-      "priority": 1.053,
+      "priority": 1.032,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-keyboard",
       "semanticRealmId": "body-daily-life"
@@ -2150,7 +1709,7 @@
       "translation": "键盘按键阵列",
       "x": 900,
       "y": 360,
-      "priority": 1.054,
+      "priority": 1.033,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-keyboard-key-grid",
       "semanticRealmId": "body-daily-life"
@@ -2161,7 +1720,7 @@
       "translation": "数字键区",
       "x": 950,
       "y": 360,
-      "priority": 1.055,
+      "priority": 1.034,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-numeric-key-cluster",
       "semanticRealmId": "body-daily-life"
@@ -2172,7 +1731,7 @@
       "translation": "功能键行",
       "x": 850,
       "y": 350,
-      "priority": 1.056,
+      "priority": 1.035,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-function-key-row",
       "semanticRealmId": "body-daily-life"
@@ -2183,7 +1742,7 @@
       "translation": "键盘腕托边",
       "x": 900,
       "y": 385,
-      "priority": 1.057,
+      "priority": 1.036,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-keyboard-wrist-edge",
       "semanticRealmId": "body-daily-life"
@@ -2194,7 +1753,7 @@
       "translation": "收银现金抽屉",
       "x": 890,
       "y": 440,
-      "priority": 1.058,
+      "priority": 1.037,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-cash-drawer",
       "semanticRealmId": "body-daily-life"
@@ -2205,7 +1764,7 @@
       "translation": "现金抽屉前面板",
       "x": 890,
       "y": 440,
-      "priority": 1.059,
+      "priority": 1.038,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-cash-drawer-front",
       "semanticRealmId": "body-daily-life"
@@ -2216,7 +1775,7 @@
       "translation": "现金抽屉拉手",
       "x": 890,
       "y": 430,
-      "priority": 1.06,
+      "priority": 1.039,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-cash-drawer-handle",
       "semanticRealmId": "body-daily-life"
@@ -2227,7 +1786,7 @@
       "translation": "现金抽屉锁孔",
       "x": 980,
       "y": 455,
-      "priority": 1.061,
+      "priority": 1.04,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-cash-drawer-lock",
       "semanticRealmId": "body-daily-life"
@@ -2238,7 +1797,7 @@
       "translation": "抽屉台面",
       "x": 900,
       "y": 405,
-      "priority": 1.062,
+      "priority": 1.041,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-drawer-countertop",
       "semanticRealmId": "body-daily-life"
@@ -2249,7 +1808,7 @@
       "translation": "收银手持条码扫描器",
       "x": 1040,
       "y": 405,
-      "priority": 1.063,
+      "priority": 1.042,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-handheld-barcode-scanner",
       "semanticRealmId": "body-daily-life"
@@ -2260,7 +1819,7 @@
       "translation": "手持扫描器枪柄",
       "x": 1040,
       "y": 420,
-      "priority": 1.064,
+      "priority": 1.043,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-scanner-pistol-grip",
       "semanticRealmId": "body-daily-life"
@@ -2271,7 +1830,7 @@
       "translation": "收银扫描器扳机",
       "x": 1035,
       "y": 410,
-      "priority": 1.065,
+      "priority": 1.044,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-scanner-trigger",
       "semanticRealmId": "body-daily-life"
@@ -2282,7 +1841,7 @@
       "translation": "手持扫描器底座",
       "x": 1040,
       "y": 440,
-      "priority": 1.066,
+      "priority": 1.045,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-scanner-cradle",
       "semanticRealmId": "body-daily-life"
@@ -2293,7 +1852,7 @@
       "translation": "扫描器卷线",
       "x": 1025,
       "y": 470,
-      "priority": 1.067,
+      "priority": 1.046,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-coiled-scanner-cable",
       "semanticRealmId": "body-daily-life"
@@ -2304,7 +1863,7 @@
       "translation": "操作柜锁",
       "x": 810,
       "y": 535,
-      "priority": 1.068,
+      "priority": 1.047,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-operator-cabinet-lock",
       "semanticRealmId": "body-daily-life"
@@ -2315,7 +1874,7 @@
       "translation": "操作台边缘",
       "x": 930,
       "y": 505,
-      "priority": 1.069,
+      "priority": 1.048,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-operator-counter-edge",
       "semanticRealmId": "body-daily-life"
@@ -2326,7 +1885,7 @@
       "translation": "收银台穿线孔",
       "x": 1040,
       "y": 500,
-      "priority": 1.07,
+      "priority": 1.049,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-cable-grommet",
       "semanticRealmId": "body-daily-life"
@@ -2337,7 +1896,7 @@
       "translation": "穿线孔橡胶圈",
       "x": 1040,
       "y": 500,
-      "priority": 1.071,
+      "priority": 1.05,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-grommet-rubber-ring",
       "semanticRealmId": "body-daily-life"
@@ -2348,7 +1907,7 @@
       "translation": "收银工位小票打印机",
       "x": 1125,
       "y": 390,
-      "priority": 1.072,
+      "priority": 1.051,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-station-receipt-printer",
       "semanticRealmId": "body-daily-life"
@@ -2359,7 +1918,7 @@
       "translation": "打印机纸卷",
       "x": 1125,
       "y": 375,
-      "priority": 1.073,
+      "priority": 1.052,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-printer-paper-roll",
       "semanticRealmId": "body-daily-life"
@@ -2370,7 +1929,7 @@
       "translation": "空白小票纸条",
       "x": 1125,
       "y": 360,
-      "priority": 1.074,
+      "priority": 1.053,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-blank-receipt-strip",
       "semanticRealmId": "body-daily-life"
@@ -2381,7 +1940,7 @@
       "translation": "小票出纸口",
       "x": 1125,
       "y": 400,
-      "priority": 1.075,
+      "priority": 1.054,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-receipt-exit-slot",
       "semanticRealmId": "body-daily-life"
@@ -2392,7 +1951,7 @@
       "translation": "打印机上盖",
       "x": 1125,
       "y": 355,
-      "priority": 1.076,
+      "priority": 1.055,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-printer-lid",
       "semanticRealmId": "body-daily-life"
@@ -2403,7 +1962,7 @@
       "translation": "打印机盖铰链",
       "x": 1090,
       "y": 360,
-      "priority": 1.077,
+      "priority": 1.056,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-printer-lid-hinge",
       "semanticRealmId": "body-daily-life"
@@ -2414,7 +1973,7 @@
       "translation": "打印机状态按钮",
       "x": 1160,
       "y": 430,
-      "priority": 1.078,
+      "priority": 1.057,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-printer-status-button",
       "semanticRealmId": "body-daily-life"
@@ -2425,7 +1984,7 @@
       "translation": "打印机前面板",
       "x": 1125,
       "y": 420,
-      "priority": 1.079,
+      "priority": 1.058,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-printer-front-panel",
       "semanticRealmId": "body-daily-life"
@@ -2436,7 +1995,7 @@
       "translation": "收银支付终端",
       "x": 1280,
       "y": 390,
-      "priority": 1.08,
+      "priority": 1.059,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-payment-terminal",
       "semanticRealmId": "body-daily-life"
@@ -2447,7 +2006,7 @@
       "translation": "支付终端触屏",
       "x": 1280,
       "y": 355,
-      "priority": 1.081,
+      "priority": 1.06,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-payment-touchscreen",
       "semanticRealmId": "body-daily-life"
@@ -2458,7 +2017,7 @@
       "translation": "支付屏边框",
       "x": 1280,
       "y": 355,
-      "priority": 1.082,
+      "priority": 1.061,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-payment-screen-bezel",
       "semanticRealmId": "body-daily-life"
@@ -2469,7 +2028,7 @@
       "translation": "支付终端键盘",
       "x": 1280,
       "y": 410,
-      "priority": 1.083,
+      "priority": 1.062,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-payment-keypad",
       "semanticRealmId": "body-daily-life"
@@ -2480,7 +2039,7 @@
       "translation": "支付绿色键",
       "x": 1300,
       "y": 425,
-      "priority": 1.084,
+      "priority": 1.063,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-payment-green-key",
       "semanticRealmId": "body-daily-life"
@@ -2491,7 +2050,7 @@
       "translation": "支付黄色键",
       "x": 1280,
       "y": 425,
-      "priority": 1.085,
+      "priority": 1.064,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-payment-yellow-key",
       "semanticRealmId": "body-daily-life"
@@ -2502,7 +2061,7 @@
       "translation": "支付红色键",
       "x": 1260,
       "y": 425,
-      "priority": 1.086,
+      "priority": 1.065,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-payment-red-key",
       "semanticRealmId": "body-daily-life"
@@ -2513,7 +2072,7 @@
       "translation": "银行卡插槽",
       "x": 1280,
       "y": 445,
-      "priority": 1.087,
+      "priority": 1.066,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-card-insertion-slot",
       "semanticRealmId": "body-daily-life"
@@ -2524,7 +2083,7 @@
       "translation": "非接触读卡区",
       "x": 1280,
       "y": 340,
-      "priority": 1.088,
+      "priority": 1.067,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-contactless-reader-mark",
       "semanticRealmId": "body-daily-life"
@@ -2535,7 +2094,7 @@
       "translation": "支付终端支杆",
       "x": 1280,
       "y": 485,
-      "priority": 1.089,
+      "priority": 1.068,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-terminal-support-post",
       "semanticRealmId": "body-daily-life"
@@ -2546,7 +2105,7 @@
       "translation": "支付终端旋转座",
       "x": 1280,
       "y": 470,
-      "priority": 1.09,
+      "priority": 1.069,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-terminal-swivel-mount",
       "semanticRealmId": "body-daily-life"
@@ -2557,7 +2116,7 @@
       "translation": "支付终端线套",
       "x": 1280,
       "y": 500,
-      "priority": 1.091,
+      "priority": 1.07,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-terminal-cable-sleeve",
       "semanticRealmId": "body-daily-life"
@@ -2568,7 +2127,7 @@
       "translation": "收银优惠券投口",
       "x": 1060,
       "y": 520,
-      "priority": 1.092,
+      "priority": 1.071,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-coupon-slot",
       "semanticRealmId": "body-daily-life"
@@ -2579,7 +2138,7 @@
       "translation": "优惠券口边框",
       "x": 1060,
       "y": 520,
-      "priority": 1.093,
+      "priority": 1.072,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-coupon-slot-bezel",
       "semanticRealmId": "body-daily-life"
@@ -2590,7 +2149,7 @@
       "translation": "支付区台面",
       "x": 1230,
       "y": 500,
-      "priority": 1.094,
+      "priority": 1.073,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-payment-counter-shelf",
       "semanticRealmId": "body-daily-life"
@@ -2601,7 +2160,7 @@
       "translation": "台面圆角",
       "x": 1350,
       "y": 520,
-      "priority": 1.095,
+      "priority": 1.074,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-countertop-rounded-corner",
       "semanticRealmId": "body-daily-life"
@@ -2612,7 +2171,7 @@
       "translation": "收银装袋架",
       "x": 1460,
       "y": 540,
-      "priority": 1.096,
+      "priority": 1.075,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-bagging-rack",
       "semanticRealmId": "body-daily-life"
@@ -2623,7 +2182,7 @@
       "translation": "装袋架顶杆",
       "x": 1460,
       "y": 355,
-      "priority": 1.097,
+      "priority": 1.076,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-bag-rack-top-rail",
       "semanticRealmId": "body-daily-life"
@@ -2634,7 +2193,7 @@
       "translation": "装袋架侧框",
       "x": 1370,
       "y": 520,
-      "priority": 1.098,
+      "priority": 1.077,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-bag-rack-side-frame",
       "semanticRealmId": "body-daily-life"
@@ -2645,7 +2204,7 @@
       "translation": "装袋架横杆",
       "x": 1460,
       "y": 450,
-      "priority": 1.099,
+      "priority": 1.078,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-bag-rack-crossbar",
       "semanticRealmId": "body-daily-life"
@@ -2656,7 +2215,7 @@
       "translation": "装袋架转角接头",
       "x": 1370,
       "y": 360,
-      "priority": 1.1,
+      "priority": 1.079,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-bag-rack-corner-joint",
       "semanticRealmId": "body-daily-life"
@@ -2667,7 +2226,7 @@
       "translation": "无字可重复用袋",
       "x": 1460,
       "y": 520,
-      "priority": 1.101,
+      "priority": 1.08,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-plain-reusable-bag",
       "semanticRealmId": "body-daily-life"
@@ -2678,7 +2237,7 @@
       "translation": "可重复用袋提手",
       "x": 1460,
       "y": 410,
-      "priority": 1.102,
+      "priority": 1.081,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-reusable-bag-handle",
       "semanticRealmId": "body-daily-life"
@@ -2689,7 +2248,7 @@
       "translation": "可重复用袋侧褶",
       "x": 1510,
       "y": 540,
-      "priority": 1.103,
+      "priority": 1.082,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-reusable-bag-side-gusset",
       "semanticRealmId": "body-daily-life"
@@ -2700,7 +2259,7 @@
       "translation": "可重复用袋底",
       "x": 1460,
       "y": 690,
-      "priority": 1.104,
+      "priority": 1.083,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-reusable-bag-bottom",
       "semanticRealmId": "body-daily-life"
@@ -2711,7 +2270,7 @@
       "translation": "袋子织物纹理",
       "x": 1460,
       "y": 550,
-      "priority": 1.105,
+      "priority": 1.084,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-bag-fabric-weave",
       "semanticRealmId": "body-daily-life"
@@ -2722,7 +2281,7 @@
       "translation": "装袋不锈钢架板",
       "x": 1450,
       "y": 735,
-      "priority": 1.106,
+      "priority": 1.085,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-bagging-stainless-shelf",
       "semanticRealmId": "body-daily-life"
@@ -2733,7 +2292,7 @@
       "translation": "装袋架板挡边",
       "x": 1450,
       "y": 720,
-      "priority": 1.107,
+      "priority": 1.086,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-bagging-shelf-lip",
       "semanticRealmId": "body-daily-life"
@@ -2744,7 +2303,7 @@
       "translation": "装袋架板支腿",
       "x": 1550,
       "y": 820,
-      "priority": 1.108,
+      "priority": 1.087,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-bagging-shelf-leg",
       "semanticRealmId": "body-daily-life"
@@ -2755,7 +2314,7 @@
       "translation": "装袋架脚垫",
       "x": 1550,
       "y": 865,
-      "priority": 1.109,
+      "priority": 1.088,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-bagging-foot-pad",
       "semanticRealmId": "body-daily-life"
@@ -2766,7 +2325,7 @@
       "translation": "出货承接台",
       "x": 1330,
       "y": 500,
-      "priority": 1.11,
+      "priority": 1.089,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-take-away-landing-tray",
       "semanticRealmId": "body-daily-life"
@@ -2777,7 +2336,7 @@
       "translation": "承接台边缘",
       "x": 1330,
       "y": 520,
-      "priority": 1.111,
+      "priority": 1.09,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-landing-tray-edge",
       "semanticRealmId": "body-daily-life"
@@ -2788,7 +2347,7 @@
       "translation": "购物袋挂钩",
       "x": 1390,
       "y": 430,
-      "priority": 1.112,
+      "priority": 1.091,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-bag-hook",
       "semanticRealmId": "body-daily-life"
@@ -2799,7 +2358,7 @@
       "translation": "袋钩尖端",
       "x": 1390,
       "y": 430,
-      "priority": 1.113,
+      "priority": 1.092,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-bag-hook-tip",
       "semanticRealmId": "body-daily-life"
@@ -2810,7 +2369,7 @@
       "translation": "装袋架紧固件",
       "x": 1380,
       "y": 470,
-      "priority": 1.114,
+      "priority": 1.093,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-bagging-frame-fastener",
       "semanticRealmId": "body-daily-life"
@@ -2821,7 +2380,7 @@
       "translation": "装袋架焊点",
       "x": 1500,
       "y": 450,
-      "priority": 1.115,
+      "priority": 1.094,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-bagging-rail-weld",
       "semanticRealmId": "body-daily-life"
@@ -2832,7 +2391,7 @@
       "translation": "收银通道灯",
       "x": 1285,
       "y": 80,
-      "priority": 1.116,
+      "priority": 1.095,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-lane-light",
       "semanticRealmId": "body-daily-life"
@@ -2843,7 +2402,7 @@
       "translation": "通道灯扩散罩",
       "x": 1285,
       "y": 80,
-      "priority": 1.117,
+      "priority": 1.096,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-lane-light-diffuser",
       "semanticRealmId": "body-daily-life"
@@ -2854,7 +2413,7 @@
       "translation": "通道灯立杆",
       "x": 1285,
       "y": 250,
-      "priority": 1.118,
+      "priority": 1.097,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-lane-light-pole",
       "semanticRealmId": "body-daily-life"
@@ -2865,7 +2424,7 @@
       "translation": "通道灯杆夹",
       "x": 1285,
       "y": 320,
-      "priority": 1.119,
+      "priority": 1.098,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-lane-light-pole-clamp",
       "semanticRealmId": "body-daily-life"
@@ -2876,7 +2435,7 @@
       "translation": "收银台柜体",
       "x": 850,
       "y": 650,
-      "priority": 1.12,
+      "priority": 1.099,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-cabinet-body",
       "semanticRealmId": "body-daily-life"
@@ -2887,7 +2446,7 @@
       "translation": "层压柜面板",
       "x": 850,
       "y": 650,
-      "priority": 1.121,
+      "priority": 1.1,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-laminate-cabinet-panel",
       "semanticRealmId": "body-daily-life"
@@ -2898,7 +2457,7 @@
       "translation": "柜体竖缝",
       "x": 960,
       "y": 650,
-      "priority": 1.122,
+      "priority": 1.101,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-cabinet-vertical-seam",
       "semanticRealmId": "body-daily-life"
@@ -2909,7 +2468,7 @@
       "translation": "柜体检修门",
       "x": 1040,
       "y": 650,
-      "priority": 1.123,
+      "priority": 1.102,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-cabinet-access-door",
       "semanticRealmId": "body-daily-life"
@@ -2920,7 +2479,7 @@
       "translation": "检修门嵌入拉手",
       "x": 1040,
       "y": 650,
-      "priority": 1.124,
+      "priority": 1.103,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-access-door-recessed-pull",
       "semanticRealmId": "body-daily-life"
@@ -2931,7 +2490,7 @@
       "translation": "柜体暗铰链",
       "x": 1000,
       "y": 650,
-      "priority": 1.125,
+      "priority": 1.104,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-cabinet-concealed-hinge",
       "semanticRealmId": "body-daily-life"
@@ -2942,7 +2501,7 @@
       "translation": "收银台脚尖空间",
       "x": 850,
       "y": 700,
-      "priority": 1.126,
+      "priority": 1.105,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-toe-space",
       "semanticRealmId": "body-daily-life"
@@ -2953,7 +2512,7 @@
       "translation": "脚尖空间踢脚板",
       "x": 850,
       "y": 760,
-      "priority": 1.127,
+      "priority": 1.106,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-toe-space-kickboard",
       "semanticRealmId": "body-daily-life"
@@ -2964,7 +2523,7 @@
       "translation": "收银员脚踏",
       "x": 850,
       "y": 730,
-      "priority": 1.128,
+      "priority": 1.107,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-cashier-footrest",
       "semanticRealmId": "body-daily-life"
@@ -2975,7 +2534,7 @@
       "translation": "脚踏管杆",
       "x": 850,
       "y": 730,
-      "priority": 1.129,
+      "priority": 1.108,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-footrest-tubular-bar",
       "semanticRealmId": "body-daily-life"
@@ -2986,7 +2545,7 @@
       "translation": "脚踏侧支架",
       "x": 780,
       "y": 730,
-      "priority": 1.13,
+      "priority": 1.109,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-footrest-side-bracket",
       "semanticRealmId": "body-daily-life"
@@ -2997,7 +2556,7 @@
       "translation": "抗疲劳地垫",
       "x": 850,
       "y": 805,
-      "priority": 1.131,
+      "priority": 1.11,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-anti-fatigue-mat",
       "semanticRealmId": "body-daily-life"
@@ -3008,7 +2567,7 @@
       "translation": "地垫斜边",
       "x": 850,
       "y": 850,
-      "priority": 1.132,
+      "priority": 1.111,
       "minLevel": 3,
       "sourceVisualRegion": "supermarket-checkout-station-region-mat-beveled-edge",
       "semanticRealmId": "body-daily-life"
@@ -3019,7 +2578,7 @@
       "translation": "地垫防滑纹",
       "x": 850,
       "y": 810,
-      "priority": 1.133,
+      "priority": 1.112,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-mat-textured-surface",
       "semanticRealmId": "body-daily-life"
@@ -3030,7 +2589,7 @@
       "translation": "收银区水磨石地面",
       "x": 1080,
       "y": 820,
-      "priority": 1.134,
+      "priority": 1.113,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-terrazzo-floor",
       "semanticRealmId": "body-daily-life"
@@ -3041,7 +2600,7 @@
       "translation": "地面骨料斑点",
       "x": 1080,
       "y": 820,
-      "priority": 1.135,
+      "priority": 1.114,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-floor-aggregate-speckle",
       "semanticRealmId": "body-daily-life"
@@ -3052,7 +2611,7 @@
       "translation": "收银冲动购货架",
       "x": 470,
       "y": 220,
-      "priority": 1.136,
+      "priority": 1.115,
       "minLevel": 0,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-impulse-rack",
       "semanticRealmId": "body-daily-life"
@@ -3063,7 +2622,7 @@
       "translation": "冲动购货架层板",
       "x": 470,
       "y": 260,
-      "priority": 1.137,
+      "priority": 1.116,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-impulse-rack-shelf",
       "semanticRealmId": "body-daily-life"
@@ -3074,7 +2633,7 @@
       "translation": "冲动购货架端板",
       "x": 540,
       "y": 280,
-      "priority": 1.138,
+      "priority": 1.117,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-impulse-rack-end-panel",
       "semanticRealmId": "body-daily-life"
@@ -3085,7 +2644,7 @@
       "translation": "无字小商品袋",
       "x": 450,
       "y": 210,
-      "priority": 1.139,
+      "priority": 1.118,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-plain-impulse-packet",
       "semanticRealmId": "body-daily-life"
@@ -3096,7 +2655,7 @@
       "translation": "小商品袋封边",
       "x": 450,
       "y": 205,
-      "priority": 1.14,
+      "priority": 1.119,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-packet-sealed-edge",
       "semanticRealmId": "body-daily-life"
@@ -3107,7 +2666,7 @@
       "translation": "购物车把手边",
       "x": 70,
       "y": 720,
-      "priority": 1.141,
+      "priority": 1.12,
       "minLevel": 1,
       "sourceVisualRegion": "supermarket-checkout-station-region-shopping-cart-handle-edge",
       "semanticRealmId": "body-daily-life"
@@ -3118,7 +2677,7 @@
       "translation": "收银区购物车篮丝",
       "x": 70,
       "y": 760,
-      "priority": 1.142,
+      "priority": 1.121,
       "minLevel": 2,
       "sourceVisualRegion": "supermarket-checkout-station-region-checkout-cart-basket-wire",
       "semanticRealmId": "body-daily-life"
@@ -3129,10 +2688,117 @@
       "translation": "购物车篮角接点",
       "x": 80,
       "y": 770,
-      "priority": 1.143,
+      "priority": 1.122,
       "minLevel": 4,
       "sourceVisualRegion": "supermarket-checkout-station-region-cart-basket-corner-joint",
       "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "supermarket-checkout-station-rubber-belt-texture",
+      "word": "rubber belt texture",
+      "translation": "输送带橡胶纹理"
+    },
+    {
+      "id": "supermarket-checkout-station-conveyor-belt-seam",
+      "word": "conveyor belt seam",
+      "translation": "输送带接缝"
+    },
+    {
+      "id": "supermarket-checkout-station-conveyor-nose-roller",
+      "word": "conveyor nose roller",
+      "translation": "输送带前滚筒"
+    },
+    {
+      "id": "supermarket-checkout-station-conveyor-corner-bumper",
+      "word": "conveyor corner bumper",
+      "translation": "输送带转角缓冲件"
+    },
+    {
+      "id": "supermarket-checkout-station-conveyor-photo-eye",
+      "word": "conveyor photo eye",
+      "translation": "输送带光电眼"
+    },
+    {
+      "id": "supermarket-checkout-station-photo-eye-lens",
+      "word": "photo-eye lens",
+      "translation": "光电眼镜片"
+    },
+    {
+      "id": "supermarket-checkout-station-conveyor-control-switch",
+      "word": "conveyor control switch",
+      "translation": "输送带控制开关"
+    },
+    {
+      "id": "supermarket-checkout-station-conveyor-cabinet-hinge",
+      "word": "conveyor cabinet hinge",
+      "translation": "输送带柜铰链"
+    },
+    {
+      "id": "supermarket-checkout-station-checkout-lane-guide-rail",
+      "word": "checkout lane guide rail",
+      "translation": "收银通道导轨"
+    },
+    {
+      "id": "supermarket-checkout-station-lane-guide-post",
+      "word": "lane-guide post",
+      "translation": "通道导轨立柱"
+    },
+    {
+      "id": "supermarket-checkout-station-lane-guide-base",
+      "word": "lane-guide base",
+      "translation": "通道导轨底座"
+    },
+    {
+      "id": "supermarket-checkout-station-scanner-scale-leveling-screw",
+      "word": "scanner-scale leveling screw",
+      "translation": "扫描秤调平螺钉"
+    },
+    {
+      "id": "supermarket-checkout-station-scanner-bucket-rim",
+      "word": "scanner bucket rim",
+      "translation": "扫描器安装槽边"
+    },
+    {
+      "id": "supermarket-checkout-station-checkout-product-sweep",
+      "word": "checkout product sweep",
+      "translation": "收银商品滑移面"
+    },
+    {
+      "id": "supermarket-checkout-station-sweep-plate-edge",
+      "word": "sweep-plate edge",
+      "translation": "滑移板边缘"
+    },
+    {
+      "id": "supermarket-checkout-station-scanner-indicator-lamp",
+      "word": "scanner indicator lamp",
+      "translation": "扫描器指示灯"
+    },
+    {
+      "id": "supermarket-checkout-station-scanner-status-bezel",
+      "word": "scanner status bezel",
+      "translation": "扫描状态框"
+    },
+    {
+      "id": "supermarket-checkout-station-scanner-service-latch",
+      "word": "scanner service latch",
+      "translation": "扫描器检修锁扣"
+    },
+    {
+      "id": "supermarket-checkout-station-customer-coupon-scanner",
+      "word": "customer coupon scanner",
+      "translation": "顾客优惠码扫描器"
+    },
+    {
+      "id": "supermarket-checkout-station-coupon-scanner-aperture",
+      "word": "coupon scanner aperture",
+      "translation": "优惠码扫描孔"
+    },
+    {
+      "id": "supermarket-checkout-station-scanner-mounting-flange",
+      "word": "scanner mounting flange",
+      "translation": "扫描器安装法兰"
     }
   ],
   "portals": []

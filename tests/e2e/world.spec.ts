@@ -211,34 +211,14 @@ async function mobileLabelLayout(page: Page): Promise<MobileLabelLayout> {
   });
 }
 
-async function zoomIntoFirstHotspot(page: Page, app: Locator) {
+async function clickFirstEntrance(page: Page, app: Locator) {
   const hotspot = page.locator('[data-testid="scene-hotspot"]').first();
   await expect(hotspot).toBeVisible();
   const target = await hotspot.getAttribute("data-target-scene");
   expect(target, "scene hotspots must expose data-target-scene").toBeTruthy();
 
-  const box = await hotspot.boundingBox();
-  expect(box, "the first scene hotspot must have a rendered hit area").not.toBeNull();
   await hotspot.click();
-  const viewport = page.locator(VIEWPORT);
-  const viewportBox = await viewport.boundingBox();
-  expect(viewportBox).not.toBeNull();
-  await page.mouse.move(
-    viewportBox!.x + viewportBox!.width / 2,
-    viewportBox!.y + viewportBox!.height / 2,
-  );
-
-  await expect
-    .poll(
-      async () => {
-        if ((await app.getAttribute("data-scene-id")) !== target) {
-          await page.mouse.wheel(0, -24);
-        }
-        return app.getAttribute("data-scene-id");
-      },
-      { intervals: [220], timeout: 8_000 },
-    )
-    .toBe(target);
+  await expect(app).toHaveAttribute("data-scene-id", target!, { timeout: 8_000 });
   await expect(app).not.toHaveAttribute("data-scene-loading", "true");
   return target as string;
 }
@@ -905,7 +885,7 @@ test("portrait bilingual apartment returns keyboard focus from living room to th
   await expect(app).toHaveAttribute("data-scene-id", "apartment");
 });
 
-test("enters a scene slice on zoom and returns to its parent", async ({ page }) => {
+test("opens a scene at its entrance and zooms back to its parent", async ({ page }) => {
   const requestedSceneAssets: string[] = [];
   page.on("response", (response) => {
     const url = response.url();
@@ -916,7 +896,7 @@ test("enters a scene slice on zoom and returns to its parent", async ({ page }) 
 
   const app = await openWorld(page);
   const parent = await sceneId(app);
-  const child = await zoomIntoFirstHotspot(page, app);
+  const child = await clickFirstEntrance(page, app);
   expect(child).not.toBe(parent);
   await expect(page.getByTestId("word-label").first()).toBeVisible();
 
@@ -924,7 +904,7 @@ test("enters a scene slice on zoom and returns to its parent", async ({ page }) 
   expect(await sceneId(app)).toBe(parent);
 
   const requestedBeforeRevisit = new Set(requestedSceneAssets);
-  await zoomIntoFirstHotspot(page, app);
+  await clickFirstEntrance(page, app);
   await zoomOutTo(page, app, parent);
   expect(
     new Set(requestedSceneAssets),
@@ -1093,7 +1073,7 @@ test("oxygen scene exposes its expanded exchange path through the real blood rou
     await expect(app).toHaveAttribute("data-transition-state", "idle");
   }
 
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "90");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "60");
   for (const [zoneId, word] of [
     ["airway-cluster", "alveolar network"],
     ["alveolar-chamber", "alveolar opening"],
@@ -1153,7 +1133,7 @@ test("science museum exposes additional exhibit parts without losing its child p
     museumViewport!.x + museumViewport!.width / 2,
     museumViewport!.y + museumViewport!.height - 36,
   );
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "206");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "149");
   for (const [zoneId, word] of [
     ["dinosaur-gallery", "vertebra"],
     ["space-observatory", "mounting knob"],
@@ -1192,13 +1172,13 @@ test("city park exposes its expanded nature and fixture vocabulary without losin
   await expect(app).toHaveAttribute("data-scene-loading", "false");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
 
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "174");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "105");
   for (const [zoneId, word] of [
-    ["pond-habitat-detail", "pond basin"],
+    ["pond-habitat-detail", "pond water"],
     ["oak-tree-detail", "acorn stem"],
     ["playground-detail", "playground rail"],
     ["fountain-garden-detail", "fountain nozzle"],
-    ["park-foreground-detail", "root flare"],
+    ["park-foreground-detail", "path stone"],
   ] as const) {
     const zone = page.locator(
       `[data-testid="scene-minimap-zone"][data-zone-id="${zoneId}"]`,
@@ -1220,6 +1200,10 @@ test("city park exposes its expanded nature and fixture vocabulary without losin
   await expect(page.locator(
     '[data-testid="scene-hotspot"][data-target-scene="pond-edge"]',
   )).toBeVisible();
+  await page.getByTestId("scene-word-index-toggle").click();
+  const index = page.getByTestId("scene-word-index");
+  await index.getByRole("searchbox").fill("pond basin");
+  await expect(index.getByRole("button", { name: /pond basin，.+，图中未标注/ })).toBeVisible();
 });
 
 test("urban services exposes hospital, airport and office vocabulary through the transit path", async ({ page }, testInfo) => {
@@ -1443,7 +1427,7 @@ test("keyboard selection from the scene word index keeps the next action on the 
 test("hysteresis prevents scene thrashing near a zoom boundary", async ({ page }) => {
   const app = await openWorld(page);
   const parent = await sceneId(app);
-  const child = await zoomIntoFirstHotspot(page, app);
+  const child = await clickFirstEntrance(page, app);
   const observed: string[] = [];
 
   const viewport = page.locator(VIEWPORT);

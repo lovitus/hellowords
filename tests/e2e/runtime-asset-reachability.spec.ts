@@ -21,6 +21,7 @@ interface RuntimeScene {
   parentId: string | null;
   asset: string;
   assets?: {
+    overview?: RuntimeSceneAssetDescriptor;
     base: RuntimeSceneAssetDescriptor;
     high?: RuntimeSceneAssetDescriptor;
   };
@@ -189,7 +190,7 @@ test("every scene-manifest image is deployed, decodable, unique, and root-reacha
   for (const scene of sceneById.values()) {
     if (!scene.assets) continue;
     expect(scene.assets.base.src, `${scene.id} base must remain its canonical scene.asset`).toBe(scene.asset);
-    for (const descriptor of [scene.assets.base, scene.assets.high].filter(
+    for (const descriptor of [scene.assets.overview, scene.assets.base, scene.assets.high].filter(
       (candidate): candidate is RuntimeSceneAssetDescriptor => Boolean(candidate),
     )) {
       expect(descriptorBySrc.has(descriptor.src), `${descriptor.src} must belong to one asset tier`).toBe(false);
@@ -212,6 +213,8 @@ test("world-map swaps its decoded high-density tier in place and reuses it", asy
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name === "mobile-chromium", "the exact desktop pixel-demand boundary runs once");
+  // At this width the fitted atlas needs the base raster, so this route still exercises base → high → base.
+  await page.setViewportSize({ width: 1920, height: 900 });
   const highRequests: string[] = [];
   const expected = await page.request.get("/data/scenes/world-map.json").then(async (response) => ({
     status: response.status(),

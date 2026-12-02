@@ -80,8 +80,7 @@ a:focus-visible {
   gap: 24px;
   padding: 0 30px;
   border-bottom: 1px solid rgba(28, 55, 50, 0.1);
-  background: rgba(247, 243, 234, 0.78);
-  backdrop-filter: blur(18px) saturate(1.1);
+  background: #f3f2e9;
 }
 
 .brand {
@@ -340,15 +339,16 @@ a:focus-visible {
   background-size: cover, cover;
   background-blend-mode: normal, luminosity;
   box-shadow: 0 6px 18px rgba(29, 45, 38, 0.1), inset 0 1px rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(10px) saturate(0.88);
-  -webkit-backdrop-filter: blur(10px) saturate(0.88);
   /* Leave the photograph reachable through the thumbnail and path separators. */
   pointer-events: none;
 }
 
-.scene-minimap button,
-.scene-minimap__children,
-.scene-minimap__districts[data-mode="zones"] {
+.scene-minimap button {
+  pointer-events: auto;
+}
+
+/* The atlas district picker scrolls as one list, including the gaps between rows. */
+.scene-minimap[data-scene-id="world-map"] .scene-minimap__districts[data-mode="zones"] {
   pointer-events: auto;
 }
 
@@ -413,6 +413,7 @@ a:focus-visible {
 }
 
 .scene-minimap h1 {
+  flex: 1 1 auto;
   min-width: 0;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
@@ -825,28 +826,20 @@ a:focus-visible {
   -webkit-user-select: none;
 }
 
-.world-viewport::before {
-  position: absolute;
-  z-index: 0;
-  inset: -24px;
-  background-image: var(--scene-backdrop-image);
-  background-position: center;
-  background-size: cover;
-  content: "";
-  filter: saturate(.72) brightness(1.08);
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(1.02);
-}
-
 @media (max-width: 560px) and (orientation: portrait) {
-  .world-viewport::before {
+  .world-viewport:not([data-portrait-room])::before {
+    position: absolute;
+    z-index: 0;
+    inset: -24px;
+    background-image: var(--scene-backdrop-image);
+    background-position: center;
+    background-size: cover;
+    content: "";
+    filter: saturate(.72) brightness(1.08);
     opacity: .24;
+    pointer-events: none;
+    transform: scale(1.02);
   }
-}
-
-.world-viewport[data-portrait-room]::before {
-  content: none;
 }
 
 .world-viewport:active {
@@ -879,6 +872,15 @@ a:focus-visible {
   -webkit-user-drag: none;
 }
 
+.magnified-scene-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .scene-continuous-tile {
   --tile-progress: 0;
   position: absolute;
@@ -893,7 +895,7 @@ a:focus-visible {
 }
 
 .scene-continuous-tile[data-state="preview"] {
-  opacity: calc(var(--tile-progress) * .92);
+  opacity: 0;
 }
 
 .scene-continuous-tile[data-state="active"] {
@@ -1061,12 +1063,11 @@ a:focus-visible {
   padding: 9px 15px 10px;
   border: 1px solid rgba(255, 255, 255, 0.78);
   border-radius: 999px;
-  background: rgba(247, 244, 232, 0.72);
+  background: rgba(247, 244, 232, 0.84);
   box-shadow: 0 9px 24px rgba(28, 53, 46, 0.14), inset 0 1px rgba(255, 255, 255, 0.72);
   color: #24453c;
   text-align: center;
   transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-  backdrop-filter: blur(9px) saturate(0.92);
 }
 
 .atlas-category-nameplate strong {
@@ -1078,7 +1079,7 @@ a:focus-visible {
 }
 
 .atlas-category-nameplate small {
-  color: #60756c;
+  color: #40594d;
   font-size: 10px;
   font-weight: 720;
   line-height: 1;
@@ -1375,7 +1376,6 @@ a:focus-visible {
   transform: translateX(-50%);
   transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 0s;
   white-space: nowrap;
-  backdrop-filter: blur(12px);
 }
 
 .scene-vocabulary-summary[hidden],
@@ -1491,7 +1491,7 @@ a:focus-visible {
   background: linear-gradient(145deg, rgba(243, 190, 83, 0.98), rgba(201, 132, 38, 0.98));
   box-shadow: 0 8px 26px rgba(92, 57, 12, 0.3), 0 0 0 3px rgba(255, 225, 158, 0.2);
   color: #3e2a0b;
-  cursor: zoom-in;
+  cursor: pointer;
   pointer-events: auto;
   touch-action: manipulation;
 }
@@ -1535,42 +1535,37 @@ a:focus-visible {
   position: absolute;
   top: calc(100% + 7px);
   left: 50%;
+  width: max-content;
   max-width: min(190px, calc(100vw - 24px));
   padding: 6px 10px;
   border: 1px solid rgba(255, 239, 194, 0.88);
-  border-radius: 999px;
+  border-radius: 14px;
   background: rgba(94, 62, 17, 0.92);
   box-shadow: 0 6px 18px rgba(62, 38, 8, 0.24);
   color: #fff5d9;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
   opacity: 0;
-  overflow: hidden;
+  overflow-wrap: anywhere;
   pointer-events: none;
-  text-overflow: ellipsis;
   transform: translateX(calc(-50% + var(--portal-caption-shift-x)));
   transition: opacity 160ms ease, visibility 0s linear 160ms;
   visibility: hidden;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .scene-hotspot-region:hover .scene-hotspot-caption,
 .scene-hotspot-region[data-candidate="true"] .scene-hotspot-caption,
 .scene-hotspot:focus-visible .scene-hotspot-caption {
   opacity: 1;
-  transform: translate(calc(-50% + var(--portal-caption-shift-x)), 2px);
   transition-delay: 0s;
   visibility: visible;
 }
 
-.viewport-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  box-shadow: inset 0 0 140px rgba(38, 62, 57, 0.12);
+.scene-hotspot-region[data-caption-above="true"] .scene-hotspot-caption {
+  top: auto;
+  bottom: calc(100% + 7px);
 }
 
 .zoom-controls {
@@ -1601,7 +1596,6 @@ a:focus-visible {
   font-weight: 760;
   letter-spacing: 0.02em;
   pointer-events: none;
-  backdrop-filter: blur(10px);
 }
 
 .world-stage:has(> .scene-conversation-toggle) .scene-cue-legend {
@@ -1654,15 +1648,14 @@ a:focus-visible {
   padding: 8px 13px;
   border: 1px solid rgba(255, 255, 255, 0.44);
   border-radius: 999px;
-  background: rgba(36, 61, 57, 0.58);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(36, 61, 57, 0.88);
+  color: #fff;
   font-size: 10px;
   letter-spacing: 0.08em;
   pointer-events: none;
   text-align: center;
   transform: translateX(-50%);
   white-space: nowrap;
-  backdrop-filter: blur(10px);
 }
 
 .gesture-hint[data-next-plane="semantic"] {
@@ -1682,7 +1675,9 @@ a:focus-visible {
   bottom: 25px;
   left: 50%;
   display: flex;
-  min-width: 210px;
+  width: max-content;
+  min-width: min(210px, calc(100% - 32px));
+  max-width: min(360px, calc(100% - 32px));
   min-height: 54px;
   align-items: center;
   gap: 11px;
@@ -1692,9 +1687,15 @@ a:focus-visible {
   background: rgba(73, 52, 21, 0.93);
   box-shadow: 0 13px 38px rgba(67, 40, 8, 0.3);
   color: #fff9e8;
-  pointer-events: none;
+  cursor: pointer;
+  text-align: left;
   transform: translateX(-50%);
   animation: portal-preview-in 170ms ease both;
+}
+
+.scene-portal-preview:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
 }
 
 @keyframes portal-preview-in {
@@ -1731,21 +1732,18 @@ a:focus-visible {
   line-height: 1;
 }
 
-.scene-portal-preview[data-phase="armed"] .portal-progress-ring > span {
-  transform: rotate(45deg);
-}
-
 .portal-preview-copy {
   display: grid;
-  gap: 1px;
-  line-height: 1.1;
+  min-width: 0;
+  gap: 2px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .portal-preview-copy small {
-  color: rgba(255, 248, 222, 0.68);
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0.11em;
+  color: #ffe4a6;
+  font-size: 0.875rem;
+  font-weight: 650;
 }
 
 .portal-preview-copy strong {
@@ -1755,8 +1753,8 @@ a:focus-visible {
 }
 
 .portal-preview-copy em {
-  color: rgba(255, 248, 222, 0.76);
-  font-size: 10px;
+  color: #fff1cc;
+  font-size: 0.875rem;
   font-style: normal;
 }
 
@@ -2327,10 +2325,15 @@ a:focus-visible {
   }
 
   .scene-minimap {
+    top: 8px;
     width: min(220px, calc(100vw - 20px));
     border-radius: 14px;
     gap: 1px;
-    padding: 4px 7px 5px;
+    padding: 4px 7px;
+  }
+
+  .scene-minimap__heading {
+    align-items: center;
   }
 
   .world-stage:has(> .scene-conversation-toggle) .scene-minimap {
@@ -2418,11 +2421,6 @@ a:focus-visible {
     bottom: 124px;
   }
 
-  .scene-portal-preview {
-    display: flex;
-    max-width: calc(100vw - 32px);
-  }
-
   .scene-vocabulary-summary {
     top: auto;
     bottom: 76px;
@@ -2457,7 +2455,6 @@ a:focus-visible {
 
   .scene-hotspot-caption {
     max-width: min(180px, calc(100vw - 24px));
-    font-size: 12px;
   }
 
   .scene-hotspot {

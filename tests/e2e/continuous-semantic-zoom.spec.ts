@@ -708,7 +708,9 @@ test("a warmed portal remains one continuous visual tile through forward and rev
     return Math.max(...trace.forwardPreviewProgress, ...trace.forwardActiveProgress, 0);
   }).toBeGreaterThan(0);
 
-  if (await app.getAttribute("data-scene-id") === parentScene) await portal.click();
+  await expect(app).toHaveAttribute("data-scene-id", parentScene!);
+  await expect(tile).toHaveCSS("opacity", "0");
+  await portal.click();
   await expect(app).toHaveAttribute("data-scene-id", childScene!);
   await expect(app).toHaveAttribute("data-scene-loading", "false");
   await expect(app).toHaveAttribute("data-transition-state", "idle");

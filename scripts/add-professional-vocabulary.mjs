@@ -2,12 +2,9 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 /**
- * Adds the next reviewed vocabulary bands to the professional scenes.  The
- * source regions are deliberately broad, visible crop contracts already used
- * by the scenes; this script only adds nouns that belong to those crops and
- * places them on a deterministic grid inside the same region.  Keeping the
- * authoring data here makes a large content pass reviewable and repeatable
- * without hand-editing hundreds of nearly identical JSON objects.
+ * Add subject vocabulary to the scene index. These lists describe topics and
+ * carry no image coordinates. A spatial label requires a separately placed
+ * point on the final scene image.
  */
 
 const projectRoot = resolve(import.meta.dirname, "..");
@@ -2604,33 +2601,6 @@ const groups = [
   `),
 ];
 
-const realmByScene = {
-  hospital: "body-daily-life",
-  "pathology-lab": "body-daily-life",
-  "hospital-pharmacy": "body-daily-life",
-  airport: "objects-technology",
-  "office-building": "people-society",
-  "city-street": "objects-technology",
-  "transit-hub": "objects-technology",
-  "science-museum": "objects-technology",
-  "city-park": "nature-life",
-  "community-garden": "nature-life",
-  "greenhouse-interior": "nature-life",
-  "tomato-plant": "nature-life",
-  "potting-workbench": "nature-life",
-  leaf: "nature-life",
-  "electric-bus": "objects-technology",
-  battery: "objects-technology",
-  "railway-platform": "objects-technology",
-  "train-carriage": "objects-technology",
-  "rail-bogie": "objects-technology",
-  "blood-cell": "body-daily-life",
-  heart: "body-daily-life",
-  "human-body": "body-daily-life",
-  hemoglobin: "body-daily-life",
-  "oxygen-molecule": "body-daily-life",
-};
-
 function slugify(word) {
   return word
     .toLocaleLowerCase()
@@ -2655,24 +2625,7 @@ function addGroup(scene, definition, groupIndex) {
       .join(", ");
     throw new Error(`${scene.id}/${definition.regionId} is only partially applied: ${presentTerms}`);
   }
-  const region = scene.visualRegions.find(({ id }) => id === definition.regionId);
-  if (!region) throw new Error(`${scene.id} has no region ${definition.regionId}`);
-  const zone = (scene.detailZones ?? []).find(({ id }) => id === definition.zoneId);
-  if (!zone) throw new Error(`${scene.id} has no detail zone ${definition.zoneId}`);
-  const placementRect = {
-    x: Math.max(region.x, zone.x),
-    y: Math.max(region.y, zone.y),
-    width: Math.min(region.x + region.width, zone.x + zone.width)
-      - Math.max(region.x, zone.x),
-    height: Math.min(region.y + region.height, zone.y + zone.height)
-      - Math.max(region.y, zone.y),
-  };
-  if (placementRect.width <= 0 || placementRect.height <= 0) {
-    throw new Error(`${scene.id}/${definition.regionId} and ${definition.zoneId} do not overlap`);
-  }
-
-  const maxPriority = scene.labels.reduce((max, label) => Math.max(max, label.priority ?? 0), 0);
-  const added = definition.terms.map((term, index) => {
+  const added = definition.terms.map((term) => {
     const normalized = term.word.toLocaleLowerCase();
     if (existingWords.has(normalized)) {
       throw new Error(`${scene.id} already contains ${term.word}`);
@@ -2680,63 +2633,12 @@ function addGroup(scene, definition, groupIndex) {
     const baseId = slugify(term.word);
     const id = `${baseId}-pro-${groupIndex + 1}`;
     if (existingIds.has(id)) throw new Error(`${scene.id} already contains id ${id}`);
-    const column = index % 6;
-    const row = Math.floor(index / 6);
-    const x = placementRect.x + ((column + 0.5) / 6) * placementRect.width;
-    const y = placementRect.y + ((row + 0.5) / 5) * placementRect.height;
-    const label = {
-      id,
-      word: term.word,
-      translation: term.translation,
-      x: Number(x.toFixed(2)),
-      y: Number(y.toFixed(2)),
-      priority: Number((maxPriority + (index + 1) / 1000).toFixed(6)),
-      // Professional/detail additions are intentionally revealed after the
-      // existing overview vocabulary. The words stay fully authored and
-      // reachable at deeper zoom, while a scene does not mount hundreds of
-      // new pills on its first frame.
-      minLevel: 2 + Math.floor(index / 10),
-      sourceVisualRegion: definition.regionId,
-      semanticRealmId: realmByScene[scene.id],
-    };
     existingWords.add(normalized);
     existingIds.add(id);
-    zone.labelIds.push(id);
-    return label;
+    return { id, ...term };
   });
-  scene.labels.push(...added);
+  (scene.relatedWords ??= []).push(...added);
   return added.length;
-}
-
-/** Rebalance older generated batches to the same detail-first LOD contract. */
-function rebalanceProfessionalLod(scene) {
-  const grouped = new Map();
-  for (const label of scene.labels) {
-    const match = /-pro-(\d+)$/u.exec(label.id);
-    if (!match) continue;
-    const groupIndex = Number(match[1]);
-    const group = grouped.get(groupIndex) ?? [];
-    group.push(label);
-    grouped.set(groupIndex, group);
-  }
-  let changed = 0;
-  for (const [groupIndex, labels] of grouped) {
-    // An image review has already assigned the surviving objects to zoom bands.
-    // Packing a reviewed group again would promote words into earlier bands.
-    if (scene.relatedWords?.some((word) => word.id.endsWith(`-pro-${groupIndex}`))) continue;
-    labels.sort((first, second) => (
-      (first.priority ?? 0) - (second.priority ?? 0)
-      || first.id.localeCompare(second.id)
-    ));
-    labels.forEach((label, index) => {
-      const minLevel = 2 + Math.floor(index / 10);
-      if (label.minLevel !== minLevel) {
-        label.minLevel = minLevel;
-        changed += 1;
-      }
-    });
-  }
-  return changed;
 }
 
 async function main() {
@@ -2752,32 +2654,21 @@ async function main() {
   const groupIndexByScene = new Map();
   for (const definition of groups) {
     const scene = byScene.get(definition.sceneId);
-    const oldLength = scene.labels.length;
     const groupIndex = groupIndexByScene.get(definition.sceneId) ?? 0;
     const added = addGroup(scene, definition, groupIndex);
     groupIndexByScene.set(definition.sceneId, groupIndex + 1);
     additions.set(definition.sceneId, (additions.get(definition.sceneId) ?? 0) + added);
-    if (scene.labels.length !== oldLength + added) {
-      throw new Error(`Unexpected label count while adding ${definition.sceneId}`);
-    }
   }
 
   for (const [sceneId, scene] of byScene) {
     const added = additions.get(sceneId) ?? 0;
-    const rebalanced = rebalanceProfessionalLod(scene);
-    if (added === 0 && rebalanced === 0) continue;
-    const audit = scene.anchorAudit;
-    if (added > 0) {
-      audit.previousLabelCount += added;
-      audit.retainedLabelCount = scene.labels.length;
-      audit.rationale = `${audit.rationale.trim()} The professional vocabulary pass adds ${added} additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.`;
-    }
+    if (added === 0) continue;
     await writeFile(
       resolve(dataRoot, `${sceneId}.json`),
       `${JSON.stringify(scene, null, 2)}\n`,
       "utf8",
     );
-    console.log(`${sceneId}: +${added} labels, rebalanced ${rebalanced} LODs (${scene.labels.length} total)`);
+    console.log(`${sceneId}: added ${added} words to the scene index`);
   }
 }
 

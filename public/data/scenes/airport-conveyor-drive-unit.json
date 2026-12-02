@@ -2257,7 +2257,7 @@
       "x": 281.339713,
       "y": 259.192349,
       "priority": 1.064,
-      "minLevel": 3,
+      "minLevel": 1,
       "sourceVisualRegion": "airport-conveyor-drive-unit-region-belt-splice-line"
     },
     {

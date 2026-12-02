@@ -3,6 +3,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { LexicalWorld } from "./LexicalWorld";
 import { SceneConversation } from "./SceneConversation";
+import { SceneDirectory } from "./SceneDirectory";
 import {
   childCameraFromPortalTile,
   sceneEntryCamera,
@@ -22,6 +23,8 @@ import {
   prepareScene,
   retainSceneNeighborhood,
   type Scene,
+  type SceneManifest,
+  type SceneManifestEntry,
 } from "../lib/scene-repository";
 import {
   parseDiscoveredEntries,
@@ -29,6 +32,8 @@ import {
   serializeDiscoveredEntries,
   type Label,
   type Portal,
+  type ResolvedSceneAsset,
+  type SceneAssetTier,
   type SceneWord,
 } from "../domain";
 import { SPATIAL_LEXEME_REALMS } from "../domain/spatialLexemeRealms.generated";
@@ -280,16 +285,38 @@ declare global {
 }
 
 export function WorldApp() {
+  const stageRef = useRef<HTMLElement>(null);
+  const activeAtlasTier = useRef<SceneAssetTier>("base");
+  const updateOverviewArt = useCallback(({ src, tier }: ResolvedSceneAsset) => {
+    activeAtlasTier.current = tier;
+    stageRef.current?.style.setProperty("--scene-minimap-image", `url(${src})`);
+  }, []);
   const [scene, setScene] = useState<Scene | null>(null);
-  const [outgoingScene, setOutgoingScene] = useState<Scene | null>(null);
-  const [history, setHistory] = useState<Scene[]>([]);
-  const [sceneTitles, setSceneTitles] = useState<Record<string, string>>({});
+  const [outgoingScene, setOutgoingScene] = useState<{ scene: Scene; atlasTier?: SceneAssetTier } | null>(null);
+  const [manifest, setManifest] = useState<SceneManifest | null>(null);
+  const [directoryOpen, setDirectoryOpen] = useState(false);
+  const sceneEntries = useMemo(() => new Map(manifest?.scenes.map(entry => [entry.id, entry])), [manifest]);
+  const sceneTitles = useMemo(() => Object.fromEntries(
+    [...sceneEntries.values()].map(entry => [entry.id, entry.title]),
+  ), [sceneEntries]);
+  const history = useMemo(() => {
+    const path: SceneManifestEntry[] = [];
+    const seen = new Set<string>();
+    let entry = scene ? sceneEntries.get(scene.id) : undefined;
+    while (entry && !seen.has(entry.id)) {
+      path.push(entry);
+      seen.add(entry.id);
+      entry = entry.parentId ? sceneEntries.get(entry.parentId) : undefined;
+    }
+    return path.reverse();
+  }, [scene, sceneEntries]);
   const [meaningVisible, setMeaningVisible] = useState(false);
   const [lexicalWorldOpen, setLexicalWorldOpen] = useState(false);
   const [lexicalWorldInitialFocus, setLexicalWorldInitialFocus] = useState<"auto" | "search" | "dialog">("auto");
   const [lexicalWorldEntry, setLexicalWorldEntry] = useState<LexicalWorldEntryState | null>(null);
   const [semanticTransitionState, setSemanticTransitionState] = useState<SemanticTransitionState>("idle");
   const [loading, setLoading] = useState(true);
+  const [initialLoadAttempt, setInitialLoadAttempt] = useState(0);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [transitionState, setTransitionState] = useState<"loading" | "incoming" | "idle">("loading");
   const [transitionTarget, setTransitionTarget] = useState<string | null>(null);
@@ -378,10 +405,13 @@ export function WorldApp() {
       setMeaningVisible(storedMeaningVisible);
       setDiscoveredCount(discoveredEntries.size);
     });
+  }, []);
+
+  useEffect(() => {
     const controller = new AbortController();
     void loadSceneManifest(controller.signal)
       .then((manifest) => {
-        setSceneTitles(Object.fromEntries(manifest.scenes.map((item) => [item.id, item.title])));
+        setManifest(manifest);
         retainSceneNeighborhood(manifest.rootSceneId, null);
         return prepareScene(manifest.rootSceneId, controller.signal);
       })
@@ -394,7 +424,6 @@ export function WorldApp() {
         );
         if (preferredChildRef.current) prefetchScene(preferredChildRef.current);
         setScene(initialScene);
-        setHistory([initialScene]);
         setAnnouncedSceneTitle(initialScene.title);
       })
       .catch((error: unknown) => {
@@ -407,7 +436,7 @@ export function WorldApp() {
         }
       });
     return () => controller.abort();
-  }, []);
+  }, [initialLoadAttempt]);
 
   useEffect(() => () => {
     navigationRef.current?.abort();
@@ -509,7 +538,7 @@ export function WorldApp() {
   const navigate = useCallback(
     async (
       targetId: string,
-      direction: "forward" | "back",
+      direction: "forward" | "back" | "jump",
       source: "zoom" | "pointer" | "keyboard" = "pointer",
       historyIndex?: number,
     ): Promise<boolean> => {
@@ -527,8 +556,7 @@ export function WorldApp() {
       const cacheReadiness: SceneTransitionCacheReadiness = wasWarm ? "warm" : "cold";
       let usesContinuity = transitionUsesContinuityRef.current;
       const transitionSequence = transitionSequenceRef.current;
-      const historyTarget = history.find((item) => item.id === targetId);
-      const targetParentId = direction === "forward" ? scene.id : historyTarget?.parentId ?? null;
+      const targetParentId = sceneEntries.get(targetId)?.parentId ?? null;
       const backPreferredChild = direction === "back"
         ? historyIndex === undefined ? scene.id : history[historyIndex + 1]?.id ?? null
         : null;
@@ -575,7 +603,7 @@ export function WorldApp() {
                 settledCamera: sceneEntryCamera(nextScene, viewportSize),
               };
             }
-          } else {
+          } else if (direction === "back") {
             const returnPortal = nextScene.portals.find((portal) => portal.childSceneId === scene.id);
             if (returnPortal) {
               nextContinuityView = {
@@ -599,13 +627,10 @@ export function WorldApp() {
         setContinuousTransitionActive(usesContinuity);
         const committedAt = performance.now();
         setSceneContinuityView(nextContinuityView);
-        setOutgoingScene(wasWarm || usesContinuity ? null : scene);
+        setOutgoingScene(wasWarm || usesContinuity ? null : {
+          scene, atlasTier: scene.assets?.overview ? activeAtlasTier.current : undefined,
+        });
         setScene(nextScene);
-        setHistory((current) =>
-          direction === "forward"
-            ? [...current, nextScene]
-            : current.slice(0, historyIndex === undefined ? -1 : historyIndex + 1),
-        );
         if (!wasWarm && !usesContinuity) {
           setTransitionState("incoming");
           await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -671,7 +696,7 @@ export function WorldApp() {
         if (navigationRef.current === controller) navigationRef.current = null;
       }
     },
-    [beginSceneCommit, history, scene, settleScene],
+    [beginSceneCommit, history, scene, sceneEntries, settleScene],
   );
 
   const goBack = useCallback((source: "zoom" | "pointer" | "keyboard" = "pointer") => {
@@ -985,6 +1010,7 @@ export function WorldApp() {
 
       <section
         id="world"
+        ref={stageRef}
         className="world-stage"
         inert={lexicalWorldOpen ? true : undefined}
         aria-hidden={lexicalWorldOpen ? true : undefined}
@@ -994,7 +1020,7 @@ export function WorldApp() {
         <aside
           className="scene-minimap"
           data-testid="scene-minimap"
-          style={scene?.asset
+          style={scene?.asset && !scene.assets?.overview
             ? { "--scene-minimap-image": `url(${scene.asset})` } as CSSProperties
             : undefined}
           data-scene-id={scene?.id ?? "loading"}
@@ -1005,14 +1031,26 @@ export function WorldApp() {
           aria-label="场景小地图"
         >
           <div className="scene-minimap__heading">
-            <span aria-hidden="true">{String(history.length).padStart(2, "0")}</span>
             <h1
               key={`title-${scene?.id ?? "loading"}`}
               ref={sceneHeadingRef}
-              data-testid="scene-minimap-title"
+              aria-label={sceneTitle}
               tabIndex={-1}
             >
-              {sceneTitle}
+              <button
+                className="scene-directory-trigger"
+                type="button"
+                onClick={() => setDirectoryOpen(true)}
+                disabled={!scene || sceneControlsLocked}
+                aria-label={`打开场景结构图，当前位置 ${sceneTitle}`}
+                title="打开场景结构图"
+                aria-haspopup="dialog"
+                aria-expanded={directoryOpen}
+              >
+                <span className="directory-glyph" aria-hidden="true" />
+                <span className="directory-trigger-name" data-testid="scene-minimap-title">{sceneTitle}</span>
+                <small aria-hidden="true">结构图</small>
+              </button>
             </h1>
             <button
               type="button"
@@ -1223,6 +1261,17 @@ export function WorldApp() {
             ) : null}
           </div>
         </aside>
+        {directoryOpen && manifest && scene && (
+          <SceneDirectory
+            manifest={manifest}
+            path={history}
+            onDismiss={() => setDirectoryOpen(false)}
+            onSelect={(id, source) => {
+              setDirectoryOpen(false);
+              if (id !== scene.id) void navigate(id, "jump", source);
+            }}
+          />
+        )}
         {scene && sceneWordIndexOpen ? (
           <aside
             id="scene-word-index"
@@ -1275,8 +1324,9 @@ export function WorldApp() {
           <>
             {outgoingScene ? (
               <SceneViewport
-                key={outgoingScene.id}
-                scene={outgoingScene}
+                key={outgoingScene.scene.id}
+                scene={outgoingScene.scene}
+                outgoingArtTier={outgoingScene.atlasTier}
                 meaningVisible={meaningVisible}
                 selectedLabelId={null}
                 portalTargetTitles={sceneTitles}
@@ -1289,7 +1339,7 @@ export function WorldApp() {
                 onLabelEncountered={() => undefined}
                 onSelectWord={() => undefined}
                 onPrefetchScene={() => undefined}
-                atlasDistricts={outgoingScene.id === "world-map" ? rootAtlasDistricts : undefined}
+                atlasDistricts={outgoingScene.scene.id === "world-map" ? rootAtlasDistricts : undefined}
               />
             ) : null}
             <ActiveSceneViewport
@@ -1309,6 +1359,7 @@ export function WorldApp() {
               onPrefetchScene={prefetchPreferredScene}
               initialView={sceneContinuityView}
               onCameraFrame={recordViewportSnapshot}
+              onOverviewArtChange={updateOverviewArt}
               onMotionFrozenChange={handleViewportMotionFrozen}
               onPortalNavigatorReady={registerPortalNavigator}
               onFocusTargetNavigatorReady={registerFocusTargetNavigator}
@@ -1318,6 +1369,15 @@ export function WorldApp() {
               minimapCollapsed={minimapCollapsed}
             />
           </>
+        ) : loadError ? (
+          <div className="opening-state">
+            <button type="button" onClick={() => {
+              setLoadError(null);
+              setLoading(true);
+              setTransitionState("loading");
+              setInitialLoadAttempt(attempt => attempt + 1);
+            }}>重新加载场景</button>
+          </div>
         ) : (
           <div className="opening-state"><span /><p>正在展开词汇世界…</p></div>
         )}
