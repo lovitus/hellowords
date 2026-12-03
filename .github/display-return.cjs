@@ -159,7 +159,7 @@ module.exports = class DisplayReturnReporter {
       && test.title === "the infusion pump rack opens the photographed suction canister and keeps the oxygen outlet in the index";
     const reviewedLocation = file === "shared-photo-point.spec.ts" || (file === "park-workbench-photo-reading.spec.ts"
       && /^(automated-dispensing-cabinet|school-gymnasium-equipment|supermarket-walk-in-cooler) reads/.test(test.title));
-    const target = Boolean(contract || indexPagination || officeReturn || infusionPump || reviewedLocation || file === "hosted-transit-reading.spec.ts"
+    const target = Boolean(contract || indexPagination || officeReturn || infusionPump || reviewedLocation || file === "scene-directory.spec.ts" || file === "hosted-transit-reading.spec.ts"
       || ["atlas-overview.spec.ts", "bedroom-photo-reading.spec.ts"].includes(file) || manualWorld.target(file, test.title));
     const failures = returning ? result.errors.map(error => classifyReturnError(error, returning.wordId)).filter(Boolean) : [];
     const errors = result.errors.map(e => stripVTControlCharacters(e.message ?? "").split(/\r?\n/, 1)[0].replace(/^Error: /, ""));
