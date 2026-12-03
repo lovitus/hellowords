@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { openFromHome, photoReader } from "./photo-journey";
 
@@ -187,6 +188,7 @@ test("school locker practice opens from the real school scene path", async ({ pa
   const app = page.getByTestId("world-app");
   await expect(app).toHaveAttribute("data-scene-loading", "false");
   if (isMobile) {
+    await setMinimapExpanded(page, true);
     const minimap = page.getByTestId("scene-minimap");
     await minimap.locator('[data-testid="scene-minimap-district"][data-district-id="school"]').tap();
     await minimap.locator('[data-testid="scene-minimap-zone"][data-zone-id="school-entry-classroom"]').tap();

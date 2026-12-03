@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { createHash } from "node:crypto";
 import { expect, type Locator, type Page, type TestInfo } from "@playwright/test";
 import { clickPaintedWord, paintedWordCount, paintedWordState } from "./canvas-words";
@@ -26,6 +27,7 @@ export async function openFromHome(page: Page, isMobile: boolean, route: Route) 
   const app = page.getByTestId("world-app");
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(app).toHaveAttribute("data-scene-id", "world-map");
+  if (route.length > 0) await setMinimapExpanded(page, true);
   for (const [id, title] of route) {
     const entrance = page.getByTestId("scene-minimap").getByRole("button", { name: `进入 ${title}`, exact: true });
     await entrance.scrollIntoViewIfNeeded();

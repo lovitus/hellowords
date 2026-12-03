@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { magnify, openPhotographedRoute, photoReader, projectPhoto } from "./photo-journey";
 
@@ -27,12 +28,14 @@ test("a shared photo point offers the three elevator-button words before recordi
     return keys.filter(key => entries.includes(key));
   }, choiceKeys);
   const reader = photoReader(page, isMobile, testInfo);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
 
   // The circular button in the second row of the right-hand metal panel.
   // Determine whether a word pill covers it before clicking the photograph.
   async function frame() {
     await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+    // Use the settled photo for both hit testing and the pre-tap camera reference.
+    await (await image.elementHandle()).waitForElementState("stable");
     const point = await projectPhoto(image, 1305, 374);
     return viewer.locator(".label-canvas").evaluate((node, { point, names, chosen }) => {
       const canvas = node as HTMLCanvasElement & { paintedLabels: {
@@ -129,7 +132,7 @@ test("a shared photo point offers the three elevator-button words before recordi
   await expect(mirror).toHaveAttribute("data-active", "true");
   await expect(page.getByTestId("world-app")).toHaveAttribute("data-scene-id", "office-elevator-car");
   await expect(picker).toHaveCount(0);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
 
   await openPoint();
   await expect(picker).toBeVisible();

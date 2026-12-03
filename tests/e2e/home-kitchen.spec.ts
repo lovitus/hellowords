@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { createHash } from "node:crypto";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { checkPaintedWords, projectPhoto } from "./photo-journey";
@@ -167,7 +168,7 @@ test("kitchen object anchor stays on each photographed object from home entry th
   for (const target of objects) {
     await test.step(target.word, async () => {
       if (zone !== target.zone) {
-        if (zone) await activate(toggle);
+        await setMinimapExpanded(page, true, activate);
         const region = minimap.locator(`[data-testid="scene-minimap-zone"][data-zone-id="${target.zone}"]`);
         await activate(region);
         await expect(region).toHaveAttribute("aria-current", "location");

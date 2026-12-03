@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
 import type { PaintedLabel } from "../../app/lib/label-canvas";
 import { clickPaintedWord, paintedWordCount, paintedWordState } from "./canvas-words";
@@ -146,7 +147,7 @@ test("office console keeps the painted microphone, touch screen and video bar on
   }
   await testInfo.attach("console-entry-geometry", { body: JSON.stringify({ sha256, entryScale, entryDevices }), contentType: "application/json" });
   await shot("console-entry");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await checkPaintedWords(page, isMobile, testInfo, devices, sha256);
   for (const { device, topLeft, bottomRight } of entryDevices) {
     expect(topLeft.visible && bottomRight.visible, `the entry photograph shows the whole ${device}`).toBe(true);
@@ -237,7 +238,7 @@ test("office console keeps the painted microphone, touch screen and video bar on
 test("conference room keeps the tabletop, wall and display in view until the display entrance is activated", async ({ page, isMobile }, testInfo) => {
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
   await openPhotographedRoute(page, isMobile, roomRoute, roomAsset, roomHash);
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   // The plain tabletop and the wall below the video bar are both inside
   // the old entrance rectangle. The display face is identifiable in both photos.
   for (const [object, x, y, destination] of [
@@ -253,16 +254,13 @@ test("conference room keeps the tabletop, wall and display in view until the dis
 test("mobile pinch from the gold display entrance stays in the conference room", async ({ page, isMobile }, testInfo) => {
   test.skip(!isMobile, "This gesture starts with two fingers.");
   await openPhotographedRoute(page, isMobile, roomRoute, roomAsset, roomHash);
-  await page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }).tap();
+  await setMinimapExpanded(page, false, button => button.tap());
   await pinchFromEntrance(page, testInfo);
 });
 
 test("conference room returns to a readable photograph and labels the photographed chair and credenza", async ({ page, isMobile }, testInfo) => {
   await openPhotographedRoute(page, isMobile, roomRoute, roomAsset, roomHash);
-  const minimap = page.getByTestId("scene-minimap");
-  const collapse = minimap.getByRole("button", { name: "收起小地图" });
-  if (isMobile) await collapse.tap();
-  else await collapse.click();
+  await setMinimapExpanded(page, false, button => isMobile ? button.tap() : button.click());
   await checkPaintedWords(page, isMobile, testInfo, [
     { word: "far chair backrest", meaning: "远侧椅背", assertion: "far chair backrest ends on the farthest left chair back",
       outlines: [[[776, 386], [782, 383], [808, 383], [820, 429], [782, 438]]] },
@@ -276,7 +274,7 @@ test("conference room returns to a readable photograph and labels the photograph
 test("open-plan workstation labels its photographed mouse, drawer handle and shared printer before returning to the office", async ({ page, isMobile }, testInfo) => {
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
   const sha256 = await openPhotographedRoute(page, isMobile, workstationRoute, workstationAsset, workstationHash);
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await checkPaintedWords(page, isMobile, testInfo, [
     // Traced on the original photograph. The white band slopes down toward
     // the right, and the dark upper lip of the fixture sits outside it.
@@ -322,7 +320,7 @@ test("workstation zoom keeps the printer and caster in view and the photographed
   await openPhotographedRoute(page, isMobile, workstationRoute, workstationAsset, workstationHash);
   const minimap = page.getByTestId("scene-minimap");
   await activate(minimap.locator('[data-zone-id="open-plan-workstation-zone-center-workstation-island"]'));
-  await activate(minimap.getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await readPhotoDot(page, isMobile, testInfo, workstation, "Open-plan center keyboard", "中央工位键盘", "center-keyboard-dot");
   const entry = viewer.locator(`[data-testid="scene-hotspot"][data-target-scene="${equipment}"]`);
   await activate(entry);
@@ -354,7 +352,7 @@ test("desktop workstation equipment opens the photographed mouse from its dot an
   const sha256 = await openPhotographedRoute(page, isMobile, [...workstationRoute, [equipment, "Desktop workstation equipment"]], asset,
     "1018242a50cc54d8d7eba6d9a0d6725037ed446fbfc8cdab2c5bf731f993d8a7");
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await checkPaintedWords(page, isMobile, testInfo, [
     { word: "Desktop station desktop mouse", meaning: "桌面工位鼠标", openFromDot: true,
       assertion: "Desktop station desktop mouse dot must land on the photographed mouse body above the mouse pad",
@@ -395,7 +393,7 @@ test("phone returns to the furnished room before Fit", async ({ page, isMobile }
   test.skip(!isMobile, "Portrait phone composition");
   await openPhotographedRoute(page, true, [...roomRoute, [consoleScene, "Video-conferencing console"]], consoleAsset,
     "191dcac69bbc53f5ec57497dc078f00d48c06104051886102b4fbf1ab0e863a5");
-  await page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }).tap();
+  await setMinimapExpanded(page, false, button => button.tap());
   const viewer = page.locator(".viewer-shell:not([data-phase])");
   const image = viewer.locator("img.scene-art");
   await zoomBack(page, true, consoleScene, room, roomAsset, { x: 1003, y: 714 });
@@ -428,7 +426,7 @@ test("magnifying the office counter and rear monitor identifies their entrances 
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
   await openPhotographedRoute(page, isMobile, [roomRoute[0]], officeAsset,
     "9403fc42abf40af87d59f9a12401e5dcff76256fc13870a7780e79ae8e3a7cdf");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   for (const [object, x, y, destination, destinationAsset] of [
     ["reception-counter", 335, 672, "office-reception-lobby", "/scenes/office-reception-lobby-premium-v1.jpg"],
     ["rear-monitor", 473, 497, "open-plan-workstation", "/scenes/open-plan-workstation-premium-v1.jpg"],
@@ -673,7 +671,7 @@ test("returning to the office restores the atrium photograph and its own object 
     await back.tap();
     await settled(office, officeAsset);
   }
-  await activate(minimap.getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
 
   await activate(page.getByTestId("scene-word-index-toggle"));
   const index = page.getByTestId("scene-word-index");

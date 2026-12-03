@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { paintedWordCount } from "./canvas-words";
 import { checkMagnifiedObject, checkPaintedWords, magnify, openPhotographedRoute, projectPhoto, zoomBack, type PhotographedWord } from "./photo-journey";
@@ -33,7 +34,7 @@ test("hospital reads the photographed microscope and keeps cancer in the index o
   const stable = async () => (await image.elementHandle()).waitForElementState("stable");
   const camera = () => viewer.locator(".scene-surface").evaluate(el => getComputedStyle(el).transform);
   const sha256 = await openPhotographedRoute(page, isMobile, hospitalRoute, hospital, "027bfd9596fe551b513c8cd68ebe487553c1d75f21609c7519b88296460116a8");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
 
   // The two foreground microscopes sit behind the laboratory window, with a
   // glass mullion between them. The colored tubes stand in front of the bench.
@@ -147,7 +148,7 @@ test("pathology lab reads the photographed microtome and keeps histopathology in
   const camera = () => viewer.locator(".scene-surface").evaluate(el => getComputedStyle(el).transform);
   const sha256 = await openPhotographedRoute(page, isMobile, [...hospitalRoute, ["pathology-lab", "Pathology lab"]],
     labPhoto, "1b841750b386bf6d6072971c04a44f15bfcd863413fe0fca8066995bd26a6d7b");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
 
   // Outer edge of the foreground microtome on the 1600 × 900 photograph.
   // The small enclosure behind it and the specimen bottles to its left have their own outlines.
@@ -216,7 +217,7 @@ test("hospital radiology keeps ultrasound words on the photograph through Fit, c
   const scale = async () => Number(await viewer.locator(".scene-surface").getAttribute("data-scene-scale"));
   const sha256 = await openPhotographedRoute(page, isMobile, [...hospitalRoute, ["radiology-suite", "Radiology suite"]], radiology,
     "b61a9331f765812aabc429d86ea935ba00e947fb86b45e487743a410c01cecc5");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await checkPaintedWords(page, isMobile, testInfo, objects, sha256);
 
   await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
@@ -239,9 +240,7 @@ test("hospital radiology keeps ultrasound words on the photograph through Fit, c
 
 test("hospital console and couch stay in the hospital while magnifying the scanner enters radiology", async ({ page, isMobile }, testInfo) => {
   await openPhotographedRoute(page, isMobile, hospitalRoute, hospital, "027bfd9596fe551b513c8cd68ebe487553c1d75f21609c7519b88296460116a8");
-  const collapse = page.getByRole("button", { name: "收起小地图" });
-  if (isMobile) await collapse.tap();
-  else await collapse.click();
+  await setMinimapExpanded(page, false, button => isMobile ? button.tap() : button.click());
   for (const [object, x, y, destination] of [
     ["console-monitor", 766, 452, "hospital"], ["padded-couch-end", 806, 536, "hospital"],
     ["scanner-bore", 900, 483, "radiology-suite"],
@@ -262,7 +261,7 @@ test("hospital pharmacy reads the photographed rolling cart and keeps amoxicilli
   const camera = () => viewer.locator(".scene-surface").evaluate(el => getComputedStyle(el).transform);
   const sha256 = await openPhotographedRoute(page, isMobile, [...hospitalRoute, [pharmacy, "Hospital pharmacy"]],
     asset, "6bb0f995f40e5c980e1a191168eff6d25647b24f58289c5845ead2277eb651b3");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
 
   // Trace the metal shelf edges, uprights, and handle on the 1600 × 900 photo.
   // The upper medicine tray, lower bins, wooden cabinetry and wall unit have separate outlines.
