@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { openPhotographedRoute, projectPhoto } from "./photo-journey";
 
@@ -116,7 +117,7 @@ test("the boarding gate clock and bridge handset stay readable on the route to t
   await openPhotographedRoute(page, isMobile, [["airport", "Airport"]], airport.photo,
     "428e5f9dbcca0f19e8fcedc540a9715362bc55b9b2e51e31d39a4659133f31e1");
   if (await bilingual.getAttribute("aria-pressed") !== "true") await activate(bilingual);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
   await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
   await enter(security, 530, 465);
   await enter(gate, 1394, 353);

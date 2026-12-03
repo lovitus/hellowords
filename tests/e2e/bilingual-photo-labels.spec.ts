@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { openPhotographedRoute, projectPhoto } from "./photo-journey";
 
@@ -226,7 +227,7 @@ test("the elevator photograph keeps the full bilingual button labels readable wh
     await expect(cards).toBeHidden();
   };
   if (await toggle.getAttribute("aria-pressed") !== "true") await activate(toggle);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
   try {
     await expect.poll(() => page.evaluate(() => {
       const frame = window.readBilingualSprite();

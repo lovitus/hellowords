@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { paintedWordCount } from "./canvas-words";
 import { checkMagnifiedObject, openPhotographedRoute, projectPhoto, zoomBack } from "./photo-journey";
@@ -56,7 +57,7 @@ test("travelers read photographed objects from baggage claim to customs inspecti
 
   await openPhotographedRoute(page, isMobile, [["airport", "Airport"], [claim, "Baggage claim"]], claimPhoto,
     "867f17349b32d7c2802e2710a9b765117e50480301c30e0dea5ee7a4f10457c0");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await activate(page.getByTestId("meaning-toggle"));
   await test.step("read the silver suitcase on the rear belt before opening the word index", () =>
     readPhoto(silverCase, "silver-suitcase-arrival"));

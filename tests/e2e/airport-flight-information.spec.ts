@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { checkMagnifiedObject, openPhotographedRoute, photoReader, zoomBack } from "./photo-journey";
 
@@ -11,7 +12,7 @@ test("travelers read the departures board and return to their check-in counter",
   const { enter, read, readIndex } = photoReader(page, isMobile, testInfo);
   await openPhotographedRoute(page, isMobile, [["airport", "Airport"]], "/scenes/airport-terminal-premium-v1.jpg",
     "428e5f9dbcca0f19e8fcedc540a9715362bc55b9b2e51e31d39a4659133f31e1");
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
   const bilingual = page.getByTestId("meaning-toggle");
   if (await bilingual.getAttribute("aria-pressed") !== "true") await activate(bilingual);
   const viewer = page.locator(".viewer-shell:not([data-phase])");

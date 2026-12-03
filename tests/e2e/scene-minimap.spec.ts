@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const APP = '[data-testid="world-app"]';
@@ -33,6 +34,7 @@ test("the photograph and minimap open their own destinations where their buttons
   const activate = (button: Locator) => isMobile ? button.tap() : button.click();
   await activate(page.getByTestId("meaning-toggle"));
   await expect(page.getByTestId("meaning-toggle")).toHaveAttribute("aria-pressed", "true");
+  await setMinimapExpanded(page, true);
   const apartment = map.getByRole("button", { name: "进入 Apartment", exact: true });
   await expect(apartment).toBeVisible();
   const box = (await apartment.boundingBox())!;
@@ -53,7 +55,7 @@ test("the photograph and minimap open their own destinations where their buttons
   await activate(map.getByRole("button", { name: "World atlas", exact: true }));
   await expect(app).toHaveAttribute("data-scene-id", "world-map");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
-  await activate(map.getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await expect(map).toHaveAttribute("data-collapsed", "true");
   const campus = app.locator('.viewer-shell:not([data-phase]) [data-testid="scene-hotspot"][data-target-scene="school-campus"]');
   await activate(campus);
@@ -151,6 +153,7 @@ test("the compact minimap exposes direct children, terminal state, and ancestor 
   await expect(minimap).toHaveAttribute("data-scene-id", "world-map");
   await expect(minimap).toHaveAttribute("data-child-count", "6");
   await expect(minimap).toHaveAttribute("data-terminal", "false");
+  await setMinimapExpanded(page, true);
   await expect(page.getByTestId("scene-minimap-title")).toHaveText("World atlas");
   await expect(page.getByTestId("scene-minimap-subtitle")).toHaveText(
     "Explore six detailed districts on one atlas",
@@ -379,6 +382,7 @@ test("the home atlas keeps words hover-scoped to one district", async ({ page },
 test("the Apartment minimap focuses named zones and navigates to Bathroom and back to World atlas", async ({ page }) => {
   const app = await openWorld(page);
   const minimap = page.locator(MINIMAP);
+  await setMinimapExpanded(page, true);
   await minimap.locator(`${CHILD}[data-target-scene="apartment"]`).click();
   await expect(app).toHaveAttribute("data-scene-id", "apartment");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
@@ -463,6 +467,7 @@ test("the Apartment minimap focuses named zones and navigates to Bathroom and ba
 
 test("the minimap exposes the complete color-coded ten-thousand-word plane", async ({ page }) => {
   await openWorld(page);
+  await setMinimapExpanded(page, true);
   const entry = page.getByTestId("scene-minimap-lexical");
   await expect(entry).toBeVisible();
   await expect(entry).toHaveAccessibleName(/10 个彩色领域.*10,000 词/);

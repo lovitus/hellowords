@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { paintedWordCount } from "./canvas-words";
 import { magnify, openPhotographedRoute, projectPhoto } from "./photo-journey";
@@ -80,7 +81,7 @@ test("the hospital reception desk leads through its dialysis doorway and both ph
   await openPhotographedRoute(page, isMobile, [["hospital", "Hospital"]], hospital.photo,
     "027bfd9596fe551b513c8cd68ebe487553c1d75f21609c7519b88296460116a8");
   if (await bilingual.getAttribute("aria-pressed") !== "true") await activate(bilingual);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
   await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
   await enter(reception, 123, 651);
   await read("reception-service-bell", "service bell", "服务铃", 134, 664);

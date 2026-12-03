@@ -628,8 +628,8 @@ function minimapFootprint(width: number, collapsed: boolean): { right: number; b
   const compact = width <= 900;
   if (collapsed) {
     return {
-      right: Math.min(width, phone ? 170 : 180),
-      bottom: 52,
+      right: Math.min(width, phone ? 188 : 196),
+      bottom: phone ? 53 : 60,
     };
   }
   // Measured rendered panel (stage coordinates, see globals.css .scene-minimap):
@@ -962,6 +962,7 @@ export function SceneViewport({
   const vocabularySummaryRef = useRef<HTMLButtonElement>(null);
   const sceneWordProgressRef = useRef<HTMLParagraphElement>(null);
   const atlasCategoryElementsRef = useRef(new Map<string, HTMLDivElement>());
+  const atlasTitleSizesRef = useRef(new WeakMap<Element, FrameSize>());
   const pendingAtlasHoverRef = useRef<{ timer: number; districtId: string | null } | null>(null);
   const previewPhaseRef = useRef<"preview" | "armed">("preview");
   const committingRef = useRef(false);
@@ -1087,11 +1088,16 @@ export function SceneViewport({
     const scale = camera.fit * camera.scale;
     const anchor = selected ? { x: camera.x + selected.x * scale, y: camera.y + selected.y * scale } : null;
     const gap = viewportWidth <= 900 ? 10 : 3;
-    // Read the six intrinsic hit-box sizes before writing any projected positions.
+    // Camera movement projects the regions but does not resize their nameplates.
     const titles = atlasDistricts.map(({ id }) => {
       const button = atlasCategoryElementsRef.current.get(id)?.firstElementChild;
-      return button instanceof HTMLButtonElement
-        ? { button, width: button.offsetWidth, height: button.offsetHeight } : null;
+      if (!(button instanceof HTMLButtonElement)) return null;
+      let size = atlasTitleSizesRef.current.get(button);
+      if (!size) {
+        size = { width: button.offsetWidth, height: button.offsetHeight };
+        atlasTitleSizesRef.current.set(button, size);
+      }
+      return { button, ...size };
     });
     for (const [index, district] of atlasDistricts.entries()) {
       const element = atlasCategoryElementsRef.current.get(district.id);
@@ -2378,6 +2384,27 @@ export function SceneViewport({
   useLayoutEffect(() => {
     if (atlasOverviewMode) requestCameraFrame();
   }, [atlasCategoryId, atlasDistricts, atlasOverviewMode, requestCameraFrame]);
+
+  useLayoutEffect(() => {
+    if (!atlasOverviewMode) return;
+    const sizes = atlasTitleSizesRef.current;
+    const observer = new ResizeObserver(entries => {
+      let changed = false;
+      for (const { target } of entries) {
+        if (!(target instanceof HTMLButtonElement)) continue;
+        const width = target.offsetWidth, height = target.offsetHeight;
+        const previous = sizes.get(target);
+        if (previous?.width === width && previous.height === height) continue;
+        sizes.set(target, { width, height });
+        changed = true;
+      }
+      if (changed) requestCameraFrame();
+    });
+    for (const region of atlasCategoryElementsRef.current.values()) {
+      if (region.firstElementChild) observer.observe(region.firstElementChild, { box: "border-box" });
+    }
+    return () => observer.disconnect();
+  }, [atlasDistricts, atlasOverviewMode, requestCameraFrame]);
 
   const stopWheelAnimation = useCallback((keepPortalAim = false) => {
     if (!keepPortalAim) portalGestureRef.current = null;

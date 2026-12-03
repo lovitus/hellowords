@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { labelDiscoveryKey } from "../../app/domain/discovery";
 import type { PaintedLabel } from "../../app/lib/label-canvas";
@@ -354,6 +355,7 @@ test("apartment words need a fresh readable dwell after the scene word index clo
     };
   });
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
+  await setMinimapExpanded(page, true);
   await activate(page.getByTestId("scene-minimap").locator('[data-target-scene="apartment"][data-testid="scene-minimap-child"]'));
   await expect.poll(async () => (await snapshot()).readable.length, { intervals: [16] }).toBeGreaterThan(0);
   const before = await snapshot();
@@ -563,6 +565,7 @@ test("home atlas district journey search paints the selected tractor and keeps d
   await expect(page.locator('[data-testid="atlas-category-word"][data-category-id="school"][data-interactive="true"]').first()).toBeVisible();
   await expect(app).toHaveAttribute("data-scene-id", "world-map");
 
+  await setMinimapExpanded(page, true);
   const minimap = page.getByTestId("scene-minimap");
   await activate(minimap.locator('[data-testid="scene-minimap-district"][data-district-id="science"]'));
   await expect(minimap.getByTestId("scene-minimap-districts")).toHaveAttribute("data-mode", "zones");
@@ -591,6 +594,7 @@ test("home atlas district journey photo anchors open the preparation room and th
   await activate(card.getByRole("button", { name: "关闭单词卡" }));
 
   // Frame the gate on both viewports so the phone can reach the western edge of the atlas.
+  await setMinimapExpanded(page, true);
   await activate(page.locator('[data-testid="scene-minimap-district"][data-district-id="school"]'));
   const zone = page.locator('[data-testid="scene-minimap-zone"][data-zone-id="school-entry-classroom"]');
   const targetScale = Number(await zone.getAttribute("data-target-scale"));
@@ -732,6 +736,7 @@ test("five authored LOD bands use spare space and remain readable while zooming"
   test.skip(testInfo.project.name === "mobile-chromium");
   await openWorld(page);
   const app = page.locator(APP);
+  await setMinimapExpanded(page, true);
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="city-street"]',
   ).click();
@@ -804,6 +809,7 @@ test("five authored LOD bands use spare space and remain readable while zooming"
 test("the apartment minimap reveals a detail zone and leaves its drawn words keyboard accessible", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
   await page.locator('[data-testid="scene-minimap-child"][data-target-scene="apartment"]').click();
   await expect(app).toHaveAttribute("data-scene-id", "apartment");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
@@ -840,6 +846,7 @@ test("the apartment minimap reveals a detail zone and leaves its drawn words key
 test("portrait bilingual apartment returns keyboard focus from living room to the apartment word", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Portrait phone with a keyboard");
   const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
   await page.locator('[data-testid="scene-minimap-child"][data-target-scene="apartment"]').tap();
   await expect(app).toHaveAttribute("data-scene-id", "apartment");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
@@ -957,6 +964,7 @@ test("battery pack exposes its expanded grounded vocabulary through the real por
   await activate(coolant.getByRole("button", { name: "关闭单词卡" }));
   await expect(coolant).toBeHidden();
 
+  await setMinimapExpanded(page, true);
   await focusZone("lid-and-seal", "lid-port");
   await focusZone("power-terminal", "terminal-lug");
 
@@ -979,6 +987,7 @@ test("water tank exposes its new lid, water-surface, filter, and base parts", as
   }
 
   await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "61");
+  await setMinimapExpanded(page, true);
   const lidZone = page.locator(
     '[data-testid="scene-minimap-zone"][data-zone-id="lid-corner-detail"]',
   );
@@ -1029,6 +1038,7 @@ test("plant cell exposes its organelle subparts through the real leaf path", asy
     }
     await expect.poll(() => paintedWordCount(page, word), { message: `${word} should be visible` }).toBeGreaterThan(0);
   };
+  await setMinimapExpanded(page, true);
   const nucleusZone = page.locator(
     '[data-testid="scene-minimap-zone"][data-zone-id="nucleus-and-er"]',
   );
@@ -1074,6 +1084,7 @@ test("oxygen scene exposes its expanded exchange path through the real blood rou
   }
 
   await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "60");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
     ["airway-cluster", "alveolar network"],
     ["alveolar-chamber", "alveolar opening"],
@@ -1101,6 +1112,7 @@ test("polymer scene exposes its expanded material structures through the machine
   }
 
   await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "60");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
     ["macro-material-forms", "material cross section"],
     ["semicrystalline-morphology", "spherulite ray"],
@@ -1134,6 +1146,7 @@ test("science museum exposes additional exhibit parts without losing its child p
     museumViewport!.y + museumViewport!.height - 36,
   );
   await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "149");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
     ["dinosaur-gallery", "vertebra"],
     ["space-observatory", "mounting knob"],
@@ -1173,6 +1186,7 @@ test("city park exposes its expanded nature and fixture vocabulary without losin
   await expect(app).toHaveAttribute("data-transition-state", "idle");
 
   await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "105");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
     ["pond-habitat-detail", "pond water"],
     ["oak-tree-detail", "acorn stem"],
@@ -1224,6 +1238,7 @@ test("urban services exposes hospital, airport and office vocabulary through the
     urbanViewport!.y + urbanViewport!.height - 36,
   );
   await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "70");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
     ["hospital-campus-detail", "hospital"],
     ["airport-campus-detail", "terminal"],
@@ -1334,6 +1349,7 @@ test("root atlas wheel zoom stays on one scene until an entry is explicitly clic
   await expect(page.locator(
     `.scene-hotspot-region[data-portal-entry-mode="click"]`,
   )).toHaveCount(6);
+  await setMinimapExpanded(page, true);
   const mapEntry = page.locator(
     `[data-testid="scene-minimap-child"][data-target-scene="${target}"]`,
   );
@@ -1401,6 +1417,7 @@ test("the current-scene word index finds and focuses a real label without a scen
 
 test("keyboard selection from the scene word index keeps the next action on the selected card", async ({ page }, testInfo) => {
   const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
   await page.locator('[data-testid="scene-minimap-child"][data-target-scene="apartment"]').click();
   await expect(app).toHaveAttribute("data-scene-id", "apartment");
   const toggle = page.getByTestId("scene-word-index-toggle");
@@ -1448,6 +1465,7 @@ test("mobile viewport exposes touch-safe labels and hotspots", async ({ page }, 
   test.skip(testInfo.project.name !== "mobile-chromium");
   await openWorld(page);
   const app = page.locator(APP);
+  await setMinimapExpanded(page, true);
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="city-street"]',
   ).click();

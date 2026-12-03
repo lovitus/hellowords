@@ -298,10 +298,34 @@ export function computeScenePlacements(
   const reserved = options.returningOffsets?.size ? new Map<string, IndexedSlot>() : undefined;
   let queryNumber = 0;
   const placed = new Map<string, SceneLabelLayoutItem>();
-  const coversUnplacedAnchor = (rect: Rect, selfId: string, priorityOnly = false, maxLod = 4): boolean => (
-    (priorityOnly ? landmarks : candidates).some((other) => other.label.id !== selfId && (!priorityOnly || other.priority)
-      && other.lod <= maxLod && !placed.has(other.label.id) && pointInRect(other.anchorX, other.anchorY, rect, ANCHOR_CLEARANCE))
-  );
+  let anchorCells: Map<number, Candidate[]> | undefined;
+  function coversUnplacedAnchor(rect: Rect, selfId: string, priorityOnly = false, maxLod = 4): boolean {
+    // Anchors stay fixed throughout this layout even when a neighbour's pill moves.
+    if (!anchorCells) {
+      anchorCells = new Map();
+      for (const candidate of candidates) {
+        const key = Math.floor(candidate.anchorY / SLOT_CELL_SIZE) * cellStride + Math.floor(candidate.anchorX / SLOT_CELL_SIZE);
+        const cell = anchorCells.get(key);
+        if (cell) cell.push(candidate);
+        else anchorCells.set(key, [candidate]);
+      }
+    }
+    const firstColumn = Math.floor((rect.left - ANCHOR_CLEARANCE) / SLOT_CELL_SIZE);
+    const lastColumn = Math.floor((rect.right + ANCHOR_CLEARANCE) / SLOT_CELL_SIZE);
+    const firstRow = Math.floor((rect.top - ANCHOR_CLEARANCE) / SLOT_CELL_SIZE);
+    const lastRow = Math.floor((rect.bottom + ANCHOR_CLEARANCE) / SLOT_CELL_SIZE);
+    for (let row = firstRow; row <= lastRow; row++) {
+      for (let column = firstColumn; column <= lastColumn; column++) {
+        const cell = anchorCells.get(row * cellStride + column);
+        if (!cell) continue;
+        for (const other of cell) {
+          if (other.label.id !== selfId && (!priorityOnly || other.priority) && other.lod <= maxLod
+            && pointInRect(other.anchorX, other.anchorY, rect, ANCHOR_CLEARANCE) && !placed.has(other.label.id)) return true;
+        }
+      }
+    }
+    return false;
+  }
 
   // The leader ends at the pill center, so the pill and anchor bound the
   // whole slot. Include both boundary cells, even for offscreen anchors.
