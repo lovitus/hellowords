@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test } from "@playwright/test";
 
 const kitchenData = "/data/scenes/kitchen.json";
@@ -56,6 +57,7 @@ test("apartment reads kitchen data and warms its original artwork on minimap foc
   const app = page.getByTestId("world-app");
   await expect(app).toHaveAttribute("data-scene-id", "world-map");
   await expect(page.getByTestId("scene-interaction-layer")).toHaveAttribute("data-positioned", "true");
+  await setMinimapExpanded(page, true);
   const apartment = page.locator('[data-testid="scene-minimap-child"][data-target-scene="apartment"]');
   await expect(apartment).toBeEnabled();
   // Keyboard entry leaves the pointer clear of the apartment's new buttons.

@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const APP = '[data-testid="world-app"]';
@@ -328,6 +329,7 @@ test("zooming past the old limit keeps the photograph until the entrance is clic
   desktopOnly(testInfo.project.name);
   const releasePreparation = await holdPreferredChildPreparation(page, ["city-street"]);
   const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="city-street"]',
   ).click();

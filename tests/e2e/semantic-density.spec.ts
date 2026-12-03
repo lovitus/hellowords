@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import {
   LEXICAL_WORLD_OVERVIEW_IMAGE,
@@ -464,6 +465,8 @@ test("zooming the city artwork keeps its word labels at their original reading s
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#world", { waitUntil: "domcontentloaded" });
   const app = page.getByTestId("world-app");
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+  await setMinimapExpanded(page, true);
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="city-street"]',
   ).click();

@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { createHash } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { checkMagnifiedObject, checkPaintedWords, magnify, openPhotographedRoute, projectPhoto, zoomBack, type PhotographedWord } from "./photo-journey";
@@ -67,9 +68,7 @@ test("baggage services opens the wooden counter and the open suitcase, then rest
   };
   const claimHash = await openPhotographedRoute(page, isMobile, [["airport", "Airport"], [claim, "Baggage claim"]], claimPhoto,
     "867f17349b32d7c2802e2710a9b765117e50480301c30e0dea5ee7a4f10457c0");
-  const collapse = page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" });
-  if (isMobile) await collapse.tap();
-  else await collapse.click();
+  await setMinimapExpanded(page, false, button => isMobile ? button.tap() : button.click());
   const meaning = page.getByTestId("meaning-toggle");
   if (isMobile) await meaning.tap();
   else await meaning.click();

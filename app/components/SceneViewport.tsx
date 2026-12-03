@@ -628,8 +628,8 @@ function minimapFootprint(width: number, collapsed: boolean): { right: number; b
   const compact = width <= 900;
   if (collapsed) {
     return {
-      right: Math.min(width, phone ? 170 : 180),
-      bottom: 52,
+      right: Math.min(width, phone ? 188 : 196),
+      bottom: phone ? 53 : 63,
     };
   }
   // Measured rendered panel (stage coordinates, see globals.css .scene-minimap):

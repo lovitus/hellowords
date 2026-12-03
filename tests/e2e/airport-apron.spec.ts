@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { paintedWordCount } from "./canvas-words";
 import { magnify, openPhotographedRoute, projectPhoto } from "./photo-journey";
@@ -13,7 +14,6 @@ test("the airport ground vehicle leads through the apron to the baggage cart and
   const viewer = page.locator(".viewer-shell:not([data-phase])");
   const photo = viewer.locator("img.scene-art");
   const surface = viewer.locator(".scene-surface");
-  const map = page.getByTestId("scene-minimap");
   const cards = page.getByRole("complementary", { name: / word details$/ });
   const bilingual = page.getByTestId("meaning-toggle");
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
@@ -107,7 +107,7 @@ test("the airport ground vehicle leads through the apron to the baggage cart and
 
   await openPhotographedRoute(page, isMobile, [["airport", "Airport"]], terminalPhoto, terminalHash);
   if (await bilingual.getAttribute("aria-pressed") !== "true") await activate(bilingual);
-  await activate(map.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
   await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
   await enter("airport-apron", apronPhoto, 885, 457);
   await readPhoto("apron-wheel-chock", "wheel chock", "轮挡", 1213, 492);

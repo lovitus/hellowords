@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { createHash } from "node:crypto";
 import { expect, test, type CDPSession, type Locator, type Page } from "@playwright/test";
 import { paintedWordCount } from "./canvas-words";
@@ -102,6 +103,7 @@ async function openAirportRoute(page: Page, isMobile: boolean, destination: "air
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expectScene(page, "world-map");
   const minimap = page.getByRole("complementary", { name: "场景小地图" });
+  await setMinimapExpanded(page, true);
   for (const [id, title] of [
     ["city-street", "City street"], ["transit-hub", "Transit hub"], ["urban-services", "Urban services"],
     ["airport", "Airport"], ["check-in-counter", "Check-in counter"], ["baggage-drop-station", "Baggage-drop station"],
@@ -189,7 +191,7 @@ test("folded airport minimap leaves the conveyor words readable after a pan", as
     await map.getByRole("button", { name: `进入 ${title}`, exact: true }).click();
     await expectScene(page, id);
   }
-  await map.getByRole("button", { name: "收起小地图" }).click();
+  await setMinimapExpanded(page, false);
   const viewport = (await viewer.getByTestId("world-viewport").boundingBox())!;
   const x = viewport.x + viewport.width * 0.6;
   const y = viewport.y + viewport.height * 0.73;
@@ -244,7 +246,7 @@ test("airport check-in opens the nearest self-service kiosk from its dot and rea
   const image = viewer.locator("img.scene-art");
   const stable = async () => (await image.elementHandle()).waitForElementState("stable");
   await openAirportRoute(page, isMobile, "airport");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
   await stable();
   await activate(viewer.getByRole("button", { name: /^进入 Check-in counter\b/ }));
@@ -329,7 +331,7 @@ test("airport security checkpoint reads the front stanchion pole, looks up its c
   }
 
   await openAirportRoute(page, isMobile, "airport");
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await fit();
   await activate(viewer.getByRole("button", { name: /^进入 Security checkpoint\b/ }));
   await readPole("checkpoint-arrival");
@@ -443,7 +445,7 @@ test("the checkpoint and carry-on scanner read their photographed equipment and 
   await openAirportRoute(page, isMobile, "airport");
   const meaning = page.getByTestId("meaning-toggle");
   if (await meaning.getAttribute("aria-pressed") !== "true") await activate(meaning);
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await openScene(/^进入 Security checkpoint\b/, "security-checkpoint", "/scenes/airport-security-checkpoint-premium-v1.jpg");
   await openScene(/^进入 Carry-on baggage scanner\b/, "carry-on-baggage-scanner", "/scenes/carry-on-baggage-scanner-premium-v1.jpg");
   // The screen's four inner corners exclude the pale workstation behind it.
@@ -571,7 +573,7 @@ test("airport bag drop keeps photographed scale, platform and suitcase words on 
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => [
     new URL(img.currentSrc).pathname, img.naturalWidth, img.naturalHeight,
   ])).toEqual([original, 1600, 900]);
-  await activate(minimap.getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   const fittedPlatforms = {
     left: await photoPoint(image, 381, 726), right: await photoPoint(image, 1400, 565),
   };
@@ -705,7 +707,7 @@ test.describe("portrait airport route", () => {
   test("pinching the photographed rollers keeps baggage drop until its entrance is tapped", async ({ page }, testInfo) => {
     const station = "baggage-drop-station";
     await openAirportRoute(page, true, station);
-    await page.getByRole("button", { name: "收起小地图" }).tap();
+    await setMinimapExpanded(page, false, button => button.tap());
     const viewer = page.locator(".viewer-shell:not([data-phase])");
     const image = viewer.locator("img.scene-art");
     const frame = await viewer.locator(".world-viewport").boundingBox();

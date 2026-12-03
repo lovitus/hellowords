@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { once } from "node:events";
 import { createServer, request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
@@ -58,6 +59,7 @@ test("a normal reopening shows the updated office word after returning from the 
     await expect(tab.locator(".viewer-shell:not([data-phase])")).toHaveAttribute("data-interaction-locked", "false");
   };
   const enter = async (tab: Page, ...ids: string[]) => {
+    await setMinimapExpanded(tab, true, activate);
     for (const id of ids) {
       await activate(tab.getByTestId("scene-minimap").locator(`[data-testid="scene-minimap-child"][data-target-scene="${id}"]`));
       await settled(tab, id);

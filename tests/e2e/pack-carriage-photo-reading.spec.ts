@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test } from "@playwright/test";
 import { paintedWordCount, paintedWordState } from "./canvas-words";
 import { projectPhoto } from "./photo-journey";
@@ -129,6 +130,7 @@ test("on a narrow phone the photographed equipment hatch opens again after promp
   const bilingual = page.getByTestId("meaning-toggle");
   if (await bilingual.getAttribute("aria-pressed") !== "true") await bilingual.tap();
   await expect(bilingual).toHaveAttribute("aria-pressed", "true");
+  await setMinimapExpanded(page, true);
   for (const [id, title] of [
     ["city-street", "City street"], ["transit-hub", "Transit hub"],
     ["railway-platform", "Railway platform"], ["train-carriage", "Train carriage"],
@@ -137,7 +139,7 @@ test("on a narrow phone the photographed equipment hatch opens again after promp
     await settled(id);
   }
   await expect(image).toHaveAttribute("src", "/scenes/train-carriage-premium-v2.jpg");
-  await map.getByRole("button", { name: "收起小地图", exact: true }).tap();
+  await setMinimapExpanded(page, false, button => button.tap());
   const overviewScale = Number(await surface.getAttribute("data-scene-scale"));
   await page.getByTestId("scene-word-index-toggle").tap();
   const index = page.getByTestId("scene-word-index");

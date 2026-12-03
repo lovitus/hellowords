@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { createHash } from "node:crypto";
 import { expect, test, type Locator, type Response } from "@playwright/test";
 import type { PaintedLabel } from "../../app/lib/label-canvas";
@@ -49,7 +50,7 @@ test("the office break room opens the refrigerator interior and returns to the b
     if (response.ok() && new URL(response.url()).pathname === refrigeratorPhoto) interiorResponse = response;
   });
   await openPhotographedRoute(page, isMobile, roomRoute, roomPhoto, roomHash);
-  await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   const meanings = page.getByTestId("meaning-toggle");
   await activate(meanings);
   await expect(meanings).toHaveAttribute("aria-pressed", "true");

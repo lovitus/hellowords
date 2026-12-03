@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { buildViewerChromeProtectedRegions } from "../../app/components/SceneViewport";
 import type { PaintedLabel } from "../../app/lib/label-canvas";
@@ -98,6 +99,7 @@ async function openOakTreeScene(page: Page): Promise<Locator> {
   await expect(app).toHaveAttribute("data-scene-loading", "false");
   await expect(page.locator(INTERACTION_LAYER)).toHaveAttribute("data-positioned", "true");
 
+  await setMinimapExpanded(page, true);
   for (const sceneId of ["city-park", "oak-tree"] as const) {
     const child = minimap.locator(
       `[data-testid="scene-minimap-child"][data-target-scene="${sceneId}"]`,

@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { magnify, openPhotographedRoute, photoReader, projectPhoto } from "./photo-journey";
 
@@ -27,7 +28,7 @@ test("a shared photo point offers the three elevator-button words before recordi
     return keys.filter(key => entries.includes(key));
   }, choiceKeys);
   const reader = photoReader(page, isMobile, testInfo);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
 
   // The circular button in the second row of the right-hand metal panel.
   // Determine whether a word pill covers it before clicking the photograph.
@@ -129,7 +130,7 @@ test("a shared photo point offers the three elevator-button words before recordi
   await expect(mirror).toHaveAttribute("data-active", "true");
   await expect(page.getByTestId("world-app")).toHaveAttribute("data-scene-id", "office-elevator-car");
   await expect(picker).toHaveCount(0);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
 
   await openPoint();
   await expect(picker).toBeVisible();

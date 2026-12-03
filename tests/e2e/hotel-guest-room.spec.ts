@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { checkMagnifiedObject, openFromHome, photoReader, zoomBack } from "./photo-journey";
 
@@ -11,7 +12,7 @@ test("explore the hotel guest room and bathroom and return to the photographed r
   test.setTimeout(90_000);
   await openFromHome(page, isMobile, [["city-street", "City street"], ["hotel-exterior", "Hotel exterior"]]);
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
   const toggle = page.getByTestId("meaning-toggle");
   if (await toggle.getAttribute("aria-pressed") !== "true") await activate(toggle);
   const viewer = page.locator(".viewer-shell:not([data-phase])");

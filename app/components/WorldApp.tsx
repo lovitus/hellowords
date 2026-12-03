@@ -339,7 +339,7 @@ export function WorldApp() {
   const [discoveredCount, setDiscoveredCount] = useState(0);
   const [selectedAtlasDistrictId, setSelectedAtlasDistrictId] = useState<string | null>(null);
   const [focusedAtlasZoneId, setFocusedAtlasZoneId] = useState<string | null>(null);
-  const [minimapCollapsed, setMinimapCollapsed] = useState(false);
+  const [minimapCollapsed, setMinimapCollapsed] = useState(true);
   const [focusedSceneDetailZoneId, setFocusedSceneDetailZoneId] = useState<string | null>(null);
   const [sceneWordIndexOpen, setSceneWordIndexOpen] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
@@ -1083,9 +1083,8 @@ export function WorldApp() {
                 aria-haspopup="dialog"
                 aria-expanded={directoryOpen}
               >
-                <span className="directory-glyph" aria-hidden="true" />
+                <strong>场景结构图</strong>
                 <span className="directory-trigger-name" data-testid="scene-minimap-title">{sceneTitle}</span>
-                <small aria-hidden="true">结构图</small>
               </button>
             </h1>
             <button
@@ -1096,7 +1095,7 @@ export function WorldApp() {
               aria-label={minimapCollapsed ? "展开小地图" : "收起小地图"}
               onClick={() => setMinimapCollapsed((value) => !value)}
             >
-              {minimapCollapsed ? "+" : "−"}
+              小地图<span className="scene-minimap__chevron" aria-hidden="true" />
             </button>
           </div>
           {scene?.subtitle ? (

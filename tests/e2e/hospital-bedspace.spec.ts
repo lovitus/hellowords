@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { createHash } from "node:crypto";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { PaintedLabel } from "../../app/lib/label-canvas";
@@ -22,7 +23,7 @@ async function openBilingualBedspace(page: Page, isMobile: boolean) {
   await openPhotographedRoute(page, isMobile, route, bedPhoto, bedPhotoHash);
   const activate = (control: Locator) => isMobile ? control.tap() : control.click();
   const minimap = page.getByTestId("scene-minimap");
-  await activate(minimap.getByRole("button", { name: "收起小地图" }));
+  await setMinimapExpanded(page, false, activate);
   await expect(minimap).toHaveAttribute("data-collapsed", "true");
   const meaning = page.getByTestId("meaning-toggle");
   await activate(meaning);
