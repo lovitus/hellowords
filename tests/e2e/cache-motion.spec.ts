@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const APP = '[data-testid="world-app"]';
@@ -698,6 +699,7 @@ test("reduced motion and keyboard navigation preserve the warm parent path", asy
   await expect(portal).toBeFocused();
   await portal.press("Enter");
   await expect(app).toHaveAttribute("data-scene-id", child as string);
+  await setMinimapExpanded(page, true);
   const parentBreadcrumb = page.locator(
     `[data-testid="scene-minimap-breadcrumb"][data-scene-id="${parent}"][data-current="false"]`,
   );

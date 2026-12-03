@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { createHash } from "node:crypto";
 import { expect, test, type Locator, type Response } from "@playwright/test";
 import type { PaintedLabel } from "../../app/lib/label-canvas";
@@ -66,7 +67,7 @@ for (const station of stations) {
       if (response.ok() && new URL(response.url()).pathname === stationPhoto) stationResponse = response;
     });
     await openPhotographedRoute(page, isMobile, route, roomPhoto, roomHash);
-    await activate(page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" }));
+    await setMinimapExpanded(page, false, activate);
     const meaningToggle = page.getByTestId("meaning-toggle");
     await activate(meaningToggle);
     await expect(meaningToggle).toHaveAttribute("aria-pressed", "true");

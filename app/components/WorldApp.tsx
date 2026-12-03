@@ -292,11 +292,11 @@ declare global {
 }
 
 export function WorldApp() {
-  const stageRef = useRef<HTMLElement>(null);
+  const minimapRef = useRef<HTMLElement>(null);
   const activeAtlasTier = useRef<SceneAssetTier>("base");
   const updateOverviewArt = useCallback(({ src, tier }: ResolvedSceneAsset) => {
     activeAtlasTier.current = tier;
-    stageRef.current?.style.setProperty("--scene-minimap-image", `url(${src})`);
+    minimapRef.current?.style.setProperty("--atlas-overview-image", `url(${src})`);
   }, []);
   const [scene, setScene] = useState<Scene | null>(null);
   const [outgoingScene, setOutgoingScene] = useState<{ scene: Scene; atlasTier?: SceneAssetTier } | null>(null);
@@ -339,7 +339,7 @@ export function WorldApp() {
   const [discoveredCount, setDiscoveredCount] = useState(0);
   const [selectedAtlasDistrictId, setSelectedAtlasDistrictId] = useState<string | null>(null);
   const [focusedAtlasZoneId, setFocusedAtlasZoneId] = useState<string | null>(null);
-  const [minimapCollapsed, setMinimapCollapsed] = useState(false);
+  const [minimapCollapsed, setMinimapCollapsed] = useState(true);
   const [focusedSceneDetailZoneId, setFocusedSceneDetailZoneId] = useState<string | null>(null);
   const [sceneWordIndexOpen, setSceneWordIndexOpen] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
@@ -1043,7 +1043,6 @@ export function WorldApp() {
 
       <section
         id="world"
-        ref={stageRef}
         className="world-stage"
         inert={lexicalWorldOpen ? true : undefined}
         aria-hidden={lexicalWorldOpen ? true : undefined}
@@ -1051,10 +1050,11 @@ export function WorldApp() {
         {scene ? <SceneConversation key={scene.id} sceneId={scene.id} disabled={sceneControlsLocked}
           onOpenChange={setConversationOpen} /> : null}
         <aside
+          ref={minimapRef}
           className="scene-minimap"
           data-testid="scene-minimap"
-          style={scene?.asset && !scene.assets?.overview
-            ? { "--scene-minimap-image": `url(${scene.asset})` } as CSSProperties
+          style={!minimapCollapsed && scene
+            ? { "--scene-minimap-image": scene.assets?.overview ? "var(--atlas-overview-image)" : `url(${scene.asset})` } as CSSProperties
             : undefined}
           data-scene-id={scene?.id ?? "loading"}
           data-child-count={scene?.portals.length ?? 0}
@@ -1083,9 +1083,8 @@ export function WorldApp() {
                 aria-haspopup="dialog"
                 aria-expanded={directoryOpen}
               >
-                <span className="directory-glyph" aria-hidden="true" />
+                <strong>场景结构图</strong>
                 <span className="directory-trigger-name" data-testid="scene-minimap-title">{sceneTitle}</span>
-                <small aria-hidden="true">结构图</small>
               </button>
             </h1>
             <button
@@ -1096,206 +1095,208 @@ export function WorldApp() {
               aria-label={minimapCollapsed ? "展开小地图" : "收起小地图"}
               onClick={() => setMinimapCollapsed((value) => !value)}
             >
-              {minimapCollapsed ? "+" : "−"}
+              小地图<span className="scene-minimap__chevron" aria-hidden="true" />
             </button>
           </div>
-          {scene?.subtitle ? (
-            <p className="scene-minimap__subtitle" data-testid="scene-minimap-subtitle">
-              {scene.subtitle}
-            </p>
-          ) : null}
-          {rootAtlasDistricts.length > 0 ? (
-            <nav
-              className="scene-minimap__districts"
-              data-testid="scene-minimap-districts"
-              data-mode={selectedAtlasDistrict ? "zones" : "districts"}
-              aria-label={selectedAtlasDistrict ? `${selectedAtlasDistrict.label} detail zones` : "Atlas districts"}
-            >
-              {selectedAtlasDistrict ? (
-                <>
-                  <button
-                    type="button"
-                    className="scene-minimap__district-back"
-                    data-testid="scene-minimap-district-back"
-                    data-navigation="district-list"
-                    onClick={() => {
-                      setSelectedAtlasDistrictId(null);
-                      setFocusedAtlasZoneId(null);
-                    }}
-                    disabled={sceneControlsLocked}
-                    aria-label="返回六个大区"
-                  >
-                    <span aria-hidden="true">‹</span>
-                    <b>{selectedAtlasDistrict.label}</b>
-                  </button>
-                  {selectedAtlasDistrict.zones.map((zone) => (
+          {!minimapCollapsed && <>
+            {scene?.subtitle ? (
+              <p className="scene-minimap__subtitle" data-testid="scene-minimap-subtitle">
+                {scene.subtitle}
+              </p>
+            ) : null}
+            {rootAtlasDistricts.length > 0 ? (
+              <nav
+                className="scene-minimap__districts"
+                data-testid="scene-minimap-districts"
+                data-mode={selectedAtlasDistrict ? "zones" : "districts"}
+                aria-label={selectedAtlasDistrict ? `${selectedAtlasDistrict.label} detail zones` : "Atlas districts"}
+              >
+                {selectedAtlasDistrict ? (
+                  <>
                     <button
-                      key={zone.id}
                       type="button"
-                      data-testid="scene-minimap-zone"
-                      data-zone-id={zone.id}
-                      data-navigation="detail-zone-focus"
-                      data-focus-x={zone.focusX}
-                      data-focus-y={zone.focusY}
-                      data-target-scale={zone.targetScale}
-                      data-label-count={zone.labelCount}
-                      data-active={focusedAtlasZoneId === zone.id ? "true" : "false"}
-                      aria-current={focusedAtlasZoneId === zone.id ? "location" : undefined}
-                      onClick={(event) => {
-                        focusAtlasZone(zone, event.detail === 0 ? "keyboard" : "pointer");
+                      className="scene-minimap__district-back"
+                      data-testid="scene-minimap-district-back"
+                      data-navigation="district-list"
+                      onClick={() => {
+                        setSelectedAtlasDistrictId(null);
+                        setFocusedAtlasZoneId(null);
                       }}
                       disabled={sceneControlsLocked}
-                      aria-label={`聚焦 ${zone.title}，${zone.labelCount} 个词`}
+                      aria-label="返回六个大区"
                     >
-                      <span aria-hidden="true" />
-                      <b>{zone.title}</b>
-                      <small>{zone.labelCount}</small>
+                      <span aria-hidden="true">‹</span>
+                      <b>{selectedAtlasDistrict.label}</b>
                     </button>
-                  ))}
-                </>
-              ) : rootAtlasDistricts.map((district, index) => (
-                <button
-                  key={district.id}
-                  type="button"
-                  data-testid="scene-minimap-district"
-                  data-district-id={district.id}
-                  data-district-index={index}
-                  data-navigation="detail-zone-focus"
-                  data-focus-x={district.focusX}
-                  data-focus-y={district.focusY}
-                  data-target-scale={district.targetScale}
-                  data-label-count={district.labelCount}
-                  data-zone-count={district.zoneCount}
-                  onClick={(event) => {
-                    focusAtlasDistrict(district, event.detail === 0 ? "keyboard" : "pointer");
-                  }}
-                  disabled={sceneControlsLocked}
-                  aria-label={`聚焦 ${district.label}（${district.translation}），${district.labelCount} 个词，${district.zoneCount} 个区域`}
-                >
-                  <span aria-hidden="true" />
-                  <b>{district.label}</b>
-                  <small>{district.labelCount}</small>
-                </button>
-              ))}
-            </nav>
-          ) : sceneDetailZones.length > 0 ? (
-            <nav
-              className="scene-minimap__districts scene-minimap__scene-zones"
-              data-testid="scene-minimap-scene-zones"
-              data-mode="zones"
-              aria-label={`${scene?.title ?? "当前场景"} detail zones`}
-            >
-              {sceneDetailZones.map((zone) => (
-                <button
-                  key={zone.id}
-                  type="button"
-                  data-testid="scene-minimap-zone"
-                  data-zone-id={zone.id}
-                  data-navigation="detail-zone-focus"
-                  data-focus-x={zone.focusX}
-                  data-focus-y={zone.focusY}
-                  data-target-scale={zone.targetScale}
-                  data-label-count={zone.labelCount}
-                  data-active={focusedSceneDetailZoneId === zone.id ? "true" : "false"}
-                  aria-current={focusedSceneDetailZoneId === zone.id ? "location" : undefined}
-                  onClick={(event) => {
-                    focusSceneDetailZone(zone, event.detail === 0 ? "keyboard" : "pointer");
-                  }}
-                  disabled={sceneControlsLocked}
-                  aria-label={`聚焦 ${zone.title}，${zone.labelCount} 个词`}
-                >
-                  <span aria-hidden="true" />
-                  <b>{zone.title}</b>
-                  <small>{zone.labelCount}</small>
-                </button>
-              ))}
-            </nav>
-          ) : null}
-          <nav
-            className="scene-minimap__path"
-            data-testid="scene-minimap-path"
-            aria-label="Current scene path"
-          >
-            {history.map((item, index) => {
-              const current = index === history.length - 1;
-              return (
-                <span key={`map-${item.id}-${index}`}>
-                  {index > 0 ? <i aria-hidden="true">›</i> : null}
-                  {current ? (
-                    <em
-                      data-testid="scene-minimap-breadcrumb"
-                      data-scene-id={item.id}
-                      data-current="true"
-                      aria-current="page"
-                    >
-                      {item.title}
-                    </em>
-                  ) : (
-                    <button
-                      type="button"
-                      data-testid="scene-minimap-breadcrumb"
-                      data-scene-id={item.id}
-                      data-current="false"
-                      onClick={(event) => goToBreadcrumb(
-                        index,
-                        event.detail === 0 ? "keyboard" : "pointer",
-                      )}
-                      disabled={sceneControlsLocked}
-                    >
-                      {item.title}
-                    </button>
-                  )}
-                </span>
-              );
-            })}
-          </nav>
-          <div
-            className="scene-minimap__children"
-            data-testid="scene-minimap-children"
-            data-child-count={scene?.portals.length ?? 0}
-            aria-label="Direct child scenes"
-          >
-            {scene?.portals.length ? scene.portals.map((portal) => {
-              const targetTitle = sceneTitles[portal.childSceneId] ?? portal.label;
-              return (
-                <button
-                  key={portal.id}
-                  type="button"
-                  data-testid="scene-minimap-child"
-                  data-portal-id={portal.id}
-                  data-target-scene={portal.childSceneId}
-                  data-navigation="portal-continuity"
-                  onPointerEnter={() => { void prefetchPreferredScene(portal.childSceneId); }}
-                  onFocus={() => { void prefetchPreferredScene(portal.childSceneId); }}
-                  onClick={(event) => enterPortalFromMinimap(
-                    portal,
-                    event.detail === 0 ? "keyboard" : "pointer",
-                  )}
-                  disabled={sceneControlsLocked}
-                  aria-label={`进入 ${targetTitle}`}
-                >
-                  <span aria-hidden="true">↘</span>
-                  <b>{targetTitle}</b>
-                </button>
-              );
-            }) : scene ? (
-              <span className="scene-minimap__terminal" data-testid="scene-minimap-terminal">
-                <i aria-hidden="true" />已到最深层
-              </span>
-            ) : null}
-            {scene ? (
-              <button
-                type="button"
-                className="scene-minimap__lexical"
-                data-testid="scene-minimap-lexical"
-                onClick={(event) => openLexicalOverview(event.detail === 0 ? "keyboard" : "pointer")}
-                disabled={sceneControlsLocked}
-                aria-label="打开由 10 个彩色领域组成的 10,000 词语义大图"
+                    {selectedAtlasDistrict.zones.map((zone) => (
+                      <button
+                        key={zone.id}
+                        type="button"
+                        data-testid="scene-minimap-zone"
+                        data-zone-id={zone.id}
+                        data-navigation="detail-zone-focus"
+                        data-focus-x={zone.focusX}
+                        data-focus-y={zone.focusY}
+                        data-target-scale={zone.targetScale}
+                        data-label-count={zone.labelCount}
+                        data-active={focusedAtlasZoneId === zone.id ? "true" : "false"}
+                        aria-current={focusedAtlasZoneId === zone.id ? "location" : undefined}
+                        onClick={(event) => {
+                          focusAtlasZone(zone, event.detail === 0 ? "keyboard" : "pointer");
+                        }}
+                        disabled={sceneControlsLocked}
+                        aria-label={`聚焦 ${zone.title}，${zone.labelCount} 个词`}
+                      >
+                        <span aria-hidden="true" />
+                        <b>{zone.title}</b>
+                        <small>{zone.labelCount}</small>
+                      </button>
+                    ))}
+                  </>
+                ) : rootAtlasDistricts.map((district, index) => (
+                  <button
+                    key={district.id}
+                    type="button"
+                    data-testid="scene-minimap-district"
+                    data-district-id={district.id}
+                    data-district-index={index}
+                    data-navigation="detail-zone-focus"
+                    data-focus-x={district.focusX}
+                    data-focus-y={district.focusY}
+                    data-target-scale={district.targetScale}
+                    data-label-count={district.labelCount}
+                    data-zone-count={district.zoneCount}
+                    onClick={(event) => {
+                      focusAtlasDistrict(district, event.detail === 0 ? "keyboard" : "pointer");
+                    }}
+                    disabled={sceneControlsLocked}
+                    aria-label={`聚焦 ${district.label}（${district.translation}），${district.labelCount} 个词，${district.zoneCount} 个区域`}
+                  >
+                    <span aria-hidden="true" />
+                    <b>{district.label}</b>
+                    <small>{district.labelCount}</small>
+                  </button>
+                ))}
+              </nav>
+            ) : sceneDetailZones.length > 0 ? (
+              <nav
+                className="scene-minimap__districts scene-minimap__scene-zones"
+                data-testid="scene-minimap-scene-zones"
+                data-mode="zones"
+                aria-label={`${scene?.title ?? "当前场景"} detail zones`}
               >
-                <span aria-hidden="true" />万词大图 <b>10,000</b>
-              </button>
+                {sceneDetailZones.map((zone) => (
+                  <button
+                    key={zone.id}
+                    type="button"
+                    data-testid="scene-minimap-zone"
+                    data-zone-id={zone.id}
+                    data-navigation="detail-zone-focus"
+                    data-focus-x={zone.focusX}
+                    data-focus-y={zone.focusY}
+                    data-target-scale={zone.targetScale}
+                    data-label-count={zone.labelCount}
+                    data-active={focusedSceneDetailZoneId === zone.id ? "true" : "false"}
+                    aria-current={focusedSceneDetailZoneId === zone.id ? "location" : undefined}
+                    onClick={(event) => {
+                      focusSceneDetailZone(zone, event.detail === 0 ? "keyboard" : "pointer");
+                    }}
+                    disabled={sceneControlsLocked}
+                    aria-label={`聚焦 ${zone.title}，${zone.labelCount} 个词`}
+                  >
+                    <span aria-hidden="true" />
+                    <b>{zone.title}</b>
+                    <small>{zone.labelCount}</small>
+                  </button>
+                ))}
+              </nav>
             ) : null}
-          </div>
+            <nav
+              className="scene-minimap__path"
+              data-testid="scene-minimap-path"
+              aria-label="Current scene path"
+            >
+              {history.map((item, index) => {
+                const current = index === history.length - 1;
+                return (
+                  <span key={`map-${item.id}-${index}`}>
+                    {index > 0 ? <i aria-hidden="true">›</i> : null}
+                    {current ? (
+                      <em
+                        data-testid="scene-minimap-breadcrumb"
+                        data-scene-id={item.id}
+                        data-current="true"
+                        aria-current="page"
+                      >
+                        {item.title}
+                      </em>
+                    ) : (
+                      <button
+                        type="button"
+                        data-testid="scene-minimap-breadcrumb"
+                        data-scene-id={item.id}
+                        data-current="false"
+                        onClick={(event) => goToBreadcrumb(
+                          index,
+                          event.detail === 0 ? "keyboard" : "pointer",
+                        )}
+                        disabled={sceneControlsLocked}
+                      >
+                        {item.title}
+                      </button>
+                    )}
+                  </span>
+                );
+              })}
+            </nav>
+            <div
+              className="scene-minimap__children"
+              data-testid="scene-minimap-children"
+              data-child-count={scene?.portals.length ?? 0}
+              aria-label="Direct child scenes"
+            >
+              {scene?.portals.length ? scene.portals.map((portal) => {
+                const targetTitle = sceneTitles[portal.childSceneId] ?? portal.label;
+                return (
+                  <button
+                    key={portal.id}
+                    type="button"
+                    data-testid="scene-minimap-child"
+                    data-portal-id={portal.id}
+                    data-target-scene={portal.childSceneId}
+                    data-navigation="portal-continuity"
+                    onPointerEnter={() => { void prefetchPreferredScene(portal.childSceneId); }}
+                    onFocus={() => { void prefetchPreferredScene(portal.childSceneId); }}
+                    onClick={(event) => enterPortalFromMinimap(
+                      portal,
+                      event.detail === 0 ? "keyboard" : "pointer",
+                    )}
+                    disabled={sceneControlsLocked}
+                    aria-label={`进入 ${targetTitle}`}
+                  >
+                    <span aria-hidden="true">↘</span>
+                    <b>{targetTitle}</b>
+                  </button>
+                );
+              }) : scene ? (
+                <span className="scene-minimap__terminal" data-testid="scene-minimap-terminal">
+                  <i aria-hidden="true" />已到最深层
+                </span>
+              ) : null}
+              {scene ? (
+                <button
+                  type="button"
+                  className="scene-minimap__lexical"
+                  data-testid="scene-minimap-lexical"
+                  onClick={(event) => openLexicalOverview(event.detail === 0 ? "keyboard" : "pointer")}
+                  disabled={sceneControlsLocked}
+                  aria-label="打开由 10 个彩色领域组成的 10,000 词语义大图"
+                >
+                  <span aria-hidden="true" />万词大图 <b>10,000</b>
+                </button>
+              ) : null}
+            </div>
+          </>}
         </aside>
         {directoryOpen && manifest && scene && (
           <SceneDirectory

@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -768,6 +769,7 @@ for (const sceneContract of newSceneContracts) {
     const app = await openWorld(page);
     if (isMobile && (sceneContract.path[0] ?? sceneContract.target) === "school-campus") {
       // The phone's initial atlas crop leaves the photographed school gate offscreen.
+      await setMinimapExpanded(page, true);
       const minimap = page.getByTestId("scene-minimap");
       await minimap.locator('[data-testid="scene-minimap-district"][data-district-id="school"]').tap();
       const schoolGate = minimap.locator('[data-testid="scene-minimap-zone"][data-zone-id="school-entry-classroom"]');

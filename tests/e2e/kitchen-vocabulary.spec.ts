@@ -1,5 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test";
 import { paintedWordCount } from "./canvas-words";
+import { setMinimapExpanded } from "./minimap";
 
 async function firstDifferentCameraOrOriginal(surface: Locator, original: string) {
   return surface.evaluate(async (element, expected) => {
@@ -71,8 +72,10 @@ test("a related kitchen word opens from either search language while only the ph
 
   const ovenCard = await chooseWord("oven door", "oven door");
   await expect(ovenCard.getByText("烤箱门", { exact: true })).toBeVisible();
+  await setMinimapExpanded(page, true, activate);
   await expect(page.getByTestId("scene-minimap-zone").filter({ hasText: "Cooking wall" }))
     .toHaveAttribute("aria-current", "location");
+  await setMinimapExpanded(page, false, activate);
   await expect.poll(async () => Number(await surface.getAttribute("data-scene-scale")),
     { message: "choosing the photographed oven door zooms in on the kitchen" }).toBeGreaterThan(originalScale * 1.1);
   await expect.poll(() => paintedWordCount(page, "oven door")).toBeGreaterThan(0);

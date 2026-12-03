@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { clickPaintedWord } from "./canvas-words";
 
@@ -147,6 +148,7 @@ test("the global header entry remains a provenance-free realm overview", async (
 
 test("zooming into ordinary terrain in a scene with portals keeps the spatial camera", async ({ page }) => {
   const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
   await page.locator('[data-testid="scene-minimap-child"][data-target-scene="community-garden"]').click();
   await expect(app).toHaveAttribute("data-scene-id", "community-garden");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
@@ -202,6 +204,7 @@ test("zooming into ordinary terrain in a scene with portals keeps the spatial ca
 
 test("continued zoom at a terminal spatial scene stays in the scene", async ({ page }) => {
   const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
   for (const sceneId of ["community-garden", "potting-workbench"]) {
     await page.locator(
       `[data-testid="scene-minimap-child"][data-target-scene="${sceneId}"]`,

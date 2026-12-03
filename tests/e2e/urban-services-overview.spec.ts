@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { paintedWordCount } from "./canvas-words";
 import { checkPaintedWords, openPhotographedRoute, projectPhoto, type PhotographedWord } from "./photo-journey";
@@ -100,6 +101,7 @@ test("the bilingual phone reads the silver terminal roof after returning through
   await settled("world-map");
   await meanings.tap();
   await expect(meanings).toHaveAttribute("aria-pressed", "true");
+  await setMinimapExpanded(page, true);
   for (const [id, title] of [["city-street", "City street"], ["transit-hub", "Transit hub"], ["urban-services", "Urban services"]]) {
     await buttonMap.getByRole("button", { name: `进入 ${title}`, exact: true }).tap();
     await settled(id);

@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator } from "@playwright/test";
 import { checkMagnifiedObject, magnify, openFromHome, photoReader, projectPhoto, zoomBack } from "./photo-journey";
 
@@ -12,7 +13,7 @@ test("explore the cafe pastry case, order a pastry and return to the cafe photog
   const { enter, read, readIndex } = photoReader(page, isMobile, testInfo);
 
   await openFromHome(page, isMobile, [["city-street", "City street"]]);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
   const bilingual = page.getByTestId("meaning-toggle");
   if (await bilingual.getAttribute("aria-pressed") !== "true") await activate(bilingual);
   await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));

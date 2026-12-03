@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test } from "@playwright/test";
 import { clickPaintedWord } from "./canvas-words";
 import { checkMagnifiedObject, magnify, openPhotographedRoute, projectPhoto, zoomBack } from "./photo-journey";
@@ -50,13 +51,11 @@ test("aircraft cabin opens the passenger seat row and meal tray, then restores b
 
   await openPhotographedRoute(page, isMobile, cabinRoute, cabinPhoto,
     "43bc4ae1927274df211288acce769e17f16975ddfea8e0c57d8ce5349f697dbc");
-  const collapse = page.getByTestId("scene-minimap").getByRole("button", { name: "收起小地图" });
+  await setMinimapExpanded(page, false, button => isMobile ? button.tap() : button.click());
   const meanings = page.getByTestId("meaning-toggle");
   if (isMobile) {
-    await collapse.tap();
     await meanings.tap();
   } else {
-    await collapse.click();
     await meanings.click();
   }
   await expect(meanings).toHaveAttribute("aria-pressed", "true");

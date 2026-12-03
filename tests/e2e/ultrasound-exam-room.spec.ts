@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
 import { magnify, openPhotographedRoute, projectPhoto } from "./photo-journey";
 
@@ -94,7 +95,7 @@ test("the photographed ultrasound machine opens its exam room and remains readab
   ], radiology, "b61a9331f765812aabc429d86ea935ba00e947fb86b45e487743a410c01cecc5");
   const bilingual = page.getByTestId("meaning-toggle");
   if (await bilingual.getAttribute("aria-pressed") !== "true") await activate(bilingual);
-  await activate(page.getByRole("button", { name: "收起小地图", exact: true }));
+  await setMinimapExpanded(page, false, activate);
   await activate(viewer.getByRole("button", { name: "Fit scene", exact: true }));
   await readPhotoWord(page, image, isMobile, testInfo, "ultrasound machine", "超声机", 652, 612, "radiology-machine-before-entering");
 
