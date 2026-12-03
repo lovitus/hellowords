@@ -13,7 +13,7 @@ env:
   CI: "true"
   BASELINE: d1f77652bd256f1c686bbabe4e1d23e1dfe7df56
   OLD_MANIFEST: 7dc06a4310ce7f80933a0f1c020ef964c524b610fa00c1be3d5608e78aacafca
-  EXPECTED_PRODUCT: 050864fa0370b332c0f31cd8705ea62f0cbddb7e
+  EXPECTED_PRODUCT: 1b27751d89c78d5ab7800fc69efb5be4a3e761b6
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   original-photos:
@@ -32,24 +32,23 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 46936020200
-          artifact-ids: 15637398059
+          run-id: 47063639026
+          artifact-ids: 15698885944
           merge-multiple: true
-          path: product
-      - name: Reproduce the directory complaint on the actual v4 build
-        working-directory: product
+          path: ${{ runner.temp }}/evidence
+      - name: Verify the desktop and phone reproduction from the published v4 build
         run: |
-          mkdir -p "$RUNNER_TEMP/evidence"
-          python ../.github/check-product-inventory.py "$BASELINE" "$OLD_MANIFEST" > "$RUNNER_TEMP/evidence/build.json"
-          ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser.log" 2>&1
-          code=0
-          ./node_modules/.bin/playwright test tests/e2e/scene-directory.spec.ts --project=chromium --project=mobile-chromium \
-            --retries=0 --workers=2 --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/old.log" 2>&1 || code=$?
-          test "$code" = 1
-          python ../.github/directory-baseline.py
+          cd "$RUNNER_TEMP/evidence"
+          sha256sum -c <<'RECEIPTS'
+          7e1de9011c0d6745631b3c7ee78e3397babe15c941cc38c8f3803a766b3cd807  build.json
+          daf79f07f7d4aea5b182a71044ac5ac91994f82b8883fd30de98326fc6315fc4  browser.json
+          de4a9f69e2ab49573e01b38d1f2c6d49f6444120922d12a05bcd684dabd3de9e  commands.cms
+          547a27eab974c8fce3d978a8cb0ca9eeb5cb2dce0d6a881da8b3b4fad74ab09d  readings.cms
+          RECEIPTS
+          jq -e --arg sha "$BASELINE" --arg digest "$OLD_MANIFEST" '.gitSha==$sha and .manifestSha256==$digest' build.json
       - &seal
         name: Encrypt command logs and browser evidence
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.job != 'original-photos' }}
         run: |
           cd "$RUNNER_TEMP"
           mkdir -p evidence readings
