@@ -47,6 +47,19 @@ web wheel wheelchair window wine wing wire wood wool wrench wrist yarn yogurt yo
 // Explicit equivalences for photographs whose authored label is more specific than the headword.
 // Each key names one exact scene label. No substring search, object recognition or inferred category.
 export const pictureAliases = {
+  "home-laundry": {
+    "folded towels": "towel", "striped sock": "sock", "metal bucket": "bucket",
+    "clothes hanger": "hanger", "button-front shirt": "shirt", "detergent jug": "jug",
+  },
+  "grocery-bagging": {
+    "bunch of bananas": "banana", "red apple": "apple", "frozen peas": "pea", "red bell pepper": "pepper",
+    "paper grocery bag": "bag", "jar of jam": "jam", "tin can": "can", "milk bottle": "milk",
+  },
+  "ironing-station": {
+    "wooden hanger": "hanger", "black skirt": "skirt", "white shirt": "shirt", "shirt collar": "collar",
+    "steam iron": "iron", "shirt sleeve": "sleeve", "cuff button": "button", "folded trousers": "trousers",
+    "dressmaking scissors": "scissors", "spool of thread": "thread", "folded towel": "towel",
+  },
   "supermarket-grocery": {
     "apple produce": "apple", "orange produce": "orange", "loose carrot": "carrot",
     "leaf lettuce cluster": "lettuce", "cheese block": "cheese", "handbasket": "basket",
@@ -118,6 +131,14 @@ export const reviewedCrops = {
 
 // Full phrase pronunciations reviewed in context. In particular, produce is a noun in these phrases.
 export const scenePronunciations = {
+  "steam iron": "stiːm ˈaɪən", "ironing board": "ˈaɪənɪŋ bɔːd", "tape measure": "ˈteɪp meʒə",
+  "shirt collar": "ʃɜːt ˈkɒlə", "soleplate": "ˈsəʊlpleɪt", "pincushion": "ˈpɪnkʊʃən",
+  "spool of thread": "spuːl əv θred", "sew on a button": "səʊ ɒn ə ˈbʌtən",
+  "washing machine": "ˈwɒʃɪŋ məˌʃiːn", "laundry basket": "ˈlɔːndri ˌbɑːskɪt",
+  "shopping bag": "ˈʃɒpɪŋ bæɡ", "paper bag": "ˈpeɪpə bæɡ",
+  "red bell pepper": "red bel ˈpepə", "paper grocery bag": "ˈpeɪpə ˈɡrəʊsəri bæɡ",
+  "frozen peas": "ˌfrəʊzən ˈpiːz", "tumble dryer": "ˈtʌmbəl ˌdraɪə",
+  "gentle cycle": "ˈdʒentəl ˌsaɪkəl", "drum perforations": "drʌm ˌpɜːfəˈreɪʃənz",
   "produce aisle": "ˈprəʊdjuːs aɪl", "produce crate": "ˈprəʊdjuːs kreɪt",
   "boarding pass": "ˈbɔːdɪŋ pɑːs", "printed receipt": "ˈprɪntɪd rɪˈsiːt",
   "sold by weight": "səʊld baɪ weɪt", "split the payment": "splɪt ðə ˈpeɪmənt",
@@ -129,6 +150,19 @@ export const scenePronunciations = {
 
 // Original bilingual lines. The key is the full headword, including the complete phrase where applicable.
 export const practice = {
+  "steam iron": ["Let the steam iron cool before putting it away.", "等蒸汽熨斗冷却后再收好。"],
+  "ironing board": ["Could you set up the ironing board by the window?", "你能把熨衣板支在窗边吗？"],
+  "shirt cuff": ["Unbutton the shirt cuff and lay it flat.", "把袖口的纽扣解开，再把袖口铺平。"],
+  "sew on a button": ["Can you show me how to sew on a button?", "你能教我怎么缝纽扣吗？"],
+  "tape measure": ["Use the tape measure to check the length of the trousers.", "用软尺量一下裤长。"],
+  "laundry basket": ["Put the dirty towels in the laundry basket.", "把脏毛巾放进洗衣篮。"],
+  "washing machine": ["Could you take the sheets out of the washing machine?", "你能把床单从洗衣机里拿出来吗？"],
+  "shopping bag": ["Would you like a shopping bag for those?", "这些东西需要购物袋吗？"],
+  "paper bag": ["The bread is in the paper bag.", "面包在纸袋里。"],
+  "red bell pepper": ["Put the red bell pepper on top so it doesn't get crushed.", "把红甜椒放在上面，免得压坏。"],
+  "insulated shopping bag": ["I put the frozen peas in the insulated shopping bag.", "我把冷冻豌豆放进了保冷购物袋。"],
+  "gentle cycle": ["Wash this sweater on the gentle cycle.", "这件毛衣要用轻柔档洗。"],
+  "drying rack": ["There's room for the shirt on the drying rack.", "晾衣架上还有地方晾这件衬衫。"],
   food: ["Is there any food left in the fridge?", "冰箱里还有吃的吗？"],
   meal: ["We shared a meal after work.", "下班后，我们一起吃了顿饭。"],
   breakfast: ["What do you usually have for breakfast?", "你早餐通常吃什么？"],

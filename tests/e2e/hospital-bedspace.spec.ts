@@ -157,8 +157,8 @@ test("the infusion pump rack opens the photographed suction canister and keeps t
   await page.goto("/");
   const app = page.getByTestId("world-app");
   await expect(app).toHaveAttribute("data-scene-id", "world-map");
-  await activate(page.getByRole("button", { name: /打开场景结构图/ }));
-  const tree = page.getByRole("dialog", { name: "场景结构图" });
+  await activate(page.getByRole("button", { name: /^浏览场景/ }));
+  const tree = page.getByRole("dialog", { name: "浏览场景" });
   await tree.getByRole("searchbox", { name: "搜索场景" }).fill("输液泵架");
   await activate(tree.getByRole("button", { name: "输液泵架 Infusion pump rack", exact: true }));
   await expect(app).toHaveAttribute("data-scene-id", "infusion-pump-rack");

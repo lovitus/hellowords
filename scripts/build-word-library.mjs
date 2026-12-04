@@ -47,7 +47,7 @@ const topics = libraryTopics.map(([id, section, title, english, scene, vocabular
 });
 const sceneIds = ["security-checkpoint", "carry-on-baggage-scanner", "boarding-gate", "supermarket-grocery", "supermarket-checkout-station",
   "supermarket-produce-department", "produce-weighing-station", "refrigerated-display-case", "baggage-drop-station",
-  "hospital-reception", "office-building"];
+  "hospital-reception", "office-building", "home-laundry", "ironing-station", "grocery-bagging"];
 
 const heteronyms = new Set("bass bow close conduct conflict content contract desert entrance house invalid lead live minute object permit present produce read record refuse separate tear use wind wound".split(" "));
 const ipa = value => value?.replaceAll("ә", "ə").replaceAll(":", "ː").replaceAll("'", "ˈ") ?? "";

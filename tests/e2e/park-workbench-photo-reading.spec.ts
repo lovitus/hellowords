@@ -76,8 +76,8 @@ for (const scene of scenes) {
     await page.goto("/");
     const app = page.getByTestId("world-app");
     await expect(app).toHaveAttribute("data-scene-id", "world-map");
-    await page.getByRole("button", { name: /打开场景结构图/ }).click();
-    const tree = page.getByRole("dialog", { name: "场景结构图" });
+    await page.getByRole("button", { name: /^浏览场景/ }).click();
+    const tree = page.getByRole("dialog", { name: "浏览场景" });
     await tree.getByRole("searchbox", { name: "搜索场景" }).fill(scene.title.split(" ")[0]);
     await tree.getByRole("button", { name: scene.title, exact: true }).click();
     await expect(app).toHaveAttribute("data-scene-id", scene.id);

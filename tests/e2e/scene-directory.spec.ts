@@ -24,8 +24,8 @@ test("the folded minimap opens all photographed destinations and jumps directly 
   await page.goto("/");
   const map = page.getByTestId("scene-minimap");
   const toggle = map.getByRole("button", { name: "展开小地图", exact: true });
-  const open = map.getByRole("button", { name: /打开场景/ });
-  const dialog = page.getByRole("dialog");
+  const open = map.getByRole("button", { name: /^浏览场景/ });
+  const dialog = page.getByRole("dialog", { name: "浏览场景" });
   const search = dialog.getByRole("searchbox", { name: "搜索场景" });
   const app = page.getByTestId("world-app");
   const activate = (button: Locator) => isMobile ? button.tap() : button.click();
@@ -65,6 +65,7 @@ test("the folded minimap opens all photographed destinations and jumps directly 
   const destinations = (id: string) => dialog.locator(`button[data-scene-target="${id}"]`);
   const categories = dialog.getByRole("navigation", { name: "按场景分类" });
   await expect(categories.getByRole("button", { name: "全部场景", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expectPhoto(categories.getByRole("button", { name: "全部场景", exact: true }), "world-map");
   const current = destinations("world-map");
   await expect(current).toHaveAttribute("aria-current", "location");
   await expect(current.getByText(/当前/)).toBeVisible();
@@ -84,10 +85,13 @@ test("the folded minimap opens all photographed destinations and jumps directly 
   await expect(app).toHaveAttribute("data-scene-id", "security-checkpoint");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
 
+  await activate(toggle);
+  await expect(map.getByTestId("scene-minimap-toggle")).toHaveAttribute("aria-expanded", "true");
   await expect(open).toBeEnabled();
   await open.press("Enter");
   await expect(dialog).toBeVisible();
   const airport = categories.getByRole("button", { name: "机场", exact: true });
+  await expectPhoto(airport, "airport");
   await activate(airport);
   await expect(airport).toHaveAttribute("aria-pressed", "true");
   await expect(dialog.getByRole("region", { name: "机场", exact: true }).locator('button[data-scene-target="carry-on-baggage-scanner"]')).toBeVisible();
@@ -103,6 +107,7 @@ test("the folded minimap opens all photographed destinations and jumps directly 
   await expect(dialog).toBeHidden();
   await expect(app).toHaveAttribute("data-scene-id", "office-building");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(open).toBeEnabled();
   await open.press("Enter");
   await expect(dialog).toBeVisible();

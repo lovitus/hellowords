@@ -1977,7 +1977,22 @@
       "bagging rail weld"
     ]
   },
-  "portals": [],
+  "portals": [
+    {
+      "id": "enter-grocery-bagging",
+      "label": "Visit the grocery bagging counter",
+      "translation": "进入超市装袋台",
+      "childSceneId": "grocery-bagging",
+      "sourceVisualRegion": "portal-grocery-bagging",
+      "x": 1312,
+      "y": 579,
+      "width": 53,
+      "height": 42,
+      "portraitMarker": { "x": 1338, "y": 600, "scaleToObject": true },
+      "enterScale": 3.35,
+      "regionDescription": "Unmarked canvas on the front-left of the hanging grocery bag, above the stainless bagging shelf."
+    }
+  ],
   "index": [
     {
       "key": "rubber-belt-texture",

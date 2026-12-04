@@ -112,11 +112,11 @@
     {
       "sceneId": "bedroom",
       "model": "OpenAI Codex visual model",
-      "sceneSha256": "1e1727089cd25f3c51cc0e0cd70d371e6057ccd5bd156992f5b95ebe52201e7e",
+      "sceneSha256": "2edaf1071688b8556e809267d31ae9ea4e47e9cc6cc2f4781064cbeb0b4dd3b5",
       "assetSha256": "d0f4321616d608d4fe3d6686c4e530da8bae8c166074b224c9774cd49ae9901a",
       "labelCount": 97,
-      "portalCount": 1,
-      "evidenceSha256": "14fac91c440417f509ebf75e4d562e458e8c2aa988def5362b61cb0bad9c43d7"
+      "portalCount": 2,
+      "evidenceSha256": "3d3bb30acd78eeb1d7134e5ca7caadb5161be0800acae94e183ba8d5ade84f1b"
     },
     {
       "sceneId": "boarding-gate",
@@ -245,6 +245,15 @@
       "evidenceSha256": "2c6d067ee01ef6e8ad6a07ae2bf318b8e773afcdd7971519c28456f1564b7612"
     },
     {
+      "sceneId": "grocery-bagging",
+      "model": "Codex visual review",
+      "sceneSha256": "74a7bd36178397c1425301c27fcd5d375df7609dc98fe9c05cd681b692d1160b",
+      "assetSha256": "bd1c368a1f54dbfb36af49639d7155b181e9a26cf10928a61cf2f8f4cd38effb",
+      "labelCount": 40,
+      "portalCount": 0,
+      "evidenceSha256": "626f61d91a34023f2097567c65add596d4015b56fc06d9519c62f2f28bc18c2f"
+    },
+    {
       "sceneId": "hemodialysis-unit",
       "model": "Codex visual review",
       "sceneSha256": "bcaf794fbbcc28a04a561c42457b92fc31504330d4c5b170f39644ab9c89b7f0",
@@ -252,6 +261,15 @@
       "labelCount": 106,
       "portalCount": 0,
       "evidenceSha256": "5a0cc5cc167f75059433cd663b50a1a2f58d5fa6c67b4963ddb94a7edc46e41d"
+    },
+    {
+      "sceneId": "home-laundry",
+      "model": "Codex visual review",
+      "sceneSha256": "ac53f4b262c0c59db8872a5f7c196cb638dccba8d31a2139e0ed436470babb2e",
+      "assetSha256": "43e383abc1ba68609af067672c2c536946819a6bd6786f637741669abfa63b64",
+      "labelCount": 45,
+      "portalCount": 1,
+      "evidenceSha256": "3d3bb30acd78eeb1d7134e5ca7caadb5161be0800acae94e183ba8d5ade84f1b"
     },
     {
       "sceneId": "hospital",
@@ -333,6 +351,15 @@
       "labelCount": 109,
       "portalCount": 0,
       "evidenceSha256": "026e12e7ba9db306f7aece79e6f37310fae61a5c330c79c6ab4311c82a717d78"
+    },
+    {
+      "sceneId": "ironing-station",
+      "model": "Codex visual review",
+      "sceneSha256": "0b758f3ee6d8517757ff6e9ccf6ad540f84345af27ffd346fa39c96013b2dfee",
+      "assetSha256": "670842ff3c9601e06e8ed86b12c6039e59dbe617a91975247fea7a858330a048",
+      "labelCount": 57,
+      "portalCount": 0,
+      "evidenceSha256": "c7f6ecac1ecc3ebf8b4e795943f2c4fef079f6c771c3e7e3db7372c460fffaad"
     },
     {
       "sceneId": "kitchen",
@@ -544,11 +571,11 @@
     {
       "sceneId": "supermarket-checkout-station",
       "model": "Codex visual review",
-      "sceneSha256": "9d7af4d5cba26f71a36ec0a575866fbaa2b8d942f546e81f8d8461a7efd51d72",
+      "sceneSha256": "e784db99492382bfbf9521f90274c4dca9b0b1886514831ef2fdb7c782a82b2f",
       "assetSha256": "44d9ef20a386aa57eeddebbd51419a8353131a9aeb4759d6bbc0b95bfc61fe81",
       "labelCount": 99,
-      "portalCount": 0,
-      "evidenceSha256": "8944b9afc02f82fa9562c50774d8e044f19a39aef7e2d4f91fd145f4b97e50f0"
+      "portalCount": 1,
+      "evidenceSha256": "626f61d91a34023f2097567c65add596d4015b56fc06d9519c62f2f28bc18c2f"
     },
     {
       "sceneId": "supermarket-grocery",

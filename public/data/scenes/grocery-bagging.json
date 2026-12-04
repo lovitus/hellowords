@@ -1,0 +1,1092 @@
+{
+  "id": "grocery-bagging",
+  "title": "Grocery bagging counter",
+  "translation": "超市装袋台",
+  "subtitle": "Shopping bags, fragile groceries, fresh produce and frozen food at the checkout",
+  "asset": "/scenes/grocery-bagging-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "supermarket-checkout-station",
+  "portraitOverviewLabelIds": [
+    "grocery-bagging-red-bell-pepper"
+  ],
+  "visualRegions": [
+    {
+      "id": "grocery-bagging-region-paper-grocery-bag",
+      "description": "Unprinted brown front panel of the tall paper bag at back left.",
+      "kind": "object",
+      "x": 190,
+      "y": 163,
+      "width": 123,
+      "height": 93
+    },
+    {
+      "id": "grocery-bagging-region-bag-gusset",
+      "description": "Inward-folded, shadowed strip on the kraft bag's left side.",
+      "kind": "part",
+      "x": 108,
+      "y": 202,
+      "width": 24,
+      "height": 52
+    },
+    {
+      "id": "grocery-bagging-region-bag-rim",
+      "description": "Sloping cut edge of brown paper between the inside and the outside of the front panel.",
+      "kind": "part",
+      "x": 271,
+      "y": 72,
+      "width": 4,
+      "height": 2
+    },
+    {
+      "id": "grocery-bagging-region-insulated-shopping-bag",
+      "description": "Plain teal body between the straps of the open insulated tote.",
+      "kind": "object",
+      "x": 721,
+      "y": 176,
+      "width": 80,
+      "height": 63
+    },
+    {
+      "id": "grocery-bagging-region-bag-handle",
+      "description": "Broad teal woven strap hanging down the right-hand side of the cooler.",
+      "kind": "part",
+      "x": 863,
+      "y": 163,
+      "width": 29,
+      "height": 48
+    },
+    {
+      "id": "grocery-bagging-region-insulated-lining",
+      "description": "Reflective silver lining inside the open teal bag.",
+      "kind": "part",
+      "x": 663,
+      "y": 46,
+      "width": 55,
+      "height": 36
+    },
+    {
+      "id": "grocery-bagging-region-zipper-pull",
+      "description": "Small dangling gold-colored pull on the upper left of the teal tote.",
+      "kind": "part",
+      "x": 471,
+      "y": 51,
+      "width": 2,
+      "height": 4
+    },
+    {
+      "id": "grocery-bagging-region-egg-carton",
+      "description": "Molded fiber cup immediately beneath the front-center egg.",
+      "kind": "object",
+      "x": 304,
+      "y": 612,
+      "width": 29,
+      "height": 14
+    },
+    {
+      "id": "grocery-bagging-region-carton-lid",
+      "description": "Empty fiber lid standing open behind the eggs.",
+      "kind": "part",
+      "x": 186,
+      "y": 412,
+      "width": 91,
+      "height": 55
+    },
+    {
+      "id": "grocery-bagging-region-egg",
+      "description": "Brown egg seated at the front left of the carton.",
+      "kind": "object",
+      "x": 227,
+      "y": 566,
+      "width": 38,
+      "height": 35
+    },
+    {
+      "id": "grocery-bagging-region-baguette",
+      "description": "Exposed golden-brown loaf protruding from its sleeve.",
+      "kind": "object",
+      "x": 440,
+      "y": 768,
+      "width": 83,
+      "height": 45
+    },
+    {
+      "id": "grocery-bagging-region-bread-sleeve",
+      "description": "Brown paper wrapping the left half of the long loaf.",
+      "kind": "object",
+      "x": 152,
+      "y": 717,
+      "width": 84,
+      "height": 42
+    },
+    {
+      "id": "grocery-bagging-region-bread-crust",
+      "description": "Brown baked exterior near the exposed end of the baguette.",
+      "kind": "part",
+      "x": 599,
+      "y": 831,
+      "width": 41,
+      "height": 20
+    },
+    {
+      "id": "grocery-bagging-region-broccoli",
+      "description": "Dense green crown between the egg carton and the red pepper.",
+      "kind": "object",
+      "x": 432,
+      "y": 368,
+      "width": 34,
+      "height": 31
+    },
+    {
+      "id": "grocery-bagging-region-broccoli-stalk",
+      "description": "Thick pale-green stalk beneath the broccoli crown.",
+      "kind": "part",
+      "x": 452,
+      "y": 469,
+      "width": 17,
+      "height": 29
+    },
+    {
+      "id": "grocery-bagging-region-red-bell-pepper",
+      "description": "Shiny red fruit directly below the teal bag handle.",
+      "kind": "object",
+      "x": 638,
+      "y": 415,
+      "width": 49,
+      "height": 50
+    },
+    {
+      "id": "grocery-bagging-region-pepper-stem",
+      "description": "Curved green stalk emerging from the top of the red pepper.",
+      "kind": "part",
+      "x": 664,
+      "y": 383,
+      "width": 5,
+      "height": 7
+    },
+    {
+      "id": "grocery-bagging-region-bunch-of-bananas",
+      "description": "Yellow bananas joined at a single stem to the right of the pepper.",
+      "kind": "object",
+      "x": 869,
+      "y": 436,
+      "width": 45,
+      "height": 15
+    },
+    {
+      "id": "grocery-bagging-region-banana-stem",
+      "description": "Cut brown-tipped crown where the bananas join.",
+      "kind": "part",
+      "x": 795,
+      "y": 327,
+      "width": 15,
+      "height": 10
+    },
+    {
+      "id": "grocery-bagging-region-strawberry",
+      "description": "Red seeded berry in the center of the transparent container.",
+      "kind": "object",
+      "x": 596,
+      "y": 522,
+      "width": 15,
+      "height": 20
+    },
+    {
+      "id": "grocery-bagging-region-clamshell-container",
+      "description": "Clear molded front-left rim of the strawberry container.",
+      "kind": "object",
+      "x": 493,
+      "y": 549,
+      "width": 18,
+      "height": 5
+    },
+    {
+      "id": "grocery-bagging-region-apple",
+      "description": "Red and yellow apple in front of the bananas.",
+      "kind": "object",
+      "x": 766,
+      "y": 537,
+      "width": 47,
+      "height": 46
+    },
+    {
+      "id": "grocery-bagging-region-lemon",
+      "description": "Bright yellow lemon in front of the apple.",
+      "kind": "object",
+      "x": 850,
+      "y": 600,
+      "width": 49,
+      "height": 39
+    },
+    {
+      "id": "grocery-bagging-region-carrot",
+      "description": "Upper middle orange carrot between the lemon and the cucumber.",
+      "kind": "object",
+      "x": 1000,
+      "y": 537,
+      "width": 32,
+      "height": 12
+    },
+    {
+      "id": "grocery-bagging-region-cucumber",
+      "description": "Long dark-green vegetable below the jar and can.",
+      "kind": "object",
+      "x": 1197,
+      "y": 534,
+      "width": 73,
+      "height": 22
+    },
+    {
+      "id": "grocery-bagging-region-milk-bottle",
+      "description": "Clear glass bottle holding white milk to the right of the bananas.",
+      "kind": "object",
+      "x": 1024,
+      "y": 355,
+      "width": 48,
+      "height": 68
+    },
+    {
+      "id": "grocery-bagging-region-bottle-cap",
+      "description": "Pale metal cap on the narrow glass bottle.",
+      "kind": "part",
+      "x": 1048,
+      "y": 236,
+      "width": 31,
+      "height": 10
+    },
+    {
+      "id": "grocery-bagging-region-jar-of-jam",
+      "description": "Transparent jar of deep red fruit preserves beside the milk.",
+      "kind": "object",
+      "x": 1134,
+      "y": 398,
+      "width": 44,
+      "height": 43
+    },
+    {
+      "id": "grocery-bagging-region-jar-lid",
+      "description": "Gold-colored lid resting on the red preserve jar.",
+      "kind": "part",
+      "x": 1146,
+      "y": 335,
+      "width": 44,
+      "height": 11
+    },
+    {
+      "id": "grocery-bagging-region-tin-can",
+      "description": "Unlabeled metal can between the jam jar and onions.",
+      "kind": "object",
+      "x": 1248,
+      "y": 438,
+      "width": 45,
+      "height": 42
+    },
+    {
+      "id": "grocery-bagging-region-pull-tab",
+      "description": "Silver opening ring on top of the tin can.",
+      "kind": "part",
+      "x": 1266,
+      "y": 407,
+      "width": 13,
+      "height": 6
+    },
+    {
+      "id": "grocery-bagging-region-onion",
+      "description": "Golden-brown onion visible through the mesh at the front of the sack.",
+      "kind": "object",
+      "x": 1420,
+      "y": 508,
+      "width": 36,
+      "height": 22
+    },
+    {
+      "id": "grocery-bagging-region-mesh-bag",
+      "description": "Purple knotted mesh gathered above the onions.",
+      "kind": "object",
+      "x": 1435,
+      "y": 336,
+      "width": 13,
+      "height": 15
+    },
+    {
+      "id": "grocery-bagging-region-receipt",
+      "description": "Narrow white paper slip lying loose between the bread and frozen vegetables.",
+      "kind": "object",
+      "x": 758,
+      "y": 742,
+      "width": 47,
+      "height": 36
+    },
+    {
+      "id": "grocery-bagging-region-frozen-peas",
+      "description": "Small green peas with frost visible inside the clear food bag.",
+      "kind": "object",
+      "x": 1350,
+      "y": 723,
+      "width": 64,
+      "height": 35
+    },
+    {
+      "id": "grocery-bagging-region-freezer-bag",
+      "description": "Clear plastic above the peas, below the sealed top edge.",
+      "kind": "object",
+      "x": 1278,
+      "y": 607,
+      "width": 47,
+      "height": 11
+    },
+    {
+      "id": "grocery-bagging-region-stainless-steel-counter",
+      "description": "Clear expanse of brushed metal between the receipt and the bag of peas.",
+      "kind": "object",
+      "x": 973,
+      "y": 769,
+      "width": 87,
+      "height": 65
+    },
+    {
+      "id": "grocery-bagging-region-card-reader",
+      "description": "Black payment terminal tilted toward the shopper on the checkout behind the groceries.",
+      "kind": "object",
+      "x": 1167,
+      "y": 42,
+      "width": 22,
+      "height": 28
+    },
+    {
+      "id": "grocery-bagging-region-cleaning-cloth",
+      "description": "Folded pale cloth sitting on the checkout behind the counter.",
+      "kind": "object",
+      "x": 1267,
+      "y": 158,
+      "width": 46,
+      "height": 16
+    },
+    {
+      "id": "grocery-bagging-region-conveyor-belt",
+      "description": "Empty black checkout belt behind the stainless-steel packing counter.",
+      "kind": "object",
+      "x": 1389,
+      "y": 131,
+      "width": 86,
+      "height": 27
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "grocery-bagging-zone-bags",
+      "title": "Shopping bags",
+      "translation": "购物袋",
+      "description": "The kraft bag and the open teal cooler have different surfaces and distinct openings.",
+      "x": 48,
+      "y": 0,
+      "width": 919,
+      "height": 505,
+      "targetScale": 2.35,
+      "labelIds": [
+        "grocery-bagging-paper-grocery-bag",
+        "grocery-bagging-bag-gusset",
+        "grocery-bagging-bag-rim",
+        "grocery-bagging-insulated-shopping-bag",
+        "grocery-bagging-bag-handle",
+        "grocery-bagging-insulated-lining",
+        "grocery-bagging-zipper-pull"
+      ]
+    },
+    {
+      "id": "grocery-bagging-zone-eggs-bread",
+      "title": "Eggs and bread",
+      "translation": "鸡蛋与面包",
+      "description": "The molded egg carton and bread in its paper sleeve sit along the left edge.",
+      "x": 0,
+      "y": 355,
+      "width": 695,
+      "height": 535,
+      "targetScale": 2.55,
+      "labelIds": [
+        "grocery-bagging-egg-carton",
+        "grocery-bagging-carton-lid",
+        "grocery-bagging-egg",
+        "grocery-bagging-baguette",
+        "grocery-bagging-bread-sleeve",
+        "grocery-bagging-bread-crust"
+      ]
+    },
+    {
+      "id": "grocery-bagging-zone-produce",
+      "title": "Fresh produce",
+      "translation": "新鲜果蔬",
+      "description": "Look between the broccoli crown and the cucumber for vegetables, fruit and their smaller parts.",
+      "x": 355,
+      "y": 305,
+      "width": 997,
+      "height": 386,
+      "targetScale": 2.35,
+      "labelIds": [
+        "grocery-bagging-broccoli",
+        "grocery-bagging-broccoli-stalk",
+        "grocery-bagging-red-bell-pepper",
+        "grocery-bagging-pepper-stem",
+        "grocery-bagging-bunch-of-bananas",
+        "grocery-bagging-banana-stem",
+        "grocery-bagging-strawberry",
+        "grocery-bagging-clamshell-container",
+        "grocery-bagging-apple",
+        "grocery-bagging-lemon",
+        "grocery-bagging-carrot",
+        "grocery-bagging-cucumber"
+      ]
+    },
+    {
+      "id": "grocery-bagging-zone-bottles-cans",
+      "title": "Bottles, jars and cans",
+      "translation": "瓶装与罐装商品",
+      "description": "Along the back edge, the milk, preserves, can and mesh sack have four distinct containers.",
+      "x": 987,
+      "y": 212,
+      "width": 555,
+      "height": 356,
+      "targetScale": 2.65,
+      "labelIds": [
+        "grocery-bagging-milk-bottle",
+        "grocery-bagging-bottle-cap",
+        "grocery-bagging-jar-of-jam",
+        "grocery-bagging-jar-lid",
+        "grocery-bagging-tin-can",
+        "grocery-bagging-pull-tab",
+        "grocery-bagging-onion",
+        "grocery-bagging-mesh-bag"
+      ]
+    },
+    {
+      "id": "grocery-bagging-zone-packing-surface",
+      "title": "Packing and checkout surfaces",
+      "translation": "装袋与收银台面",
+      "description": "The receipt and frosted peas rest on the steel surface, in front of the payment terminal.",
+      "x": 660,
+      "y": 2,
+      "width": 920,
+      "height": 889,
+      "targetScale": 2.4,
+      "labelIds": [
+        "grocery-bagging-receipt",
+        "grocery-bagging-frozen-peas",
+        "grocery-bagging-freezer-bag",
+        "grocery-bagging-stainless-steel-counter",
+        "grocery-bagging-card-reader",
+        "grocery-bagging-cleaning-cloth",
+        "grocery-bagging-conveyor-belt"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/grocery-bagging-v1.jpg",
+    "reviewedAssetSha256": "bd1c368a1f54dbfb36af49639d7155b181e9a26cf10928a61cf2f8f4cd38effb",
+    "rationale": "Points were placed on the finished photograph. The green pepper stem is distinct from the red fruit, the cardboard lid and base from the eggs, and the bag handle from its thermal lining. The cold peas are visible through clear packaging. Fragility, perishability and bag charges describe conditions rather than independently visible objects and remain in the word index.",
+    "previousLabelCount": 43,
+    "retainedLabelCount": 40,
+    "removedLabelCount": 3,
+    "removedExamples": [
+      "fragile items",
+      "perishable food",
+      "bag fee"
+    ]
+  },
+  "labels": [
+    {
+      "id": "grocery-bagging-paper-grocery-bag",
+      "word": "paper grocery bag",
+      "translation": "纸质购物袋",
+      "x": 251,
+      "y": 209,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "grocery-bagging-region-paper-grocery-bag",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-bag-gusset",
+      "word": "bag gusset",
+      "translation": "袋子侧面的折边",
+      "x": 120,
+      "y": 228,
+      "priority": 4.001,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-bag-gusset",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-bag-rim",
+      "word": "bag rim",
+      "translation": "袋口边缘",
+      "x": 273,
+      "y": 73,
+      "priority": 5.002,
+      "minLevel": 4,
+      "sourceVisualRegion": "grocery-bagging-region-bag-rim",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-insulated-shopping-bag",
+      "word": "insulated shopping bag",
+      "translation": "保冷购物袋",
+      "x": 761,
+      "y": 207,
+      "priority": 1.003,
+      "minLevel": 0,
+      "sourceVisualRegion": "grocery-bagging-region-insulated-shopping-bag",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-bag-handle",
+      "word": "bag handle",
+      "translation": "袋提手",
+      "x": 877,
+      "y": 187,
+      "priority": 2.004,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-bag-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-insulated-lining",
+      "word": "insulated lining",
+      "translation": "保温内衬",
+      "x": 690,
+      "y": 64,
+      "priority": 3.005,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-insulated-lining",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-zipper-pull",
+      "word": "zipper pull",
+      "translation": "拉链拉片",
+      "x": 472,
+      "y": 53,
+      "priority": 5.006,
+      "minLevel": 4,
+      "sourceVisualRegion": "grocery-bagging-region-zipper-pull",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-egg-carton",
+      "word": "egg carton",
+      "translation": "鸡蛋盒",
+      "x": 318,
+      "y": 619,
+      "priority": 2.007,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-egg-carton",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-carton-lid",
+      "word": "carton lid",
+      "translation": "盒盖",
+      "x": 231,
+      "y": 439,
+      "priority": 4.008,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-carton-lid",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-egg",
+      "word": "egg",
+      "translation": "鸡蛋",
+      "x": 246,
+      "y": 583,
+      "priority": 1.009,
+      "minLevel": 0,
+      "sourceVisualRegion": "grocery-bagging-region-egg",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-baguette",
+      "word": "baguette",
+      "translation": "法式长棍面包",
+      "x": 481,
+      "y": 790,
+      "priority": 1.01,
+      "minLevel": 0,
+      "sourceVisualRegion": "grocery-bagging-region-baguette",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-bread-sleeve",
+      "word": "bread sleeve",
+      "translation": "面包纸套",
+      "x": 194,
+      "y": 738,
+      "priority": 3.011,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-bread-sleeve",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-bread-crust",
+      "word": "bread crust",
+      "translation": "面包硬皮",
+      "x": 619,
+      "y": 841,
+      "priority": 4.012,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-bread-crust",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-broccoli",
+      "word": "broccoli",
+      "translation": "西兰花",
+      "x": 449,
+      "y": 383,
+      "priority": 2.013,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-broccoli",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-broccoli-stalk",
+      "word": "broccoli stalk",
+      "translation": "西兰花茎",
+      "x": 460,
+      "y": 483,
+      "priority": 4.014,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-broccoli-stalk",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-red-bell-pepper",
+      "word": "red bell pepper",
+      "translation": "红甜椒",
+      "x": 662,
+      "y": 440,
+      "priority": 1.015,
+      "minLevel": 0,
+      "sourceVisualRegion": "grocery-bagging-region-red-bell-pepper",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-pepper-stem",
+      "word": "pepper stem",
+      "translation": "甜椒蒂",
+      "x": 666,
+      "y": 386,
+      "priority": 4.016,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-pepper-stem",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-bunch-of-bananas",
+      "word": "bunch of bananas",
+      "translation": "一串香蕉",
+      "x": 891,
+      "y": 443,
+      "priority": 2.017,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-bunch-of-bananas",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-banana-stem",
+      "word": "banana stem",
+      "translation": "香蕉柄",
+      "x": 802,
+      "y": 332,
+      "priority": 5.018,
+      "minLevel": 4,
+      "sourceVisualRegion": "grocery-bagging-region-banana-stem",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-strawberry",
+      "word": "strawberry",
+      "translation": "草莓",
+      "x": 603,
+      "y": 532,
+      "priority": 3.019,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-strawberry",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-clamshell-container",
+      "word": "clamshell container",
+      "translation": "翻盖式塑料盒",
+      "x": 502,
+      "y": 551,
+      "priority": 4.02,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-clamshell-container",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-apple",
+      "word": "apple",
+      "translation": "苹果",
+      "x": 789,
+      "y": 560,
+      "priority": 2.021,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-apple",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-lemon",
+      "word": "lemon",
+      "translation": "柠檬",
+      "x": 874,
+      "y": 619,
+      "priority": 1.022,
+      "minLevel": 0,
+      "sourceVisualRegion": "grocery-bagging-region-lemon",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-carrot",
+      "word": "carrot",
+      "translation": "胡萝卜",
+      "x": 1016,
+      "y": 543,
+      "priority": 2.023,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-carrot",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-cucumber",
+      "word": "cucumber",
+      "translation": "黄瓜",
+      "x": 1233,
+      "y": 545,
+      "priority": 3.024,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-cucumber",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-milk-bottle",
+      "word": "milk bottle",
+      "translation": "牛奶瓶",
+      "x": 1048,
+      "y": 389,
+      "priority": 1.025,
+      "minLevel": 0,
+      "sourceVisualRegion": "grocery-bagging-region-milk-bottle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-bottle-cap",
+      "word": "bottle cap",
+      "translation": "瓶盖",
+      "x": 1063,
+      "y": 241,
+      "priority": 3.026,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-bottle-cap",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-jar-of-jam",
+      "word": "jar of jam",
+      "translation": "一罐果酱",
+      "x": 1156,
+      "y": 419,
+      "priority": 2.027,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-jar-of-jam",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-jar-lid",
+      "word": "jar lid",
+      "translation": "罐盖",
+      "x": 1168,
+      "y": 340,
+      "priority": 4.028,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-jar-lid",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-tin-can",
+      "word": "tin can",
+      "translation": "金属罐头",
+      "x": 1270,
+      "y": 459,
+      "priority": 3.029,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-tin-can",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-pull-tab",
+      "word": "pull tab",
+      "translation": "易拉环",
+      "x": 1272,
+      "y": 410,
+      "priority": 5.03,
+      "minLevel": 4,
+      "sourceVisualRegion": "grocery-bagging-region-pull-tab",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-onion",
+      "word": "onion",
+      "translation": "洋葱",
+      "x": 1438,
+      "y": 519,
+      "priority": 2.031,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-onion",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-mesh-bag",
+      "word": "mesh bag",
+      "translation": "网袋",
+      "x": 1441,
+      "y": 343,
+      "priority": 3.032,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-mesh-bag",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-receipt",
+      "word": "receipt",
+      "translation": "购物小票",
+      "x": 781,
+      "y": 760,
+      "priority": 1.033,
+      "minLevel": 0,
+      "sourceVisualRegion": "grocery-bagging-region-receipt",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-frozen-peas",
+      "word": "frozen peas",
+      "translation": "冷冻豌豆",
+      "x": 1382,
+      "y": 740,
+      "priority": 2.034,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-frozen-peas",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-freezer-bag",
+      "word": "freezer bag",
+      "translation": "冷冻食品袋",
+      "x": 1301,
+      "y": 612,
+      "priority": 3.035,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-freezer-bag",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-stainless-steel-counter",
+      "word": "stainless steel counter",
+      "translation": "不锈钢台面",
+      "x": 1016,
+      "y": 801,
+      "priority": 2.036,
+      "minLevel": 1,
+      "sourceVisualRegion": "grocery-bagging-region-stainless-steel-counter",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-card-reader",
+      "word": "card reader",
+      "translation": "刷卡机",
+      "x": 1178,
+      "y": 56,
+      "priority": 4.037,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-card-reader",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-cleaning-cloth",
+      "word": "cleaning cloth",
+      "translation": "清洁布",
+      "x": 1290,
+      "y": 166,
+      "priority": 4.038,
+      "minLevel": 3,
+      "sourceVisualRegion": "grocery-bagging-region-cleaning-cloth",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "grocery-bagging-conveyor-belt",
+      "word": "conveyor belt",
+      "translation": "传送带",
+      "x": 1432,
+      "y": 144,
+      "priority": 3.039,
+      "minLevel": 2,
+      "sourceVisualRegion": "grocery-bagging-region-conveyor-belt",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "grocery-bagging-bag-the-groceries",
+      "word": "bag the groceries",
+      "translation": "把买好的东西装进袋子"
+    },
+    {
+      "id": "grocery-bagging-pack-the-heavy-items-first",
+      "word": "pack the heavy items first",
+      "translation": "先装重的东西"
+    },
+    {
+      "id": "grocery-bagging-put-the-bread-on-top",
+      "word": "put the bread on top",
+      "translation": "把面包放在最上面"
+    },
+    {
+      "id": "grocery-bagging-keep-the-eggs-upright",
+      "word": "keep the eggs upright",
+      "translation": "把鸡蛋盒正着放"
+    },
+    {
+      "id": "grocery-bagging-hold-the-bag-open",
+      "word": "hold the bag open",
+      "translation": "撑开袋口"
+    },
+    {
+      "id": "grocery-bagging-fold-the-top-over",
+      "word": "fold the top over",
+      "translation": "把袋口折下来"
+    },
+    {
+      "id": "grocery-bagging-double-bag-the-bottles",
+      "word": "double-bag the bottles",
+      "translation": "装瓶子时套两层袋子"
+    },
+    {
+      "id": "grocery-bagging-wrap-the-glass-jars",
+      "word": "wrap the glass jars",
+      "translation": "把玻璃罐包起来"
+    },
+    {
+      "id": "grocery-bagging-pack-the-cold-items-together",
+      "word": "pack the cold items together",
+      "translation": "把冷藏冷冻商品装在一起"
+    },
+    {
+      "id": "grocery-bagging-split-the-load-between-two-bags",
+      "word": "split the load between two bags",
+      "translation": "把东西分装到两个袋子里"
+    },
+    {
+      "id": "grocery-bagging-carry-the-bags-to-the-car",
+      "word": "carry the bags to the car",
+      "translation": "把购物袋提到车上"
+    },
+    {
+      "id": "grocery-bagging-unpack-the-groceries",
+      "word": "unpack the groceries",
+      "translation": "把买来的东西从袋子里拿出来"
+    },
+    {
+      "id": "grocery-bagging-keep-the-receipt",
+      "word": "keep the receipt",
+      "translation": "留好购物小票"
+    },
+    {
+      "id": "grocery-bagging-check-the-total",
+      "word": "check the total",
+      "translation": "核对总金额"
+    },
+    {
+      "id": "grocery-bagging-bag-fee",
+      "word": "bag fee",
+      "translation": "购物袋费用"
+    },
+    {
+      "id": "grocery-bagging-fragile-items",
+      "word": "fragile items",
+      "translation": "易碎物品"
+    },
+    {
+      "id": "grocery-bagging-perishable-food",
+      "word": "perishable food",
+      "translation": "易腐食品"
+    },
+    {
+      "id": "grocery-bagging-frozen-food",
+      "word": "frozen food",
+      "translation": "冷冻食品"
+    },
+    {
+      "id": "grocery-bagging-would-you-like-a-bag",
+      "word": "Would you like a bag?",
+      "translation": "您需要购物袋吗？"
+    },
+    {
+      "id": "grocery-bagging-i-brought-my-own-bags",
+      "word": "I brought my own bags.",
+      "translation": "我自带了购物袋。"
+    },
+    {
+      "id": "grocery-bagging-could-i-have-one-more-bag",
+      "word": "Could I have one more bag?",
+      "translation": "可以再给我一个袋子吗？"
+    },
+    {
+      "id": "grocery-bagging-please-put-the-eggs-in-a-separate-bag",
+      "word": "Please put the eggs in a separate bag.",
+      "translation": "请把鸡蛋单独装一袋。"
+    },
+    {
+      "id": "grocery-bagging-could-you-leave-the-bread-out",
+      "word": "Could you leave the bread out?",
+      "translation": "面包可以不用装袋吗？"
+    },
+    {
+      "id": "grocery-bagging-ill-carry-this-one",
+      "word": "I'll carry this one.",
+      "translation": "这一袋我来提。"
+    },
+    {
+      "id": "grocery-bagging-are-these-bags-free",
+      "word": "Are these bags free?",
+      "translation": "这些购物袋免费吗？"
+    },
+    {
+      "id": "grocery-bagging-can-you-make-this-bag-a-little-lighter",
+      "word": "Can you make this bag a little lighter?",
+      "translation": "这一袋能少装一点吗？"
+    },
+    {
+      "id": "grocery-bagging-i-think-i-left-a-bag-behind",
+      "word": "I think I left a bag behind.",
+      "translation": "我好像落下了一袋东西。"
+    },
+    {
+      "id": "grocery-bagging-could-i-get-a-copy-of-my-receipt",
+      "word": "Could I get a copy of my receipt?",
+      "translation": "可以再给我一张购物小票吗？"
+    },
+    {
+      "id": "grocery-bagging-the-bag-has-a-hole-in-it",
+      "word": "The bag has a hole in it.",
+      "translation": "这个袋子上有个洞。"
+    },
+    {
+      "id": "grocery-bagging-thats-everything-thank-you",
+      "word": "That's everything, thank you.",
+      "translation": "东西都齐了，谢谢。"
+    }
+  ],
+  "portals": []
+}
