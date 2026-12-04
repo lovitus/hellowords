@@ -1,7 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { LexicalWorld } from "./LexicalWorld";
+import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { SceneConversation } from "./SceneConversation";
 import { SceneDirectory } from "./SceneDirectory";
 import {
@@ -56,6 +55,8 @@ export interface WorldSceneSettledDetail {
   readonly commitMs: number;
   readonly cache: SceneTransitionCacheReadiness;
 }
+
+const LexicalWorld = lazy(() => import("./LexicalWorld").then(module => ({ default: module.LexicalWorld })));
 
 type LexicalWorldEntryMode = "global" | "spatial-bridge" | "spatial-overscroll";
 
@@ -1536,7 +1537,8 @@ export function WorldApp() {
       >
         {announcedSceneTitle ? `Entered ${announcedSceneTitle}` : ""}
       </div>
-      <LexicalWorld
+      {lexicalWorldOpen && <Suspense fallback={<div className="lexical-loading" role="status">正在打开词库…</div>}>
+        <LexicalWorld
         open={lexicalWorldOpen}
         onClose={closeLexicalWorld}
         onVisitScene={(id, source) => {
@@ -1556,7 +1558,8 @@ export function WorldApp() {
         initialFocus={lexicalWorldInitialFocus}
         initialRealmId={lexicalWorldEntry?.realmId}
         spatialEntryWord={lexicalWorldEntry?.word}
-      />
+        />
+      </Suspense>}
     </main>
   );
 }

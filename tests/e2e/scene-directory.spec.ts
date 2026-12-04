@@ -9,6 +9,15 @@ async function expectPhoto(card: Locator, id: string) {
     path: img.currentSrc && new URL(img.currentSrc).pathname,
     decoded: img.complete && img.naturalWidth > 0 && img.naturalHeight > 0,
   }))).toEqual({ path: `/scene-previews/${id}.webp`, decoded: true });
+  const fillsCard = await photo.evaluate((image: HTMLImageElement) => {
+    const frame = image.closest("button")!.getBoundingClientRect();
+    const bounds = image.getBoundingClientRect();
+    const covers = bounds.left <= frame.left + 2 && bounds.right >= frame.right - 2
+      && bounds.top <= frame.top + 2 && bounds.bottom >= frame.bottom - 2;
+    const sameShape = Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.02;
+    return covers && (sameShape || getComputedStyle(image).objectFit === "cover");
+  });
+  expect(fillsCard, `the photograph fills the ${id} destination card edge to edge`).toBe(true);
 }
 
 test("the folded minimap opens all photographed destinations and jumps directly to a deep scene", async ({ page, isMobile }, testInfo) => {

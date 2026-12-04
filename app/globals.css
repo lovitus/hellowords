@@ -67,6 +67,16 @@ a:focus-visible {
     linear-gradient(135deg, #dceae3 0%, #ebddc6 100%);
 }
 
+.lexical-loading {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #235947;
+  background: #fafbf8;
+}
+
 .app-header {
   position: fixed;
   z-index: 30;
@@ -380,6 +390,18 @@ a:focus-visible {
 
 .scene-directory-trigger strong {
   font-weight: 700;
+}
+
+.scene-minimap[data-collapsed="true"] .scene-directory-trigger strong::before {
+  content: "";
+  display: inline-block;
+  vertical-align: 1px;
+  width: 4px;
+  height: 4px;
+  margin-right: 10px;
+  background: currentColor;
+  box-shadow: 5px 0 currentColor, 0 5px currentColor, 5px 5px currentColor;
+  transform: translateY(-3px);
 }
 
 .directory-trigger-name {

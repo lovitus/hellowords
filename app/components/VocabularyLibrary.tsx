@@ -1,7 +1,9 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- static scene previews are already resized WebP assets */
-import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { WordContext, type WordContexts } from "./LibraryWordContext";
 import { resolveLexicalInitialFocus, type LexicalInitialFocus } from "../lib/lexical-world-repository";
 import { sceneDataUrl } from "../lib/scene-repository";
 import "./vocabulary-library.css";
@@ -77,9 +79,9 @@ function relevance(term: string, meaning: string, query: string) {
   return meaning.toLocaleLowerCase().includes(query) ? 3 : 4;
 }
 
-function WordDetail({ row, saved, toggle, close, sceneTopic, visit }: {
+function WordDetail({ row, saved, toggle, close, sceneTopic, visit, contexts }: {
   row: Row; saved: boolean; toggle: () => void; close: () => void;
-  sceneTopic?: Topic; visit?: VisitScene;
+  sceneTopic?: Topic; visit?: VisitScene; contexts: WordContexts;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const speech = useRef<SpeechSynthesisUtterance | null>(null);
@@ -101,6 +103,7 @@ function WordDetail({ row, saved, toggle, close, sceneTopic, visit }: {
       {phonetic && <p className="wl-phonetic" lang="en">/{phonetic}/</p>}
       {parts.length > 0 && <p className="wl-parts">{parts.map(part => PARTS[part] ?? part).join(" · ")}</p>}
       <p className="wl-definition">{meaning}</p>
+      <WordContext id={row[0]} contexts={contexts} detail />
     </div>
     <footer>
       <button className="wl-primary" type="button" aria-pressed={saved} onClick={toggle}>{saved ? "取消收藏" : "收藏"}</button>
@@ -117,13 +120,93 @@ function WordDetail({ row, saved, toggle, close, sceneTopic, visit }: {
   </dialog>;
 }
 
+const emptyContexts: WordContexts = {};
+
+function WordResults({ rows, filters, contexts, sceneTopics, onSelect, message, resultKey }: {
+  rows: Row[]; filters: ReactNode; contexts: WordContexts; sceneTopics: Map<string, Topic>;
+  onSelect: (row: Row) => void; message: ReactNode; resultKey: string;
+}) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const [pageDraft, setPageDraft] = useState<string | null>(null);
+  const [requested, setRequested] = useState<{ resultKey: string; page: number } | null>(null);
+  const getItemKey = useCallback((index: number) => rows[index][0], [rows]);
+  const list = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => viewport.current,
+    getItemKey,
+    estimateSize: () => 64,
+    overscan: 8,
+  });
+  const items = list.getVirtualItems();
+  const height = list.getTotalSize();
+  const offset = list.scrollOffset ?? 0;
+  const viewportHeight = list.scrollRect?.height ?? 0;
+  const pages = Math.ceil(rows.length / PAGE_SIZE);
+  const atEnd = offset > 0 && height - offset - viewportHeight <= 2;
+  const first = list.getVirtualItemForOffset(offset + 1)?.index ?? 0;
+  const requestedAtEnd = requested?.resultKey === resultKey && requested.page <= pages
+    && (requested.page - 1) * PAGE_SIZE >= first;
+  const current = atEnd ? (requestedAtEnd ? requested.page : pages) : Math.floor(first / PAGE_SIZE) + 1;
+  useLayoutEffect(() => {
+    list.scrollToOffset(0);
+  }, [list, resultKey]);
+  function jump(page: number) {
+    if (Number.isInteger(page) && page >= 1 && page <= pages) {
+      setRequested({ resultKey, page });
+      list.scrollToIndex((page - 1) * PAGE_SIZE, { align: "start" });
+    }
+  }
+  return <>
+    <div className="wl-filters">
+      {filters}
+      {pages > 1 && height > viewportHeight && <nav className="wl-pages" aria-label="词条分页">
+        <button type="button" disabled={current <= 1} onClick={() => jump(current - 1)}>上一页</button>
+        <form onSubmit={event => {
+          event.preventDefault();
+          jump(Number(new FormData(event.currentTarget).get("page")));
+          setPageDraft(null);
+        }}><label><input aria-label="页码，按回车跳转" name="page" type="number" min={1} max={pages}
+          step={1} required value={pageDraft ?? current} onBlur={() => setPageDraft(null)}
+          onChange={event => setPageDraft(event.target.value)} /> / {pages} 页</label></form>
+        <button type="button" disabled={current >= pages} onClick={() => jump(current + 1)}>下一页</button>
+      </nav>}
+    </div>
+    {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focus lets readers scroll the window with the keyboard */}
+    <div ref={viewport} className="wl-word-scroll" role="region" aria-label="浏览词条" tabIndex={0}
+      onScroll={event => {
+        const { scrollHeight, clientHeight, scrollTop } = event.currentTarget;
+        if (requested && scrollHeight - clientHeight - scrollTop > 2) setRequested(null);
+      }}>
+      {rows.length ? <ol className="wl-words" aria-label="词条列表" style={{ height }}>
+        {items.map(item => {
+          const row = rows[item.index];
+          const reading = contexts[row[0]]?.reading;
+          return <li key={item.key} ref={list.measureElement} data-index={item.index}
+            aria-posinset={item.index + 1} aria-setsize={rows.length} style={{ transform: `translateY(${item.start}px)` }}>
+            <button type="button" onClick={() => onSelect(row)}>
+              <span className="wl-entry-term"><strong lang="en">{row[1]}</strong>
+                {row[3] && <span className="wl-row-phonetic" lang="en">/{row[3]}/</span>}
+                {!row[3] && reading?.length ? <span className="wl-row-phonetic">
+                  <small>分词读音 </small><span lang="en">{reading.map(([, sound]) => `/${sound}/`).join(" ")}</span>
+                </span> : null}
+                <small>{row[6] ? sceneTopics.get(row[6])?.title ?? "实景词" : row[4].map(p => PARTS[p] ?? p).join(" · ")}</small>
+              </span>
+              <span className="wl-entry-definition">{row[2]}</span>
+              <WordContext id={row[0]} contexts={contexts} />
+            </button>
+          </li>;
+        })}
+      </ol> : message}
+    </div>
+  </>;
+}
+
 export function VocabularyLibrary({ active, onClose, onOpenMap, onVisitScene, initialFocus = "auto" }: {
   active: boolean; onClose: () => void; onOpenMap: () => void;
   onVisitScene?: VisitScene; initialFocus?: LexicalInitialFocus;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
-  const scroll = useRef<HTMLElement>(null);
   const [view, setView] = useState<View>("themes");
   const [section, setSection] = useState("");
   const [topic, setTopic] = useState<Topic | null>(null);
@@ -135,8 +218,6 @@ export function VocabularyLibrary({ active, onClose, onOpenMap, onVisitScene, in
   const [searchOrder, setSearchOrder] = useState<LibraryOrder>("default");
   const [initial, setInitial] = useState("");
   const [band, setBand] = useState(0);
-  const [page, setPage] = useState(1);
-  const [searchPage, setSearchPage] = useState(1);
   const [selected, setSelected] = useState<Row | null>(null);
   const [saved, setSaved] = useState(getSaved);
   const [storageMessage, setStorageMessage] = useState("");
@@ -144,6 +225,7 @@ export function VocabularyLibrary({ active, onClose, onOpenMap, onVisitScene, in
   const gallery = view === "themes" && !topic && !normalized;
   const catalog = useDocument<Catalog>(active ? "topics" : null, attempt);
   const words = useDocument<Row[]>(active && !gallery ? (normalized || view !== "themes" ? "words" : topic!.id) : null, attempt);
+  const contexts = useDocument<WordContexts>(active && !gallery ? "context" : null, attempt);
   const topics = catalog?.value?.topics;
   const shownTopics = topics?.filter(item => !section || item.section === section);
   const availableSections = useMemo(() => [...new Set(topics?.map(item => item.section))], [topics]);
@@ -171,9 +253,6 @@ export function VocabularyLibrary({ active, onClose, onOpenMap, onVisitScene, in
     if (order === "alpha") source.sort((a, b) => collator.compare(a[1], b[1]));
     return source;
   }, [words, normalized, saved, view, part, order, fullDictionary, initial, band]);
-  const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
-  const current = Math.min(normalized ? searchPage : page, pages);
-  const visible = matches.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
   useLayoutEffect(() => {
     if (!active) return;
@@ -184,17 +263,15 @@ export function VocabularyLibrary({ active, onClose, onOpenMap, onVisitScene, in
     return () => modal.close();
   }, [active, initialFocus]);
 
-  useLayoutEffect(() => { scroll.current?.scrollTo(0, 0); }, [view, section, topic, normalized, current, order, part, initial, band]);
-
   function switchView(next: View) {
-    setQuery(""); setView(next); setTopic(null); setPage(1); setSearchPage(1);
+    setQuery(""); setView(next); setTopic(null);
     setBrowsePart(""); setBrowseOrder("default"); setInitial(""); setBand(0);
   }
   function openTopic(next: Topic) {
-    setTopic(next); setPage(1); setBrowsePart(""); setBrowseOrder("default");
+    setTopic(next); setBrowsePart(""); setBrowseOrder("default");
   }
   function changeQuery(value: string) {
-    setQuery(value); setSearchPage(1);
+    setQuery(value);
     if (!query.trim() && value.trim()) { setSearchPart(""); setSearchOrder("default"); }
   }
   function toggleSaved(id: string) {
@@ -206,13 +283,12 @@ export function VocabularyLibrary({ active, onClose, onOpenMap, onVisitScene, in
       setStorageMessage("");
     } catch { setStorageMessage("当前浏览器仅能在本次打开期间保留收藏。"); }
   }
-  function movePage(next: number) {
-    (normalized ? setSearchPage : setPage)(next);
-  }
   if (!active) return null;
   const title = normalized ? "搜索结果" : view === "saved" ? "收藏夹" : view === "all" ? "全部词条" : topic?.title ?? (section || "词汇主题");
   const error = gallery ? catalog?.error : words?.error;
   const ready = gallery ? Boolean(catalog?.value) : Boolean(words?.value);
+  const loadStatus = error ? <div className="wl-empty" role="alert">{error} <button type="button" onClick={() => setAttempt(attempt + 1)}>重试</button></div>
+    : !ready ? <p className="wl-empty" role="status">正在打开词库…</p> : null;
   return <dialog ref={dialog} className="word-library" aria-label="词汇大全" tabIndex={-1}
     onCancel={event => {
       event.preventDefault();
@@ -222,96 +298,72 @@ export function VocabularyLibrary({ active, onClose, onOpenMap, onVisitScene, in
     }}>
     <div className="wl-shell">
       <header className="wl-top">
-        <h1>词汇大全</h1>
+        <nav className="wl-tabs" aria-label="词库导航">
+          {([["themes", "主题分类"], ["all", "全部词条"], ["saved", "收藏夹"]] as const).map(([id, text]) =>
+            <button key={id} type="button" aria-pressed={!normalized && view === id} onClick={() => switchView(id)}>
+              {text}{id === "saved" && saved.size > 0 && <small>{saved.size}</small>}
+            </button>)}
+        </nav>
         <label className="wl-search"><span aria-hidden="true" className="wl-magnifier" />
-          <input ref={search} type="search" aria-label="搜索词汇" placeholder="搜索英文单词、词组或中文释义"
+          <input ref={search} type="search" aria-label="搜索词汇" placeholder="搜英文或中文释义"
             value={query} onChange={event => changeQuery(event.target.value)} />
           {query && <button type="button" aria-label="清空搜索" onClick={() => { changeQuery(""); search.current?.focus(); }}>×</button>}
         </label>
         <button type="button" className="wl-map-link" onClick={onOpenMap}>语义地图</button>
         <button type="button" className="wl-close" aria-label="关闭词汇大全" onClick={onClose}>×</button>
       </header>
-      <div className="wl-layout">
-        <nav className="wl-rail" aria-label="词库导航">
-          <div className="wl-tabs">
-            {([["themes", "主题分类"], ["all", "全部词条"], ["saved", "收藏夹"]] as const).map(([id, text]) =>
-              <button key={id} type="button" aria-pressed={!normalized && view === id} onClick={() => switchView(id)}>
-                {text}{id === "all" && catalog?.value && <small>{catalog.value.count.toLocaleString()}</small>}
-                {id === "saved" && saved.size > 0 && <small>{saved.size}</small>}
-              </button>)}
-          </div>
-          {gallery && <div className="wl-sections" aria-label="主题分组">
-            {["", ...availableSections].map(group => <button key={group} type="button"
-              aria-pressed={group === section} onClick={() => setSection(group)}>{group || "全部主题"}</button>)}
-          </div>}
-        </nav>
-        <main ref={scroll} className="wl-content">
-          <div className="wl-content-inner">
-            {topic && !normalized && <button type="button" className="wl-back" onClick={() => switchView("themes")}>返回主题分类</button>}
-            <div className="wl-heading"><div>
-              {topic && !normalized && <span className="wl-kicker">{topic.section}</span>}
+      <main className={`wl-content ${gallery ? "wl-browsing" : "wl-reading"}`}>
+            <div className="wl-heading">
+              {topic && !normalized && <button type="button" className="wl-back" onClick={() => switchView("themes")}>返回主题分类</button>}
               <h2>{title}</h2>
-            </div>
               {ready && <span className="wl-count" aria-live="polite">{gallery ? `${shownTopics?.length ?? 0} 个主题` : `${matches.length.toLocaleString()} 个词条`}</span>}
-            </div>
-            {topic?.scene && !normalized && onVisitScene && <button type="button" className="wl-scene-link"
+              {topic?.scene && !normalized && onVisitScene && <button type="button" className="wl-scene-link"
               onClick={event => onVisitScene(topic.scene!, event.detail === 0 ? "keyboard" : "pointer")}><img alt="" src={sceneDataUrl(`/scene-previews/${topic.scene}.webp`)} />进入{topic.sceneTitle}</button>}
-            {!gallery && <div className="wl-filters">
+            </div>
+            {gallery && <nav className="wl-sections" aria-label="主题分组">
+              {["", ...availableSections].map(group => <button key={group} type="button"
+                aria-pressed={group === section} onClick={() => setSection(group)}>{group || "全部主题"}</button>)}
+            </nav>}
+            {!gallery && <WordResults
+              resultKey={JSON.stringify([view, topic?.id, normalized, order, part, initial, band])}
+              rows={matches} contexts={contexts?.value ?? emptyContexts} sceneTopics={sceneTopics} onSelect={setSelected}
+              message={loadStatus ?? <p className="wl-empty">{normalized ? `没有找到“${query.trim()}”${part ? "对应词性的" : "匹配的"}词条。`
+                  : view === "saved" && !saved.size ? "打开任一词条，点「收藏」即可在这里复习。" : "当前筛选没有匹配的词条。"}</p>}
+              filters={<>
               {(!topic || topic.section !== "实景词册" || normalized) && <label>词性
-                <select value={part} onChange={event => { (normalized ? setSearchPart : setBrowsePart)(event.target.value); movePage(1); }}>
+                <select value={part} onChange={event => (normalized ? setSearchPart : setBrowsePart)(event.target.value)}>
                   <option value="">所有词性</option>
                   {Object.entries(PARTS).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
                 </select>
               </label>}
               {fullDictionary && <>
-                <label>词频<select value={band} onChange={event => { setBand(Number(event.target.value)); setPage(1); }}>
+                <label>词频<select value={band} onChange={event => setBand(Number(event.target.value))}>
                   <option value={0}>全部频段</option>
                   {Array.from({ length: 10 }, (_, i) => <option key={i} value={i + 1}>{i * 1000 + 1}–{(i + 1) * 1000}</option>)}
                 </select></label>
-                <label>首字母<select value={initial} onChange={event => { setInitial(event.target.value); setPage(1); }}>
+                <label>首字母<select value={initial} onChange={event => setInitial(event.target.value)}>
                   <option value="">A–Z 全部</option>
                   {Array.from("abcdefghijklmnopqrstuvwxyz", letter => <option key={letter} value={letter}>{letter.toUpperCase()}</option>)}
                 </select></label>
               </>}
-              <label>排序<select value={order} onChange={event => { (normalized ? setSearchOrder : setBrowseOrder)(event.target.value as LibraryOrder); movePage(1); }}>
+              <label>排序<select value={order} onChange={event => (normalized ? setSearchOrder : setBrowseOrder)(event.target.value as LibraryOrder)}>
                 <option value="default">{normalized ? "匹配程度" : defaultTopicOrder ? "主题顺序" : view === "saved" ? "词库顺序" : "常用优先"}</option>
                 <option value="alpha">字母 A–Z</option>
               </select></label>
-            </div>}
-            {error ? <div className="wl-empty" role="alert">{error} <button type="button" onClick={() => setAttempt(attempt + 1)}>重试</button></div>
-              : !ready ? <p className="wl-empty" role="status">正在打开词库…</p>
-              : gallery ? <div className="wl-gallery">
+              </>} />}
+            {gallery && (loadStatus ?? <div className="wl-gallery">
                 {shownTopics?.map(item => <button key={item.id} type="button" className="wl-topic" onClick={() => openTopic(item)}>
                   {item.scene ? <img src={sceneDataUrl(`/scene-previews/${item.scene}.webp`)} alt="" loading="lazy" width="384" height="216" />
                     : <span className="wl-specimen" lang="en" aria-hidden="true">{item.preview.slice(0, 3).join(" · ")}</span>}
                   <span className="wl-topic-caption"><strong>{item.title}</strong><span lang="en">{item.english}</span><small>{item.count} 词</small></span>
                 </button>)}
-              </div> : matches.length ? <>
-                <ol className="wl-words" aria-label="词条列表" start={(current - 1) * PAGE_SIZE + 1}>
-                  {visible.map(row => <li key={row[0]}><button type="button" onClick={() => setSelected(row)}>
-                    <span className="wl-entry-term"><strong lang="en">{row[1]}</strong>
-                      <small>{row[6] ? sceneTopics.get(row[6])?.title ?? "实景词" : row[4].map(p => PARTS[p] ?? p).join(" · ")}</small></span>
-                    <span className="wl-entry-definition">{row[2]}</span>
-                  </button></li>)}
-                </ol>
-                {pages > 1 && <nav className="wl-pages" aria-label="词条分页">
-                  <button type="button" disabled={current <= 1} onClick={() => movePage(current - 1)}>上一页</button>
-                  <form key={`${current}-${pages}`} onSubmit={event => {
-                    event.preventDefault();
-                    const value = Number(new FormData(event.currentTarget).get("page"));
-                    if (Number.isInteger(value) && value >= 1 && value <= pages) movePage(value);
-                  }}><label>第 <input aria-label="页码，按回车跳转" name="page" type="number" min={1}
-                    max={pages} step={1} required defaultValue={current} /> / {pages} 页</label></form>
-                  <button type="button" disabled={current >= pages} onClick={() => movePage(current + 1)}>下一页</button>
-                </nav>}
-              </> : <p className="wl-empty">{normalized ? `没有找到“${query.trim()}”${part ? "对应词性的" : "匹配的"}词条。`
-                : view === "saved" && !saved.size ? "打开任一词条，点「收藏」即可在这里复习。" : "当前筛选没有匹配的词条。"}</p>}
+              </div>)}
+            {!gallery && contexts?.error && <p className="wl-resource-error" role="status">词条补充资料加载失败。<button type="button" onClick={() => setAttempt(attempt + 1)}>重试</button></p>}
             {storageMessage && <p role="status">{storageMessage}</p>}
-          </div>
-        </main>
-      </div>
+      </main>
     </div>
     {selected && <WordDetail row={selected} saved={saved.has(selected[0])} toggle={() => toggleSaved(selected[0])}
-      close={() => setSelected(null)} sceneTopic={selected[6] ? sceneTopics.get(selected[6]) : undefined} visit={onVisitScene} />}
+      close={() => setSelected(null)} sceneTopic={selected[6] ? sceneTopics.get(selected[6]) : undefined}
+      contexts={contexts?.value ?? emptyContexts} visit={onVisitScene} />}
   </dialog>;
 }
