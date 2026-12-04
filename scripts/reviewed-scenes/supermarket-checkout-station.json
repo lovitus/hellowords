@@ -1,0 +1,2363 @@
+{
+  "scene": {
+    "id": "supermarket-checkout-station",
+    "title": "Supermarket checkout station",
+    "translation": "超市收银台工位",
+    "subtitle": "Conveyor, scanner, controls, payment and bagging",
+    "asset": "/scenes/supermarket-checkout-station-premium-v1.jpg",
+    "width": 1600,
+    "height": 900,
+    "parentId": "supermarket-grocery"
+  },
+  "zones": [
+    {
+      "key": "infeed-conveyor",
+      "title": "In-feed conveyor",
+      "translation": "商品输送带",
+      "description": "Inspect independently visible parts of the in-feed conveyor.",
+      "x": 40,
+      "y": 260,
+      "width": 700,
+      "height": 610,
+      "targetScale": 2.7
+    },
+    {
+      "key": "scanner-scale",
+      "title": "Scanner and scale",
+      "translation": "扫描秤台",
+      "description": "Inspect independently visible parts of the scanner and scale.",
+      "x": 520,
+      "y": 50,
+      "width": 450,
+      "height": 515,
+      "targetScale": 3.05
+    },
+    {
+      "key": "operator-controls",
+      "title": "Operator controls",
+      "translation": "收银员控制区",
+      "description": "Inspect independently visible parts of the operator controls.",
+      "x": 730,
+      "y": 130,
+      "width": 440,
+      "height": 500,
+      "targetScale": 2.95
+    },
+    {
+      "key": "payment-receipt",
+      "title": "Payment and receipt",
+      "translation": "支付与小票",
+      "description": "Inspect independently visible parts of the payment and receipt.",
+      "x": 1000,
+      "y": 270,
+      "width": 380,
+      "height": 390,
+      "targetScale": 3
+    },
+    {
+      "key": "bagging-area",
+      "title": "Bagging area",
+      "translation": "装袋区",
+      "description": "Inspect independently visible parts of the bagging area.",
+      "x": 1200,
+      "y": 0,
+      "width": 400,
+      "height": 900,
+      "targetScale": 2.85
+    },
+    {
+      "key": "cabinet-ergonomics",
+      "title": "Cabinet and ergonomics",
+      "translation": "柜体与人体工学设施",
+      "description": "Inspect independently visible parts of the cabinet and ergonomics.",
+      "x": 0,
+      "y": 130,
+      "width": 1370,
+      "height": 770,
+      "targetScale": 2.55
+    }
+  ],
+  "anchors": [
+    {
+      "key": "checkout-in-feed-conveyor",
+      "zone": "infeed-conveyor",
+      "word": "checkout in-feed conveyor",
+      "translation": "收银台商品输送带",
+      "x": 402,
+      "y": 368,
+      "priority": 1,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Middle of the upper moving belt, before the scanner.",
+        "kind": "part",
+        "x": 383,
+        "y": 363,
+        "width": 38,
+        "height": 10
+      }
+    },
+    {
+      "key": "checkout-conveyor-belt",
+      "zone": "infeed-conveyor",
+      "word": "checkout conveyor belt",
+      "translation": "收银输送带面",
+      "x": 183,
+      "y": 438,
+      "priority": 1.001,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front-facing black belt at the left end of the counter.",
+        "kind": "part",
+        "x": 165,
+        "y": 429,
+        "width": 36,
+        "height": 18
+      }
+    },
+    {
+      "key": "in-feed-conveyor-nose",
+      "zone": "infeed-conveyor",
+      "word": "in-feed conveyor nose",
+      "translation": "输送带前端弧面",
+      "x": 95,
+      "y": 422,
+      "priority": 1.002,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "The black belt curves downward around the left end.",
+        "kind": "part",
+        "x": 88,
+        "y": 417,
+        "width": 14,
+        "height": 10
+      }
+    },
+    {
+      "key": "conveyor-side-rail",
+      "zone": "infeed-conveyor",
+      "word": "conveyor side rail",
+      "translation": "输送带侧轨",
+      "x": 415,
+      "y": 396,
+      "priority": 1.003,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Raised near-side rail beside the belt.",
+        "kind": "part",
+        "x": 407,
+        "y": 393,
+        "width": 16,
+        "height": 6
+      }
+    },
+    {
+      "key": "stainless-conveyor-edge",
+      "zone": "infeed-conveyor",
+      "word": "stainless conveyor edge",
+      "translation": "不锈钢输送带边",
+      "x": 286,
+      "y": 479,
+      "priority": 1.004,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Brushed silver face immediately right of the exposed black belt.",
+        "kind": "part",
+        "x": 279,
+        "y": 470,
+        "width": 14,
+        "height": 18
+      }
+    },
+    {
+      "key": "checkout-conveyor-access-panel",
+      "zone": "infeed-conveyor",
+      "word": "checkout conveyor access panel",
+      "translation": "收银输送带检修板",
+      "x": 591,
+      "y": 612,
+      "priority": 1.007,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Tall beige door below the near side of the conveyor.",
+        "kind": "part",
+        "x": 574,
+        "y": 589,
+        "width": 34,
+        "height": 46
+      }
+    },
+    {
+      "key": "access-panel-pull",
+      "zone": "infeed-conveyor",
+      "word": "access-panel pull",
+      "translation": "检修板拉手",
+      "x": 595,
+      "y": 505,
+      "priority": 1.008,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Recessed rectangular handle on the tall door.",
+        "kind": "part",
+        "x": 585,
+        "y": 501,
+        "width": 20,
+        "height": 8
+      }
+    },
+    {
+      "key": "in-feed-end-trim",
+      "zone": "infeed-conveyor",
+      "word": "in-feed end trim",
+      "translation": "进货端饰条",
+      "x": 66,
+      "y": 443,
+      "priority": 1.009,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Narrow silver cap along the far-left edge of the belt nose.",
+        "kind": "part",
+        "x": 63,
+        "y": 433,
+        "width": 6,
+        "height": 20
+      }
+    },
+    {
+      "key": "stacked-shopping-basket",
+      "zone": "infeed-conveyor",
+      "word": "stacked shopping basket",
+      "translation": "堆叠购物篮",
+      "x": 365,
+      "y": 751,
+      "priority": 1.01,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "One of the black baskets nested below the conveyor.",
+        "kind": "part",
+        "x": 342,
+        "y": 746,
+        "width": 46,
+        "height": 10
+      }
+    },
+    {
+      "key": "checkout-basket-rim",
+      "zone": "infeed-conveyor",
+      "word": "checkout basket rim",
+      "translation": "收银区购物篮上沿",
+      "x": 331,
+      "y": 721,
+      "priority": 1.011,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front upper lip of the nearest stack of baskets.",
+        "kind": "part",
+        "x": 322,
+        "y": 718,
+        "width": 18,
+        "height": 6
+      }
+    },
+    {
+      "key": "basket-lattice-wall",
+      "zone": "infeed-conveyor",
+      "word": "basket lattice wall",
+      "translation": "购物篮格栅侧壁",
+      "x": 255,
+      "y": 830,
+      "priority": 1.012,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Vertical ribs on the front left wall of the bottom basket.",
+        "kind": "part",
+        "x": 253,
+        "y": 826,
+        "width": 4,
+        "height": 8
+      }
+    },
+    {
+      "key": "basket-rim-opening",
+      "zone": "infeed-conveyor",
+      "word": "basket rim opening",
+      "translation": "购物篮上沿开口",
+      "x": 255,
+      "y": 640,
+      "priority": 1.124,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Narrow opening on the inside of the upper black basket, below its rim.",
+        "kind": "part",
+        "x": 252,
+        "y": 639,
+        "width": 6,
+        "height": 2
+      }
+    },
+    {
+      "key": "cabinet-door-latch",
+      "zone": "infeed-conveyor",
+      "word": "cabinet door latch",
+      "translation": "柜门锁扣",
+      "x": 629,
+      "y": 519,
+      "priority": 1.125,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Small dark latch beside the recessed handle of the beige access door.",
+        "kind": "part",
+        "x": 627,
+        "y": 516,
+        "width": 4,
+        "height": 6
+      }
+    },
+    {
+      "key": "checkout-scanner-scale",
+      "zone": "scanner-scale",
+      "word": "checkout scanner scale",
+      "translation": "收银扫描秤",
+      "x": 671,
+      "y": 302,
+      "priority": 1.013,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Back edge of the silver scanning unit beneath the upright head.",
+        "kind": "part",
+        "x": 665,
+        "y": 300,
+        "width": 12,
+        "height": 4
+      }
+    },
+    {
+      "key": "horizontal-scan-glass",
+      "zone": "scanner-scale",
+      "word": "horizontal scan glass",
+      "translation": "水平扫描玻璃",
+      "x": 726,
+      "y": 308,
+      "priority": 1.014,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark pane set flat in the checkout counter.",
+        "kind": "part",
+        "x": 717,
+        "y": 306,
+        "width": 18,
+        "height": 4
+      }
+    },
+    {
+      "key": "scan-glass-frame",
+      "zone": "scanner-scale",
+      "word": "scan-glass frame",
+      "translation": "扫描玻璃框",
+      "x": 776,
+      "y": 298,
+      "priority": 1.016,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Silver strip around the back right of the flat dark pane.",
+        "kind": "part",
+        "x": 773,
+        "y": 297,
+        "width": 6,
+        "height": 2
+      }
+    },
+    {
+      "key": "vertical-scan-window",
+      "zone": "scanner-scale",
+      "word": "vertical scan window",
+      "translation": "垂直扫描窗",
+      "x": 713,
+      "y": 270,
+      "priority": 1.017,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black upright window underneath the upper scanner housing.",
+        "kind": "part",
+        "x": 708,
+        "y": 264,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "key": "red-scan-illumination",
+      "zone": "scanner-scale",
+      "word": "red scan illumination",
+      "translation": "红色扫描照明",
+      "x": 688,
+      "y": 260,
+      "priority": 1.018,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Red illuminated line inside the upper scanner.",
+        "kind": "part",
+        "x": 684,
+        "y": 259,
+        "width": 8,
+        "height": 2
+      }
+    },
+    {
+      "key": "vertical-scanner-hood",
+      "zone": "scanner-scale",
+      "word": "vertical scanner hood",
+      "translation": "垂直扫描器罩",
+      "x": 631,
+      "y": 235,
+      "priority": 1.019,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Upper silver cap over the upright scanner.",
+        "kind": "part",
+        "x": 621,
+        "y": 233,
+        "width": 20,
+        "height": 4
+      }
+    },
+    {
+      "key": "scanner-hood-sidewall",
+      "zone": "scanner-scale",
+      "word": "scanner hood sidewall",
+      "translation": "扫描器罩侧壁",
+      "x": 615,
+      "y": 274,
+      "priority": 1.02,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Broad reflective side of the upright scanner housing.",
+        "kind": "part",
+        "x": 608,
+        "y": 265,
+        "width": 14,
+        "height": 18
+      }
+    },
+    {
+      "key": "scale-platter",
+      "zone": "scanner-scale",
+      "word": "scale platter",
+      "translation": "秤台承载盘",
+      "x": 745,
+      "y": 316,
+      "priority": 1.021,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Metal surround in front of the horizontal glass.",
+        "kind": "part",
+        "x": 741,
+        "y": 315,
+        "width": 8,
+        "height": 2
+      }
+    },
+    {
+      "key": "scale-display-pole",
+      "zone": "scanner-scale",
+      "word": "scale display pole",
+      "translation": "秤重显示杆",
+      "x": 685,
+      "y": 194,
+      "priority": 1.023,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black post directly beneath the upper display.",
+        "kind": "part",
+        "x": 680,
+        "y": 182,
+        "width": 10,
+        "height": 24
+      }
+    },
+    {
+      "key": "blank-scale-display",
+      "zone": "scanner-scale",
+      "word": "blank scale display",
+      "translation": "空白秤重显示屏",
+      "x": 649,
+      "y": 125,
+      "priority": 1.024,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark unlettered screen above the scanner head.",
+        "kind": "part",
+        "x": 635,
+        "y": 114,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "key": "scale-display-bezel",
+      "zone": "scanner-scale",
+      "word": "scale-display bezel",
+      "translation": "秤重显示屏框",
+      "x": 755,
+      "y": 141,
+      "priority": 1.025,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Right edge of the elevated black display.",
+        "kind": "part",
+        "x": 753,
+        "y": 133,
+        "width": 4,
+        "height": 16
+      }
+    },
+    {
+      "key": "scale-display-pedestal",
+      "zone": "scanner-scale",
+      "word": "scale-display pedestal",
+      "translation": "秤重显示屏底座",
+      "x": 675,
+      "y": 228,
+      "priority": 1.026,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Flared black base where the post meets the scanner.",
+        "kind": "part",
+        "x": 667,
+        "y": 226,
+        "width": 16,
+        "height": 4
+      }
+    },
+    {
+      "key": "checkout-operator-display",
+      "zone": "operator-controls",
+      "word": "checkout operator display",
+      "translation": "收银员显示器",
+      "x": 890,
+      "y": 211,
+      "priority": 1.027,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark central surface of the tilted monitor facing the cashier.",
+        "kind": "part",
+        "x": 875,
+        "y": 200,
+        "width": 30,
+        "height": 22
+      }
+    },
+    {
+      "key": "operator-display-bezel",
+      "zone": "operator-controls",
+      "word": "operator display bezel",
+      "translation": "收银显示器边框",
+      "x": 903,
+      "y": 165,
+      "priority": 1.029,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Upper black rim of the tilted monitor.",
+        "kind": "part",
+        "x": 895,
+        "y": 163,
+        "width": 16,
+        "height": 4
+      }
+    },
+    {
+      "key": "display-support-arm",
+      "zone": "operator-controls",
+      "word": "display support arm",
+      "translation": "显示器支撑臂",
+      "x": 901,
+      "y": 272,
+      "priority": 1.03,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Short dark support immediately below the tilted screen.",
+        "kind": "part",
+        "x": 895,
+        "y": 268,
+        "width": 12,
+        "height": 8
+      }
+    },
+    {
+      "key": "checkout-keyboard",
+      "zone": "operator-controls",
+      "word": "checkout keyboard",
+      "translation": "收银键盘",
+      "x": 1006,
+      "y": 309,
+      "priority": 1.032,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Angled black case to the right of the sloping keyboard.",
+        "kind": "part",
+        "x": 1001,
+        "y": 305,
+        "width": 10,
+        "height": 8
+      }
+    },
+    {
+      "key": "keyboard-key-grid",
+      "zone": "operator-controls",
+      "word": "keyboard key grid",
+      "translation": "键盘按键阵列",
+      "x": 910,
+      "y": 303,
+      "priority": 1.033,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Closely packed pale keys in the middle of the keyboard.",
+        "kind": "part",
+        "x": 901,
+        "y": 300,
+        "width": 18,
+        "height": 6
+      }
+    },
+    {
+      "key": "keyboard-wrist-edge",
+      "zone": "operator-controls",
+      "word": "keyboard wrist edge",
+      "translation": "键盘靠手一侧的边缘",
+      "x": 907,
+      "y": 330,
+      "priority": 1.036,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black lip just below the closest row of keys.",
+        "kind": "part",
+        "x": 902,
+        "y": 328,
+        "width": 10,
+        "height": 4
+      }
+    },
+    {
+      "key": "checkout-cash-drawer",
+      "zone": "operator-controls",
+      "word": "checkout cash drawer",
+      "translation": "收银现金抽屉",
+      "x": 943,
+      "y": 378,
+      "priority": 1.037,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Right side wall of the black cash drawer beneath the keyboard.",
+        "kind": "part",
+        "x": 939,
+        "y": 375,
+        "width": 8,
+        "height": 6
+      }
+    },
+    {
+      "key": "cash-drawer-front",
+      "zone": "operator-controls",
+      "word": "cash-drawer front",
+      "translation": "现金抽屉前面板",
+      "x": 900,
+      "y": 399,
+      "priority": 1.038,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Right half of the drawer face, above its keyhole.",
+        "kind": "part",
+        "x": 894,
+        "y": 396,
+        "width": 12,
+        "height": 6
+      }
+    },
+    {
+      "key": "cash-drawer-handle",
+      "zone": "operator-controls",
+      "word": "cash-drawer handle",
+      "translation": "现金抽屉拉手",
+      "x": 810,
+      "y": 391,
+      "priority": 1.039,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Small silver pull in the center of the black drawer.",
+        "kind": "part",
+        "x": 804,
+        "y": 390,
+        "width": 12,
+        "height": 2
+      }
+    },
+    {
+      "key": "cash-drawer-lock",
+      "zone": "operator-controls",
+      "word": "cash-drawer lock",
+      "translation": "现金抽屉锁孔",
+      "x": 878,
+      "y": 412,
+      "priority": 1.04,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark round keyhole near the right of the drawer face.",
+        "kind": "part",
+        "x": 876,
+        "y": 410,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "key": "drawer-countertop",
+      "zone": "operator-controls",
+      "word": "drawer countertop",
+      "translation": "抽屉台面",
+      "x": 912,
+      "y": 355,
+      "priority": 1.041,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Flat top of the drawer between its handle and the keyboard.",
+        "kind": "part",
+        "x": 904,
+        "y": 352,
+        "width": 16,
+        "height": 6
+      }
+    },
+    {
+      "key": "checkout-handheld-barcode-scanner",
+      "zone": "operator-controls",
+      "word": "checkout handheld barcode scanner",
+      "translation": "收银手持条码扫描器",
+      "x": 1005,
+      "y": 353,
+      "priority": 1.042,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Head of the upright handheld scanner between drawer and printer.",
+        "kind": "part",
+        "x": 999,
+        "y": 349,
+        "width": 12,
+        "height": 8
+      }
+    },
+    {
+      "key": "scanner-pistol-grip",
+      "zone": "operator-controls",
+      "word": "scanner pistol grip",
+      "translation": "手持扫描器枪柄",
+      "x": 1003,
+      "y": 391,
+      "priority": 1.043,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Narrow handle below the scanning head.",
+        "kind": "part",
+        "x": 1000,
+        "y": 383,
+        "width": 6,
+        "height": 16
+      }
+    },
+    {
+      "key": "scanner-cradle",
+      "zone": "operator-controls",
+      "word": "scanner cradle",
+      "translation": "手持扫描器底座",
+      "x": 997,
+      "y": 421,
+      "priority": 1.045,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark base supporting the scanner handle.",
+        "kind": "part",
+        "x": 992,
+        "y": 418,
+        "width": 10,
+        "height": 6
+      }
+    },
+    {
+      "key": "coiled-scanner-cable",
+      "zone": "operator-controls",
+      "word": "coiled scanner cable",
+      "translation": "扫描器卷线",
+      "x": 976,
+      "y": 473,
+      "priority": 1.046,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Lowest bend in the black cord in front of the handheld scanner.",
+        "kind": "part",
+        "x": 972,
+        "y": 471,
+        "width": 8,
+        "height": 4
+      }
+    },
+    {
+      "key": "operator-cabinet-lock",
+      "zone": "operator-controls",
+      "word": "operator cabinet lock",
+      "translation": "操作柜锁",
+      "x": 817,
+      "y": 489,
+      "priority": 1.047,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Round lock in the beige panel below the operator counter.",
+        "kind": "part",
+        "x": 815,
+        "y": 486,
+        "width": 4,
+        "height": 6
+      }
+    },
+    {
+      "key": "operator-counter-edge",
+      "zone": "operator-controls",
+      "word": "operator counter edge",
+      "translation": "操作台边缘",
+      "x": 883,
+      "y": 446,
+      "priority": 1.048,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Silver front trim below the cash drawer.",
+        "kind": "part",
+        "x": 876,
+        "y": 444,
+        "width": 14,
+        "height": 4
+      }
+    },
+    {
+      "key": "checkout-screen-reference-strip",
+      "zone": "operator-controls",
+      "word": "checkout screen reference strip",
+      "translation": "收银屏侧边提示条",
+      "x": 970,
+      "y": 211,
+      "priority": 1.126,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Narrow pale reference strip fixed to the right side of the operator display.",
+        "kind": "part",
+        "x": 968,
+        "y": 206,
+        "width": 4,
+        "height": 10
+      }
+    },
+    {
+      "key": "red-register-key",
+      "zone": "operator-controls",
+      "word": "red register key",
+      "translation": "收银键盘红键",
+      "x": 883,
+      "y": 287,
+      "priority": 1.127,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Single red key in the top-left portion of the register keyboard.",
+        "kind": "part",
+        "x": 881,
+        "y": 286,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "blue-register-key",
+      "zone": "operator-controls",
+      "word": "blue register key",
+      "translation": "收银键盘蓝键",
+      "x": 986,
+      "y": 309,
+      "priority": 1.128,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Blue key in the rightmost block of the register keyboard.",
+        "kind": "part",
+        "x": 984,
+        "y": 308,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "checkout-station-receipt-printer",
+      "zone": "payment-receipt",
+      "word": "checkout-station receipt printer",
+      "translation": "收银工位小票打印机",
+      "x": 1164,
+      "y": 383,
+      "priority": 1.051,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Right black shell of the machine dispensing white paper.",
+        "kind": "part",
+        "x": 1157,
+        "y": 374,
+        "width": 14,
+        "height": 18
+      }
+    },
+    {
+      "key": "receipt-exit-slot",
+      "zone": "payment-receipt",
+      "word": "receipt exit slot",
+      "translation": "小票出纸口",
+      "x": 1126,
+      "y": 340,
+      "priority": 1.054,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark gap under the top cover where the paper emerges.",
+        "kind": "part",
+        "x": 1123,
+        "y": 339,
+        "width": 6,
+        "height": 2
+      }
+    },
+    {
+      "key": "printer-lid",
+      "zone": "payment-receipt",
+      "word": "printer lid",
+      "translation": "打印机上盖",
+      "x": 1132,
+      "y": 322,
+      "priority": 1.055,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Arched dark cover above the strip of paper.",
+        "kind": "part",
+        "x": 1125,
+        "y": 319,
+        "width": 14,
+        "height": 6
+      }
+    },
+    {
+      "key": "printer-front-panel",
+      "zone": "payment-receipt",
+      "word": "printer front panel",
+      "translation": "打印机前面板",
+      "x": 1094,
+      "y": 411,
+      "priority": 1.058,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark vertical panel below the hanging receipt.",
+        "kind": "part",
+        "x": 1087,
+        "y": 407,
+        "width": 14,
+        "height": 8
+      }
+    },
+    {
+      "key": "checkout-payment-terminal",
+      "zone": "payment-receipt",
+      "word": "checkout payment terminal",
+      "translation": "收银支付终端",
+      "x": 1297,
+      "y": 354,
+      "priority": 1.059,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Raised black right side of the payment unit.",
+        "kind": "part",
+        "x": 1295,
+        "y": 346,
+        "width": 4,
+        "height": 16
+      }
+    },
+    {
+      "key": "payment-screen-bezel",
+      "zone": "payment-receipt",
+      "word": "payment screen bezel",
+      "translation": "支付屏边框",
+      "x": 1284,
+      "y": 340,
+      "priority": 1.061,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Right margin of the dark payment display.",
+        "kind": "part",
+        "x": 1283,
+        "y": 338,
+        "width": 2,
+        "height": 4
+      }
+    },
+    {
+      "key": "payment-keypad",
+      "zone": "payment-receipt",
+      "word": "payment keypad",
+      "translation": "支付终端键盘",
+      "x": 1231,
+      "y": 379,
+      "priority": 1.062,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "One of the gray keys beside the colored keys.",
+        "kind": "part",
+        "x": 1229,
+        "y": 377,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "key": "payment-green-key",
+      "zone": "payment-receipt",
+      "word": "payment green key",
+      "translation": "支付绿色键",
+      "x": 1261,
+      "y": 382,
+      "priority": 1.063,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Green button directly above the yellow button.",
+        "kind": "part",
+        "x": 1259,
+        "y": 381,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "payment-yellow-key",
+      "zone": "payment-receipt",
+      "word": "payment yellow key",
+      "translation": "支付黄色键",
+      "x": 1260,
+      "y": 390,
+      "priority": 1.064,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Yellow button in the bottom-right corner.",
+        "kind": "part",
+        "x": 1258,
+        "y": 389,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "terminal-support-post",
+      "zone": "payment-receipt",
+      "word": "terminal support post",
+      "translation": "支付终端支杆",
+      "x": 1256,
+      "y": 449,
+      "priority": 1.068,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Upright support below the tilted payment terminal.",
+        "kind": "part",
+        "x": 1252,
+        "y": 440,
+        "width": 8,
+        "height": 18
+      }
+    },
+    {
+      "key": "payment-counter-shelf",
+      "zone": "payment-receipt",
+      "word": "payment counter shelf",
+      "translation": "支付区台面",
+      "x": 1186,
+      "y": 478,
+      "priority": 1.073,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Reflective shelf below the card terminal.",
+        "kind": "part",
+        "x": 1174,
+        "y": 473,
+        "width": 24,
+        "height": 10
+      }
+    },
+    {
+      "key": "countertop-rounded-corner",
+      "zone": "payment-receipt",
+      "word": "countertop rounded corner",
+      "translation": "台面圆角",
+      "x": 1260,
+      "y": 518,
+      "priority": 1.074,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Rounded right-front corner of the payment ledge.",
+        "kind": "part",
+        "x": 1257,
+        "y": 515,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "key": "orange-payment-key",
+      "zone": "payment-receipt",
+      "word": "orange payment key",
+      "translation": "支付终端橙色键",
+      "x": 1244,
+      "y": 388,
+      "priority": 1.129,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Orange lower key immediately left of the yellow key.",
+        "kind": "part",
+        "x": 1242,
+        "y": 387,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "card-reader-display",
+      "zone": "payment-receipt",
+      "word": "card reader display",
+      "translation": "刷卡机显示屏",
+      "x": 1252,
+      "y": 353,
+      "priority": 1.13,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Plain dark screen immediately above the colored payment keys.",
+        "kind": "part",
+        "x": 1247,
+        "y": 349,
+        "width": 10,
+        "height": 8
+      }
+    },
+    {
+      "key": "card-reader-stand-base",
+      "zone": "payment-receipt",
+      "word": "card reader stand base",
+      "translation": "刷卡机支座底盘",
+      "x": 1256,
+      "y": 481,
+      "priority": 1.131,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black round foot supporting the card reader on the silver ledge.",
+        "kind": "part",
+        "x": 1249,
+        "y": 479,
+        "width": 14,
+        "height": 4
+      }
+    },
+    {
+      "key": "printed-receipt",
+      "zone": "payment-receipt",
+      "word": "printed receipt",
+      "translation": "购物小票",
+      "x": 1083,
+      "y": 371,
+      "priority": 1.132,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "White strip with faint print hanging from the receipt printer.",
+        "kind": "part",
+        "x": 1077,
+        "y": 365,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "key": "checkout-bagging-rack",
+      "zone": "bagging-area",
+      "word": "checkout bagging rack",
+      "translation": "收银装袋架",
+      "x": 1529,
+      "y": 377,
+      "priority": 1.075,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Upper right corner of the wire frame holding the tan bags.",
+        "kind": "part",
+        "x": 1526,
+        "y": 374,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "key": "bag-rack-top-rail",
+      "zone": "bagging-area",
+      "word": "bag-rack top rail",
+      "translation": "装袋架顶杆",
+      "x": 1460,
+      "y": 340,
+      "priority": 1.076,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Highest horizontal rail along the back of the bag rack.",
+        "kind": "part",
+        "x": 1454,
+        "y": 339,
+        "width": 12,
+        "height": 2
+      }
+    },
+    {
+      "key": "bag-rack-side-frame",
+      "zone": "bagging-area",
+      "word": "bag-rack side frame",
+      "translation": "装袋架侧框",
+      "x": 1494,
+      "y": 622,
+      "priority": 1.077,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Forward sloping metal upright at the right edge of the beige bag.",
+        "kind": "part",
+        "x": 1493,
+        "y": 616,
+        "width": 2,
+        "height": 12
+      }
+    },
+    {
+      "key": "bag-rack-crossbar",
+      "zone": "bagging-area",
+      "word": "bag-rack crossbar",
+      "translation": "装袋架横杆",
+      "x": 1460,
+      "y": 402,
+      "priority": 1.078,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Middle horizontal crossbar behind the bags.",
+        "kind": "part",
+        "x": 1454,
+        "y": 401,
+        "width": 12,
+        "height": 2
+      }
+    },
+    {
+      "key": "bag-rack-corner-joint",
+      "zone": "bagging-area",
+      "word": "bag-rack corner joint",
+      "translation": "装袋架转角接头",
+      "x": 1373,
+      "y": 333,
+      "priority": 1.079,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Joint at the left end of the highest rear rail.",
+        "kind": "part",
+        "x": 1371,
+        "y": 331,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "key": "plain-reusable-bag",
+      "zone": "bagging-area",
+      "word": "plain reusable bag",
+      "translation": "无字可重复用袋",
+      "x": 1395,
+      "y": 564,
+      "priority": 1.08,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Blank broad front of the hanging tan bag.",
+        "kind": "part",
+        "x": 1383,
+        "y": 554,
+        "width": 24,
+        "height": 20
+      }
+    },
+    {
+      "key": "reusable-bag-handle",
+      "zone": "bagging-area",
+      "word": "reusable-bag handle",
+      "translation": "可重复用袋提手",
+      "x": 1358,
+      "y": 418,
+      "priority": 1.081,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Upright tan fabric handle on the left.",
+        "kind": "part",
+        "x": 1355,
+        "y": 411,
+        "width": 6,
+        "height": 14
+      }
+    },
+    {
+      "key": "reusable-bag-side-gusset",
+      "zone": "bagging-area",
+      "word": "reusable-bag side gusset",
+      "translation": "可重复用袋侧褶",
+      "x": 1517,
+      "y": 563,
+      "priority": 1.082,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Folded narrow tan fabric panel behind the front bag.",
+        "kind": "part",
+        "x": 1515,
+        "y": 554,
+        "width": 4,
+        "height": 18
+      }
+    },
+    {
+      "key": "reusable-bag-bottom",
+      "zone": "bagging-area",
+      "word": "reusable-bag bottom",
+      "translation": "可重复使用购物袋袋底",
+      "x": 1392,
+      "y": 666,
+      "priority": 1.083,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Lower diagonal edge of the front tan bag.",
+        "kind": "part",
+        "x": 1386,
+        "y": 664,
+        "width": 12,
+        "height": 4
+      }
+    },
+    {
+      "key": "bagging-stainless-shelf",
+      "zone": "bagging-area",
+      "word": "bagging stainless shelf",
+      "translation": "装袋不锈钢架板",
+      "x": 1413,
+      "y": 734,
+      "priority": 1.085,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Exposed steel shelf below the bag.",
+        "kind": "part",
+        "x": 1406,
+        "y": 731,
+        "width": 14,
+        "height": 6
+      }
+    },
+    {
+      "key": "bagging-shelf-lip",
+      "zone": "bagging-area",
+      "word": "bagging shelf lip",
+      "translation": "装袋架板挡边",
+      "x": 1422,
+      "y": 767,
+      "priority": 1.086,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Bright front edge of the steel shelf.",
+        "kind": "part",
+        "x": 1417,
+        "y": 765,
+        "width": 10,
+        "height": 4
+      }
+    },
+    {
+      "key": "bagging-shelf-leg",
+      "zone": "bagging-area",
+      "word": "bagging shelf leg",
+      "translation": "装袋架板支腿",
+      "x": 1588,
+      "y": 839,
+      "priority": 1.087,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Short dark support immediately below the far right of the metal shelf.",
+        "kind": "part",
+        "x": 1585,
+        "y": 835,
+        "width": 6,
+        "height": 8
+      }
+    },
+    {
+      "key": "checkout-lane-light",
+      "zone": "bagging-area",
+      "word": "checkout lane light",
+      "translation": "收银通道灯",
+      "x": 1247,
+      "y": 82,
+      "priority": 1.095,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark lower body of the illuminated checkout beacon.",
+        "kind": "part",
+        "x": 1241,
+        "y": 79,
+        "width": 12,
+        "height": 6
+      }
+    },
+    {
+      "key": "lane-light-diffuser",
+      "zone": "bagging-area",
+      "word": "lane-light diffuser",
+      "translation": "通道灯扩散罩",
+      "x": 1249,
+      "y": 35,
+      "priority": 1.096,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Bright rectangular lens of the checkout lane light.",
+        "kind": "part",
+        "x": 1241,
+        "y": 25,
+        "width": 16,
+        "height": 20
+      }
+    },
+    {
+      "key": "lane-light-pole",
+      "zone": "bagging-area",
+      "word": "lane-light pole",
+      "translation": "通道灯立杆",
+      "x": 1247,
+      "y": 183,
+      "priority": 1.097,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Silver upright directly below the illuminated beacon.",
+        "kind": "part",
+        "x": 1243,
+        "y": 171,
+        "width": 8,
+        "height": 24
+      }
+    },
+    {
+      "key": "open-shopping-bag",
+      "zone": "bagging-area",
+      "word": "open shopping bag",
+      "translation": "敞开的购物袋",
+      "x": 1411,
+      "y": 453,
+      "priority": 1.133,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Interior of the open tan bag, between the handles and the front lip.",
+        "kind": "part",
+        "x": 1407,
+        "y": 450,
+        "width": 8,
+        "height": 6
+      }
+    },
+    {
+      "key": "bag-opening-edge",
+      "zone": "bagging-area",
+      "word": "bag opening edge",
+      "translation": "购物袋袋口边缘",
+      "x": 1404,
+      "y": 490,
+      "priority": 1.134,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Top hem at the center of the front tan shopping bag.",
+        "kind": "part",
+        "x": 1399,
+        "y": 489,
+        "width": 10,
+        "height": 2
+      }
+    },
+    {
+      "key": "checkout-cabinet-body",
+      "zone": "cabinet-ergonomics",
+      "word": "checkout cabinet body",
+      "translation": "收银台柜体",
+      "x": 1165,
+      "y": 670,
+      "priority": 1.099,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Broad beige front below the card-reader shelf.",
+        "kind": "part",
+        "x": 1144,
+        "y": 655,
+        "width": 42,
+        "height": 30
+      }
+    },
+    {
+      "key": "cabinet-vertical-seam",
+      "zone": "cabinet-ergonomics",
+      "word": "cabinet vertical seam",
+      "translation": "柜体竖缝",
+      "x": 1055,
+      "y": 683,
+      "priority": 1.101,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Narrow joint between the upright cabinet panels below the payment ledge.",
+        "kind": "part",
+        "x": 1054,
+        "y": 675,
+        "width": 2,
+        "height": 16
+      }
+    },
+    {
+      "key": "cabinet-access-door",
+      "zone": "cabinet-ergonomics",
+      "word": "cabinet access door",
+      "translation": "柜体检修门",
+      "x": 1004,
+      "y": 626,
+      "priority": 1.102,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front door below the black rectangular opening.",
+        "kind": "part",
+        "x": 991,
+        "y": 612,
+        "width": 26,
+        "height": 28
+      }
+    },
+    {
+      "key": "access-door-recessed-pull",
+      "zone": "cabinet-ergonomics",
+      "word": "access-door recessed pull",
+      "translation": "检修门嵌入拉手",
+      "x": 1086,
+      "y": 609,
+      "priority": 1.103,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Narrow vertical black pull in the right cabinet door.",
+        "kind": "part",
+        "x": 1083,
+        "y": 602,
+        "width": 6,
+        "height": 14
+      }
+    },
+    {
+      "key": "checkout-toe-space",
+      "zone": "cabinet-ergonomics",
+      "word": "checkout toe space",
+      "translation": "收银台脚尖空间",
+      "x": 802,
+      "y": 580,
+      "priority": 1.105,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Open recess for the cashier's feet under the drawer.",
+        "kind": "part",
+        "x": 790,
+        "y": 568,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "key": "toe-space-kickboard",
+      "zone": "cabinet-ergonomics",
+      "word": "toe-space kickboard",
+      "translation": "脚尖空间踢脚板",
+      "x": 1136,
+      "y": 808,
+      "priority": 1.106,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black plinth along the bottom of the right cabinet.",
+        "kind": "part",
+        "x": 1128,
+        "y": 805,
+        "width": 16,
+        "height": 6
+      }
+    },
+    {
+      "key": "cashier-footrest",
+      "zone": "cabinet-ergonomics",
+      "word": "cashier footrest",
+      "translation": "收银员脚踏",
+      "x": 811,
+      "y": 686,
+      "priority": 1.107,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Middle of the silver horizontal foot bar in the kneehole.",
+        "kind": "part",
+        "x": 806,
+        "y": 684,
+        "width": 10,
+        "height": 4
+      }
+    },
+    {
+      "key": "footrest-side-bracket",
+      "zone": "cabinet-ergonomics",
+      "word": "footrest side bracket",
+      "translation": "脚踏侧支架",
+      "x": 737,
+      "y": 650,
+      "priority": 1.109,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Left bracket where the foot bar attaches to the vertical panel.",
+        "kind": "part",
+        "x": 734,
+        "y": 645,
+        "width": 6,
+        "height": 10
+      }
+    },
+    {
+      "key": "anti-fatigue-mat",
+      "zone": "cabinet-ergonomics",
+      "word": "anti-fatigue mat",
+      "translation": "抗疲劳地垫",
+      "x": 725,
+      "y": 803,
+      "priority": 1.11,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark floor mat in front of the kneehole.",
+        "kind": "part",
+        "x": 708,
+        "y": 792,
+        "width": 34,
+        "height": 22
+      }
+    },
+    {
+      "key": "mat-beveled-edge",
+      "zone": "cabinet-ergonomics",
+      "word": "mat beveled edge",
+      "translation": "地垫斜边",
+      "x": 749,
+      "y": 884,
+      "priority": 1.111,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Rounded near edge of the black mat.",
+        "kind": "part",
+        "x": 745,
+        "y": 883,
+        "width": 8,
+        "height": 2
+      }
+    },
+    {
+      "key": "mat-textured-surface",
+      "zone": "cabinet-ergonomics",
+      "word": "mat textured surface",
+      "translation": "地垫防滑纹",
+      "x": 810,
+      "y": 784,
+      "priority": 1.112,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Visible fine relief on the upper face of the dark mat.",
+        "kind": "part",
+        "x": 804,
+        "y": 779,
+        "width": 12,
+        "height": 10
+      }
+    },
+    {
+      "key": "checkout-terrazzo-floor",
+      "zone": "cabinet-ergonomics",
+      "word": "checkout terrazzo floor",
+      "translation": "收银区水磨石地面",
+      "x": 1080,
+      "y": 849,
+      "priority": 1.113,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Exposed speckled floor ahead of the right-hand cabinet.",
+        "kind": "part",
+        "x": 1066,
+        "y": 839,
+        "width": 28,
+        "height": 20
+      }
+    },
+    {
+      "key": "checkout-impulse-rack",
+      "zone": "cabinet-ergonomics",
+      "word": "checkout impulse rack",
+      "translation": "收银冲动购货架",
+      "x": 391,
+      "y": 216,
+      "priority": 1.115,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black front rail of the narrow display behind the conveyor.",
+        "kind": "part",
+        "x": 387,
+        "y": 214,
+        "width": 8,
+        "height": 4
+      }
+    },
+    {
+      "key": "impulse-rack-shelf",
+      "zone": "cabinet-ergonomics",
+      "word": "impulse-rack shelf",
+      "translation": "冲动购货架层板",
+      "x": 403,
+      "y": 263,
+      "priority": 1.116,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front edge beneath the row of small colored packets.",
+        "kind": "part",
+        "x": 398,
+        "y": 261,
+        "width": 10,
+        "height": 4
+      }
+    },
+    {
+      "key": "impulse-rack-end-panel",
+      "zone": "cabinet-ergonomics",
+      "word": "impulse-rack end panel",
+      "translation": "冲动购货架端板",
+      "x": 534,
+      "y": 235,
+      "priority": 1.117,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black side panel on the right of the rack.",
+        "kind": "part",
+        "x": 524,
+        "y": 224,
+        "width": 20,
+        "height": 22
+      }
+    },
+    {
+      "key": "shopping-cart-handle-edge",
+      "zone": "cabinet-ergonomics",
+      "word": "shopping-cart handle edge",
+      "translation": "购物车把手边",
+      "x": 118,
+      "y": 645,
+      "priority": 1.12,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Green upper edge of the cart cut off at the lower left.",
+        "kind": "part",
+        "x": 114,
+        "y": 643,
+        "width": 8,
+        "height": 4
+      }
+    },
+    {
+      "key": "checkout-cart-basket-wire",
+      "zone": "cabinet-ergonomics",
+      "word": "checkout cart basket wire",
+      "translation": "收银区购物车篮丝",
+      "x": 147,
+      "y": 715,
+      "priority": 1.121,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Upper diagonal wire in the shopping cart at the lower left.",
+        "kind": "part",
+        "x": 145,
+        "y": 713,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "key": "snack-packet",
+      "zone": "cabinet-ergonomics",
+      "word": "snack packet",
+      "translation": "袋装零食",
+      "x": 410,
+      "y": 243,
+      "priority": 1.135,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Yellow packet on the middle row of the small rack next to the belt.",
+        "kind": "part",
+        "x": 406,
+        "y": 237,
+        "width": 8,
+        "height": 12
+      }
+    },
+    {
+      "key": "snack-shelf-price-tag",
+      "zone": "cabinet-ergonomics",
+      "word": "snack shelf price tag",
+      "translation": "零食货架价签",
+      "x": 452,
+      "y": 264,
+      "priority": 1.136,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "White shelf-edge label immediately below the rightmost orange packet.",
+        "kind": "part",
+        "x": 448,
+        "y": 263,
+        "width": 8,
+        "height": 2
+      }
+    },
+    {
+      "key": "queue-barrier-post",
+      "zone": "cabinet-ergonomics",
+      "word": "queue barrier post",
+      "translation": "排队隔离柱",
+      "x": 193,
+      "y": 292,
+      "priority": 1.137,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Silver post beside the window at the left end of the conveyor.",
+        "kind": "part",
+        "x": 189,
+        "y": 283,
+        "width": 8,
+        "height": 18
+      }
+    },
+    {
+      "key": "queue-barrier-belt",
+      "zone": "cabinet-ergonomics",
+      "word": "queue barrier belt",
+      "translation": "排队隔离带",
+      "x": 122,
+      "y": 185,
+      "priority": 1.138,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black horizontal belt attached to the silver post by the window.",
+        "kind": "part",
+        "x": 115,
+        "y": 184,
+        "width": 14,
+        "height": 2
+      }
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/supermarket-checkout-station-premium-v1.jpg",
+    "reviewedAssetSha256": "44d9ef20a386aa57eeddebbd51419a8353131a9aeb4759d6bbc0b95bfc61fe81",
+    "rationale": "The 1600 × 900 checkout photograph was reviewed across the belt, scanner, keyboard, payment terminal, bag rack and floor. The three colored payment keys have distinct points, and the receipt is separate from the internal paper roll. The old inferred functions, hidden hardware and unresolved surface details remain searchable. The audit pool includes the newly located photo objects.",
+    "previousLabelCount": 167,
+    "retainedLabelCount": 99,
+    "removedLabelCount": 68,
+    "removedExamples": [
+      "printer paper roll",
+      "payment red key",
+      "contactless reader mark",
+      "cabinet concealed hinge",
+      "bagging rail weld"
+    ]
+  },
+  "portals": [],
+  "index": [
+    {
+      "key": "rubber-belt-texture",
+      "word": "rubber belt texture",
+      "translation": "输送带橡胶纹理"
+    },
+    {
+      "key": "conveyor-belt-seam",
+      "word": "conveyor belt seam",
+      "translation": "输送带接缝"
+    },
+    {
+      "key": "conveyor-nose-roller",
+      "word": "conveyor nose roller",
+      "translation": "输送带前滚筒"
+    },
+    {
+      "key": "conveyor-corner-bumper",
+      "word": "conveyor corner bumper",
+      "translation": "输送带转角缓冲件"
+    },
+    {
+      "key": "conveyor-photo-eye",
+      "word": "conveyor photo eye",
+      "translation": "输送带光电眼"
+    },
+    {
+      "key": "photo-eye-lens",
+      "word": "photo-eye lens",
+      "translation": "光电眼镜片"
+    },
+    {
+      "key": "conveyor-control-switch",
+      "word": "conveyor control switch",
+      "translation": "输送带控制开关"
+    },
+    {
+      "key": "conveyor-cabinet-hinge",
+      "word": "conveyor cabinet hinge",
+      "translation": "输送带柜铰链"
+    },
+    {
+      "key": "checkout-lane-guide-rail",
+      "word": "checkout lane guide rail",
+      "translation": "收银通道导轨"
+    },
+    {
+      "key": "lane-guide-post",
+      "word": "lane-guide post",
+      "translation": "通道导轨立柱"
+    },
+    {
+      "key": "lane-guide-base",
+      "word": "lane-guide base",
+      "translation": "通道导轨底座"
+    },
+    {
+      "key": "scanner-scale-leveling-screw",
+      "word": "scanner-scale leveling screw",
+      "translation": "扫描秤调平螺钉"
+    },
+    {
+      "key": "scanner-bucket-rim",
+      "word": "scanner bucket rim",
+      "translation": "扫描器安装槽边"
+    },
+    {
+      "key": "checkout-product-sweep",
+      "word": "checkout product sweep",
+      "translation": "收银商品滑移面"
+    },
+    {
+      "key": "sweep-plate-edge",
+      "word": "sweep-plate edge",
+      "translation": "滑移板边缘"
+    },
+    {
+      "key": "scanner-indicator-lamp",
+      "word": "scanner indicator lamp",
+      "translation": "扫描器指示灯"
+    },
+    {
+      "key": "scanner-status-bezel",
+      "word": "scanner status bezel",
+      "translation": "扫描状态框"
+    },
+    {
+      "key": "scanner-service-latch",
+      "word": "scanner service latch",
+      "translation": "扫描器检修锁扣"
+    },
+    {
+      "key": "customer-coupon-scanner",
+      "word": "customer coupon scanner",
+      "translation": "顾客优惠码扫描器"
+    },
+    {
+      "key": "coupon-scanner-aperture",
+      "word": "coupon scanner aperture",
+      "translation": "优惠码扫描孔"
+    },
+    {
+      "key": "scanner-mounting-flange",
+      "word": "scanner mounting flange",
+      "translation": "扫描器安装法兰"
+    },
+    {
+      "key": "checkout-divider-bar",
+      "word": "checkout divider bar",
+      "translation": "收银分隔棒"
+    },
+    {
+      "key": "divider-bar-end-cap",
+      "word": "divider-bar end cap",
+      "translation": "分隔棒端帽"
+    },
+    {
+      "key": "scan-glass-bevel",
+      "word": "scan-glass bevel",
+      "translation": "扫描玻璃斜边"
+    },
+    {
+      "key": "scale-platter-corner",
+      "word": "scale-platter corner",
+      "translation": "秤台盘角"
+    },
+    {
+      "key": "operator-screen-panel",
+      "word": "operator screen panel",
+      "translation": "收银屏幕面板"
+    },
+    {
+      "key": "display-swivel-joint",
+      "word": "display swivel joint",
+      "translation": "显示器旋转接头"
+    },
+    {
+      "key": "numeric-key-cluster",
+      "word": "numeric key cluster",
+      "translation": "数字键区"
+    },
+    {
+      "key": "function-key-row",
+      "word": "function-key row",
+      "translation": "功能键行"
+    },
+    {
+      "key": "checkout-scanner-trigger",
+      "word": "checkout scanner trigger",
+      "translation": "收银扫描器扳机"
+    },
+    {
+      "key": "checkout-cable-grommet",
+      "word": "checkout cable grommet",
+      "translation": "收银台穿线孔"
+    },
+    {
+      "key": "grommet-rubber-ring",
+      "word": "grommet rubber ring",
+      "translation": "穿线孔橡胶圈"
+    },
+    {
+      "key": "printer-paper-roll",
+      "word": "printer paper roll",
+      "translation": "打印机纸卷"
+    },
+    {
+      "key": "blank-receipt-strip",
+      "word": "blank receipt strip",
+      "translation": "空白小票纸条"
+    },
+    {
+      "key": "printer-lid-hinge",
+      "word": "printer lid hinge",
+      "translation": "打印机盖铰链"
+    },
+    {
+      "key": "printer-status-button",
+      "word": "printer status button",
+      "translation": "打印机状态按钮"
+    },
+    {
+      "key": "payment-touchscreen",
+      "word": "payment touchscreen",
+      "translation": "支付终端触屏"
+    },
+    {
+      "key": "payment-red-key",
+      "word": "payment red key",
+      "translation": "支付红色键"
+    },
+    {
+      "key": "card-insertion-slot",
+      "word": "card insertion slot",
+      "translation": "银行卡插槽"
+    },
+    {
+      "key": "contactless-reader-mark",
+      "word": "contactless reader mark",
+      "translation": "非接触读卡区"
+    },
+    {
+      "key": "terminal-swivel-mount",
+      "word": "terminal swivel mount",
+      "translation": "支付终端旋转座"
+    },
+    {
+      "key": "terminal-cable-sleeve",
+      "word": "terminal cable sleeve",
+      "translation": "支付终端线套"
+    },
+    {
+      "key": "checkout-coupon-slot",
+      "word": "checkout coupon slot",
+      "translation": "收银优惠券投口"
+    },
+    {
+      "key": "coupon-slot-bezel",
+      "word": "coupon-slot bezel",
+      "translation": "优惠券口边框"
+    },
+    {
+      "key": "bag-fabric-weave",
+      "word": "bag fabric weave",
+      "translation": "袋子织物纹理"
+    },
+    {
+      "key": "bagging-foot-pad",
+      "word": "bagging foot pad",
+      "translation": "装袋架脚垫"
+    },
+    {
+      "key": "take-away-landing-tray",
+      "word": "take-away landing tray",
+      "translation": "出货承接台"
+    },
+    {
+      "key": "landing-tray-edge",
+      "word": "landing-tray edge",
+      "translation": "承接台边缘"
+    },
+    {
+      "key": "bag-hook",
+      "word": "bag hook",
+      "translation": "购物袋挂钩"
+    },
+    {
+      "key": "bag-hook-tip",
+      "word": "bag-hook tip",
+      "translation": "袋钩尖端"
+    },
+    {
+      "key": "bagging-frame-fastener",
+      "word": "bagging frame fastener",
+      "translation": "装袋架紧固件"
+    },
+    {
+      "key": "bagging-rail-weld",
+      "word": "bagging rail weld",
+      "translation": "装袋架焊点"
+    },
+    {
+      "key": "lane-light-pole-clamp",
+      "word": "lane-light pole clamp",
+      "translation": "通道灯杆夹"
+    },
+    {
+      "key": "laminate-cabinet-panel",
+      "word": "laminate cabinet panel",
+      "translation": "层压柜面板"
+    },
+    {
+      "key": "cabinet-concealed-hinge",
+      "word": "cabinet concealed hinge",
+      "translation": "柜体暗铰链"
+    },
+    {
+      "key": "footrest-tubular-bar",
+      "word": "footrest tubular bar",
+      "translation": "脚踏管杆"
+    },
+    {
+      "key": "floor-aggregate-speckle",
+      "word": "floor aggregate speckle",
+      "translation": "水磨石骨料斑点"
+    },
+    {
+      "key": "plain-impulse-packet",
+      "word": "plain impulse packet",
+      "translation": "无字小商品袋"
+    },
+    {
+      "key": "packet-sealed-edge",
+      "word": "packet sealed edge",
+      "translation": "小商品袋封边"
+    },
+    {
+      "key": "cart-basket-corner-joint",
+      "word": "cart-basket corner joint",
+      "translation": "购物车篮角接点"
+    },
+    {
+      "key": "cash-back-at-checkout",
+      "word": "cash back at checkout",
+      "translation": "结账时顺便取现"
+    },
+    {
+      "key": "split-the-payment",
+      "word": "split the payment",
+      "translation": "分开使用两种方式付款"
+    },
+    {
+      "key": "pay-the-difference",
+      "word": "pay the difference",
+      "translation": "补付差额"
+    },
+    {
+      "key": "price-discrepancy",
+      "word": "price discrepancy",
+      "translation": "标价与结账价不符"
+    },
+    {
+      "key": "ring-up-an-item",
+      "word": "ring up an item",
+      "translation": "给一件商品扫码计价"
+    },
+    {
+      "key": "void-an-item",
+      "word": "void an item",
+      "translation": "撤销已录入的一件商品"
+    },
+    {
+      "key": "duplicate-charge",
+      "word": "duplicate charge",
+      "translation": "重复扣款"
+    },
+    {
+      "key": "cash-tendered",
+      "word": "cash tendered",
+      "translation": "实收现金"
+    },
+    {
+      "key": "change-due",
+      "word": "change due",
+      "translation": "应找零金额"
+    },
+    {
+      "key": "digital-receipt",
+      "word": "digital receipt",
+      "translation": "电子小票"
+    },
+    {
+      "key": "itemized-receipt",
+      "word": "itemized receipt",
+      "translation": "逐项列明商品的小票"
+    },
+    {
+      "key": "tap-to-pay",
+      "word": "tap to pay",
+      "translation": "轻触付款"
+    },
+    {
+      "key": "insert-your-card",
+      "word": "insert your card",
+      "translation": "插入银行卡"
+    },
+    {
+      "key": "bring-your-own-bag",
+      "word": "bring your own bag",
+      "translation": "自带购物袋"
+    },
+    {
+      "key": "redeem-a-coupon",
+      "word": "redeem a coupon",
+      "translation": "使用优惠券抵扣"
+    },
+    {
+      "key": "bag-fee",
+      "word": "bag fee",
+      "translation": "购物袋费用"
+    }
+  ]
+}

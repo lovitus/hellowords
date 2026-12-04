@@ -26,7 +26,7 @@ test("the folded minimap opens all photographed destinations and jumps directly 
   await expect(map.getByTestId("scene-minimap-toggle"), "the detailed minimap starts folded on the world photograph")
     .toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toBeVisible();
-  await expect(open.getByText("场景结构图", { exact: true })).toBeVisible();
+  await expect(open.getByText("浏览场景", { exact: true })).toBeVisible();
   await expect(toggle).toHaveText("小地图");
   await expect(map.getByRole("button", { name: "进入 Apartment", exact: true })).toBeHidden();
   await activate(open);

@@ -305,7 +305,8 @@ test("loads the 10,000-word field only on request and searches all 44 shards onc
   await openWorld(page);
   expect(lexicalRequests).toHaveLength(0);
 
-  await page.getByRole("button", { name: "打开 10 个视觉领域、758 个分层入口和 10,000 个词" }).click();
+  await page.getByRole("button", { name: "打开词汇大全", exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const universe = page.getByRole("dialog", { name: "一万个词的分层探索世界" });
   const field = universe.getByTestId("semantic-zoom-field");
   await expect(field).toHaveAttribute("data-level", "realm");

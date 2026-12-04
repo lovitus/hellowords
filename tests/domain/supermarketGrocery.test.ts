@@ -40,6 +40,7 @@ interface Scene {
   readonly width: number;
   readonly height: number;
   readonly labels: readonly Label[];
+  readonly relatedWords: readonly Pick<Label, "id" | "word">[];
   readonly visualRegions: readonly Region[];
   readonly detailZones: readonly Zone[];
   readonly portals: readonly { readonly childSceneId: string }[];
@@ -58,24 +59,26 @@ async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(resolve(sceneRoot, file), "utf8")) as T;
 }
 
-test("supermarket grocery keeps dense practical vocabulary and one visible backroom branch", async () => {
+test("supermarket grocery anchors visible goods, indexes concealed parts and opens four child scenes", async () => {
   const scene = await readJson<Scene>("supermarket-grocery.json");
   assert.equal(scene.id, "supermarket-grocery");
   assert.equal(scene.parentId, "world-map");
   assert.equal(scene.asset, "/scenes/supermarket-grocery-premium-v1.jpg");
   assert.deepEqual([scene.width, scene.height], [1_600, 900]);
-  assert.equal(scene.labels.length, 115);
+  assert.equal(scene.labels.length, 96);
+  assert.equal(scene.relatedWords.length, 55);
   assert.equal(scene.visualRegions.length, scene.labels.length + 4);
   assert.deepEqual(scene.detailZones.map((zone) => [zone.id, zone.labelIds.length]), [
-    ["supermarket-grocery-zone-produce-section", 23],
-    ["supermarket-grocery-zone-chilled-dairy", 24],
-    ["supermarket-grocery-zone-grocery-aisle", 24],
-    ["supermarket-grocery-zone-checkout-lanes", 25],
-    ["supermarket-grocery-zone-store-services", 19],
+    ["supermarket-grocery-zone-produce-section", 26],
+    ["supermarket-grocery-zone-chilled-dairy", 18],
+    ["supermarket-grocery-zone-grocery-aisle", 11],
+    ["supermarket-grocery-zone-checkout-lanes", 20],
+    ["supermarket-grocery-zone-store-services", 15],
+    ["supermarket-grocery-zone-window-and-lighting", 6],
   ]);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => scene.labels.filter((label) => label.minLevel === level).length),
-    [20, 29, 32, 22, 12],
+    [19, 27, 29, 16, 5],
   );
   assert.deepEqual(scene.portals.map(({ childSceneId }) => childSceneId), [
     "supermarket-backroom",
@@ -83,11 +86,22 @@ test("supermarket grocery keeps dense practical vocabulary and one visible backr
     "refrigerated-display-case",
     "supermarket-produce-department",
   ]);
-  assert.equal(scene.anchorAudit.status, "human-verified");
+  assert.equal(scene.anchorAudit.status, "image-reviewed");
   assert.equal(scene.anchorAudit.policy, "visible-object-or-part-only");
   assert.equal(scene.anchorAudit.reviewedAsset, scene.asset);
-  assert.equal(scene.anchorAudit.previousLabelCount - scene.anchorAudit.retainedLabelCount, 6);
-  assert.equal(scene.anchorAudit.retainedLabelCount, 115);
+  assert.deepEqual(
+    [scene.anchorAudit.previousLabelCount, scene.anchorAudit.retainedLabelCount, scene.anchorAudit.removedLabelCount],
+    [141, 96, 45],
+  );
+  const points = new Map(scene.labels.map(({ word, x, y }) => [word, [x, y]]));
+  assert.deepEqual(points.get("bok choy"), [394, 532]);
+  assert.deepEqual(points.get("crate divider"), [128, 330]);
+  assert.deepEqual(points.get("waste bin opening"), [1558, 420]);
+  for (const word of ["checkout belt roller", "rice bag"]) {
+    const indexed = scene.relatedWords.find((entry) => entry.word === word);
+    assert.ok(indexed, word);
+    assert.ok(!points.has(word) && !("x" in indexed) && !("y" in indexed), word);
+  }
 
   const assetBytes = await readFile(resolve(projectRoot, "public", scene.asset.replace(/^\//u, "")));
   const assetMetadata = await decodeImage(assetBytes).metadata();

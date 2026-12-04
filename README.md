@@ -18,15 +18,18 @@ off by default, and the experience intentionally avoids quiz and streak pressure
 - photo magnification by wheel, pinch, or zoom buttons. A door on an object
   shows the destination name. Click the door or its “点击进入” prompt to enter.
   A fresh outward gesture at the overview returns to the parent;
-- a searchable scene tree under the minimap title. Choose a Chinese or English
-  scene name to jump to it, with its full path available for the return trip;
+- a folded minimap and a searchable photo directory. Choose a scene by its
+  photograph or Chinese or English name, then follow its path back;
 - English labels with optional Chinese meanings. The scene word index also
   includes related terms marked “图中未标注”. Opening one of those terms keeps
   the photograph in place;
 - when several words share one spot in a photograph, tap its dot to see the
   English names and Chinese meanings, then choose a word to open its card.
   Tapping a named label opens that word directly;
-- a single semantic zoom plane where all 10,000 ranked English words remain
+- a vocabulary library with 24 everyday topics, photographic scene wordbooks,
+  bilingual search, frequency and part-of-speech filters, and device-local
+  favorites. Open a scene wordbook to read its vocabulary or enter the scene;
+- a semantic zoom plane accessible from the library where all 10,000 ranked English words remain
   reachable through four scale-dependent levels: 10 realms, 44 topics, 704
   subclusters and individual words, with collision-free screen-space bubbles;
 - sense-reviewed spatial-to-lexical links that connect visible scene terms

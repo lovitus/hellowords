@@ -162,6 +162,15 @@
       "height": 4
     },
     {
+      "id": "security-checkpoint-region-queue-sign-stand",
+      "description": "Pixel-audited “queue sign stand” inside the Checkpoint queue and divestiture crop of the airport photograph",
+      "kind": "part",
+      "x": 435,
+      "y": 764,
+      "width": 5,
+      "height": 22
+    },
+    {
       "id": "security-checkpoint-region-identity-check-podium",
       "description": "Pixel-audited “identity-check podium” inside the Document check podium crop of the airport photograph",
       "kind": "part",
@@ -597,10 +606,10 @@
       "id": "security-checkpoint-region-extinguisher-cabinet",
       "description": "Pixel-audited “extinguisher cabinet” inside the Sterile departure exit crop of the airport photograph",
       "kind": "part",
-      "x": 1032,
+      "x": 1025,
       "y": 250,
-      "width": 13,
-      "height": 28
+      "width": 3,
+      "height": 22
     },
     {
       "id": "security-checkpoint-region-camera-dome",
@@ -624,19 +633,19 @@
       "id": "security-checkpoint-region-row-of-seats",
       "description": "Pixel-audited “row of seats” inside the Sterile departure exit crop of the airport photograph",
       "kind": "part",
-      "x": 1262,
-      "y": 287,
-      "width": 22,
+      "x": 1246,
+      "y": 272,
+      "width": 12,
       "height": 12
     },
     {
       "id": "security-checkpoint-region-sliding-glass-door",
       "description": "Pixel-audited “sliding glass door” inside the Sterile departure exit crop of the airport photograph",
       "kind": "part",
-      "x": 1335,
-      "y": 211,
-      "width": 4,
-      "height": 26
+      "x": 1282,
+      "y": 185,
+      "width": 18,
+      "height": 20
     },
     {
       "id": "security-checkpoint-region-exit-door",
@@ -682,6 +691,15 @@
       "y": 233,
       "width": 12,
       "height": 2
+    },
+    {
+      "id": "security-checkpoint-region-portable-fire-extinguisher",
+      "description": "Pixel-audited “portable fire extinguisher” inside the Sterile departure exit crop of the airport photograph",
+      "kind": "part",
+      "x": 1035,
+      "y": 261,
+      "width": 5,
+      "height": 12
     },
     {
       "id": "portal-carry-on-baggage-scanner",
@@ -730,7 +748,8 @@
         "security-checkpoint-plastic-bin",
         "security-checkpoint-retractable-belt",
         "security-checkpoint-stack",
-        "security-checkpoint-yellow"
+        "security-checkpoint-yellow",
+        "security-checkpoint-queue-sign-stand"
       ]
     },
     {
@@ -840,7 +859,8 @@
         "security-checkpoint-frame",
         "security-checkpoint-glass",
         "security-checkpoint-blue",
-        "security-checkpoint-exit-door-push-bar"
+        "security-checkpoint-exit-door-push-bar",
+        "security-checkpoint-portable-fire-extinguisher"
       ]
     }
   ],
@@ -849,9 +869,9 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/airport-security-checkpoint-premium-v1.jpg",
     "reviewedAssetSha256": "8a12c6f335b1107d676112bf52033cc30d51aa352e9fbacf0bde609a3ef85e20",
-    "rationale": "Points were rechecked on the final checkpoint photograph. The monitor rim, scanner grille, rollers, drawer face and sliding door have distinct targets. The scanner entrance uses a clear patch of its housing and the boarding entrance uses the open doorway floor. The unloading function of the far conveyor is unconfirmed, so divestiture table remains in the index. The earlier review retained 74 of 140 candidate points and removed 66. A later review identified the horizontal push bar on the gray exit door. Passenger phrases and terms added directly to the index have never had map points.",
-    "previousLabelCount": 141,
-    "retainedLabelCount": 75,
+    "rationale": "Points were rechecked on the final checkpoint photograph. The monitor rim, scanner grille, rollers and drawer face have distinct targets. The scanner entrance uses a clear patch of its housing and the boarding entrance uses the open doorway floor. The unloading function of the far conveyor is unconfirmed, so divestiture table remains in the index. The earlier review retained 74 of 140 candidate points and removed 66. Later pixel checks identified the exit door push bar, separated the queue sign from its stand and the extinguisher from its cabinet, and centered the sliding door and seating labels on the glass and blue upholstery. Passenger phrases and terms added directly to the index have never had map points.",
+    "previousLabelCount": 143,
+    "retainedLabelCount": 77,
     "removedLabelCount": 66,
     "removedExamples": [
       "divestiture table",
@@ -1033,6 +1053,16 @@
       "minLevel": 4,
       "sourceVisualRegion": "security-checkpoint-region-yellow",
       "lexemeId": "en-c685a2c9bab235cc"
+    },
+    {
+      "id": "security-checkpoint-queue-sign-stand",
+      "word": "queue sign stand",
+      "translation": "排队指示牌支架",
+      "x": 437,
+      "y": 775,
+      "priority": 1.075,
+      "minLevel": 3,
+      "sourceVisualRegion": "security-checkpoint-region-queue-sign-stand"
     },
     {
       "id": "security-checkpoint-identity-check-podium",
@@ -1521,8 +1551,8 @@
       "id": "security-checkpoint-extinguisher-cabinet",
       "word": "extinguisher cabinet",
       "translation": "灭火器柜",
-      "x": 1038,
-      "y": 264,
+      "x": 1026,
+      "y": 261,
       "priority": 1.065,
       "minLevel": 2,
       "sourceVisualRegion": "security-checkpoint-region-extinguisher-cabinet"
@@ -1551,8 +1581,8 @@
       "id": "security-checkpoint-row-of-seats",
       "word": "row of seats",
       "translation": "一排座椅",
-      "x": 1273,
-      "y": 293,
+      "x": 1252,
+      "y": 278,
       "priority": 1.068,
       "minLevel": 2,
       "sourceVisualRegion": "security-checkpoint-region-row-of-seats"
@@ -1561,8 +1591,8 @@
       "id": "security-checkpoint-sliding-glass-door",
       "word": "sliding glass door",
       "translation": "玻璃移门",
-      "x": 1337,
-      "y": 224,
+      "x": 1291,
+      "y": 195,
       "priority": 1.069,
       "minLevel": 3,
       "sourceVisualRegion": "security-checkpoint-region-sliding-glass-door"
@@ -1619,6 +1649,16 @@
       "priority": 1.074,
       "minLevel": 3,
       "sourceVisualRegion": "security-checkpoint-region-exit-door-push-bar"
+    },
+    {
+      "id": "security-checkpoint-portable-fire-extinguisher",
+      "word": "portable fire extinguisher",
+      "translation": "手提式灭火器",
+      "x": 1037,
+      "y": 267,
+      "priority": 1.076,
+      "minLevel": 4,
+      "sourceVisualRegion": "security-checkpoint-region-portable-fire-extinguisher"
     }
   ],
   "relatedWords": [
@@ -1971,6 +2011,116 @@
       "id": "security-checkpoint-where-do-i-collect-my-belongings",
       "word": "Where do I collect my belongings?",
       "translation": "我在哪里取回随身物品？"
+    },
+    {
+      "id": "security-checkpoint-personal-belongings",
+      "word": "personal belongings",
+      "translation": "随身物品"
+    },
+    {
+      "id": "security-checkpoint-travel-size-toiletries",
+      "word": "travel-size toiletries",
+      "translation": "旅行装洗漱用品"
+    },
+    {
+      "id": "security-checkpoint-clear-liquids-bag",
+      "word": "clear liquids bag",
+      "translation": "装液体用品的透明袋"
+    },
+    {
+      "id": "security-checkpoint-spare-tray",
+      "word": "spare tray",
+      "translation": "备用托盘"
+    },
+    {
+      "id": "security-checkpoint-assistance-lane",
+      "word": "assistance lane",
+      "translation": "无障碍协助通道"
+    },
+    {
+      "id": "security-checkpoint-screening-instructions",
+      "word": "screening instructions",
+      "translation": "安检指引"
+    },
+    {
+      "id": "security-checkpoint-liquid-medication",
+      "word": "liquid medication",
+      "translation": "液体药物"
+    },
+    {
+      "id": "security-checkpoint-copy-of-a-prescription",
+      "word": "copy of a prescription",
+      "translation": "处方复印件"
+    },
+    {
+      "id": "security-checkpoint-doctor-s-letter",
+      "word": "doctor's letter",
+      "translation": "医生证明信"
+    },
+    {
+      "id": "security-checkpoint-cooling-gel-pack",
+      "word": "cooling gel pack",
+      "translation": "冷藏用凝胶冰袋"
+    },
+    {
+      "id": "security-checkpoint-medical-equipment",
+      "word": "medical equipment",
+      "translation": "医疗设备"
+    },
+    {
+      "id": "security-checkpoint-baby-formula",
+      "word": "baby formula",
+      "translation": "婴儿配方奶"
+    },
+    {
+      "id": "security-checkpoint-baby-food-pouch",
+      "word": "baby food pouch",
+      "translation": "袋装婴儿辅食"
+    },
+    {
+      "id": "security-checkpoint-is-this-the-end-of-the-queue",
+      "word": "Is this the end of the queue?",
+      "translation": "请问是在这里排队吗？"
+    },
+    {
+      "id": "security-checkpoint-do-you-need-to-see-my-boarding-pass",
+      "word": "Do you need to see my boarding pass?",
+      "translation": "需要看我的登机牌吗？"
+    },
+    {
+      "id": "security-checkpoint-could-i-have-another-tray",
+      "word": "Could I have another tray?",
+      "translation": "可以再给我一个托盘吗？"
+    },
+    {
+      "id": "security-checkpoint-can-you-help-me-lift-my-bag",
+      "word": "Can you help me lift my bag?",
+      "translation": "能帮我把包抬起来吗？"
+    },
+    {
+      "id": "security-checkpoint-i-need-my-walking-stick",
+      "word": "I need my walking stick.",
+      "translation": "我走路需要用手杖。"
+    },
+    {
+      "id": "security-checkpoint-this-medicine-needs-to-stay-cold",
+      "word": "This medicine needs to stay cold.",
+      "translation": "这种药需要冷藏。"
+    },
+    {
+      "id": "security-checkpoint-i-left-my-jacket-in-a-tray",
+      "word": "I left my jacket in a tray.",
+      "translation": "我把外套落在托盘里了。"
+    },
+    {
+      "id": "security-checkpoint-my-glasses-are-still-in-the-tray",
+      "word": "My glasses are still in the tray.",
+      "translation": "我的眼镜还在托盘里。"
+    },
+    {
+      "id": "security-checkpoint-where-can-i-repack-my-bag",
+      "word": "Where can I repack my bag?",
+      "translation": "我可以在哪里重新整理行李？"
     }
   ],
   "portals": [

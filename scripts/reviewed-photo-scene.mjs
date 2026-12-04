@@ -23,5 +23,12 @@ export async function loadReviewedPhotoScene(sceneId) {
     labels.push({ id, ...label, sourceVisualRegion, ...(semanticRealmId && { semanticRealmId }) });
   }
   const relatedWords = index.map(({ key, ...word }) => ({ id: `${sceneId}-${key}`, ...word }));
-  return { ...scene, visualRegions, detailZones, anchorAudit, labels, portals, relatedWords };
+  const entrances = portals.map(({ regionDescription, ...portal }) => {
+    if (regionDescription) {
+      const { sourceVisualRegion: id, x, y, width, height } = portal;
+      visualRegions.push({ id, description: regionDescription, kind: "object", x, y, width, height });
+    }
+    return portal;
+  });
+  return { ...scene, visualRegions, detailZones, anchorAudit, labels, portals: entrances, relatedWords };
 }

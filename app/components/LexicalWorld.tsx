@@ -16,11 +16,14 @@ import {
   type LexicalWord,
 } from "../lib/lexical-world-repository";
 import { SemanticZoomField } from "./SemanticZoomField";
+import { VocabularyLibrary } from "./VocabularyLibrary";
 import "./lexical-world.css";
 
 export interface LexicalWorldProps {
   open: boolean;
   onClose: () => void;
+  onVisitScene?: (id: string, source: "pointer" | "keyboard") => void;
+  openMap?: boolean;
   /** Only spatial max-scale entries may shrink back into their source scene. */
   onZoomOutBoundary?: () => void;
   entryMode?: "global" | "spatial-bridge" | "spatial-overscroll";
@@ -82,7 +85,20 @@ function focusableElements(container: HTMLElement): HTMLElement[] {
     .filter((element) => element.getClientRects().length > 0 && element.getAttribute("aria-hidden") !== "true");
 }
 
-export function LexicalWorld({
+export function LexicalWorld(props: LexicalWorldProps) {
+  return props.open ? <LexicalSession {...props} /> : null;
+}
+
+function LexicalSession(props: LexicalWorldProps) {
+  const [map, setMap] = useState(Boolean(props.openMap || (props.entryMode && props.entryMode !== "global")));
+  return <>
+    <VocabularyLibrary active={!map} onClose={props.onClose} onOpenMap={() => setMap(true)}
+      onVisitScene={props.onVisitScene} initialFocus={props.initialFocus} />
+    {map && <SemanticWorld {...props} onOpenLibrary={() => setMap(false)} />}
+  </>;
+}
+
+function SemanticWorld({
   open,
   onClose,
   onZoomOutBoundary,
@@ -96,7 +112,8 @@ export function LexicalWorld({
   onSelectWord,
   initialRealmId,
   spatialEntryWord,
-}: LexicalWorldProps) {
+  onOpenLibrary,
+}: LexicalWorldProps & { onOpenLibrary: () => void }) {
   const dialogRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const detailCloseRef = useRef<HTMLButtonElement>(null);
@@ -319,6 +336,7 @@ export function LexicalWorld({
           ) : null}
         </label>
         <div className="lexical-world__actions">
+          <button type="button" onClick={onOpenLibrary}>词汇大全</button>
           <button
             type="button"
             className={showMeanings ? "is-active" : ""}
