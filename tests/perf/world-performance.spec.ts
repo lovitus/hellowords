@@ -404,7 +404,8 @@ test("the lexical world searches 44 shards without duplicate requests or an unbo
 
   const sampler = new BrowserMetricsSampler(browser, page);
   await sampler.start();
-  await page.getByRole("button", { name: "打开 10 个视觉领域、758 个分层入口和 10,000 个词" }).click();
+  await page.getByRole("button", { name: "打开词汇大全", exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const dialog = page.getByRole("dialog", { name: "一万个词的分层探索世界" });
   await expect(dialog).toBeVisible();
   const field = dialog.getByTestId("semantic-zoom-field");

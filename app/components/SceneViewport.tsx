@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type RefObject,
 } from "react";
 import {
   advanceLabelDwell,
@@ -69,6 +70,7 @@ import {
 } from "../lib/label-canvas";
 
 interface SceneViewportProps {
+  worldLabelCanvas?: RefObject<HTMLCanvasElement | null>;
   scene: Scene;
   meaningVisible: boolean;
   selectedLabelId?: string | null;
@@ -830,6 +832,7 @@ function initialSceneLabelMountWindow(scene: Scene, meaningVisible: boolean, sel
 }
 
 export function SceneViewport({
+  worldLabelCanvas,
   scene,
   meaningVisible,
   selectedLabelId = null,
@@ -896,11 +899,32 @@ export function SceneViewport({
   const legendRef = useRef<HTMLElement>(null);
   const upperControlsRef = useRef<SceneLabelProtectedRegion[]>([]);
   const labelCanvasRef = useRef<HTMLCanvasElement>(null);
-  const attachLabelCanvas = useCallback((node: HTMLCanvasElement | null) => {
-    const previous = labelCanvasRef.current;
-    if (previous && previous !== node) releaseLabelCanvas(previous);
-    labelCanvasRef.current = node;
-  }, []);
+  const attachLabelCanvas = useCallback((host: HTMLSpanElement | null) => {
+    if (!host) {
+      const canvas = labelCanvasRef.current;
+      if (!canvas) return;
+      canvas.hidden = true;
+      canvas.remove();
+      delete (canvas as HTMLCanvasElement & { paintedLabels?: PaintedLabel[] }).paintedLabels;
+      delete canvas.dataset.readableCount;
+      if (!worldLabelCanvas) releaseLabelCanvas(canvas);
+      labelCanvasRef.current = null;
+      return;
+    }
+    // Scene viewports are keyed to reset their cameras. Move the same drawing
+    // surface with the active viewport so each visit can reuse its pixel buffer.
+    let canvas = worldLabelCanvas?.current;
+    if (!canvas) {
+      canvas = host.ownerDocument.createElement("canvas");
+      canvas.width = canvas.height = 0;
+      canvas.className = "label-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.hidden = true;
+      if (worldLabelCanvas) worldLabelCanvas.current = canvas;
+    }
+    labelCanvasRef.current = canvas;
+    host.appendChild(canvas);
+  }, [worldLabelCanvas]);
   const hoveredLabelIdRef = useRef<string | null>(null);
   const labelPaintStateRef = useRef<PaintedSceneView | null>(null);
   const stationaryWordViewRef = useRef<LabelView | null>(null);
@@ -3918,7 +3942,7 @@ export function SceneViewport({
           aria-hidden={motionFrozen ? true : undefined}
           aria-label="Words in this scene"
         >
-          <canvas ref={attachLabelCanvas} width={0} height={0} className="label-canvas" aria-hidden="true" />
+          <span ref={attachLabelCanvas} aria-hidden="true" />
           {atlasOverviewMode ? null : wordButtons}
         </div>
       </div>

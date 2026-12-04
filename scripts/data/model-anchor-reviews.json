@@ -121,11 +121,11 @@
     {
       "sceneId": "boarding-gate",
       "model": "OpenAI Codex visual model",
-      "sceneSha256": "e2e451ed911c0a46b20f965d360cba63c46b26b679be0b98764ebbd3a5f00ceb",
+      "sceneSha256": "da1fb0f83423e10d16c7680a632e5bb9653a57407e4dfe3930b41c1f63bc753e",
       "assetSha256": "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
-      "labelCount": 80,
+      "labelCount": 82,
       "portalCount": 1,
-      "evidenceSha256": "2e8198213f016959bb206f1d47e2cddba2086a18afec7fd8dfb852222173354b"
+      "evidenceSha256": "6836c28709b17721473149ff88b8b47c0be91f06152956a18eabb6a816c0e5bb"
     },
     {
       "sceneId": "cafe-pastry-case",
@@ -526,11 +526,11 @@
     {
       "sceneId": "security-checkpoint",
       "model": "OpenAI Codex visual model",
-      "sceneSha256": "0b17e7f8d7eb42d0fd234d3c0ab249f4ae9a6b01c53d2066db57130bcfcb0109",
+      "sceneSha256": "81d50736879b903f5f064925f910578eb4580d13208254e265387871474865ff",
       "assetSha256": "8a12c6f335b1107d676112bf52033cc30d51aa352e9fbacf0bde609a3ef85e20",
-      "labelCount": 75,
+      "labelCount": 77,
       "portalCount": 2,
-      "evidenceSha256": "4bfdcd3820121477f76002a96edd78f18027e148f8e37b51f5ab9fb44e00de20"
+      "evidenceSha256": "975e484527fecc67a91f6a1549a87eaac498097c54a961c3e2bd90a8452e486e"
     },
     {
       "sceneId": "suitcase-packing-table",
@@ -540,6 +540,24 @@
       "labelCount": 90,
       "portalCount": 0,
       "evidenceSha256": "2668c8b7ffd467ae82334faed1856e9a9d8cb25c97b2bc00104bad99a77fa391"
+    },
+    {
+      "sceneId": "supermarket-checkout-station",
+      "model": "Codex visual review",
+      "sceneSha256": "9d7af4d5cba26f71a36ec0a575866fbaa2b8d942f546e81f8d8461a7efd51d72",
+      "assetSha256": "44d9ef20a386aa57eeddebbd51419a8353131a9aeb4759d6bbc0b95bfc61fe81",
+      "labelCount": 99,
+      "portalCount": 0,
+      "evidenceSha256": "8944b9afc02f82fa9562c50774d8e044f19a39aef7e2d4f91fd145f4b97e50f0"
+    },
+    {
+      "sceneId": "supermarket-grocery",
+      "model": "Codex visual review",
+      "sceneSha256": "0795603f9d569962d39459d75290eaf18f6c851d167bde2b0fbfb3d4330925d7",
+      "assetSha256": "c5a6278b87a0b851263b6befff437ef3e54269bf4cdd980d043ab8a4e3f65414",
+      "labelCount": 96,
+      "portalCount": 4,
+      "evidenceSha256": "d5da0c744f06328e18259b4322f6402424bd0cec3c9effd5c7775146319b2820"
     },
     {
       "sceneId": "supermarket-walk-in-cooler",

@@ -189,6 +189,15 @@
       "height": 40
     },
     {
+      "id": "boarding-gate-region-boarding-lounge-window",
+      "description": "Pixel-audited “boarding lounge window” inside the Gate lounge crop of the airport photograph",
+      "kind": "part",
+      "x": 132,
+      "y": 204,
+      "width": 28,
+      "height": 22
+    },
+    {
       "id": "boarding-gate-region-boarding-gate-podium",
       "description": "Pixel-audited “boarding gate podium” inside the Boarding podium crop of the airport photograph",
       "kind": "part",
@@ -390,10 +399,10 @@
       "id": "boarding-gate-region-boarding-bridge-handrail",
       "description": "Pixel-audited “boarding bridge handrail” inside the Passenger boarding bridge crop of the airport photograph",
       "kind": "part",
-      "x": 866,
-      "y": 363,
-      "width": 40,
-      "height": 40
+      "x": 880,
+      "y": 379,
+      "width": 12,
+      "height": 2
     },
     {
       "id": "boarding-gate-region-bridge-sidewall",
@@ -453,10 +462,10 @@
       "id": "boarding-gate-region-bridge-support-wheel",
       "description": "Pixel-audited “bridge support wheel” inside the Passenger boarding bridge crop of the airport photograph",
       "kind": "part",
-      "x": 1080,
-      "y": 630,
-      "width": 40,
-      "height": 40
+      "x": 1097,
+      "y": 613,
+      "width": 20,
+      "height": 18
     },
     {
       "id": "boarding-gate-region-bridge-floor-mat",
@@ -498,10 +507,10 @@
       "id": "boarding-gate-region-aircraft-doorway",
       "description": "Pixel-audited “aircraft doorway” inside the Aircraft doorway and cabin crop of the airport photograph",
       "kind": "part",
-      "x": 1280,
-      "y": 280,
-      "width": 40,
-      "height": 40
+      "x": 1335,
+      "y": 449,
+      "width": 18,
+      "height": 8
     },
     {
       "id": "boarding-gate-region-aircraft-door-frame",
@@ -639,6 +648,15 @@
       "height": 14
     },
     {
+      "id": "boarding-gate-region-open-aircraft-door",
+      "description": "Pixel-audited “open aircraft door” inside the Aircraft doorway and cabin crop of the airport photograph",
+      "kind": "part",
+      "x": 1157,
+      "y": 390,
+      "width": 26,
+      "height": 20
+    },
+    {
       "id": "boarding-gate-region-apron-paving",
       "description": "Pixel-audited “apron paving” inside the Airside service edge crop of the airport photograph",
       "kind": "part",
@@ -769,7 +787,8 @@
         "boarding-gate-gate-lighting-strip",
         "boarding-gate-seating-row",
         "boarding-gate-seat-pedestal",
-        "boarding-gate-lounge-seat-frame"
+        "boarding-gate-lounge-seat-frame",
+        "boarding-gate-boarding-lounge-window"
       ]
     },
     {
@@ -871,7 +890,8 @@
         "boarding-gate-cabin-window",
         "boarding-gate-cabin-wall-panel",
         "boarding-gate-aircraft-threshold-strip",
-        "boarding-gate-seatback"
+        "boarding-gate-seatback",
+        "boarding-gate-open-aircraft-door"
       ]
     },
     {
@@ -903,9 +923,9 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/airport-boarding-gate-premium-v1.jpg",
     "reviewedAssetSha256": "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
-    "rationale": "The clock, readers, queue posts, bridge interior, aircraft doorway and ground equipment were located on the released photograph. Unresolved shelf functions, hidden podium mechanisms, distant cabin fittings and earlier operational exclusions have no map points. The earlier review retained 79 of 128 candidate points and removed 49. The blue seatback nearest the aircraft doorway is now marked above its cushion. Passenger phrases and terms added directly to the index have never had map points.",
-    "previousLabelCount": 129,
-    "retainedLabelCount": 80,
+    "rationale": "The clock, readers, queue posts, bridge interior, aircraft doorway and ground equipment were located on the released photograph. Unresolved shelf functions, hidden podium mechanisms, distant cabin fittings and earlier operational exclusions have no map points. The earlier review retained 79 of 128 candidate points and removed 49. Later pixel checks separated the blue seatback from its cushion, the open door panel from its doorway, and the lounge window from its mullion. The bridge wheel and handrail labels sit on the wheel hub and rail itself. Passenger phrases and terms added directly to the index have never had map points.",
+    "previousLabelCount": 131,
+    "retainedLabelCount": 82,
     "removedLabelCount": 49,
     "removedExamples": [
       "gate charging shelf",
@@ -1114,6 +1134,16 @@
       "priority": 1.024,
       "minLevel": 3,
       "sourceVisualRegion": "boarding-gate-region-lounge-seat-frame"
+    },
+    {
+      "id": "boarding-gate-boarding-lounge-window",
+      "word": "boarding lounge window",
+      "translation": "候机区窗户",
+      "x": 146,
+      "y": 215,
+      "priority": 1.121,
+      "minLevel": 3,
+      "sourceVisualRegion": "boarding-gate-region-boarding-lounge-window"
     },
     {
       "id": "boarding-gate-boarding-gate-podium",
@@ -1341,7 +1371,7 @@
       "word": "boarding bridge handrail",
       "translation": "登机廊桥扶手",
       "x": 886,
-      "y": 383,
+      "y": 380,
       "priority": 1.06,
       "minLevel": 3,
       "sourceVisualRegion": "boarding-gate-region-boarding-bridge-handrail"
@@ -1410,8 +1440,8 @@
       "id": "boarding-gate-bridge-support-wheel",
       "word": "bridge support wheel",
       "translation": "廊桥支撑轮",
-      "x": 1100,
-      "y": 650,
+      "x": 1107,
+      "y": 622,
       "priority": 1.069,
       "minLevel": 3,
       "sourceVisualRegion": "boarding-gate-region-bridge-support-wheel"
@@ -1459,9 +1489,9 @@
     {
       "id": "boarding-gate-aircraft-doorway",
       "word": "aircraft doorway",
-      "translation": "飞机舱门",
-      "x": 1300,
-      "y": 300,
+      "translation": "飞机舱门口",
+      "x": 1344,
+      "y": 453,
       "priority": 1.08,
       "minLevel": 0,
       "sourceVisualRegion": "boarding-gate-region-aircraft-doorway"
@@ -1615,6 +1645,16 @@
       "priority": 1.12,
       "minLevel": 3,
       "sourceVisualRegion": "boarding-gate-region-seatback"
+    },
+    {
+      "id": "boarding-gate-open-aircraft-door",
+      "word": "open aircraft door",
+      "translation": "打开的飞机舱门",
+      "x": 1170,
+      "y": 400,
+      "priority": 1.122,
+      "minLevel": 3,
+      "sourceVisualRegion": "boarding-gate-region-open-aircraft-door"
     },
     {
       "id": "boarding-gate-apron-paving",
@@ -1982,6 +2022,116 @@
       "id": "boarding-gate-where-do-i-pick-up-my-gate-checked-bag",
       "word": "Where do I pick up my gate-checked bag?",
       "translation": "我在哪里领取在登机口托运的行李？"
+    },
+    {
+      "id": "boarding-gate-gate-number",
+      "word": "gate number",
+      "translation": "登机口编号"
+    },
+    {
+      "id": "boarding-gate-gate-change",
+      "word": "gate change",
+      "translation": "登机口变更"
+    },
+    {
+      "id": "boarding-gate-boarding-announcement",
+      "word": "boarding announcement",
+      "translation": "登机广播"
+    },
+    {
+      "id": "boarding-gate-family-boarding",
+      "word": "family boarding",
+      "translation": "家庭旅客登机"
+    },
+    {
+      "id": "boarding-gate-boarding-assistance",
+      "word": "boarding assistance",
+      "translation": "登机协助"
+    },
+    {
+      "id": "boarding-gate-wheelchair-assistance",
+      "word": "wheelchair assistance",
+      "translation": "轮椅协助服务"
+    },
+    {
+      "id": "boarding-gate-boarding-pass-barcode",
+      "word": "boarding pass barcode",
+      "translation": "登机牌条形码"
+    },
+    {
+      "id": "boarding-gate-confirmed-seat",
+      "word": "confirmed seat",
+      "translation": "已确认的座位"
+    },
+    {
+      "id": "boarding-gate-seat-change",
+      "word": "seat change",
+      "translation": "换座"
+    },
+    {
+      "id": "boarding-gate-delayed-departure",
+      "word": "delayed departure",
+      "translation": "延误起飞"
+    },
+    {
+      "id": "boarding-gate-boarding-sequence",
+      "word": "boarding sequence",
+      "translation": "登机顺序"
+    },
+    {
+      "id": "boarding-gate-is-this-the-gate-for-my-flight",
+      "word": "Is this the gate for my flight?",
+      "translation": "我的航班是在这个登机口登机吗？"
+    },
+    {
+      "id": "boarding-gate-has-the-gate-changed",
+      "word": "Has the gate changed?",
+      "translation": "登机口换了吗？"
+    },
+    {
+      "id": "boarding-gate-where-is-the-new-gate",
+      "word": "Where is the new gate?",
+      "translation": "新的登机口在哪里？"
+    },
+    {
+      "id": "boarding-gate-what-time-does-boarding-start",
+      "word": "What time does boarding start?",
+      "translation": "几点开始登机？"
+    },
+    {
+      "id": "boarding-gate-i-didn-t-hear-the-announcement",
+      "word": "I didn't hear the announcement.",
+      "translation": "我没听清刚才的广播。"
+    },
+    {
+      "id": "boarding-gate-my-boarding-pass-won-t-scan",
+      "word": "My boarding pass won't scan.",
+      "translation": "我的登机牌扫不出来。"
+    },
+    {
+      "id": "boarding-gate-may-i-have-a-paper-boarding-pass",
+      "word": "May I have a paper boarding pass?",
+      "translation": "可以给我一张纸质登机牌吗？"
+    },
+    {
+      "id": "boarding-gate-could-we-sit-together",
+      "word": "Could we sit together?",
+      "translation": "我们能坐在一起吗？"
+    },
+    {
+      "id": "boarding-gate-can-i-board-with-my-child",
+      "word": "Can I board with my child?",
+      "translation": "我能带孩子一起登机吗？"
+    },
+    {
+      "id": "boarding-gate-do-i-leave-the-stroller-here",
+      "word": "Do I leave the stroller here?",
+      "translation": "婴儿车是交在这里吗？"
+    },
+    {
+      "id": "boarding-gate-will-i-have-time-to-make-my-connection",
+      "word": "Will I have time to make my connection?",
+      "translation": "我来得及赶上转机航班吗？"
     }
   ],
   "portals": [

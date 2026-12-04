@@ -142,9 +142,9 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "baggage-drop-station": 71,
   "airport-conveyor-drive-unit": 145,
   // The checkpoint and close-up index equipment functions that the photo cannot establish.
-  "security-checkpoint": 75,
+  "security-checkpoint": 77,
   "carry-on-baggage-scanner": 61,
-  "boarding-gate": 80,
+  "boarding-gate": 82,
   "passenger-boarding-bridge": 110,
   // Distant or hidden cabin fittings are searchable from the scene index.
   "aircraft-cabin": 83,
@@ -176,7 +176,8 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   // The connected supermarket backroom keeps receiving, material-handling,
   // pallet-rack, refrigeration, packing and sanitation hardware visible.
   "supermarket-backroom": 120,
-  "supermarket-checkout-station": 120,
+  // The checkout photograph resolves 99 objects and parts. Its index holds the other 76 terms.
+  "supermarket-checkout-station": 99,
   "refrigerated-display-case": 130,
   "supermarket-produce-department": 140,
   "produce-weighing-station": 140,
@@ -283,9 +284,9 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   "check-in-counter": 60,
   "baggage-drop-station": 71,
   "airport-conveyor-drive-unit": 155,
-  "security-checkpoint": 75,
+  "security-checkpoint": 77,
   "carry-on-baggage-scanner": 61,
-  "boarding-gate": 80,
+  "boarding-gate": 82,
   "passenger-boarding-bridge": 110,
   "aircraft-cabin": 83,
   "passenger-seat-row": 100,
@@ -311,7 +312,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   "hotel-exterior": 69,
   "hotel-lobby-rooms": 107,
   "supermarket-backroom": 143,
-  "supermarket-checkout-station": 123,
+  "supermarket-checkout-station": 99,
   "refrigerated-display-case": 141,
   "supermarket-produce-department": 150,
   "produce-weighing-station": 150,

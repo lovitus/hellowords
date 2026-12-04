@@ -567,13 +567,14 @@ export function paintLabelCanvas(
 ): void {
   if (!canvas) return;
   if (!state || !state.labels.some((item) => item.opacity > 0.025)) {
-    releaseLabelCanvas(canvas);
+    if (!canvas.hidden) canvas.hidden = true;
     return;
   }
   // Draw on the visible canvas in the same frame as the photo transform.
   // A transferred canvas can publish its bitmap a frame later during zoom.
   const context = canvas.getContext("2d");
   if (!context) return;
+  if (canvas.hidden) canvas.hidden = false;
   const dpr = Math.max(1, window.devicePixelRatio || 1);
   const pixelWidth = Math.round(state.width * dpr);
   const pixelHeight = Math.round(state.height * dpr);

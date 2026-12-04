@@ -36,6 +36,7 @@ yarn-error.log*
 
 /dist/
 /public/scene-previews/
+/public/data/word-library/
 /.wrangler/
 /outputs/
 /work/

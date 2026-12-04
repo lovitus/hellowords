@@ -6,7 +6,7 @@ const APP = '[data-testid="world-app"]';
 const VIEWPORT = '[data-testid="world-viewport"]';
 const FIELD = '[data-testid="semantic-zoom-field"]';
 const DIALOG_NAME = "一万个词的分层探索世界";
-const GLOBAL_ENTRY_NAME = "打开 10 个视觉领域、758 个分层入口和 10,000 个词";
+const GLOBAL_ENTRY_NAME = "打开词汇大全";
 const INDEPENDENT_WHEEL_GESTURE_GAP_MS = 240;
 
 async function openWorld(page: Page): Promise<Locator> {
@@ -105,7 +105,8 @@ test("a reviewed spatial word enters its exact semantic realm without search fan
   await expect(dialog).toHaveCount(0);
   await expect(page.locator(APP)).toHaveAttribute("data-semantic-entry-mode", "closed");
   await expect(page.locator(APP)).toHaveAttribute("data-semantic-transition-state", "idle");
-  await page.getByRole("button", { name: GLOBAL_ENTRY_NAME }).click();
+  await page.getByRole("button", { name: GLOBAL_ENTRY_NAME, exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
 
   const reopenedDialog = page.getByRole("dialog", { name: DIALOG_NAME });
   const reopenedField = reopenedDialog.locator(FIELD);
@@ -122,7 +123,8 @@ test("a reviewed spatial word enters its exact semantic realm without search fan
 
 test("the global header entry remains a provenance-free realm overview", async ({ page }) => {
   const app = await openWorld(page);
-  await page.getByRole("button", { name: GLOBAL_ENTRY_NAME }).click();
+  await page.getByRole("button", { name: GLOBAL_ENTRY_NAME, exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const dialog = page.getByRole("dialog", { name: DIALOG_NAME });
   const field = dialog.locator(FIELD);
   await expect(app).toHaveAttribute("data-semantic-entry-mode", "global");

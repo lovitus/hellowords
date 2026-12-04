@@ -176,6 +176,15 @@ test("mature world has six subject branches and fully reachable practical paths"
       );
     }
   }
+  for (const [sceneId, word, translation] of [
+    ["supermarket-grocery", "sold by weight", "按重量出售"],
+    ["supermarket-checkout-station", "split the payment", "分开使用两种方式付款"],
+  ]) {
+    const scene = byId.get(sceneId);
+    assert.ok(scene);
+    assert.equal(scene.relatedWords?.find((entry) => entry.word === word)?.translation, translation);
+    assert.ok(!scene.labels.some((label) => label.word === word), `${sceneId} keeps ${word} off the photo`);
+  }
 });
 
 test("every spatial label and portal is traceable to an audited visual region", async () => {

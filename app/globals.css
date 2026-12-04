@@ -253,17 +253,13 @@ a:focus-visible {
   box-shadow: 0 0 0 3px rgba(102, 140, 131, 0.12);
 }
 
-.atlas-button span {
+.atlas-button span[aria-hidden] {
   font-size: 18px;
 }
 
-.atlas-button .atlas-button-label {
-  font-size: 11px;
-  letter-spacing: 0.01em;
-}
-
-.atlas-button-label--mobile {
-  display: none;
+.atlas-button span:last-child {
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 .meaning-toggle {
@@ -2223,14 +2219,6 @@ a:focus-visible {
 
   .scene-word-index-toggle > span:last-child {
     display: none;
-  }
-
-  .atlas-button-label--desktop {
-    display: none;
-  }
-
-  .atlas-button-label--mobile {
-    display: inline;
   }
 
   .discovery-count {
