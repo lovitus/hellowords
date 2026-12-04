@@ -1,9 +1,9 @@
-name: Verify continuous vocabulary reading and scene browsing
+name: Verify household laundry, ironing and grocery bagging
 on:
   workflow_dispatch:
     inputs:
       candidate:
-        description: Frozen product commit for the vocabulary library
+        description: Frozen product commit for everyday errands
         type: string
         required: true
 permissions:
@@ -11,9 +11,9 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 99b1d6544806df4c3dd5a2ee9aa5c835a88d773d
-  OLD_MANIFEST: bb62b562cd8321ccb5dd7669c6cdc873e99492a725490bbd64da321a5488d9a5
-  EXPECTED_PRODUCT: 7a7cf8cf4f3fa5a6eae2c1022003f74495afacc6
+  BASELINE: 7a7cf8cf4f3fa5a6eae2c1022003f74495afacc6
+  OLD_MANIFEST: ae28385942eeb3e7162146a3854fc561743c11c4dc6306c5bed7caf117686b3c
+  EXPECTED_PRODUCT: f263cadc58af7ef2c7982a287b4336da23d94bc5
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   original-photos:
@@ -32,23 +32,17 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 47063639026
-          artifact-ids: 15698885944
+          run-id: 47283534267
+          artifact-ids: 15817286342
           merge-multiple: true
           path: ${{ runner.temp }}/evidence
-      - name: Verify the desktop and phone reproduction from the published v4 build
-        env:
-          V4_SOURCE: d1f77652bd256f1c686bbabe4e1d23e1dfe7df56
-          V4_MANIFEST: 7dc06a4310ce7f80933a0f1c020ef964c524b610fa00c1be3d5608e78aacafca
+      - name: Verify the published v7 build receipt
         run: |
           cd "$RUNNER_TEMP/evidence"
           sha256sum -c <<'RECEIPTS'
-          7e1de9011c0d6745631b3c7ee78e3397babe15c941cc38c8f3803a766b3cd807  build.json
-          daf79f07f7d4aea5b182a71044ac5ac91994f82b8883fd30de98326fc6315fc4  browser.json
-          de4a9f69e2ab49573e01b38d1f2c6d49f6444120922d12a05bcd684dabd3de9e  commands.cms
-          547a27eab974c8fce3d978a8cb0ca9eeb5cb2dce0d6a881da8b3b4fad74ab09d  readings.cms
+          1cacadb8d1c83299f5c2c4b8e1797d49325363358c7daa1214db819b3b28b79b  build.json
           RECEIPTS
-          jq -e --arg sha "$V4_SOURCE" --arg digest "$V4_MANIFEST" '.gitSha==$sha and .manifestSha256==$digest' build.json
+          jq -e --arg sha "$BASELINE" --arg digest "$OLD_MANIFEST" '.gitSha==$sha and .manifestSha256==$digest' build.json
       - &seal
         name: Encrypt command logs and browser evidence
         if: ${{ !cancelled() && github.job != 'original-photos' }}
@@ -106,7 +100,10 @@ jobs:
                 [id, word, translation, lexemeId, senseId]).sort(([a], [b]) => a.localeCompare(b));
             }
             assert.deepEqual(vocabulary(scene), vocabulary(previous), id);
-            assert.deepEqual(scene.portals, previous.portals, id);
+            if (id === 'supermarket-checkout-station') {
+              assert.deepEqual(scene.portals.filter(p => p.childSceneId !== 'grocery-bagging'), previous.portals, id);
+              assert.equal(scene.portals.filter(p => p.childSceneId === 'grocery-bagging').length, 1);
+            } else assert.deepEqual(scene.portals, previous.portals, id);
             assert.equal(new Set(scene.labels.map(({x, y}) => `${x},${y}`)).size, scene.labels.length, id);
           }
           JS
@@ -239,25 +236,25 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 47261234340
-          artifact-ids: 15807795526
+          run-id: 47283534267
+          artifact-ids: 15817171443
           merge-multiple: true
           path: product
-      - name: Verify every file of the published v6 build
+      - name: Verify every file of the published v7 build
         working-directory: product
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
           python ../.github/check-product-inventory.py "$BASELINE" "$OLD_MANIFEST" > "$RUNNER_TEMP/evidence/build.json"
       - *browser
-      - name: Reproduce missing inline pronunciation on desktop and phone
+      - name: Reproduce missing errands and home navigation on both devices
         working-directory: product
         run: |
           code=0
-          ./node_modules/.bin/playwright test tests/e2e/vocabulary-library.spec.ts --grep 'the vocabulary library opens by default' \
+          ./node_modules/.bin/playwright test tests/e2e/everyday-errands.spec.ts \
             --project=chromium --project=mobile-chromium --workers=1 --retries=0 \
             --reporter=../.github/display-return.cjs > "$RUNNER_TEMP/v5-browser.log" 2>&1 || code=$?
           test "$code" -eq 1
-          python ../.github/vocabulary-evidence.py baseline > "$RUNNER_TEMP/library-evidence.log" 2>&1
+          python ../.github/errands-baseline.py > "$RUNNER_TEMP/library-evidence.log" 2>&1
       - *seal
       - *upload
   reading-coverage:
