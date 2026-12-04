@@ -12,7 +12,7 @@ DEVICES = {"chromium", "mobile-chromium"}
 SCREENS = {"library-browse", "library-reading"}
 FILE = "vocabulary-library.spec.ts"
 TITLE = "the vocabulary library opens by default, pages through a whole topic and keeps a saved word"
-MISSING = "the default vocabulary library offers Food & cooking directly"
+MISSING = "the list shows the dictionary pronunciation before opening a word"
 RECEIPT = "vocabulary-library.json"
 
 
@@ -52,8 +52,8 @@ def inspect(baseline):
             assert message.splitlines()[0].removeprefix("Error: ") == MISSING, device
             context, = directory.glob("*-error-context.bin")
             snapshots = re.findall(r"^```yaml\r?\n([\s\S]*?)^```", context.read_text(), re.MULTILINE)
-            assert any('dialog "一万个词的分层探索世界"' in snapshot for snapshot in snapshots), device
-            devices[device] = {"expectedFailure": MISSING, "map": picture(directory, "screenshot", device)}
+            assert any('dialog "词汇大全"' in snapshot and "食物与烹饪" in snapshot for snapshot in snapshots), device
+            devices[device] = {"expectedFailure": MISSING, "list": picture(directory, "screenshot", device)}
         else:
             assert case["status"] == "passed" and case["otherErrorCount"] == 0, device
             devices[device] = {name: picture(directory, name, device) for name in sorted(SCREENS)}

@@ -1,4 +1,4 @@
-name: Verify the vocabulary library and the complete release
+name: Verify continuous vocabulary reading and scene browsing
 on:
   workflow_dispatch:
     inputs:
@@ -11,9 +11,9 @@ permissions:
   actions: read
 env:
   CI: "true"
-  BASELINE: 7d0d88609d11dcd27400b2812170cd2528ea0834
-  OLD_MANIFEST: d091dc2530be390e5ba6ee3a5b9c9932295225506cd84b7a348b66affc816bf2
-  EXPECTED_PRODUCT: 99b1d6544806df4c3dd5a2ee9aa5c835a88d773d
+  BASELINE: 99b1d6544806df4c3dd5a2ee9aa5c835a88d773d
+  OLD_MANIFEST: bb62b562cd8321ccb5dd7669c6cdc873e99492a725490bbd64da321a5488d9a5
+  EXPECTED_PRODUCT: 4d8b089459fc52034a147acfd4d8fb7002eb6dd1
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   original-photos:
@@ -96,8 +96,7 @@ jobs:
           import {execFileSync} from 'node:child_process';
           import {readFile} from 'node:fs/promises';
           import {loadReviewedPhotoScene} from './scripts/reviewed-photo-scene.mjs';
-          const additions = new Map([['supermarket-grocery',36], ['supermarket-checkout-station',31]]);
-          for (const id of ['automated-dispensing-cabinet','school-gymnasium-equipment','supermarket-walk-in-cooler',...additions.keys()]) {
+          for (const id of ['automated-dispensing-cabinet','school-gymnasium-equipment','supermarket-walk-in-cooler','supermarket-grocery','supermarket-checkout-station']) {
             const path = `public/data/scenes/${id}.json`;
             const scene = await loadReviewedPhotoScene(id);
             assert.equal(JSON.stringify(scene, null, 2) + '\n', await readFile(path, 'utf8'), id);
@@ -106,15 +105,8 @@ jobs:
               return [...room.labels, ...(room.relatedWords ?? [])].map(({id, word, translation, lexemeId, senseId}) =>
                 [id, word, translation, lexemeId, senseId]).sort(([a], [b]) => a.localeCompare(b));
             }
-            if (additions.has(id)) {
-              const words = new Map(vocabulary(scene).map(([key, english]) => [key, english]));
-              const prior = vocabulary(previous);
-              assert.equal(words.size, prior.length + additions.get(id), id);
-              for (const [key, english] of prior) assert.equal(words.get(key), english, key);
-              assert.deepEqual(scene.portals, previous.portals, id);
-            } else {
-              assert.deepEqual(vocabulary(scene), vocabulary(previous), id);
-            }
+            assert.deepEqual(vocabulary(scene), vocabulary(previous), id);
+            assert.deepEqual(scene.portals, previous.portals, id);
             assert.equal(new Set(scene.labels.map(({x, y}) => `${x},${y}`)).size, scene.labels.length, id);
           }
           JS
@@ -247,17 +239,17 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 47072010543
-          artifact-ids: 15702970760
+          run-id: 47261234340
+          artifact-ids: 15807795526
           merge-multiple: true
           path: product
-      - name: Verify every file of the published v5 build
+      - name: Verify every file of the published v6 build
         working-directory: product
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
           python ../.github/check-product-inventory.py "$BASELINE" "$OLD_MANIFEST" > "$RUNNER_TEMP/evidence/build.json"
       - *browser
-      - name: Reproduce the missing default vocabulary library on desktop and phone
+      - name: Reproduce missing inline pronunciation on desktop and phone
         working-directory: product
         run: |
           code=0
