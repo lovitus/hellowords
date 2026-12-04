@@ -87,5 +87,7 @@ SOFTWARE.
 - License: Princeton WordNet License
 
 WordNet lexical categories, synsets and lemma relations are used to organize
-the derived semantic universe. The complete upstream license text is shipped
+the derived semantic universe. Matching dictionary entries also display
+WordNet's English gloss and, where available, an example using that word.
+The complete upstream license text is shipped
 at `public/data/semantic/WORDNET-LICENSE.txt`.

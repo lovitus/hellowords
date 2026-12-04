@@ -27,6 +27,7 @@
     "verify:full": "npm run verify && npm run test:e2e && PERF_RUN=1 npm run test:perf"
   },
   "dependencies": {
+    "@tanstack/react-virtual": "3.14.32",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },

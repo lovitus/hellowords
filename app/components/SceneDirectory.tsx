@@ -93,7 +93,9 @@ export function SceneDirectory({ manifest, path, onDismiss, onSelect }: SceneDir
           <button type="button" aria-pressed={!filter && !category} onClick={() => chooseCategory(null)}>全部场景</button>
           {sections.map(({ id, title }) => (
             <button type="button" key={id} aria-pressed={!filter && category === id} onClick={() => chooseCategory(id)}>
-              {title}
+              {/* eslint-disable-next-line @next/next/no-img-element -- reuse the destination's preview */}
+              <img src={sceneDataUrl(`/scene-previews/${id}.webp`)} alt="" width="40" height="32" loading="lazy" />
+              <span>{title}</span>
             </button>
           ))}
         </nav>

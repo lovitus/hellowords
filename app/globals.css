@@ -382,6 +382,18 @@ a:focus-visible {
   font-weight: 700;
 }
 
+.scene-minimap[data-collapsed="true"] .scene-directory-trigger strong::before {
+  content: "";
+  display: inline-block;
+  vertical-align: 1px;
+  width: 4px;
+  height: 4px;
+  margin-right: 10px;
+  background: currentColor;
+  box-shadow: 5px 0 currentColor, 0 5px currentColor, 5px 5px currentColor;
+  transform: translateY(-3px);
+}
+
 .directory-trigger-name {
   min-width: 0;
   overflow: hidden;

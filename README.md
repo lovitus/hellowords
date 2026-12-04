@@ -28,7 +28,10 @@ off by default, and the experience intentionally avoids quiz and streak pressure
   Tapping a named label opens that word directly;
 - a vocabulary library with 24 everyday topics, photographic scene wordbooks,
   bilingual search, frequency and part-of-speech filters, and device-local
-  favorites. Open a scene wordbook to read its vocabulary or enter the scene;
+  favorites. Read continuously through the results or jump to a page beside
+  the filters. The list shows pronunciations beside the words and measures
+  each row so long definitions wrap in full. Open a scene wordbook to read
+  its vocabulary or enter the scene;
 - a semantic zoom plane accessible from the library where all 10,000 ranked English words remain
   reachable through four scale-dependent levels: 10 realms, 44 topics, 704
   subclusters and individual words, with collision-free screen-space bubbles;
