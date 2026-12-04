@@ -8,6 +8,10 @@ distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/
 because its frequency ranking is derived from `wordfreq`. Application source
 code is licensed separately.
 
+The ranked dictionary rows in `public/data/word-library/words.json` reuse the same
+entries, meanings, pronunciations, frequency order, and licenses. The library
+adds editorial topic selections and separate bilingual terms from HelloWords scenes.
+
 ## wordfreq
 
 - Project: `wordfreq` 3.1.1

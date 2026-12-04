@@ -5,7 +5,7 @@ import {
   lexicalWorldRealmTiles,
 } from "../../app/lib/lexical-world-visuals";
 
-const ENTRY_LABEL = "打开 10 个视觉领域、758 个分层入口和 10,000 个词";
+const ENTRY_LABEL = "打开词汇大全";
 const DIALOG_LABEL = "一万个词的分层探索世界";
 const SEARCH_PLACEHOLDER = "搜索 10,000 个词…";
 const SEMANTIC_NODE = '[data-testid="semantic-zoom-node"]';
@@ -14,7 +14,8 @@ async function openLexicalWorld(page: Page): Promise<Locator> {
   await page.goto("/#world", { waitUntil: "domcontentloaded" });
   await expect(page.getByTestId("world-app")).toBeVisible();
   await expect(page.getByTestId("meaning-toggle")).toHaveAttribute("aria-pressed", "false");
-  await page.getByRole("button", { name: ENTRY_LABEL }).click();
+  await page.getByRole("button", { name: ENTRY_LABEL, exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const dialog = page.getByRole("dialog", { name: DIALOG_LABEL });
   await expect(dialog).toBeVisible();
   const field = dialog.getByTestId("semantic-zoom-field");

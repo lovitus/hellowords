@@ -1,0 +1,2254 @@
+{
+  "scene": {
+    "id": "supermarket-grocery",
+    "title": "Supermarket grocery",
+    "translation": "超市食品区",
+    "subtitle": "Produce, chilled foods, groceries and checkout",
+    "asset": "/scenes/supermarket-grocery-premium-v1.jpg",
+    "width": 1600,
+    "height": 900,
+    "parentId": "world-map"
+  },
+  "zones": [
+    {
+      "key": "produce-section",
+      "title": "Produce section",
+      "translation": "果蔬区",
+      "description": "Inspect the produce aisle, crates, individual foods, scale and paper produce bag.",
+      "x": 0,
+      "y": 210.414453,
+      "width": 555.023923,
+      "height": 689.585547,
+      "targetScale": 2.45
+    },
+    {
+      "key": "chilled-dairy",
+      "title": "Chilled dairy case",
+      "translation": "冷藏乳品柜",
+      "description": "Follow the refrigerated case, milk, yogurt, eggs, butter, cheese and cold-case hardware.",
+      "x": 287.08134,
+      "y": 76.514346,
+      "width": 593.301435,
+      "height": 478.214665,
+      "targetScale": 2.5
+    },
+    {
+      "key": "grocery-aisle",
+      "title": "Grocery aisle",
+      "translation": "食品杂货货架",
+      "description": "Explore dry-goods shelves, generic food packages, jars, bottles, dividers and end displays.",
+      "x": 622.009569,
+      "y": 0,
+      "width": 717.703349,
+      "height": 478.214665,
+      "targetScale": 2.55
+    },
+    {
+      "key": "checkout-lanes",
+      "title": "Checkout lanes",
+      "translation": "收银通道",
+      "description": "Inspect checkout belts, scanners, payment hardware, bagging areas, carts and baskets.",
+      "x": 690,
+      "y": 410,
+      "width": 910,
+      "height": 490,
+      "targetScale": 2.65
+    },
+    {
+      "key": "store-services",
+      "title": "Store services",
+      "translation": "商店服务区",
+      "description": "Follow the service desk, cart bay, freezer chest, entrance, waste bins and public fixtures.",
+      "x": 1148.325359,
+      "y": 0,
+      "width": 451.674641,
+      "height": 669.500531,
+      "targetScale": 2.45
+    },
+    {
+      "key": "window-and-lighting",
+      "title": "Store windows and lighting",
+      "translation": "临街橱窗与照明",
+      "description": "Find the pendant light and the row of planters along the storefront window.",
+      "x": 0,
+      "y": 0,
+      "width": 465,
+      "height": 255,
+      "targetScale": 2.85
+    }
+  ],
+  "anchors": [
+    {
+      "key": "produce-aisle",
+      "zone": "produce-section",
+      "word": "produce aisle",
+      "translation": "果蔬通道",
+      "x": 488,
+      "y": 717,
+      "priority": 1,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Floor alongside the lower end of the wooden produce stand.",
+        "kind": "part",
+        "x": 475,
+        "y": 708,
+        "width": 26,
+        "height": 18
+      }
+    },
+    {
+      "key": "produce-crate",
+      "zone": "produce-section",
+      "word": "produce crate",
+      "translation": "果蔬箱",
+      "x": 115,
+      "y": 374,
+      "priority": 1.001,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Wooden front board on the tray of red apples.",
+        "kind": "part",
+        "x": 105,
+        "y": 371,
+        "width": 20,
+        "height": 6
+      }
+    },
+    {
+      "key": "apple-produce",
+      "zone": "produce-section",
+      "word": "apple produce",
+      "translation": "苹果",
+      "x": 61,
+      "y": 366,
+      "priority": 1.002,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front red apple near the left end of the top row.",
+        "kind": "part",
+        "x": 57,
+        "y": 362,
+        "width": 8,
+        "height": 8
+      }
+    },
+    {
+      "key": "orange-produce",
+      "zone": "produce-section",
+      "word": "orange produce",
+      "translation": "橙子",
+      "x": 288,
+      "y": 286,
+      "priority": 1.003,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Orange fruit near the center of the upper right produce tray.",
+        "kind": "part",
+        "x": 283,
+        "y": 281,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "key": "tomato",
+      "zone": "produce-section",
+      "word": "tomato",
+      "translation": "番茄",
+      "x": 97,
+      "y": 435,
+      "priority": 1.004,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "One bright red tomato in the center of the second row on the left.",
+        "kind": "part",
+        "x": 92,
+        "y": 431,
+        "width": 10,
+        "height": 8
+      }
+    },
+    {
+      "key": "green-apple",
+      "zone": "produce-section",
+      "word": "green apple",
+      "translation": "青苹果",
+      "x": 193,
+      "y": 318,
+      "priority": 1.006,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Green apple near the front of the top middle tray.",
+        "kind": "part",
+        "x": 188,
+        "y": 314,
+        "width": 10,
+        "height": 8
+      }
+    },
+    {
+      "key": "red-apple-produce",
+      "zone": "produce-section",
+      "word": "red apple produce",
+      "translation": "红苹果",
+      "x": 85,
+      "y": 317,
+      "priority": 1.007,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark red apple near the back of the top left tray.",
+        "kind": "part",
+        "x": 81,
+        "y": 314,
+        "width": 8,
+        "height": 6
+      }
+    },
+    {
+      "key": "onion",
+      "zone": "produce-section",
+      "word": "onion",
+      "translation": "洋葱",
+      "x": 356,
+      "y": 443,
+      "priority": 1.009,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Round golden onion in the upper right of the lower produce stand.",
+        "kind": "part",
+        "x": 352,
+        "y": 439,
+        "width": 8,
+        "height": 8
+      }
+    },
+    {
+      "key": "broccoli",
+      "zone": "produce-section",
+      "word": "broccoli",
+      "translation": "西兰花",
+      "x": 323,
+      "y": 552,
+      "priority": 1.01,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark green head on the bottom tier, behind the mushrooms.",
+        "kind": "part",
+        "x": 315,
+        "y": 547,
+        "width": 16,
+        "height": 10
+      }
+    },
+    {
+      "key": "mushroom",
+      "zone": "produce-section",
+      "word": "mushroom",
+      "translation": "蘑菇",
+      "x": 224,
+      "y": 612,
+      "priority": 1.011,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "White mushroom in the front half of the lower wooden tray.",
+        "kind": "part",
+        "x": 220,
+        "y": 608,
+        "width": 8,
+        "height": 8
+      }
+    },
+    {
+      "key": "leaf-lettuce-cluster",
+      "zone": "produce-section",
+      "word": "leaf lettuce cluster",
+      "translation": "一簇散叶生菜",
+      "x": 467,
+      "y": 503,
+      "priority": 1.012,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Ruffled green lettuce at the far right of the produce stand.",
+        "kind": "part",
+        "x": 460,
+        "y": 497,
+        "width": 14,
+        "height": 12
+      }
+    },
+    {
+      "key": "leafy-greens",
+      "zone": "produce-section",
+      "word": "leafy greens",
+      "translation": "绿叶菜",
+      "x": 149,
+      "y": 650,
+      "priority": 1.013,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Narrow green leaves in the bottom tray next to the scale.",
+        "kind": "part",
+        "x": 145,
+        "y": 646,
+        "width": 8,
+        "height": 8
+      }
+    },
+    {
+      "key": "produce-scale",
+      "zone": "produce-section",
+      "word": "produce scale",
+      "translation": "果蔬秤",
+      "x": 91,
+      "y": 714,
+      "priority": 1.014,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front of the weighing machine beneath its metal bowl.",
+        "kind": "part",
+        "x": 87,
+        "y": 710,
+        "width": 8,
+        "height": 8
+      }
+    },
+    {
+      "key": "scale-tray",
+      "zone": "produce-section",
+      "word": "scale tray",
+      "translation": "秤盘",
+      "x": 93,
+      "y": 662,
+      "priority": 1.015,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Inside the shiny round produce weighing bowl.",
+        "kind": "part",
+        "x": 87,
+        "y": 658,
+        "width": 12,
+        "height": 8
+      }
+    },
+    {
+      "key": "produce-scale-display",
+      "zone": "produce-section",
+      "word": "produce scale display",
+      "translation": "果蔬秤显示屏",
+      "x": 48,
+      "y": 577,
+      "priority": 1.016,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Blank tilted screen above the weighing bowl.",
+        "kind": "part",
+        "x": 41,
+        "y": 573,
+        "width": 14,
+        "height": 8
+      }
+    },
+    {
+      "key": "paper-produce-bag",
+      "zone": "produce-section",
+      "word": "paper produce bag",
+      "translation": "果蔬纸袋",
+      "x": 158,
+      "y": 806,
+      "priority": 1.017,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Brown paper bag hanging from the scale stand.",
+        "kind": "part",
+        "x": 148,
+        "y": 796,
+        "width": 20,
+        "height": 20
+      }
+    },
+    {
+      "key": "crate-divider",
+      "zone": "produce-section",
+      "word": "crate divider",
+      "translation": "果蔬箱隔板",
+      "x": 128,
+      "y": 330,
+      "priority": 1.018,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Diagonal wooden divider between the red and green apples.",
+        "kind": "part",
+        "x": 127,
+        "y": 329,
+        "width": 2,
+        "height": 2
+      }
+    },
+    {
+      "key": "crate-corner",
+      "zone": "produce-section",
+      "word": "crate corner",
+      "translation": "果蔬箱角",
+      "x": 469,
+      "y": 547,
+      "priority": 1.019,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Joint where the white-stalked vegetables meet the lettuce tray.",
+        "kind": "part",
+        "x": 468,
+        "y": 546,
+        "width": 2,
+        "height": 2
+      }
+    },
+    {
+      "key": "produce-shelf",
+      "zone": "produce-section",
+      "word": "produce shelf",
+      "translation": "果蔬搁架",
+      "x": 461,
+      "y": 598,
+      "priority": 1.02,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Long wooden face below the lowest produce trays.",
+        "kind": "part",
+        "x": 453,
+        "y": 595,
+        "width": 16,
+        "height": 6
+      }
+    },
+    {
+      "key": "mushroom-cap",
+      "zone": "produce-section",
+      "word": "mushroom cap",
+      "translation": "蘑菇菌盖",
+      "x": 263,
+      "y": 624,
+      "priority": 1.022,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Round brown cap toward the front right of the mushroom tray.",
+        "kind": "part",
+        "x": 259,
+        "y": 621,
+        "width": 8,
+        "height": 6
+      }
+    },
+    {
+      "key": "paper-bag-handle",
+      "zone": "produce-section",
+      "word": "paper bag handle",
+      "translation": "纸袋提手",
+      "x": 161,
+      "y": 740,
+      "priority": 1.084,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Brown paper loop just above the paper produce bag.",
+        "kind": "part",
+        "x": 160,
+        "y": 739,
+        "width": 2,
+        "height": 2
+      }
+    },
+    {
+      "key": "bok-choy",
+      "zone": "produce-section",
+      "word": "bok choy",
+      "translation": "小白菜",
+      "x": 394,
+      "y": 532,
+      "priority": 1.116,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "One cluster of pale stalks with dark green leaves, just right of the broccoli.",
+        "kind": "part",
+        "x": 389,
+        "y": 526,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "key": "broccoli-crown",
+      "zone": "produce-section",
+      "word": "broccoli crown",
+      "translation": "西兰花花冠",
+      "x": 309,
+      "y": 568,
+      "priority": 1.117,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Rounded green floret surface at the front of the broccoli tray.",
+        "kind": "part",
+        "x": 304,
+        "y": 564,
+        "width": 10,
+        "height": 8
+      }
+    },
+    {
+      "key": "loose-carrot",
+      "zone": "produce-section",
+      "word": "loose carrot",
+      "translation": "散装胡萝卜",
+      "x": 157,
+      "y": 517,
+      "priority": 1.118,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "One long orange carrot lying loose in the middle wooden tray.",
+        "kind": "part",
+        "x": 152,
+        "y": 515,
+        "width": 10,
+        "height": 4
+      }
+    },
+    {
+      "key": "white-button-mushroom",
+      "zone": "produce-section",
+      "word": "white button mushroom",
+      "translation": "白蘑菇",
+      "x": 212,
+      "y": 599,
+      "priority": 1.119,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Small rounded white mushroom toward the left of the mushroom tray.",
+        "kind": "part",
+        "x": 208,
+        "y": 596,
+        "width": 8,
+        "height": 6
+      }
+    },
+    {
+      "key": "paper-bag-gusset",
+      "zone": "produce-section",
+      "word": "paper bag gusset",
+      "translation": "纸袋侧褶",
+      "x": 109,
+      "y": 824,
+      "priority": 1.12,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Folded side panel at the lower left edge of the brown paper bag.",
+        "kind": "part",
+        "x": 107,
+        "y": 818,
+        "width": 4,
+        "height": 12
+      }
+    },
+    {
+      "key": "refrigerated-dairy-case",
+      "zone": "chilled-dairy",
+      "word": "refrigerated dairy case",
+      "translation": "冷藏乳品柜",
+      "x": 816,
+      "y": 338,
+      "priority": 1.023,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Tall solid side of the chilled glass-fronted cabinet.",
+        "kind": "part",
+        "x": 809,
+        "y": 324,
+        "width": 14,
+        "height": 28
+      }
+    },
+    {
+      "key": "cooler-door",
+      "zone": "chilled-dairy",
+      "word": "cooler door",
+      "translation": "冷柜门",
+      "x": 409,
+      "y": 224,
+      "priority": 1.024,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Leftmost glass door, beside the first column of white tubs.",
+        "kind": "part",
+        "x": 406,
+        "y": 220,
+        "width": 6,
+        "height": 8
+      }
+    },
+    {
+      "key": "cooler-handle",
+      "zone": "chilled-dairy",
+      "word": "cooler handle",
+      "translation": "冷柜把手",
+      "x": 582,
+      "y": 255,
+      "priority": 1.025,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Vertical silver pull between the two center doors.",
+        "kind": "part",
+        "x": 581,
+        "y": 249,
+        "width": 2,
+        "height": 12
+      }
+    },
+    {
+      "key": "case-mullion",
+      "zone": "chilled-dairy",
+      "word": "case mullion",
+      "translation": "冷柜中梃",
+      "x": 498,
+      "y": 255,
+      "priority": 1.04,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Divider between the yogurt and milk sections.",
+        "kind": "part",
+        "x": 497,
+        "y": 250,
+        "width": 2,
+        "height": 10
+      }
+    },
+    {
+      "key": "cooler-shelf-rail",
+      "zone": "chilled-dairy",
+      "word": "cooler shelf rail",
+      "translation": "冷柜搁架导轨",
+      "x": 707,
+      "y": 269,
+      "priority": 1.027,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front strip of the shelf directly beneath the second row of egg cartons.",
+        "kind": "part",
+        "x": 702,
+        "y": 268,
+        "width": 10,
+        "height": 2
+      }
+    },
+    {
+      "key": "milk-bottle",
+      "zone": "chilled-dairy",
+      "word": "milk bottle",
+      "translation": "牛奶瓶",
+      "x": 542,
+      "y": 248,
+      "priority": 1.028,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "White milk bottle with a red cap near the middle of the case.",
+        "kind": "part",
+        "x": 538,
+        "y": 241,
+        "width": 8,
+        "height": 14
+      }
+    },
+    {
+      "key": "milk-cap",
+      "zone": "chilled-dairy",
+      "word": "milk cap",
+      "translation": "牛奶瓶盖",
+      "x": 636,
+      "y": 224,
+      "priority": 1.029,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Blue cap on a white bottle in the right half of the milk section.",
+        "kind": "part",
+        "x": 634,
+        "y": 223,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "yogurt-cup",
+      "zone": "chilled-dairy",
+      "word": "yogurt cup",
+      "translation": "酸奶杯",
+      "x": 438,
+      "y": 247,
+      "priority": 1.03,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Individual pink-labeled cup in the left half of the chilled case.",
+        "kind": "part",
+        "x": 434,
+        "y": 242,
+        "width": 8,
+        "height": 10
+      }
+    },
+    {
+      "key": "yogurt-lid",
+      "zone": "chilled-dairy",
+      "word": "yogurt lid",
+      "translation": "酸奶杯盖",
+      "x": 529,
+      "y": 166,
+      "priority": 1.031,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Pale circular lid on a top-shelf yogurt cup.",
+        "kind": "part",
+        "x": 526,
+        "y": 165,
+        "width": 6,
+        "height": 2
+      }
+    },
+    {
+      "key": "egg-carton",
+      "zone": "chilled-dairy",
+      "word": "egg carton",
+      "translation": "鸡蛋盒",
+      "x": 721,
+      "y": 194,
+      "priority": 1.032,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Molded carton on the upper right shelf of the chilled case.",
+        "kind": "part",
+        "x": 715,
+        "y": 191,
+        "width": 12,
+        "height": 6
+      }
+    },
+    {
+      "key": "egg-carton-lid",
+      "zone": "chilled-dairy",
+      "word": "egg carton lid",
+      "translation": "鸡蛋盒盖",
+      "x": 731,
+      "y": 237,
+      "priority": 1.033,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Ridged upper cover of the carton on the next shelf down.",
+        "kind": "part",
+        "x": 727,
+        "y": 235,
+        "width": 8,
+        "height": 4
+      }
+    },
+    {
+      "key": "cheese-block",
+      "zone": "chilled-dairy",
+      "word": "cheese block",
+      "translation": "奶酪块",
+      "x": 758,
+      "y": 357,
+      "priority": 1.035,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Orange block on the second shelf from the bottom at the right of the dairy case.",
+        "kind": "part",
+        "x": 753,
+        "y": 352,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "key": "dairy-bottle",
+      "zone": "chilled-dairy",
+      "word": "dairy bottle",
+      "translation": "乳品瓶",
+      "x": 645,
+      "y": 317,
+      "priority": 1.038,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "White bottle in the row below the taller white milk bottles.",
+        "kind": "part",
+        "x": 642,
+        "y": 310,
+        "width": 6,
+        "height": 14
+      }
+    },
+    {
+      "key": "cooler-glass-door",
+      "zone": "chilled-dairy",
+      "word": "cooler glass door",
+      "translation": "冷柜玻璃门",
+      "x": 610,
+      "y": 201,
+      "priority": 1.041,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Clear pane directly above the upper milk row on the right.",
+        "kind": "part",
+        "x": 607,
+        "y": 197,
+        "width": 6,
+        "height": 8
+      }
+    },
+    {
+      "key": "cooler-base",
+      "zone": "chilled-dairy",
+      "word": "cooler base",
+      "translation": "冷柜底座",
+      "x": 755,
+      "y": 450,
+      "priority": 1.043,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark bottom grille under the rightmost dairy case door.",
+        "kind": "part",
+        "x": 746,
+        "y": 448,
+        "width": 18,
+        "height": 4
+      }
+    },
+    {
+      "key": "chilled-shelf",
+      "zone": "chilled-dairy",
+      "word": "chilled shelf",
+      "translation": "冷藏搁板",
+      "x": 546,
+      "y": 190,
+      "priority": 1.044,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Horizontal shelf directly under the top row of cups.",
+        "kind": "part",
+        "x": 540,
+        "y": 189,
+        "width": 12,
+        "height": 2
+      }
+    },
+    {
+      "key": "red-milk-cap",
+      "zone": "chilled-dairy",
+      "word": "red milk cap",
+      "translation": "红色奶瓶盖",
+      "x": 545,
+      "y": 214,
+      "priority": 1.121,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Red cap on the central white milk bottle.",
+        "kind": "part",
+        "x": 543,
+        "y": 213,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "wrapped-cheese-block",
+      "zone": "chilled-dairy",
+      "word": "wrapped cheese block",
+      "translation": "包装奶酪块",
+      "x": 772,
+      "y": 408,
+      "priority": 1.122,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Square pale cheese portion in the bottom right of the case.",
+        "kind": "part",
+        "x": 767,
+        "y": 404,
+        "width": 10,
+        "height": 8
+      }
+    },
+    {
+      "key": "grocery-aisle",
+      "zone": "grocery-aisle",
+      "word": "grocery aisle",
+      "translation": "食品杂货通道",
+      "x": 1002,
+      "y": 356,
+      "priority": 1.047,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Walkable floor between the end displays and the rear shelves.",
+        "kind": "part",
+        "x": 990,
+        "y": 347,
+        "width": 24,
+        "height": 18
+      }
+    },
+    {
+      "key": "grocery-shelf",
+      "zone": "grocery-aisle",
+      "word": "grocery shelf",
+      "translation": "食品杂货搁架",
+      "x": 965,
+      "y": 201,
+      "priority": 1.048,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark shelf edge on the rear wall behind the central floor display.",
+        "kind": "part",
+        "x": 957,
+        "y": 199,
+        "width": 16,
+        "height": 4
+      }
+    },
+    {
+      "key": "snack-pouch",
+      "zone": "grocery-aisle",
+      "word": "snack pouch",
+      "translation": "零食袋",
+      "x": 929,
+      "y": 179,
+      "priority": 1.052,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Upright yellow pouch on the rear wall, above the nearest aisle.",
+        "kind": "part",
+        "x": 925,
+        "y": 173,
+        "width": 8,
+        "height": 12
+      }
+    },
+    {
+      "key": "pantry-glass-jar",
+      "zone": "grocery-aisle",
+      "word": "pantry glass jar",
+      "translation": "食品储藏玻璃罐",
+      "x": 1111,
+      "y": 193,
+      "priority": 1.055,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Small jar at the left end of the lower jar row on the rear shelf.",
+        "kind": "part",
+        "x": 1109,
+        "y": 190,
+        "width": 4,
+        "height": 6
+      }
+    },
+    {
+      "key": "pantry-jar-lid",
+      "zone": "grocery-aisle",
+      "word": "pantry jar lid",
+      "translation": "食品储藏罐盖",
+      "x": 1125,
+      "y": 182,
+      "priority": 1.056,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Gold-colored lid along the lower jar row on the rear shelf.",
+        "kind": "part",
+        "x": 1123,
+        "y": 181,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "pantry-bottle-cap",
+      "zone": "grocery-aisle",
+      "word": "pantry bottle cap",
+      "translation": "食品储藏瓶盖",
+      "x": 1163,
+      "y": 138,
+      "priority": 1.058,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Cap on the leftmost pale bottle along the third shelf of the back wall.",
+        "kind": "part",
+        "x": 1162,
+        "y": 137,
+        "width": 2,
+        "height": 2
+      }
+    },
+    {
+      "key": "paperboard-box",
+      "zone": "grocery-aisle",
+      "word": "paperboard box",
+      "translation": "纸板盒",
+      "x": 1153,
+      "y": 233,
+      "priority": 1.059,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Small pale carton along the top of the freestanding end display.",
+        "kind": "part",
+        "x": 1150,
+        "y": 229,
+        "width": 6,
+        "height": 8
+      }
+    },
+    {
+      "key": "shelf-endcap",
+      "zone": "grocery-aisle",
+      "word": "shelf endcap",
+      "translation": "货架端头",
+      "x": 903,
+      "y": 308,
+      "priority": 1.064,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Short shelving unit facing the aisle beside the dairy case.",
+        "kind": "part",
+        "x": 899,
+        "y": 302,
+        "width": 8,
+        "height": 12
+      }
+    },
+    {
+      "key": "aisle-end-display",
+      "zone": "grocery-aisle",
+      "word": "aisle end display",
+      "translation": "通道端架陈列",
+      "x": 1168,
+      "y": 381,
+      "priority": 1.065,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Freestanding display of packages facing the middle aisle.",
+        "kind": "part",
+        "x": 1163,
+        "y": 375,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "key": "packaged-food-row",
+      "zone": "grocery-aisle",
+      "word": "packaged food row",
+      "translation": "包装食品列",
+      "x": 1071,
+      "y": 111,
+      "priority": 1.07,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Row of upright blue and light-colored packages on the rear wall.",
+        "kind": "part",
+        "x": 1065,
+        "y": 109,
+        "width": 12,
+        "height": 4
+      }
+    },
+    {
+      "key": "upright-food-pouch",
+      "zone": "grocery-aisle",
+      "word": "upright food pouch",
+      "translation": "立式食品袋",
+      "x": 1162,
+      "y": 296,
+      "priority": 1.123,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Top of a standing bag on the upper shelf of the freestanding display.",
+        "kind": "part",
+        "x": 1160,
+        "y": 295,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "checkout-lane",
+      "zone": "checkout-lanes",
+      "word": "checkout lane",
+      "translation": "收银通道",
+      "x": 1309,
+      "y": 607,
+      "priority": 1.071,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Open floor between the two till islands.",
+        "kind": "part",
+        "x": 1302,
+        "y": 601,
+        "width": 14,
+        "height": 12
+      }
+    },
+    {
+      "key": "checkout-conveyor",
+      "zone": "checkout-lanes",
+      "word": "checkout conveyor",
+      "translation": "收银输送带",
+      "x": 1204,
+      "y": 529,
+      "priority": 1.072,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Rear of the central checkout conveyor, just inside its raised rail.",
+        "kind": "part",
+        "x": 1198,
+        "y": 525,
+        "width": 12,
+        "height": 8
+      }
+    },
+    {
+      "key": "checkout-belt",
+      "zone": "checkout-lanes",
+      "word": "checkout belt",
+      "translation": "收银皮带",
+      "x": 1484,
+      "y": 637,
+      "priority": 1.073,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black belt surface of the right-hand checkout lane.",
+        "kind": "part",
+        "x": 1471,
+        "y": 629,
+        "width": 26,
+        "height": 16
+      }
+    },
+    {
+      "key": "checkout-barcode-scanner",
+      "zone": "checkout-lanes",
+      "word": "checkout barcode scanner",
+      "translation": "收银条码扫描器",
+      "x": 1115,
+      "y": 507,
+      "priority": 1.075,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Pale scanning head of the handheld scanner on the center register.",
+        "kind": "part",
+        "x": 1113,
+        "y": 504,
+        "width": 4,
+        "height": 6
+      }
+    },
+    {
+      "key": "scanner-housing",
+      "zone": "checkout-lanes",
+      "word": "scanner housing",
+      "translation": "扫描器外壳",
+      "x": 1477,
+      "y": 549,
+      "priority": 1.077,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black casing at the back of the right-hand scanner head.",
+        "kind": "part",
+        "x": 1475,
+        "y": 547,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "key": "checkout-keypad",
+      "zone": "checkout-lanes",
+      "word": "checkout keypad",
+      "translation": "收银按键板",
+      "x": 1369,
+      "y": 638,
+      "priority": 1.078,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Lower keys on the payment unit at the right checkout.",
+        "kind": "part",
+        "x": 1368,
+        "y": 637,
+        "width": 2,
+        "height": 2
+      }
+    },
+    {
+      "key": "card-terminal",
+      "zone": "checkout-lanes",
+      "word": "card terminal",
+      "translation": "刷卡终端",
+      "x": 977,
+      "y": 583,
+      "priority": 1.079,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Sloped card terminal at the front of the center register.",
+        "kind": "part",
+        "x": 974,
+        "y": 580,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "key": "reusable-shopping-bag",
+      "zone": "checkout-lanes",
+      "word": "reusable shopping bag",
+      "translation": "可重复使用购物袋",
+      "x": 1188,
+      "y": 754,
+      "priority": 1.083,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Side of the green tote hanging at the center checkout.",
+        "kind": "part",
+        "x": 1185,
+        "y": 747,
+        "width": 6,
+        "height": 14
+      }
+    },
+    {
+      "key": "checkout-counter",
+      "zone": "checkout-lanes",
+      "word": "checkout counter",
+      "translation": "收银柜台",
+      "x": 971,
+      "y": 688,
+      "priority": 1.086,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Silver front landing surface of the center checkout.",
+        "kind": "part",
+        "x": 961,
+        "y": 682,
+        "width": 20,
+        "height": 12
+      }
+    },
+    {
+      "key": "checkout-counter-edge",
+      "zone": "checkout-lanes",
+      "word": "checkout counter edge",
+      "translation": "收银柜台边缘",
+      "x": 1000,
+      "y": 726,
+      "priority": 1.087,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Rounded silver edge on the front of the center checkout.",
+        "kind": "part",
+        "x": 995,
+        "y": 725,
+        "width": 10,
+        "height": 2
+      }
+    },
+    {
+      "key": "bagging-rack",
+      "zone": "checkout-lanes",
+      "word": "bagging rack",
+      "translation": "装袋架",
+      "x": 1177,
+      "y": 680,
+      "priority": 1.088,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Exposed horizontal rail between bags on the side of the center checkout.",
+        "kind": "part",
+        "x": 1174,
+        "y": 678,
+        "width": 6,
+        "height": 4
+      }
+    },
+    {
+      "key": "shopping-cart",
+      "zone": "checkout-lanes",
+      "word": "shopping cart",
+      "translation": "购物车",
+      "x": 718,
+      "y": 606,
+      "priority": 1.089,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Green corner guard at the front of the freestanding cart beside the central checkout.",
+        "kind": "part",
+        "x": 716,
+        "y": 604,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "key": "cart-basket",
+      "zone": "checkout-lanes",
+      "word": "cart basket",
+      "translation": "购物车篮",
+      "x": 768,
+      "y": 650,
+      "priority": 1.09,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Mesh side of the freestanding cart at the center.",
+        "kind": "part",
+        "x": 761,
+        "y": 644,
+        "width": 14,
+        "height": 12
+      }
+    },
+    {
+      "key": "shopping-cart-handle",
+      "zone": "checkout-lanes",
+      "word": "shopping cart handle",
+      "translation": "购物车把手",
+      "x": 864,
+      "y": 536,
+      "priority": 1.091,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Green handle on the lone cart near the center checkout.",
+        "kind": "part",
+        "x": 857,
+        "y": 535,
+        "width": 14,
+        "height": 2
+      }
+    },
+    {
+      "key": "shopping-cart-wheel",
+      "zone": "checkout-lanes",
+      "word": "shopping cart wheel",
+      "translation": "购物车轮",
+      "x": 811,
+      "y": 813,
+      "priority": 1.092,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Near right caster on the freestanding cart.",
+        "kind": "part",
+        "x": 808,
+        "y": 808,
+        "width": 6,
+        "height": 10
+      }
+    },
+    {
+      "key": "handbasket",
+      "zone": "checkout-lanes",
+      "word": "handbasket",
+      "translation": "手提购物篮",
+      "x": 1251,
+      "y": 854,
+      "priority": 1.093,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front wall of the green basket on the floor between the checkout lanes.",
+        "kind": "part",
+        "x": 1247,
+        "y": 849,
+        "width": 8,
+        "height": 10
+      }
+    },
+    {
+      "key": "basket-slat",
+      "zone": "checkout-lanes",
+      "word": "basket slat",
+      "translation": "购物篮条",
+      "x": 1280,
+      "y": 817,
+      "priority": 1.095,
+      "minLevel": 4,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Green rib between the openings of the handbasket on the floor.",
+        "kind": "part",
+        "x": 1278,
+        "y": 813,
+        "width": 4,
+        "height": 8
+      }
+    },
+    {
+      "key": "checkout-monitor-frame",
+      "zone": "checkout-lanes",
+      "word": "checkout monitor frame",
+      "translation": "收银显示器外框",
+      "x": 1044,
+      "y": 475,
+      "priority": 1.124,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Right edge of the central checkout monitor.",
+        "kind": "part",
+        "x": 1042,
+        "y": 470,
+        "width": 4,
+        "height": 10
+      }
+    },
+    {
+      "key": "tan-shopping-tote",
+      "zone": "checkout-lanes",
+      "word": "tan shopping tote",
+      "translation": "浅棕色手提购物袋",
+      "x": 1136,
+      "y": 805,
+      "priority": 1.125,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Tan bag hanging in front of the green bags on the central checkout.",
+        "kind": "part",
+        "x": 1130,
+        "y": 801,
+        "width": 12,
+        "height": 8
+      }
+    },
+    {
+      "key": "checkout-end-rail",
+      "zone": "checkout-lanes",
+      "word": "checkout end rail",
+      "translation": "收银输送带端部护栏",
+      "x": 1248,
+      "y": 497,
+      "priority": 1.126,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Raised metal barrier at the far end of the central checkout belt.",
+        "kind": "part",
+        "x": 1247,
+        "y": 494,
+        "width": 2,
+        "height": 6
+      }
+    },
+    {
+      "key": "customer-service-desk",
+      "zone": "store-services",
+      "word": "customer service desk",
+      "translation": "顾客服务台",
+      "x": 1373,
+      "y": 235,
+      "priority": 1.096,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Wooden slatted service desk behind the carts.",
+        "kind": "part",
+        "x": 1363,
+        "y": 223,
+        "width": 20,
+        "height": 24
+      }
+    },
+    {
+      "key": "service-monitor",
+      "zone": "store-services",
+      "word": "service monitor",
+      "translation": "服务台监视器",
+      "x": 1358,
+      "y": 175,
+      "priority": 1.097,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Top of the left dark monitor behind the service counter.",
+        "kind": "part",
+        "x": 1354,
+        "y": 173,
+        "width": 8,
+        "height": 4
+      }
+    },
+    {
+      "key": "shopping-cart-bay",
+      "zone": "store-services",
+      "word": "shopping-cart bay",
+      "translation": "购物车停放区",
+      "x": 1463,
+      "y": 302,
+      "priority": 1.098,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Back of the queue of nested metal carts by the service desk.",
+        "kind": "part",
+        "x": 1457,
+        "y": 298,
+        "width": 12,
+        "height": 8
+      }
+    },
+    {
+      "key": "waste-sorting-bin",
+      "zone": "store-services",
+      "word": "waste sorting bin",
+      "translation": "垃圾分类桶",
+      "x": 1500,
+      "y": 467,
+      "priority": 1.1,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Green middle container in the row of three sorting bins.",
+        "kind": "part",
+        "x": 1496,
+        "y": 462,
+        "width": 8,
+        "height": 10
+      }
+    },
+    {
+      "key": "waste-bin-lid",
+      "zone": "store-services",
+      "word": "waste-bin lid",
+      "translation": "分类桶盖",
+      "x": 1536,
+      "y": 418,
+      "priority": 1.101,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Blue top rim around the opening of the rightmost sorting bin.",
+        "kind": "part",
+        "x": 1534,
+        "y": 417,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "key": "freezer-chest",
+      "zone": "store-services",
+      "word": "freezer chest",
+      "translation": "冷冻柜",
+      "x": 1546,
+      "y": 393,
+      "priority": 1.102,
+      "minLevel": 0,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Pale front wall of the low freezer at the right edge.",
+        "kind": "part",
+        "x": 1538,
+        "y": 387,
+        "width": 16,
+        "height": 12
+      }
+    },
+    {
+      "key": "freezer-lid",
+      "zone": "store-services",
+      "word": "freezer lid",
+      "translation": "冷冻柜盖",
+      "x": 1553,
+      "y": 353,
+      "priority": 1.103,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Glazed cover above the near compartment of the low freezer.",
+        "kind": "part",
+        "x": 1547,
+        "y": 349,
+        "width": 12,
+        "height": 8
+      }
+    },
+    {
+      "key": "grocery-service-door",
+      "zone": "store-services",
+      "word": "grocery service door",
+      "translation": "食品杂货服务门",
+      "x": 1547,
+      "y": 226,
+      "priority": 1.105,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Gray door at the far right behind the service counter.",
+        "kind": "part",
+        "x": 1543,
+        "y": 220,
+        "width": 8,
+        "height": 12
+      }
+    },
+    {
+      "key": "wall-display",
+      "zone": "store-services",
+      "word": "wall display",
+      "translation": "墙面显示屏",
+      "x": 1427,
+      "y": 96,
+      "priority": 1.108,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Large black screen on the wall above the service counter.",
+        "kind": "part",
+        "x": 1415,
+        "y": 88,
+        "width": 24,
+        "height": 16
+      }
+    },
+    {
+      "key": "aisle-end-shelf",
+      "zone": "store-services",
+      "word": "aisle end shelf",
+      "translation": "通道端架",
+      "x": 1189,
+      "y": 411,
+      "priority": 1.113,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Front right corner of the lower shelf on the freestanding display.",
+        "kind": "part",
+        "x": 1186,
+        "y": 409,
+        "width": 6,
+        "height": 4
+      }
+    },
+    {
+      "key": "store-plant-pot",
+      "zone": "store-services",
+      "word": "store plant pot",
+      "translation": "商店植物盆",
+      "x": 1480,
+      "y": 193,
+      "priority": 1.114,
+      "minLevel": 3,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Small pale pot on the right end of the service counter.",
+        "kind": "part",
+        "x": 1477,
+        "y": 190,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "key": "waste-bin-opening",
+      "zone": "store-services",
+      "word": "waste bin opening",
+      "translation": "分类桶投放口",
+      "x": 1558,
+      "y": 420,
+      "priority": 1.127,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Dark rectangular opening in the top of the blue bin.",
+        "kind": "part",
+        "x": 1555,
+        "y": 418,
+        "width": 6,
+        "height": 4
+      }
+    },
+    {
+      "key": "service-door-pull-handle",
+      "zone": "store-services",
+      "word": "service door pull handle",
+      "translation": "服务门拉手",
+      "x": 1545,
+      "y": 193,
+      "priority": 1.128,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Vertical metal pull on the gray service door.",
+        "kind": "part",
+        "x": 1544,
+        "y": 188,
+        "width": 2,
+        "height": 10
+      }
+    },
+    {
+      "key": "service-door-vision-panel",
+      "zone": "store-services",
+      "word": "service door vision panel",
+      "translation": "服务门观察窗",
+      "x": 1579,
+      "y": 161,
+      "priority": 1.129,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Small dark glazed window in the gray service door.",
+        "kind": "part",
+        "x": 1576,
+        "y": 155,
+        "width": 6,
+        "height": 12
+      }
+    },
+    {
+      "key": "nested-shopping-carts",
+      "zone": "store-services",
+      "word": "nested shopping carts",
+      "translation": "套叠的购物车",
+      "x": 1402,
+      "y": 375,
+      "priority": 1.13,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Overlapping wire baskets in the queue beside the service counter.",
+        "kind": "part",
+        "x": 1397,
+        "y": 371,
+        "width": 10,
+        "height": 8
+      }
+    },
+    {
+      "key": "store-ceiling-light",
+      "zone": "window-and-lighting",
+      "word": "store ceiling light",
+      "translation": "商店顶灯",
+      "x": 141,
+      "y": 28,
+      "priority": 1.11,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Black hanging light on the far left in front of the store window.",
+        "kind": "part",
+        "x": 136,
+        "y": 24,
+        "width": 10,
+        "height": 8
+      }
+    },
+    {
+      "key": "store-window-frame",
+      "zone": "window-and-lighting",
+      "word": "store window frame",
+      "translation": "商店窗框",
+      "x": 240,
+      "y": 91,
+      "priority": 1.131,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Tall dark jamb to the right of the woven plant basket.",
+        "kind": "part",
+        "x": 238,
+        "y": 83,
+        "width": 4,
+        "height": 16
+      }
+    },
+    {
+      "key": "shop-window-ledge",
+      "zone": "window-and-lighting",
+      "word": "shop window ledge",
+      "translation": "橱窗窗台",
+      "x": 181,
+      "y": 210,
+      "priority": 1.132,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Light-colored ledge beneath the window and potted plants.",
+        "kind": "part",
+        "x": 173,
+        "y": 208,
+        "width": 16,
+        "height": 4
+      }
+    },
+    {
+      "key": "woven-planter",
+      "zone": "window-and-lighting",
+      "word": "woven planter",
+      "translation": "编织花盆",
+      "x": 222,
+      "y": 191,
+      "priority": 1.133,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Woven basket pot on the window ledge, left of the pale pot.",
+        "kind": "part",
+        "x": 217,
+        "y": 185,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "key": "storefront-glazing",
+      "zone": "window-and-lighting",
+      "word": "storefront glazing",
+      "translation": "店面玻璃",
+      "x": 75,
+      "y": 37,
+      "priority": 1.134,
+      "minLevel": 1,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Clear front window pane above and to the left of the pendant light.",
+        "kind": "part",
+        "x": 70,
+        "y": 29,
+        "width": 10,
+        "height": 16
+      }
+    },
+    {
+      "key": "windowsill-planter",
+      "zone": "window-and-lighting",
+      "word": "windowsill planter",
+      "translation": "窗台花盆",
+      "x": 283,
+      "y": 198,
+      "priority": 1.135,
+      "minLevel": 2,
+      "semanticRealmId": "body-daily-life",
+      "region": {
+        "description": "Small pale flowerpot to the right of the woven pot on the window ledge.",
+        "kind": "part",
+        "x": 280,
+        "y": 192,
+        "width": 6,
+        "height": 12
+      }
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/supermarket-grocery-premium-v1.jpg",
+    "reviewedAssetSha256": "c5a6278b87a0b851263b6befff437ef3e54269bf4cdd980d043ab8a4e3f65414",
+    "rationale": "The 1600 × 900 supermarket photograph was reviewed across the produce stand, dairy doors, grocery aisles, tills, service counter and front windows. Visible produce, wrapped foods, equipment, baskets and store fittings have separate points. Unresolved package contents, floor construction and hidden mechanisms remain searchable. The four photographed entrances keep their previous bounds. The audit pool includes newly located photo objects.",
+    "previousLabelCount": 141,
+    "retainedLabelCount": 96,
+    "removedLabelCount": 45,
+    "removedExamples": [
+      "cheese wedge",
+      "checkout belt roller",
+      "checkout security camera",
+      "floor joint",
+      "rice bag"
+    ]
+  },
+  "portals": [
+    {
+      "id": "enter-supermarket-backroom",
+      "label": "Enter the supermarket backroom",
+      "translation": "进入超市后场",
+      "childSceneId": "supermarket-backroom",
+      "sourceVisualRegion": "portal-supermarket-backroom-service-door",
+      "x": 1505,
+      "y": 90,
+      "width": 90,
+      "height": 310,
+      "enterScale": 4.2,
+      "regionDescription": "Complete visible service door at the right edge of the supermarket photograph"
+    },
+    {
+      "id": "enter-supermarket-checkout-station",
+      "label": "Enter the supermarket checkout station",
+      "translation": "进入超市收银台工位",
+      "childSceneId": "supermarket-checkout-station",
+      "sourceVisualRegion": "portal-supermarket-checkout-station",
+      "x": 850,
+      "y": 440,
+      "width": 390,
+      "height": 450,
+      "enterScale": 3.25,
+      "regionDescription": "Complete visible center checkout station in the supermarket photograph"
+    },
+    {
+      "id": "enter-refrigerated-display-case",
+      "label": "Enter the refrigerated display case",
+      "translation": "进入冷藏陈列柜",
+      "childSceneId": "refrigerated-display-case",
+      "sourceVisualRegion": "portal-refrigerated-display-case-central-cabinet",
+      "x": 320,
+      "y": 110,
+      "width": 520,
+      "height": 390,
+      "enterScale": 3.4,
+      "regionDescription": "Complete visible central glass-door refrigerated cabinet in the supermarket photograph"
+    },
+    {
+      "id": "enter-supermarket-produce-department",
+      "label": "Enter the produce department",
+      "translation": "进入超市果蔬区",
+      "childSceneId": "supermarket-produce-department",
+      "sourceVisualRegion": "portal-supermarket-produce-department-left-display",
+      "x": 0,
+      "y": 270,
+      "width": 300,
+      "height": 430,
+      "enterScale": 3.35,
+      "regionDescription": "Complete visible left-hand fruit and vegetable display in the supermarket photograph"
+    }
+  ],
+  "index": [
+    {
+      "key": "lemon",
+      "word": "lemon",
+      "translation": "柠檬"
+    },
+    {
+      "key": "carrot-bunch",
+      "word": "carrot bunch",
+      "translation": "胡萝卜束"
+    },
+    {
+      "key": "tomato-stem-scar",
+      "word": "tomato stem scar",
+      "translation": "番茄茎痕"
+    },
+    {
+      "key": "cooler-door-seal",
+      "word": "cooler door seal",
+      "translation": "冷柜门封条"
+    },
+    {
+      "key": "butter-pack",
+      "word": "butter pack",
+      "translation": "黄油包装"
+    },
+    {
+      "key": "cheese-wedge",
+      "word": "cheese wedge",
+      "translation": "奶酪楔块"
+    },
+    {
+      "key": "cream-carton",
+      "word": "cream carton",
+      "translation": "奶油纸盒"
+    },
+    {
+      "key": "dairy-tray",
+      "word": "dairy tray",
+      "translation": "乳品托盘"
+    },
+    {
+      "key": "cooler-door-hinge",
+      "word": "cooler door hinge",
+      "translation": "冷柜门铰链"
+    },
+    {
+      "key": "package-tray",
+      "word": "package tray",
+      "translation": "包装托盘"
+    },
+    {
+      "key": "product-divider",
+      "word": "product divider",
+      "translation": "商品隔板"
+    },
+    {
+      "key": "cereal-carton",
+      "word": "cereal carton",
+      "translation": "谷物纸盒"
+    },
+    {
+      "key": "pasta-bag",
+      "word": "pasta bag",
+      "translation": "意面袋"
+    },
+    {
+      "key": "rice-bag",
+      "word": "rice bag",
+      "translation": "米袋"
+    },
+    {
+      "key": "canned-food",
+      "word": "canned food",
+      "translation": "罐装食品"
+    },
+    {
+      "key": "canned-food-lid",
+      "word": "canned food lid",
+      "translation": "罐装食品盖"
+    },
+    {
+      "key": "sauce-bottle",
+      "word": "sauce bottle",
+      "translation": "酱料瓶"
+    },
+    {
+      "key": "cardboard-carton",
+      "word": "cardboard carton",
+      "translation": "纸箱"
+    },
+    {
+      "key": "package-seal",
+      "word": "package seal",
+      "translation": "包装封口"
+    },
+    {
+      "key": "grocery-shelf-bracket",
+      "word": "grocery shelf bracket",
+      "translation": "食品杂货搁架托"
+    },
+    {
+      "key": "grocery-shelf-divider",
+      "word": "grocery shelf divider",
+      "translation": "食品杂货搁架隔板"
+    },
+    {
+      "key": "bulk-packet",
+      "word": "bulk packet",
+      "translation": "散装包装袋"
+    },
+    {
+      "key": "spice-container",
+      "word": "spice container",
+      "translation": "香料容器"
+    },
+    {
+      "key": "condiment-bottle",
+      "word": "condiment bottle",
+      "translation": "调味品瓶"
+    },
+    {
+      "key": "shelf-label-strip",
+      "word": "shelf label strip",
+      "translation": "货架标签条"
+    },
+    {
+      "key": "checkout-belt-roller",
+      "word": "checkout belt roller",
+      "translation": "收银皮带滚轮"
+    },
+    {
+      "key": "checkout-scanner-glass",
+      "word": "checkout scanner glass",
+      "translation": "收银扫描玻璃"
+    },
+    {
+      "key": "checkout-receipt-printer",
+      "word": "checkout receipt printer",
+      "translation": "收银小票打印机"
+    },
+    {
+      "key": "checkout-receipt-slot",
+      "word": "checkout receipt slot",
+      "translation": "收银小票出口"
+    },
+    {
+      "key": "bagging-shelf",
+      "word": "bagging shelf",
+      "translation": "装袋搁板"
+    },
+    {
+      "key": "divider-bar",
+      "word": "divider bar",
+      "translation": "分隔杆"
+    },
+    {
+      "key": "handbasket-handle",
+      "word": "handbasket handle",
+      "translation": "手提篮把手"
+    },
+    {
+      "key": "cart-bay-rail",
+      "word": "cart bay rail",
+      "translation": "购物车区护栏"
+    },
+    {
+      "key": "freezer-handle",
+      "word": "freezer handle",
+      "translation": "冷冻柜把手"
+    },
+    {
+      "key": "grocery-entrance-door",
+      "word": "grocery entrance door",
+      "translation": "食品杂货入口门"
+    },
+    {
+      "key": "entrance-door-window",
+      "word": "entrance door window",
+      "translation": "入口门窗"
+    },
+    {
+      "key": "checkout-security-camera",
+      "word": "checkout security camera",
+      "translation": "收银区安防摄像机"
+    },
+    {
+      "key": "grocery-floor-tile",
+      "word": "grocery floor tile",
+      "translation": "食品杂货地砖"
+    },
+    {
+      "key": "floor-joint",
+      "word": "floor joint",
+      "translation": "地面接缝"
+    },
+    {
+      "key": "sold-by-weight",
+      "word": "sold by weight",
+      "translation": "按重量出售"
+    },
+    {
+      "key": "sold-individually",
+      "word": "sold individually",
+      "translation": "按件出售"
+    },
+    {
+      "key": "price-per-pound",
+      "word": "price per pound",
+      "translation": "每磅价格"
+    },
+    {
+      "key": "unit-price",
+      "word": "unit price",
+      "translation": "单位价格"
+    },
+    {
+      "key": "weigh-the-produce",
+      "word": "weigh the produce",
+      "translation": "给果蔬称重"
+    },
+    {
+      "key": "loose-produce",
+      "word": "loose produce",
+      "translation": "散装果蔬"
+    },
+    {
+      "key": "in-season",
+      "word": "in season",
+      "translation": "正当季"
+    },
+    {
+      "key": "out-of-stock",
+      "word": "out of stock",
+      "translation": "已售罄；暂时缺货"
+    },
+    {
+      "key": "store-brand",
+      "word": "store brand",
+      "translation": "超市自有品牌"
+    },
+    {
+      "key": "shopping-list",
+      "word": "shopping list",
+      "translation": "购物清单"
+    },
+    {
+      "key": "grocery-delivery",
+      "word": "grocery delivery",
+      "translation": "送菜上门"
+    },
+    {
+      "key": "curbside-pickup",
+      "word": "curbside pickup",
+      "translation": "到店路边取货"
+    },
+    {
+      "key": "price-check",
+      "word": "price check",
+      "translation": "查询商品价格"
+    },
+    {
+      "key": "best-before-date",
+      "word": "best-before date",
+      "translation": "最佳食用期"
+    },
+    {
+      "key": "keep-refrigerated",
+      "word": "keep refrigerated",
+      "translation": "请冷藏保存"
+    },
+    {
+      "key": "two-for-one",
+      "word": "two for one",
+      "translation": "买二付一；买一送一"
+    }
+  ]
+}

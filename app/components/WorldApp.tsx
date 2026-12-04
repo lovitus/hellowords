@@ -61,6 +61,7 @@ type LexicalWorldEntryMode = "global" | "spatial-bridge" | "spatial-overscroll";
 
 interface LexicalWorldEntryState {
   readonly mode: LexicalWorldEntryMode;
+  readonly openMap?: boolean;
   readonly realmId?: string;
   readonly word?: string;
   /** Exact spatial camera left mounted beneath the semantic plane. */
@@ -292,6 +293,7 @@ declare global {
 }
 
 export function WorldApp() {
+  const worldLabelCanvas = useRef<HTMLCanvasElement | null>(null);
   const minimapRef = useRef<HTMLElement>(null);
   const activeAtlasTier = useRef<SceneAssetTier>("base");
   const updateOverviewArt = useCallback(({ src, tier }: ResolvedSceneAsset) => {
@@ -878,7 +880,7 @@ export function WorldApp() {
     activeViewportSnapshotRef.current = snapshot;
   }, []);
 
-  const openLexicalOverview = useCallback((source: "pointer" | "keyboard") => {
+  const openLexicalOverview = useCallback((source: "pointer" | "keyboard", openMap = false) => {
     if (semanticReturnTimerRef.current !== null) {
       window.clearTimeout(semanticReturnTimerRef.current);
       semanticReturnTimerRef.current = null;
@@ -886,7 +888,7 @@ export function WorldApp() {
     setWordDock(dismissPointChoices);
     setSceneWordIndexOpen(false);
     setSceneWordIndexQuery("");
-    setLexicalWorldEntry({ mode: "global" });
+    setLexicalWorldEntry({ mode: "global", openMap });
     setSemanticTransitionState("open");
     setLexicalWorldInitialFocus(source === "keyboard" ? "search" : "auto");
     setLexicalWorldOpen(true);
@@ -1018,14 +1020,13 @@ export function WorldApp() {
             type="button"
             className="atlas-button"
             onClick={(event) => openLexicalOverview(event.detail === 0 ? "keyboard" : "pointer")}
-            aria-label="打开 10 个视觉领域、758 个分层入口和 10,000 个词"
+            aria-label="打开词汇大全"
             aria-haspopup="dialog"
             aria-expanded={lexicalWorldOpen}
             disabled={sceneControlsLocked}
           >
             <span aria-hidden="true">万</span>
-            <span className="atlas-button-label atlas-button-label--desktop">10 领域 · 10,000 词</span>
-            <span className="atlas-button-label atlas-button-label--mobile">10,000 词</span>
+            <span>词汇大全</span>
           </button>
           <button
             type="button"
@@ -1078,12 +1079,12 @@ export function WorldApp() {
                   setDirectoryOpen(true);
                 }}
                 disabled={!scene || sceneControlsLocked}
-                aria-label={`打开场景结构图，当前位置 ${sceneTitle}`}
-                title="打开场景结构图"
+                aria-label={`浏览场景，打开场景结构图，当前位置 ${sceneTitle}`}
+                title="浏览全部场景"
                 aria-haspopup="dialog"
                 aria-expanded={directoryOpen}
               >
-                <strong>场景结构图</strong>
+                <strong>浏览场景</strong>
                 <span className="directory-trigger-name" data-testid="scene-minimap-title">{sceneTitle}</span>
               </button>
             </h1>
@@ -1288,7 +1289,7 @@ export function WorldApp() {
                   type="button"
                   className="scene-minimap__lexical"
                   data-testid="scene-minimap-lexical"
-                  onClick={(event) => openLexicalOverview(event.detail === 0 ? "keyboard" : "pointer")}
+                  onClick={(event) => openLexicalOverview(event.detail === 0 ? "keyboard" : "pointer", true)}
                   disabled={sceneControlsLocked}
                   aria-label="打开由 10 个彩色领域组成的 10,000 词语义大图"
                 >
@@ -1382,6 +1383,7 @@ export function WorldApp() {
             <ActiveSceneViewport
               key={scene.id}
               scene={scene}
+              worldLabelCanvas={worldLabelCanvas}
               meaningVisible={meaningVisible}
               selectedLabelId={selectedLabel?.id ?? null}
               portalTargetTitles={sceneTitles}
@@ -1537,6 +1539,11 @@ export function WorldApp() {
       <LexicalWorld
         open={lexicalWorldOpen}
         onClose={closeLexicalWorld}
+        onVisitScene={(id, source) => {
+          closeLexicalWorld();
+          if (scene?.id !== id) void navigate(id, "jump", source);
+        }}
+        openMap={lexicalWorldEntry?.openMap}
         onZoomOutBoundary={lexicalWorldEntry?.mode === "spatial-overscroll"
           && Boolean(lexicalWorldEntry.returnSnapshot)
           && semanticTransitionState === "open"

@@ -126,7 +126,8 @@ async function openWorld(page: Page): Promise<Locator> {
 async function openSemanticWorld(page: Page): Promise<{ dialog: Locator; field: Locator }> {
   await page.goto("/#world", { waitUntil: "domcontentloaded" });
   await expect(page.locator(APP)).toHaveAttribute("data-scene-loading", "false");
-  await page.getByRole("button", { name: /打开 .*10,000 个词/ }).click();
+  await page.getByRole("button", { name: "打开词汇大全", exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const dialog = page.getByRole("dialog", { name: "一万个词的分层探索世界" });
   const field = dialog.locator(SEMANTIC_FIELD);
   await expect(dialog).toBeVisible();
