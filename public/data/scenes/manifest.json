@@ -39,6 +39,12 @@
       "translation": "超市收银台工位"
     },
     {
+      "id": "grocery-bagging",
+      "title": "Grocery bagging counter",
+      "parentId": "supermarket-checkout-station",
+      "translation": "超市装袋台"
+    },
+    {
       "id": "supermarket-backroom",
       "title": "Supermarket backroom",
       "parentId": "supermarket-grocery",
@@ -85,6 +91,18 @@
       "title": "Bedroom",
       "parentId": "apartment",
       "translation": "卧室"
+    },
+    {
+      "id": "home-laundry",
+      "title": "Home laundry",
+      "parentId": "bedroom",
+      "translation": "家庭洗衣区"
+    },
+    {
+      "id": "ironing-station",
+      "title": "Ironing station",
+      "parentId": "home-laundry",
+      "translation": "熨烫台"
     },
     {
       "id": "bathroom",

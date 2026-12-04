@@ -3,8 +3,8 @@ import { photoReader } from "./photo-journey";
 
 test("bedroom reads the twin-bell clock and keeps the closed laptop screen in the index", async ({ page, isMobile }, testInfo) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /打开场景结构图/ }).click();
-  const tree = page.getByRole("dialog", { name: "场景结构图" });
+  await page.getByRole("button", { name: /^浏览场景/ }).click();
+  const tree = page.getByRole("dialog", { name: "浏览场景" });
   await tree.getByRole("searchbox", { name: "搜索场景" }).fill("卧室");
   await tree.getByRole("button", { name: "卧室 Bedroom", exact: true }).click();
   const app = page.getByTestId("world-app");

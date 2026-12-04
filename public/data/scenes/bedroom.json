@@ -1005,6 +1005,19 @@
       "height": 555,
       "enterScale": 3.6,
       "sourceVisualRegion": "portal-wardrobe"
+    },
+    {
+      "id": "enter-home-laundry",
+      "label": "Follow the basket to the laundry",
+      "translation": "进入家庭洗衣区",
+      "childSceneId": "home-laundry",
+      "x": 1491,
+      "y": 747,
+      "width": 38,
+      "height": 47,
+      "portraitMarker": { "x": 1510, "y": 770, "scaleToObject": true },
+      "enterScale": 3.5,
+      "sourceVisualRegion": "portal-laundry-basket"
     }
   ],
   "anchorAudit": {
@@ -1197,6 +1210,15 @@
     }
   ],
   "visualRegions": [
+    {
+      "id": "portal-laundry-basket",
+      "description": "Exposed lower-right wicker face of the laundry basket beside the wardrobe, clear of the draped blanket.",
+      "kind": "object",
+      "x": 1491,
+      "y": 747,
+      "width": 38,
+      "height": 47
+    },
     {
       "id": "whole-bedroom",
       "description": "Complete bright photographed bedroom interior",

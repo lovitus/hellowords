@@ -978,7 +978,11 @@ export function WorldApp() {
         inert={lexicalWorldOpen ? true : undefined}
         aria-hidden={lexicalWorldOpen ? true : undefined}
       >
-        <a href="#world" className="brand" aria-label="HelloWords home">
+        <a href="#world" className="brand" aria-label="HelloWords home" onClick={(event) => {
+          if (history.length > 1 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            goToBreadcrumb(0, event.detail === 0 ? "keyboard" : "pointer");
+          }
+        }}>
           <span className="brand-mark">H</span>
           <span><strong>HelloWords</strong><small>词境</small></span>
         </a>
@@ -1080,7 +1084,7 @@ export function WorldApp() {
                   setDirectoryOpen(true);
                 }}
                 disabled={!scene || sceneControlsLocked}
-                aria-label={`浏览场景，打开场景结构图，当前位置 ${sceneTitle}`}
+                aria-label={`浏览场景，当前位置 ${sceneTitle}`}
                 title="浏览全部场景"
                 aria-haspopup="dialog"
                 aria-expanded={directoryOpen}
@@ -1307,6 +1311,7 @@ export function WorldApp() {
             onDismiss={() => setDirectoryOpen(false)}
             onSelect={(id, source) => {
               setDirectoryOpen(false);
+              setMinimapCollapsed(true);
               if (id !== scene.id) void navigate(id, "jump", source);
             }}
           />

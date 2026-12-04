@@ -117,10 +117,10 @@ test("a shared photo point offers the three elevator-button words before recordi
   await activate(card.getByRole("button", { name: "关闭单词卡" }));
   await openPoint();
   await expect(picker).toBeVisible();
-  await activate(page.getByRole("button", { name: /打开场景结构图/ }));
-  const directory = page.getByRole("dialog", { name: "场景结构图" });
+  await activate(page.getByRole("button", { name: /^浏览场景/ }));
+  const directory = page.getByRole("dialog", { name: "浏览场景" });
   await expect(directory).toBeVisible();
-  await activate(directory.getByRole("button", { name: "关闭场景结构图" }));
+  await activate(directory.getByRole("button", { name: "关闭场景目录" }));
   await expect(directory).toHaveCount(0);
   await expect(picker).toHaveCount(0);
 

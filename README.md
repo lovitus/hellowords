@@ -9,6 +9,10 @@ off by default, and the experience intentionally avoids quiz and streak pressure
 
 - reachable scene slices across home, city, nature, gardening, transport,
   health and microscopic science, with labels in five cumulative zoom bands;
+- everyday errands with three illustrated wordbooks. Follow the bedroom laundry
+  basket to the washing machines and on to the ironing board, or follow the
+  checkout bag to a packing counter. Each room includes practical expressions
+  for the task alongside its photographed vocabulary;
 - individually illustrated destination scenes plus the large-canvas world
   atlas, whose 2604 × 989 base and 5208 × 1978 high tier preserve six audited
   source panels; no spatial scene uses an SVG cutaway;

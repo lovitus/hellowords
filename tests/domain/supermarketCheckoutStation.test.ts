@@ -34,7 +34,7 @@ test("the checkout station distinguishes photographed controls from concealed pa
     ["supermarket-checkout-station-zone-bagging-area", 17],
     ["supermarket-checkout-station-zone-cabinet-ergonomics", 21],
   ]);
-  assert.deepEqual(scene.portals, []);
+  assert.deepEqual(scene.portals.map(portal => portal.childSceneId), ["grocery-bagging"]);
   assert.ok(scene.anchorAudit);
   assert.equal(scene.anchorAudit.status, "image-reviewed");
   assert.equal(scene.anchorAudit.retainedLabelCount, 99);

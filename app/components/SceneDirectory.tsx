@@ -76,9 +76,9 @@ export function SceneDirectory({ manifest, path, onDismiss, onSelect }: SceneDir
   return (
     <dialog ref={dialog} className="scene-directory" aria-labelledby="scene-directory-title" onCancel={onDismiss}>
       <header className="directory-header">
-        <h2 id="scene-directory-title">场景结构图</h2>
+        <h2 id="scene-directory-title">浏览场景</h2>
         <span>{manifest.scenes.length} 个场景</span>
-        <button className="directory-close" type="button" aria-label="关闭场景结构图" onClick={onDismiss}>×</button>
+        <button className="directory-close" type="button" aria-label="关闭场景目录" onClick={onDismiss}>×</button>
       </header>
       <div className="directory-search">
         <label>
@@ -90,11 +90,15 @@ export function SceneDirectory({ manifest, path, onDismiss, onSelect }: SceneDir
       </div>
       <div className="directory-body">
         <nav className="directory-categories" aria-label="按场景分类">
-          <button type="button" aria-pressed={!filter && !category} onClick={() => chooseCategory(null)}>全部场景</button>
+          <button type="button" aria-pressed={!filter && !category} onClick={() => chooseCategory(null)}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- use the same preview as the world map card */}
+            <img src={sceneDataUrl(`/scene-previews/${manifest.rootSceneId}.webp`)} alt="" width="192" height="108" />
+            <span>全部场景</span>
+          </button>
           {sections.map(({ id, title }) => (
             <button type="button" key={id} aria-pressed={!filter && category === id} onClick={() => chooseCategory(id)}>
               {/* eslint-disable-next-line @next/next/no-img-element -- reuse the destination's preview */}
-              <img src={sceneDataUrl(`/scene-previews/${id}.webp`)} alt="" width="40" height="32" loading="lazy" />
+              <img src={sceneDataUrl(`/scene-previews/${id}.webp`)} alt="" width="192" height="108" loading="lazy" />
               <span>{title}</span>
             </button>
           ))}

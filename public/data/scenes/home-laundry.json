@@ -1,0 +1,1276 @@
+{
+  "id": "home-laundry",
+  "title": "Home laundry",
+  "translation": "家庭洗衣区",
+  "subtitle": "Sort the washing, look inside the open dryer and follow the hanging clothes across to the ironing board.",
+  "asset": "/scenes/home-laundry-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "bedroom",
+  "labels": [
+    {
+      "id": "home-laundry-washing-machine",
+      "word": "washing machine",
+      "translation": "洗衣机",
+      "x": 199,
+      "y": 503,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-washing-machine",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-washer-door",
+      "word": "washer door",
+      "translation": "洗衣机门",
+      "x": 294,
+      "y": 613,
+      "priority": 3.001,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-washer-door",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-door-glass",
+      "word": "door glass",
+      "translation": "机门玻璃",
+      "x": 214,
+      "y": 580,
+      "priority": 4.002,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-door-glass",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-detergent-drawer",
+      "word": "detergent drawer",
+      "translation": "洗涤剂抽屉",
+      "x": 147,
+      "y": 461,
+      "priority": 2.003,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-detergent-drawer",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-cycle-selector",
+      "word": "cycle selector",
+      "translation": "洗衣程序选择旋钮",
+      "x": 227,
+      "y": 453,
+      "priority": 3.004,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-cycle-selector",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-washer-display",
+      "word": "washer display",
+      "translation": "洗衣机显示屏",
+      "x": 297,
+      "y": 450,
+      "priority": 4.005,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-washer-display",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-laundry-basket",
+      "word": "laundry basket",
+      "translation": "洗衣篮",
+      "x": 77,
+      "y": 805,
+      "priority": 1.006,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-laundry-basket",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-basket-handle",
+      "word": "basket handle",
+      "translation": "篮子提手",
+      "x": 39,
+      "y": 651,
+      "priority": 4.007,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-basket-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-striped-sock",
+      "word": "striped sock",
+      "translation": "条纹袜",
+      "x": 172,
+      "y": 755,
+      "priority": 2.008,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-striped-sock",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-tumble-dryer",
+      "word": "tumble dryer",
+      "translation": "滚筒烘干机",
+      "x": 393,
+      "y": 595,
+      "priority": 1.009,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-tumble-dryer",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-dryer-door",
+      "word": "dryer door",
+      "translation": "烘干机门",
+      "x": 613,
+      "y": 663,
+      "priority": 2.01,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-dryer-door",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-dryer-drum",
+      "word": "dryer drum",
+      "translation": "烘干机滚筒",
+      "x": 472,
+      "y": 615,
+      "priority": 1.011,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-dryer-drum",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-drum-perforations",
+      "word": "drum perforations",
+      "translation": "滚筒透气孔",
+      "x": 450,
+      "y": 545,
+      "priority": 5.012,
+      "minLevel": 4,
+      "sourceVisualRegion": "home-laundry-region-drum-perforations",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-dryer-vent-grille",
+      "word": "dryer vent grille",
+      "translation": "烘干机通风格栅",
+      "x": 560,
+      "y": 730,
+      "priority": 3.013,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-dryer-vent-grille",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-dryer-control-dial",
+      "word": "dryer control dial",
+      "translation": "烘干机控制旋钮",
+      "x": 480,
+      "y": 448,
+      "priority": 4.014,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-dryer-control-dial",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-detergent-jug",
+      "word": "detergent jug",
+      "translation": "洗涤剂壶",
+      "x": 204,
+      "y": 352,
+      "priority": 1.015,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-detergent-jug",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-bottle-cap",
+      "word": "bottle cap",
+      "translation": "瓶盖",
+      "x": 212,
+      "y": 281,
+      "priority": 4.016,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-bottle-cap",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-measuring-cup",
+      "word": "measuring cup",
+      "translation": "量杯",
+      "x": 287,
+      "y": 378,
+      "priority": 2.017,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-measuring-cup",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-folded-towels",
+      "word": "folded towels",
+      "translation": "叠好的毛巾",
+      "x": 378,
+      "y": 327,
+      "priority": 2.018,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-folded-towels",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-scrub-brush",
+      "word": "scrub brush",
+      "translation": "洗衣刷",
+      "x": 520,
+      "y": 365,
+      "priority": 3.019,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-scrub-brush",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-brush-bristles",
+      "word": "brush bristles",
+      "translation": "刷毛",
+      "x": 529,
+      "y": 391,
+      "priority": 5.02,
+      "minLevel": 4,
+      "sourceVisualRegion": "home-laundry-region-brush-bristles",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-wooden-countertop",
+      "word": "wooden countertop",
+      "translation": "木质台面",
+      "x": 553,
+      "y": 410,
+      "priority": 3.021,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-wooden-countertop",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-utility-sink",
+      "word": "utility sink",
+      "translation": "洗衣池",
+      "x": 681,
+      "y": 415,
+      "priority": 1.022,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-utility-sink",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-faucet",
+      "word": "faucet",
+      "translation": "水龙头",
+      "x": 725,
+      "y": 309,
+      "priority": 2.023,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-faucet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-tap-lever",
+      "word": "tap lever",
+      "translation": "龙头开关手柄",
+      "x": 750,
+      "y": 352,
+      "priority": 5.024,
+      "minLevel": 4,
+      "sourceVisualRegion": "home-laundry-region-tap-lever",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-draining-rack",
+      "word": "draining rack",
+      "translation": "沥水架",
+      "x": 840,
+      "y": 398,
+      "priority": 4.025,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-draining-rack",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-drainpipe",
+      "word": "drainpipe",
+      "translation": "排水管",
+      "x": 739,
+      "y": 551,
+      "priority": 3.026,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-drainpipe",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-metal-bucket",
+      "word": "metal bucket",
+      "translation": "金属水桶",
+      "x": 819,
+      "y": 621,
+      "priority": 2.027,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-metal-bucket",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-cleaning-cloth",
+      "word": "cleaning cloth",
+      "translation": "清洁抹布",
+      "x": 728,
+      "y": 627,
+      "priority": 3.028,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-cleaning-cloth",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-drying-rack",
+      "word": "drying rack",
+      "translation": "晾衣架",
+      "x": 914,
+      "y": 439,
+      "priority": 1.029,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-drying-rack",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-clothespin",
+      "word": "clothespin",
+      "translation": "晾衣夹",
+      "x": 1008,
+      "y": 374,
+      "priority": 3.03,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-clothespin",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-clothes-hanger",
+      "word": "clothes hanger",
+      "translation": "衣架",
+      "x": 1107,
+      "y": 154,
+      "priority": 2.031,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-clothes-hanger",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-button-front-shirt",
+      "word": "button-front shirt",
+      "translation": "前开扣衬衫",
+      "x": 976,
+      "y": 483,
+      "priority": 1.032,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-button-front-shirt",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-shirt-cuff",
+      "word": "shirt cuff",
+      "translation": "衬衫袖口",
+      "x": 1048,
+      "y": 547,
+      "priority": 4.033,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-shirt-cuff",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-jeans",
+      "word": "jeans",
+      "translation": "牛仔裤",
+      "x": 1112,
+      "y": 474,
+      "priority": 1.034,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-jeans",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-trouser-hem",
+      "word": "trouser hem",
+      "translation": "裤脚折边",
+      "x": 1108,
+      "y": 589,
+      "priority": 5.035,
+      "minLevel": 4,
+      "sourceVisualRegion": "home-laundry-region-trouser-hem",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-wall-peg",
+      "word": "wall peg",
+      "translation": "墙上挂钉",
+      "x": 1023,
+      "y": 125,
+      "priority": 4.036,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-wall-peg",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-hand-towel",
+      "word": "hand towel",
+      "translation": "擦手巾",
+      "x": 947,
+      "y": 259,
+      "priority": 2.037,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-hand-towel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-ironing-board",
+      "word": "ironing board",
+      "translation": "熨衣板",
+      "x": 1258,
+      "y": 453,
+      "priority": 1.038,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-laundry-region-ironing-board",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-board-cover",
+      "word": "board cover",
+      "translation": "熨衣板布套",
+      "x": 1364,
+      "y": 478,
+      "priority": 3.039,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-laundry-region-board-cover",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-folding-legs",
+      "word": "folding legs",
+      "translation": "折叠支腿",
+      "x": 1271,
+      "y": 716,
+      "priority": 2.04,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-folding-legs",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-rubber-foot",
+      "word": "rubber foot",
+      "translation": "防滑橡胶脚套",
+      "x": 1475,
+      "y": 849,
+      "priority": 4.041,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-rubber-foot",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-power-cord",
+      "word": "power cord",
+      "translation": "电源线",
+      "x": 1564,
+      "y": 569,
+      "priority": 4.042,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-laundry-region-power-cord",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-spray-bottle",
+      "word": "spray bottle",
+      "translation": "喷水壶",
+      "x": 1380,
+      "y": 315,
+      "priority": 2.043,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-laundry-region-spray-bottle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-laundry-spray-trigger",
+      "word": "spray trigger",
+      "translation": "喷壶扳机",
+      "x": 1363,
+      "y": 267,
+      "priority": 5.044,
+      "minLevel": 4,
+      "sourceVisualRegion": "home-laundry-region-spray-trigger",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "home-laundry-do-the-laundry",
+      "word": "do the laundry",
+      "translation": "洗衣服"
+    },
+    {
+      "id": "home-laundry-a-load-of-laundry",
+      "word": "a load of laundry",
+      "translation": "一批待洗或一起洗的衣物"
+    },
+    {
+      "id": "home-laundry-sort-the-laundry",
+      "word": "sort the laundry",
+      "translation": "将待洗衣物分类"
+    },
+    {
+      "id": "home-laundry-separate-lights-and-darks",
+      "word": "separate lights and darks",
+      "translation": "把浅色与深色衣物分开"
+    },
+    {
+      "id": "home-laundry-empty-the-pockets",
+      "word": "empty the pockets",
+      "translation": "把口袋掏空"
+    },
+    {
+      "id": "home-laundry-turn-the-garment-inside-out",
+      "word": "turn the garment inside out",
+      "translation": "把衣服翻到反面"
+    },
+    {
+      "id": "home-laundry-check-the-care-label",
+      "word": "check the care label",
+      "translation": "查看洗护标签"
+    },
+    {
+      "id": "home-laundry-pretreat-a-stain",
+      "word": "pretreat a stain",
+      "translation": "预先处理污渍"
+    },
+    {
+      "id": "home-laundry-load-the-washer",
+      "word": "load the washer",
+      "translation": "把衣物放进洗衣机"
+    },
+    {
+      "id": "home-laundry-measure-out-the-detergent",
+      "word": "measure out the detergent",
+      "translation": "量取洗涤剂"
+    },
+    {
+      "id": "home-laundry-select-a-wash-cycle",
+      "word": "select a wash cycle",
+      "translation": "选择洗衣程序"
+    },
+    {
+      "id": "home-laundry-cold-wash",
+      "word": "cold wash",
+      "translation": "冷水洗涤"
+    },
+    {
+      "id": "home-laundry-gentle-cycle",
+      "word": "gentle cycle",
+      "translation": "轻柔洗涤程序"
+    },
+    {
+      "id": "home-laundry-rinse-cycle",
+      "word": "rinse cycle",
+      "translation": "漂洗程序"
+    },
+    {
+      "id": "home-laundry-spin-cycle",
+      "word": "spin cycle",
+      "translation": "脱水程序"
+    },
+    {
+      "id": "home-laundry-extra-rinse",
+      "word": "extra rinse",
+      "translation": "额外漂洗"
+    },
+    {
+      "id": "home-laundry-hand-wash",
+      "word": "hand wash",
+      "translation": "手洗"
+    },
+    {
+      "id": "home-laundry-machine-washable",
+      "word": "machine washable",
+      "translation": "可机洗的"
+    },
+    {
+      "id": "home-laundry-colorfast",
+      "word": "colorfast",
+      "translation": "不易褪色的"
+    },
+    {
+      "id": "home-laundry-unload-the-washer",
+      "word": "unload the washer",
+      "translation": "取出洗好的衣物"
+    },
+    {
+      "id": "home-laundry-shake-out-the-laundry",
+      "word": "shake out the laundry",
+      "translation": "把洗好的衣物抖开"
+    },
+    {
+      "id": "home-laundry-hang-out-the-washing",
+      "word": "hang out the washing",
+      "translation": "把衣物挂起来晾晒"
+    },
+    {
+      "id": "home-laundry-air-dry",
+      "word": "air-dry",
+      "translation": "自然晾干"
+    },
+    {
+      "id": "home-laundry-dry-flat",
+      "word": "dry flat",
+      "translation": "平摊晾干"
+    },
+    {
+      "id": "home-laundry-line-dry",
+      "word": "line dry",
+      "translation": "挂在绳上晾干"
+    },
+    {
+      "id": "home-laundry-tumble-dry-on-low",
+      "word": "tumble dry on low",
+      "translation": "用低温滚筒烘干"
+    },
+    {
+      "id": "home-laundry-clean-the-lint-filter",
+      "word": "clean the lint filter",
+      "translation": "清理绒毛滤网"
+    },
+    {
+      "id": "home-laundry-lint-filter",
+      "word": "lint filter",
+      "translation": "绒毛滤网"
+    },
+    {
+      "id": "home-laundry-fabric-softener",
+      "word": "fabric softener",
+      "translation": "衣物柔顺剂"
+    },
+    {
+      "id": "home-laundry-stain-remover",
+      "word": "stain remover",
+      "translation": "去渍剂"
+    },
+    {
+      "id": "home-laundry-laundry-pod",
+      "word": "laundry pod",
+      "translation": "洗衣凝珠"
+    },
+    {
+      "id": "home-laundry-mesh-laundry-bag",
+      "word": "mesh laundry bag",
+      "translation": "洗衣网袋"
+    },
+    {
+      "id": "home-laundry-steam-iron",
+      "word": "steam iron",
+      "translation": "蒸汽熨斗"
+    },
+    {
+      "id": "home-laundry-smooth-out-the-wrinkles",
+      "word": "smooth out the wrinkles",
+      "translation": "抚平褶皱"
+    },
+    {
+      "id": "home-laundry-fold-the-laundry",
+      "word": "fold the laundry",
+      "translation": "叠衣服"
+    },
+    {
+      "id": "home-laundry-pair-up-the-socks",
+      "word": "pair up the socks",
+      "translation": "把袜子配成对"
+    },
+    {
+      "id": "home-laundry-put-the-clothes-away",
+      "word": "put the clothes away",
+      "translation": "把衣服收好"
+    }
+  ],
+  "portals": [
+    {
+      "id": "enter-ironing-station",
+      "label": "Explore the ironing station",
+      "translation": "进入熨烫台",
+      "childSceneId": "ironing-station",
+      "sourceVisualRegion": "home-laundry-region-ironing-station",
+      "x": 1455,
+      "y": 361,
+      "width": 47,
+      "height": 85,
+      "portraitMarker": {
+        "x": 1479,
+        "y": 402,
+        "scaleToObject": true
+      },
+      "enterScale": 3.5
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "home-laundry-zone-washer",
+      "title": "Washer and laundry basket",
+      "translation": "洗衣机与洗衣篮",
+      "description": "The closed dark washer window sits above the wicker hamper and its striped sock.",
+      "x": 0,
+      "y": 420,
+      "width": 353,
+      "height": 480,
+      "targetScale": 2.5,
+      "labelIds": [
+        "home-laundry-washing-machine",
+        "home-laundry-washer-door",
+        "home-laundry-door-glass",
+        "home-laundry-detergent-drawer",
+        "home-laundry-cycle-selector",
+        "home-laundry-washer-display",
+        "home-laundry-laundry-basket",
+        "home-laundry-basket-handle",
+        "home-laundry-striped-sock"
+      ]
+    },
+    {
+      "id": "home-laundry-zone-drying-machine",
+      "title": "Tumble dryer",
+      "translation": "滚筒烘干机",
+      "description": "The open door exposes the ribbed drum and its perforated back; the vent grille sits below.",
+      "x": 353,
+      "y": 418,
+      "width": 299,
+      "height": 359,
+      "targetScale": 2.65,
+      "labelIds": [
+        "home-laundry-tumble-dryer",
+        "home-laundry-dryer-door",
+        "home-laundry-dryer-drum",
+        "home-laundry-drum-perforations",
+        "home-laundry-dryer-vent-grille",
+        "home-laundry-dryer-control-dial"
+      ]
+    },
+    {
+      "id": "home-laundry-zone-wash-supplies",
+      "title": "Washing supplies",
+      "translation": "洗涤用品",
+      "description": "A handled jug, clear measuring cup, folded towels and scrub brush stand on the wooden worktop.",
+      "x": 75,
+      "y": 265,
+      "width": 567,
+      "height": 160,
+      "targetScale": 2.8,
+      "labelIds": [
+        "home-laundry-detergent-jug",
+        "home-laundry-bottle-cap",
+        "home-laundry-measuring-cup",
+        "home-laundry-folded-towels",
+        "home-laundry-scrub-brush",
+        "home-laundry-brush-bristles",
+        "home-laundry-wooden-countertop"
+      ]
+    },
+    {
+      "id": "home-laundry-zone-sink",
+      "title": "Utility sink",
+      "translation": "洗衣池",
+      "description": "The faucet and metal draining rack sit above the deep white sink. The bucket, cloth and drainpipe are visible below it.",
+      "x": 632,
+      "y": 250,
+      "width": 269,
+      "height": 482,
+      "targetScale": 2.85,
+      "labelIds": [
+        "home-laundry-utility-sink",
+        "home-laundry-faucet",
+        "home-laundry-tap-lever",
+        "home-laundry-draining-rack",
+        "home-laundry-drainpipe",
+        "home-laundry-metal-bucket",
+        "home-laundry-cleaning-cloth"
+      ]
+    },
+    {
+      "id": "home-laundry-zone-air-drying",
+      "title": "Hanging and air-drying",
+      "translation": "悬挂与晾晒",
+      "description": "A wall rail and an empty wooden hanger sit above the rack holding a pale shirt and blue jeans.",
+      "x": 792,
+      "y": 100,
+      "width": 405,
+      "height": 661,
+      "targetScale": 2.45,
+      "labelIds": [
+        "home-laundry-drying-rack",
+        "home-laundry-clothespin",
+        "home-laundry-clothes-hanger",
+        "home-laundry-button-front-shirt",
+        "home-laundry-shirt-cuff",
+        "home-laundry-jeans",
+        "home-laundry-trouser-hem",
+        "home-laundry-wall-peg",
+        "home-laundry-hand-towel"
+      ]
+    },
+    {
+      "id": "home-laundry-zone-pressing",
+      "title": "Ironing and storage",
+      "translation": "熨烫与收纳",
+      "description": "Follow the floral board cover down to the folding frame, the cord and rubber feet, or look up to the spray bottle on the shelf.",
+      "x": 1165,
+      "y": 239,
+      "width": 435,
+      "height": 641,
+      "targetScale": 2.45,
+      "labelIds": [
+        "home-laundry-ironing-board",
+        "home-laundry-board-cover",
+        "home-laundry-folding-legs",
+        "home-laundry-rubber-foot",
+        "home-laundry-power-cord",
+        "home-laundry-spray-bottle",
+        "home-laundry-spray-trigger"
+      ]
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "home-laundry-washing-machine",
+    "home-laundry-button-front-shirt",
+    "home-laundry-ironing-board"
+  ],
+  "visualRegions": [
+    {
+      "id": "home-laundry-region-washing-machine",
+      "description": "The white washer front where its large circular bezel arcs around the closed porthole.",
+      "kind": "object",
+      "x": 191,
+      "y": 499,
+      "width": 16,
+      "height": 8
+    },
+    {
+      "id": "home-laundry-region-washer-door",
+      "description": "Outer dark rim at the lower right of the closed washer door.",
+      "kind": "part",
+      "x": 289,
+      "y": 602,
+      "width": 10,
+      "height": 22
+    },
+    {
+      "id": "home-laundry-region-door-glass",
+      "description": "Reflective dark pane in the center of the closed washer door.",
+      "kind": "part",
+      "x": 196,
+      "y": 561,
+      "width": 36,
+      "height": 38
+    },
+    {
+      "id": "home-laundry-region-detergent-drawer",
+      "description": "Recessed horizontal pull in the rectangular drawer at the left end of the washer controls.",
+      "kind": "part",
+      "x": 127,
+      "y": 457,
+      "width": 40,
+      "height": 8
+    },
+    {
+      "id": "home-laundry-region-cycle-selector",
+      "description": "Round program dial between the detergent drawer and the black display.",
+      "kind": "part",
+      "x": 220,
+      "y": 446,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "id": "home-laundry-region-washer-display",
+      "description": "Flat black screen to the right of the washer's round selector.",
+      "kind": "part",
+      "x": 283,
+      "y": 445,
+      "width": 28,
+      "height": 10
+    },
+    {
+      "id": "home-laundry-region-laundry-basket",
+      "description": "Woven front wall of the large open clothes basket in the left foreground.",
+      "kind": "object",
+      "x": 41,
+      "y": 779,
+      "width": 72,
+      "height": 52
+    },
+    {
+      "id": "home-laundry-region-basket-handle",
+      "description": "Top of the curved wicker loop rising from the left side of the basket.",
+      "kind": "part",
+      "x": 33,
+      "y": 648,
+      "width": 12,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-striped-sock",
+      "description": "Single navy-and-white striped sock hanging over the basket's near rim.",
+      "kind": "object",
+      "x": 163,
+      "y": 742,
+      "width": 18,
+      "height": 26
+    },
+    {
+      "id": "home-laundry-region-tumble-dryer",
+      "description": "White rounded front surround immediately beside the ribbed steel dryer opening.",
+      "kind": "object",
+      "x": 389,
+      "y": 588,
+      "width": 8,
+      "height": 14
+    },
+    {
+      "id": "home-laundry-region-dryer-door",
+      "description": "White lower-right edge of the dryer door swung out toward the sink.",
+      "kind": "part",
+      "x": 607,
+      "y": 657,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "home-laundry-region-dryer-drum",
+      "description": "Concentric steel inner wall of the exposed tumble-dryer drum.",
+      "kind": "object",
+      "x": 456,
+      "y": 606,
+      "width": 32,
+      "height": 18
+    },
+    {
+      "id": "home-laundry-region-drum-perforations",
+      "description": "Small regularly spaced holes on the rear metal disc inside the drum.",
+      "kind": "part",
+      "x": 437,
+      "y": 534,
+      "width": 26,
+      "height": 22
+    },
+    {
+      "id": "home-laundry-region-dryer-vent-grille",
+      "description": "Rectangular bank of dark horizontal slots below the open drum.",
+      "kind": "part",
+      "x": 544,
+      "y": 720,
+      "width": 32,
+      "height": 20
+    },
+    {
+      "id": "home-laundry-region-dryer-control-dial",
+      "description": "Silver dial on the upper dryer panel, separate from the washer controls.",
+      "kind": "part",
+      "x": 474,
+      "y": 442,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "home-laundry-region-detergent-jug",
+      "description": "Opaque white handled laundry jug to the left of the clear measuring cup.",
+      "kind": "object",
+      "x": 192,
+      "y": 329,
+      "width": 24,
+      "height": 46
+    },
+    {
+      "id": "home-laundry-region-bottle-cap",
+      "description": "Blue screw cap at the top of the white jug.",
+      "kind": "part",
+      "x": 205,
+      "y": 277,
+      "width": 14,
+      "height": 8
+    },
+    {
+      "id": "home-laundry-region-measuring-cup",
+      "description": "Small transparent handled cup between the jug and the towels.",
+      "kind": "object",
+      "x": 278,
+      "y": 366,
+      "width": 18,
+      "height": 24
+    },
+    {
+      "id": "home-laundry-region-folded-towels",
+      "description": "Navy folded terry towel at the top of the three-color stack.",
+      "kind": "object",
+      "x": 355,
+      "y": 319,
+      "width": 46,
+      "height": 16
+    },
+    {
+      "id": "home-laundry-region-scrub-brush",
+      "description": "Curved wooden handle of the bristle brush on the worktop.",
+      "kind": "object",
+      "x": 508,
+      "y": 362,
+      "width": 24,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-brush-bristles",
+      "description": "Short cream bristles touching the counter beneath the wooden handle.",
+      "kind": "part",
+      "x": 516,
+      "y": 388,
+      "width": 26,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-wooden-countertop",
+      "description": "Wooden work surface running over both appliances.",
+      "kind": "object",
+      "x": 530,
+      "y": 407,
+      "width": 46,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-utility-sink",
+      "description": "White front lip of the deep rectangular basin between the dryer and the drying rack.",
+      "kind": "object",
+      "x": 663,
+      "y": 412,
+      "width": 36,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-faucet",
+      "description": "Vertical chrome neck of the gooseneck faucet.",
+      "kind": "object",
+      "x": 723,
+      "y": 297,
+      "width": 4,
+      "height": 24
+    },
+    {
+      "id": "home-laundry-region-tap-lever",
+      "description": "Narrow upright lever on the right of the faucet base.",
+      "kind": "part",
+      "x": 748,
+      "y": 346,
+      "width": 4,
+      "height": 12
+    },
+    {
+      "id": "home-laundry-region-draining-rack",
+      "description": "Short stack of parallel stainless bars on the right rim of the sink.",
+      "kind": "object",
+      "x": 825,
+      "y": 395,
+      "width": 30,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-drainpipe",
+      "description": "Exposed vertical metal pipe directly beneath the white sink.",
+      "kind": "part",
+      "x": 735,
+      "y": 541,
+      "width": 8,
+      "height": 20
+    },
+    {
+      "id": "home-laundry-region-metal-bucket",
+      "description": "Galvanized bucket on the open shelf below the right half of the sink.",
+      "kind": "object",
+      "x": 806,
+      "y": 606,
+      "width": 26,
+      "height": 30
+    },
+    {
+      "id": "home-laundry-region-cleaning-cloth",
+      "description": "Small blue cloth draped over the lower basket under the basin.",
+      "kind": "object",
+      "x": 719,
+      "y": 614,
+      "width": 18,
+      "height": 26
+    },
+    {
+      "id": "home-laundry-region-drying-rack",
+      "description": "Upright white rail on the left side of the freestanding drying rack.",
+      "kind": "object",
+      "x": 912,
+      "y": 430,
+      "width": 4,
+      "height": 18
+    },
+    {
+      "id": "home-laundry-region-clothespin",
+      "description": "The left of the two wooden pegs clipped over the rack's upper bars.",
+      "kind": "object",
+      "x": 1006,
+      "y": 366,
+      "width": 4,
+      "height": 16
+    },
+    {
+      "id": "home-laundry-region-clothes-hanger",
+      "description": "The wooden neck of the empty triangular hanger below the wall rail.",
+      "kind": "object",
+      "x": 1102,
+      "y": 150,
+      "width": 10,
+      "height": 8
+    },
+    {
+      "id": "home-laundry-region-button-front-shirt",
+      "description": "Light-colored shirt hanging at the left of the jeans.",
+      "kind": "object",
+      "x": 966,
+      "y": 471,
+      "width": 20,
+      "height": 24
+    },
+    {
+      "id": "home-laundry-region-shirt-cuff",
+      "description": "Folded cuff at the end of the shirt's right sleeve.",
+      "kind": "part",
+      "x": 1043,
+      "y": 543,
+      "width": 10,
+      "height": 8
+    },
+    {
+      "id": "home-laundry-region-jeans",
+      "description": "Blue denim trousers draped over the right half of the rack.",
+      "kind": "object",
+      "x": 1099,
+      "y": 456,
+      "width": 26,
+      "height": 36
+    },
+    {
+      "id": "home-laundry-region-trouser-hem",
+      "description": "Stitched navy lower edge of the nearer denim trouser leg.",
+      "kind": "part",
+      "x": 1100,
+      "y": 587,
+      "width": 16,
+      "height": 4
+    },
+    {
+      "id": "home-laundry-region-wall-peg",
+      "description": "Unoccupied wooden peg on the wall rail to the right of the hanging towels.",
+      "kind": "part",
+      "x": 1020,
+      "y": 122,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-hand-towel",
+      "description": "Rust-colored towel hanging from the peg rail above the drying rack.",
+      "kind": "object",
+      "x": 937,
+      "y": 242,
+      "width": 20,
+      "height": 34
+    },
+    {
+      "id": "home-laundry-region-ironing-board",
+      "description": "Left half of the long freestanding ironing board, away from the iron.",
+      "kind": "object",
+      "x": 1235,
+      "y": 446,
+      "width": 46,
+      "height": 14
+    },
+    {
+      "id": "home-laundry-region-board-cover",
+      "description": "Floral fabric wrapped over the near lip of the board.",
+      "kind": "part",
+      "x": 1351,
+      "y": 473,
+      "width": 26,
+      "height": 10
+    },
+    {
+      "id": "home-laundry-region-folding-legs",
+      "description": "The flat diagonal metal support rising from the board's left floor foot.",
+      "kind": "part",
+      "x": 1268,
+      "y": 713,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-rubber-foot",
+      "description": "Dark rounded cap at the near end of the right floor bar.",
+      "kind": "part",
+      "x": 1471,
+      "y": 845,
+      "width": 8,
+      "height": 8
+    },
+    {
+      "id": "home-laundry-region-power-cord",
+      "description": "White braided iron cord dropping over the far right edge of the board.",
+      "kind": "part",
+      "x": 1563,
+      "y": 561,
+      "width": 2,
+      "height": 16
+    },
+    {
+      "id": "home-laundry-region-spray-bottle",
+      "description": "The clear bottle beneath the white trigger head on the open shelf.",
+      "kind": "object",
+      "x": 1373,
+      "y": 303,
+      "width": 14,
+      "height": 24
+    },
+    {
+      "id": "home-laundry-region-spray-trigger",
+      "description": "The narrow white trigger projecting downward beneath the spray nozzle.",
+      "kind": "part",
+      "x": 1361,
+      "y": 264,
+      "width": 4,
+      "height": 6
+    },
+    {
+      "id": "home-laundry-region-ironing-station",
+      "description": "Unobstructed blue iron standing upright at the right end of the floral ironing board.",
+      "kind": "object",
+      "x": 1437,
+      "y": 330,
+      "width": 82,
+      "height": 132
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/home-laundry-v1.jpg",
+    "reviewedAssetSha256": "43e383abc1ba68609af067672c2c536946819a6bd6786f637741669abfa63b64",
+    "rationale": "The 1600 by 900 image shows a closed front-loading washer, the separate open dryer drum, a utility sink, hanging shirt and jeans, and a floral ironing board. The two doors, the selector and drawer, and the board legs have distinct points. The steam iron itself is reserved for the ironing-station entrance. Product formulations, cycle settings and a concealed lint filter remain searchable in the scene index.",
+    "previousLabelCount": 50,
+    "retainedLabelCount": 45,
+    "removedLabelCount": 5,
+    "removedExamples": [
+      "lint filter",
+      "fabric softener",
+      "stain remover",
+      "laundry pod",
+      "mesh laundry bag"
+    ]
+  }
+}
