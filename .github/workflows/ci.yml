@@ -13,7 +13,7 @@ env:
   CI: "true"
   BASELINE: 7d0d88609d11dcd27400b2812170cd2528ea0834
   OLD_MANIFEST: d091dc2530be390e5ba6ee3a5b9c9932295225506cd84b7a348b66affc816bf2
-  EXPECTED_PRODUCT: 209dbae10af4dc7aa8077ed3dac8d3243c130cd3
+  EXPECTED_PRODUCT: c182d1cce5f5fdc8acc94a0d50df87bb017cacc1
   PRODUCT: ${{ inputs.candidate }}
 jobs:
   original-photos:
