@@ -86,7 +86,7 @@ jobs:
           openssl cms -encrypt -binary -aes-256-cbc -outform DER \
             -in "$RUNNER_TEMP/baseline-commands.tgz" \
             -out "$RUNNER_TEMP/evidence/baseline-commands.cms" \
-            "$GITHUB_WORKSPACE/candidate-tests/.github/evidence-recipient.crt"
+            "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
           cp "$RUNNER_TEMP/baseline-red.json" "$RUNNER_TEMP/evidence/"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
@@ -145,7 +145,7 @@ jobs:
           openssl cms -encrypt -binary -aes-256-cbc -outform DER \
             -in "$RUNNER_TEMP/candidate-quality-commands.tgz" \
             -out "$RUNNER_TEMP/evidence/candidate-quality-commands.cms" \
-            "$GITHUB_WORKSPACE/product/.github/evidence-recipient.crt"
+            "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
@@ -206,7 +206,7 @@ jobs:
           openssl cms -encrypt -binary -aes-256-cbc -outform DER \
             -in "$RUNNER_TEMP/browser-commands.tgz" \
             -out "$RUNNER_TEMP/evidence/browser-commands.cms" \
-            "$GITHUB_WORKSPACE/product/.github/evidence-recipient.crt"
+            "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
