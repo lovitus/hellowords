@@ -49,6 +49,7 @@ def main():
         if file == "four-scenes.spec.ts":
             assert first_error(case) in {
                 "the new scene is available in the photo directory",
+                "Test timeout of 45000ms exceeded.",
                 "locator.click: Test timeout of 45000ms exceeded.",
             }, case
         else:

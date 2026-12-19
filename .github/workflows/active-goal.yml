@@ -137,8 +137,8 @@ jobs:
           npm run typecheck > "$RUNNER_TEMP/candidate-types.log" 2>&1
           npm run validate:data > "$RUNNER_TEMP/candidate-data.log" 2>&1
           npm run test:unit > "$RUNNER_TEMP/candidate-unit.log" 2>&1
-      - name: Show failed quality command output
-        if: ${{ failure() }}
+      - name: Show quality command output for diagnosis
+        if: ${{ !cancelled() }}
         run: |
           for file in "$RUNNER_TEMP"/candidate-*.log; do
             if [ -f "$file" ]; then
