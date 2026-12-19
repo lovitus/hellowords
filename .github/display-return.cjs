@@ -160,6 +160,8 @@ module.exports = class DisplayReturnReporter {
     const reviewedLocation = file === "shared-photo-point.spec.ts" || (file === "park-workbench-photo-reading.spec.ts"
       && /^(automated-dispensing-cabinet|school-gymnasium-equipment|supermarket-walk-in-cooler) reads/.test(test.title));
     const target = Boolean(contract || indexPagination || officeReturn || infusionPump || reviewedLocation || file === "scene-directory.spec.ts" || file === "hosted-transit-reading.spec.ts"
+      || file === "home-workflows.spec.ts"
+      || (file === "label-zoom-retention.spec.ts" && test.title === "library photo zoom and return keep every leader on a visible object")
       || ["four-scenes.spec.ts", "library-focus.spec.ts", "atlas-overview.spec.ts", "bedroom-photo-reading.spec.ts", "vocabulary-library.spec.ts", "everyday-errands.spec.ts"].includes(file) || manualWorld.target(file, test.title));
     const failures = returning ? result.errors.map(error => classifyReturnError(error, returning.wordId)).filter(Boolean) : [];
     const errors = result.errors.map(e => stripVTControlCharacters(e.message ?? "").split(/\r?\n/, 1)[0].replace(/^Error: /, ""));
