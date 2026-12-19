@@ -10,7 +10,7 @@ import type {
 } from "./labelLayout";
 
 /**
- * Deterministic callout placement for scene words. During continuous desktop
+ * Deterministic callout placement for scene words. During continuous manual
  * zoom the caller can also supply the last painted offsets. Legal old slots
  * are then reserved before the layout looks for alternatives.
  */
@@ -244,7 +244,7 @@ export function computeScenePlacements(
     y: (rect.top + rect.bottom) / 2,
     radius: (rect.right - rect.left) / 2,
   })) : [];
-  const preferredOffsets = viewport.compact ? undefined : options.preferredOffsets;
+  const preferredOffsets = options.preferredOffsets;
   function retainedOffset(id: string) {
     const previous = preferredOffsets?.get(id);
     return options.returningOffsets?.size ? (previous?.layoutOffset ?? previous) : previous;

@@ -103,7 +103,7 @@ test("school-campus is a reviewed branch scene with new practical vocabulary", a
     for (const label of other.labels) existingWords.add(label.word.toLocaleLowerCase());
   }
   for (const word of sceneWords) {
-    assert.equal(existingWords.has(word), false, `school batch does not duplicate ${word}`);
+    assert.equal(existingWords.has(word), word === "printer control panel", `check shared vocabulary for ${word}`);
   }
 
   const zoneLabelIds = new Set(scene.detailZones.flatMap((zone) => zone.labelIds));

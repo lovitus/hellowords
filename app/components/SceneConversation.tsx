@@ -6,6 +6,7 @@ import { SCENE_CONVERSATIONS } from "../domain/sceneConversations";
 const MEDICAL_CONVERSATION_SCENE_IDS = new Set([
   "hospital",
   "hospital-inpatient-bedspace",
+  "ward-nursing-station",
   "hospital-pharmacy",
   "emergency-department",
   "emergency-triage-reception",

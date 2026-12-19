@@ -246,7 +246,7 @@
       "x": 124,
       "y": 528,
       "priority": 1.021,
-      "minLevel": 2,
+      "minLevel": 3,
       "sourceVisualRegion": "hospital-photo-hospital-drawer",
       "lexemeId": "en-d329f11d9a60de9b"
     },
@@ -257,7 +257,7 @@
       "x": 297,
       "y": 580,
       "priority": 1.022,
-      "minLevel": 3,
+      "minLevel": 4,
       "sourceVisualRegion": "hospital-photo-hospital-wheel",
       "lexemeId": "en-ba59926159d2aa25"
     },
@@ -1047,7 +1047,7 @@
       "x": 169,
       "y": 156,
       "priority": 1.096,
-      "minLevel": 0,
+      "minLevel": 3,
       "sourceVisualRegion": "hospital-photo-hospital-circle",
       "lexemeId": "en-8a39178d327e72a9"
     },
@@ -1058,7 +1058,7 @@
       "x": 838,
       "y": 271,
       "priority": 1.097,
-      "minLevel": 0,
+      "minLevel": 3,
       "sourceVisualRegion": "hospital-photo-hospital-white-triangle"
     },
     {
@@ -1068,7 +1068,7 @@
       "x": 1177,
       "y": 227,
       "priority": 1.098,
-      "minLevel": 1,
+      "minLevel": 3,
       "sourceVisualRegion": "hospital-photo-hospital-square",
       "lexemeId": "en-4ba3e8e3765f2970"
     },
@@ -1079,7 +1079,7 @@
       "x": 531,
       "y": 249,
       "priority": 1.099,
-      "minLevel": 1,
+      "minLevel": 3,
       "sourceVisualRegion": "hospital-photo-hospital-hexagon"
     },
     {
@@ -1089,7 +1089,7 @@
       "x": 1494,
       "y": 177,
       "priority": 1.1,
-      "minLevel": 3,
+      "minLevel": 4,
       "sourceVisualRegion": "hospital-photo-hospital-diamond-shape"
     },
     {
@@ -1213,7 +1213,7 @@
       "x": 779,
       "y": 781,
       "priority": 1.112,
-      "minLevel": 1,
+      "minLevel": 3,
       "sourceVisualRegion": "hospital-photo-hospital-floor",
       "lexemeId": "en-a3e1f4935b0919b3"
     },

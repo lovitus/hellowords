@@ -95,7 +95,7 @@ test("office-building exposes the service-core portal on its reviewed right-hand
   assert.deepEqual(office.portals.find((portal) => portal.childSceneId === "service-core"), {
     id: "enter-service-core",
     label: "Enter the service core",
-    translation: "进入设备核心",
+    translation: "进入服务核心筒",
     childSceneId: "service-core",
     sourceVisualRegion: "portal-service-core",
     x: 1320,

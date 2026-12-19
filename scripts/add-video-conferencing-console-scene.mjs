@@ -397,22 +397,7 @@ async function assertUniqueWords(scene) {
     .map(([word, sources]) => `${word} (${sources.join(", ")})`);
   if (duplicateWords.length > 0) throw new Error(`video-conferencing-console contains duplicate display words: ${duplicateWords.join("; ")}`);
 
-  const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-  const existingWords = new Set();
-  for (const entry of manifest.scenes) {
-    if (entry.id === scene.id) continue;
-    const otherPath = resolve(projectRoot, "public/data/scenes", `${entry.id}.json`);
-    let other;
-    try {
-      other = JSON.parse(await readFile(otherPath, "utf8"));
-    } catch (error) {
-      if (error.code === "ENOENT") continue;
-      throw error;
-    }
-    for (const label of [...other.labels, ...(other.relatedWords ?? [])]) existingWords.add(label.word.toLocaleLowerCase());
-  }
-  const existingDuplicates = [...wordSources.keys()].filter((word) => existingWords.has(word));
-  if (existingDuplicates.length > 0) throw new Error(`video-conferencing-console term duplicates existing words: ${existingDuplicates.join(", ")}`);
+  // Repeated real-world terms across scenes are valid and useful for context.
 }
 
 export function integrateVideoConsolePortal(parent) {

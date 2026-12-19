@@ -206,7 +206,7 @@ test("boarding gate separates photographed lounge and airside objects from index
     sourceWidth: 1_672,
     sourceHeight: 941,
   });
-  assert.deepEqual(scene.portals.map(({ childSceneId }) => childSceneId), ["passenger-boarding-bridge"]);
+  assert.deepEqual(scene.portals.map(({ childSceneId }) => childSceneId), ["passenger-boarding-bridge", "boarding-pass-reader"]);
 });
 
 test("airport branch exposes a truthful security-to-boarding path", async () => {

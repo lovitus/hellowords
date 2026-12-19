@@ -754,6 +754,15 @@
       "y": 521,
       "width": 60,
       "height": 30
+    },
+    {
+      "id": "portal-boarding-pass-reader",
+      "description": "Visible entrance to 查看登机扫码闸机.",
+      "kind": "object",
+      "x": 640,
+      "y": 420,
+      "width": 80,
+      "height": 70
     }
   ],
   "detailZones": [
@@ -2151,6 +2160,18 @@
         "scaleToObject": true
       },
       "enterScale": 3.45
+    },
+    {
+      "id": "enter-boarding-pass-reader",
+      "label": "Inspect the boarding pass reader",
+      "translation": "查看登机扫码闸机",
+      "childSceneId": "boarding-pass-reader",
+      "sourceVisualRegion": "portal-boarding-pass-reader",
+      "x": 640,
+      "y": 420,
+      "width": 80,
+      "height": 70,
+      "enterScale": 3.1
     }
   ],
   "portraitOverviewLabelIds": [

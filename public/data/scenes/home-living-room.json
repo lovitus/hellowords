@@ -1,0 +1,818 @@
+{
+  "id": "home-living-room",
+  "title": "Home living room",
+  "translation": "家庭客厅",
+  "subtitle": "Find furniture, media controls and everyday objects around a coffee table",
+  "asset": "/scenes/home-living-room-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "apartment",
+  "portraitOverviewLabelIds": [
+    "home-living-room-cream-sofa",
+    "home-living-room-fiddle-leaf-fig"
+  ],
+  "visualRegions": [
+    {
+      "id": "home-living-room-cream-sofa-region",
+      "description": "Visible cream sofa in the 座椅 area.",
+      "kind": "object",
+      "x": 786,
+      "y": 498,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-sofa-seat-cushion-region",
+      "description": "Visible sofa seat cushion in the 座椅 area.",
+      "kind": "object",
+      "x": 579,
+      "y": 437,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-sofa-back-cushion-region",
+      "description": "Visible sofa back cushion in the 座椅 area.",
+      "kind": "object",
+      "x": 764,
+      "y": 331,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-rust-throw-pillow-region",
+      "description": "Visible rust throw pillow in the 座椅 area.",
+      "kind": "object",
+      "x": 671,
+      "y": 338,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-olive-throw-pillow-region",
+      "description": "Visible olive throw pillow in the 座椅 area.",
+      "kind": "object",
+      "x": 561,
+      "y": 344,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-fiddle-leaf-fig-region",
+      "description": "Visible fiddle-leaf fig in the 绿植与灯光 area.",
+      "kind": "object",
+      "x": 325,
+      "y": 230,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-wicker-plant-basket-region",
+      "description": "Visible wicker plant basket in the 绿植与灯光 area.",
+      "kind": "object",
+      "x": 322,
+      "y": 488,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-floor-lamp-region",
+      "description": "Visible floor lamp in the 绿植与灯光 area.",
+      "kind": "object",
+      "x": 466,
+      "y": 271,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-lampshade-region",
+      "description": "Visible lampshade in the 绿植与灯光 area.",
+      "kind": "object",
+      "x": 475,
+      "y": 150,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-window-curtain-region",
+      "description": "Visible window curtain in the 绿植与灯光 area.",
+      "kind": "object",
+      "x": 14,
+      "y": 40,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-television-region",
+      "description": "Visible television in the 影音角 area.",
+      "kind": "object",
+      "x": 82,
+      "y": 361,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-media-console-region",
+      "description": "Visible media console in the 影音角 area.",
+      "kind": "object",
+      "x": 72,
+      "y": 600,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-game-controller-region",
+      "description": "Visible game controller in the 影音角 area.",
+      "kind": "object",
+      "x": 157,
+      "y": 452,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-black-speaker-region",
+      "description": "Visible black speaker in the 影音角 area.",
+      "kind": "object",
+      "x": 213,
+      "y": 408,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-books-on-the-shelf-region",
+      "description": "Visible books on the shelf in the 影音角 area.",
+      "kind": "part",
+      "x": 146,
+      "y": 533,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-coffee-table-region",
+      "description": "Visible coffee table in the 茶几 area.",
+      "kind": "object",
+      "x": 678,
+      "y": 706,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-table-edge-region",
+      "description": "Visible table edge in the 茶几 area.",
+      "kind": "object",
+      "x": 988,
+      "y": 764,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-television-remote-region",
+      "description": "Visible television remote in the 茶几 area.",
+      "kind": "object",
+      "x": 470,
+      "y": 650,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-remote-control-buttons-region",
+      "description": "Visible remote control buttons in the 茶几 area.",
+      "kind": "object",
+      "x": 518,
+      "y": 597,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-reading-glasses-region",
+      "description": "Visible reading glasses in the 茶几 area.",
+      "kind": "object",
+      "x": 611,
+      "y": 668,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-open-magazine-region",
+      "description": "Visible open magazine in the 阅读与茶 area.",
+      "kind": "object",
+      "x": 875,
+      "y": 676,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-magazine-page-region",
+      "description": "Visible magazine page in the 阅读与茶 area.",
+      "kind": "part",
+      "x": 1032,
+      "y": 657,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-tea-mug-region",
+      "description": "Visible tea mug in the 阅读与茶 area.",
+      "kind": "object",
+      "x": 952,
+      "y": 549,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-mug-handle-region",
+      "description": "Visible mug handle in the 阅读与茶 area.",
+      "kind": "object",
+      "x": 1012,
+      "y": 555,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-ceramic-vase-region",
+      "description": "Visible ceramic vase in the 阅读与茶 area.",
+      "kind": "object",
+      "x": 707,
+      "y": 578,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-green-armchair-region",
+      "description": "Visible green armchair in the 扶手椅和织物 area.",
+      "kind": "object",
+      "x": 1435,
+      "y": 543,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-armchair-wooden-leg-region",
+      "description": "Visible armchair wooden leg in the 扶手椅和织物 area.",
+      "kind": "object",
+      "x": 1490,
+      "y": 692,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-knitted-throw-region",
+      "description": "Visible knitted throw in the 扶手椅和织物 area.",
+      "kind": "object",
+      "x": 1072,
+      "y": 452,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-woven-rug-region",
+      "description": "Visible woven rug in the 扶手椅和织物 area.",
+      "kind": "object",
+      "x": 1198,
+      "y": 816,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "home-living-room-open-shelf-region",
+      "description": "Visible open shelf in the 扶手椅和织物 area.",
+      "kind": "object",
+      "x": 1408,
+      "y": 302,
+      "width": 64,
+      "height": 48
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "home-living-room-zone-seating",
+      "title": "Seating",
+      "translation": "座椅",
+      "description": "Explore the 座椅 objects in this photograph.",
+      "x": 420,
+      "y": 250,
+      "width": 1020,
+      "height": 430,
+      "targetScale": 2.45,
+      "labelIds": [
+        "home-living-room-cream-sofa",
+        "home-living-room-sofa-seat-cushion",
+        "home-living-room-sofa-back-cushion",
+        "home-living-room-rust-throw-pillow",
+        "home-living-room-olive-throw-pillow"
+      ]
+    },
+    {
+      "id": "home-living-room-zone-plants-and-light",
+      "title": "Plants and light",
+      "translation": "绿植与灯光",
+      "description": "Explore the 绿植与灯光 objects in this photograph.",
+      "x": 0,
+      "y": 0,
+      "width": 620,
+      "height": 700,
+      "targetScale": 2.45,
+      "labelIds": [
+        "home-living-room-fiddle-leaf-fig",
+        "home-living-room-wicker-plant-basket",
+        "home-living-room-floor-lamp",
+        "home-living-room-lampshade",
+        "home-living-room-window-curtain"
+      ]
+    },
+    {
+      "id": "home-living-room-zone-media-corner",
+      "title": "Media corner",
+      "translation": "影音角",
+      "description": "Explore the 影音角 objects in this photograph.",
+      "x": 0,
+      "y": 260,
+      "width": 420,
+      "height": 640,
+      "targetScale": 2.55,
+      "labelIds": [
+        "home-living-room-television",
+        "home-living-room-media-console",
+        "home-living-room-game-controller",
+        "home-living-room-black-speaker",
+        "home-living-room-books-on-the-shelf"
+      ]
+    },
+    {
+      "id": "home-living-room-zone-coffee-table",
+      "title": "Coffee table",
+      "translation": "茶几",
+      "description": "Explore the 茶几 objects in this photograph.",
+      "x": 380,
+      "y": 600,
+      "width": 900,
+      "height": 300,
+      "targetScale": 2.75,
+      "labelIds": [
+        "home-living-room-coffee-table",
+        "home-living-room-table-edge",
+        "home-living-room-television-remote",
+        "home-living-room-remote-control-buttons",
+        "home-living-room-reading-glasses"
+      ]
+    },
+    {
+      "id": "home-living-room-zone-reading-and-tea",
+      "title": "Reading and tea",
+      "translation": "阅读与茶",
+      "description": "Explore the 阅读与茶 objects in this photograph.",
+      "x": 620,
+      "y": 560,
+      "width": 700,
+      "height": 300,
+      "targetScale": 2.75,
+      "labelIds": [
+        "home-living-room-open-magazine",
+        "home-living-room-magazine-page",
+        "home-living-room-tea-mug",
+        "home-living-room-mug-handle",
+        "home-living-room-ceramic-vase"
+      ]
+    },
+    {
+      "id": "home-living-room-zone-armchair-and-textiles",
+      "title": "Armchair and textiles",
+      "translation": "扶手椅和织物",
+      "description": "Explore the 扶手椅和织物 objects in this photograph.",
+      "x": 720,
+      "y": 300,
+      "width": 880,
+      "height": 600,
+      "targetScale": 2.5,
+      "labelIds": [
+        "home-living-room-green-armchair",
+        "home-living-room-armchair-wooden-leg",
+        "home-living-room-knitted-throw",
+        "home-living-room-woven-rug",
+        "home-living-room-open-shelf"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/home-living-room-v1.jpg",
+    "reviewedAssetSha256": "b2dd374939381d7dcbbb99d8e8e776c182d13de4b22f36dab3e34c2ce9bb2c20",
+    "rationale": "The final photograph was inspected at native pixels. The scene retains 30 independently visible objects and parts across six bounded vocabulary zones. Unseen states and inferred actions remain searchable in the scene index.",
+    "previousLabelCount": 42,
+    "retainedLabelCount": 30,
+    "removedLabelCount": 12,
+    "removedExamples": [
+      "living room",
+      "sit on the sofa",
+      "turn down the volume"
+    ]
+  },
+  "labels": [
+    {
+      "id": "home-living-room-cream-sofa",
+      "word": "cream sofa",
+      "translation": "米色沙发",
+      "x": 818,
+      "y": 522,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-cream-sofa-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-sofa-seat-cushion",
+      "word": "sofa seat cushion",
+      "translation": "沙发坐垫",
+      "x": 611,
+      "y": 461,
+      "priority": 2,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-living-room-sofa-seat-cushion-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-sofa-back-cushion",
+      "word": "sofa back cushion",
+      "translation": "沙发靠垫",
+      "x": 796,
+      "y": 355,
+      "priority": 3,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-living-room-sofa-back-cushion-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-rust-throw-pillow",
+      "word": "rust throw pillow",
+      "translation": "铁锈色抱枕",
+      "x": 703,
+      "y": 362,
+      "priority": 4,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-living-room-rust-throw-pillow-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-olive-throw-pillow",
+      "word": "olive throw pillow",
+      "translation": "橄榄绿色抱枕",
+      "x": 593,
+      "y": 368,
+      "priority": 5,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-living-room-olive-throw-pillow-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-fiddle-leaf-fig",
+      "word": "fiddle-leaf fig",
+      "translation": "琴叶榕",
+      "x": 357,
+      "y": 254,
+      "priority": 6,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-fiddle-leaf-fig-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-wicker-plant-basket",
+      "word": "wicker plant basket",
+      "translation": "藤编花盆篮",
+      "x": 354,
+      "y": 512,
+      "priority": 7,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-living-room-wicker-plant-basket-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-floor-lamp",
+      "word": "floor lamp",
+      "translation": "落地灯",
+      "x": 498,
+      "y": 295,
+      "priority": 8,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-floor-lamp-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-lampshade",
+      "word": "lampshade",
+      "translation": "灯罩",
+      "x": 507,
+      "y": 174,
+      "priority": 9,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-living-room-lampshade-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-window-curtain",
+      "word": "window curtain",
+      "translation": "窗帘",
+      "x": 46,
+      "y": 64,
+      "priority": 10,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-window-curtain-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-television",
+      "word": "television",
+      "translation": "电视机",
+      "x": 114,
+      "y": 385,
+      "priority": 11,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-television-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-media-console",
+      "word": "media console",
+      "translation": "电视柜",
+      "x": 104,
+      "y": 624,
+      "priority": 12,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-media-console-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-game-controller",
+      "word": "game controller",
+      "translation": "游戏手柄",
+      "x": 189,
+      "y": 476,
+      "priority": 13,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-living-room-game-controller-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-black-speaker",
+      "word": "black speaker",
+      "translation": "黑色音箱",
+      "x": 245,
+      "y": 432,
+      "priority": 14,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-living-room-black-speaker-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-books-on-the-shelf",
+      "word": "books on the shelf",
+      "translation": "搁架上的书",
+      "x": 178,
+      "y": 557,
+      "priority": 15,
+      "minLevel": 4,
+      "sourceVisualRegion": "home-living-room-books-on-the-shelf-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-coffee-table",
+      "word": "coffee table",
+      "translation": "茶几",
+      "x": 710,
+      "y": 730,
+      "priority": 16,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-coffee-table-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-table-edge",
+      "word": "table edge",
+      "translation": "桌沿",
+      "x": 1020,
+      "y": 788,
+      "priority": 17,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-living-room-table-edge-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-television-remote",
+      "word": "television remote",
+      "translation": "电视遥控器",
+      "x": 502,
+      "y": 674,
+      "priority": 18,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-television-remote-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-remote-control-buttons",
+      "word": "remote control buttons",
+      "translation": "遥控器按键",
+      "x": 550,
+      "y": 621,
+      "priority": 19,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-living-room-remote-control-buttons-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-reading-glasses",
+      "word": "reading glasses",
+      "translation": "阅读眼镜",
+      "x": 643,
+      "y": 692,
+      "priority": 20,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-living-room-reading-glasses-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-open-magazine",
+      "word": "open magazine",
+      "translation": "打开的杂志",
+      "x": 907,
+      "y": 700,
+      "priority": 21,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-open-magazine-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-magazine-page",
+      "word": "magazine page",
+      "translation": "杂志页",
+      "x": 1064,
+      "y": 681,
+      "priority": 22,
+      "minLevel": 3,
+      "sourceVisualRegion": "home-living-room-magazine-page-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-tea-mug",
+      "word": "tea mug",
+      "translation": "茶杯",
+      "x": 984,
+      "y": 573,
+      "priority": 23,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-tea-mug-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-mug-handle",
+      "word": "mug handle",
+      "translation": "杯柄",
+      "x": 1044,
+      "y": 579,
+      "priority": 24,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-living-room-mug-handle-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-ceramic-vase",
+      "word": "ceramic vase",
+      "translation": "陶瓷花瓶",
+      "x": 739,
+      "y": 602,
+      "priority": 25,
+      "minLevel": 1,
+      "sourceVisualRegion": "home-living-room-ceramic-vase-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-green-armchair",
+      "word": "green armchair",
+      "translation": "绿色扶手椅",
+      "x": 1467,
+      "y": 567,
+      "priority": 26,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-green-armchair-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-armchair-wooden-leg",
+      "word": "armchair wooden leg",
+      "translation": "扶手椅木腿",
+      "x": 1522,
+      "y": 716,
+      "priority": 27,
+      "minLevel": 2,
+      "sourceVisualRegion": "home-living-room-armchair-wooden-leg-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-knitted-throw",
+      "word": "knitted throw",
+      "translation": "针织盖毯",
+      "x": 1104,
+      "y": 476,
+      "priority": 28,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-knitted-throw-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-woven-rug",
+      "word": "woven rug",
+      "translation": "编织地毯",
+      "x": 1230,
+      "y": 840,
+      "priority": 29,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-woven-rug-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "home-living-room-open-shelf",
+      "word": "open shelf",
+      "translation": "开放式搁架",
+      "x": 1440,
+      "y": 326,
+      "priority": 30,
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-open-shelf-region",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "home-living-room-living-room",
+      "word": "living room",
+      "translation": "客厅",
+      "role": "scene-related"
+    },
+    {
+      "id": "home-living-room-sit-on-the-sofa",
+      "word": "sit on the sofa",
+      "translation": "坐在沙发上",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-turn-down-the-volume",
+      "word": "turn down the volume",
+      "translation": "调低音量",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-change-the-channel",
+      "word": "change the channel",
+      "translation": "换频道",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-put-the-mug-on-the-coffee-table",
+      "word": "put the mug on the coffee table",
+      "translation": "把杯子放到茶几上",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-where-is-the-remote",
+      "word": "where is the remote?",
+      "translation": "遥控器在哪里？",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-sit-in-the-armchair",
+      "word": "sit in the armchair",
+      "translation": "坐在扶手椅上",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-turn-on-the-lamp",
+      "word": "turn on the lamp",
+      "translation": "打开落地灯",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-open-the-curtains",
+      "word": "open the curtains",
+      "translation": "拉开窗帘",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-pick-up-the-remote",
+      "word": "pick up the remote",
+      "translation": "拿起遥控器",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-read-the-magazine",
+      "word": "read the magazine",
+      "translation": "阅读杂志",
+      "role": "process"
+    },
+    {
+      "id": "home-living-room-water-the-plant",
+      "word": "water the plant",
+      "translation": "给植物浇水",
+      "role": "process"
+    }
+  ],
+  "portals": []
+}

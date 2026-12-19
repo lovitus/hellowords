@@ -246,7 +246,7 @@ test("the vocabulary library opens by default, pages through a whole topic and k
 
   const search = library.getByRole("searchbox", { name: "搜索词汇" });
   await search.fill("printed receipt");
-  const receipt = wordRow("printed receipt");
+  const receipt = wordRow("printed receipt").filter({ has: page.getByText("超市收银台工位", { exact: true }) });
   await expect(receipt).toBeInViewport();
   const contextSource = await page.request.get("/data/word-library/context.json");
   expect(contextSource.ok()).toBe(true);
@@ -311,10 +311,15 @@ test("the vocabulary library opens by default, pages through a whole topic and k
     await wordRow(term).getByRole("button").click();
     const detail = page.getByRole("dialog", { name: `${term} 词汇详情`, exact: true });
     await expect(detail).toContainText(meaning);
-    await detail.getByRole("button", { name: /^进入/ }).click();
+    await detail.getByRole("button", { name: /^打开场景：/ }).click();
     await expect(library).toBeHidden();
     await expect(app).toHaveAttribute("data-scene-id", scene);
     await expect(app).toHaveAttribute("data-scene-loading", "false");
+    await page.getByRole("button", { name: "返回词库", exact: true }).click();
+    await expect(detail).toBeVisible();
+    await detail.getByRole("button", { name: "关闭词汇详情" }).click();
+    await expect(search).toHaveValue(term);
+    await library.getByRole("button", { name: "关闭词汇大全" }).click();
   }
   await entry.click();
   await food.click();

@@ -552,6 +552,12 @@ test("screen-space labels reserve the compact minimap and persistent viewer cont
   });
   assert.ok(covered(preview, 195, 665), "the mobile entrance preview has room when it appears");
 
+  const terminal = buildViewerChromeProtectedRegions(390, 780, false, true, {
+    terminalStatusVisible: true,
+  });
+  assert.ok(covered(terminal, 195, 690), "terminal status keeps the central bottom label clear");
+  assert.ok(!covered(phone, 195, 690), "the terminal status is not reserved when it is absent");
+
   const withWordIndex = buildViewerChromeProtectedRegions(1280, 632, true, false, { upperControls: [legend] });
   assert.equal(withWordIndex.length, desktop.length + 1);
   assert.ok(withWordIndex.some((region) => (
@@ -560,4 +566,18 @@ test("screen-space labels reserve the compact minimap and persistent viewer cont
       && region.top === 14
       && region.bottom <= 608
   )), "the open scene word index owns its measured right-side panel");
+
+  const measuredExpandedMap = buildViewerChromeProtectedRegions(1280, 632, false, false, {
+    foldedMinimap: { left: 8, right: 416, top: 6, bottom: 316 },
+  });
+  assert.ok(measuredExpandedMap.some((region) => (
+    region.left === 8 && region.right === 416 && region.top === 6 && region.bottom === 316
+  )), "an expanded minimap uses its rendered rectangle instead of the fallback estimate");
+
+  const measuredWordDock = buildViewerChromeProtectedRegions(1280, 632, false, true, {
+    upperControls: [{ left: 906, right: 1248, top: 90, bottom: 286 }],
+  });
+  assert.ok(measuredWordDock.some((region) => (
+    region.left === 906 && region.right === 1248 && region.top === 90 && region.bottom === 286
+  )), "a mounted word dock can reserve its actual rectangle");
 });

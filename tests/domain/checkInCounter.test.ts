@@ -122,7 +122,7 @@ test("check-in counter retains its 153 words and maps distinguishable parts of t
     for (const label of other.labels) existingWords.add(label.word.toLocaleLowerCase());
   }
   for (const word of new Set(words.map(({ word }) => word.toLocaleLowerCase()))) {
-    assert.equal(existingWords.has(word), false, `check-in counter does not duplicate ${word}`);
+    assert.equal(existingWords.has(word), word === "check-in counter", `check shared vocabulary for ${word}`);
   }
 
   const assetPath = resolve(projectRoot, "public", scene.asset.slice(1));

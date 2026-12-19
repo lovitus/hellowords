@@ -12,7 +12,11 @@ type Picture = {
   point?: [number, number];
 };
 
+export type VisitScene = (id: string, source: "pointer" | "keyboard", card?: { labelId?: string }) => void;
+
 export type WordContexts = Record<string, {
+  anchorId?: string;
+  role?: "scene-related" | "process" | "concept";
   pictures?: Picture[];
   topic?: string;
   related?: string[];
@@ -20,6 +24,17 @@ export type WordContexts = Record<string, {
   practice?: [en: string, zh: string];
   sense?: [definition: string, usage?: string];
 }>;
+
+// Only a scene-book row identifies a particular photograph. A theme cover
+// must never narrow the dictionary's reviewed pictures.
+export function wordMedia(context: WordContexts[string] | undefined, scene?: string) {
+  const pictures = context?.pictures ?? [];
+  const anchorId = scene ? context?.anchorId : undefined;
+  const photos = scene
+    ? pictures.filter(photo => photo.scene === scene && photo.label === anchorId)
+    : pictures;
+  return { photos, anchorId, locatable: Boolean(anchorId || photos.length) };
+}
 
 function ObjectPicture({ photo, detail }: { photo: Picture; detail: boolean }) {
   const { slot } = photo;
@@ -36,19 +51,36 @@ function ObjectPicture({ photo, detail }: { photo: Picture; detail: boolean }) {
   </span>;
 }
 
-export function WordContext({ id, contexts, detail = false }: {
+export function WordContext({ id, contexts, detail = false, visit, preferredScene }: {
   id: string;
   contexts?: WordContexts | null;
   detail?: boolean;
+  visit?: VisitScene;
+  preferredScene?: string;
 }) {
   const context = contexts?.[id];
   if (!context) return null;
-  const { pictures, reading, sense, practice, topic, related } = context;
-  const photos = pictures?.length ? <span className={`wl-object-photos${detail ? " wl-object-photos-large" : ""}`}>
-    {pictures.slice(0, 3).map(photo => <ObjectPicture key={`${photo.scene}/${photo.label}`} photo={photo} detail={detail} />)}
+  const { reading, sense, practice, topic, related } = context;
+  const shownPictures = wordMedia(context, preferredScene).photos.slice(0, detail ? 3 : 1);
+  const photos = shownPictures.length ? <span className={`wl-object-photos${detail ? " wl-object-photos-large" : ""}`}>
+    {shownPictures.map(photo => {
+      const key = `${photo.scene}/${photo.label}`;
+      if (!detail || !visit) return <ObjectPicture key={key} photo={photo} detail={detail} />;
+      return <button key={key} className="wl-locate" type="button"
+        aria-label={`在${photo.place}原图中定位${photo.caption}`}
+        onClick={event => visit(photo.scene, event.detail === 0 ? "keyboard" : "pointer", { labelId: photo.label })}>
+        <ObjectPicture photo={photo} detail />
+        <span>原图定位 <span aria-hidden="true">↗</span></span>
+      </button>;
+    })}
   </span> : null;
+  const scenePreview = detail && preferredScene && !shownPictures.length ? <section className="wl-scene-preview" aria-label="场景预览">
+    <img src={sceneDataUrl(`/scene-previews/${preferredScene}.webp`)} alt="" loading="lazy" decoding="async" />
+    <div><strong>场景预览</strong><span>暂无独立物体配图，可打开场景查看相关词。</span></div>
+  </section> : null;
   if (!detail) return photos;
   return <div className="wl-learning-context">
+    {scenePreview}
     {photos}
     {reading?.length ? <section aria-label="分词读音">
       <h3>分词读音</h3><div className="wl-word-readings">

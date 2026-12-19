@@ -13,11 +13,11 @@
     {
       "sceneId": "airport",
       "model": "OpenAI Codex visual model",
-      "sceneSha256": "5e330fafad75740a743c9601d18e34937ef30022b970c11eb03f3340642c2e82",
+      "sceneSha256": "55fc491f9113b29bf6b0be526fbbd99cab97b007fd76f55a7cc243f1e76c515a",
       "assetSha256": "428e5f9dbcca0f19e8fcedc540a9715362bc55b9b2e51e31d39a4659133f31e1",
       "labelCount": 105,
       "portalCount": 4,
-      "evidenceSha256": "7fe0a3ccaab0bf3d53061f793e26399c4b84f3a83560a265e197ef06f290f011"
+      "evidenceSha256": "ab470b2da6e26289c2dab4026948ee27bd4ebe2106df608ecbbb2fdbe6202b05"
     },
     {
       "sceneId": "airport-apron",
@@ -57,12 +57,12 @@
     },
     {
       "sceneId": "apartment",
-      "model": "Codex visual review",
-      "sceneSha256": "0585a5be4cae9bb04e882bfe4cbb4b04d98e8115dc4c893b96135f37e5e2ec51",
+      "model": "Codex visual review with new entrance audit",
+      "sceneSha256": "446216e30b38ed93271a004c9c664c679b643838bd7fd9769c41c5d9e7f2d51f",
       "assetSha256": "90b90990ed24ec4324aa0b9345a0db650baf1a8bd03267ab6f53d5984d8c5ff2",
       "labelCount": 149,
-      "portalCount": 3,
-      "evidenceSha256": "0fbe846dbce2b92381d7ab588f53144fc45c277ade4037c35d2b3944f04a2eee"
+      "portalCount": 4,
+      "evidenceSha256": "cad080e8a52baa7ff4288d7a8a710ad7b867f3a220cc595e71f2180e6a738138"
     },
     {
       "sceneId": "automated-dispensing-cabinet",
@@ -120,12 +120,21 @@
     },
     {
       "sceneId": "boarding-gate",
-      "model": "OpenAI Codex visual model",
-      "sceneSha256": "da1fb0f83423e10d16c7680a632e5bb9653a57407e4dfe3930b41c1f63bc753e",
+      "model": "Codex visual review with new entrance audit",
+      "sceneSha256": "e4e886c024810a8e5227e5995f8e374ae414c1cb548b8d34b6a32b55f7537e51",
       "assetSha256": "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
       "labelCount": 82,
-      "portalCount": 1,
-      "evidenceSha256": "6836c28709b17721473149ff88b8b47c0be91f06152956a18eabb6a816c0e5bb"
+      "portalCount": 2,
+      "evidenceSha256": "2da5cfbdb1ec588cf9493a1a1ae499b8b74fe02162af2b9364eac2b3c58ad8fe"
+    },
+    {
+      "sceneId": "boarding-pass-reader",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "f07efd146f928d1590ed328c52de36882b3be019537cdbbda465a0168d0d89bf",
+      "assetSha256": "86785d231d0ee739fbb2335bfd652210204b288de0d153b1fa03243791314888",
+      "labelCount": 30,
+      "portalCount": 0,
+      "evidenceSha256": "2f5aeffb9a774e8e5a8ec805e3f9be54d8cd8ef027dc82b521dc8eef703dd4d6"
     },
     {
       "sceneId": "cafe-pastry-case",
@@ -272,9 +281,18 @@
       "evidenceSha256": "3d3bb30acd78eeb1d7134e5ca7caadb5161be0800acae94e183ba8d5ade84f1b"
     },
     {
+      "sceneId": "home-living-room",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "536d187176a3b300c9e1b5245542a1eb50eafdbb91453da69cff8c4099d1cf6d",
+      "assetSha256": "b2dd374939381d7dcbbb99d8e8e776c182d13de4b22f36dab3e34c2ce9bb2c20",
+      "labelCount": 30,
+      "portalCount": 0,
+      "evidenceSha256": "7fef5a805093dd26bae587ee5cee4db754c8bffe1a62079dd102852f2a59b96d"
+    },
+    {
       "sceneId": "hospital",
       "model": "Codex visual review",
-      "sceneSha256": "30fa73d68c906b933b912c4e80a412f0b315f88eaaa5604e5ac108646d61b924",
+      "sceneSha256": "ef444b976e22e4e6cbd0618c905781c609daace5de5bfd3267ec04c66445a5f4",
       "assetSha256": "027bfd9596fe551b513c8cd68ebe487553c1d75f21609c7519b88296460116a8",
       "labelCount": 124,
       "portalCount": 5,
@@ -282,12 +300,12 @@
     },
     {
       "sceneId": "hospital-inpatient-bedspace",
-      "model": "Codex visual review",
-      "sceneSha256": "05c4b26bd902687a7d56435c6706c14d202477ddb2e77c7fbb4310772cf8e951",
+      "model": "Codex visual review with new entrance audit",
+      "sceneSha256": "99693f732e781b204440ae3de37c02b4072513d6c96a55346429a91aaccac82a",
       "assetSha256": "237730a426a5b8406f6b152f1fd719e98c619685e28616eac4731c71fb4df54f",
       "labelCount": 96,
-      "portalCount": 0,
-      "evidenceSha256": "fe325be4f36997139a5c939df8f3c413c6ba9be9a278fd277458fa3a3c0cb848"
+      "portalCount": 1,
+      "evidenceSha256": "09690ee04275eaa575ba5aa44308bfe768d328bc8d12c2ba15a85ad71e6998c0"
     },
     {
       "sceneId": "hospital-pharmacy",
@@ -407,6 +425,15 @@
       "evidenceSha256": "b7755b3b9845ab426527e746ca577460ea29162081a8085cca60ed61c118d0a1"
     },
     {
+      "sceneId": "office-print-station",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "5bc1af62ca9a04e8b7a981f6351564f6b7571c92c789ceda52221b6ada1a18b5",
+      "assetSha256": "da4a9fa88dcf0c35f44dbb1ea9304a70c028037facf8679a7d1658c6f5c7820e",
+      "labelCount": 30,
+      "portalCount": 0,
+      "evidenceSha256": "d52b7aabe4ca70c273473d168437e2093dc6cfd5dd4d7ec8038f2cef534ac086"
+    },
+    {
       "sceneId": "office-refrigerator-interior",
       "model": "Codex visual review",
       "sceneSha256": "313b983ac6b1f165085fafdddef3543b00ac917be17be22358aff3dc2b28fbf4",
@@ -426,12 +453,12 @@
     },
     {
       "sceneId": "open-plan-workstation",
-      "model": "Codex visual review",
-      "sceneSha256": "6832976736c559a2546e7718e970f72af423bae9fe35fd7a5001e418e711fd2e",
+      "model": "Codex visual review with new entrance audit",
+      "sceneSha256": "414d9ebf87f53bbd49cef8ad9b27d5c6fcf648865cb834711cf03296aa0e5bfc",
       "assetSha256": "9acbbe66dd5fb56faa58562c07219f723bb39d12d535648fa7be6e3abcd7f1df",
       "labelCount": 111,
-      "portalCount": 1,
-      "evidenceSha256": "fc1b2df68b7577ecd324982b92c88bfe9750018d38f6891315c7e17d5fefe666"
+      "portalCount": 2,
+      "evidenceSha256": "debcfe88ab371718a88a3017600b08d61048ef0fa8936aa0576aa18c37ff232e"
     },
     {
       "sceneId": "optometry-exam-room",
@@ -648,6 +675,15 @@
       "labelCount": 70,
       "portalCount": 3,
       "evidenceSha256": "bdfa9d4fefc3920774e16aca886c269794feeaeb947043be586bb5f1d56b1335"
+    },
+    {
+      "sceneId": "ward-nursing-station",
+      "model": "OpenAI Codex visual model",
+      "sceneSha256": "5aed860e4058df4faef3fb85b1603f4da7a8ce07b63eb9cbc03a5da70e70f6bc",
+      "assetSha256": "eab5131de2343602da9a37e11b18513c0da4d3ab0a3b902b216a8360b89f5116",
+      "labelCount": 30,
+      "portalCount": 0,
+      "evidenceSha256": "05ed451bc316cd60d7e90b631745fb576e422b1c83526ed520076c37bacb502f"
     }
   ]
 }
