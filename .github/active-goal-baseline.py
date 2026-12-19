@@ -42,7 +42,7 @@ def main():
     expected_files = {"library-focus.spec.ts", "four-scenes.spec.ts"}
     observed = {name: 0 for name in expected_files}
     for case in cases:
-        assert case["status"] == "failed" and case["retry"] == 0, case
+        assert case["status"] in {"failed", "timedOut"} and case["retry"] == 0, case
         file = Path(case["file"]).name
         assert file in expected_files, case
         observed[file] += 1

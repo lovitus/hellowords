@@ -137,6 +137,15 @@ jobs:
           npm run typecheck > "$RUNNER_TEMP/candidate-types.log" 2>&1
           npm run validate:data > "$RUNNER_TEMP/candidate-data.log" 2>&1
           npm run test:unit > "$RUNNER_TEMP/candidate-unit.log" 2>&1
+      - name: Show failed quality command output
+        if: ${{ failure() }}
+        run: |
+          for file in "$RUNNER_TEMP"/candidate-*.log; do
+            if [ -f "$file" ]; then
+              echo "===== $(basename "$file") ====="
+              tail -n 120 "$file"
+            fi
+          done
       - name: Build the candidate once and inventory the shipped files
         working-directory: product
         run: |
