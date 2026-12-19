@@ -1,0 +1,272 @@
+name: Verify active HelloWords goal
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Frozen candidate commit to verify
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  BASELINE: b06eb6fa4ad621cf4cfad547d3934a3914acaca5
+  PRODUCT: ${{ inputs.candidate }}
+
+jobs:
+  baseline-red:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BASELINE }}
+          path: product
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.candidate }}
+          path: candidate-tests
+          fetch-depth: 1
+          sparse-checkout: |
+            tests/domain/labelPlacement.test.ts
+            tests/e2e/library-focus.spec.ts
+            tests/e2e/four-scenes.spec.ts
+            .github/active-goal-baseline.py
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: product/package-lock.json
+      - name: Copy only the regression tests into the frozen baseline
+        run: |
+          cp candidate-tests/tests/domain/labelPlacement.test.ts product/tests/domain/labelPlacement.test.ts
+          cp candidate-tests/tests/e2e/library-focus.spec.ts product/tests/e2e/library-focus.spec.ts
+          cp candidate-tests/tests/e2e/four-scenes.spec.ts product/tests/e2e/four-scenes.spec.ts
+      - name: Install the baseline and build its original product
+        working-directory: product
+        run: |
+          npm ci > "$RUNNER_TEMP/baseline-npm.log" 2>&1
+          GITHUB_SHA="$BASELINE" npm run build > "$RUNNER_TEMP/baseline-build.log" 2>&1
+      - name: Install Chromium for the baseline regression
+        working-directory: product
+        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/baseline-browser.log" 2>&1
+      - name: Run the compact placement and scene-directory baseline regressions
+        working-directory: product
+        run: |
+          set +e
+          ./node_modules/.bin/tsx --test tests/domain/labelPlacement.test.ts > "$RUNNER_TEMP/baseline-unit.log" 2>&1
+          unit=$?
+          ./node_modules/.bin/playwright test tests/e2e/library-focus.spec.ts tests/e2e/four-scenes.spec.ts \
+            --project=chromium --project=mobile-chromium --workers=1 --retries=0 \
+            --reporter=json > "$RUNNER_TEMP/baseline-browser.json" 2> "$RUNNER_TEMP/baseline-e2e.log"
+          browser=$?
+          test "$unit" -ne 0
+          test "$browser" -ne 0
+      - name: Accept only the expected baseline failures
+        run: python candidate-tests/.github/active-goal-baseline.py
+      - name: Encrypt baseline diagnostics
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          tar -czf "$RUNNER_TEMP/baseline-commands.tgz" \
+            "$RUNNER_TEMP/baseline-npm.log" "$RUNNER_TEMP/baseline-build.log" \
+            "$RUNNER_TEMP/baseline-browser.log" "$RUNNER_TEMP/baseline-unit.log" \
+            "$RUNNER_TEMP/baseline-e2e.log"
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER \
+            -in "$RUNNER_TEMP/baseline-commands.tgz" \
+            -out "$RUNNER_TEMP/evidence/baseline-commands.cms" \
+            "$GITHUB_WORKSPACE/candidate-tests/.github/evidence-recipient.crt"
+          cp "$RUNNER_TEMP/baseline-red.json" "$RUNNER_TEMP/evidence/"
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: active-goal-baseline-red
+          path: ${{ runner.temp }}/evidence
+          retention-days: 7
+          if-no-files-found: error
+
+  candidate-quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.candidate }}
+          path: product
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: product/package-lock.json
+      - name: Install the candidate
+        working-directory: product
+        run: npm ci > "$RUNNER_TEMP/candidate-npm.log" 2>&1
+      - name: Run lint, types, data validation, units and SSR
+        working-directory: product
+        run: |
+          npm run lint > "$RUNNER_TEMP/candidate-lint.log" 2>&1
+          npm run typecheck > "$RUNNER_TEMP/candidate-types.log" 2>&1
+          npm run validate:data > "$RUNNER_TEMP/candidate-data.log" 2>&1
+          npm run test:unit > "$RUNNER_TEMP/candidate-unit.log" 2>&1
+      - name: Build the candidate once and inventory the shipped files
+        working-directory: product
+        run: |
+          GITHUB_SHA="$PRODUCT" npm run build > "$RUNNER_TEMP/candidate-build.log" 2>&1
+          GITHUB_SHA="$PRODUCT" npm run analyze:build > "$RUNNER_TEMP/candidate-inventory.log" 2>&1
+          mkdir -p "$RUNNER_TEMP/evidence"
+          cp artifacts/build/dist-manifest.json "$RUNNER_TEMP/evidence/dist-manifest.json"
+      - name: Run SSR against the built candidate
+        working-directory: product
+        run: npm run test:ssr > "$RUNNER_TEMP/candidate-ssr.log" 2>&1
+      - name: Package the candidate production artifact
+        working-directory: product
+        run: tar -czf "$RUNNER_TEMP/candidate-dist.tgz" dist artifacts/build/dist-manifest.json
+      - name: Encrypt candidate quality diagnostics
+        if: ${{ !cancelled() }}
+        run: |
+          tar -czf "$RUNNER_TEMP/candidate-quality-commands.tgz" \
+            "$RUNNER_TEMP/candidate-npm.log" "$RUNNER_TEMP/candidate-lint.log" \
+            "$RUNNER_TEMP/candidate-types.log" "$RUNNER_TEMP/candidate-data.log" \
+            "$RUNNER_TEMP/candidate-unit.log" "$RUNNER_TEMP/candidate-build.log" \
+            "$RUNNER_TEMP/candidate-inventory.log" "$RUNNER_TEMP/candidate-ssr.log"
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER \
+            -in "$RUNNER_TEMP/candidate-quality-commands.tgz" \
+            -out "$RUNNER_TEMP/evidence/candidate-quality-commands.cms" \
+            "$GITHUB_WORKSPACE/product/.github/evidence-recipient.crt"
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: active-goal-candidate-dist
+          path: |
+            ${{ runner.temp }}/candidate-dist.tgz
+            ${{ runner.temp }}/evidence
+          retention-days: 7
+          if-no-files-found: error
+
+  candidate-browser:
+    needs: candidate-quality
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [chromium, mobile-chromium]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.candidate }}
+          path: product
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: product/package-lock.json
+      - uses: actions/download-artifact@v5
+        with:
+          name: active-goal-candidate-dist
+          path: ${{ runner.temp }}/candidate
+      - name: Install candidate dependencies and restore the single build
+        working-directory: product
+        run: |
+          npm ci > "$RUNNER_TEMP/browser-npm.log" 2>&1
+          tar -xzf "$RUNNER_TEMP/candidate/candidate-dist.tgz"
+      - name: Install the browser
+        working-directory: product
+        run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/browser-install.log" 2>&1
+      - name: Run the complete browser suite on the received candidate build
+        working-directory: product
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          ./node_modules/.bin/playwright test tests/e2e --project="$DEVICE" \
+            --workers=1 --retries=0 --reporter=json > "$RUNNER_TEMP/browser.json" 2> "$RUNNER_TEMP/browser.log"
+          jq -e '.stats.unexpected == 0 and (.suites | length) > 0' "$RUNNER_TEMP/browser.json"
+          cp "$RUNNER_TEMP/browser.json" "$RUNNER_TEMP/evidence/browser-${DEVICE}.json"
+      - name: Encrypt browser diagnostics
+        if: ${{ !cancelled() }}
+        run: |
+          tar -czf "$RUNNER_TEMP/browser-commands.tgz" \
+            "$RUNNER_TEMP/browser-npm.log" "$RUNNER_TEMP/browser-install.log" "$RUNNER_TEMP/browser.log"
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER \
+            -in "$RUNNER_TEMP/browser-commands.tgz" \
+            -out "$RUNNER_TEMP/evidence/browser-commands.cms" \
+            "$GITHUB_WORKSPACE/product/.github/evidence-recipient.crt"
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: active-goal-browser-${{ matrix.device }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 7
+          if-no-files-found: error
+
+  candidate-review:
+    needs: [candidate-quality, candidate-browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.candidate }}
+          path: product
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: active-goal-*
+          path: ${{ runner.temp }}/artifacts
+          merge-multiple: true
+      - name: Review the build receipt and both browser receipts
+        run: |
+          test -s "$RUNNER_TEMP/artifacts/dist-manifest.json"
+          test -s "$RUNNER_TEMP/artifacts/browser-chromium.json"
+          test -s "$RUNNER_TEMP/artifacts/browser-mobile-chromium.json"
+          jq -e --arg sha "$PRODUCT" '.gitSha == $sha' "$RUNNER_TEMP/artifacts/dist-manifest.json"
+          jq -e '.stats.unexpected == 0' "$RUNNER_TEMP/artifacts/browser-chromium.json"
+          jq -e '.stats.unexpected == 0' "$RUNNER_TEMP/artifacts/browser-mobile-chromium.json"
+          test -s "$RUNNER_TEMP/artifacts/candidate-quality-commands.cms"
+          test -s "$RUNNER_TEMP/artifacts/browser-commands.cms"
+      - name: Publish the verification summary
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<EOF
+          | Gate | Source |
+          |---|---|
+          | Baseline regressions | $BASELINE |
+          | Candidate | $PRODUCT |
+          | Browser projects | chromium, mobile-chromium |
+          | Evidence | encrypted artifacts retained for 7 days |
+          EOF
+
+# Active-goal cursor, 2026-12-19 Asia/Singapore
+#
+# Current candidate worktree: /Volumes/micron512g/code/hellowords
+# Baseline: b06eb6fa4ad621cf4cfad547d3934a3914acaca5
+#
+# This batch adds measured viewer-overlay protection in SceneViewport. The
+# expanded and collapsed minimap, portal preview, scene-word index, word dock,
+# point-choice dock and terminal-depth status now contribute their rendered
+# stage-relative rectangles to label collision avoidance. A child-list observer
+# re-measures overlays when React mounts or removes them. A ResizeObserver also
+# follows mounted overlay size changes. The screen-space unit suite covers
+# measured minimap and word-dock rectangles.
+#
+# Existing batch content remains in the same candidate worktree. It includes
+# scene-word spatial/related filters, four new reviewed scenes, hospital,
+# airport, office and home terminology corrections, and end-scene zoom status.
+# Cross-scene vocabulary reuse is intentional. The library must keep the scene
+# path visible so identical English terms remain understandable in context.
+#
+# Local evidence so far: typecheck PASS, lint PASS, focused screen-space unit
+# suite PASS (21 tests), git diff --check PASS. Hosted verification, full E2E,
+# final freeze, one candidate commit and the single public release remain
+# outstanding. No version has been published for this batch.
