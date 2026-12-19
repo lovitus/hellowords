@@ -399,21 +399,21 @@ const baggagePortal = {
   translation: "进入行李提取区",
   childSceneId: "baggage-claim",
   sourceVisualRegion: "baggage-claim",
-  x: 950,
-  y: 360,
-  width: 600,
-  height: 450,
+  x: 1130,
+  y: 646,
+  width: 430,
+  height: 214,
   enterScale: 3.4,
 };
 
 const baggageParentVisualRegion = {
   id: "baggage-claim",
-  description: "The right-hand arrivals carousel, visible suitcases and silver centre island with greenery.",
+  description: "Foreground arrivals carousel, suitcases, silver island and adjacent floor. The entrance targets the luggage belt below the seating and aircraft.",
   kind: "object",
   x: 940,
-  y: 350,
+  y: 540,
   width: 660,
-  height: 550,
+  height: 360,
 };
 
 async function updateAirport() {

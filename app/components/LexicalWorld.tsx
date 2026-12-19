@@ -17,12 +17,14 @@ import {
 } from "../lib/lexical-world-repository";
 import { SemanticZoomField } from "./SemanticZoomField";
 import { VocabularyLibrary } from "./VocabularyLibrary";
+import type { VisitScene } from "./LibraryWordContext";
 import "./lexical-world.css";
 
 export interface LexicalWorldProps {
   open: boolean;
   onClose: () => void;
-  onVisitScene?: (id: string, source: "pointer" | "keyboard") => void;
+  onVisitScene?: VisitScene;
+  inspectingPhoto?: boolean;
   openMap?: boolean;
   /** Only spatial max-scale entries may shrink back into their source scene. */
   onZoomOutBoundary?: () => void;
@@ -86,13 +88,14 @@ function focusableElements(container: HTMLElement): HTMLElement[] {
 }
 
 export function LexicalWorld(props: LexicalWorldProps) {
-  return props.open ? <LexicalSession {...props} /> : null;
+  return props.open || props.inspectingPhoto ? <LexicalSession {...props} /> : null;
 }
 
 function LexicalSession(props: LexicalWorldProps) {
   const [map, setMap] = useState(Boolean(props.openMap || (props.entryMode && props.entryMode !== "global")));
   return <>
-    <VocabularyLibrary active={!map} onClose={props.onClose} onOpenMap={() => setMap(true)}
+    <VocabularyLibrary active={!map} inspectingPhoto={props.inspectingPhoto}
+      onClose={props.onClose} onOpenMap={() => setMap(true)}
       onVisitScene={props.onVisitScene} initialFocus={props.initialFocus} />
     {map && <SemanticWorld {...props} onOpenLibrary={() => setMap(false)} />}
   </>;

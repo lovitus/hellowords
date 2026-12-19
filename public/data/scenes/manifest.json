@@ -63,6 +63,12 @@
       "translation": "公寓"
     },
     {
+      "id": "home-living-room",
+      "title": "Home living room",
+      "parentId": "apartment",
+      "translation": "家庭客厅"
+    },
+    {
       "id": "kitchen",
       "title": "Kitchen",
       "parentId": "apartment",
@@ -217,6 +223,12 @@
       "title": "Hospital inpatient bedspace",
       "parentId": "emergency-department",
       "translation": "医院住院床位区"
+    },
+    {
+      "id": "ward-nursing-station",
+      "title": "Ward nursing station",
+      "parentId": "hospital-inpatient-bedspace",
+      "translation": "病区护士站"
     },
     {
       "id": "bedside-monitor-station",
@@ -379,6 +391,12 @@
       "title": "Open-plan workstation",
       "parentId": "office-building",
       "translation": "开放式办公工位"
+    },
+    {
+      "id": "office-print-station",
+      "title": "Office print station",
+      "parentId": "open-plan-workstation",
+      "translation": "办公打印区"
     },
     {
       "id": "office-reception-lobby",
@@ -672,7 +690,7 @@
       "id": "service-core",
       "title": "Office service core",
       "parentId": "office-building",
-      "translation": "写字楼设备核心"
+      "translation": "写字楼服务核心筒"
     },
     {
       "id": "warehouse-loading-dock",
@@ -733,6 +751,12 @@
       "title": "Boarding gate",
       "parentId": "security-checkpoint",
       "translation": "登机口"
+    },
+    {
+      "id": "boarding-pass-reader",
+      "title": "Boarding pass reader",
+      "parentId": "boarding-gate",
+      "translation": "登机扫码闸机"
     },
     {
       "id": "passenger-boarding-bridge",

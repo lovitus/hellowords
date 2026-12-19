@@ -1,0 +1,881 @@
+{
+  "id": "boarding-pass-reader",
+  "title": "Boarding pass reader",
+  "translation": "登机扫码闸机",
+  "subtitle": "Scan travel documents, pass the barrier and take a small suitcase through",
+  "asset": "/scenes/boarding-pass-reader-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "boarding-gate",
+  "portraitOverviewLabelIds": [
+    "boarding-pass-reader-boarding-pass-reader",
+    "boarding-pass-reader-navy-passport"
+  ],
+  "visualRegions": [
+    {
+      "id": "boarding-pass-reader-boarding-pass-reader-region",
+      "description": "Visible boarding pass reader in the 扫码设备 area.",
+      "kind": "object",
+      "x": 565,
+      "y": 328,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-illuminated-scan-window-region",
+      "description": "Visible scan window in the 扫码设备 area.",
+      "kind": "object",
+      "x": 642,
+      "y": 410,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-scanner-light-region",
+      "description": "Visible scanner light in the 扫码设备 area.",
+      "kind": "part",
+      "x": 612,
+      "y": 373,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-green-arrow-region",
+      "description": "Visible green arrow in the 扫码设备 area.",
+      "kind": "object",
+      "x": 690,
+      "y": 488,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-metal-gate-housing-region",
+      "description": "Visible metal gate housing in the 扫码设备 area.",
+      "kind": "object",
+      "x": 705,
+      "y": 702,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-navy-passport-region",
+      "description": "Visible navy passport in the 旅行证件 area.",
+      "kind": "object",
+      "x": 79,
+      "y": 494,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-gold-globe-emblem-region",
+      "description": "Visible gold globe emblem in the 旅行证件 area.",
+      "kind": "object",
+      "x": 110,
+      "y": 451,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-passport-pages-region",
+      "description": "Visible passport pages in the 旅行证件 area.",
+      "kind": "part",
+      "x": 147,
+      "y": 512,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-paper-boarding-pass-region",
+      "description": "Visible paper boarding pass in the 旅行证件 area.",
+      "kind": "object",
+      "x": 218,
+      "y": 432,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-printed-barcode-region",
+      "description": "Visible barcode in the 旅行证件 area.",
+      "kind": "object",
+      "x": 254,
+      "y": 481,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-smartphone-region",
+      "description": "Visible smartphone in the 旅行证件 area.",
+      "kind": "object",
+      "x": 371,
+      "y": 442,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-qr-code-region",
+      "description": "Visible QR code in the 旅行证件 area.",
+      "kind": "object",
+      "x": 331,
+      "y": 410,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-gooseneck-microphone-region",
+      "description": "Visible desk mic in the 登机口工作台 area.",
+      "kind": "object",
+      "x": 142,
+      "y": 163,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-microphone-grille-region",
+      "description": "Visible microphone grille in the 登机口工作台 area.",
+      "kind": "object",
+      "x": 193,
+      "y": 115,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-flexible-neck-region",
+      "description": "Visible flexible neck in the 登机口工作台 area.",
+      "kind": "part",
+      "x": 123,
+      "y": 221,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-tabletop-microphone-base-region",
+      "description": "Visible tabletop microphone base in the 登机口工作台 area.",
+      "kind": "object",
+      "x": 127,
+      "y": 334,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-two-way-radio-region",
+      "description": "Visible two-way radio in the 登机口工作台 area.",
+      "kind": "object",
+      "x": 317,
+      "y": 280,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-radio-aerial-region",
+      "description": "Visible radio aerial in the 登机口工作台 area.",
+      "kind": "object",
+      "x": 314,
+      "y": 147,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-glass-swing-barrier-region",
+      "description": "Visible swing gate in the 通过闸机 area.",
+      "kind": "object",
+      "x": 887,
+      "y": 484,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-rounded-glass-corner-region",
+      "description": "Visible rounded glass corner in the 通过闸机 area.",
+      "kind": "part",
+      "x": 745,
+      "y": 301,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-barrier-hinge-region",
+      "description": "Visible barrier hinge in the 通过闸机 area.",
+      "kind": "object",
+      "x": 1092,
+      "y": 340,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-stainless-steel-post-region",
+      "description": "Visible steel post in the 通过闸机 area.",
+      "kind": "object",
+      "x": 1121,
+      "y": 560,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-retractable-queue-belt-region",
+      "description": "Visible queue strap in the 通过闸机 area.",
+      "kind": "object",
+      "x": 1074,
+      "y": 190,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-teal-carry-on-suitcase-region",
+      "description": "Visible carry-on in the 随身行李 area.",
+      "kind": "object",
+      "x": 1439,
+      "y": 734,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-telescoping-suitcase-handle-region",
+      "description": "Visible telescoping suitcase handle in the 随身行李 area.",
+      "kind": "object",
+      "x": 1436,
+      "y": 422,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-handle-release-button-region",
+      "description": "Visible handle release button in the 随身行李 area.",
+      "kind": "part",
+      "x": 1393,
+      "y": 312,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-yellow-luggage-tag-region",
+      "description": "Visible yellow luggage tag in the 随身行李 area.",
+      "kind": "object",
+      "x": 1374,
+      "y": 557,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-front-zip-pocket-region",
+      "description": "Visible zip pocket in the 随身行李 area.",
+      "kind": "object",
+      "x": 1319,
+      "y": 687,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-glass-boarding-bridge-region",
+      "description": "Visible jetway in the 闸机后方 area.",
+      "kind": "object",
+      "x": 698,
+      "y": 218,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-walkway-handrail-region",
+      "description": "Visible walkway handrail in the 闸机后方 area.",
+      "kind": "object",
+      "x": 878,
+      "y": 128,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-aircraft-entrance-region",
+      "description": "Visible aircraft entrance in the 闸机后方 area.",
+      "kind": "object",
+      "x": 703,
+      "y": 95,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-terminal-seating-region",
+      "description": "Visible terminal seating in the 闸机后方 area.",
+      "kind": "object",
+      "x": 1436,
+      "y": 180,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "boarding-pass-reader-parked-airliner-region",
+      "description": "Visible airliner in the 闸机后方 area.",
+      "kind": "object",
+      "x": 1326,
+      "y": 70,
+      "width": 64,
+      "height": 48
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "boarding-pass-reader-zone-at-the-scanner",
+      "title": "At the scanner",
+      "translation": "扫码设备",
+      "description": "Explore the 扫码设备 objects in this photograph.",
+      "x": 520,
+      "y": 260,
+      "width": 430,
+      "height": 620,
+      "targetScale": 2.75,
+      "labelIds": [
+        "boarding-pass-reader-boarding-pass-reader",
+        "boarding-pass-reader-illuminated-scan-window",
+        "boarding-pass-reader-scanner-light",
+        "boarding-pass-reader-green-arrow",
+        "boarding-pass-reader-metal-gate-housing"
+      ]
+    },
+    {
+      "id": "boarding-pass-reader-zone-travel-documents",
+      "title": "Travel documents",
+      "translation": "旅行证件",
+      "description": "Explore the 旅行证件 objects in this photograph.",
+      "x": 0,
+      "y": 390,
+      "width": 470,
+      "height": 360,
+      "targetScale": 2.75,
+      "labelIds": [
+        "boarding-pass-reader-navy-passport",
+        "boarding-pass-reader-gold-globe-emblem",
+        "boarding-pass-reader-passport-pages",
+        "boarding-pass-reader-paper-boarding-pass",
+        "boarding-pass-reader-printed-barcode",
+        "boarding-pass-reader-smartphone",
+        "boarding-pass-reader-qr-code"
+      ]
+    },
+    {
+      "id": "boarding-pass-reader-zone-gate-agent-counter",
+      "title": "Gate agent counter",
+      "translation": "登机口工作台",
+      "description": "Explore the 登机口工作台 objects in this photograph.",
+      "x": 0,
+      "y": 80,
+      "width": 470,
+      "height": 410,
+      "targetScale": 2.55,
+      "labelIds": [
+        "boarding-pass-reader-gooseneck-microphone",
+        "boarding-pass-reader-microphone-grille",
+        "boarding-pass-reader-flexible-neck",
+        "boarding-pass-reader-tabletop-microphone-base",
+        "boarding-pass-reader-two-way-radio",
+        "boarding-pass-reader-radio-aerial"
+      ]
+    },
+    {
+      "id": "boarding-pass-reader-zone-through-the-lane",
+      "title": "Through the lane",
+      "translation": "通过闸机",
+      "description": "Explore the 通过闸机 objects in this photograph.",
+      "x": 770,
+      "y": 200,
+      "width": 500,
+      "height": 520,
+      "targetScale": 2.5,
+      "labelIds": [
+        "boarding-pass-reader-glass-swing-barrier",
+        "boarding-pass-reader-rounded-glass-corner",
+        "boarding-pass-reader-barrier-hinge",
+        "boarding-pass-reader-stainless-steel-post",
+        "boarding-pass-reader-retractable-queue-belt"
+      ]
+    },
+    {
+      "id": "boarding-pass-reader-zone-cabin-luggage",
+      "title": "Cabin luggage",
+      "translation": "随身行李",
+      "description": "Explore the 随身行李 objects in this photograph.",
+      "x": 1280,
+      "y": 300,
+      "width": 320,
+      "height": 600,
+      "targetScale": 2.7,
+      "labelIds": [
+        "boarding-pass-reader-teal-carry-on-suitcase",
+        "boarding-pass-reader-telescoping-suitcase-handle",
+        "boarding-pass-reader-handle-release-button",
+        "boarding-pass-reader-yellow-luggage-tag",
+        "boarding-pass-reader-front-zip-pocket"
+      ]
+    },
+    {
+      "id": "boarding-pass-reader-zone-beyond-the-gate",
+      "title": "Beyond the gate",
+      "translation": "闸机后方",
+      "description": "Explore the 闸机后方 objects in this photograph.",
+      "x": 620,
+      "y": 0,
+      "width": 980,
+      "height": 330,
+      "targetScale": 2.35,
+      "labelIds": [
+        "boarding-pass-reader-glass-boarding-bridge",
+        "boarding-pass-reader-walkway-handrail",
+        "boarding-pass-reader-aircraft-entrance",
+        "boarding-pass-reader-terminal-seating",
+        "boarding-pass-reader-parked-airliner"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/boarding-pass-reader-v1.jpg",
+    "reviewedAssetSha256": "86785d231d0ee739fbb2335bfd652210204b288de0d153b1fa03243791314888",
+    "rationale": "The final photograph was inspected at native pixels. The scene retains 33 independently visible objects and parts across six bounded vocabulary zones. Unseen states and inferred actions remain searchable in the scene index.",
+    "previousLabelCount": 45,
+    "retainedLabelCount": 33,
+    "removedLabelCount": 12,
+    "removedExamples": [
+      "join the boarding line",
+      "wait for your group",
+      "scan the barcode"
+    ]
+  },
+  "labels": [
+    {
+      "id": "boarding-pass-reader-boarding-pass-reader",
+      "word": "boarding pass reader",
+      "translation": "登机牌读取器",
+      "x": 597,
+      "y": 352,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-boarding-pass-reader-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-illuminated-scan-window",
+      "word": "scan window",
+      "translation": "扫描窗",
+      "x": 674,
+      "y": 434,
+      "priority": 2,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-illuminated-scan-window-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-scanner-light",
+      "word": "scanner light",
+      "translation": "扫码照明灯",
+      "x": 644,
+      "y": 397,
+      "priority": 3,
+      "minLevel": 3,
+      "sourceVisualRegion": "boarding-pass-reader-scanner-light-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-green-arrow",
+      "word": "green arrow",
+      "translation": "绿色箭头",
+      "x": 722,
+      "y": 512,
+      "priority": 4,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-green-arrow-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-metal-gate-housing",
+      "word": "metal gate housing",
+      "translation": "金属闸机外壳",
+      "x": 737,
+      "y": 726,
+      "priority": 5,
+      "minLevel": 2,
+      "sourceVisualRegion": "boarding-pass-reader-metal-gate-housing-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-navy-passport",
+      "word": "navy passport",
+      "translation": "藏蓝色护照",
+      "x": 111,
+      "y": 518,
+      "priority": 6,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-navy-passport-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-gold-globe-emblem",
+      "word": "gold globe emblem",
+      "translation": "金色地球徽记",
+      "x": 142,
+      "y": 475,
+      "priority": 7,
+      "minLevel": 2,
+      "sourceVisualRegion": "boarding-pass-reader-gold-globe-emblem-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-passport-pages",
+      "word": "passport pages",
+      "translation": "护照内页",
+      "x": 179,
+      "y": 536,
+      "priority": 8,
+      "minLevel": 3,
+      "sourceVisualRegion": "boarding-pass-reader-passport-pages-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-paper-boarding-pass",
+      "word": "paper boarding pass",
+      "translation": "纸质登机牌",
+      "x": 250,
+      "y": 456,
+      "priority": 9,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-paper-boarding-pass-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-printed-barcode",
+      "word": "barcode",
+      "translation": "条形码",
+      "x": 286,
+      "y": 505,
+      "priority": 10,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-printed-barcode-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-smartphone",
+      "word": "smartphone",
+      "translation": "智能手机",
+      "x": 403,
+      "y": 466,
+      "priority": 11,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-smartphone-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-qr-code",
+      "word": "QR code",
+      "translation": "二维码",
+      "x": 363,
+      "y": 434,
+      "priority": 12,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-qr-code-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-gooseneck-microphone",
+      "word": "desk mic",
+      "translation": "桌面麦克风",
+      "x": 174,
+      "y": 187,
+      "priority": 13,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-gooseneck-microphone-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-microphone-grille",
+      "word": "microphone grille",
+      "translation": "麦克风网罩",
+      "x": 225,
+      "y": 139,
+      "priority": 14,
+      "minLevel": 2,
+      "sourceVisualRegion": "boarding-pass-reader-microphone-grille-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-flexible-neck",
+      "word": "flexible neck",
+      "translation": "可弯曲支杆",
+      "x": 155,
+      "y": 245,
+      "priority": 15,
+      "minLevel": 3,
+      "sourceVisualRegion": "boarding-pass-reader-flexible-neck-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-tabletop-microphone-base",
+      "word": "tabletop microphone base",
+      "translation": "台式麦克风底座",
+      "x": 159,
+      "y": 358,
+      "priority": 16,
+      "minLevel": 2,
+      "sourceVisualRegion": "boarding-pass-reader-tabletop-microphone-base-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-two-way-radio",
+      "word": "two-way radio",
+      "translation": "双向对讲机",
+      "x": 349,
+      "y": 304,
+      "priority": 17,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-two-way-radio-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-radio-aerial",
+      "word": "radio aerial",
+      "translation": "对讲机天线",
+      "x": 346,
+      "y": 171,
+      "priority": 18,
+      "minLevel": 2,
+      "sourceVisualRegion": "boarding-pass-reader-radio-aerial-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-glass-swing-barrier",
+      "word": "swing gate",
+      "translation": "摆闸门",
+      "x": 919,
+      "y": 508,
+      "priority": 19,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-glass-swing-barrier-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-rounded-glass-corner",
+      "word": "rounded glass corner",
+      "translation": "玻璃圆角",
+      "x": 777,
+      "y": 325,
+      "priority": 20,
+      "minLevel": 3,
+      "sourceVisualRegion": "boarding-pass-reader-rounded-glass-corner-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-barrier-hinge",
+      "word": "barrier hinge",
+      "translation": "闸门铰链",
+      "x": 1124,
+      "y": 364,
+      "priority": 21,
+      "minLevel": 2,
+      "sourceVisualRegion": "boarding-pass-reader-barrier-hinge-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-stainless-steel-post",
+      "word": "steel post",
+      "translation": "钢柱",
+      "x": 1153,
+      "y": 584,
+      "priority": 22,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-stainless-steel-post-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-retractable-queue-belt",
+      "word": "queue strap",
+      "translation": "排队隔离带",
+      "x": 1106,
+      "y": 214,
+      "priority": 23,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-retractable-queue-belt-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-teal-carry-on-suitcase",
+      "word": "carry-on",
+      "translation": "登机箱",
+      "x": 1471,
+      "y": 758,
+      "priority": 24,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-teal-carry-on-suitcase-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-telescoping-suitcase-handle",
+      "word": "telescoping suitcase handle",
+      "translation": "行李箱伸缩拉杆",
+      "x": 1468,
+      "y": 446,
+      "priority": 25,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-telescoping-suitcase-handle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-handle-release-button",
+      "word": "handle release button",
+      "translation": "拉杆解锁按钮",
+      "x": 1425,
+      "y": 336,
+      "priority": 26,
+      "minLevel": 4,
+      "sourceVisualRegion": "boarding-pass-reader-handle-release-button-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-yellow-luggage-tag",
+      "word": "yellow luggage tag",
+      "translation": "黄色行李牌",
+      "x": 1406,
+      "y": 581,
+      "priority": 27,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-yellow-luggage-tag-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-front-zip-pocket",
+      "word": "zip pocket",
+      "translation": "拉链袋",
+      "x": 1351,
+      "y": 711,
+      "priority": 28,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-front-zip-pocket-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-glass-boarding-bridge",
+      "word": "jetway",
+      "translation": "登机廊桥",
+      "x": 730,
+      "y": 242,
+      "priority": 29,
+      "minLevel": 0,
+      "sourceVisualRegion": "boarding-pass-reader-glass-boarding-bridge-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-walkway-handrail",
+      "word": "walkway handrail",
+      "translation": "通道扶手",
+      "x": 910,
+      "y": 152,
+      "priority": 30,
+      "minLevel": 2,
+      "sourceVisualRegion": "boarding-pass-reader-walkway-handrail-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-aircraft-entrance",
+      "word": "aircraft entrance",
+      "translation": "飞机入口",
+      "x": 735,
+      "y": 119,
+      "priority": 31,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-aircraft-entrance-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-terminal-seating",
+      "word": "terminal seating",
+      "translation": "候机座椅",
+      "x": 1468,
+      "y": 204,
+      "priority": 32,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-terminal-seating-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "boarding-pass-reader-parked-airliner",
+      "word": "airliner",
+      "translation": "客机",
+      "x": 1358,
+      "y": 94,
+      "priority": 33,
+      "minLevel": 1,
+      "sourceVisualRegion": "boarding-pass-reader-parked-airliner-region",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "boarding-pass-reader-join-the-boarding-line",
+      "word": "join the boarding line",
+      "translation": "排队登机",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-wait-for-your-group",
+      "word": "wait for your group",
+      "translation": "等候所在组登机",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-scan-the-barcode",
+      "word": "scan the barcode",
+      "translation": "扫描条形码",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-wait-for-the-green-arrow",
+      "word": "wait for the green arrow",
+      "translation": "等待绿色箭头亮起",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-try-the-other-reader",
+      "word": "try the other reader",
+      "translation": "试试另一台读取器",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-my-pass-won-t-scan",
+      "word": "My pass won't scan.",
+      "translation": "我的登机牌扫不出来。",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-show-your-passport",
+      "word": "show your passport",
+      "translation": "出示护照",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-open-the-barrier",
+      "word": "open the barrier",
+      "translation": "打开闸门",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-keep-your-bag-with-you",
+      "word": "keep your bag with you",
+      "translation": "随身带好行李",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-wait-at-the-gate",
+      "word": "wait at the gate",
+      "translation": "在登机口等候",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-board-the-aircraft",
+      "word": "board the aircraft",
+      "translation": "登上飞机",
+      "role": "process"
+    },
+    {
+      "id": "boarding-pass-reader-follow-the-green-arrow",
+      "word": "follow the green arrow",
+      "translation": "沿绿色箭头前进",
+      "role": "process"
+    }
+  ],
+  "portals": []
+}

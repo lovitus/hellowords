@@ -461,12 +461,26 @@ export function portalCueProtectedRegion(
 
 const centeredMarkerOffset: Point = { x: 0, y: 0 };
 
+// Clear edges of the photographed entrances, relative to their centres in
+// source pixels. Only the button moves; zoom still targets the original rect.
+const entranceMarkerOffsets: Readonly<Partial<Record<string, Point>>> = {
+  "enter-boarding-pass-reader": { x: 39, y: 4 },
+  "enter-ward-nursing-station": { x: 32, y: 22 },
+  "enter-office-print-station": { x: 36, y: -36 },
+};
+
 export function portraitPortalButtonSize(portal: Portal, scale: number, viewport: SceneLabelViewport): number | undefined {
   if (!portal.portraitMarker?.scaleToObject || viewport.width > 560 || viewport.width >= viewport.height) return;
   return clamp(Math.min(portal.width, portal.height) * scale, 12, 32);
 }
 
 export function portalMarkerOffset(portal: Portal, scale: number, viewport: SceneLabelViewport): Point {
+  const offset = entranceMarkerOffsets[portal.id];
+  if (offset) {
+    // The button keeps its CSS size when the photo is fitted to a small screen.
+    const markerScale = Math.max(scale, viewport.compact ? 0.68 : 0.94);
+    return { x: offset.x * markerScale, y: offset.y * markerScale };
+  }
   const anchor = portal.portraitMarker;
   if (!anchor || viewport.width > 560 || viewport.width >= viewport.height) return centeredMarkerOffset;
   return {

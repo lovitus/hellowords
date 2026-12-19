@@ -136,6 +136,36 @@ test("placement depends only on the current camera, not on earlier frames", () =
   assert.deepEqual(again, first);
 });
 
+test("compact zoom keeps a remembered callout side when the old slot is still legal", () => {
+  const labels: Label[] = [{
+    id: "stethoscope",
+    word: "stethoscope",
+    translation: "听诊器",
+    x: 195,
+    y: 390,
+    priority: 1,
+    minLevel: 0,
+  }];
+  const viewport = { width: 390, height: 780, compact: true };
+  const edge = { x: -40, y: -390, fit: 1, scale: 2 };
+  const center = { x: 0, y: 0, fit: 1, scale: 1 };
+  const options = { photoSize: { width: 1000, height: 800 } };
+  // The anchor moves from x=350 to x=195 as the reader zooms out.
+  const [initial] = computeScenePlacements(labels, edge, viewport, true, options);
+  const [fresh] = computeScenePlacements(labels, center, viewport, true, options);
+  assert.ok(initial.interactive && initial.offsetX < 0, "only the left side fits at the edge");
+  assert.ok(fresh.interactive && fresh.offsetX > 0, "a fresh layout chooses the right at center");
+
+  const [remembered] = computeScenePlacements(labels, center, viewport, true, {
+    ...options,
+    preferredOffsets: new Map([[labels[0].id, initial]]),
+  });
+
+  assert.equal(remembered.interactive, true);
+  assert.ok(Math.hypot(remembered.offsetX - initial.offsetX, remembered.offsetY - initial.offsetY) < 0.01,
+    "the label should follow its anchor without flipping to the other side");
+});
+
 test("a sparse scene shows every word", () => {
   const labels: Label[] = Array.from({ length: 12 }, (_, index) => ({
     id: `sparse-${index}`,

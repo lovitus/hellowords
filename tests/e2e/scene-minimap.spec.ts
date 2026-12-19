@@ -445,8 +445,9 @@ test("the Apartment minimap focuses named zones and navigates to Bathroom and ba
   );
 
   const roomLinks = minimap.locator(CHILD);
-  await expect(roomLinks.locator("b")).toHaveText(["Kitchen", "Bedroom", "Bathroom"]);
-  for (const name of ["Kitchen", "Bedroom", "Bathroom"]) {
+  const rooms = ["Kitchen", "Bedroom", "Bathroom", "Home living room"];
+  await expect(roomLinks.locator("b")).toHaveText(rooms);
+  for (const name of rooms) {
     await expectReadableMinimapName(minimap.getByRole("button", { name: `进入 ${name}`, exact: true }), name);
   }
   await minimap.getByRole("button", { name: "进入 Bathroom", exact: true }).click();

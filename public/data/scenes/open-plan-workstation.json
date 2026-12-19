@@ -1015,6 +1015,15 @@
       "y": 482,
       "width": 166,
       "height": 24
+    },
+    {
+      "id": "portal-office-print-station",
+      "description": "Visible entrance to 探索办公打印区.",
+      "kind": "object",
+      "x": 500,
+      "y": 425,
+      "width": 100,
+      "height": 80
     }
   ],
   "detailZones": [
@@ -2662,6 +2671,18 @@
         "x": 971,
         "y": 499
       }
+    },
+    {
+      "id": "enter-office-print-station",
+      "label": "Explore the office print station",
+      "translation": "探索办公打印区",
+      "childSceneId": "office-print-station",
+      "sourceVisualRegion": "portal-office-print-station",
+      "x": 500,
+      "y": 425,
+      "width": 100,
+      "height": 80,
+      "enterScale": 3.1
     }
   ]
 }

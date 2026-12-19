@@ -1,0 +1,902 @@
+{
+  "id": "ward-nursing-station",
+  "title": "Ward nursing station",
+  "translation": "病区护士站",
+  "subtitle": "A practical nurses' station with records, tools and a corridor beyond",
+  "asset": "/scenes/ward-nursing-station-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "hospital-inpatient-bedspace",
+  "portraitOverviewLabelIds": [
+    "ward-nursing-station-teal-stethoscope",
+    "ward-nursing-station-chart-clipboard"
+  ],
+  "visualRegions": [
+    {
+      "id": "ward-nursing-station-teal-stethoscope-region",
+      "description": "Visible teal stethoscope in the 测量工具 area.",
+      "kind": "object",
+      "x": 618,
+      "y": 541,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-stethoscope-tubing-region",
+      "description": "Visible stethoscope tubing in the 测量工具 area.",
+      "kind": "object",
+      "x": 580,
+      "y": 661,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-stethoscope-eartip-region",
+      "description": "Visible stethoscope eartip in the 测量工具 area.",
+      "kind": "part",
+      "x": 670,
+      "y": 465,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-metal-ear-tube-region",
+      "description": "Visible metal ear tube in the 测量工具 area.",
+      "kind": "object",
+      "x": 679,
+      "y": 489,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-stethoscope-chestpiece-region",
+      "description": "Visible stethoscope chestpiece in the 测量工具 area.",
+      "kind": "object",
+      "x": 806,
+      "y": 691,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-chart-clipboard-region",
+      "description": "Visible chart clipboard in the 病区文书 area.",
+      "kind": "object",
+      "x": 775,
+      "y": 610,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-blank-chart-region",
+      "description": "Visible blank chart in the 病区文书 area.",
+      "kind": "object",
+      "x": 878,
+      "y": 565,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-clipboard-clamp-region",
+      "description": "Visible clipboard clamp in the 病区文书 area.",
+      "kind": "object",
+      "x": 916,
+      "y": 501,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-hanging-loop-region",
+      "description": "Visible hanging loop in the 病区文书 area.",
+      "kind": "part",
+      "x": 936,
+      "y": 480,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-blue-ballpoint-pen-region",
+      "description": "Visible ballpoint pen in the 病区文书 area.",
+      "kind": "object",
+      "x": 960,
+      "y": 581,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-id-badge-region",
+      "description": "Visible ID badge in the 病区文书 area.",
+      "kind": "object",
+      "x": 1068,
+      "y": 731,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-lanyard-region",
+      "description": "Visible lanyard in the 病区文书 area.",
+      "kind": "object",
+      "x": 1102,
+      "y": 606,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-navy-blood-pressure-cuff-region",
+      "description": "Visible arm cuff in the 血压测量设备 area.",
+      "kind": "object",
+      "x": 1379,
+      "y": 623,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-fastening-strip-region",
+      "description": "Visible fastening strip in the 血压测量设备 area.",
+      "kind": "object",
+      "x": 1283,
+      "y": 627,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-cuff-tubing-region",
+      "description": "Visible cuff tubing in the 血压测量设备 area.",
+      "kind": "object",
+      "x": 1526,
+      "y": 677,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-pressure-gauge-dial-region",
+      "description": "Visible pressure gauge dial in the 血压测量设备 area.",
+      "kind": "object",
+      "x": 1451,
+      "y": 697,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-inflation-bulb-region",
+      "description": "Visible inflation bulb in the 血压测量设备 area.",
+      "kind": "object",
+      "x": 1347,
+      "y": 747,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-sanitizer-dispenser-region",
+      "description": "Visible sanitizer dispenser in the 病区用品 area.",
+      "kind": "object",
+      "x": 1177,
+      "y": 470,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-pump-nozzle-region",
+      "description": "Visible pump nozzle in the 病区用品 area.",
+      "kind": "part",
+      "x": 1146,
+      "y": 359,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-glove-dispenser-region",
+      "description": "Visible glove dispenser in the 病区用品 area.",
+      "kind": "object",
+      "x": 1485,
+      "y": 105,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-blue-examination-gloves-region",
+      "description": "Visible exam gloves in the 病区用品 area.",
+      "kind": "object",
+      "x": 1443,
+      "y": 128,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-nursing-cart-region",
+      "description": "Visible nursing cart in the 病区用品 area.",
+      "kind": "object",
+      "x": 1370,
+      "y": 308,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-digital-thermometer-region",
+      "description": "Visible digital thermometer in the 病区用品 area.",
+      "kind": "object",
+      "x": 1308,
+      "y": 535,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-nurses-desk-region",
+      "description": "Visible nurse's desk in the 接听电话与记录 area.",
+      "kind": "object",
+      "x": 354,
+      "y": 578,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-desk-phone-handset-region",
+      "description": "Visible phone receiver in the 接听电话与记录 area.",
+      "kind": "object",
+      "x": 46,
+      "y": 413,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-curly-phone-cord-region",
+      "description": "Visible curly phone cord in the 接听电话与记录 area.",
+      "kind": "object",
+      "x": 23,
+      "y": 524,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-telephone-keypad-region",
+      "description": "Visible telephone keypad in the 接听电话与记录 area.",
+      "kind": "object",
+      "x": 101,
+      "y": 447,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-computer-display-region",
+      "description": "Visible computer display in the 接听电话与记录 area.",
+      "kind": "object",
+      "x": 353,
+      "y": 353,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-ward-hallway-region",
+      "description": "Visible ward hallway in the 病房走廊 area.",
+      "kind": "object",
+      "x": 903,
+      "y": 281,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-blue-privacy-curtain-region",
+      "description": "Visible bed curtain in the 病房走廊 area.",
+      "kind": "object",
+      "x": 403,
+      "y": 127,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-observation-window-region",
+      "description": "Visible observation window in the 病房走廊 area.",
+      "kind": "object",
+      "x": 246,
+      "y": 123,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-lever-door-handle-region",
+      "description": "Visible lever door handle in the 病房走廊 area.",
+      "kind": "part",
+      "x": 280,
+      "y": 207,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-double-swing-doors-region",
+      "description": "Visible double swing doors in the 病房走廊 area.",
+      "kind": "object",
+      "x": 981,
+      "y": 163,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "ward-nursing-station-ward-clock-region",
+      "description": "Visible ward clock in the 病房走廊 area.",
+      "kind": "object",
+      "x": 1245,
+      "y": 43,
+      "width": 64,
+      "height": 48
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "ward-nursing-station-zone-assessment-tools",
+      "title": "Assessment tools",
+      "translation": "测量工具",
+      "description": "Explore the 测量工具 objects in this photograph.",
+      "x": 560,
+      "y": 420,
+      "width": 470,
+      "height": 430,
+      "targetScale": 2.65,
+      "labelIds": [
+        "ward-nursing-station-teal-stethoscope",
+        "ward-nursing-station-stethoscope-tubing",
+        "ward-nursing-station-stethoscope-eartip",
+        "ward-nursing-station-metal-ear-tube",
+        "ward-nursing-station-stethoscope-chestpiece"
+      ]
+    },
+    {
+      "id": "ward-nursing-station-zone-ward-paperwork",
+      "title": "Ward paperwork",
+      "translation": "病区文书",
+      "description": "Explore the 病区文书 objects in this photograph.",
+      "x": 720,
+      "y": 500,
+      "width": 430,
+      "height": 340,
+      "targetScale": 2.8,
+      "labelIds": [
+        "ward-nursing-station-chart-clipboard",
+        "ward-nursing-station-blank-chart",
+        "ward-nursing-station-clipboard-clamp",
+        "ward-nursing-station-hanging-loop",
+        "ward-nursing-station-blue-ballpoint-pen",
+        "ward-nursing-station-id-badge",
+        "ward-nursing-station-lanyard"
+      ]
+    },
+    {
+      "id": "ward-nursing-station-zone-blood-pressure-equipment",
+      "title": "Blood pressure equipment",
+      "translation": "血压测量设备",
+      "description": "Explore the 血压测量设备 objects in this photograph.",
+      "x": 1240,
+      "y": 520,
+      "width": 360,
+      "height": 380,
+      "targetScale": 2.8,
+      "labelIds": [
+        "ward-nursing-station-navy-blood-pressure-cuff",
+        "ward-nursing-station-fastening-strip",
+        "ward-nursing-station-cuff-tubing",
+        "ward-nursing-station-pressure-gauge-dial",
+        "ward-nursing-station-inflation-bulb"
+      ]
+    },
+    {
+      "id": "ward-nursing-station-zone-ward-supplies",
+      "title": "Ward supplies",
+      "translation": "病区用品",
+      "description": "Explore the 病区用品 objects in this photograph.",
+      "x": 1110,
+      "y": 70,
+      "width": 490,
+      "height": 490,
+      "targetScale": 2.55,
+      "labelIds": [
+        "ward-nursing-station-sanitizer-dispenser",
+        "ward-nursing-station-pump-nozzle",
+        "ward-nursing-station-glove-dispenser",
+        "ward-nursing-station-blue-examination-gloves",
+        "ward-nursing-station-nursing-cart",
+        "ward-nursing-station-digital-thermometer"
+      ]
+    },
+    {
+      "id": "ward-nursing-station-zone-calls-and-records",
+      "title": "Calls and records",
+      "translation": "接听电话与记录",
+      "description": "Explore the 接听电话与记录 objects in this photograph.",
+      "x": 0,
+      "y": 220,
+      "width": 560,
+      "height": 680,
+      "targetScale": 2.55,
+      "labelIds": [
+        "ward-nursing-station-nurses-desk",
+        "ward-nursing-station-desk-phone-handset",
+        "ward-nursing-station-curly-phone-cord",
+        "ward-nursing-station-telephone-keypad",
+        "ward-nursing-station-computer-display"
+      ]
+    },
+    {
+      "id": "ward-nursing-station-zone-along-the-corridor",
+      "title": "Along the corridor",
+      "translation": "病房走廊",
+      "description": "Explore the 病房走廊 objects in this photograph.",
+      "x": 260,
+      "y": 0,
+      "width": 1030,
+      "height": 420,
+      "targetScale": 2.35,
+      "labelIds": [
+        "ward-nursing-station-ward-hallway",
+        "ward-nursing-station-blue-privacy-curtain",
+        "ward-nursing-station-observation-window",
+        "ward-nursing-station-lever-door-handle",
+        "ward-nursing-station-double-swing-doors",
+        "ward-nursing-station-ward-clock"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/ward-nursing-station-v1.jpg",
+    "reviewedAssetSha256": "eab5131de2343602da9a37e11b18513c0da4d3ab0a3b902b216a8360b89f5116",
+    "rationale": "The final photograph was inspected at native pixels. The scene retains 34 independently visible objects and parts across six bounded vocabulary zones. Unseen states and inferred actions remain searchable in the scene index.",
+    "previousLabelCount": 46,
+    "retainedLabelCount": 34,
+    "removedLabelCount": 12,
+    "removedExamples": [
+      "visiting hours",
+      "sign in at the desk",
+      "request a blanket"
+    ]
+  },
+  "labels": [
+    {
+      "id": "ward-nursing-station-teal-stethoscope",
+      "word": "teal stethoscope",
+      "translation": "青绿色听诊器",
+      "x": 650,
+      "y": 565,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-teal-stethoscope-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-stethoscope-tubing",
+      "word": "stethoscope tubing",
+      "translation": "听诊器软管",
+      "x": 612,
+      "y": 685,
+      "priority": 2,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-stethoscope-tubing-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-stethoscope-eartip",
+      "word": "stethoscope eartip",
+      "translation": "听诊器耳塞",
+      "x": 702,
+      "y": 489,
+      "priority": 3,
+      "minLevel": 3,
+      "sourceVisualRegion": "ward-nursing-station-stethoscope-eartip-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-metal-ear-tube",
+      "word": "metal ear tube",
+      "translation": "金属耳管",
+      "x": 711,
+      "y": 513,
+      "priority": 4,
+      "minLevel": 2,
+      "sourceVisualRegion": "ward-nursing-station-metal-ear-tube-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-stethoscope-chestpiece",
+      "word": "stethoscope chestpiece",
+      "translation": "听诊器听头",
+      "x": 838,
+      "y": 715,
+      "priority": 5,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-stethoscope-chestpiece-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-chart-clipboard",
+      "word": "chart clipboard",
+      "translation": "记录板夹",
+      "x": 807,
+      "y": 634,
+      "priority": 6,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-chart-clipboard-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-blank-chart",
+      "word": "blank chart",
+      "translation": "空白记录表",
+      "x": 910,
+      "y": 589,
+      "priority": 7,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-blank-chart-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-clipboard-clamp",
+      "word": "clipboard clamp",
+      "translation": "板夹压片",
+      "x": 948,
+      "y": 525,
+      "priority": 8,
+      "minLevel": 2,
+      "sourceVisualRegion": "ward-nursing-station-clipboard-clamp-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-hanging-loop",
+      "word": "hanging loop",
+      "translation": "悬挂环",
+      "x": 968,
+      "y": 504,
+      "priority": 9,
+      "minLevel": 4,
+      "sourceVisualRegion": "ward-nursing-station-hanging-loop-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-blue-ballpoint-pen",
+      "word": "ballpoint pen",
+      "translation": "圆珠笔",
+      "x": 992,
+      "y": 605,
+      "priority": 10,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-blue-ballpoint-pen-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-id-badge",
+      "word": "ID badge",
+      "translation": "工牌",
+      "x": 1100,
+      "y": 755,
+      "priority": 11,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-id-badge-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-lanyard",
+      "word": "lanyard",
+      "translation": "挂绳",
+      "x": 1134,
+      "y": 630,
+      "priority": 12,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-lanyard-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-navy-blood-pressure-cuff",
+      "word": "arm cuff",
+      "translation": "血压袖带",
+      "x": 1411,
+      "y": 647,
+      "priority": 13,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-navy-blood-pressure-cuff-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-fastening-strip",
+      "word": "fastening strip",
+      "translation": "粘扣带",
+      "x": 1315,
+      "y": 651,
+      "priority": 14,
+      "minLevel": 2,
+      "sourceVisualRegion": "ward-nursing-station-fastening-strip-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-cuff-tubing",
+      "word": "cuff tubing",
+      "translation": "袖带导管",
+      "x": 1558,
+      "y": 701,
+      "priority": 15,
+      "minLevel": 2,
+      "sourceVisualRegion": "ward-nursing-station-cuff-tubing-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-pressure-gauge-dial",
+      "word": "pressure gauge dial",
+      "translation": "压力表盘",
+      "x": 1483,
+      "y": 721,
+      "priority": 16,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-pressure-gauge-dial-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-inflation-bulb",
+      "word": "inflation bulb",
+      "translation": "充气球",
+      "x": 1379,
+      "y": 771,
+      "priority": 17,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-inflation-bulb-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-sanitizer-dispenser",
+      "word": "sanitizer dispenser",
+      "translation": "消毒液按压瓶",
+      "x": 1209,
+      "y": 494,
+      "priority": 18,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-sanitizer-dispenser-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-pump-nozzle",
+      "word": "pump nozzle",
+      "translation": "泵嘴",
+      "x": 1178,
+      "y": 383,
+      "priority": 19,
+      "minLevel": 3,
+      "sourceVisualRegion": "ward-nursing-station-pump-nozzle-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-glove-dispenser",
+      "word": "glove dispenser",
+      "translation": "手套取用盒",
+      "x": 1517,
+      "y": 129,
+      "priority": 20,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-glove-dispenser-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-blue-examination-gloves",
+      "word": "exam gloves",
+      "translation": "检查手套",
+      "x": 1475,
+      "y": 152,
+      "priority": 21,
+      "minLevel": 2,
+      "sourceVisualRegion": "ward-nursing-station-blue-examination-gloves-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-nursing-cart",
+      "word": "nursing cart",
+      "translation": "护理推车",
+      "x": 1402,
+      "y": 332,
+      "priority": 22,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-nursing-cart-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-digital-thermometer",
+      "word": "digital thermometer",
+      "translation": "电子体温计",
+      "x": 1340,
+      "y": 559,
+      "priority": 23,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-digital-thermometer-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-nurses-desk",
+      "word": "nurse's desk",
+      "translation": "护士工作台",
+      "x": 386,
+      "y": 602,
+      "priority": 24,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-nurses-desk-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-desk-phone-handset",
+      "word": "phone receiver",
+      "translation": "电话听筒",
+      "x": 78,
+      "y": 437,
+      "priority": 25,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-desk-phone-handset-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-curly-phone-cord",
+      "word": "curly phone cord",
+      "translation": "电话卷线",
+      "x": 55,
+      "y": 548,
+      "priority": 26,
+      "minLevel": 2,
+      "sourceVisualRegion": "ward-nursing-station-curly-phone-cord-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-telephone-keypad",
+      "word": "telephone keypad",
+      "translation": "电话键盘",
+      "x": 133,
+      "y": 471,
+      "priority": 27,
+      "minLevel": 2,
+      "sourceVisualRegion": "ward-nursing-station-telephone-keypad-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-computer-display",
+      "word": "computer display",
+      "translation": "电脑屏幕",
+      "x": 385,
+      "y": 377,
+      "priority": 28,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-computer-display-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-ward-hallway",
+      "word": "ward hallway",
+      "translation": "病房走廊",
+      "x": 935,
+      "y": 305,
+      "priority": 29,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-ward-hallway-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-blue-privacy-curtain",
+      "word": "bed curtain",
+      "translation": "病床隔帘",
+      "x": 435,
+      "y": 151,
+      "priority": 30,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-blue-privacy-curtain-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-observation-window",
+      "word": "observation window",
+      "translation": "观察窗",
+      "x": 278,
+      "y": 147,
+      "priority": 31,
+      "minLevel": 2,
+      "sourceVisualRegion": "ward-nursing-station-observation-window-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-lever-door-handle",
+      "word": "lever door handle",
+      "translation": "杠杆式门把手",
+      "x": 312,
+      "y": 231,
+      "priority": 32,
+      "minLevel": 3,
+      "sourceVisualRegion": "ward-nursing-station-lever-door-handle-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-double-swing-doors",
+      "word": "double swing doors",
+      "translation": "双扇平开门",
+      "x": 1013,
+      "y": 187,
+      "priority": 33,
+      "minLevel": 1,
+      "sourceVisualRegion": "ward-nursing-station-double-swing-doors-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ward-nursing-station-ward-clock",
+      "word": "ward clock",
+      "translation": "病区挂钟",
+      "x": 1277,
+      "y": 67,
+      "priority": 34,
+      "minLevel": 0,
+      "sourceVisualRegion": "ward-nursing-station-ward-clock-region",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "ward-nursing-station-visiting-hours",
+      "word": "visiting hours",
+      "translation": "探视时间",
+      "role": "concept"
+    },
+    {
+      "id": "ward-nursing-station-sign-in-at-the-desk",
+      "word": "sign in at the desk",
+      "translation": "在服务台登记",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-request-a-blanket",
+      "word": "request a blanket",
+      "translation": "要一条毯子",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-ask-about-discharge",
+      "word": "ask about discharge",
+      "translation": "询问出院事宜",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-patient-handover",
+      "word": "patient handover",
+      "translation": "患者交接",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-call-for-assistance",
+      "word": "call for assistance",
+      "translation": "呼叫帮助",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-check-the-vital-signs",
+      "word": "check the vital signs",
+      "translation": "检查生命体征",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-update-the-chart",
+      "word": "update the chart",
+      "translation": "更新记录表",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-put-on-gloves",
+      "word": "put on gloves",
+      "translation": "戴上手套",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-answer-the-call",
+      "word": "answer the call",
+      "translation": "接听呼叫",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-wheel-the-cart",
+      "word": "wheel the cart",
+      "translation": "推护理车",
+      "role": "process"
+    },
+    {
+      "id": "ward-nursing-station-close-the-curtain",
+      "word": "close the curtain",
+      "translation": "拉上隔帘",
+      "role": "process"
+    }
+  ],
+  "portals": []
+}

@@ -139,7 +139,7 @@ test("a learner enters the bagging counter from the checkout and vocabulary libr
   const detail = page.getByRole("dialog", { name: "red bell pepper 词汇详情", exact: true });
   await expect(detail.locator(".wl-definition")).toHaveText("红甜椒");
   await visit.capture("grocery-bagging-library-word");
-  await visit.activate(detail.getByRole("button", { name: `进入${bagging.zh}`, exact: true }));
+  await visit.activate(detail.getByRole("button", { name: `回到原图并定位：${bagging.zh}`, exact: true }));
   await expect(library).toBeHidden();
   await visit.expectRoom(bagging);
 

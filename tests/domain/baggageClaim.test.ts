@@ -97,20 +97,35 @@ test("baggage claim pairs 84 photographed objects and parts with 48 index entrie
 });
 
 test("airport exposes baggage claim through one reviewed arrival-side portal", async () => {
+  type Rect = { x: number; y: number; width: number; height: number };
   const airport = await readJson<{
-    portals: Array<Record<string, unknown>>;
-    visualRegions: Array<Record<string, unknown>>;
+    portals: Array<Rect & { childSceneId: string; sourceVisualRegion: string }>;
+    visualRegions: Array<Rect & { id: string }>;
   }>("airport.json");
-  assert.deepEqual(airport.portals.find((portal) => portal.childSceneId === "baggage-claim"), {
+  const entrances = airport.portals.filter(portal => portal.childSceneId === "baggage-claim");
+  assert.equal(entrances.length, 1);
+  const [entrance] = entrances;
+  const contains = (r: Rect, x: number, y: number) =>
+    x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height;
+  for (const [x, y] of [[1188, 476], [1269, 459], [1199, 533]]) {
+    assert.ok(!contains(entrance, x, y), "looking at the aircraft or seats must not open baggage claim");
+  }
+  for (const [x, y] of [[1216, 739], [1450, 789], [1505, 856]]) {
+    assert.ok(contains(entrance, x, y), "the foreground cases and belt lead to baggage claim");
+  }
+  const region = airport.visualRegions.find(item => item.id === entrance.sourceVisualRegion);
+  assert.ok(region && contains(region, entrance.x, entrance.y)
+    && contains(region, entrance.x + entrance.width, entrance.y + entrance.height));
+  assert.deepEqual(entrance, {
     id: "enter-baggage-claim",
     label: "Enter baggage claim",
     translation: "进入行李提取区",
     childSceneId: "baggage-claim",
     sourceVisualRegion: "baggage-claim",
-    x: 950,
-    y: 360,
-    width: 600,
-    height: 450,
+    x: 1130,
+    y: 646,
+    width: 430,
+    height: 214,
     enterScale: 3.4,
   });
 });
