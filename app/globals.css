@@ -1665,6 +1665,32 @@ a:focus-visible {
   pointer-events: none;
 }
 
+.scene-depth-status {
+  position: absolute;
+  z-index: 18;
+  left: 50%;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  max-width: min(90vw, 360px);
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(20, 39, 35, 0.68);
+  box-shadow: 0 6px 20px rgba(10, 24, 21, 0.18);
+  color: rgba(255, 255, 252, 0.96);
+  font-size: 0.78rem;
+  font-weight: 680;
+  line-height: 1.25;
+  pointer-events: none;
+  text-align: center;
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+.scene-depth-status[data-depth="terminal"] {
+  border-color: rgba(245, 209, 119, 0.82);
+  background: rgba(66, 54, 27, 0.78);
+}
+
 .world-stage:has(> .scene-conversation-toggle) .scene-cue-legend {
   right: calc(16px + var(--conversation-width) + 8px);
 }
@@ -1907,7 +1933,7 @@ a:focus-visible {
   top: 16px;
   right: 22px;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   width: min(342px, calc(100vw - 44px));
   max-height: min(520px, calc(100dvh - 118px));
   gap: 9px;
@@ -1997,6 +2023,55 @@ a:focus-visible {
 
 .scene-word-index__search input::placeholder {
   color: rgba(97, 116, 111, 0.72);
+}
+
+.scene-word-index__filters {
+  display: flex;
+  min-width: 0;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.scene-word-index__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.scene-word-index__filters button {
+  display: inline-flex;
+  min-height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid rgba(49, 92, 86, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 251, 0.58);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.scene-word-index__filters button[aria-pressed="true"] {
+  border-color: rgba(54, 108, 92, 0.46);
+  background: rgba(219, 239, 224, 0.92);
+  color: var(--sage-dark);
+}
+
+.scene-word-index__filters button:focus-visible,
+.scene-word-index__filters button:hover {
+  border-color: rgba(102, 140, 131, 0.52);
+  outline: none;
+  background: rgba(231, 242, 233, 0.86);
+}
+
+.scene-word-index__filters small {
+  color: rgba(85, 109, 102, 0.78);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .scene-word-index__page,
@@ -2523,6 +2598,13 @@ a:focus-visible {
   .scene-cue-legend > span {
     min-height: 19px;
     padding-right: 5px;
+  }
+
+  .scene-depth-status {
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    padding: 6px 10px;
+    font-size: 0.72rem;
   }
 
   .scene-hotspot-caption {

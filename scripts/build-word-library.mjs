@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { libraryTopics } from "./data/library-topics.mjs";
-import { practice, scenePronunciations } from "./data/library-learning.mjs";
+import { picturePractice, practice, scenePractice, scenePronunciations } from "./data/library-learning.mjs";
 import { writeLibraryPictures } from "./data/library-pictures.mjs";
 
 const root = new URL("../public/data/", import.meta.url);
@@ -16,6 +16,35 @@ const byWord = new Map(entries.map(entry => [entry.displayWord.toLowerCase(), en
 const rows = entries.map(entry => [entry.id, entry.displayWord, entry.meaning, entry.phonetic ?? "", entry.partsOfSpeech, entry.rank]);
 const scenes = (await read("scenes/manifest.json")).scenes;
 const byScene = new Map(scenes.map(scene => [scene.id, scene]));
+const scenePathCache = new Map();
+const practicalSceneGroups = [
+  { id: "hospital", title: "医院", english: "Hospital" },
+  { id: "airport", title: "机场", english: "Airport" },
+  { id: "office-building", title: "写字楼", english: "Office building" },
+  { id: "apartment", title: "家庭", english: "Home" },
+];
+function scenePathFor(id) {
+  const cached = scenePathCache.get(id);
+  if (cached) return cached;
+  const path = [];
+  const visited = new Set();
+  let cursor = id;
+  while (cursor && !visited.has(cursor)) {
+    visited.add(cursor);
+    const scene = byScene.get(cursor);
+    if (!scene) break;
+    path.unshift(scene);
+    cursor = scene.parentId;
+  }
+  scenePathCache.set(id, path);
+  return path;
+}
+function sceneGroupFor(id) {
+  const path = scenePathFor(id);
+  return [...practicalSceneGroups].reverse().find(group => path.some(scene => scene.id === group.id))
+    ?? { id: path.at(-1)?.id ?? id, title: path.at(-1)?.translation ?? path.at(-1)?.title ?? id,
+      english: path.at(-1)?.title ?? id };
+}
 const semantic = await read("semantic/manifest.json");
 for (const topic of semantic.topics) {
   const { nodes } = await read(`semantic/${topic.shard.path}`);
@@ -45,9 +74,22 @@ const topics = libraryTopics.map(([id, section, title, english, scene, vocabular
   return { id, section, title, english, scene, preview: words.slice(0, 4).map(entry => entry.displayWord),
     ids: words.map(entry => entry.id) };
 });
-const sceneIds = ["security-checkpoint", "carry-on-baggage-scanner", "boarding-gate", "supermarket-grocery", "supermarket-checkout-station",
+// Retain the original books and their order. Follow the manifest, including
+// children registered before their parent, when extending the four branches.
+const originalBooks = new Set(["security-checkpoint", "carry-on-baggage-scanner", "boarding-gate", "supermarket-grocery", "supermarket-checkout-station",
   "supermarket-produce-department", "produce-weighing-station", "refrigerated-display-case", "baggage-drop-station",
-  "hospital-reception", "office-building", "home-laundry", "ironing-station", "grocery-bagging"];
+  "hospital-reception", "office-building", "home-laundry", "ironing-station", "grocery-bagging"]);
+const sceneIds = new Set(originalBooks);
+const children = new Map();
+for (const { id, parentId } of scenes) {
+  if (!children.has(parentId)) children.set(parentId, []);
+  children.get(parentId).push(id);
+}
+function includeBranch(id) {
+  sceneIds.add(id);
+  for (const child of children.get(id) ?? []) includeBranch(child);
+}
+for (const rootId of ["hospital", "airport", "office-building", "apartment"]) includeBranch(rootId);
 
 const heteronyms = new Set("bass bow close conduct conflict content contract desert entrance house invalid lead live minute object permit present produce read record refuse separate tear use wind wound".split(" "));
 const ipa = value => value?.replaceAll("ә", "ə").replaceAll(":", "ː").replaceAll("'", "ˈ") ?? "";
@@ -72,7 +114,16 @@ function pronunciation(word, sceneId) {
 
 for (const id of sceneIds) {
   const scene = await read(`scenes/${id}.json`);
-  const words = [...scene.labels, ...(scene.relatedWords ?? [])];
+  // A repeated translation in an index must not obscure an actual object.
+  // Keep distinct senses, and keep separate IDs for the same word in different
+  // places so that a saved card can always reopen the correct photograph.
+  const seen = new Set();
+  const words = [...scene.labels, ...(scene.relatedWords ?? [])].filter(word => {
+    const key = `${word.word.trim().toLowerCase()}\n${word.translation.trim()}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   const ids = words.map(word => `${id}/${word.id}`);
   const labelById = new Map(scene.labels.map(label => [label.id, label]));
   for (const zone of scene.detailZones ?? []) {
@@ -83,21 +134,36 @@ for (const id of sceneIds) {
   for (const [index, word] of words.entries()) {
     const info = pronunciation(word.word, id);
     const context = contexts[ids[index]] ??= { topic: scene.translation || scene.title };
+    if (labelById.has(word.id)) context.anchorId = word.id;
     if (info.reading) context.reading = info.reading;
     rows.push([ids[index], word.word, word.translation, info.phonetic ?? "", [], 0, id]);
   }
+  const group = sceneGroupFor(id);
   topics.push({ id, section: "实景词册", title: scene.translation || byScene.get(id).translation,
-    english: scene.title, scene: id, preview: words.slice(0, 3).map(word => word.word), ids });
+    english: scene.title, scene: id, preview: words.slice(0, 3).map(word => word.word), ids,
+    sceneGroupId: group.id, sceneGroupTitle: group.title, sceneGroupEnglish: group.english,
+    scenePath: scenePathFor(id).map(item => item.translation || item.title) });
 }
-if (new Set(rows.map(row => row[0])).size !== rows.length || entries.length !== manifest.entryCount) {
+if (new Set(rows.map(row => row[0])).size !== rows.length || entries.length !== manifest.entryCount
+  || new Set(topics.map(topic => topic.id)).size !== topics.length) {
   throw new Error("Inconsistent word-library entries");
 }
 await mkdir(output, { recursive: true });
-for (const [id, word] of rows) {
-  const example = Object.hasOwn(practice, word.toLowerCase()) && practice[word.toLowerCase()];
-  if (example) (contexts[id] ??= {}).practice = example;
+await writeLibraryPictures({ root, scenes, output, sceneBookIds: sceneIds, originalBooks, byWord, contexts });
+for (const [id, word, , , , rank, sceneId] of rows) {
+  const term = word.toLowerCase();
+  const context = contexts[id];
+  if (rank && context.pictures?.length && Object.hasOwn(picturePractice, term)) {
+    // WordNet's default synset can denote a different sense. The authored
+    // sentence is a usage example, never presented as a WordNet definition.
+    delete context.sense;
+    context.practice = picturePractice[term];
+  } else if (Object.hasOwn(scenePractice, sceneId) && Object.hasOwn(scenePractice[sceneId], term)) {
+    context.practice = scenePractice[sceneId][term];
+  } else if (Object.hasOwn(practice, term)) {
+    context.practice = practice[term];
+  }
 }
-await writeLibraryPictures({ root, scenes, output, sceneBookIds: new Set(sceneIds), byWord, contexts });
 const byId = new Map(rows.map(row => [row[0], row]));
 const summaries = topics.map(({ ids, ...topic }) => ({ ...topic, count: ids.length,
   sceneTitle: byScene.get(topic.scene)?.translation ?? null }));

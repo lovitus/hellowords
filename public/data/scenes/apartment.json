@@ -1555,6 +1555,18 @@
       "height": 390,
       "enterScale": 3.6,
       "sourceVisualRegion": "portal-bathroom"
+    },
+    {
+      "id": "enter-home-living-room",
+      "label": "Enter the living room",
+      "translation": "进入家庭客厅",
+      "childSceneId": "home-living-room",
+      "sourceVisualRegion": "portal-home-living-room",
+      "x": 80,
+      "y": 80,
+      "width": 620,
+      "height": 390,
+      "enterScale": 3.1
     }
   ],
   "anchorAudit": {
@@ -2052,6 +2064,15 @@
       "y": 591,
       "width": 29,
       "height": 58
+    },
+    {
+      "id": "portal-home-living-room",
+      "description": "Visible entrance to 进入家庭客厅.",
+      "kind": "object",
+      "x": 80,
+      "y": 80,
+      "width": 620,
+      "height": 390
     }
   ],
   "detailZones": [

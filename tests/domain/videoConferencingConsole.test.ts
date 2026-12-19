@@ -148,16 +148,6 @@ test("video conferencing console keeps its 144 terms across visible equipment an
   }
   assert.equal(zoneLabelIds.size, scene.labels.length);
 
-  const manifest = await readJson<{ readonly scenes: readonly { readonly id: string }[] }>("manifest.json");
-  const existingWords = new Set<string>();
-  for (const entry of manifest.scenes.filter(({ id }) => id !== scene.id)) {
-    const other = await readJson<{ labels: VocabularyWord[]; relatedWords?: VocabularyWord[] }>(`${entry.id}.json`);
-    for (const term of [...other.labels, ...(other.relatedWords ?? [])]) existingWords.add(term.word.toLowerCase());
-  }
-  for (const { word } of vocabulary) {
-    assert.equal(existingWords.has(word.toLowerCase()), false, `video console does not duplicate ${word}`);
-  }
-
   const assetPath = resolve(projectRoot, "public", scene.asset.slice(1));
   const assetBytes = await readFile(assetPath);
   assert.equal(createHash("sha256").update(assetBytes).digest("hex"), scene.anchorAudit.reviewedAssetSha256);

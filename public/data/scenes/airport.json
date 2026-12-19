@@ -33,7 +33,7 @@
     },
     {
       "id": "check-in-counter",
-      "word": "check in counter",
+      "word": "check-in counter",
       "translation": "值机柜台",
       "x": 41,
       "y": 508,
@@ -44,8 +44,8 @@
     },
     {
       "id": "self-service-kiosk",
-      "word": "self service kiosk",
-      "translation": "自助值机机",
+      "word": "self-service check-in kiosk",
+      "translation": "自助值机设备",
       "x": 161,
       "y": 774,
       "priority": 1.003,
@@ -77,7 +77,7 @@
     },
     {
       "id": "check-in-screen",
-      "word": "check in screen",
+      "word": "check-in screen",
       "translation": "值机屏幕",
       "x": 167,
       "y": 371,
@@ -176,7 +176,7 @@
     },
     {
       "id": "x-ray-machine",
-      "word": "x ray machine",
+      "word": "X-ray machine",
       "translation": "X 光机",
       "x": 641,
       "y": 468,
@@ -430,7 +430,7 @@
     {
       "id": "seat-leg",
       "word": "seat leg",
-      "translation": "座椅椅腿",
+      "translation": "座椅腿",
       "x": 950,
       "y": 568,
       "priority": 1.084,
@@ -661,7 +661,7 @@
     {
       "id": "tower-cab",
       "word": "tower cab",
-      "translation": "塔台舱",
+      "translation": "塔台控制室",
       "x": 1182,
       "y": 293,
       "priority": 1.131,

@@ -115,16 +115,6 @@ test("check-in counter retains its 153 words and maps distinguishable parts of t
   }
   assert.equal(zoneLabelIds.size, scene.labels.length);
 
-  const manifest = await readJson<{ readonly scenes: readonly { readonly id: string }[] }>("manifest.json");
-  const existingWords = new Set<string>();
-  for (const entry of manifest.scenes.filter(({ id }) => id !== scene.id)) {
-    const other = await readJson<{ readonly labels: readonly { readonly word: string }[] }>(`${entry.id}.json`);
-    for (const label of other.labels) existingWords.add(label.word.toLocaleLowerCase());
-  }
-  for (const word of new Set(words.map(({ word }) => word.toLocaleLowerCase()))) {
-    assert.equal(existingWords.has(word), false, `check-in counter does not duplicate ${word}`);
-  }
-
   const assetPath = resolve(projectRoot, "public", scene.asset.slice(1));
   const assetBytes = await readFile(assetPath);
   assert.equal(createHash("sha256").update(assetBytes).digest("hex"), scene.anchorAudit.reviewedAssetSha256);

@@ -57,12 +57,12 @@
     },
     {
       "sceneId": "apartment",
-      "model": "Codex visual review",
-      "sceneSha256": "0585a5be4cae9bb04e882bfe4cbb4b04d98e8115dc4c893b96135f37e5e2ec51",
+      "model": "Codex visual review with new entrance audit",
+      "sceneSha256": "446216e30b38ed93271a004c9c664c679b643838bd7fd9769c41c5d9e7f2d51",
       "assetSha256": "90b90990ed24ec4324aa0b9345a0db650baf1a8bd03267ab6f53d5984d8c5ff2",
       "labelCount": 149,
-      "portalCount": 3,
-      "evidenceSha256": "0fbe846dbce2b92381d7ab588f53144fc45c277ade4037c35d2b3944f04a2eee"
+      "portalCount": 4,
+      "evidenceSha256": "cad080e8a52baa7ff4288d7a8a710ad7b867f3a220cc595e71f2180e6a738138"
     },
     {
       "sceneId": "automated-dispensing-cabinet",
@@ -120,12 +120,12 @@
     },
     {
       "sceneId": "boarding-gate",
-      "model": "OpenAI Codex visual model",
-      "sceneSha256": "da1fb0f83423e10d16c7680a632e5bb9653a57407e4dfe3930b41c1f63bc753e",
+      "model": "Codex visual review with new entrance audit",
+      "sceneSha256": "e4e886c024810a8e5227e5995f8e374ae414c1cb548b8d34b6a32b55f7537e51",
       "assetSha256": "12c9298681df0b7fa1f282fab91ba9af5f05f5a9ddcc16a3b51a5b9e9765436b",
       "labelCount": 82,
-      "portalCount": 1,
-      "evidenceSha256": "6836c28709b17721473149ff88b8b47c0be91f06152956a18eabb6a816c0e5bb"
+      "portalCount": 2,
+      "evidenceSha256": "2da5cfbdb1ec588cf9493a1a1ae499b8b74fe02162af2b9364eac2b3c58ad8fe"
     },
     {
       "sceneId": "cafe-pastry-case",
@@ -282,12 +282,12 @@
     },
     {
       "sceneId": "hospital-inpatient-bedspace",
-      "model": "Codex visual review",
-      "sceneSha256": "05c4b26bd902687a7d56435c6706c14d202477ddb2e77c7fbb4310772cf8e951",
+      "model": "Codex visual review with new entrance audit",
+      "sceneSha256": "99693f732e781b204440ae3de37c02b4072513d6c96a55346429a91aaccac82a",
       "assetSha256": "237730a426a5b8406f6b152f1fd719e98c619685e28616eac4731c71fb4df54f",
       "labelCount": 96,
-      "portalCount": 0,
-      "evidenceSha256": "fe325be4f36997139a5c939df8f3c413c6ba9be9a278fd277458fa3a3c0cb848"
+      "portalCount": 1,
+      "evidenceSha256": "09690ee04275eaa575ba5aa44308bfe768d328bc8d12c2ba15a85ad71e6998c0"
     },
     {
       "sceneId": "hospital-pharmacy",
@@ -426,12 +426,12 @@
     },
     {
       "sceneId": "open-plan-workstation",
-      "model": "Codex visual review",
-      "sceneSha256": "6832976736c559a2546e7718e970f72af423bae9fe35fd7a5001e418e711fd2e",
+      "model": "Codex visual review with new entrance audit",
+      "sceneSha256": "414d9ebf87f53bbd49cef8ad9b27d5c6fcf648865cb834711cf03296aa0e5bfc",
       "assetSha256": "9acbbe66dd5fb56faa58562c07219f723bb39d12d535648fa7be6e3abcd7f1df",
       "labelCount": 111,
-      "portalCount": 1,
-      "evidenceSha256": "fc1b2df68b7577ecd324982b92c88bfe9750018d38f6891315c7e17d5fefe666"
+      "portalCount": 2,
+      "evidenceSha256": "debcfe88ab371718a88a3017600b08d61048ef0fa8936aa0576aa18c37ff232e"
     },
     {
       "sceneId": "optometry-exam-room",

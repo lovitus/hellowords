@@ -413,7 +413,7 @@
     {
       "id": "water-dispenser",
       "word": "water dispenser",
-      "translation": "冰箱取水口",
+      "translation": "饮水机",
       "x": 1115,
       "y": 509,
       "priority": 1.101,
@@ -524,7 +524,7 @@
     {
       "id": "service-core",
       "word": "service core",
-      "translation": "设备核心",
+      "translation": "服务核心筒",
       "x": 1333,
       "y": 543,
       "priority": 1.125,
@@ -993,7 +993,7 @@
     {
       "id": "enter-service-core",
       "label": "Enter the service core",
-      "translation": "进入设备核心",
+      "translation": "进入服务核心筒",
       "childSceneId": "service-core",
       "sourceVisualRegion": "portal-service-core",
       "x": 1320,

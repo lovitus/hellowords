@@ -84,18 +84,30 @@ function isSpatialWord(word: SceneWord): word is Label {
 
 const WORDS_PER_PAGE = 32;
 
-function SceneWordResults({ words, searching, onSelect }: {
+type SceneWordFilter = "all" | "spatial" | "related";
+
+function SceneWordResults({ words, spatialCount, relatedCount, searching, onSelect }: {
   words: readonly SceneWord[];
+  spatialCount: number;
+  relatedCount: number;
   searching: boolean;
   onSelect: (word: SceneWord, source: "pointer" | "keyboard") => void;
 }) {
   const [page, setPage] = useState(0);
+  const [filter, setFilter] = useState<SceneWordFilter>("all");
   const results = useRef<HTMLDivElement>(null);
   const changedPage = useRef(false);
-  const lastPage = Math.max(0, Math.ceil(words.length / WORDS_PER_PAGE) - 1);
+  const spatialWords = words.filter(isSpatialWord);
+  const relatedWords = words.filter((word) => !isSpatialWord(word));
+  const visibleWords = filter === "spatial"
+    ? spatialWords
+    : filter === "related"
+      ? relatedWords
+      : words;
+  const lastPage = Math.max(0, Math.ceil(visibleWords.length / WORDS_PER_PAGE) - 1);
   const current = Math.min(page, lastPage);
   const start = current * WORDS_PER_PAGE;
-  const end = Math.min(start + WORDS_PER_PAGE, words.length);
+  const end = Math.min(start + WORDS_PER_PAGE, visibleWords.length);
 
   useLayoutEffect(() => {
     if (!changedPage.current || !results.current) return;
@@ -104,13 +116,35 @@ function SceneWordResults({ words, searching, onSelect }: {
     results.current.querySelector("button")?.focus({ preventScroll: true });
   }, [current]);
 
+  useEffect(() => {
+    setPage(0);
+  }, [filter, words]);
+
   const turnPage = (next: number) => {
     changedPage.current = true;
     setPage(next);
   };
   return <>
+    <nav className="scene-word-index__filters" aria-label="场景词类型">
+      {([
+        ["all", "全部", words.length],
+        ["spatial", "图上词", spatialCount],
+        ["related", "场景相关", relatedCount],
+      ] as const).map(([id, label, count]) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={filter === id}
+          data-testid={`scene-word-index-filter-${id}`}
+          onClick={() => setFilter(id)}
+        >
+          <span>{label}</span>
+          <small>{count}</small>
+        </button>
+      ))}
+    </nav>
     <div className="scene-word-index__results" data-testid="scene-word-index-results" ref={results}>
-      {words.length ? words.slice(start, end).map(word => (
+      {visibleWords.length ? visibleWords.slice(start, end).map(word => (
         <button
           key={word.id}
           type="button"
@@ -128,7 +162,9 @@ function SceneWordResults({ words, searching, onSelect }: {
     </div>
     <div className="scene-word-index__page">
       <p className="scene-word-index__summary" data-testid="scene-word-index-summary" aria-live="polite">
-        {searching ? `${words.length} 个匹配` : `本场景 ${words.length} 个词`}
+        {searching
+          ? `${visibleWords.length} 个匹配 · 图上 ${spatialCount} · 相关 ${relatedCount}`
+          : `图上 ${spatialCount} 个词 · 相关 ${relatedCount} 个词`}
         {lastPage > 0 && ` · ${start + 1}–${end}`}
       </p>
       {lastPage > 0 && <nav aria-label="场景词分页">
@@ -322,6 +358,11 @@ export function WorldApp() {
   }, [scene, sceneEntries]);
   const [meaningVisible, setMeaningVisible] = useState(false);
   const [lexicalWorldOpen, setLexicalWorldOpen] = useState(false);
+  const [inspectingPhoto, setInspectingPhoto] = useState(false);
+  const [lexicalSession, setLexicalSession] = useState(0);
+  const pendingLibraryWord = useRef<{
+    sceneId: string; labelId: string; source: "pointer" | "keyboard";
+  } | null>(null);
   const [lexicalWorldInitialFocus, setLexicalWorldInitialFocus] = useState<"auto" | "search" | "dialog">("auto");
   const [lexicalWorldEntry, setLexicalWorldEntry] = useState<LexicalWorldEntryState | null>(null);
   const [semanticTransitionState, setSemanticTransitionState] = useState<SemanticTransitionState>("idle");
@@ -368,7 +409,26 @@ export function WorldApp() {
   const pendingContinuitySettleRef = useRef<(() => void) | null>(null);
   const transitionUsesContinuityRef = useRef(false);
   const discoveredEntriesRef = useRef<ReadonlySet<string>>(new Set());
+  const minimapBeforeWordIndexRef = useRef<boolean | null>(null);
   const sceneControlsLocked = loading || continuousTransitionActive || viewportMotionFrozen;
+
+  const openSceneWordIndex = useCallback(() => {
+    if (sceneControlsLocked) return;
+    if (window.innerWidth <= 900) {
+      minimapBeforeWordIndexRef.current = minimapCollapsed;
+      setMinimapCollapsed(true);
+    }
+    setSceneWordIndexOpen(true);
+  }, [minimapCollapsed, sceneControlsLocked]);
+
+  const closeSceneWordIndex = useCallback((restoreMinimap = true) => {
+    setSceneWordIndexOpen(false);
+    setSceneWordIndexQuery("");
+    if (restoreMinimap && minimapBeforeWordIndexRef.current !== null) {
+      setMinimapCollapsed(minimapBeforeWordIndexRef.current);
+      minimapBeforeWordIndexRef.current = null;
+    }
+  }, []);
 
   const rootAtlasDistricts = useMemo(
     () => rootAtlasDistrictsForScene(scene),
@@ -384,16 +444,17 @@ export function WorldApp() {
     [scene],
   );
 
-  const sceneWordCount = (scene?.labels.length ?? 0) + (scene?.relatedWords?.length ?? 0);
+  const sceneSpatialWordCount = scene?.labels.length ?? 0;
+  const sceneRelatedWordCount = scene?.relatedWords?.length ?? 0;
   const sceneWordIndexMatches = useMemo(() => {
-    if (!scene || !sceneWordIndexOpen) return [];
+    if (!scene || !sceneWordIndexOpen) return { words: [] as SceneWord[], spatialCount: 0, relatedCount: 0 };
     const query = sceneWordIndexQuery.trim().toLocaleLowerCase("en-US");
     const matches = (word: SceneWord) => !query || word.word.toLocaleLowerCase("en-US").includes(query)
       || word.translation.toLocaleLowerCase("zh-CN").includes(query);
     const labels = scene.labels.filter(matches)
       .sort((first, second) => first.priority - second.priority || first.id.localeCompare(second.id));
     const related = scene.relatedWords?.filter(matches) ?? [];
-    return [...labels, ...related];
+    return { words: [...labels, ...related], spatialCount: labels.length, relatedCount: related.length };
   }, [scene, sceneWordIndexOpen, sceneWordIndexQuery]);
 
   useEffect(() => {
@@ -470,18 +531,6 @@ export function WorldApp() {
     }
   }, []);
 
-  useEffect(() => {
-    if (!scene) return;
-    let active = true;
-    queueMicrotask(() => {
-      if (!active) return;
-      setWordDock(null);
-    });
-    return () => {
-      active = false;
-    };
-  }, [scene]);
-
   const prefetchPreferredScene = useCallback((targetId: string) => {
     if (!scene) return null;
     const rememberedChild = scene.portals.some((portal) => portal.childSceneId === preferredChildRef.current)
@@ -538,8 +587,7 @@ export function WorldApp() {
     if (navigationPhaseRef.current !== "idle") return false;
     setWordDock(dismissPointChoices);
     setFocusedSceneDetailZoneId(null);
-    setSceneWordIndexOpen(false);
-    setSceneWordIndexQuery("");
+    closeSceneWordIndex();
     navigationPhaseRef.current = "committing";
     transitionSequenceRef.current += 1;
     transitionTargetIdRef.current = targetId;
@@ -559,7 +607,7 @@ export function WorldApp() {
       setLoading(true);
     }
     return transitionWasWarmRef.current ? "warm" : "cold";
-  }, [sceneTitles]);
+  }, [closeSceneWordIndex, sceneTitles]);
 
   const navigate = useCallback(
     async (
@@ -656,6 +704,8 @@ export function WorldApp() {
         setOutgoingScene(wasWarm || usesContinuity ? null : {
           scene, atlasTier: scene.assets?.overview ? activeAtlasTier.current : undefined,
         });
+        // Drop the old scene's card in the same render as the photograph.
+        setWordDock(null);
         setScene(nextScene);
         if (!wasWarm && !usesContinuity) {
           setTransitionState("incoming");
@@ -824,10 +874,24 @@ export function WorldApp() {
     }
     keyboardIndexSelectionRef.current = source === "keyboard";
     setWordDock({ kind: "word", word });
-    setSceneWordIndexOpen(false);
-    setSceneWordIndexQuery("");
+    closeSceneWordIndex();
     return true;
-  }, [rootAtlasDistricts, scene, sceneControlsLocked]);
+  }, [closeSceneWordIndex, rootAtlasDistricts, scene, sceneControlsLocked]);
+
+  // The destination viewport registers its navigator only after the dialog
+  // unlocks it. This also covers picking another object on the same photo.
+  useEffect(() => {
+    const request = pendingLibraryWord.current;
+    if (!request || !inspectingPhoto || sceneControlsLocked || scene?.id !== request.sceneId) return;
+    const label = scene.labels.find(item => item.id === request.labelId);
+    queueMicrotask(() => {
+      if (pendingLibraryWord.current !== request) return;
+      pendingLibraryWord.current = null;
+      if (label && openSceneWordFromIndex(label, request.source) && request.source === "keyboard") {
+        requestAnimationFrame(() => wordDockRef.current?.focus({ preventScroll: true }));
+      }
+    });
+  }, [inspectingPhoto, openSceneWordFromIndex, scene, sceneControlsLocked]);
 
   const selectViewportWord = useCallback((label: Label) => {
     keyboardIndexSelectionRef.current = false;
@@ -887,18 +951,23 @@ export function WorldApp() {
       semanticReturnTimerRef.current = null;
     }
     setWordDock(dismissPointChoices);
-    setSceneWordIndexOpen(false);
-    setSceneWordIndexQuery("");
+    closeSceneWordIndex(false);
+    pendingLibraryWord.current = null;
+    setInspectingPhoto(false);
+    if (openMap) setLexicalSession(previous => previous + 1);
     setLexicalWorldEntry({ mode: "global", openMap });
     setSemanticTransitionState("open");
     setLexicalWorldInitialFocus(source === "keyboard" ? "search" : "auto");
     setLexicalWorldOpen(true);
-  }, []);
+  }, [closeSceneWordIndex]);
 
   const openLexicalFromScene = useCallback((
     label: Label | null,
     source: "zoom" | "pointer" | "keyboard",
   ) => {
+    pendingLibraryWord.current = null;
+    setInspectingPhoto(false);
+    setLexicalSession(previous => previous + 1);
     const realmId = label?.lexemeId
       ? SPATIAL_REALM_BY_LEXEME[label.lexemeId]
       : undefined;
@@ -932,6 +1001,20 @@ export function WorldApp() {
     setLexicalWorldEntry(null);
     setSemanticTransitionState("idle");
   }, []);
+
+  const visitLibraryScene = (sceneId: string, source: "pointer" | "keyboard", labelId?: string) => {
+    setWordDock(null);
+    if (labelId) {
+      pendingLibraryWord.current = { sceneId, labelId, source };
+      setInspectingPhoto(true);
+    }
+    closeLexicalWorld();
+    if (scene?.id !== sceneId) {
+      void navigate(sceneId, "jump", source).then(entered => {
+        if (!entered) pendingLibraryWord.current = null;
+      });
+    }
+  };
 
   const returnToSpatialScene = useCallback(() => {
     const returnSnapshot = lexicalWorldEntry?.returnSnapshot;
@@ -1011,11 +1094,12 @@ export function WorldApp() {
             data-testid="scene-word-index-toggle"
             aria-expanded={sceneWordIndexOpen}
             aria-controls="scene-word-index"
-            aria-label={`搜索当前场景的 ${sceneWordCount} 个词`}
+            aria-label={`搜索当前场景的图上 ${sceneSpatialWordCount} 个词和相关 ${sceneRelatedWordCount} 个词`}
             disabled={sceneControlsLocked || !scene}
             onClick={() => {
               setWordDock(dismissPointChoices);
-              setSceneWordIndexOpen((open) => !open);
+              if (sceneWordIndexOpen) closeSceneWordIndex();
+              else openSceneWordIndex();
             }}
           >
             <span aria-hidden="true">⌕</span>
@@ -1025,13 +1109,13 @@ export function WorldApp() {
             type="button"
             className="atlas-button"
             onClick={(event) => openLexicalOverview(event.detail === 0 ? "keyboard" : "pointer")}
-            aria-label="打开词汇大全"
+            aria-label={inspectingPhoto ? "返回词库" : "打开词汇大全"}
             aria-haspopup="dialog"
             aria-expanded={lexicalWorldOpen}
             disabled={sceneControlsLocked}
           >
-            <span aria-hidden="true">万</span>
-            <span>词汇大全</span>
+            <span aria-hidden="true">{inspectingPhoto ? "←" : "万"}</span>
+            <span>{inspectingPhoto ? "返回词库" : "词汇大全"}</span>
           </button>
           <button
             type="button"
@@ -1334,8 +1418,7 @@ export function WorldApp() {
                 className="scene-word-index__close"
                 data-testid="scene-word-index-close"
                 onClick={() => {
-                  setSceneWordIndexOpen(false);
-                  setSceneWordIndexQuery("");
+                  closeSceneWordIndex();
                 }}
                 aria-label="关闭场景词索引"
               >
@@ -1351,8 +1434,7 @@ export function WorldApp() {
                 onChange={(event) => setSceneWordIndexQuery(event.currentTarget.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Escape") {
-                    setSceneWordIndexOpen(false);
-                    setSceneWordIndexQuery("");
+                    closeSceneWordIndex();
                   }
                 }}
                 placeholder="搜索英文单词或中文释义"
@@ -1360,7 +1442,10 @@ export function WorldApp() {
               />
             </label>
             <SceneWordResults key={`${scene.id}/${sceneWordIndexQuery}`}
-              words={sceneWordIndexMatches} searching={Boolean(sceneWordIndexQuery.trim())}
+              words={sceneWordIndexMatches.words}
+              spatialCount={sceneWordIndexMatches.spatialCount}
+              relatedCount={sceneWordIndexMatches.relatedCount}
+              searching={Boolean(sceneWordIndexQuery.trim())}
               onSelect={openSceneWordFromIndex} />
           </aside>
         ) : null}
@@ -1542,14 +1627,13 @@ export function WorldApp() {
       >
         {announcedSceneTitle ? `Entered ${announcedSceneTitle}` : ""}
       </div>
-      {lexicalWorldOpen && <Suspense fallback={<div className="lexical-loading" role="status">正在打开词库…</div>}>
+      {(lexicalWorldOpen || inspectingPhoto) && <Suspense fallback={<div className="lexical-loading" role="status">正在打开词库…</div>}>
         <LexicalWorld
+        key={lexicalSession}
         open={lexicalWorldOpen}
+        inspectingPhoto={inspectingPhoto}
         onClose={closeLexicalWorld}
-        onVisitScene={(id, source) => {
-          closeLexicalWorld();
-          if (scene?.id !== id) void navigate(id, "jump", source);
-        }}
+        onVisitScene={visitLibraryScene}
         openMap={lexicalWorldEntry?.openMap}
         onZoomOutBoundary={lexicalWorldEntry?.mode === "spatial-overscroll"
           && Boolean(lexicalWorldEntry.returnSnapshot)

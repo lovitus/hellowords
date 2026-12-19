@@ -12,7 +12,10 @@ type Picture = {
   point?: [number, number];
 };
 
+export type VisitScene = (id: string, source: "pointer" | "keyboard", labelId?: string) => void;
+
 export type WordContexts = Record<string, {
+  anchorId?: string;
   pictures?: Picture[];
   topic?: string;
   related?: string[];
@@ -36,16 +39,26 @@ function ObjectPicture({ photo, detail }: { photo: Picture; detail: boolean }) {
   </span>;
 }
 
-export function WordContext({ id, contexts, detail = false }: {
+export function WordContext({ id, contexts, detail = false, visit }: {
   id: string;
   contexts?: WordContexts | null;
   detail?: boolean;
+  visit?: VisitScene;
 }) {
   const context = contexts?.[id];
   if (!context) return null;
   const { pictures, reading, sense, practice, topic, related } = context;
   const photos = pictures?.length ? <span className={`wl-object-photos${detail ? " wl-object-photos-large" : ""}`}>
-    {pictures.slice(0, 3).map(photo => <ObjectPicture key={`${photo.scene}/${photo.label}`} photo={photo} detail={detail} />)}
+    {pictures.slice(0, 3).map(photo => {
+      const key = `${photo.scene}/${photo.label}`;
+      if (!detail || !visit) return <ObjectPicture key={key} photo={photo} detail={detail} />;
+      return <button key={key} className="wl-locate" type="button"
+        aria-label={`在${photo.place}原图中定位${photo.caption}`}
+        onClick={event => visit(photo.scene, event.detail === 0 ? "keyboard" : "pointer", photo.label)}>
+        <ObjectPicture photo={photo} detail />
+        <span>原图定位 <span aria-hidden="true">↗</span></span>
+      </button>;
+    })}
   </span> : null;
   if (!detail) return photos;
   return <div className="wl-learning-context">

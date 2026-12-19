@@ -20,6 +20,8 @@
   font-size: 1rem;
 }
 .word-library::backdrop { background: #263c34; }
+/* Retain measured virtual rows and scroll position while looking at the original photo. */
+.word-library[data-inspecting] { display: block; visibility: hidden; pointer-events: none; }
 .word-library button, .word-library input, .word-library select { font: inherit; }
 .word-library button { cursor: pointer; }
 .word-library button:disabled { cursor: default; opacity: .45; }
@@ -71,6 +73,12 @@
 .wl-count { color: var(--wl-muted); font-size: .875rem; }
 .wl-count { flex: 0 0 auto; }
 .wl-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 214px), 1fr)); gap: clamp(13px, 1.6vw, 23px); }
+.wl-scene-groups { display: grid; gap: 25px; }
+.wl-scene-group { display: grid; gap: 10px; }
+.wl-scene-group > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 2px 7px; border-bottom: 1px solid var(--wl-line); }
+.wl-scene-group > header h3 { display: inline; margin: 0 8px 0 0; font: 650 1.18rem/1.3 "Songti SC", "Noto Serif CJK SC", Georgia, serif; }
+.wl-scene-group > header span { color: var(--wl-muted); font-size: .87rem; }
+.wl-scene-group > header small { color: var(--wl-muted); font-size: .8rem; white-space: nowrap; }
 .wl-topic {
   display: grid; grid-template-rows: auto 1fr; align-items: stretch; align-content: start;
   min-width: 0; padding: 0; overflow: hidden; text-align: left; background: white; border: 1px solid var(--wl-line);
@@ -107,6 +115,9 @@
 .wl-pages { display: flex; align-items: center; gap: 6px; margin-left: auto; color: var(--wl-muted); }
 .wl-pages button { min-height: 32px; padding: 3px 8px; border-radius: 6px; }
 .wl-entry-definition { font-size: .96rem; line-height: 1.36; }
+.wl-entry-source { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid #d7e0d8; border-radius: 999px; color: #66766b; font-size: .72rem; line-height: 1.4; vertical-align: .08em; white-space: nowrap; }
+.wl-entry-source.is-pictured { color: #356451; border-color: #bcd7c7; background: #f0f8f1; }
+.wl-entry-source.is-locatable { color: #7a5a1d; border-color: #e1c989; background: #fff8e5; }
 .wl-pages input { width: 4.45em; text-align: center; }
 .wl-pages label { white-space: nowrap; }
 .wl-empty { padding: 34px 0; margin: 0; color: var(--wl-muted); }
@@ -142,6 +153,7 @@
   .wl-specimen { padding: 10px; font-size: 1.06rem; }
   .wl-words button { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 7px; padding: 5px 2px; }
   .wl-entry-definition { grid-column: 1; grid-row: 2; }
+  .wl-entry-source { margin-left: 5px; }
   .wl-words button > :nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
   .wl-entry-term strong { min-width: 0; }
   .wl-pages { font-size: .9rem; }

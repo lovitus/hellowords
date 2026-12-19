@@ -652,10 +652,11 @@ export function buildViewerChromeProtectedRegions(
     foldedMinimap?: SceneLabelProtectedRegion;
     upperControls?: readonly SceneLabelProtectedRegion[];
     mobileHintVisible?: boolean;
+    terminalStatusVisible?: boolean;
   } = {},
 ): SceneLabelProtectedRegion[] {
   const phone = width <= 560;
-  const minimap = minimapCollapsed && overlays.foldedMinimap
+  const minimap = overlays.foldedMinimap
     ? overlays.foldedMinimap
     : { left: 0, top: 0, ...minimapFootprint(width, minimapCollapsed) };
   const regions: SceneLabelProtectedRegion[] = [minimap, ...(overlays.upperControls ?? [])];
@@ -687,6 +688,14 @@ export function buildViewerChromeProtectedRegions(
       right: Math.max(12, width - 12),
       top: Math.max(0, height - 144),
       bottom: Math.max(0, height - 64),
+    });
+  }
+  if (overlays.terminalStatusVisible) {
+    regions.push({
+      left: Math.max(0, width / 2 - (phone ? 174 : 205)),
+      right: Math.min(width, width / 2 + (phone ? 174 : 205)),
+      top: Math.max(0, height - (phone ? 116 : 126)),
+      bottom: Math.min(height, height - (phone ? 64 : 70)),
     });
   }
   if (wordIndexOpen) {
@@ -826,7 +835,9 @@ function initialSceneLabelMountWindow(scene: Scene, meaningVisible: boolean, sel
     priorityLabelIds: overviewLabelIds,
     compactLandmarkPlacement: compactLandmarkPlacement(scene.id, overviewLabelIds),
     selectedLabelId,
-    protectedRegions: buildViewerChromeProtectedRegions(viewport.width, viewport.height),
+    protectedRegions: buildViewerChromeProtectedRegions(viewport.width, viewport.height, false, true, {
+      terminalStatusVisible: scene.portals.length === 0,
+    }),
     portalCueRegions: buildPortalCueProtectedRegions(scene.portals, camera, viewport),
   });
   return buildSceneLabelMountWindow(scene.labels, layout, viewport, { selectedLabelId });
@@ -896,6 +907,8 @@ export function SceneViewport({
   const focusedDetailZoneRef = useRef<HTMLDivElement>(null);
   const labelLayerRef = useRef<HTMLDivElement>(null);
   const minimapCollapsedRef = useRef(minimapCollapsed);
+  // The name is kept for the existing layout cache contract. The value is the
+  // measured minimap rectangle in both collapsed and expanded states.
   const foldedMinimapRef = useRef<SceneLabelProtectedRegion | undefined>(undefined);
   const legendRef = useRef<HTMLElement>(null);
   const upperControlsRef = useRef<SceneLabelProtectedRegion[]>([]);
@@ -986,6 +999,8 @@ export function SceneViewport({
   const vocabularyAnnouncementRef = useRef<HTMLParagraphElement>(null);
   const vocabularySummaryRef = useRef<HTMLButtonElement>(null);
   const sceneWordProgressRef = useRef<HTMLParagraphElement>(null);
+  const sceneDepthStatusRef = useRef<HTMLParagraphElement>(null);
+  const sceneDepthAtLimitRef = useRef(false);
   const atlasCategoryElementsRef = useRef(new Map<string, HTMLDivElement>());
   const atlasTitleSizesRef = useRef(new WeakMap<Element, FrameSize>());
   const pendingAtlasHoverRef = useRef<{ timer: number; districtId: string | null } | null>(null);
@@ -1480,6 +1495,24 @@ export function SceneViewport({
     const portalProgress = activePortal
       ? portalRevealProgress(camera.scale, enterScale)
       : 0;
+    if (sceneDepthStatusRef.current && !atlasOverviewMode && scene.portals.length === 0) {
+      const previousAtLimit = sceneDepthAtLimitRef.current;
+      const atDetailLimit = previousAtLimit
+        ? camera.scale >= maximumScale - 0.08
+        : camera.scale >= maximumScale - 0.04;
+      sceneDepthAtLimitRef.current = atDetailLimit;
+      const status = atDetailLimit
+        ? "已到最深层 · 继续放大仍在当前场景"
+        : "放大查看更多词";
+      if (sceneDepthStatusRef.current.textContent !== status) {
+        sceneDepthStatusRef.current.textContent = status;
+      }
+      setDatasetValueIfChanged(
+        sceneDepthStatusRef.current,
+        "depth",
+        atDetailLimit ? "terminal" : "spatial",
+      );
+    }
     // Keep using the best parent photograph until the reader activates the entrance.
     const tile = continuousTileRef.current;
     const allowHighTier = !(
@@ -1566,6 +1599,7 @@ export function SceneViewport({
         foldedMinimap: foldedMinimapRef.current,
         upperControls: upperControlsRef.current,
         mobileHintVisible: atlasOverviewMode || Boolean(previewPortalRef.current),
+        terminalStatusVisible: scene.portals.length === 0 && !atlasOverviewMode && minimapCollapsedRef.current,
       },
     );
     const titleRegions = positionAtlasCategories(camera, viewportWidth, viewportHeight, protectedRegions);
@@ -1717,7 +1751,8 @@ export function SceneViewport({
       minimapCollapsedRef.current, wordIndexOpen, activeFocusedDetailZone?.id, placementLabelId,
       foldedMinimapRef.current,
     ]);
-    const tracksSlots = !labelViewport.compact && !atlasOverviewMode;
+    // Pinch and wheel zoom both retain slots. The atlas switches word sets on hover.
+    const tracksSlots = !atlasOverviewMode;
     const layoutKey = settled && tracksSlots ? viewKey(camera) : null;
     const history = settledLabelLayoutsRef.current;
     const restored = layoutKey && retainManualZoomSlotsRef.current ? history.get(layoutKey) : undefined;
@@ -2332,20 +2367,34 @@ export function SceneViewport({
     const legend = legendRef.current;
     if (!viewport || !legend) return;
     const stage = viewport.closest<HTMLElement>(".world-stage");
-    const preview = previewRef.current;
     const conversation = stage?.querySelector<HTMLElement>(":scope > .scene-conversation-toggle");
-    const foldedMap = minimapCollapsed ? stage?.querySelector<HTMLElement>(":scope > .scene-minimap") : null;
-    const controls = conversation ? [legend, conversation] : [legend];
-    // These controls are fixed over the photograph. Only mounting or resizing
-    // them or the viewport requires reading their stage-relative bounds.
+    const sceneMinimap = stage?.querySelector<HTMLElement>(":scope > .scene-minimap");
+    let overlayObserver: ResizeObserver | undefined;
+    // These overlays are fixed over the photograph. Their real rectangles are
+    // used instead of estimated CSS footprints so a long scene title, a
+    // wrapped portal preview or a multi-choice word card cannot hide labels.
+    // The stage mutation observer picks up overlays that mount after this
+    // effect, such as the word dock and the scene-word index.
     const measure = () => {
       const origin = viewport.getBoundingClientRect();
+      const preview = previewRef.current;
+      const dynamicOverlays = [
+        legend,
+        conversation,
+        preview,
+        stage?.querySelector<HTMLElement>(":scope > .word-dock"),
+        stage?.querySelector<HTMLElement>(":scope > .scene-word-index"),
+        stage?.querySelector<HTMLElement>(":scope .scene-depth-status"),
+      ].filter((element, index, all): element is HTMLElement => (
+        Boolean(element) && all.indexOf(element) === index
+      ));
+      for (const overlay of dynamicOverlays) overlayObserver?.observe(overlay);
       if (preview && stage) {
         setStylePropertyIfChanged(stage.style, "--portal-preview-height", `${preview.offsetHeight}px`);
       }
-      // A folded map is sized by its actual scene title, including the current
-      // language and font. Read it only when the controls change size.
-      const box = foldedMap?.getBoundingClientRect();
+      // The map is sized by its actual title, path and zone list, including the
+      // current language and font. Read it only when the controls change size.
+      const box = sceneMinimap?.getBoundingClientRect();
       const footprint = box && box.width && box.height ? {
         left: box.left - origin.left - 2, right: box.right - origin.left + 2,
         top: box.top - origin.top - 2, bottom: box.bottom - origin.top + 2,
@@ -2356,7 +2405,7 @@ export function SceneViewport({
         foldedMinimapRef.current = footprint;
         requestCameraFrame();
       }
-      const regions = controls.flatMap(control => {
+      const regions = dynamicOverlays.flatMap(control => {
         const rect = control.getBoundingClientRect();
         if (!rect.width || !rect.height) return [];
         return [{
@@ -2373,13 +2422,19 @@ export function SceneViewport({
       inspectionOriginRef.current = null;
       requestCameraFrame();
     };
+    overlayObserver = new ResizeObserver(measure);
     measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(viewport);
-    if (preview) observer.observe(preview);
-    if (foldedMap) observer.observe(foldedMap);
-    for (const control of controls) observer.observe(control);
-    return () => observer.disconnect();
+    overlayObserver.observe(viewport);
+    for (const overlay of [legend, conversation, sceneMinimap]) {
+      if (overlay) overlayObserver.observe(overlay);
+    }
+    const mutations = stage ? new MutationObserver(() => measure()) : null;
+    if (mutations && stage) mutations.observe(stage, { childList: true });
+    return () => {
+      overlayObserver?.disconnect();
+      overlayObserver = undefined;
+      mutations?.disconnect();
+    };
   }, [viewerInteractive, minimapCollapsed, hasPortalPreview, requestCameraFrame]);
 
   useLayoutEffect(() => {
@@ -2482,7 +2537,7 @@ export function SceneViewport({
   }, [scene.parentId]);
 
   const updateZoomDirection = useCallback((next: "in" | "out" | null, manual = false) => {
-    // On either leg of a wheel gesture, recheck the last painted slots
+    // On either leg of a manual zoom gesture, recheck the last painted slots
     // against the new camera before looking on the other side of an object.
     retainManualZoomSlotsRef.current = manual && next !== null;
     const previous = zoomDirectionRef.current;
@@ -3984,6 +4039,17 @@ export function SceneViewport({
               {atlasOverviewMode ? "圆点标出实物" : "放大显示更多词"}
             </span>
           </aside>
+          {!atlasOverviewMode && scene.portals.length === 0 && minimapCollapsed ? (
+            <p
+              ref={sceneDepthStatusRef}
+              className="scene-depth-status"
+              data-testid="scene-depth-status"
+              data-depth="spatial"
+              aria-live="polite"
+            >
+              放大查看更多词
+            </p>
+          ) : null}
           <p ref={vocabularyAnnouncementRef} className="sr-only" aria-live="polite" />
           <div className="zoom-controls" aria-label="Zoom controls">
             <button type="button" onClick={() => requestSteppedZoom(1.34)} aria-label="Zoom in">＋</button>

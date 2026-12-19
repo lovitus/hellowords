@@ -1,7 +1,7 @@
 // These dictionary headwords can be illustrated by a photographed object of the same name.
 // Other words retain their text even if an incidental scene label shares their spelling.
 export const pictureWords = new Set(`
-almond ankle ant apartment apple apron aquarium arm armchair artwork asparagus backpack badge bag bagel
+aircraft airport almond ankle ant apartment apple aquarium arm armchair artwork asparagus backpack badge bag bagel
 balcony ball balloon banana bandage barn barrel basin basket basketball bathroom bathtub battery
 bean beanie bed bedroom bee beef beet bell belt bench berry bicycle bin binder bird blanket blender
 blossom blueberry boat bone book bookmark bookshelf boot bottle bowl box bracelet branch bread brick
@@ -10,7 +10,7 @@ cabinet cable cactus cage cake calculator camera can candle cap cape car carpet 
 case cassette castle cat caterpillar cauliflower ceiling celery cell chair chalk charger cheese chef cherry
 chest chicken chimney chocolate chopsticks church clamp clay clip clipboard clock cloth cloud coat
 coffee coin collar column comb computer concrete cone cookie cooler cord corn corridor cotton couch
-counter countertop cover cow crab cracker crate cream crib cucumber cup cupboard curb curtain cushion
+counter countertop cow crab cracker crate cream crib cucumber cup cupboard curb curtain cushion
 cutlery daisy date desk dessert diagram dial dish dishwasher display dock dog doll dolphin door dough
 drain drawer dress drill drum duck duct ear earth egg elbow elevator engine envelope eraser exit eye
 fabric face faucet feather fern fence ferry field fig file filter finger fingers fir fish flag flashlight
@@ -18,8 +18,8 @@ flask floor flour flower flute foam folder food foot fork fountain frame freezer
 funnel furnace furniture garlic gate gauge gazebo gear gel glass glasses globe glove gloves glue goat
 goggles gown grain grape grass grater gravel greenhouse grill guitar gum gutter hair hall hammer hand
 handbag handle hanger hat head headphones headset headrest heart hedge heel helmet herb hinge hip
-holder hook horn hose hospital hotel house hub ice instrument iron island ivy jacket jar jaw jeans
-joystick jug juice kettle key keyboard kidney kitchen knee knife knob label ladder lake lamp lantern
+holder hook horn hose hospital hotel house hub ice instrument iron ivy jacket jar jaw jeans
+joystick jug juice kettle keyboard kidney kitchen knee knife knob label ladder lake lamp lantern
 laptop latch leaf leather leek leg lemon lens lettuce lid lift light lime linen lip lizard lobby
 lock locker log loop lounge luggage lung machine magazine magnet mango map marker mask mat match
 mattress melon metal meter microphone microscope microwave milk mint mirror mitten monitor mop moss
@@ -33,13 +33,13 @@ refrigerator reed register remote restaurant ribbon rice rim ring road robe rock
 root rope rose router rug ruler salad salt sand sandal sandwich sauce saucer sausage saw scale scarf
 scissors scoop screen screw screwdriver seat seed sensor shade shampoo sheet shelf shell shield shirt
 shoe shop shorts shoulder shovel shower shutter sidewalk sieve sign sink skeleton skin skirt skull
-slide slipper sloth snail sneaker snow soap sock socks socket soda sofa soil soup speaker spider
+slipper sloth snail sneaker snow soap sock socks socket soda sofa soil soup speaker spider
 spinach spine sponge spoon spray spring sprout squirrel stack stadium stairs stamp stapler station
 statue steak steam steel stem step sticker stool storm stove strap straw strawberry street string
 stroller subway sugar suit suitcase supermarket sweater switch syringe syrup table tablet tag tail
 tank tap tape tarp taxi tea teeth telephone telescope terminal thermometer thigh thread throat thumb
-ticket tie tile timer tire tissue toast toe toilet tomato tongue tongs tool toolbox toothbrush towel
-tower track tractor train trap tray tree triangle trolley trousers truck trunk tube tulip umbrella
+ticket tie tile timer tire toast toe toilet tomato tongue tongs tool toolbox toothbrush towel
+tower track tractor train trap tray tree trolley trousers truck trunk tube tulip umbrella
 uniform urn vacuum valve vase vein violin wallet wall wardrobe washer watch water watermelon wax
 web wheel wheelchair window wine wing wire wood wool wrench wrist yarn yogurt yolk zipper
 `.trim().split(/\s+/));
@@ -81,7 +81,82 @@ export const pictureAliases = {
   "office-refrigerator-interior": { "red bell pepper": "pepper", "lemon half": "lemon", "halved tomato": "tomato" },
   "boarding-gate": { "lounge seat": "seat", "gate wall clock": "clock" },
   "baggage-drop-station": { "drop conveyor suitcase": "suitcase" },
-  "office-building": { "office chair": "chair" },
+  "office-building": { "office chair": "chair", "meeting table": "table" },
+  "microscope-workstation": { "microscope glass slide": "slide" },
+  "hospital": { "white triangle": "triangle" },
+};
+
+// These are framing windows, not replacement points. The pin stays at the
+// authored label position even for a large room entered via an overhead sign.
+// Each triple is [centre x, centre y, width] on the verified 1600 × 900 photo.
+export const pictureFrames = {
+  "office-building": { sha: "9403fc42abf40af87d59f9a12401e5dcff76256fc13870a7780e79ae8e3a7cdf", views: {
+    "directory wall": [220, 448, 282], "reception counter": [240, 698, 512],
+    planter: [60, 580, 190], "open plan office": [486, 484, 320], workstation: [410, 505, 155],
+    desk: [505, 525, 230], monitor: [475, 499, 88], "office chair": [508, 542, 110],
+    "conference room": [760, 470, 470], "meeting table": [760, 536, 208],
+    "conference chair": [838, 549, 130], "glass wall": [740, 480, 448],
+    "break room": [1021, 506, 450], kitchenette: [1007, 473, 272],
+    refrigerator: [1125, 501, 197], "dining table": [1042, 604, 186],
+    elevator: [1256, 467, 705], "elevator door": [1254, 465, 622],
+    stairwell: [1410, 449, 436], "service core": [1383, 466, 827],
+    "server rack": [1430, 705, 284], "air duct": [1452, 161, 143],
+  } },
+  hospital: { sha: "027bfd9596fe551b513c8cd68ebe487553c1d75f21609c7519b88296460116a8", views: {
+    "emergency department": [166, 410, 559], "patient bed": [223, 536, 220],
+    "reception desk": [91, 616, 306], "privacy curtain": [249, 450, 210],
+    "pathology laboratory": [531, 449, 446], microscope: [448, 483, 119],
+    "lab bench": [509, 533, 255], "bore opening": [905, 483, 148],
+    "scanner bed": [841, 534, 207], "gantry ring": [898, 483, 244],
+    monitor: [763, 451, 87], pharmacy: [1188, 488, 388], counter: [1145, 582, 236],
+    "medication shelf": [1187, 466, 239], "surgical light": [1522, 411, 203],
+    "operating table": [1519, 552, 214], "white triangle": [839, 263, 126],
+    sign: [838, 266, 170], bench: [234, 865, 319],
+  } },
+  airport: { sha: "428e5f9dbcca0f19e8fcedc540a9715362bc55b9b2e51e31d39a4659133f31e1", views: {
+    terminal: [375, 323, 730], "check-in counter": [128, 450, 340],
+    "self-service check-in kiosk": [142, 718, 327], "departure hall": [380, 410, 837],
+    "security screening": [555, 448, 357], "security lane": [501, 466, 251],
+    "conveyor scanner": [598, 474, 214], "metal detector": [473, 448, 228],
+    "X-ray machine": [603, 455, 186], "departure concourse": [905, 473, 462],
+    "gate lounge": [1078, 532, 378], "jet bridge": [951, 425, 396],
+    "waiting seats": [834, 495, 250], "baggage claim": [1240, 730, 685],
+    "baggage carousel": [1157, 678, 482], suitcase: [1143, 698, 162],
+    luggage: [1464, 822, 269], aircraft: [1217, 438, 382],
+    engine: [1261, 464, 95], "control tower": [1180, 314, 150],
+    "ground vehicle": [1032, 477, 113], "aircraft wing": [1316, 433, 206],
+  } },
+  apartment: { sha: "90b90990ed24ec4324aa0b9345a0db650baf1a8bd03267ab6f53d5984d8c5ff2", views: {
+    "living room": [350, 254, 675], kitchen: [1250, 250, 666],
+    bedroom: [350, 698, 681], bathroom: [1258, 700, 630],
+    sofa: [441, 361, 346], bed: [334, 735, 427], stove: [1186, 311, 177],
+    bathtub: [1465, 795, 276], wardrobe: [605, 651, 356], island: [1246, 397, 392],
+    refrigerator: [995, 312, 349], "coffee table": [394, 405, 204],
+  } },
+  "conference-room": { sha: "d12438f3e95d9d580d0beb21b18baa7547d921ce18f205a61b279219a82533e1", views: {
+    "conference room entry": [382, 458, 745], "conference glass door handle": [274, 510, 226],
+    "conference table": [772, 560, 812], "conference tabletop": [787, 524, 780],
+    "meeting-room chair": [494, 586, 537], "meeting-room wall display": [941, 282, 348],
+    "conference credenza": [341, 494, 685], "conference room carpet": [1327, 714, 408],
+  } },
+  "emergency-department": { sha: "0d5878b4fa27bb1cff5c82d21e8e28aa4e22c8d1885160bd9f2dc3191d94ec47", views: {
+    "triage bay": [181, 352, 536], "triage counter": [166, 378, 375],
+    "waiting wheelchair": [108, 584, 329], "ed resuscitation bay": [659, 507, 654],
+    "resuscitation stretcher": [613, 567, 363], "examination bay": [1288, 534, 737],
+    "ed nurse station": [732, 177, 428], "operating theatre doorway": [1368, 166, 440],
+  } },
+  "baggage-service-desk": { sha: "e6960ee5da74727d72647a1483f2ccc58794a636778c82ba316b7df30c987f13", views: {
+    key: [418, 246, 102], "computer keyboard": [370, 248, 210],
+    "upright suitcase": [406, 624, 617], "open suitcase": [1183, 577, 855],
+    "luggage tag": [927, 219, 174], "desk telephone": [546, 226, 175],
+  } },
+  "customs-baggage-examination": { sha: "14415cb0597bdd93dcda2448a9c05b2aaf41e341a466a2f238ecdc0a9e611688", views: {
+    scale: [438, 342, 426], gloves: [217, 305, 111], scanner: [734, 228, 583],
+    "empty suitcase": [701, 425, 345],
+  } },
+  "microscope-workstation": { sha: "c2d5ff3cb6db3262a4adba64367f320280abb11c95cbb762f727c052492e274a", views: {
+    "microscope glass slide": [553, 448, 260],
+  } },
 };
 
 // Centers and view widths on the original 1600×900 photographs. These supersede unreliable
@@ -133,6 +208,13 @@ export const reviewedCrops = {
 
 // Full phrase pronunciations reviewed in context. In particular, produce is a noun in these phrases.
 export const scenePronunciations = {
+  "emergency department": "ɪˈmɜːdʒənsi dɪˈpɑːtmənt", "reception desk": "rɪˈsepʃən desk",
+  "privacy curtain": "ˈprɪvəsi ˌkɜːtən", "patient bed": "ˈpeɪʃənt bed",
+  "departure hall": "dɪˈpɑːtʃə hɔːl", "check-in counter": "ˈtʃek ɪn ˌkaʊntə",
+  "self-service check-in kiosk": "ˌself ˈsɜːvɪs ˌtʃek ɪn ˈkiːɒsk", "boarding time": "ˈbɔːdɪŋ taɪm",
+  "conference room": "ˈkɒnfərəns ruːm", "office chair": "ˈɒfɪs tʃeə",
+  "server rack": "ˈsɜːvə ræk", "living room": "ˈlɪvɪŋ ruːm", "bathtub": "ˈbɑːθtʌb",
+  "kitchen island": "ˈkɪtʃɪn ˌaɪlənd", "coffee table": "ˈkɒfi ˌteɪbəl",
   "steam iron": "stiːm ˈaɪən", "ironing board": "ˈaɪənɪŋ bɔːd", "tape measure": "ˈteɪp meʒə",
   "shirt collar": "ʃɜːt ˈkɒlə", "soleplate": "ˈsəʊlpleɪt", "pincushion": "ˈpɪnkʊʃən",
   "spool of thread": "spuːl əv θred", "sew on a button": "səʊ ɒn ə ˈbʌtən",
@@ -150,8 +232,150 @@ export const scenePronunciations = {
   "bok choy": "bɒk ˈtʃɔɪ", "orange payment key": "ˈɒrɪndʒ ˈpeɪmənt kiː",
 };
 
+// A dictionary card can use a picture with a more specific sense than the
+// lexical graph. Keep its bilingual example tied to that pictured meaning.
+export const picturePractice = {
+  iron: ["Could I borrow your iron to press this shirt?", "能借你的熨斗熨一下这件衬衫吗？"],
+  scale: ["Put your suitcase on the scale, please.", "请把行李箱放在秤上。"],
+  step: ["Watch your step as you get off the bus.", "下车时注意脚下的台阶。"],
+  sign: ["Follow the sign to the pharmacy.", "跟着标志牌去药房。"],
+  table: ["Could you put the papers on the table?", "能把文件放到桌上吗？"],
+  monitor: ["The monitor is on, but the screen is blank.", "显示器开着，屏幕却没有画面。"],
+  path: ["This path leads to the pond.", "这条小径通往池塘。"],
+  branch: ["A bird landed on the lowest branch.", "一只鸟落在了最低的树枝上。"],
+  frame: ["The door won't close because the frame is bent.", "门框变形了，门关不上。"],
+  plate: ["Can you put the sandwich on a plate?", "可以把三明治放在盘子里吗？"],
+  plates: ["The clean plates are in the cupboard.", "洗好的盘子在橱柜里。"],
+  cable: ["Is the cable long enough to reach the socket?", "线缆够长，能接到插座吗？"],
+  belt: ["I need a belt for these trousers.", "穿这条裤子我得系腰带。"],
+  rail: ["Each wheel rests on a steel rail.", "每个车轮都压在一根钢轨上。"],
+  hook: ["Hang your coat on the hook by the door.", "把外套挂在门边的挂钩上。"],
+  sheet: ["I put a clean sheet on the bed.", "我给床铺了张干净的床单。"],
+  toilet: ["The toilet won't flush.", "马桶冲不了水。"],
+  globe: ["Can you find Japan on this globe?", "你能在这个地球仪上找到日本吗？"],
+  tap: ["Turn off the tap when the bucket is full.", "水桶接满后就关上水龙头。"],
+  pipe: ["There's a leak in the cooling pipe.", "冷却管漏了。"],
+  pepper: ["I sliced a red pepper for the salad.", "我切了一个红甜椒做沙拉。"],
+  keyboard: ["The keyboard is plugged into the computer.", "键盘已连接到电脑。"],
+  tablet: ["Does this medicine come in tablet form?", "这种药有片剂吗？"],
+  gloves: ["The inspector put on a pair of gloves.", "检查员戴上了一副手套。"],
+  banana: ["I'll take a banana for the trip.", "我带根香蕉路上吃。"],
+  roller: ["One roller on the conveyor has stopped turning.", "传送带上有个滚筒不转了。"],
+  receipt: ["Could I have a receipt, please?", "请给我一张小票，好吗？"],
+  lime: ["Squeeze half a lime over the salad.", "把半个青柠的汁挤到沙拉上。"],
+  lid: ["Close the lid before you carry the case.", "提箱子前先把盖子合上。"],
+};
+
+// A literal match alone is insufficient for these scene-specific examples.
+export const scenePractice = {
+  apartment: { island: ["We eat breakfast at the kitchen island.", "我们在厨房中岛旁吃早餐。"] },
+  "ward-nursing-station": {
+    "visiting hours": ["What are the visiting hours today?", "今天的探视时间是什么时候？"],
+    "sign in at the desk": ["Please sign in at the desk before entering the ward.", "进入病区前请先在服务台登记。"],
+    "request a blanket": ["You can request a blanket at the nurses' station.", "你可以在护士站要一条毯子。"],
+    "ask about discharge": ["I need to ask about discharge before I leave.", "我离开前需要询问出院事宜。"],
+    "patient handover": ["The nurses discussed the patient handover at the station.", "护士们在护士站讨论患者交接。"],
+    "call for assistance": ["Press the call button if you need assistance.", "如果需要帮助，请按呼叫按钮。"],
+    "check the vital signs": ["The nurse will check the vital signs again.", "护士会再次检查生命体征。"],
+    "update the chart": ["Please update the chart after the examination.", "检查后请更新记录表。"],
+    "put on gloves": ["Put on gloves before you change the dressing.", "更换敷料前请戴上手套。"],
+    "answer the call": ["A nurse came over in response to the call.", "护士听到呼叫后过来了。"],
+    "wheel the cart": ["Please wheel the cart to the next room.", "请把护理车推到下一个房间。"],
+    "close the curtain": ["Close the curtain to give the patient some privacy.", "拉上隔帘，让患者有一点隐私。"],
+  },
+  "boarding-pass-reader": {
+    "join the boarding line": ["Please join the boarding line when your group is called.", "叫到你的登机组别后请加入登机队伍。"],
+    "wait for your group": ["Wait near the gate until your group is called.", "在登机口附近等到叫到你的组别。"],
+    "scan the barcode": ["Scan the barcode on your phone at the reader.", "在读取器上扫描手机上的条形码。"],
+    "wait for the green arrow": ["Wait for the green arrow before you move forward.", "等绿色箭头亮起后再向前走。"],
+    "try the other reader": ["If it does not work, try the other reader.", "如果不行，就试试另一台读取器。"],
+    "my pass won't scan.": ["My pass won't scan, so I need some help.", "我的登机牌扫不出来，所以我需要帮忙。"],
+    "show your passport": ["Please show your passport to the gate agent.", "请把护照出示给登机口工作人员。"],
+    "open the barrier": ["The barrier will open once your pass is accepted.", "登机牌通过后闸门就会打开。"],
+    "keep your bag with you": ["Keep your bag with you as you pass through the barrier.", "通过闸机时请随身带好行李。"],
+    "wait at the gate": ["We can wait at the gate until boarding starts.", "我们可以在登机口等到开始登机。"],
+    "board the aircraft": ["Passengers in group three may board the aircraft now.", "第三组乘客现在可以登上飞机了。"],
+    "follow the green arrow": ["Follow the green arrow to the open lane.", "沿绿色箭头走向开放通道。"],
+  },
+  "office-print-station": {
+    "make a photocopy": ["I need to make a photocopy of this contract.", "我需要把这份合同复印一份。"],
+    "print on both sides": ["Please print on both sides to save paper.", "请双面打印以节省纸张。"],
+    "paper jam": ["The printer stopped because of a paper jam.", "打印机因为卡纸停了。"],
+    "refill the paper tray": ["Could you refill the paper tray before the meeting?", "你能在会议前给纸盒加纸吗？"],
+    "replace the toner": ["The pages are pale, so we need to replace the toner cartridge.", "打印页颜色很淡，我们需要更换碳粉盒。"],
+    "could you print three sets?": ["Could you print three sets for the workshop?", "能帮我为培训打印三套吗？"],
+    "scan a document": ["I need to scan a document and email it.", "我需要扫描一份文件并发邮件。"],
+    "clear the paper jam": ["Follow the printer’s instructions to clear the paper jam.", "按照打印机的提示清理卡纸。"],
+    "staple the pages": ["Please staple the pages in the top-left corner.", "请把纸张订在左上角。"],
+    "file the report": ["After the meeting, file the report in the blue folder.", "会议结束后把报告归档到蓝色文件夹里。"],
+    "print in color": ["We need to print in color for the presentation.", "演示文稿需要彩色打印。"],
+    "load the paper": ["Load the paper according to the direction shown on the tray.", "按照纸盒上的方向提示装入纸张。"],
+  },
+  "home-living-room": {
+    "living room": ["The family is relaxing in the living room.", "一家人在客厅里放松。"],
+    "sit on the sofa": ["Come and sit on the sofa while we talk.", "过来坐在沙发上，我们聊一会儿。"],
+    "turn down the volume": ["Please turn down the volume during the phone call.", "打电话时请把音量调低。"],
+    "change the channel": ["Can you change the channel to the news?", "你能把频道换到新闻台吗？"],
+    "put the mug on the coffee table": ["Put the mug on the coffee table so it is easy to reach.", "把杯子放到茶几上，拿起来更方便。"],
+    "where is the remote?": ["Where is the remote? I want to pause the film.", "遥控器在哪里？我想暂停电影。"],
+    "sit in the armchair": ["Grandpa likes to sit in the armchair by the lamp.", "爷爷喜欢坐在灯旁的扶手椅上。"],
+    "turn on the lamp": ["Turn on the lamp when the room gets dark.", "房间变暗时打开落地灯。"],
+    "open the curtains": ["Open the curtains and let in some morning light.", "拉开窗帘，让早晨的阳光进来。"],
+    "pick up the remote": ["Pick up the remote from the coffee table.", "从茶几上拿起遥控器。"],
+    "read the magazine": ["I like to read the magazine in this chair.", "我喜欢坐在这把椅子上看杂志。"],
+    "water the plant": ["Please water the plant once a week.", "请每周给植物浇一次水。"],
+  },
+  "baggage-service-desk": { key: ["Press the Enter key on the keyboard.", "按一下键盘上的回车键。"] },
+  "customs-baggage-examination": { scale: picturePractice.scale, gloves: picturePractice.gloves },
+  "hospital-pharmacy": { tablet: picturePractice.tablet },
+  "tablet-counting-bench": { tablet: picturePractice.tablet },
+  "office-building": { monitor: picturePractice.monitor },
+  "office-refrigerator-interior": { plate: picturePractice.plate },
+  "security-checkpoint": { frame: picturePractice.frame },
+  "microscope-workstation": { "microscope glass slide": ["The sample is on a microscope glass slide.", "样本在一片显微镜载玻片上。"] },
+};
+
 // Original bilingual lines. The key is the full headword, including the complete phrase where applicable.
 export const practice = {
+  "patient bed": ["Is there room for a chair beside the patient’s bed?", "病床旁边能放一把椅子吗？"],
+  "emergency department": ["Which entrance leads to the emergency department?", "去急诊科走哪个入口？"],
+  "reception desk": ["Please check in at the reception desk.", "请在接待台登记。"],
+  "privacy curtain": ["Could you draw the privacy curtain?", "可以把隔帘拉上吗？"],
+  "bedside monitor": ["The nurse checked the bedside monitor.", "护士查看了床旁监护仪。"],
+  "queue ticket dispenser": ["Take a number from the queue ticket dispenser.", "请在取号机上取号。"],
+  "blood test": ["When will I get my blood test results?", "我什么时候能拿到验血结果？"],
+  "medicine bottle": ["The label on this medicine bottle is hard to read.", "这个药瓶的标签看不清楚。"],
+  "pill counting tray": ["The pharmacist placed the tablets on a pill counting tray.", "药师把药片放在数药盘上。"],
+  "microscope": ["Can I look at the sample under the microscope?", "我能用显微镜看一下样本吗？"],
+  "check-in counter": ["When does the check-in counter close?", "值机柜台什么时候关闭？"],
+  "self-service check-in kiosk": ["I printed my boarding pass at a self-service check-in kiosk.", "我在自助值机设备上打印了登机牌。"],
+  "departure hall": ["Let's meet in the departure hall at six.", "我们六点在出发大厅见。"],
+  "security screening": ["How long does security screening usually take?", "过安检通常要多久？"],
+  "carry-on bag": ["Will this carry-on bag fit under the seat?", "这个随身包能放到座位下面吗？"],
+  "gate change": ["Did you hear the announcement about the gate change?", "你听到更换登机口的广播了吗？"],
+  "gate number": ["Is the gate number on my boarding pass?", "我的登机牌上有登机口编号吗？"],
+  "boarding time": ["Has the boarding time changed?", "登机时间变了吗？"],
+  "jet bridge": ["We walked down the jet bridge to the plane.", "我们沿着登机桥走上飞机。"],
+  "aisle seat": ["Could I have an aisle seat, please?", "能给我一个靠过道的座位吗？"],
+  "baggage claim": ["Follow the signs to baggage claim.", "跟着指示牌去行李提取处。"],
+  "checked baggage": ["My checked baggage hasn't arrived.", "我的托运行李还没到。"],
+  "luggage tag": ["Is that your name on the luggage tag?", "行李牌上写的是你的名字吗？"],
+  "suitcase": ["My suitcase is the blue one with a yellow strap.", "我的行李箱是系着黄色带子的那个蓝箱子。"],
+  "reception counter": ["I'll meet you by the reception counter.", "我在接待柜台旁等你。"],
+  "office chair": ["How do I adjust the height of this office chair?", "这把办公椅怎么调高度？"],
+  "conference room": ["I've booked the conference room for two o'clock.", "我订了两点的会议室。"],
+  "meeting table": ["There are six chairs around the meeting table.", "会议桌旁有六把椅子。"],
+  "conference table": ["The microphones are in the middle of the conference table.", "麦克风在会议桌中央。"],
+  "break room": ["There's fresh coffee in the break room.", "休息室里有刚煮好的咖啡。"],
+  "server rack": ["Which server rack holds the new switches?", "新交换机装在哪个服务器机架上？"],
+  "living room": ["I left my phone in the living room.", "我把手机落在客厅了。"],
+  "coffee table": ["Your keys are on the coffee table.", "你的钥匙在茶几上。"],
+  "kitchen island": ["There's space to chop vegetables on the kitchen island.", "厨房岛台上有地方切菜。"],
+  "stove": ["Did you turn off the stove?", "你关炉灶了吗？"],
+  "coffee machine": ["The coffee machine needs more water.", "咖啡机需要加水了。"],
+  "bathtub": ["The bathtub is almost full.", "浴缸里的水快满了。"],
+  "bath mat": ["Hang the bath mat up to dry.", "把浴室垫挂起来晾干。"],
+  "wardrobe": ["There's a spare hanger in the wardrobe.", "衣柜里有个多余的衣架。"],
   "steam iron": ["Let the steam iron cool before putting it away.", "等蒸汽熨斗冷却后再收好。"],
   "ironing board": ["Could you set up the ironing board by the window?", "你能把熨衣板支在窗边吗？"],
   "shirt cuff": ["Unbutton the shirt cuff and lay it flat.", "把袖口的纽扣解开，再把袖口铺平。"],

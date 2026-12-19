@@ -55,6 +55,21 @@
 .wl-context-translation, .wl-object-caption small { color: #506658; }
 .wl-object-photos-large { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: .65rem; }
 .wl-object-photos-large .wl-object-picture { width: 100%; max-width: 16rem; }
+.wl-object-photos-large .wl-locate {
+  display: grid;
+  gap: .35rem;
+  justify-items: start;
+  width: 100%;
+  max-width: 16rem;
+  padding: .4rem;
+  border: 1px solid var(--wl-line);
+  border-radius: .65rem;
+  text-align: left;
+  color: var(--wl-ink);
+  background: #f8faf7;
+}
+.wl-locate:hover { border-color: var(--wl-accent); background: #eef5ec; }
+.wl-locate > span:last-child { color: var(--wl-accent); font-weight: 650; font-size: .875rem; }
 .wl-object-caption { font-size: .875rem; line-height: 1.4; }
 .wl-object-caption small { display: block; font-size: .8125rem; }
 .wl-word-readings, .wl-related-terms { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; }
