@@ -1,7 +1,7 @@
 import { assertCamera } from "./camera";
 import { LABEL_SEMANTIC_REALMS } from "./labelSemanticStyle";
 import { validateSceneAssetContract } from "./sceneAssets";
-import type { Label, Portal, Scene } from "./types";
+import type { Label, Portal, Scene, SceneWordRole } from "./types";
 
 export type ValidationSeverity = "error" | "warning";
 
@@ -30,6 +30,7 @@ const defaults: Required<SceneGraphValidationOptions> = {
 };
 
 const labelSemanticRealms = new Set<string>(LABEL_SEMANTIC_REALMS);
+const sceneWordRoles = new Set<SceneWordRole>(["scene-related", "process", "concept"]);
 
 /** Validates graph topology and all values consumed by the viewer. */
 export function validateSceneGraph(
@@ -333,6 +334,9 @@ function validateLabels(
     requireText(issues, word.translation, `${path}.translation`, "related-word.empty-translation");
     if ("x" in word || "y" in word || "priority" in word) {
       error(issues, "related-word.spatial-fields", path, "Related words cannot carry a spatial placement");
+    }
+    if (word.role !== undefined && !sceneWordRoles.has(word.role)) {
+      error(issues, "related-word.invalid-role", `${path}.role`, `Unknown related-word role: ${word.role}`);
     }
   }
 }

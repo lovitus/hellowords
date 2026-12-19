@@ -34,6 +34,7 @@ import {
   type ResolvedSceneAsset,
   type SceneAssetTier,
   type SceneWord,
+  type SceneWordRole,
 } from "../domain";
 import { SPATIAL_LEXEME_REALMS } from "../domain/spatialLexemeRealms.generated";
 
@@ -86,6 +87,19 @@ const WORDS_PER_PAGE = 32;
 
 type SceneWordFilter = "all" | "spatial" | "related";
 
+function sceneWordRole(word: SceneWord): SceneWordRole {
+  return word.role ?? "scene-related";
+}
+
+function sceneWordRoleLabel(word: SceneWord): string {
+  if (isSpatialWord(word)) return "图上定位";
+  switch (sceneWordRole(word)) {
+    case "process": return "流程词";
+    case "concept": return "概念词";
+    default: return "场景词";
+  }
+}
+
 function SceneWordResults({ words, spatialCount, relatedCount, searching, onSelect }: {
   words: readonly SceneWord[];
   spatialCount: number;
@@ -116,10 +130,6 @@ function SceneWordResults({ words, spatialCount, relatedCount, searching, onSele
     results.current.querySelector("button")?.focus({ preventScroll: true });
   }, [current]);
 
-  useEffect(() => {
-    setPage(0);
-  }, [filter, words]);
-
   const turnPage = (next: number) => {
     changedPage.current = true;
     setPage(next);
@@ -136,7 +146,10 @@ function SceneWordResults({ words, spatialCount, relatedCount, searching, onSele
           type="button"
           aria-pressed={filter === id}
           data-testid={`scene-word-index-filter-${id}`}
-          onClick={() => setFilter(id)}
+          onClick={() => {
+            setFilter(id);
+            setPage(0);
+          }}
         >
           <span>{label}</span>
           <small>{count}</small>
@@ -151,12 +164,15 @@ function SceneWordResults({ words, spatialCount, relatedCount, searching, onSele
           className="scene-word-index__result"
           data-testid="scene-word-index-result"
           data-label-id={isSpatialWord(word) ? word.id : undefined}
+          data-word-role={isSpatialWord(word) ? "anchor" : sceneWordRole(word)}
           data-word={word.word}
           onClick={event => onSelect(word, event.detail === 0 ? "keyboard" : "pointer")}
           aria-label={`${word.word}，${word.translation}${isSpatialWord(word) ? "" : "，图中未标注"}`}
         >
           <strong>{word.word}</strong>
-          <span>{word.translation}{isSpatialWord(word) ? "" : " · 图中未标注"}</span>
+          <span>{word.translation}{isSpatialWord(word) ? "" : " · 图中未标注"}
+            <small className="scene-word-index__role">{sceneWordRoleLabel(word)}</small>
+          </span>
         </button>
       )) : <p className="scene-word-index__empty">没有匹配的场景词</p>}
     </div>
@@ -889,6 +905,14 @@ export function WorldApp() {
       pendingLibraryWord.current = null;
       if (label && openSceneWordFromIndex(label, request.source) && request.source === "keyboard") {
         requestAnimationFrame(() => wordDockRef.current?.focus({ preventScroll: true }));
+      } else if (!label) {
+        setInspectingPhoto(false);
+        setWordDock({ kind: "word", word: {
+          id: `${request.sceneId}/unmapped/${request.labelId}`,
+          word: request.labelId,
+          translation: "该词没有独立图上锚点",
+          role: "scene-related",
+        } });
       }
     });
   }, [inspectingPhoto, openSceneWordFromIndex, scene, sceneControlsLocked]);

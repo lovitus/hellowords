@@ -16,6 +16,7 @@ export type VisitScene = (id: string, source: "pointer" | "keyboard", labelId?: 
 
 export type WordContexts = Record<string, {
   anchorId?: string;
+  role?: "scene-related" | "process" | "concept";
   pictures?: Picture[];
   topic?: string;
   related?: string[];
@@ -39,17 +40,22 @@ function ObjectPicture({ photo, detail }: { photo: Picture; detail: boolean }) {
   </span>;
 }
 
-export function WordContext({ id, contexts, detail = false, visit }: {
+export function WordContext({ id, contexts, detail = false, visit, preferredScene }: {
   id: string;
   contexts?: WordContexts | null;
   detail?: boolean;
   visit?: VisitScene;
+  preferredScene?: string;
 }) {
   const context = contexts?.[id];
   if (!context) return null;
   const { pictures, reading, sense, practice, topic, related } = context;
-  const photos = pictures?.length ? <span className={`wl-object-photos${detail ? " wl-object-photos-large" : ""}`}>
-    {pictures.slice(0, 3).map(photo => {
+  const preferredPictures = preferredScene ? pictures?.filter(photo => photo.scene === preferredScene) ?? [] : [];
+  const shownPictures = preferredScene
+    ? preferredPictures.slice(0, detail ? 3 : 1)
+    : (pictures ?? []).slice(0, detail ? 1 : 1);
+  const photos = shownPictures.length ? <span className={`wl-object-photos${detail ? " wl-object-photos-large" : ""}`}>
+    {shownPictures.map(photo => {
       const key = `${photo.scene}/${photo.label}`;
       if (!detail || !visit) return <ObjectPicture key={key} photo={photo} detail={detail} />;
       return <button key={key} className="wl-locate" type="button"
@@ -60,8 +66,13 @@ export function WordContext({ id, contexts, detail = false, visit }: {
       </button>;
     })}
   </span> : null;
+  const scenePreview = detail && preferredScene && !shownPictures.length ? <section className="wl-scene-preview" aria-label="场景预览">
+    <img src={sceneDataUrl(`/scene-previews/${preferredScene}.webp`)} alt="" loading="lazy" decoding="async" />
+    <div><strong>场景预览</strong><span>暂无独立物体配图，可打开场景查看相关词。</span></div>
+  </section> : null;
   if (!detail) return photos;
   return <div className="wl-learning-context">
+    {scenePreview}
     {photos}
     {reading?.length ? <section aria-label="分词读音">
       <h3>分词读音</h3><div className="wl-word-readings">

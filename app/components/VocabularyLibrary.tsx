@@ -35,6 +35,13 @@ const PARTS: Record<string, string> = {
   numeral: "数词", preposition: "介词", conjunction: "连词", interjection: "感叹词",
   auxiliary: "助动词", determiner: "限定词", abbreviation: "缩写",
 };
+
+function contextRoleLabel(role?: WordContexts[string]["role"]): string | null {
+  if (role === "process") return "流程词";
+  if (role === "concept") return "概念词";
+  if (role === "scene-related") return "场景词";
+  return null;
+}
 const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 const documents = new Map<string, Promise<unknown>>();
 
@@ -118,19 +125,25 @@ function WordDetail({ ref, row, saved, toggle, close, sceneTopic, visit, context
   }, []);
   const [, word, meaning, phonetic, parts, rank] = row;
   const context = contexts[row[0]];
-  const anchorId = context?.anchorId ?? context?.pictures?.find(photo => photo.scene === sceneTopic?.scene)?.label;
+  const scenePicture = sceneTopic?.scene
+    ? context?.pictures?.find(photo => photo.scene === sceneTopic.scene)
+    : undefined;
+  const anchorId = scenePicture?.label
+    ?? (sceneTopic?.scene === row[6] ? context?.anchorId : undefined)
+    ?? (!sceneTopic ? context?.anchorId : undefined);
   const sceneLabel = sceneTopic?.sceneTitle ?? sceneTopic?.title ?? "场景";
   const visitLabel = anchorId ? "回到原图并定位" : "打开场景";
   return <dialog ref={ref} className="wl-detail" aria-label={`${word} 词汇详情`}
     onCancel={event => { event.preventDefault(); event.stopPropagation(); close(); }}>
-    <header><span>{rank ? `常用词 · #${rank.toLocaleString()}` : sceneTopic?.title ?? "实景词"}</span>
+    <header><span>{rank ? `常用词 · #${rank.toLocaleString()}` : sceneTopic?.title ?? "实景词"}
+      {contextRoleLabel(context?.role) && <small className="wl-context-role"> · {contextRoleLabel(context?.role)}</small>}</span>
       <button type="button" aria-label="关闭词汇详情" onClick={close} className="wl-close">×</button></header>
     <div className="wl-detail-body">
       <h2 lang="en">{word}</h2>
       {phonetic && <p className="wl-phonetic" lang="en">/{phonetic}/</p>}
       {parts.length > 0 && <p className="wl-parts">{parts.map(part => PARTS[part] ?? part).join(" · ")}</p>}
       <p className="wl-definition">{meaning}</p>
-      <WordContext id={row[0]} contexts={contexts} detail visit={visit} />
+      <WordContext id={row[0]} contexts={contexts} detail visit={visit} preferredScene={sceneTopic?.scene ?? undefined} />
     </div>
     <footer>
       <button className="wl-primary" type="button" aria-pressed={saved} onClick={toggle}>{saved ? "取消收藏" : "收藏"}</button>
@@ -152,8 +165,9 @@ function WordDetail({ ref, row, saved, toggle, close, sceneTopic, visit, context
 
 const emptyContexts: WordContexts = {};
 
-function WordResults({ rows, filters, contexts, sceneTopics, onSelect, message, resultKey }: {
+function WordResults({ rows, filters, contexts, sceneTopics, preferredScene, onSelect, message, resultKey }: {
   rows: Row[]; filters: ReactNode; contexts: WordContexts; sceneTopics: Map<string, Topic>;
+  preferredScene?: string;
   onSelect: (row: Row) => void; message: ReactNode; resultKey: string;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
@@ -212,7 +226,11 @@ function WordResults({ rows, filters, contexts, sceneTopics, onSelect, message, 
           const row = rows[item.index];
           const context = contexts[row[0]];
           const reading = context?.reading;
-          const mediaLabel = context?.anchorId ? "原图可定位" : context?.pictures?.length ? "有场景配图" : null;
+          const currentScenePicture = preferredScene
+            ? context?.pictures?.some(photo => photo.scene === preferredScene)
+            : false;
+          const locatable = Boolean(context?.anchorId && (!preferredScene || row[6] === preferredScene || currentScenePicture));
+          const mediaLabel = locatable ? "原图可定位" : context?.pictures?.length ? "有场景配图" : null;
           return <li key={item.key} ref={list.measureElement} data-index={item.index}
             aria-posinset={item.index + 1} aria-setsize={rows.length} style={{ transform: `translateY(${item.start}px)` }}>
             <button type="button" onClick={() => onSelect(row)}>
@@ -221,10 +239,11 @@ function WordResults({ rows, filters, contexts, sceneTopics, onSelect, message, 
                 {!row[3] && reading?.length ? <span className="wl-row-phonetic">
                   <small>分词读音 </small><span lang="en">{reading.map(([, sound]) => `/${sound}/`).join(" ")}</span>
                 </span> : null}
-                <small>{row[6] ? sceneTopics.get(row[6])?.title ?? "实景词" : row[4].map(p => PARTS[p] ?? p).join(" · ")}</small>
+                <small>{row[6] ? sceneTopics.get(row[6])?.title ?? "实景词" : row[4].map(p => PARTS[p] ?? p).join(" · ")}
+                  {contextRoleLabel(context?.role) && ` · ${contextRoleLabel(context?.role)}`}</small>
               </span>
-              <span className="wl-entry-definition">{row[2]}{mediaLabel && <small className={`wl-entry-source${context?.anchorId ? " is-locatable" : " is-pictured"}`}>{mediaLabel}</small>}</span>
-              <WordContext id={row[0]} contexts={contexts} />
+              <span className="wl-entry-definition">{row[2]}{mediaLabel && <small className={`wl-entry-source${locatable ? " is-locatable" : " is-pictured"}`}>{mediaLabel}</small>}</span>
+              <WordContext id={row[0]} contexts={contexts} preferredScene={preferredScene} />
             </button>
           </li>;
         })}
@@ -377,7 +396,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
             </nav>}
             {!gallery && <WordResults
               resultKey={JSON.stringify([view, topic?.id, normalized, order, part, initial, band, mediaFilter])}
-              rows={matches} contexts={contexts?.value ?? emptyContexts} sceneTopics={sceneTopics} onSelect={setSelected}
+              rows={matches} contexts={contexts?.value ?? emptyContexts} sceneTopics={sceneTopics} preferredScene={topic?.scene ?? undefined} onSelect={setSelected}
               message={loadStatus ?? <p className="wl-empty">{normalized ? `没有找到“${query.trim()}”${part ? "对应词性的" : "匹配的"}词条。`
                   : view === "saved" && !saved.size ? "打开任一词条，点「收藏」即可在这里复习。" : "当前筛选没有匹配的词条。"}</p>}
               filters={<>

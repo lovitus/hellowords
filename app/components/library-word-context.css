@@ -51,6 +51,7 @@
 .wl-learning-context section { display: grid; gap: .3rem; }
 .wl-learning-context h3 { margin: 0; font-size: .875rem; color: #466051; }
 .wl-learning-context h3 small { margin-inline-start: .3rem; font-weight: 400; }
+.wl-context-role { font-size: .8rem; font-weight: 500; color: var(--wl-accent); }
 .wl-learning-context p { margin: 0; font-size: 1rem; line-height: 1.5; }
 .wl-context-translation, .wl-object-caption small { color: #506658; }
 .wl-object-photos-large { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: .65rem; }
@@ -68,6 +69,19 @@
   color: var(--wl-ink);
   background: #f8faf7;
 }
+.wl-scene-preview {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: .75rem;
+  align-items: center;
+  padding: .55rem;
+  border: 1px solid var(--wl-line);
+  border-radius: .65rem;
+  background: #f4f8f3;
+}
+.wl-scene-preview img { width: 7.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .4rem; }
+.wl-scene-preview div { display: grid; gap: .2rem; }
+.wl-scene-preview span { color: var(--wl-muted); font-size: .875rem; line-height: 1.4; }
 .wl-locate:hover { border-color: var(--wl-accent); background: #eef5ec; }
 .wl-locate > span:last-child { color: var(--wl-accent); font-weight: 650; font-size: .875rem; }
 .wl-object-caption { font-size: .875rem; line-height: 1.4; }

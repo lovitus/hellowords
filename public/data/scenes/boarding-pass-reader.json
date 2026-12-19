@@ -344,9 +344,9 @@
       "translation": "通过闸机",
       "description": "Explore the 通过闸机 objects in this photograph.",
       "x": 770,
-      "y": 250,
+      "y": 200,
       "width": 500,
-      "height": 470,
+      "height": 520,
       "targetScale": 2.5,
       "labelIds": [
         "boarding-pass-reader-glass-swing-barrier",
@@ -621,7 +621,7 @@
     {
       "id": "boarding-pass-reader-retractable-queue-belt",
       "word": "retractable queue belt",
-      "translation": "伸缩隔离带",
+      "translation": "伸缩排队带",
       "x": 1135,
       "y": 222,
       "priority": 20,
@@ -744,62 +744,74 @@
     {
       "id": "boarding-pass-reader-join-the-boarding-line",
       "word": "join the boarding line",
-      "translation": "排队登机"
+      "translation": "排队登机",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-wait-for-your-group",
       "word": "wait for your group",
-      "translation": "等候所在组登机"
+      "translation": "等候所在组登机",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-scan-the-barcode",
       "word": "scan the barcode",
-      "translation": "扫描条形码"
+      "translation": "扫描条形码",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-wait-for-the-green-arrow",
       "word": "wait for the green arrow",
-      "translation": "等待绿色箭头亮起"
+      "translation": "等待绿色箭头亮起",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-try-the-other-reader",
       "word": "try the other reader",
-      "translation": "试试另一台读取器"
+      "translation": "试试另一台读取器",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-my-pass-won-t-scan",
       "word": "My pass won't scan.",
-      "translation": "我的登机牌扫不出来。"
+      "translation": "我的登机牌扫不出来。",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-show-your-passport",
       "word": "show your passport",
-      "translation": "出示护照"
+      "translation": "出示护照",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-open-the-barrier",
       "word": "open the barrier",
-      "translation": "打开闸门"
+      "translation": "打开闸门",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-keep-your-bag-with-you",
       "word": "keep your bag with you",
-      "translation": "随身带好行李"
+      "translation": "随身带好行李",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-wait-at-the-gate",
       "word": "wait at the gate",
-      "translation": "在登机口等候"
+      "translation": "在登机口等候",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-board-the-aircraft",
       "word": "board the aircraft",
-      "translation": "登上飞机"
+      "translation": "登上飞机",
+      "role": "process"
     },
     {
       "id": "boarding-pass-reader-follow-the-green-arrow",
       "word": "follow the green arrow",
-      "translation": "沿绿色箭头前进"
+      "translation": "沿绿色箭头前进",
+      "role": "process"
     }
   ],
   "portals": []

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
@@ -8,13 +8,25 @@ const photoRoot = resolve(root, "public/scenes");
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const hashFile = async file => createHash("sha256").update(await readFile(file)).digest("hex");
 const realms = ["body-daily-life", "objects-technology", "people-society", "space-time-measure"];
+const processWords = new Set([
+  "visiting hours", "sign in at the desk", "request a blanket", "ask about discharge", "patient handover", "call for assistance",
+  "check the vital signs", "update the chart", "put on gloves", "answer the call", "wheel the cart", "close the curtain",
+  "join the boarding line", "wait for your group", "scan the barcode", "wait for the green arrow", "try the other reader",
+  "My pass won't scan.", "show your passport", "open the barrier", "keep your bag with you", "wait at the gate", "board the aircraft", "follow the green arrow",
+  "make a photocopy", "print on both sides", "paper jam", "refill the paper tray", "replace the toner", "Could you print three sets?",
+  "scan a document", "clear the paper jam", "staple the pages", "file the report", "print in color", "load the paper",
+  "sit on the sofa", "turn down the volume", "change the channel", "put the mug on the coffee table", "where is the remote?",
+  "sit in the armchair", "turn on the lamp", "open the curtains", "pick up the remote", "read the magazine", "water the plant",
+]);
+const sceneRelatedWords = new Set(["living room"]);
+const relatedWordRole = word => sceneRelatedWords.has(word) ? "scene-related" : processWords.has(word) ? "process" : undefined;
 
 const zoneRects = {
   "ward-nursing-station": {
     "Assessment tools": [560, 420, 470, 430, 2.65],
     "Ward paperwork": [720, 500, 430, 340, 2.8],
     "Blood pressure equipment": [1240, 520, 360, 380, 2.8],
-    "Ward supplies": [1110, 70, 490, 450, 2.55],
+    "Ward supplies": [1110, 70, 490, 490, 2.55],
     "Calls and records": [0, 220, 560, 680, 2.55],
     "Along the corridor": [260, 0, 1030, 420, 2.35],
   },
@@ -22,7 +34,7 @@ const zoneRects = {
     "At the scanner": [520, 260, 430, 620, 2.75],
     "Travel documents": [0, 390, 470, 360, 2.75],
     "Gate agent counter": [0, 80, 470, 410, 2.55],
-    "Through the lane": [770, 250, 500, 470, 2.5],
+    "Through the lane": [770, 200, 500, 520, 2.5],
     "Cabin luggage": [1280, 300, 320, 600, 2.7],
     "Beyond the gate": [620, 0, 980, 330, 2.35],
   },
@@ -31,13 +43,13 @@ const zoneRects = {
     "Paper path": [180, 390, 610, 510, 2.75],
     "Toner and paper": [620, 280, 700, 400, 2.6],
     "Finishing tools": [640, 500, 760, 400, 2.7],
-    "Filing supplies": [1190, 420, 410, 480, 2.55],
+    "Filing supplies": [1190, 250, 410, 650, 2.55],
     "Storage cubbies": [360, 0, 1020, 270, 2.35],
   },
   "home-living-room": {
     "Seating": [420, 250, 1020, 430, 2.45],
     "Plants and light": [0, 0, 620, 700, 2.45],
-    "Media corner": [0, 260, 420, 560, 2.55],
+    "Media corner": [0, 260, 420, 640, 2.55],
     "Coffee table": [380, 600, 900, 300, 2.75],
     "Reading and tea": [620, 560, 700, 300, 2.75],
     "Room textiles": [720, 300, 880, 600, 2.5],
@@ -72,10 +84,10 @@ const scenes = [
   { id: "home-living-room", title: "Home living room", translation: "家庭客厅", parentId: "apartment", asset: "/scenes/home-living-room-v1.jpg", subtitle: "Find furniture, media controls and everyday objects around a coffee table", realm: realms[0], zones: [
     ["Seating", "座椅", [["cream sofa", "米色沙发", 795, 405, 0], ["sofa seat cushion", "沙发坐垫", 739, 420, 1], ["sofa back cushion", "沙发靠垫", 1030, 368, 1], ["rust throw pillow", "铁锈色抱枕", 781, 354, 2], ["olive throw pillow", "橄榄绿色抱枕", 1015, 350, 2]]],
     ["Plants and light", "绿植与灯光", [["fiddle-leaf fig", "琴叶榕", 360, 255, 0], ["wicker plant basket", "藤编花盆篮", 354, 548, 1], ["floor lamp", "落地灯", 501, 263, 0], ["lamp shade", "灯罩", 511, 228, 1], ["window curtain", "窗帘", 46, 64, 0]]],
-    ["Media corner", "影音角", [["television", "电视机", 114, 385, 0], ["media console", "电视柜", 182, 661, 0], ["game controller", "游戏手柄", 183, 525, 1], ["smart speaker", "智能音箱", 253, 500, 1], ["open shelf", "开放式搁架", 1440, 315, 0]]],
+    ["Media corner", "影音角", [["television", "电视机", 114, 385, 0], ["media console", "电视柜", 182, 661, 0], ["game controller", "游戏手柄", 183, 525, 1], ["smart speaker", "智能音箱", 253, 500, 1], ["rug fringe", "地毯流苏", 144, 837, 4]]],
     ["Coffee table", "茶几", [["coffee table", "茶几", 792, 695, 0], ["table edge", "桌沿", 1032, 779, 2], ["television remote", "电视遥控器", 548, 672, 0], ["remote number buttons", "遥控器数字键", 557, 651, 2], ["reading glasses", "阅读眼镜", 684, 707, 1]]],
     ["Reading and tea", "阅读与茶", [["open magazine", "打开的杂志", 1038, 744, 0], ["magazine page", "杂志页", 1064, 720, 3], ["tea mug", "茶杯", 1107, 627, 0], ["mug handle", "杯柄", 1170, 643, 2], ["ceramic vase", "陶瓷花瓶", 799, 575, 1]]],
-    ["Room textiles", "房间织物", [["green armchair", "绿色扶手椅", 1467, 581, 0], ["armchair wooden leg", "扶手椅木腿", 1500, 863, 2], ["knitted throw", "针织盖毯", 1104, 476, 0], ["woven rug", "编织地毯", 768, 842, 0], ["rug fringe", "地毯流苏", 144, 837, 4]]],
+    ["Room textiles", "房间织物", [["green armchair", "绿色扶手椅", 1467, 581, 0], ["armchair wooden leg", "扶手椅木腿", 1500, 863, 2], ["knitted throw", "针织盖毯", 1104, 476, 0], ["woven rug", "编织地毯", 768, 842, 0], ["open shelf", "开放式搁架", 1440, 315, 0]]],
   ], relatedWords: [["living room", "客厅"], ["sit on the sofa", "坐在沙发上"], ["turn down the volume", "调低音量"], ["change the channel", "换频道"], ["put the mug on the coffee table", "把杯子放到茶几上"], ["where is the remote?", "遥控器在哪里？"], ["sit in the armchair", "坐在扶手椅上"], ["turn on the lamp", "打开落地灯"], ["open the curtains", "拉开窗帘"], ["pick up the remote", "拿起遥控器"], ["read the magazine", "阅读杂志"], ["water the plant", "给植物浇水"]] },
 ];
 
@@ -99,7 +111,7 @@ function buildScene(spec, assetSha256) {
     }
     detailZones.push({ id: `${spec.id}-zone-${slug(zoneId)}`, title: zoneId, translation: zoneTranslation, description: `Explore the ${zoneTranslation} objects in this photograph.`, x: zoneX, y: zoneY, width: zoneWidth, height: zoneHeight, targetScale, labelIds: ids });
   }
-  return { id: spec.id, title: spec.title, translation: spec.translation, subtitle: spec.subtitle, asset: spec.asset, width: 1600, height: 900, parentId: spec.parentId, portraitOverviewLabelIds: labels.filter(l => l.minLevel === 0).slice(0, 2).map(l => l.id), visualRegions, detailZones, anchorAudit: { status: "human-verified", policy: "visible-object-or-part-only", reviewedAsset: spec.asset, reviewedAssetSha256: assetSha256, rationale: `The final photograph was inspected at native pixels. The scene retains ${labels.length} independently visible objects and parts across six bounded vocabulary zones. Unseen states and inferred actions remain searchable in the scene index.`, previousLabelCount: labels.length + spec.relatedWords.length, retainedLabelCount: labels.length, removedLabelCount: spec.relatedWords.length, removedExamples: spec.relatedWords.slice(0, 3).map(([word]) => word) }, labels, relatedWords: spec.relatedWords.map(([word, translation]) => ({ id: `${spec.id}-${slug(word)}`, word, translation })), portals: [] };
+  return { id: spec.id, title: spec.title, translation: spec.translation, subtitle: spec.subtitle, asset: spec.asset, width: 1600, height: 900, parentId: spec.parentId, portraitOverviewLabelIds: labels.filter(l => l.minLevel === 0).slice(0, 2).map(l => l.id), visualRegions, detailZones, anchorAudit: { status: "human-verified", policy: "visible-object-or-part-only", reviewedAsset: spec.asset, reviewedAssetSha256: assetSha256, rationale: `The final photograph was inspected at native pixels. The scene retains ${labels.length} independently visible objects and parts across six bounded vocabulary zones. Unseen states and inferred actions remain searchable in the scene index.`, previousLabelCount: labels.length + spec.relatedWords.length, retainedLabelCount: labels.length, removedLabelCount: spec.relatedWords.length, removedExamples: spec.relatedWords.slice(0, 3).map(([word]) => word) }, labels, relatedWords: spec.relatedWords.map(([word, translation]) => ({ id: `${spec.id}-${slug(word)}`, word, translation, ...(relatedWordRole(word) ? { role: relatedWordRole(word) } : {}) })), portals: [] };
 }
 
 for (const spec of scenes) {

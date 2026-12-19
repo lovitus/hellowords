@@ -194,7 +194,7 @@
     },
     {
       "id": "ward-nursing-station-nurses-desk-region",
-      "description": "Visible nurse's desk in the 接听电话与记录 area.",
+      "description": "Visible nurses desk in the 接听电话与记录 area.",
       "kind": "object",
       "x": 333,
       "y": 620,
@@ -346,7 +346,7 @@
       "x": 1110,
       "y": 70,
       "width": 490,
-      "height": 450,
+      "height": 490,
       "targetScale": 2.55,
       "labelIds": [
         "ward-nursing-station-sanitizer-dispenser",
@@ -631,7 +631,7 @@
     },
     {
       "id": "ward-nursing-station-nurses-desk",
-      "word": "nurse's desk",
+      "word": "nurses desk",
       "translation": "护士工作台",
       "x": 365,
       "y": 644,
@@ -744,62 +744,74 @@
     {
       "id": "ward-nursing-station-visiting-hours",
       "word": "visiting hours",
-      "translation": "探视时间"
+      "translation": "探视时间",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-sign-in-at-the-desk",
       "word": "sign in at the desk",
-      "translation": "在服务台登记"
+      "translation": "在服务台登记",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-request-a-blanket",
       "word": "request a blanket",
-      "translation": "要一条毯子"
+      "translation": "要一条毯子",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-ask-about-discharge",
       "word": "ask about discharge",
-      "translation": "询问出院事宜"
+      "translation": "询问出院事宜",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-patient-handover",
       "word": "patient handover",
-      "translation": "患者交接"
+      "translation": "患者交接",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-call-for-assistance",
       "word": "call for assistance",
-      "translation": "呼叫帮助"
+      "translation": "呼叫帮助",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-check-the-vital-signs",
       "word": "check the vital signs",
-      "translation": "检查生命体征"
+      "translation": "检查生命体征",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-update-the-chart",
       "word": "update the chart",
-      "translation": "更新记录表"
+      "translation": "更新记录表",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-put-on-gloves",
       "word": "put on gloves",
-      "translation": "戴上手套"
+      "translation": "戴上手套",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-answer-the-call",
       "word": "answer the call",
-      "translation": "接听呼叫"
+      "translation": "接听呼叫",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-wheel-the-cart",
       "word": "wheel the cart",
-      "translation": "推护理车"
+      "translation": "推护理车",
+      "role": "process"
     },
     {
       "id": "ward-nursing-station-close-the-curtain",
       "word": "close the curtain",
-      "translation": "拉上隔帘"
+      "translation": "拉上隔帘",
+      "role": "process"
     }
   ],
   "portals": []

@@ -13,7 +13,7 @@
     {
       "sceneId": "airport",
       "model": "OpenAI Codex visual model",
-      "sceneSha256": "5e330fafad75740a743c9601d18e34937ef30022b970c11eb03f3340642c2e82",
+      "sceneSha256": "a330aa75389cef991cd71536c659bb724dc26b7f2865ba2753481bd6273c446b",
       "assetSha256": "428e5f9dbcca0f19e8fcedc540a9715362bc55b9b2e51e31d39a4659133f31e1",
       "labelCount": 105,
       "portalCount": 4,
@@ -58,7 +58,7 @@
     {
       "sceneId": "apartment",
       "model": "Codex visual review with new entrance audit",
-      "sceneSha256": "446216e30b38ed93271a004c9c664c679b643838bd7fd9769c41c5d9e7f2d51",
+      "sceneSha256": "446216e30b38ed93271a004c9c664c679b643838bd7fd9769c41c5d9e7f2d51f",
       "assetSha256": "90b90990ed24ec4324aa0b9345a0db650baf1a8bd03267ab6f53d5984d8c5ff2",
       "labelCount": 149,
       "portalCount": 4,
@@ -274,7 +274,7 @@
     {
       "sceneId": "hospital",
       "model": "Codex visual review",
-      "sceneSha256": "30fa73d68c906b933b912c4e80a412f0b315f88eaaa5604e5ac108646d61b924",
+      "sceneSha256": "ef444b976e22e4e6cbd0618c905781c609daace5de5bfd3267ec04c66445a5f4",
       "assetSha256": "027bfd9596fe551b513c8cd68ebe487553c1d75f21609c7519b88296460116a8",
       "labelCount": 124,
       "portalCount": 5,

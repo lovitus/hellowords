@@ -2150,6 +2150,18 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
+.scene-word-index__role {
+  display: inline-block;
+  margin-inline-start: .45rem;
+  padding: .08rem .38rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  font-size: .68rem;
+  line-height: 1.25;
+  vertical-align: .08em;
+  white-space: nowrap;
+}
+
 .word-dock.photo-point-choices {
   display: grid;
   grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);

@@ -135,6 +135,7 @@ for (const id of sceneIds) {
     const info = pronunciation(word.word, id);
     const context = contexts[ids[index]] ??= { topic: scene.translation || scene.title };
     if (labelById.has(word.id)) context.anchorId = word.id;
+    else if (word.role) context.role = word.role;
     if (info.reading) context.reading = info.reading;
     rows.push([ids[index], word.word, word.translation, info.phonetic ?? "", [], 0, id]);
   }

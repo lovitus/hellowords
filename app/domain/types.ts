@@ -16,10 +16,14 @@ export interface Camera {
   readonly scale: number;
 }
 
+export type SceneWordRole = "scene-related" | "process" | "concept";
+
 export interface SceneWord {
   readonly id: string;
   readonly word: string;
   readonly translation: string;
+  /** Optional semantic role for words that are searchable but have no image anchor. */
+  readonly role?: SceneWordRole;
 }
 
 export interface Label extends SceneWord {

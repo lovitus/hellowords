@@ -139,11 +139,11 @@
       "height": 48
     },
     {
-      "id": "home-living-room-open-shelf-region",
-      "description": "Visible open shelf in the 影音角 area.",
-      "kind": "object",
-      "x": 1408,
-      "y": 291,
+      "id": "home-living-room-rug-fringe-region",
+      "description": "Visible rug fringe in the 影音角 area.",
+      "kind": "part",
+      "x": 112,
+      "y": 813,
       "width": 64,
       "height": 48
     },
@@ -274,11 +274,11 @@
       "height": 48
     },
     {
-      "id": "home-living-room-rug-fringe-region",
-      "description": "Visible rug fringe in the 房间织物 area.",
-      "kind": "part",
-      "x": 112,
-      "y": 813,
+      "id": "home-living-room-open-shelf-region",
+      "description": "Visible open shelf in the 房间织物 area.",
+      "kind": "object",
+      "x": 1408,
+      "y": 291,
       "width": 64,
       "height": 48
     }
@@ -328,14 +328,14 @@
       "x": 0,
       "y": 260,
       "width": 420,
-      "height": 560,
+      "height": 640,
       "targetScale": 2.55,
       "labelIds": [
         "home-living-room-television",
         "home-living-room-media-console",
         "home-living-room-game-controller",
         "home-living-room-smart-speaker",
-        "home-living-room-open-shelf"
+        "home-living-room-rug-fringe"
       ]
     },
     {
@@ -389,7 +389,7 @@
         "home-living-room-armchair-wooden-leg",
         "home-living-room-knitted-throw",
         "home-living-room-woven-rug",
-        "home-living-room-rug-fringe"
+        "home-living-room-open-shelf"
       ]
     }
   ],
@@ -564,14 +564,14 @@
       "semanticRealmId": "body-daily-life"
     },
     {
-      "id": "home-living-room-open-shelf",
-      "word": "open shelf",
-      "translation": "开放式搁架",
-      "x": 1440,
-      "y": 315,
+      "id": "home-living-room-rug-fringe",
+      "word": "rug fringe",
+      "translation": "地毯流苏",
+      "x": 144,
+      "y": 837,
       "priority": 15,
-      "minLevel": 0,
-      "sourceVisualRegion": "home-living-room-open-shelf-region",
+      "minLevel": 4,
+      "sourceVisualRegion": "home-living-room-rug-fringe-region",
       "semanticRealmId": "body-daily-life"
     },
     {
@@ -729,14 +729,14 @@
       "semanticRealmId": "body-daily-life"
     },
     {
-      "id": "home-living-room-rug-fringe",
-      "word": "rug fringe",
-      "translation": "地毯流苏",
-      "x": 144,
-      "y": 837,
+      "id": "home-living-room-open-shelf",
+      "word": "open shelf",
+      "translation": "开放式搁架",
+      "x": 1440,
+      "y": 315,
       "priority": 30,
-      "minLevel": 4,
-      "sourceVisualRegion": "home-living-room-rug-fringe-region",
+      "minLevel": 0,
+      "sourceVisualRegion": "home-living-room-open-shelf-region",
       "semanticRealmId": "body-daily-life"
     }
   ],
@@ -744,62 +744,74 @@
     {
       "id": "home-living-room-living-room",
       "word": "living room",
-      "translation": "客厅"
+      "translation": "客厅",
+      "role": "scene-related"
     },
     {
       "id": "home-living-room-sit-on-the-sofa",
       "word": "sit on the sofa",
-      "translation": "坐在沙发上"
+      "translation": "坐在沙发上",
+      "role": "process"
     },
     {
       "id": "home-living-room-turn-down-the-volume",
       "word": "turn down the volume",
-      "translation": "调低音量"
+      "translation": "调低音量",
+      "role": "process"
     },
     {
       "id": "home-living-room-change-the-channel",
       "word": "change the channel",
-      "translation": "换频道"
+      "translation": "换频道",
+      "role": "process"
     },
     {
       "id": "home-living-room-put-the-mug-on-the-coffee-table",
       "word": "put the mug on the coffee table",
-      "translation": "把杯子放到茶几上"
+      "translation": "把杯子放到茶几上",
+      "role": "process"
     },
     {
       "id": "home-living-room-where-is-the-remote",
       "word": "where is the remote?",
-      "translation": "遥控器在哪里？"
+      "translation": "遥控器在哪里？",
+      "role": "process"
     },
     {
       "id": "home-living-room-sit-in-the-armchair",
       "word": "sit in the armchair",
-      "translation": "坐在扶手椅上"
+      "translation": "坐在扶手椅上",
+      "role": "process"
     },
     {
       "id": "home-living-room-turn-on-the-lamp",
       "word": "turn on the lamp",
-      "translation": "打开落地灯"
+      "translation": "打开落地灯",
+      "role": "process"
     },
     {
       "id": "home-living-room-open-the-curtains",
       "word": "open the curtains",
-      "translation": "拉开窗帘"
+      "translation": "拉开窗帘",
+      "role": "process"
     },
     {
       "id": "home-living-room-pick-up-the-remote",
       "word": "pick up the remote",
-      "translation": "拿起遥控器"
+      "translation": "拿起遥控器",
+      "role": "process"
     },
     {
       "id": "home-living-room-read-the-magazine",
       "word": "read the magazine",
-      "translation": "阅读杂志"
+      "translation": "阅读杂志",
+      "role": "process"
     },
     {
       "id": "home-living-room-water-the-plant",
       "word": "water the plant",
-      "translation": "给植物浇水"
+      "translation": "给植物浇水",
+      "role": "process"
     }
   ],
   "portals": []

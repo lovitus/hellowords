@@ -362,9 +362,9 @@
       "translation": "文件归档用品",
       "description": "Explore the 文件归档用品 objects in this photograph.",
       "x": 1190,
-      "y": 420,
+      "y": 250,
       "width": 410,
-      "height": 480,
+      "height": 650,
       "targetScale": 2.55,
       "labelIds": [
         "office-print-station-tabbed-folder",
@@ -709,7 +709,7 @@
     {
       "id": "office-print-station-finger-ring",
       "word": "finger ring",
-      "translation": "指孔",
+      "translation": "拉取圆孔",
       "x": 668,
       "y": 163,
       "priority": 28,
@@ -744,62 +744,74 @@
     {
       "id": "office-print-station-make-a-photocopy",
       "word": "make a photocopy",
-      "translation": "复印一份"
+      "translation": "复印一份",
+      "role": "process"
     },
     {
       "id": "office-print-station-print-on-both-sides",
       "word": "print on both sides",
-      "translation": "双面打印"
+      "translation": "双面打印",
+      "role": "process"
     },
     {
       "id": "office-print-station-paper-jam",
       "word": "paper jam",
-      "translation": "卡纸"
+      "translation": "卡纸",
+      "role": "process"
     },
     {
       "id": "office-print-station-refill-the-paper-tray",
       "word": "refill the paper tray",
-      "translation": "给纸盒加纸"
+      "translation": "给纸盒加纸",
+      "role": "process"
     },
     {
       "id": "office-print-station-replace-the-toner",
       "word": "replace the toner",
-      "translation": "更换碳粉盒"
+      "translation": "更换碳粉盒",
+      "role": "process"
     },
     {
       "id": "office-print-station-could-you-print-three-sets",
       "word": "Could you print three sets?",
-      "translation": "能帮我打三套吗？"
+      "translation": "能帮我打三套吗？",
+      "role": "process"
     },
     {
       "id": "office-print-station-scan-a-document",
       "word": "scan a document",
-      "translation": "扫描文件"
+      "translation": "扫描文件",
+      "role": "process"
     },
     {
       "id": "office-print-station-clear-the-paper-jam",
       "word": "clear the paper jam",
-      "translation": "清理卡纸"
+      "translation": "清理卡纸",
+      "role": "process"
     },
     {
       "id": "office-print-station-staple-the-pages",
       "word": "staple the pages",
-      "translation": "把纸张订起来"
+      "translation": "把纸张订起来",
+      "role": "process"
     },
     {
       "id": "office-print-station-file-the-report",
       "word": "file the report",
-      "translation": "归档报告"
+      "translation": "归档报告",
+      "role": "process"
     },
     {
       "id": "office-print-station-print-in-color",
       "word": "print in color",
-      "translation": "彩色打印"
+      "translation": "彩色打印",
+      "role": "process"
     },
     {
       "id": "office-print-station-load-the-paper",
       "word": "load the paper",
-      "translation": "装入打印纸"
+      "translation": "装入打印纸",
+      "role": "process"
     }
   ],
   "portals": []
