@@ -2,7 +2,7 @@
 import type { LabelSemanticRealm } from "./labelSemanticStyle";
 
 /** Number of authored spatial label references covered by this compact index. */
-export const SPATIAL_LEXEME_LINK_COUNT = 429;
+export const SPATIAL_LEXEME_LINK_COUNT = 435;
 
 /** Bundled realm lookup for spatial labels; it never causes a runtime shard request. */
 export const SPATIAL_LEXEME_REALMS = Object.freeze({
@@ -75,6 +75,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-4008294739162e8f": "objects-technology",
   "en-400b181c87849386": "body-daily-life",
   "en-4095f603052daa79": "objects-technology",
+  "en-41024084d2e27b7d": "nature-life",
   "en-41762bcf88c5e714": "objects-technology",
   "en-42029ef215256f8f": "nature-life",
   "en-42110162e06395fd": "objects-technology",
@@ -113,6 +114,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-619a2ccf126ce837": "people-society",
   "en-619fd9c3e9b18b53": "qualities-states",
   "en-62f5d588fd39c2bb": "objects-technology",
+  "en-63479ad69a090b25": "objects-technology",
   "en-69ef5a88b0273f58": "body-daily-life",
   "en-6c1fd92053dc3bc1": "objects-technology",
   "en-6d0ef3950c22cb19": "body-daily-life",
@@ -196,6 +198,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-c3e2d78f3ff33572": "objects-technology",
   "en-c3eefb58d7c42440": "qualities-states",
   "en-c5052532c2206140": "objects-technology",
+  "en-c5879b8d250ca6e7": "objects-technology",
   "en-c6171781d65f3ccc": "objects-technology",
   "en-c685a2c9bab235cc": "qualities-states",
   "en-c6c3fa689e291bba": "body-daily-life",
@@ -229,6 +232,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-e21a6b0cb193057e": "objects-technology",
   "en-e3c04dfa6e1192a9": "body-daily-life",
   "en-e7bf93b428bead01": "objects-technology",
+  "en-e91c254ad58860a0": "body-daily-life",
   "en-eb354856ade3a627": "nature-life",
   "en-ebaf48a9725795ea": "body-daily-life",
   "en-edcf27a66a5453a8": "objects-technology",
@@ -244,6 +248,7 @@ export const SPATIAL_LEXEME_REALMS = Object.freeze({
   "en-f30409c51a78ed69": "mind-values",
   "en-f39fd9073457c8ee": "qualities-states",
   "en-f3cc87f78b21d53d": "space-time-measure",
+  "en-f464d7d71c06e47a": "body-daily-life",
   "en-f469802a31447f90": "grammar-relations",
   "en-f5060d458702a74c": "qualities-states",
   "en-f5f445528f4a0134": "qualities-states",

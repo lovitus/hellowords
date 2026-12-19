@@ -958,7 +958,6 @@ a:focus-visible {
   contain: strict;
   opacity: 0;
   pointer-events: none;
-  will-change: opacity;
 }
 
 .scene-continuous-tile[data-state="preview"] {
@@ -975,6 +974,7 @@ a:focus-visible {
 }
 
 .scene-continuous-tile[data-state="active"][data-direction="back"] {
+  will-change: opacity;
   opacity: var(--tile-progress);
 }
 
@@ -998,7 +998,6 @@ a:focus-visible {
   contain: strict;
   opacity: 1;
   pointer-events: none;
-  transition: opacity 90ms ease-out;
 }
 
 /* Words are painted by one canvas per camera frame. The DOM buttons remain
@@ -1055,11 +1054,10 @@ a:focus-visible {
   contain: layout style;
   opacity: 1;
   pointer-events: none;
-  transition: opacity 90ms ease-out;
 }
 
-/* Incoming/outgoing shells keep their artwork handoff clean: no label or
- * interaction overlay can be read against the previous scene's pixels. */
+/* Switch both overlays with the settled camera in a single frame. Only the
+ * photograph fades, without two extra viewport-sized opacity animations. */
 .viewer-shell[data-phase="incoming"] .label-layer,
 .viewer-shell[data-phase="incoming"] .scene-interaction-layer,
 .viewer-shell[data-phase="outgoing"] .label-layer,
@@ -1730,6 +1728,13 @@ a:focus-visible {
   background: var(--paper-glass);
   box-shadow: 0 7px 24px rgba(25, 50, 46, 0.12);
   font-size: 17px;
+}
+
+.zoom-controls .fit-scene {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .gesture-hint {

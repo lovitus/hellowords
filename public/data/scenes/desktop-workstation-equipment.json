@@ -2313,6 +2313,102 @@
       "id": "desktop-workstation-equipment-desktop-station-partition-frame",
       "word": "Desktop station partition frame",
       "translation": "桌面工位隔断框"
+    },
+    {
+      "id": "desktop-workstation-equipment-it-help-desk",
+      "word": "IT help desk",
+      "translation": "信息技术服务台",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-support-ticket",
+      "word": "support ticket",
+      "translation": "技术支持工单",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-ticket-number",
+      "word": "ticket number",
+      "translation": "工单编号",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-asset-tag",
+      "word": "asset tag",
+      "translation": "资产标签",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-error-message",
+      "word": "error message",
+      "translation": "错误提示",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-external-monitor",
+      "word": "external monitor",
+      "translation": "外接显示器",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-display-settings",
+      "word": "display settings",
+      "translation": "显示设置",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-network-printer",
+      "word": "network printer",
+      "translation": "网络打印机",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-default-printer",
+      "word": "default printer",
+      "translation": "默认打印机",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-print-queue",
+      "word": "print queue",
+      "translation": "打印队列",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-pending-jobs",
+      "word": "pending jobs",
+      "translation": "待处理的任务",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-printer-offline",
+      "word": "printer offline",
+      "translation": "打印机脱机",
+      "role": "concept"
+    },
+    {
+      "id": "desktop-workstation-equipment-report-a-fault",
+      "word": "report a fault",
+      "translation": "报修",
+      "role": "process"
+    },
+    {
+      "id": "desktop-workstation-equipment-attach-a-screenshot",
+      "word": "attach a screenshot",
+      "translation": "附上截图",
+      "role": "process"
+    },
+    {
+      "id": "desktop-workstation-equipment-print-a-test-page",
+      "word": "print a test page",
+      "translation": "打印测试页",
+      "role": "process"
+    },
+    {
+      "id": "desktop-workstation-equipment-cancel-a-print-job",
+      "word": "cancel a print job",
+      "translation": "取消打印任务",
+      "role": "process"
     }
   ],
   "portals": []

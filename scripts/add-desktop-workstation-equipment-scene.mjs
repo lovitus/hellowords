@@ -428,6 +428,27 @@ export async function buildDesktopWorkstationEquipmentScene() {
   if (scene.labels.length + scene.relatedWords.length !== 150) {
     throw new Error("Desktop workstation must retain its 150 scene words");
   }
+  // Add workflow terms after accounting for the original photo audit.
+  for (const [word, translation, role] of [
+    ["IT help desk", "信息技术服务台", "concept"],
+    ["support ticket", "技术支持工单", "concept"],
+    ["ticket number", "工单编号", "concept"],
+    ["asset tag", "资产标签", "concept"],
+    ["error message", "错误提示", "concept"],
+    ["external monitor", "外接显示器", "concept"],
+    ["display settings", "显示设置", "concept"],
+    ["network printer", "网络打印机", "concept"],
+    ["default printer", "默认打印机", "concept"],
+    ["print queue", "打印队列", "concept"],
+    ["pending jobs", "待处理的任务", "concept"],
+    ["printer offline", "打印机脱机", "concept"],
+    ["report a fault", "报修", "process"],
+    ["attach a screenshot", "附上截图", "process"],
+    ["print a test page", "打印测试页", "process"],
+    ["cancel a print job", "取消打印任务", "process"],
+  ]) {
+    scene.relatedWords.push({ id: `${scene.id}-${slugify(word)}`, word, translation, role });
+  }
   if (scene.detailZones.length !== 6) throw new Error(`desktop workstation zone count ${scene.detailZones.length} is not 6`);
   const result = {
     assetChanged: await ensureAsset(),

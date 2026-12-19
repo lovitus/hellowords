@@ -3270,8 +3270,8 @@ test("urban services adds hospital, airport and office vocabulary without breaki
   }
   const pharmacy = byId.get("hospital-pharmacy")!;
   const pharmacyIndex = pharmacy.relatedWords ?? [];
-  assert.equal(pharmacyIndex.length, 340);
-  assert.equal(new Set([...pharmacy.labels, ...pharmacyIndex].map(word => word.id)).size, 426);
+  assert.equal(pharmacyIndex.length, 364);
+  assert.equal(new Set([...pharmacy.labels, ...pharmacyIndex].map(word => word.id)).size, 450);
   const referenceTerms = new Set(pharmacyIndex.map(word => word.word.toLowerCase()));
   for (const term of ["doxycycline", "cetirizine", "losartan", "amoxicillin", "calibration weight", "prescription scanner"]) {
     assert.ok(referenceTerms.has(term), `${term} remains in the pharmacy index`);

@@ -33,6 +33,9 @@
   background: #dfe8e0;
   opacity: 1;
   transition: opacity 240ms ease-out;
+}
+
+.semantic-zoom-field--dragging .semantic-zoom-field__plane {
   will-change: transform;
 }
 
@@ -50,7 +53,7 @@
     radial-gradient(circle at 76% 28%, color-mix(in srgb, var(--semantic-backdrop-accent) 18%, transparent), transparent 38%),
     radial-gradient(circle at 22% 82%, color-mix(in srgb, var(--semantic-backdrop-secondary) 12%, transparent), transparent 42%),
     linear-gradient(145deg, color-mix(in srgb, var(--semantic-backdrop-surface) 94%, white), color-mix(in srgb, var(--semantic-backdrop-accent) 9%, #f7f7f1));
-  animation: semantic-backdrop-enter 260ms ease-out both;
+  animation: semantic-backdrop-enter 160ms ease-out;
   pointer-events: none;
 }
 
@@ -390,7 +393,9 @@
   border: 1px solid var(--semantic-node-border);
   border-radius: 999px;
   color: var(--semantic-node-ink);
-  background: color-mix(in srgb, var(--semantic-node-background) 90%, rgba(255, 255, 255, 0.9));
+  /* Use the palette tint directly. A separate backdrop blur for each of
+     up to 80 moving words was hidden behind a 99% opaque surface. */
+  background: color-mix(in srgb, var(--semantic-node-background) 90%, white);
   box-shadow:
     0 2px 4px rgba(24, 39, 32, 0.14),
     inset 0 1px rgba(255, 255, 255, 0.78);
@@ -404,8 +409,6 @@
     background 140ms ease-out;
   pointer-events: auto;
   cursor: pointer;
-  backdrop-filter: blur(10px) saturate(0.85);
-  -webkit-backdrop-filter: blur(10px) saturate(0.85);
 }
 
 .semantic-zoom-field__node[data-leader="true"]::before {
@@ -626,8 +629,8 @@
 }
 
 @keyframes semantic-backdrop-enter {
-  from { opacity: 0; transform: scale(0.985); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (max-width: 819px) {

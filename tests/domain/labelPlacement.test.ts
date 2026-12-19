@@ -166,6 +166,31 @@ test("compact zoom keeps a remembered callout side when the old slot is still le
     "the label should follow its anchor without flipping to the other side");
 });
 
+test("edge dots stay tappable but offscreen objects cannot reserve returning callouts", () => {
+  for (const viewport of [VIEWPORT, { width: 390, height: 780, compact: true }]) {
+    const { width, height } = viewport;
+    for (const [x, y, dx, dy] of [
+      [0, height / 2, -0.5, 0], [width, height / 2, 0.5, 0],
+      [width / 2, 0, 0, -0.5], [width / 2, height, 0, 0.5],
+    ]) {
+      const label: Label = { id: "edge", word: "edge", translation: "边缘", x, y, priority: 1, minLevel: 0 };
+      const camera = { x: 0, y: 0, scale: 1, fit: 1 };
+      const [edge] = computeScenePlacements([label], camera, viewport, false);
+      assert.ok(edge.interactive, "the authored point on the boundary remains available");
+      const remembered = new Map([[label.id, edge]]);
+      const inward = { ...label, id: "inside", x: x - dx, y: y - dy };
+      const [outside, inside] = computeScenePlacements([label, inward], { ...camera, x: dx, y: dy }, viewport, false, {
+        preferredOffsets: remembered, returningOffsets: remembered, selectedLabelId: label.id,
+      });
+      assert.equal(outside.opacity, 0, "a remembered caption must not point beyond the visible photo");
+      assert.equal(outside.interactive, false);
+      assert.ok(inside.interactive);
+      assert.equal(inside.screenX, edge.screenX);
+      assert.equal(inside.screenY, edge.screenY);
+    }
+  }
+});
+
 test("a sparse scene shows every word", () => {
   const labels: Label[] = Array.from({ length: 12 }, (_, index) => ({
     id: `sparse-${index}`,
