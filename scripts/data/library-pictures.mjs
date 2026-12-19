@@ -9,13 +9,20 @@ import { pictureAliases, pictureFrames, pictureWords, reviewedCrops } from "./li
 const columns = 4;
 const tileWidth = 216;
 const tileHeight = 162;
+// In these photos every region traces the actual object, including small parts.
+// Older regions can describe a whole room or a fixed-size point marker.
+const objectBounds = new Set(["meal-prep", "under-sink-cabinet"]);
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
 function cropFor(scene, label, region, raster, selected) {
   // Some old regions enclose a whole room for many different labels. Center those
   // on the audited point rather than showing the same wide shot for every object.
-  const frame = pictureFrames[scene.id]?.views[label.word.toLowerCase()];
+  const frame = pictureFrames[scene.id]?.views[label.word.toLowerCase()] ??
+    (objectBounds.has(scene.id) ? [
+      region.x + region.width / 2, region.y + region.height / 2,
+      Math.max(94, 1.18 * Math.max(region.width, region.height * tileWidth / tileHeight)),
+    ] : undefined);
   const overview = !selected && !frame && [scene.title, scene.translation]
     .some(name => name?.toLowerCase() === label.word.toLowerCase());
   const minimum = label.minLevel === 0 ? 240 : label.minLevel === 1 ? 144 : 86;
@@ -89,7 +96,7 @@ export async function writeLibraryPictures({ root, scenes, output, sceneBookIds,
       }
       // New books get overview objects, reviewed custom frames and dictionary
       // images. Small part labels remain reachable by their exact anchor ID.
-      if (sceneBookIds.has(id) && (originalBooks.has(id) || label.minLevel <= 1 || frames?.views[term] || targets.length)) {
+      if (sceneBookIds.has(id) && (originalBooks.has(id) || objectBounds.has(id) || label.minLevel <= 1 || frames?.views[term] || targets.length)) {
         targets.push(`${id}/${label.id}`);
       }
       if (!targets.length) continue;

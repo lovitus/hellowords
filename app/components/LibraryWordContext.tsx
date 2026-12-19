@@ -76,7 +76,10 @@ export function WordContext({ id, contexts, detail = false, visit, preferredScen
   </span> : null;
   const scenePreview = detail && preferredScene && !shownPictures.length ? <section className="wl-scene-preview" aria-label="场景预览">
     <img src={sceneDataUrl(`/scene-previews/${preferredScene}.webp`)} alt="" loading="lazy" decoding="async" />
-    <div><strong>场景预览</strong><span>暂无独立物体配图，可打开场景查看相关词。</span></div>
+    <div><strong>{context.anchorId ? "场景预览" : "使用场景"}</strong>
+      <span>{context.anchorId ? "打开原图，查看这个物体的位置。"
+        : context.role === "process" ? "在这里可以用这个表达描述操作或步骤。"
+        : "打开场景，查看这里常用的词和表达。"}</span></div>
   </section> : null;
   if (!detail) return photos;
   return <div className="wl-learning-context">

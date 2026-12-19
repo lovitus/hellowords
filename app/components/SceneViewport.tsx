@@ -1957,8 +1957,24 @@ export function SceneViewport({
       hoveredId: hoveredLabelIdRef.current,
       selectedId: selectedLabelIdRef.current,
     };
+    // Several handoff callbacks can settle on the same cached layout. Only
+    // reuse pixels for the identical photo projection and highlight state.
+    // Keep publishing current hit targets even when the bitmap is unchanged.
+    const prior = labelPaintStateRef.current;
+    const canvas = labelCanvasRef.current;
+    const samePixels = canvas && !canvas.hidden && prior?.scene === scene && prior.layout === layout
+      && prior.camera.x === camera.x && prior.camera.y === camera.y
+      && prior.camera.scale === camera.scale && prior.camera.fit === camera.fit
+      && prior.width === viewportWidth && prior.height === viewportHeight
+      && canvas.width === Math.round(viewportWidth * devicePixelRatio)
+      && canvas.height === Math.round(viewportHeight * devicePixelRatio)
+      && prior.meaningVisible === paintState.meaningVisible && prior.focusedId === paintState.focusedId
+      && prior.hoveredId === paintState.hoveredId && prior.selectedId === paintState.selectedId
+      && !wordIndexOpen && prior.labels.length === paintedLabels.length
+      && prior.labels.every((item, index) => item.interactive === paintedLabels[index].interactive
+        && item.opacity === paintedLabels[index].opacity);
     labelPaintStateRef.current = paintState;
-    paintLabelCanvas(labelCanvasRef.current, paintState, labelSemanticStyles);
+    if (!samePixels) paintLabelCanvas(canvas, paintState, labelSemanticStyles);
     // The canvas owns every visible word, so its readable count is the only
     // truthful on-screen count. Tests read this attribute instead of the
     // transparent keyboard mirrors.
@@ -3002,16 +3018,20 @@ export function SceneViewport({
       const height = viewport.clientHeight;
       const dpr = window.devicePixelRatio || 1;
       const target = clampCamera(nextTarget, width, height);
-      const progress = cameraAnimationProgress(now, motion.startedAt, WHEEL_SETTLE_MS);
+      // Below fit, the entire photograph is already in view. At the outer
+      // stop use a cubic ease with the same initial velocity (3/156 = 4/208)
+      // and a shorter tail. Leave inspection zoom and the exit guard alone.
+      const outward = target.scale < motion.from.scale;
+      const atMinimum = outward && target.scale === minimum;
+      const overview = atMinimum && motion.from.scale <= 1;
+      const progress = cameraAnimationProgress(now, motion.startedAt, overview ? WHEEL_SETTLE_MS * 0.75 : WHEEL_SETTLE_MS);
       const proposed = progress === 1 ? target : clampCamera({
-        ...interpolateZoomCamera(motion.from, target, 1 - (1 - progress) ** 4),
+        ...interpolateZoomCamera(motion.from, target, 1 - (1 - progress) ** (overview ? 3 : 4)),
         fit: target.fit,
       }, width, height);
       // Only the clamped outermost overview uses the shorter finish. Inverse
       // wheel steps can return to fit a fraction below 1 while captions are
       // still moving back into their original slots.
-      const outward = target.scale < motion.from.scale;
-      const atMinimum = outward && target.scale === minimum;
       // Let a returning view paint its subpixel approach before restoring the
       // saved layout, even when a browser frame was missed near the end.
       const settleFrom = outward && !atMinimum ? current : proposed;
@@ -4107,7 +4127,8 @@ export function SceneViewport({
           <div className="zoom-controls" aria-label="Zoom controls">
             <button type="button" onClick={() => requestSteppedZoom(1.34)} aria-label="Zoom in">＋</button>
             <button type="button" onClick={() => requestSteppedZoom(0.74)} aria-label="Zoom out">−</button>
-            <button type="button" onClick={() => resetCamera()} aria-label="Fit scene">⌂</button>
+            <button type="button" className="fit-scene" onClick={() => resetCamera()}
+              aria-label="Fit scene" title="查看完整场景和所有入口">全景</button>
           </div>
           {previewPortal ? (
             <button

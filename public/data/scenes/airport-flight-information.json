@@ -1941,6 +1941,102 @@
       "id": "airport-flight-information-may-i-have-that-in-writing",
       "word": "may I have that in writing?",
       "translation": "能把这个信息写给我吗？"
+    },
+    {
+      "id": "airport-flight-information-minimum-connection-time",
+      "word": "minimum connection time",
+      "translation": "最短转机时间",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-arrival-terminal",
+      "word": "arrival terminal",
+      "translation": "到达航站楼",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-transfer-counter",
+      "word": "transfer counter",
+      "translation": "转机柜台",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-terminal-shuttle",
+      "word": "terminal shuttle",
+      "translation": "航站楼接驳车",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-last-flight-of-the-day",
+      "word": "last flight of the day",
+      "translation": "当天最后一班航班",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-flight-delay",
+      "word": "flight delay",
+      "translation": "航班延误",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-revised-arrival-time",
+      "word": "revised arrival time",
+      "translation": "更新后的到达时间",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-mechanical-delay",
+      "word": "mechanical delay",
+      "translation": "机械故障导致的延误",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-meal-voucher",
+      "word": "meal voucher",
+      "translation": "餐券",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-hotel-voucher",
+      "word": "hotel voucher",
+      "translation": "酒店住宿券",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-delay-certificate",
+      "word": "delay certificate",
+      "translation": "航班延误证明",
+      "role": "concept"
+    },
+    {
+      "id": "airport-flight-information-make-a-connection",
+      "word": "make a connection",
+      "translation": "赶上转机航班",
+      "role": "process"
+    },
+    {
+      "id": "airport-flight-information-miss-the-last-flight",
+      "word": "miss the last flight",
+      "translation": "错过末班航班",
+      "role": "process"
+    },
+    {
+      "id": "airport-flight-information-rebook-for-tomorrow",
+      "word": "rebook for tomorrow",
+      "translation": "改签到明天",
+      "role": "process"
+    },
+    {
+      "id": "airport-flight-information-confirm-the-new-departure-time",
+      "word": "confirm the new departure time",
+      "translation": "确认新的起飞时间",
+      "role": "process"
+    },
+    {
+      "id": "airport-flight-information-get-a-replacement-boarding-pass",
+      "word": "get a replacement boarding pass",
+      "translation": "补办登机牌",
+      "role": "process"
     }
   ],
   "portraitOverviewLabelIds": [
