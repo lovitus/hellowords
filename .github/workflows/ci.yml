@@ -92,6 +92,10 @@ jobs:
         if: ${{ inputs.milestone_release_preflight }}
         run: npm run verify:full
       - run: npm run test:e2e
+        env:
+          # The browser suite is isolated by Playwright worker contexts. Two
+          # workers keep the full desktop/mobile journey within the job limit.
+          PLAYWRIGHT_WORKERS: "2"
         id: candidate_browser
         continue-on-error: true
         if: ${{ !inputs.milestone_release_preflight }}
