@@ -42,7 +42,11 @@ export function wordMedia(context: WordContexts[string] | undefined, scene?: str
           return scenePictures.length ? scenePictures : pictures;
         })()
     : pictures;
-  return { photos, anchorId, locatable: Boolean(anchorId || photos.length) };
+  // A reviewed picture gives useful context, but only a scene row with an
+  // authored anchor can be reopened at an exact object location. Keeping this
+  // distinction truthful prevents ordinary dictionary pictures from being
+  // advertised as map anchors in filters and list badges.
+  return { photos, anchorId, locatable: Boolean(anchorId) };
 }
 
 function ObjectPicture({ photo, detail }: { photo: Picture; detail: boolean }) {

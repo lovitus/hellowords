@@ -102,13 +102,13 @@ export const topicLearningGuidance = {
 };
 
 export const topicPreviewWords = {
-  "airport-security-baggage": ["security", "monitor", "belt", "luggage"],
-  "hospital-departments": ["department", "emergency", "laboratory", "pharmacy"],
-  "pathology-diagnosis": ["laboratory", "sample", "slide", "analysis"],
+  "airport-security-baggage": ["screening", "monitor", "belt", "luggage"],
+  "hospital-departments": ["emergency", "ward", "laboratory", "pharmacy"],
+  "pathology-diagnosis": ["sample", "tissue", "slide", "analysis"],
   "conditions-symptoms": ["symptom", "pain", "diagnosis", "recovery"],
   "pharmacy-medicines": ["prescription", "tablet", "bottle", "shelf"],
-  "office-building-workflow": ["reception", "elevator", "meeting", "printer"],
-  "office-network-it": ["network", "server", "switch", "cable"],
+  "office-building-workflow": ["reception", "elevator", "conference", "printer"],
+  "office-network-it": ["server", "switch", "cable", "rack"],
   computing: ["computer", "keyboard", "browser", "network"],
   medicine: ["appointment", "patient", "doctor", "medicine"],
 };

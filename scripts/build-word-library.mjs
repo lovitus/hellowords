@@ -45,6 +45,38 @@ function sceneGroupFor(id) {
     ?? { id: path.at(-1)?.id ?? id, title: path.at(-1)?.translation ?? path.at(-1)?.title ?? id,
       english: path.at(-1)?.title ?? id };
 }
+
+// Scene books are authored from precise object anchors, so their first labels
+// often contain tiny parts that are useful after zooming but poor as a topic
+// preview. Keep the preview anchored to the real scene while favouring the
+// first overview objects and avoiding repeated part-level wording.
+function scenePreviewWords(scene, words) {
+  const preferred = {
+    hospital: ["patient bed", "emergency department", "reception desk"],
+    airport: ["airport", "terminal", "check-in counter"],
+    "office-building": ["reception counter", "workstation", "conference room"],
+    "pathology-lab": ["pipette", "microscope", "sample tray"],
+    "security-checkpoint": ["queue lane", "tray cart", "baggage scanner housing"],
+    "conference-room": ["conference table", "meeting-room chair", "conference binder"],
+    "office-network-rack": ["Network cabinet shell", "Network upper fiber patch panel", "Network UPS chassis"],
+    apartment: ["apartment", "living room", "kitchen"],
+  }[scene.id];
+  if (preferred) {
+    const byWord = new Map(words.map(word => [word.word.toLocaleLowerCase(), word.word]));
+    const resolved = preferred.map(word => byWord.get(word.toLocaleLowerCase())).filter(Boolean);
+    if (resolved.length === preferred.length) return resolved;
+  }
+  const labels = scene.labels ?? [];
+  const overview = labels.filter(label => (label.minLevel ?? 0) <= 1).map(label => label.word);
+  const candidates = [...overview, ...words.map(word => word.word)];
+  const seen = new Set();
+  return candidates.filter(word => {
+    const key = word.trim().toLocaleLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 3);
+}
 const semantic = await read("semantic/manifest.json");
 for (const topic of semantic.topics) {
   const { nodes } = await read(`semantic/${topic.shard.path}`);
@@ -146,7 +178,7 @@ for (const id of sceneIds) {
   }
   const group = sceneGroupFor(id);
   topics.push({ id, section: "实景词册", title: scene.translation || byScene.get(id).translation,
-    english: scene.title, scene: id, preview: words.slice(0, 3).map(word => word.word), ids,
+    english: scene.title, scene: id, preview: scenePreviewWords(scene, words), ids,
     learningGoal: `在${scene.translation || scene.title}中识别真实物体、部件和常用表达`,
     workflow: [],
     sceneGroupId: group.id, sceneGroupTitle: group.title, sceneGroupEnglish: group.english,

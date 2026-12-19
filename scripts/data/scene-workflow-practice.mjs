@@ -587,6 +587,11 @@ export const workflowPractice = {
     "prescription bag": ["The pharmacy placed the medicine in a prescription bag.", "药房把药品装进处方袋。"],
     "patient trolley": ["The patient trolley was parked beside the treatment bay.", "患者推车停在治疗单元旁。"],
     "clinical care": ["The care team explained the next step in clinical care.", "护理团队说明了临床护理的下一步。"],
+    "emergency department": ["Which entrance leads to the emergency department?", "去急诊科走哪个入口？"],
+    "reception desk": ["Please check in at the reception desk before your appointment.", "预约前请先到接待台报到。"],
+    "pathology laboratory": ["The tissue sample was sent to the pathology laboratory.", "组织样本已经送到病理实验室。"],
+    "bedside monitor": ["The nurse checked the bedside monitor during the round.", "护士查房时查看了床旁监护仪。"],
+    "medication shelf": ["The pharmacist returned the medicine to the medication shelf.", "药师把药品放回药品架。"],
   },
   "airport": {
     "ticket": ["Keep your ticket ready at the check-in counter.", "在值机柜台准备好机票。"],
@@ -602,6 +607,9 @@ export const workflowPractice = {
     "arrival hall": ["Meet me near the information desk in the arrival hall.", "在到达大厅问讯台附近和我会合。"],
     "claim screen": ["The claim screen shows which carousel is handling the flight.", "行李提取屏显示这趟航班使用哪个转盘。"],
     "customs lane": ["Follow the signs to the correct customs lane.", "按照指示牌前往正确的海关通道。"],
+    "check-in counter": ["Please join the line at the check-in counter.", "请到值机柜台排队。"],
+    "security screening": ["Keep your passport and boarding pass ready for security screening.", "安检时请准备好护照和登机牌。"],
+    "baggage claim": ["Follow the signs to baggage claim after you leave the aircraft.", "下飞机后请跟着指示牌前往行李提取处。"],
   },
   "office-building": {
     "reception": ["Please report to reception when you arrive.", "到达后请到前台报到。"],
@@ -618,6 +626,10 @@ export const workflowPractice = {
     "visitor kiosk": ["Use the visitor kiosk to print a temporary badge.", "使用访客自助机打印临时访客证。"],
     "badge scanner": ["Hold the badge over the badge scanner at the entry barrier.", "把访客证放在入口闸机的证件扫描器上方。"],
     "parcel locker": ["The delivery message includes the parcel locker number.", "配送通知里写着包裹柜编号。"],
+    "elevator": ["Take the elevator to the floor shown on your visitor pass.", "乘电梯到访客证上写的楼层。"],
+    "conference room": ["I've booked the conference room for two o'clock.", "我订了两点的会议室。"],
+    "meeting table": ["Put the printed agenda on the meeting table before everyone arrives.", "大家到齐前把打印好的议程放到会议桌上。"],
+    "server rack": ["Only authorized staff may open the server rack.", "只有获授权的员工可以打开服务器机架。"],
   },
   "baggage-claim": {
     "carousel number": ["Check the carousel number on the claim screen.", "查看行李提取屏上的转盘编号。"],

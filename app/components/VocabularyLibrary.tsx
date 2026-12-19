@@ -34,7 +34,9 @@ type View = "themes" | "all" | "saved";
 type LibraryOrder = "default" | "alpha";
 type MediaFilter = "all" | "pictured" | "locatable";
 type RoleFilter = "all" | "locatable" | "scene-related" | "process" | "concept";
+type TopicLearningMode = "all" | "core";
 const PAGE_SIZE = 24;
+const CORE_TOPIC_WORDS = 20;
 const SAVED_KEY = "hellowords.word-library.favorites.v1";
 const PARTS: Record<string, string> = {
   noun: "名词", verb: "动词", adjective: "形容词", adverb: "副词", pronoun: "代词",
@@ -159,7 +161,9 @@ function WordDetail({ ref, row, saved, toggle, close, sceneTopic, visit, context
   const context = contexts[row[0]];
   const { anchorId } = wordMedia(context, row[6]);
   const preferredScene = row[6] ?? sceneTopic?.scene ?? undefined;
-  const preferredSceneMode = row[6] ? "anchor" : "scene";
+  // A topic scene is a preferred context. It must not hide other reviewed
+  // pictures when the word is absent from that particular cover photograph.
+  const preferredSceneMode = "anchor" as const;
   const sceneLabel = sceneTopic?.sceneTitle ?? sceneTopic?.title ?? "场景";
   const visitLabel = anchorId ? "回到原图并定位" : "打开场景";
   const contextLine = context?.role === "process"
@@ -286,7 +290,11 @@ function WordResults({ rows, filters, contexts, sceneTopics, preferredScene, onS
               <span className="wl-entry-definition">{row[2]}{locatable && <small className="wl-entry-source is-locatable">原图可定位</small>}</span>
               <WordContext id={row[0]} contexts={contexts}
                 preferredScene={row[6] ?? preferredScene}
-                preferredSceneMode={row[6] ? "anchor" : preferredScene ? "scene" : "anchor"} />
+                // A topic cover is a preferred context, not a hard media
+                // filter. Keep reviewed pictures for words that do not happen
+                // to appear in the cover photograph, such as bread in a
+                // kitchen-and-meal topic.
+                preferredSceneMode="anchor" />
             </button>
           </li>;
         })}
@@ -314,6 +322,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   const [searchOrder, setSearchOrder] = useState<LibraryOrder>("default");
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>("all");
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
+  const [topicLearningMode, setTopicLearningMode] = useState<TopicLearningMode>("all");
   const [initial, setInitial] = useState("");
   const [band, setBand] = useState(0);
   const [selected, setSelected] = useState<Row | null>(null);
@@ -338,14 +347,17 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   const order = normalized ? searchOrder : browseOrder;
   const matches = useMemo(() => {
     if (!words?.value) return [];
-    const source = words.value.filter(row => {
+    const source = (topicLearningMode === "core" && topic && !normalized
+      ? words.value.slice(0, CORE_TOPIC_WORDS)
+      : words.value).filter(row => {
       if (fullDictionary && (!row[5] || (initial && !row[1].toLowerCase().startsWith(initial))
         || (band && Math.ceil(row[5] / 1000) !== band))) return false;
       if (!normalized && view === "saved" && !saved.has(row[0])) return false;
       if (part && !row[4].includes(part)) return false;
       if (mediaFilter !== "all") {
-        const media = wordMedia(contexts?.value?.[row[0]], row[6] ?? topic?.scene ?? undefined,
-          !row[6] && Boolean(topic?.scene));
+        // A theme's cover image is only a preference. Do not hide a word's
+        // other reviewed photos when the cover happens to omit that object.
+        const media = wordMedia(contexts?.value?.[row[0]], row[6] ?? topic?.scene ?? undefined);
         return mediaFilter === "pictured" ? media.photos.length > 0 : media.locatable;
       }
       if (roleFilter !== "all") {
@@ -364,7 +376,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
     }
     if (order === "alpha") source.sort((a, b) => collator.compare(a[1], b[1]));
     return source;
-  }, [words, contexts?.value, normalized, saved, view, part, order, fullDictionary, initial, band, mediaFilter, roleFilter, topic?.scene]);
+  }, [words, contexts?.value, normalized, saved, view, part, order, fullDictionary, initial, band, mediaFilter, roleFilter, topicLearningMode, topic]);
 
   useLayoutEffect(() => {
     if (!active || inspectingPhoto) return;
@@ -384,15 +396,15 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   }, [active, inspectingPhoto, selected]);
 
   function switchView(next: View) {
-    setQuery(""); setView(next); setTopic(null); setMediaFilter("all"); setRoleFilter("all");
+    setQuery(""); setView(next); setTopic(null); setMediaFilter("all"); setRoleFilter("all"); setTopicLearningMode("all");
     setBrowsePart(""); setBrowseOrder("default"); setInitial(""); setBand(0);
   }
   function openTopic(next: Topic) {
-    setTopic(next); setBrowsePart(""); setBrowseOrder("default"); setMediaFilter("all"); setRoleFilter("all");
+    setTopic(next); setBrowsePart(""); setBrowseOrder("default"); setMediaFilter("all"); setRoleFilter("all"); setTopicLearningMode("all");
   }
   function changeQuery(value: string) {
     setQuery(value);
-    if (!query.trim() && value.trim()) { setSearchPart(""); setSearchOrder("default"); setMediaFilter("all"); setRoleFilter("all"); }
+    if (!query.trim() && value.trim()) { setSearchPart(""); setSearchOrder("default"); setMediaFilter("all"); setRoleFilter("all"); setTopicLearningMode("all"); }
   }
   function toggleSaved(id: string) {
     const next = new Set(saved);
@@ -407,6 +419,13 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   const title = normalized ? "搜索结果" : view === "saved" ? "收藏夹" : view === "all" ? "全部词条" : topic?.title ?? (section || "词汇主题");
   const error = gallery ? catalog?.error : words?.error;
   const ready = gallery ? Boolean(catalog?.value) : Boolean(words?.value);
+  const showTopicLearningEntry = Boolean(topic && !normalized && (topic.section === "实景词册" || topic.count >= 100));
+  const topicLearningCounts = topic?.roleCounts ?? {};
+  const selectTopicMode = (mode: TopicLearningMode, media: MediaFilter = "all", role: RoleFilter = "all") => {
+    setTopicLearningMode(mode);
+    setMediaFilter(media);
+    setRoleFilter(role);
+  };
   const loadStatus = error ? <div className="wl-empty" role="alert">{error} <button type="button" onClick={() => setAttempt(attempt + 1)}>重试</button></div>
     : !ready ? <p className="wl-empty" role="status">正在打开词库…</p> : null;
   return <dialog ref={dialog} className="word-library" aria-label="词汇大全" tabIndex={-1}
@@ -450,6 +469,20 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                   {topic.locatableCount ?? 0} 个词可在原图定位 · {topic.picturedCount ?? 0} 个词有场景配图
                   {topicRoleSummary(topic) ? ` · ${topicRoleSummary(topic)}` : ""}
                 </small> : null}
+                {showTopicLearningEntry && <nav className="wl-learning-entry" aria-label="学习入口">
+                  <span className="wl-learning-entry-label">从这里开始</span>
+                  <div className="wl-learning-entry-buttons">
+                    <button type="button" aria-pressed={topicLearningMode === "core"}
+                      onClick={() => selectTopicMode("core")}>核心词 <small>{Math.min(CORE_TOPIC_WORDS, topic.count)}</small></button>
+                    <button type="button" aria-pressed={mediaFilter === "locatable" && topicLearningMode === "all"}
+                      onClick={() => selectTopicMode("all", "locatable")}>图上可定位 <small>{topic.locatableCount ?? 0}</small></button>
+                    <button type="button" aria-pressed={roleFilter === "process" && topicLearningMode === "all"}
+                      onClick={() => selectTopicMode("all", "all", "process")}>流程词 <small>{topicLearningCounts.process ?? 0}</small></button>
+                    <button type="button" aria-pressed={topicLearningMode === "all" && mediaFilter === "all" && roleFilter === "all"}
+                      onClick={() => selectTopicMode("all")}>全部词条 <small>{topic.count}</small></button>
+                  </div>
+                  <small className="wl-learning-entry-status">当前显示 {matches.length} 个 · 主题共 {topic.count} 个</small>
+                </nav>}
               </div>}
               {topic?.scene && !normalized && onVisitScene && <button type="button" className="wl-scene-link"
               onClick={event => onVisitScene(topic.scene!, event.detail === 0 ? "keyboard" : "pointer")}><img alt="" src={sceneDataUrl(`/scene-previews/${topic.scene}.webp`)} />进入{topic.sceneTitle}</button>}
@@ -486,13 +519,13 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                 <option value="alpha">字母 A–Z</option>
               </select></label>
               {contexts?.value && <label>图片<select aria-label="图片筛选" value={mediaFilter}
-                onChange={event => setMediaFilter(event.target.value as MediaFilter)}>
+                onChange={event => { setTopicLearningMode("all"); setMediaFilter(event.target.value as MediaFilter); }}>
                 <option value="all">全部词条</option>
                 <option value="pictured">有场景配图</option>
                 <option value="locatable">可在原图定位</option>
               </select></label>}
               {contexts?.value && <label>学习类型<select aria-label="学习类型筛选" value={roleFilter}
-                onChange={event => setRoleFilter(event.target.value as RoleFilter)}>
+                onChange={event => { setTopicLearningMode("all"); setRoleFilter(event.target.value as RoleFilter); }}>
                 <option value="all">全部类型</option>
                 <option value="locatable">图上可定位</option>
                 <option value="scene-related">场景相关</option>
