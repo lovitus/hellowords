@@ -3270,6 +3270,92 @@
       "semanticRealmId": "people-society"
     }
   ],
+  "relatedWords": [
+    {
+      "id": "office-reception-lobby-new-hire",
+      "word": "new hire",
+      "translation": "新员工",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-first-day-of-work",
+      "word": "first day of work",
+      "translation": "入职第一天",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-employee-orientation",
+      "word": "employee orientation",
+      "translation": "新员工培训",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-onboarding-checklist",
+      "word": "onboarding checklist",
+      "translation": "入职事项清单",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-human-resources",
+      "word": "human resources",
+      "translation": "人力资源部",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-line-manager",
+      "word": "line manager",
+      "translation": "直属主管",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-employee-number",
+      "word": "employee number",
+      "translation": "员工编号",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-temporary-access-pass",
+      "word": "temporary access pass",
+      "translation": "临时通行证",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-badge-photo",
+      "word": "badge photo",
+      "translation": "工牌照片",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-assigned-desk",
+      "word": "assigned desk",
+      "translation": "指定工位",
+      "role": "concept"
+    },
+    {
+      "id": "office-reception-lobby-collect-my-badge",
+      "word": "collect my badge",
+      "translation": "领取工牌",
+      "role": "process"
+    },
+    {
+      "id": "office-reception-lobby-sign-the-attendance-sheet",
+      "word": "sign the attendance sheet",
+      "translation": "在签到表上签名",
+      "role": "process"
+    },
+    {
+      "id": "office-reception-lobby-meet-the-team",
+      "word": "meet the team",
+      "translation": "认识团队成员",
+      "role": "process"
+    },
+    {
+      "id": "office-reception-lobby-activate-my-access-card",
+      "word": "activate my access card",
+      "translation": "激活门禁卡",
+      "role": "process"
+    }
+  ],
   "portals": [
     {
       "id": "enter-office-elevator-car",

@@ -534,6 +534,51 @@ function slotIsClear(
   });
 }
 
+test("library photo zoom and return keep every leader on a visible object", async ({ page }, testInfo) => {
+  await page.goto("/#world", { waitUntil: "domcontentloaded" });
+  const app = page.locator(APP);
+  await expect(app).toHaveAttribute("data-scene-loading", "false");
+  await page.getByRole("button", { name: "打开词汇大全", exact: true }).click();
+  const library = page.getByRole("dialog", { name: "词汇大全", exact: true });
+  for (const [word, place, scene, id] of [
+    ["printed receipt", "超市收银台工位", "supermarket-checkout-station", "supermarket-checkout-station-printed-receipt"],
+    ["QR code", "登机扫码闸机", "boarding-pass-reader", "boarding-pass-reader-qr-code"],
+  ]) {
+    await library.getByRole("searchbox", { name: "搜索词汇" }).fill(word);
+    await library.locator(".wl-words li").filter({ has: page.getByText(word, { exact: true }) })
+      .filter({ has: page.getByText(place, { exact: true }) }).getByRole("button").click();
+    const detail = page.getByRole("dialog", { name: `${word} 词汇详情`, exact: true });
+    await detail.getByRole("button", { name: /回到原图并定位/ }).click();
+    await expect(app).toHaveAttribute("data-scene-id", scene);
+    await expect(app).toHaveAttribute("data-transition-state", "idle");
+    await expect(page.locator(".word-dock strong")).toHaveText(word);
+    await waitForCameraSettled(page);
+    const initial = await captureFitSceneSnapshot(page);
+    expect(initial.labels.map(label => label.id)).toContain(id);
+    expect(initial.labels.length, "keep neighbouring words visible").toBeGreaterThan(1);
+    await testInfo.attach(id, { body: await page.screenshot(), contentType: "image/png" });
+    const box = await page.locator(VIEWPORT).boundingBox();
+    if (!box) throw new Error("Missing photo viewport");
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await startLabelZoomTrace(page);
+    await page.mouse.wheel(0, -210);
+    await expect.poll(async () => (await captureFitSceneSnapshot(page)).scale).toBeGreaterThan(initial.scale + 0.2);
+    await waitForCameraSettled(page);
+    await page.mouse.wheel(0, 210);
+    await expect.poll(async () => (await captureFitSceneSnapshot(page)).scale).toBeCloseTo(initial.scale, 2);
+    await waitForCameraSettled(page);
+    const frames = await stopLabelZoomTrace(page);
+    expect(frames.length).toBeGreaterThan(1);
+    const dangling = frames.flatMap(frame => frame.labels.filter(label =>
+      label.opacity > 0.025 && !anchorInsideViewport(label, frame))
+      .map(({ id, anchorX, anchorY }) => ({ id, anchorX, anchorY, scale: frame.scale })));
+    expect.soft(dangling, `${word} leaders must end inside the viewport`).toEqual([]);
+    expectRestoredWordPositions(initial, await captureFitSceneSnapshot(page));
+    await page.getByRole("button", { name: "返回词库", exact: true }).click();
+    await detail.getByRole("button", { name: "关闭词汇详情" }).click();
+  }
+});
+
 test("the apartment ceiling can be read directly from the top of the fitted photograph", async ({ page, isMobile }) => {
   test.skip(isMobile, "This regression uses the desktop overview of the entire apartment.");
   await openScene(page, "apartment");

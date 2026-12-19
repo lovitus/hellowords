@@ -75,6 +75,18 @@
       "translation": "厨房"
     },
     {
+      "id": "meal-prep",
+      "title": "Meal prep",
+      "parentId": "kitchen",
+      "translation": "家庭备菜台"
+    },
+    {
+      "id": "under-sink-cabinet",
+      "title": "Under-sink cabinet",
+      "parentId": "kitchen",
+      "translation": "水槽下柜"
+    },
+    {
       "id": "coffee-machine",
       "title": "Coffee machine",
       "parentId": "kitchen",

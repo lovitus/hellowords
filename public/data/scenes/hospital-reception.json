@@ -1448,6 +1448,210 @@
       "word": "consent form",
       "translation": "同意书",
       "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-reception-internal-medicine",
+      "word": "internal medicine",
+      "translation": "内科",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-family-medicine",
+      "word": "family medicine",
+      "translation": "全科医学科",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-general-surgery",
+      "word": "general surgery",
+      "translation": "普通外科",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-ear-nose-and-throat-clinic",
+      "word": "ear, nose and throat clinic",
+      "translation": "耳鼻喉科门诊",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-hematology",
+      "word": "hematology",
+      "translation": "血液科",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-infectious-diseases",
+      "word": "infectious diseases",
+      "translation": "感染科",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-geriatric-medicine",
+      "word": "geriatric medicine",
+      "translation": "老年医学科",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-rehabilitation-medicine",
+      "word": "rehabilitation medicine",
+      "translation": "康复医学科",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-allergy-clinic",
+      "word": "allergy clinic",
+      "translation": "过敏门诊",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-sleep-clinic",
+      "word": "sleep clinic",
+      "translation": "睡眠门诊",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-pain-clinic",
+      "word": "pain clinic",
+      "translation": "疼痛门诊",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-sports-medicine",
+      "word": "sports medicine",
+      "translation": "运动医学科",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-allergic-rhinitis",
+      "word": "allergic rhinitis",
+      "translation": "过敏性鼻炎",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-sinusitis",
+      "word": "sinusitis",
+      "translation": "鼻窦炎",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-ear-infection",
+      "word": "ear infection",
+      "translation": "耳部感染",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-sleep-apnea",
+      "word": "sleep apnea",
+      "translation": "睡眠呼吸暂停",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-rheumatoid-arthritis",
+      "word": "rheumatoid arthritis",
+      "translation": "类风湿关节炎",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-type-2-diabetes",
+      "word": "type 2 diabetes",
+      "translation": "2 型糖尿病",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-iron-deficiency-anemia",
+      "word": "iron deficiency anemia",
+      "translation": "缺铁性贫血",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-urinary-tract-infection",
+      "word": "urinary tract infection",
+      "translation": "尿路感染",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-endometriosis",
+      "word": "endometriosis",
+      "translation": "子宫内膜异位症",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-shingles",
+      "word": "shingles",
+      "translation": "带状疱疹",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-chickenpox",
+      "word": "chickenpox",
+      "translation": "水痘",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-gallstones",
+      "word": "gallstones",
+      "translation": "胆结石",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-new-patient",
+      "word": "new patient",
+      "translation": "初诊患者",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-returning-patient",
+      "word": "returning patient",
+      "translation": "复诊患者",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-specialist-referral",
+      "word": "specialist referral",
+      "translation": "专科转诊",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-second-opinion",
+      "word": "second opinion",
+      "translation": "第二诊疗意见",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-family-history",
+      "word": "family history",
+      "translation": "家族史",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-reason-for-visit",
+      "word": "reason for visit",
+      "translation": "就诊原因",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-reception-confirm-a-referral",
+      "word": "confirm a referral",
+      "translation": "确认转诊信息",
+      "role": "process"
+    },
+    {
+      "id": "hospital-reception-request-an-interpreter",
+      "word": "request an interpreter",
+      "translation": "申请口译服务",
+      "role": "process"
+    },
+    {
+      "id": "hospital-reception-join-the-cancellation-list",
+      "word": "join the cancellation list",
+      "translation": "加入退号候补名单",
+      "role": "process"
+    },
+    {
+      "id": "hospital-reception-transfer-my-records",
+      "word": "transfer my records",
+      "translation": "转移我的病历",
+      "role": "process"
     }
   ],
   "visualRegions": [

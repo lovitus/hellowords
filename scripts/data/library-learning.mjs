@@ -1,3 +1,5 @@
+import { workflowPractice } from "./scene-workflow-practice.mjs";
+
 // These dictionary headwords can be illustrated by a photographed object of the same name.
 // Other words retain their text even if an incidental scene label shares their spelling.
 export const pictureWords = new Set(`
@@ -47,6 +49,16 @@ web wheel wheelchair window wine wing wire wood wool wrench wrist yarn yogurt yo
 // Explicit equivalences for photographs whose authored label is more specific than the headword.
 // Each key names one exact scene label. No substring search, object recognition or inferred category.
 export const pictureAliases = {
+  "meal-prep": {
+    "chef's knife": "knife", "red onion": "onion", "cherry tomatoes": "tomato", "oil bottle": "bottle",
+    "potato peel": "peel", "mixing bowl": "bowl", "pepper seeds": "seed", "cucumber slices": "slice",
+    "bowl rim": "rim", "halved bell pepper": "pepper", blade: "blade", salt: "salt",
+  },
+  "under-sink-cabinet": {
+    "water droplet": "drop", "slip nut": "nut", "scrub brush": "brush", "cleaning cloth": "cloth",
+    "thread seal tape": "tape", "wire handle": "handle", "cleaning basket": "basket", grip: "grip",
+    "sink underside": "sink", valve: "valve",
+  },
   "home-laundry": {
     "folded towels": "towel", "striped sock": "sock", "metal bucket": "bucket",
     "clothes hanger": "hanger", "button-front shirt": "shirt", "detergent jug": "jug",
@@ -299,6 +311,19 @@ export const scenePronunciations = {
 // A dictionary card can use a picture with a more specific sense than the
 // lexical graph. Keep its bilingual example tied to that pictured meaning.
 export const picturePractice = {
+  blade: workflowPractice["meal-prep"].blade,
+  salt: workflowPractice["meal-prep"].salt,
+  garlic: workflowPractice["meal-prep"].garlic,
+  peel: workflowPractice["meal-prep"]["potato peel"],
+  slice: ["Add a slice of cucumber to the sandwich.", "在三明治里加一片黄瓜。"],
+  seed: ["I found a seed inside the pepper.", "我在甜椒里面发现了一粒籽。"],
+  rim: ["Wipe the rim of the bowl.", "擦一下碗沿。"],
+  valve: workflowPractice["under-sink-cabinet"].valve,
+  grip: workflowPractice["under-sink-cabinet"].grip,
+  drop: ["A drop of water fell into the basin.", "一滴水落进了盆里。"],
+  nut: ["The plumber tightened the nut on the pipe.", "水管工拧紧了管子上的螺母。"],
+  tape: ["The plumber used tape to seal the threads.", "水管工用密封带密封了螺纹。"],
+  bucket: workflowPractice["under-sink-cabinet"].bucket,
   iron: ["Could I borrow your iron to press this shirt?", "能借你的熨斗熨一下这件衬衫吗？"],
   scale: ["Put your suitcase on the scale, please.", "请把行李箱放在秤上。"],
   step: ["Watch your step as you get off the bus.", "下车时注意脚下的台阶。"],
@@ -318,7 +343,7 @@ export const picturePractice = {
   toilet: ["The toilet won't flush.", "马桶冲不了水。"],
   globe: ["Can you find Japan on this globe?", "你能在这个地球仪上找到日本吗？"],
   tap: ["Turn off the tap when the bucket is full.", "水桶接满后就关上水龙头。"],
-  pipe: ["There's a leak in the cooling pipe.", "冷却管漏了。"],
+  pipe: ["There's a leak in the pipe.", "水管漏了。"],
   pepper: ["I sliced a red pepper for the salad.", "我切了一个红甜椒做沙拉。"],
   keyboard: ["The keyboard is plugged into the computer.", "键盘已连接到电脑。"],
   tablet: ["Does this medicine come in tablet form?", "这种药有片剂吗？"],
@@ -332,6 +357,7 @@ export const picturePractice = {
 
 // A literal match alone is insufficient for these scene-specific examples.
 export const scenePractice = {
+  ...workflowPractice,
   apartment: { island: ["We eat breakfast at the kitchen island.", "我们在厨房中岛旁吃早餐。"] },
   "outpatient-registration": {
     "printed receipt": ["Can I get a printed receipt for my registration fee?", "能给我一张挂号费的纸质收据吗？"],
@@ -392,9 +418,9 @@ export const scenePractice = {
     "read the magazine": ["I like to read the magazine in this chair.", "我喜欢坐在这把椅子上看杂志。"],
     "water the plant": ["Please water the plant once a week.", "请每周给植物浇一次水。"],
   },
-  "baggage-service-desk": { key: ["Press the Enter key on the keyboard.", "按一下键盘上的回车键。"] },
+  "baggage-service-desk": { ...workflowPractice["baggage-service-desk"], key: ["Press the Enter key on the keyboard.", "按一下键盘上的回车键。"] },
   "customs-baggage-examination": { scale: picturePractice.scale, gloves: picturePractice.gloves },
-  "hospital-pharmacy": { tablet: picturePractice.tablet },
+  "hospital-pharmacy": { ...workflowPractice["hospital-pharmacy"], tablet: picturePractice.tablet },
   "tablet-counting-bench": { tablet: picturePractice.tablet },
   "office-building": { monitor: picturePractice.monitor },
   "office-refrigerator-interior": { plate: picturePractice.plate },

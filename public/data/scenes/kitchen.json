@@ -512,7 +512,7 @@
       "id": "window-frame",
       "word": "window frame",
       "translation": "窗框",
-      "x": 110,
+      "x": 123,
       "y": 186,
       "priority": 6.001,
       "minLevel": 2,
@@ -790,10 +790,10 @@
     },
     {
       "id": "measuring-handle",
-      "word": "measuring handle",
-      "translation": "量杯把手",
-      "x": 1151,
-      "y": 568,
+      "word": "measuring cup markings",
+      "translation": "量杯刻度",
+      "x": 1072,
+      "y": 564,
       "priority": 6.029,
       "minLevel": 4,
       "sourceVisualRegion": "verified-measuring-cup"
@@ -1611,9 +1611,36 @@
       "y": 255,
       "width": 180,
       "height": 300,
-      "portraitMarker": { "x": 1426, "y": 519 },
+      "portraitMarker": {
+        "x": 1426,
+        "y": 519
+      },
       "enterScale": 3.6,
       "sourceVisualRegion": "portal-coffee-machine"
+    },
+    {
+      "id": "enter-under-sink-cabinet",
+      "label": "Open the under-sink cabinet",
+      "translation": "打开水槽下柜",
+      "childSceneId": "under-sink-cabinet",
+      "sourceVisualRegion": "portal-under-sink-cabinet",
+      "x": 164,
+      "y": 568,
+      "width": 52,
+      "height": 115,
+      "enterScale": 3.5
+    },
+    {
+      "id": "enter-meal-prep",
+      "label": "Explore meal prep",
+      "translation": "进入家庭备菜台",
+      "childSceneId": "meal-prep",
+      "sourceVisualRegion": "portal-meal-prep",
+      "x": 607,
+      "y": 590,
+      "width": 40,
+      "height": 24,
+      "enterScale": 3.5
     }
   ],
   "anchorAudit": {
@@ -2303,6 +2330,24 @@
       "y": 268,
       "width": 79,
       "height": 114
+    },
+    {
+      "id": "portal-under-sink-cabinet",
+      "description": "Green front panel directly below the sink to the right of the hanging towel.",
+      "kind": "object",
+      "x": 164,
+      "y": 568,
+      "width": 52,
+      "height": 115
+    },
+    {
+      "id": "portal-meal-prep",
+      "description": "The clear left end of the wooden chopping board on the island, away from the bread and knife.",
+      "kind": "object",
+      "x": 607,
+      "y": 590,
+      "width": 40,
+      "height": 24
     }
   ]
 }

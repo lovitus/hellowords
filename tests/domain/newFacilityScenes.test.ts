@@ -72,7 +72,7 @@ const contracts = [
     asset: "/scenes/desktop-workstation-equipment-premium-v1.jpg",
     sha256: "1018242a50cc54d8d7eba6d9a0d6725037ed446fbfc8cdab2c5bf731f993d8a7",
     labels: 91,
-    related: 59,
+    related: 75,
     audit: "image-reviewed",
     zoneSizes: [13, 21, 18, 16, 11, 12],
   },
@@ -226,6 +226,7 @@ const contracts = [
   {
     id: "office-reception-lobby",
     parentId: "office-building",
+    related: 14,
     asset: "/scenes/office-reception-lobby-premium-v1.jpg",
     sha256: "f2db98876ee462b82b684d01308ea4250d5e1c9bc8a7abeb2cc2d13984025ad1",
     labels: 150,
