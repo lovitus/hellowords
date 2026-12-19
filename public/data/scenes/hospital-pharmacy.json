@@ -3642,6 +3642,150 @@
       "id": "pill-counter-tray-pro-8",
       "word": "pill counter tray",
       "translation": "药片计数托盘"
+    },
+    {
+      "id": "hospital-pharmacy-acetaminophen",
+      "word": "acetaminophen",
+      "translation": "对乙酰氨基酚",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-naproxen",
+      "word": "naproxen",
+      "translation": "萘普生",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-albuterol",
+      "word": "albuterol",
+      "translation": "沙丁胺醇",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-penicillin",
+      "word": "penicillin",
+      "translation": "青霉素",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-diclofenac",
+      "word": "diclofenac",
+      "translation": "双氯芬酸",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-clindamycin",
+      "word": "clindamycin",
+      "translation": "克林霉素",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-metronidazole",
+      "word": "metronidazole",
+      "translation": "甲硝唑",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-esomeprazole",
+      "word": "esomeprazole",
+      "translation": "埃索美拉唑",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-fexofenadine",
+      "word": "fexofenadine",
+      "translation": "非索非那定",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-ferrous-sulfate",
+      "word": "ferrous sulfate",
+      "translation": "硫酸亚铁",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-folic-acid",
+      "word": "folic acid",
+      "translation": "叶酸",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-melatonin",
+      "word": "melatonin",
+      "translation": "褪黑素",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-generic-name",
+      "word": "generic name",
+      "translation": "药品通用名",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-brand-name",
+      "word": "brand name",
+      "translation": "商品名",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-prescription-number",
+      "word": "prescription number",
+      "translation": "处方编号",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-prescription-refill",
+      "word": "prescription refill",
+      "translation": "续配处方药",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-refills-remaining",
+      "word": "refills remaining",
+      "translation": "剩余续配次数",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-medication-history",
+      "word": "medication history",
+      "translation": "用药史",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-drug-allergy",
+      "word": "drug allergy",
+      "translation": "药物过敏",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-side-effects",
+      "word": "side effects",
+      "translation": "副作用",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-partial-refill",
+      "word": "partial refill",
+      "translation": "部分续配",
+      "role": "concept"
+    },
+    {
+      "id": "hospital-pharmacy-check-availability",
+      "word": "check availability",
+      "translation": "查询是否有货",
+      "role": "process"
+    },
+    {
+      "id": "hospital-pharmacy-pick-up-a-prescription",
+      "word": "pick up a prescription",
+      "translation": "领取处方药",
+      "role": "process"
+    },
+    {
+      "id": "hospital-pharmacy-speak-to-a-pharmacist",
+      "word": "speak to a pharmacist",
+      "translation": "咨询药师",
+      "role": "process"
     }
   ]
 }

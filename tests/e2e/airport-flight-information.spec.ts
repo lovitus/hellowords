@@ -38,8 +38,9 @@ test("travelers read the departures board and return to their check-in counter",
   const dialog = page.getByRole("dialog", { name: "在这里怎么说" });
   await expect(dialog.getByRole("heading", { name: "看懂出发航班屏" })).toBeVisible();
   await expect(dialog.getByRole("heading", { name: "确认登机口变更" })).toBeVisible();
-  await expect(dialog.locator('p[lang="en"]')).toHaveCount(12);
-  await expect(dialog.locator(".scene-conversation-translation")).toHaveCount(12);
+  await expect(dialog.getByRole("heading", { name: "延误后改签转机航班" })).toBeVisible();
+  await expect(dialog.locator('p[lang="en"]')).toHaveCount(18);
+  await expect(dialog.locator(".scene-conversation-translation")).toHaveCount(18);
   await expect(dialog.getByText("Find NX 308, then read across that row. It shows gate C06.", { exact: true })).toBeVisible();
   await activate(dialog.getByRole("button", { name: "关闭情景会话" }));
   await zoomBack(page, isMobile, board.id, counter.id, counter.photo, notice);
