@@ -16,13 +16,24 @@ export interface Camera {
   readonly scale: number;
 }
 
-export interface Label {
+export type SceneWordRole = "scene-related" | "process" | "concept";
+
+export interface SceneWord {
   readonly id: string;
   readonly word: string;
   readonly translation: string;
+  /** Optional semantic role for words that are searchable but have no image anchor. */
+  readonly role?: SceneWordRole;
+}
+
+export interface Label extends SceneWord {
   readonly x: number;
   readonly y: number;
   readonly priority: number;
+  /** Put the translation below the word when a wide compact caption would cover a nearby object. */
+  readonly stackCompactTranslation?: boolean;
+  /** Caption-center offset from the object on a 390 CSS pixel wide portrait overview. */
+  readonly portraitCaptionOffset?: readonly [number, number];
   /**
    * Authored level-of-detail band. Five bands let a scene progress from its
    * overview vocabulary to fine material/process words without a single large
@@ -90,6 +101,8 @@ export interface Portal {
   readonly childSceneId: string;
   /** Audited visual region containing the object that opens this child scene. */
   readonly sourceVisualRegion?: string;
+  /** Button centre in the photographed entrance. Small adjoining objects can scale their markers with the photo. */
+  readonly portraitMarker?: Point & { readonly scaleToObject?: boolean };
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -101,7 +114,8 @@ export interface Portal {
 }
 
 export interface SceneAnchorAudit {
-  readonly status: "human-verified";
+  /** Release accepts image-reviewed scenes with a current, separately recorded visual-model review. */
+  readonly status: "human-verified" | "image-reviewed";
   readonly policy: "visible-object-or-part-only";
   readonly reviewedAsset: string;
   /** Pins audited anchors to the exact reviewed raster bytes when available. */
@@ -113,7 +127,7 @@ export interface SceneAnchorAudit {
   readonly removedExamples: readonly string[];
 }
 
-export type SceneAssetTier = "base" | "high";
+export type SceneAssetTier = "overview" | "base" | "high";
 
 /** Immutable raster bytes reviewed for one spatial-scene resolution. */
 export interface SceneAssetDescriptor {
@@ -130,6 +144,8 @@ export interface SceneAssetDescriptor {
  * descriptor is mapped into the shared logical coordinate space.
  */
 export interface SceneAssetSet {
+  /** Full-frame desktop overview, sampled on a smaller integer pixel grid. */
+  readonly overview?: SceneAssetDescriptor;
   readonly base: SceneAssetDescriptor;
   readonly high?: SceneAssetDescriptor;
 }
@@ -149,8 +165,12 @@ export interface Scene {
   readonly visualRegions?: readonly VisualRegion[];
   /** Authored local crops that turn a premium image into several explorations. */
   readonly detailZones?: readonly SceneDetailZone[];
+  /** Photographed landmarks to label first in the portrait overview. */
+  readonly portraitOverviewLabelIds?: readonly string[];
   readonly anchorAudit?: SceneAnchorAudit;
   readonly labels: readonly Label[];
+  /** Searchable vocabulary without an independently identifiable point in this image. */
+  readonly relatedWords?: readonly SceneWord[];
   readonly portals: readonly Portal[];
 }
 

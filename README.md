@@ -7,23 +7,39 @@ off by default, and the experience intentionally avoids quiz and streak pressure
 
 ## Included in this version
 
-- 37 reachable scene slices across home, city, nature, gardening, transport,
-  health and microscopic science, with 3,082 human-verified contextual anchors
-  representing 2,694 distinct English display terms in five cumulative zoom bands;
-- 36 independently reviewed 1600 × 900 raster scenes plus the large-canvas world
+- reachable scene slices across home, city, nature, gardening, transport,
+  health and microscopic science, with labels in five cumulative zoom bands;
+- everyday errands with three illustrated wordbooks. Follow the bedroom laundry
+  basket to the washing machines and on to the ironing board, or follow the
+  checkout bag to a packing counter. Each room includes practical expressions
+  for the task alongside its photographed vocabulary;
+- individually illustrated destination scenes plus the large-canvas world
   atlas, whose 2604 × 989 base and 5208 × 1978 high tier preserve six audited
   source panels; no spatial scene uses an SVG cutaway;
-- 255 authored local detail zones across the scene world, grouping truthful
+- authored local detail zones across the scene world, grouping
   word batches around visible regions of each illustration;
 - mouse, touch, wheel and pinch camera controls;
-- 36 typed scene portals with recursive high-resolution tile handoff,
-  continuous zoom entry and reverse zoom-out return, plus a compact translucent
-  minimap for the current path and direct child scenes;
-- English labels with a Chinese-meaning toggle that is off by default;
-- a single semantic zoom plane where all 10,000 ranked English words remain
+- photo magnification by wheel, pinch, or zoom buttons. A door on an object
+  shows the destination name. Click the door or its “点击进入” prompt to enter.
+  A fresh outward gesture at the overview returns to the parent;
+- a folded minimap and a searchable photo directory. Choose a scene by its
+  photograph or Chinese or English name, then follow its path back;
+- English labels with optional Chinese meanings. The scene word index also
+  includes related terms marked “图中未标注”. Opening one of those terms keeps
+  the photograph in place;
+- when several words share one spot in a photograph, tap its dot to see the
+  English names and Chinese meanings, then choose a word to open its card.
+  Tapping a named label opens that word directly;
+- a vocabulary library with 24 everyday topics, photographic scene wordbooks,
+  bilingual search, frequency and part-of-speech filters, and device-local
+  favorites. Read continuously through the results or jump to a page beside
+  the filters. The list shows pronunciations beside the words and measures
+  each row so long definitions wrap in full. Open a scene wordbook to read
+  its vocabulary or enter the scene;
+- a semantic zoom plane accessible from the library where all 10,000 ranked English words remain
   reachable through four scale-dependent levels: 10 realms, 44 topics, 704
   subclusters and individual words, with collision-free screen-space bubbles;
-- 214 sense-reviewed spatial-to-lexical links that connect visible scene terms
+- sense-reviewed spatial-to-lexical links that connect visible scene terms
   directly to their matching entries in the 10,000-word hierarchy;
 - passive discovery tracking, searchable word focus, encounter cards and local
   pronunciation without compulsory testing;
@@ -32,10 +48,10 @@ off by default, and the experience intentionally avoids quiz and streak pressure
 - GitHub Actions build, browser tests, bundle analysis, and Chromium CPU/memory
   measurement.
 
-All 10,000 entries are hierarchically reachable and searchable. The product
-still distinguishes 3,028 human-verified contextual scene anchors representing
-2,694 distinct display terms from words organized in the lexical world; it does
-not claim that every entry was individually drawn.
+All 10,000 ranked entries are reachable and searchable. The hosted correctness
+report in `artifacts/correctness/scene-integrity.json` gives the current scene,
+anchor and distinct display-term counts. It records historical human verification
+and completed visual-model reviews separately.
 
 ## Local development
 

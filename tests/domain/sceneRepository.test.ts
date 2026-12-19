@@ -67,7 +67,7 @@ function scene(sceneId: string): Scene {
   };
 }
 
-function installRepositoryFakes() {
+function installRepositoryFakes(parents: Record<string, string> = {}) {
   const fetches: string[] = [];
   FakeImage.instances = [];
   FakeImage.decodeCalls = [];
@@ -77,7 +77,8 @@ function installRepositoryFakes() {
     fetches.push(url);
     const match = /\/data\/scenes\/([^/]+)\.json$/.exec(url);
     if (!match) throw new Error(`Unexpected repository request: ${url}`);
-    return new Response(JSON.stringify(scene(decodeURIComponent(match[1]))), {
+    const sceneId = decodeURIComponent(match[1]);
+    return new Response(JSON.stringify({ ...scene(sceneId), parentId: parents[sceneId] ?? null }), {
       status: 200,
       headers: { "content-type": "application/json" },
     });
@@ -165,6 +166,24 @@ test("returning from a child reuses the parent's decoded Image without network o
       asset === "/scenes/oak-tree.jpg" && status === "resolved" && retainedImage
     )),
   );
+});
+
+test("re-entering the apartment reuses kitchen data without retaining its artwork", async () => {
+  const fetches = installRepositoryFakes({ apartment: "world", kitchen: "apartment" });
+  retainSceneNeighborhood("apartment", "world", "kitchen");
+  await Promise.all([prepareScene("apartment"), prepareScene("world"), prepareScene("kitchen")]);
+
+  retainSceneNeighborhood("world", null, "apartment");
+  assert.equal(getPreparedScene("kitchen"), null);
+  assert.ok(!getSceneCacheSnapshot().images.some(entry => entry.asset === "/scenes/kitchen.jpg"));
+  retainSceneNeighborhood("apartment", "world", "kitchen");
+  assert.equal((await loadScene("kitchen")).id, "kitchen");
+  assert.equal(fetches.filter(url => url.endsWith("/kitchen.json")).length, 1);
+  assert.equal(FakeImage.decodeCalls.filter(src => src === "/scenes/kitchen.jpg").length, 1);
+
+  retainSceneNeighborhood("apartment", "world", "bedroom");
+  await loadScene("bedroom");
+  assert.deepEqual(getSceneCacheSnapshot().scenes.map(entry => entry.sceneId).sort(), ["apartment", "bedroom", "world"]);
 });
 
 test("a decoded neighbor is synchronously available until its neighborhood slot is evicted", async () => {

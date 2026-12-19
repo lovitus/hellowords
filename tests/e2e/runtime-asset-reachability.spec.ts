@@ -21,6 +21,7 @@ interface RuntimeScene {
   parentId: string | null;
   asset: string;
   assets?: {
+    overview?: RuntimeSceneAssetDescriptor;
     base: RuntimeSceneAssetDescriptor;
     high?: RuntimeSceneAssetDescriptor;
   };
@@ -189,7 +190,7 @@ test("every scene-manifest image is deployed, decodable, unique, and root-reacha
   for (const scene of sceneById.values()) {
     if (!scene.assets) continue;
     expect(scene.assets.base.src, `${scene.id} base must remain its canonical scene.asset`).toBe(scene.asset);
-    for (const descriptor of [scene.assets.base, scene.assets.high].filter(
+    for (const descriptor of [scene.assets.overview, scene.assets.base, scene.assets.high].filter(
       (candidate): candidate is RuntimeSceneAssetDescriptor => Boolean(candidate),
     )) {
       expect(descriptorBySrc.has(descriptor.src), `${descriptor.src} must belong to one asset tier`).toBe(false);
@@ -212,6 +213,8 @@ test("world-map swaps its decoded high-density tier in place and reuses it", asy
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name === "mobile-chromium", "the exact desktop pixel-demand boundary runs once");
+  // At this width the fitted atlas needs the base raster, so this route still exercises base → high → base.
+  await page.setViewportSize({ width: 1920, height: 900 });
   const highRequests: string[] = [];
   const expected = await page.request.get("/data/scenes/world-map.json").then(async (response) => ({
     status: response.status(),
@@ -278,7 +281,8 @@ test("the approved lexical overview and every realm own distinct live semantic t
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#world", { waitUntil: "domcontentloaded" });
 
-  await page.getByRole("button", { name: /打开 .*10,000 个词/ }).click();
+  await page.getByRole("button", { name: "打开词汇大全", exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const dialog = page.getByRole("dialog", { name: "一万个词的分层探索世界" });
   const field = dialog.getByTestId("semantic-zoom-field");
   await expect(field).toBeVisible();

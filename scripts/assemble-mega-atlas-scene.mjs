@@ -104,6 +104,7 @@ function parseConfiguration(rawValue, sourceWidth, sourceHeight, path = "<config
   const assetsRaw = requireRecord(sceneRaw.assets, `${path}.scene.assets`);
   const base = validateAsset(assetsRaw.base, `${path}.scene.assets.base`);
   const high = validateAsset(assetsRaw.high, `${path}.scene.assets.high`);
+  const overview = assetsRaw.overview && validateAsset(assetsRaw.overview, `${path}.scene.assets.overview`);
   const logicalWidth = scaleNumber(sourceWidth, logicalScale);
   const logicalHeight = scaleNumber(sourceHeight, logicalScale);
   if (base.width !== logicalWidth || base.height !== logicalHeight) {
@@ -164,7 +165,7 @@ function parseConfiguration(rawValue, sourceWidth, sourceHeight, path = "<config
       title: requireText(sceneRaw.title, `${path}.scene.title`),
       translation: requireText(sceneRaw.translation, `${path}.scene.translation`),
       subtitle: requireText(sceneRaw.subtitle, `${path}.scene.subtitle`),
-      assets: { base, high },
+      assets: { ...(overview ? { overview } : {}), base, high },
       portals,
       panelSemanticRealms,
     },

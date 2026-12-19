@@ -607,336 +607,6 @@
       "priority": 5.028,
       "minLevel": 4,
       "sourceVisualRegion": "verified-double-bond"
-    },
-    {
-      "id": "gas-molecule-pro-1",
-      "word": "gas molecule",
-      "translation": "气体分子",
-      "x": 455,
-      "y": 280,
-      "priority": 5.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "carbon-dioxide-pair-pro-1",
-      "word": "carbon dioxide pair",
-      "translation": "二氧化碳分子对",
-      "x": 585,
-      "y": 280,
-      "priority": 5.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "diffusion-front-pro-1",
-      "word": "diffusion front",
-      "translation": "扩散前沿",
-      "x": 715,
-      "y": 280,
-      "priority": 5.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "molecule-trail-pro-1",
-      "word": "molecule trail",
-      "translation": "分子轨迹",
-      "x": 845,
-      "y": 280,
-      "priority": 5.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "airway-opening-pro-1",
-      "word": "airway opening",
-      "translation": "气道开口",
-      "x": 975,
-      "y": 280,
-      "priority": 5.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "airway-wall-pro-1",
-      "word": "airway wall",
-      "translation": "气道壁",
-      "x": 1105,
-      "y": 280,
-      "priority": 5.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "capillary-wall-edge-pro-1",
-      "word": "capillary wall edge",
-      "translation": "毛细血管壁缘",
-      "x": 455,
-      "y": 360,
-      "priority": 5.035,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "plasma-gap-pro-1",
-      "word": "plasma gap",
-      "translation": "血浆间隙",
-      "x": 585,
-      "y": 360,
-      "priority": 5.036,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "membrane-pore-pro-1",
-      "word": "membrane pore",
-      "translation": "膜孔",
-      "x": 715,
-      "y": 360,
-      "priority": 5.037,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "surfactant-film-pro-1",
-      "word": "surfactant film",
-      "translation": "表面活性物质薄膜",
-      "x": 845,
-      "y": 360,
-      "priority": 5.038,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "alveolar-cell-edge-pro-1",
-      "word": "alveolar cell edge",
-      "translation": "肺泡细胞边缘",
-      "x": 975,
-      "y": 360,
-      "priority": 5.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "endothelial-edge-pro-1",
-      "word": "endothelial edge",
-      "translation": "内皮边缘",
-      "x": 1105,
-      "y": 360,
-      "priority": 5.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "red-cell-surface-pro-1",
-      "word": "red cell surface",
-      "translation": "红细胞表面",
-      "x": 455,
-      "y": 440,
-      "priority": 5.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "hemoglobin-site-pro-1",
-      "word": "hemoglobin site",
-      "translation": "血红蛋白位点",
-      "x": 585,
-      "y": 440,
-      "priority": 5.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "oxygen-bond-pro-1",
-      "word": "oxygen bond",
-      "translation": "氧键",
-      "x": 715,
-      "y": 440,
-      "priority": 5.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "molecular-pair-pro-1",
-      "word": "molecular pair",
-      "translation": "分子对",
-      "x": 845,
-      "y": 440,
-      "priority": 5.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "atom-center-pro-1",
-      "word": "atom center",
-      "translation": "原子中心",
-      "x": 975,
-      "y": 440,
-      "priority": 5.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "bond-line-pro-1",
-      "word": "bond line",
-      "translation": "键线",
-      "x": 1105,
-      "y": 440,
-      "priority": 5.046,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "carbon-sphere-pro-1",
-      "word": "carbon sphere",
-      "translation": "碳球",
-      "x": 455,
-      "y": 520,
-      "priority": 5.047,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "gas-cluster-pro-1",
-      "word": "gas cluster",
-      "translation": "气体簇",
-      "x": 585,
-      "y": 520,
-      "priority": 5.048,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "molecule-path-pro-1",
-      "word": "molecule path",
-      "translation": "分子路径",
-      "x": 715,
-      "y": 520,
-      "priority": 5.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "trail-segment-pro-1",
-      "word": "trail segment",
-      "translation": "轨迹段",
-      "x": 845,
-      "y": 520,
-      "priority": 5.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "air-interface-pro-1",
-      "word": "air interface",
-      "translation": "空气界面",
-      "x": 975,
-      "y": 520,
-      "priority": 5.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "alveolar-seam-pro-1",
-      "word": "alveolar seam",
-      "translation": "肺泡接缝",
-      "x": 1105,
-      "y": 520,
-      "priority": 5.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "barrier-edge-pro-1",
-      "word": "barrier edge",
-      "translation": "屏障边缘",
-      "x": 455,
-      "y": 600,
-      "priority": 5.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "capillary-seam-pro-1",
-      "word": "capillary seam",
-      "translation": "毛细血管接缝",
-      "x": 585,
-      "y": 600,
-      "priority": 5.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "diffusion-band-pro-1",
-      "word": "diffusion band",
-      "translation": "扩散带",
-      "x": 715,
-      "y": 600,
-      "priority": 5.055,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "molecule-spacing-pro-1",
-      "word": "molecule spacing",
-      "translation": "分子间距",
-      "x": 845,
-      "y": 600,
-      "priority": 5.056,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "blood-pocket-pro-1",
-      "word": "blood pocket",
-      "translation": "血液凹袋",
-      "x": 975,
-      "y": 600,
-      "priority": 5.057,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
-    },
-    {
-      "id": "pore-rim-pro-1",
-      "word": "pore rim",
-      "translation": "孔缘",
-      "x": 1105,
-      "y": 600,
-      "priority": 5.058,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-diffusion-trail",
-      "semanticRealmId": "body-daily-life"
     }
   ],
   "portals": [],
@@ -945,10 +615,10 @@
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/oxygen-molecule-premium-v2.jpg",
     "reviewedAssetSha256": "478765ef5a720f26ce84529409fb217954911e64a2eb64ea5c2f1f8d2c771241",
-    "rationale": "Re-audited the terminal oxygen scene across the airway, alveolar sac, air-blood barrier, capillary wall, red-cell surface and repeated molecular models; added only distinct visible anatomical parts and kept invisible gas measurements, cell subtypes and decorative electron models excluded. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
+    "rationale": "Re-audited the terminal oxygen scene across the airway, alveolar sac, air-blood barrier, capillary wall, red-cell surface and repeated molecular models; added only distinct visible anatomical parts and kept invisible gas measurements, cell subtypes and decorative electron models excluded. The scene index retains 30 professional terms whose former positions came from a layout grid.",
     "previousLabelCount": 112,
-    "retainedLabelCount": 90,
-    "removedLabelCount": 22,
+    "retainedLabelCount": 60,
+    "removedLabelCount": 52,
     "removedExamples": [
       "electron pair",
       "molecular orbital",
@@ -1025,37 +695,7 @@
         "double-bond",
         "diffusion-trail",
         "oxygen-pair",
-        "oxygen-bond-axis",
-        "gas-molecule-pro-1",
-        "carbon-dioxide-pair-pro-1",
-        "diffusion-front-pro-1",
-        "molecule-trail-pro-1",
-        "airway-opening-pro-1",
-        "airway-wall-pro-1",
-        "capillary-wall-edge-pro-1",
-        "plasma-gap-pro-1",
-        "membrane-pore-pro-1",
-        "surfactant-film-pro-1",
-        "alveolar-cell-edge-pro-1",
-        "endothelial-edge-pro-1",
-        "red-cell-surface-pro-1",
-        "hemoglobin-site-pro-1",
-        "oxygen-bond-pro-1",
-        "molecular-pair-pro-1",
-        "atom-center-pro-1",
-        "bond-line-pro-1",
-        "carbon-sphere-pro-1",
-        "gas-cluster-pro-1",
-        "molecule-path-pro-1",
-        "trail-segment-pro-1",
-        "air-interface-pro-1",
-        "alveolar-seam-pro-1",
-        "barrier-edge-pro-1",
-        "capillary-seam-pro-1",
-        "diffusion-band-pro-1",
-        "molecule-spacing-pro-1",
-        "blood-pocket-pro-1",
-        "pore-rim-pro-1"
+        "oxygen-bond-axis"
       ]
     },
     {
@@ -1384,6 +1024,158 @@
       "y": 165,
       "width": 175,
       "height": 190
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "gas-molecule-pro-1",
+      "word": "gas molecule",
+      "translation": "气体分子"
+    },
+    {
+      "id": "carbon-dioxide-pair-pro-1",
+      "word": "carbon dioxide pair",
+      "translation": "二氧化碳分子对"
+    },
+    {
+      "id": "diffusion-front-pro-1",
+      "word": "diffusion front",
+      "translation": "扩散前沿"
+    },
+    {
+      "id": "molecule-trail-pro-1",
+      "word": "molecule trail",
+      "translation": "分子轨迹"
+    },
+    {
+      "id": "airway-opening-pro-1",
+      "word": "airway opening",
+      "translation": "气道开口"
+    },
+    {
+      "id": "airway-wall-pro-1",
+      "word": "airway wall",
+      "translation": "气道壁"
+    },
+    {
+      "id": "capillary-wall-edge-pro-1",
+      "word": "capillary wall edge",
+      "translation": "毛细血管壁缘"
+    },
+    {
+      "id": "plasma-gap-pro-1",
+      "word": "plasma gap",
+      "translation": "血浆间隙"
+    },
+    {
+      "id": "membrane-pore-pro-1",
+      "word": "membrane pore",
+      "translation": "膜孔"
+    },
+    {
+      "id": "surfactant-film-pro-1",
+      "word": "surfactant film",
+      "translation": "表面活性物质薄膜"
+    },
+    {
+      "id": "alveolar-cell-edge-pro-1",
+      "word": "alveolar cell edge",
+      "translation": "肺泡细胞边缘"
+    },
+    {
+      "id": "endothelial-edge-pro-1",
+      "word": "endothelial edge",
+      "translation": "内皮边缘"
+    },
+    {
+      "id": "red-cell-surface-pro-1",
+      "word": "red cell surface",
+      "translation": "红细胞表面"
+    },
+    {
+      "id": "hemoglobin-site-pro-1",
+      "word": "hemoglobin site",
+      "translation": "血红蛋白位点"
+    },
+    {
+      "id": "oxygen-bond-pro-1",
+      "word": "oxygen bond",
+      "translation": "氧键"
+    },
+    {
+      "id": "molecular-pair-pro-1",
+      "word": "molecular pair",
+      "translation": "分子对"
+    },
+    {
+      "id": "atom-center-pro-1",
+      "word": "atom center",
+      "translation": "原子中心"
+    },
+    {
+      "id": "bond-line-pro-1",
+      "word": "bond line",
+      "translation": "键线"
+    },
+    {
+      "id": "carbon-sphere-pro-1",
+      "word": "carbon sphere",
+      "translation": "碳球"
+    },
+    {
+      "id": "gas-cluster-pro-1",
+      "word": "gas cluster",
+      "translation": "气体簇"
+    },
+    {
+      "id": "molecule-path-pro-1",
+      "word": "molecule path",
+      "translation": "分子路径"
+    },
+    {
+      "id": "trail-segment-pro-1",
+      "word": "trail segment",
+      "translation": "轨迹段"
+    },
+    {
+      "id": "air-interface-pro-1",
+      "word": "air interface",
+      "translation": "空气界面"
+    },
+    {
+      "id": "alveolar-seam-pro-1",
+      "word": "alveolar seam",
+      "translation": "肺泡接缝"
+    },
+    {
+      "id": "barrier-edge-pro-1",
+      "word": "barrier edge",
+      "translation": "屏障边缘"
+    },
+    {
+      "id": "capillary-seam-pro-1",
+      "word": "capillary seam",
+      "translation": "毛细血管接缝"
+    },
+    {
+      "id": "diffusion-band-pro-1",
+      "word": "diffusion band",
+      "translation": "扩散带"
+    },
+    {
+      "id": "molecule-spacing-pro-1",
+      "word": "molecule spacing",
+      "translation": "分子间距"
+    },
+    {
+      "id": "blood-pocket-pro-1",
+      "word": "blood pocket",
+      "translation": "血液凹袋"
+    },
+    {
+      "id": "pore-rim-pro-1",
+      "word": "pore rim",
+      "translation": "孔缘"
     }
   ]
 }

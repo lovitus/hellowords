@@ -4,6 +4,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import {
+  Fragment,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -11,21 +12,29 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type RefObject,
 } from "react";
 import {
   advanceLabelDwell,
   createSceneAssetLoadState,
   buildPortalCueProtectedRegions,
+  COMPACT_PORTAL_CUE_SIZE,
+  portalCueProtectedRegion,
+  portalMarkerOffset,
+  portraitPortalButtonSize,
   buildSceneLabelMountWindow,
-  buildVocabularyCueRevealState,
+  buildVocabularyCueRevealStateFromSummary,
   buildVocabularyRevealSummary,
   consolidateVocabularyCueBatches,
-  computeSceneLabelLayout,
+  computeScenePlacements,
   advanceParentExitHysteresis,
   createParentExitHysteresisState,
+  DEFAULT_PARENT_EXIT_HYSTERESIS_POLICY,
   DEFAULT_PORTAL_HYSTERESIS_POLICY,
   LABEL_ENCOUNTER_OPACITY,
-  maximumSceneCameraScale,
+  interpolateZoomCamera,
+  cameraPrecisionLimit,
+  sceneDetailScale,
   prioritizeCurrentLabelOrder,
   reconcileSceneAssetLoad,
   resolveSceneAssets,
@@ -35,20 +44,34 @@ import {
   sceneVocabularyCueLimit,
   sameSceneLabelMountWindow,
   settleSceneAssetPreload,
-  smoothCameraTowards,
   vocabularyCueFocusPoint,
   type Label,
   type Portal as ScenePortal,
   type Scene,
   type ResolvedSceneAsset,
+  type SceneAssetTier,
   type SceneAssetLoadState,
   type SceneDetailZone,
+  type SceneLabelLayoutItem,
   type SceneLabelProtectedRegion,
 } from "../domain";
 import { getScenePresentation } from "../lib/scene-presentation";
+import { canUseSceneOverview, preparedSceneAsset } from "../lib/scene-repository";
+import { SceneWordButtons } from "./SceneWordButtons";
 import { decodedSceneAssetCache } from "../lib/decoded-scene-asset-cache";
+import {
+  canvasLabelSizer,
+  clearLabelCanvas,
+  paintLabelCanvas,
+  releaseLabelCanvas,
+  sceneWordAtPoint,
+  sharedPhotoPoints,
+  type LabelPaintState,
+  type PaintedLabel,
+} from "../lib/label-canvas";
 
 interface SceneViewportProps {
+  worldLabelCanvas?: RefObject<HTMLCanvasElement | null>;
   scene: Scene;
   meaningVisible: boolean;
   selectedLabelId?: string | null;
@@ -68,15 +91,14 @@ interface SceneViewportProps {
   onLabelsEncountered: (labels: readonly Label[]) => void;
   onLabelEncountered: (label: Label) => void;
   onSelectWord: (label: Label) => void;
-  onExploreSemanticPlane?: (
-    label: Label | null,
-    source: "zoom" | "pointer" | "keyboard",
-  ) => void;
+  onSelectSharedPoint?: (labels: readonly Label[], select: (label: Label) => void) => void;
   onPrefetchScene: (
     sceneId: string,
   ) => void | Scene | null | Promise<Scene | null>;
   initialView?: SceneContinuityView;
   onCameraFrame?: (snapshot: SceneViewportSnapshot) => void;
+  onOverviewArtChange?: (art: ResolvedSceneAsset) => void;
+  outgoingArtTier?: SceneAssetTier;
   onMotionFrozenChange?: (frozen: boolean) => void;
   onPortalNavigatorReady?: (navigator: ScenePortalNavigator | null) => void;
   onFocusTargetNavigatorReady?: (navigator: SceneFocusNavigator | null) => void;
@@ -84,6 +106,8 @@ interface SceneViewportProps {
   atlasDistricts?: readonly SceneAtlasDistrict[];
   focusedDetailZoneId?: string | null;
   wordIndexOpen?: boolean;
+  /** The top-left mini-map is folded to its title pill, freeing room for words. */
+  minimapCollapsed?: boolean;
 }
 
 export type ScenePortalNavigator = (
@@ -91,14 +115,18 @@ export type ScenePortalNavigator = (
   source: "pointer" | "keyboard",
 ) => boolean;
 
-export interface SceneFocusTarget {
-  readonly id: string;
+export type SceneFocusTarget = (
+  | { readonly kind: "region" }
+  | { readonly kind: "word"; readonly labelId: string }
+) & {
+  readonly zoneId?: string;
+  readonly atlasDistrictId?: string;
   /** Scene-space point that should land at the viewport centre. */
   readonly x: number;
   readonly y: number;
   /** Authored logical scale; the camera still clamps it to its real ceiling. */
   readonly targetScale: number;
-}
+};
 
 export interface SceneAtlasDistrict {
   readonly id: string;
@@ -140,7 +168,7 @@ export interface SceneViewportSnapshot {
 export interface SceneContinuityView {
   readonly direction: "forward" | "back";
   readonly camera: SceneViewportCamera;
-  /** Stable fully-fitted frame used as the first frame for reduced motion. */
+  /** Resting view used as the first frame for reduced motion. */
   readonly settledCamera?: SceneViewportCamera;
   readonly tileScene?: Scene;
   readonly tilePortal?: ScenePortal;
@@ -161,6 +189,35 @@ export function continuityViewForMotion(
 
 type Camera = SceneViewportCamera;
 
+type LabelView = Pick<SceneViewportSnapshot, "camera" | "viewportWidth" | "viewportHeight"> & {
+  readonly meaningVisible: boolean;
+  readonly pointerLabelId?: string;
+  readonly placementLabelId: string | null;
+};
+
+type PaintedSceneView = LabelPaintState & { scene: Scene; camera: Camera; placementLabelId: string | null };
+
+interface SettledWordLayout {
+  readonly camera: Camera;
+  readonly layout: SceneLabelLayoutItem[];
+  offsets?: Map<string, SceneLabelLayoutItem>;
+}
+
+// A return visit can reuse the fitted photograph's collision layout. Keep one
+// entry per immutable scene, with the measured font and overlay bounds that produced it.
+const fittedWordLayouts = new WeakMap<Scene, {
+  key: string;
+  measureLabel: ReturnType<typeof canvasLabelSizer>;
+  layout: SceneLabelLayoutItem[];
+}>();
+
+function stationaryLabelView(state: PaintedSceneView): LabelView {
+  return {
+    camera: state.camera, viewportWidth: state.width, viewportHeight: state.height,
+    meaningVisible: state.meaningVisible, placementLabelId: state.placementLabelId,
+  };
+}
+
 interface Point {
   x: number;
   y: number;
@@ -176,10 +233,10 @@ interface SceneAssetRuntimeSnapshot {
   readonly loadState: SceneAssetLoadState;
 }
 
-function createSceneAssetRuntimeSnapshot(sceneId: string): SceneAssetRuntimeSnapshot {
+function createSceneAssetRuntimeSnapshot(scene: Scene, tier = preparedSceneAsset(scene).tier): SceneAssetRuntimeSnapshot {
   return {
-    sceneId,
-    loadState: createSceneAssetLoadState(),
+    sceneId: scene.id,
+    loadState: createSceneAssetLoadState(tier),
   };
 }
 
@@ -223,9 +280,12 @@ function fitScale(
   return Math.min(viewportWidth / sceneWidth, viewportHeight / sceneHeight);
 }
 
-export function fittedSceneCamera(
-  sceneSize: { readonly width: number; readonly height: number },
-  viewportSize: { readonly width: number; readonly height: number },
+type FrameSize = Pick<Scene, "width" | "height">;
+
+function centeredSceneCamera(
+  sceneSize: FrameSize,
+  viewportSize: FrameSize,
+  scale: number,
 ): SceneViewportCamera {
   const fit = fitScale(
     sceneSize.width,
@@ -233,7 +293,6 @@ export function fittedSceneCamera(
     viewportSize.width,
     viewportSize.height,
   );
-  const scale = viewportSize.height > viewportSize.width * 1.25 ? 1.3 : 1;
   return {
     fit,
     scale,
@@ -242,23 +301,69 @@ export function fittedSceneCamera(
   };
 }
 
-/** A true object-fit:contain camera used when continuity settles a scene. */
-export function fullyFittedSceneCamera(
-  sceneSize: { readonly width: number; readonly height: number },
-  viewportSize: { readonly width: number; readonly height: number },
-): SceneViewportCamera {
-  const fit = fitScale(
-    sceneSize.width,
-    sceneSize.height,
-    viewportSize.width,
-    viewportSize.height,
-  );
-  return {
-    fit,
-    scale: 1,
-    x: (viewportSize.width - sceneSize.width * fit) / 2,
-    y: (viewportSize.height - sceneSize.height * fit) / 2,
-  };
+export function fittedSceneCamera(sceneSize: FrameSize, viewportSize: FrameSize): SceneViewportCamera {
+  return centeredSceneCamera(sceneSize, viewportSize, viewportSize.height > viewportSize.width * 1.25 ? 1.3 : 1);
+}
+
+export function fullyFittedSceneCamera(sceneSize: FrameSize, viewportSize: FrameSize): SceneViewportCamera {
+  return centeredSceneCamera(sceneSize, viewportSize, 1);
+}
+
+function isPortraitPhone(viewport: FrameSize): boolean {
+  return viewport.width <= 560 && viewport.height > viewport.width;
+}
+
+function usesPortraitPhotoBounds(scene: Scene, viewport: FrameSize): boolean {
+  return (scene.id === "apartment" || scene.parentId === "apartment"
+    || scene.id === "baggage-drop-station" || scene.id === "baggage-claim"
+    || scene.id === "airport-apron" || scene.id === "airport-baggage-cart"
+    || scene.id === "boarding-gate" || scene.id === "passenger-boarding-bridge"
+    || scene.id === "baggage-service-desk" || scene.id === "suitcase-packing-table" || scene.id === "hospital"
+    || scene.id === "aircraft-cabin" || scene.id === "passenger-seat-row" || scene.id === "inflight-meal-tray"
+    || scene.id === "office-break-room" || scene.parentId === "office-break-room"
+    || scene.id === "radiology-suite" || scene.id === "ultrasound-exam-room"
+    || scene.id === "hospital-reception" || scene.parentId === "hospital-reception"
+    || scene.id === "dental-instrument-tray"
+    || scene.id === "pathology-lab" || scene.id === "hospital-inpatient-bedspace"
+    || scene.id === "hospital-pharmacy" || scene.id === "tablet-counting-bench"
+    || scene.id === "office-building" || scene.id === "conference-room" || scene.id === "video-conferencing-console")
+    && isPortraitPhone(viewport);
+}
+
+export function sceneEntryCamera(scene: Scene, viewport: FrameSize): SceneViewportCamera {
+  if (scene.id === "office-building" && usesPortraitPhotoBounds(scene, viewport)) {
+    // Frame the row of entrances from reception to the service core. The
+    // first and last buttons need a full touch target inside the photograph.
+    const centers = scene.portals.map(portal => portal.x + portal.width / 2);
+    const left = Math.min(...centers);
+    const right = Math.max(...centers);
+    const full = fullyFittedSceneCamera(scene, viewport);
+    if (right > left) {
+      const effectiveScale = Math.min(
+        (viewport.width - COMPACT_PORTAL_CUE_SIZE) / (right - left),
+        viewport.height / scene.height,
+      );
+      if (effectiveScale > full.fit) {
+        const camera = centeredSceneCamera(scene, viewport, effectiveScale / full.fit);
+        const x = (viewport.width - (left + right) * effectiveScale) / 2;
+        return { ...camera, x: Math.max(viewport.width - scene.width * effectiveScale, Math.min(0, x)) };
+      }
+    }
+    return full;
+  }
+  // The apartment is a floor plan: keep all four rooms in view. Inside a
+  // room, show more of the furnishings while leaving space for the map and controls.
+  if ((scene.parentId === "apartment" || scene.id === "conference-room") && usesPortraitPhotoBounds(scene, viewport)) {
+    const fit = fitScale(scene.width, scene.height, viewport.width, viewport.height);
+    const scale = Math.max(1, viewport.height * 0.6 / (scene.height * fit));
+    return centeredSceneCamera(scene, viewport, scale);
+  }
+  // Keep both foreground microphones and the touch panel in the first phone
+  // view. Fit still reveals the chairs and cabinets at the edges of the room.
+  if (scene.id === "video-conferencing-console" && usesPortraitPhotoBounds(scene, viewport)) {
+    return centeredSceneCamera(scene, viewport, 1.4);
+  }
+  return fullyFittedSceneCamera(scene, viewport);
 }
 
 /** Keyboard activation must reveal its exact word; pointer activation keeps the authored region composition. */
@@ -437,6 +542,26 @@ function setAttributeIfChanged(element: HTMLElement, name: string, value: string
   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
 }
 
+const wordMirrorStates = new WeakMap<HTMLButtonElement, {
+  visible: boolean; interactive: boolean; adaptive: boolean;
+}>();
+
+function syncWordMirror(element: HTMLButtonElement, visible: boolean, interactive: boolean, adaptive: boolean) {
+  const last = wordMirrorStates.get(element);
+  if (last?.visible === visible && last.interactive === interactive && last.adaptive === adaptive) return;
+  setDatasetValueIfChanged(element, "visible", String(visible));
+  setDatasetValueIfChanged(element, "interactive", String(interactive));
+  setDatasetValueIfChanged(element, "adaptive", String(adaptive));
+  const tabIndex = interactive ? 0 : -1;
+  if (element.tabIndex !== tabIndex) element.tabIndex = tabIndex;
+  setAttributeIfChanged(element, "aria-hidden", String(!interactive));
+  wordMirrorStates.set(element, { visible, interactive, adaptive });
+}
+
+function resetWordMirror(button: HTMLButtonElement) {
+  syncWordMirror(button, false, false, false);
+}
+
 function syncMotionFrozenLayer(element: HTMLElement, frozen: boolean): void {
   setDatasetValueIfChanged(element, "motionFrozen", String(frozen));
   if (element.inert !== frozen) element.inert = frozen;
@@ -447,18 +572,32 @@ function syncMotionFrozenLayer(element: HTMLElement, frozen: boolean): void {
   }
 }
 
-const WHEEL_RESPONSE_MS = 52;
-const WHEEL_POSITION_EPSILON = 0.08;
-const WHEEL_SCALE_EPSILON = 0.00045;
-// Keep a just-offscreen label's last legal callout slot warm while its mounted
-// overscan is still nearby. This prevents a one-frame collision fallback from
-// resetting the slot when a coalesced pointer/wheel sample brings the anchor
-// back into view.
-const LABEL_PLACEMENT_MEMORY_OVERSCAN = 120;
+// Quartic ease-out has the previous 52ms initial response and a finite end.
+const WHEEL_SETTLE_MS = 208;
+const PORTAL_AIM_SLOP = 16;
+type ZoomInput = "pinch" | "wheel" | "step";
+
+// Project only the visible part of this image axis. The remaining displacement
+// is affine in the source coordinate, so its largest magnitude is at an edge.
+function visibleAxisTravel(
+  origin: number, targetOrigin: number, scale: number, targetScale: number,
+  imageExtent: number, viewportExtent: number,
+): number {
+  const first = Math.max(0, -origin / scale);
+  const last = Math.min(imageExtent, (viewportExtent - origin) / scale);
+  const translation = targetOrigin - origin;
+  const dilation = targetScale - scale;
+  return Math.max(Math.abs(translation + first * dilation), Math.abs(translation + last * dilation));
+}
+
+/**
+ * Per-user direction: the "还剩 N 个词" hints are off. Every word that has a
+ * free, non-overlapping callout is shown directly, so no count-style cue is
+ * needed to reach it. Set to true only to bring the old cue system back.
+ */
+const VOCABULARY_HINTS_ENABLED = false;
 const EXIT_SCALE = DEFAULT_PORTAL_HYSTERESIS_POLICY.exitScale;
 const HANDOFF_WHEEL_QUIET_MS = 180;
-const SEMANTIC_OVERSCROLL_THRESHOLD = 0.32;
-const SEMANTIC_OVERSCROLL_WINDOW_MS = 850;
 const PORTAL_PREVIEW_LEAD = 1;
 const PORTAL_ARMED_PROGRESS = 0.82;
 
@@ -477,39 +616,52 @@ export function shouldWriteContinuousTileProgress(
   return state === "preview" || direction === "back";
 }
 
-/** The dense root atlas stays on one canvas until a portal is explicitly clicked. */
-export function sceneUsesWheelPortalEntry(sceneId: string): boolean {
-  return sceneId !== "world-map";
-}
 const VOCABULARY_REVEAL_SCALE: Readonly<Record<2 | 3 | 4, number>> = {
   2: 1.42,
   3: 2.2,
   4: 3.12,
 };
 
+/**
+ * Footprint of the translucent top-left mini-map. Words avoid only this
+ * rectangle; a collapsed map reserves just its title pill.
+ */
+function minimapFootprint(width: number, collapsed: boolean): { right: number; bottom: number } {
+  const phone = width <= 560;
+  const compact = width <= 900;
+  if (collapsed) {
+    return {
+      right: Math.min(width, phone ? 188 : 196),
+      bottom: phone ? 53 : 60,
+    };
+  }
+  // Measured rendered panel (stage coordinates, see globals.css .scene-minimap):
+  // desktop 236x155, compact 320x151, phone 220x127, each with a few px margin.
+  return {
+    right: Math.min(width, phone ? 240 : compact ? 340 : 262),
+    bottom: phone ? 144 : compact ? 160 : 178,
+  };
+}
+
 export function buildViewerChromeProtectedRegions(
   width: number,
   height: number,
   wordIndexOpen = false,
+  minimapCollapsed = false,
+  overlays: {
+    foldedMinimap?: SceneLabelProtectedRegion;
+    upperControls?: readonly SceneLabelProtectedRegion[];
+    mobileHintVisible?: boolean;
+    terminalStatusVisible?: boolean;
+  } = {},
 ): SceneLabelProtectedRegion[] {
-  const compact = width <= 900;
   const phone = width <= 560;
-  // Match the compact translucent scene minimap instead of reserving the old
-  // multi-line title block. This gives grounded labels the rest of the
-  // top-left image back without allowing pills to sit under navigation.
-  const minimapRight = Math.min(width, phone ? 312 : compact ? 348 : 412);
-  // The desktop minimap's rendered panel ends around 120px in the viewport.
-  // Reserving the old 126px rectangle made nearby words jump to a distant
-  // leader slot even when only a few pixels touched the translucent panel.
-  const minimapBottom = phone ? 112 : compact ? 116 : 120;
-  const regions: SceneLabelProtectedRegion[] = [{
-    left: 0,
-    right: minimapRight,
-    top: 0,
-    bottom: minimapBottom,
-  }];
+  const minimap = overlays.foldedMinimap
+    ? overlays.foldedMinimap
+    : { left: 0, top: 0, ...minimapFootprint(width, minimapCollapsed) };
+  const regions: SceneLabelProtectedRegion[] = [minimap, ...(overlays.upperControls ?? [])];
 
-  if (!phone) {
+  if (VOCABULARY_HINTS_ENABLED && !phone) {
     regions.push({
       left: Math.max(0, width / 2 - 205),
       right: Math.min(width, width / 2 + 205),
@@ -517,14 +669,7 @@ export function buildViewerChromeProtectedRegions(
       bottom: 82,
     });
   }
-  regions.push({
-    left: Math.max(0, width - (phone ? 116 : 260)),
-    right: width,
-    top: 0,
-    bottom: phone ? 82 : 86,
-  });
-
-  // The lower controls and mobile vocabulary summary must remain readable.
+  // Leave room for the bottom navigation and any active mobile hint.
   regions.push({
     left: Math.max(0, width - 184),
     right: width,
@@ -537,12 +682,20 @@ export function buildViewerChromeProtectedRegions(
     top: Math.max(0, height - 88),
     bottom: height,
   });
-  if (phone) {
+  if (phone && (overlays.mobileHintVisible || VOCABULARY_HINTS_ENABLED)) {
     regions.push({
       left: 12,
       right: Math.max(12, width - 12),
       top: Math.max(0, height - 144),
       bottom: Math.max(0, height - 64),
+    });
+  }
+  if (overlays.terminalStatusVisible) {
+    regions.push({
+      left: Math.max(0, width / 2 - (phone ? 174 : 205)),
+      right: Math.min(width, width / 2 + (phone ? 174 : 205)),
+      top: Math.max(0, height - (phone ? 116 : 126)),
+      bottom: Math.min(height, height - (phone ? 64 : 70)),
     });
   }
   if (wordIndexOpen) {
@@ -559,28 +712,6 @@ export function buildViewerChromeProtectedRegions(
     });
   }
   return regions;
-}
-
-/**
- * A portal marker can sit beneath the compact minimap at a fitted frame (for
- * example the oxygen inset on the hemoglobin scene). Keep the map controls
- * readable, but raise the interaction layer only while a real portal overlaps
- * that translucent chrome so the marker remains directly clickable.
- */
-export function portalIntersectsMinimap(
-  portal: ScenePortal,
-  camera: SceneViewportCamera,
-  viewport: { readonly width: number; readonly height: number },
-): boolean {
-  const bounds = projectSceneRectToScreen(portal, camera);
-  const phone = viewport.width <= 560;
-  const compact = viewport.width <= 900;
-  const minimapRight = Math.min(viewport.width, phone ? 312 : compact ? 348 : 412);
-  const minimapBottom = phone ? 112 : compact ? 116 : 120;
-  return bounds.x < minimapRight
-    && bounds.x + bounds.width > 0
-    && bounds.y < minimapBottom
-    && bounds.y + bounds.height > 0;
 }
 
 export const WHEEL_ZOOM_SENSITIVITY = 0.00145;
@@ -614,41 +745,14 @@ export function shouldResetLabelPlacementMemory(
   return previous !== null && next !== null && previous !== next;
 }
 
-export interface SemanticOverscrollResult {
-  readonly accumulated: number;
-  readonly trigger: boolean;
-}
-
-/**
- * A deliberate extra zoom beyond a non-terminal spatial image may open the
- * semantic plane. Portal pixels always keep ownership of the gesture, and a
- * terminal scene can disable the bridge entirely. Zooming out resets the
- * accumulator so an ordinary fit/zoom cycle cannot open the atlas.
- */
-export function advanceSemanticOverscroll(
-  accumulated: number,
-  factor: number,
-  atMaximumScale: boolean,
-  portalOwnsGesture: boolean,
-  elapsedSincePreviousMs = 0,
-  semanticEntryEnabled = true,
-): SemanticOverscrollResult {
-  if (!semanticEntryEnabled || !atMaximumScale || portalOwnsGesture || factor <= 1) {
-    return { accumulated: 0, trigger: false };
-  }
-  const continuedGesture = Number.isFinite(elapsedSincePreviousMs)
-    && elapsedSincePreviousMs >= 0
-    && elapsedSincePreviousMs <= SEMANTIC_OVERSCROLL_WINDOW_MS;
-  const next = (continuedGesture ? Math.max(0, accumulated) : 0)
-    + Math.max(0, Math.log(factor));
-  if (next < SEMANTIC_OVERSCROLL_THRESHOLD) {
-    return { accumulated: next, trigger: false };
-  }
-  return { accumulated: 0, trigger: true };
-}
-
 function distance(a: Point, b: Point): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function cameraAnimationProgress(frameTime: number, startedAt: number, duration: number): number {
+  // A callback can receive the start time of a frame already in progress
+  // when the gesture started. Keep that frame at the starting camera.
+  return Math.max(0, Math.min(1, (frameTime - startedAt) / duration));
 }
 
 function sceneLodLevel(scale: number): 0 | 1 | 2 | 3 | 4 {
@@ -657,6 +761,18 @@ function sceneLodLevel(scale: number): 0 | 1 | 2 | 3 | 4 {
   if (scale < 1.65) return 2;
   if (scale < 2.3) return 3;
   return 4;
+}
+
+function portraitOverviewLabelIds(scene: Scene, viewport: FrameSize, scale: number) {
+  if (scene.portraitOverviewLabelIds && isPortraitPhone(viewport) && sceneLodLevel(scale) <= 2) {
+    return getScenePresentation(scene).portraitOverviewLabelIds;
+  }
+}
+
+function compactLandmarkPlacement(sceneId: string, landmarks?: ReadonlySet<string>): "protect" | "slide" | undefined {
+  if (!landmarks?.size) return;
+  if (sceneId === "city-cafe") return "protect";
+  if (sceneId === "office-building" || sceneId === "office-break-room" || sceneId === "hospital-inpatient-bedspace") return "slide";
 }
 
 function portalAtScreenPoint(portals: readonly ScenePortal[], camera: Camera, point: Point): ScenePortal | undefined {
@@ -673,129 +789,62 @@ function portalAtScreenPoint(portals: readonly ScenePortal[], camera: Camera, po
     .sort((first, second) => first.width * first.height - second.width * second.height)[0];
 }
 
-// One compact deterministic seed is identical during SSR and hydration. The
-// first real camera frame reconciles it to genuinely painted labels under the
-// bounded desktop/compact ceiling before newly mounted labels become visible.
-const INITIAL_LABEL_MOUNT_VIEWPORT = {
-  width: 390,
-  height: 780,
-  compact: true,
-} as const;
-
-// Facility scenes carry the newest high-density professional batches. Keep
-// their explicitly selected crop ahead of unrelated overview labels on both
-// desktop and compact screens; other scenes retain the established desktop
-// collision order while compact focus still receives the same treatment.
-const FOCUSED_PRIORITY_SCENES = new Set([
-  "apartment",
-  "kitchen",
-  "bedroom",
-  "bathroom",
-  "city-cafe",
-  "hospital",
-  "pathology-lab",
-  "hospital-pharmacy",
-  "airport",
-  "office-building",
-]);
-
-// Scene JSON objects are retained by the bounded repository while users move
-// between a parent and child. Reuse the last truthful DOM window when that
-// exact scene is revisited: this avoids rebuilding a compact seed and then
-// expanding it in a second React commit, while the first live camera frame
-// still recomputes every placement and corrects the window if needed.
-const revisitedSceneLabelMountWindows = new WeakMap<
-  readonly Label[],
-  Map<string, ReadonlySet<string>>
->();
-
-function adaptiveRevealScaleForScene(scene: Scene): number | undefined {
-  // Keep the root atlas rich at its fitted overview. Larger child scenes use
-  // their authored room/exhibit zones as the invitation to go deeper, so
-  // their finest labels can enter over a few camera steps instead of adding a
-  // large style/layout burst during a warm scene handoff.
-  return scene.id !== "world-map" && scene.labels.length >= 96 ? 1 : undefined;
+// Beyond a million projected pixels, compositor transforms lose precision.
+// At that magnification only a few source pixels span the visible photograph.
+// Clip their projected edges before passing coordinates to the graphics API.
+function paintMagnifiedPhoto(
+  canvas: HTMLCanvasElement, image: HTMLImageElement, scene: FrameSize,
+  camera: Camera, width: number, height: number, dpr: number,
+) {
+  const context = canvas.getContext("2d");
+  if (!context || !image.complete || !image.naturalWidth || !image.naturalHeight) return false;
+  const pixelWidth = scene.width * camera.fit * camera.scale / image.naturalWidth;
+  const pixelHeight = scene.height * camera.fit * camera.scale / image.naturalHeight;
+  const firstX = Math.max(0, Math.floor(-camera.x / pixelWidth));
+  const firstY = Math.max(0, Math.floor(-camera.y / pixelHeight));
+  const lastX = Math.min(image.naturalWidth, Math.ceil((width - camera.x) / pixelWidth));
+  const lastY = Math.min(image.naturalHeight, Math.ceil((height - camera.y) / pixelHeight));
+  const rasterWidth = Math.round(width * dpr);
+  const rasterHeight = Math.round(height * dpr);
+  if (canvas.width !== rasterWidth) canvas.width = rasterWidth;
+  if (canvas.height !== rasterHeight) canvas.height = rasterHeight;
+  context.clearRect(0, 0, rasterWidth, rasterHeight);
+  context.imageSmoothingEnabled = false;
+  const column = (x: number) => Math.max(0, Math.min(rasterWidth, Math.round((camera.x + x * pixelWidth) * dpr)));
+  const row = (y: number) => Math.max(0, Math.min(rasterHeight, Math.round((camera.y + y * pixelHeight) * dpr)));
+  for (let y = firstY; y < lastY; y++) {
+    const top = row(y);
+    const cellHeight = row(y + 1) - top;
+    for (let x = firstX; x < lastX; x++) {
+      const left = column(x);
+      context.drawImage(image, x, y, 1, 1, left, top, column(x + 1) - left, cellHeight);
+    }
+  }
+  return true;
 }
 
-function sceneLabelMountWindowCacheKey(meaningVisible: boolean, compact: boolean): string {
-  return `${meaningVisible ? "meaning" : "word"}:${compact ? "compact" : "desktop"}`;
-}
-
-function rememberSceneLabelMountWindow(
-  labels: readonly Label[],
-  meaningVisible: boolean,
-  compact: boolean,
-  mountedLabelIds: ReadonlySet<string>,
-): void {
-  const cache = revisitedSceneLabelMountWindows.get(labels) ?? new Map<string, ReadonlySet<string>>();
-  cache.set(
-    sceneLabelMountWindowCacheKey(meaningVisible, compact),
-    new Set(mountedLabelIds),
-  );
-  revisitedSceneLabelMountWindows.set(labels, cache);
-}
-
-function recalledSceneLabelMountWindow(
-  scene: Scene,
-  meaningVisible: boolean,
-  selectedLabelId: string | null,
-): Set<string> | null {
-  if (typeof window === "undefined") return null;
-  const compact = window.innerWidth <= 900;
-  const cached = revisitedSceneLabelMountWindows
-    .get(scene.labels)
-    ?.get(sceneLabelMountWindowCacheKey(meaningVisible, compact));
-  if (!cached || cached.size > sceneLabelMountLimit({ compact })) return null;
-  const validLabelIds = new Set(scene.labels.map(({ id }) => id));
-  if ([...cached].some((id) => !validLabelIds.has(id))) return null;
-  const recalled = new Set(cached);
-  if (
-    selectedLabelId
-    && validLabelIds.has(selectedLabelId)
-    && !recalled.has(selectedLabelId)
-    && recalled.size < sceneLabelMountLimit({ compact })
-  ) recalled.add(selectedLabelId);
-  return recalled;
-}
-
-function initialSceneLabelMountWindow(
-  scene: Scene,
-  meaningVisible: boolean,
-  selectedLabelId: string | null,
-): Set<string> {
-  const recalled = recalledSceneLabelMountWindow(scene, meaningVisible, selectedLabelId);
-  if (recalled) return recalled;
-  const camera = fullyFittedSceneCamera(scene, INITIAL_LABEL_MOUNT_VIEWPORT);
-  const layout = computeSceneLabelLayout(
-    scene.labels,
-    camera,
-    INITIAL_LABEL_MOUNT_VIEWPORT,
-    meaningVisible,
-    {
-      selectedLabelId,
-      adaptiveRevealScale: adaptiveRevealScaleForScene(scene),
-      protectedRegions: [
-        ...buildViewerChromeProtectedRegions(
-          INITIAL_LABEL_MOUNT_VIEWPORT.width,
-          INITIAL_LABEL_MOUNT_VIEWPORT.height,
-        ),
-        ...buildPortalCueProtectedRegions(
-          scene.portals,
-          camera,
-          INITIAL_LABEL_MOUNT_VIEWPORT,
-        ),
-      ],
-    },
-  );
-  return buildSceneLabelMountWindow(
-    scene.labels,
-    layout,
-    INITIAL_LABEL_MOUNT_VIEWPORT,
-    { selectedLabelId },
-  );
+// A directly rendered scene needs the same bounded seed for SSR and hydration.
+// Navigation already supplies a real camera, so it can skip this provisional layout.
+const INITIAL_LABEL_MOUNT_VIEWPORT = { width: 390, height: 780, compact: true } as const;
+function initialSceneLabelMountWindow(scene: Scene, meaningVisible: boolean, selectedLabelId: string | null) {
+  const viewport = INITIAL_LABEL_MOUNT_VIEWPORT;
+  const camera = sceneEntryCamera(scene, viewport);
+  const overviewLabelIds = portraitOverviewLabelIds(scene, viewport, camera.scale);
+  const layout = computeScenePlacements(scene.labels, camera, viewport, meaningVisible, {
+    photoSize: usesPortraitPhotoBounds(scene, viewport) ? scene : undefined,
+    priorityLabelIds: overviewLabelIds,
+    compactLandmarkPlacement: compactLandmarkPlacement(scene.id, overviewLabelIds),
+    selectedLabelId,
+    protectedRegions: buildViewerChromeProtectedRegions(viewport.width, viewport.height, false, true, {
+      terminalStatusVisible: scene.portals.length === 0,
+    }),
+    portalCueRegions: buildPortalCueProtectedRegions(scene.portals, camera, viewport),
+  });
+  return buildSceneLabelMountWindow(scene.labels, layout, viewport, { selectedLabelId });
 }
 
 export function SceneViewport({
+  worldLabelCanvas,
   scene,
   meaningVisible,
   selectedLabelId = null,
@@ -808,16 +857,19 @@ export function SceneViewport({
   onLabelsEncountered,
   onLabelEncountered,
   onSelectWord,
-  onExploreSemanticPlane,
+  onSelectSharedPoint,
   onPrefetchScene,
   initialView,
   onCameraFrame,
+  onOverviewArtChange,
+  outgoingArtTier,
   onMotionFrozenChange,
   onPortalNavigatorReady,
   onFocusTargetNavigatorReady,
   atlasDistricts,
   focusedDetailZoneId = null,
   wordIndexOpen = false,
+  minimapCollapsed = false,
 }: SceneViewportProps) {
   const reducedContinuityAtMount = Boolean(
     initialView
@@ -826,11 +878,19 @@ export function SceneViewport({
     && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const effectiveInitialView = continuityViewForMotion(initialView, reducedContinuityAtMount);
+  // React seeds the surface on mount. Clearing the handoff must not remove
+  // the transform and scale that the camera has since painted on this node.
+  const [initialSurfaceCamera] = useState(() => effectiveInitialView?.camera);
   const atlasOverviewMode = scene.id === "world-map" && Boolean(atlasDistricts?.length);
+  const transitionPhaseRef = useRef(transitionPhase);
   const [atlasCategoryId, setAtlasCategoryId] = useState<string | null>(null);
+  const sceneLabelIds = useMemo(
+    () => atlasOverviewMode ? new Set<string>() : new Set(scene.labels.map((label) => label.id)),
+    [atlasOverviewMode, scene.labels],
+  );
   const [mountedLabelIds, setMountedLabelIds] = useState<ReadonlySet<string>>(
-    () => atlasOverviewMode
-      ? new Set<string>()
+    () => atlasOverviewMode || initialView
+      ? sceneLabelIds
       : initialSceneLabelMountWindow(scene, meaningVisible, selectedLabelId),
   );
   const mountedLabelIdsRef = useRef(mountedLabelIds);
@@ -841,9 +901,49 @@ export function SceneViewport({
   const queuedKeyboardFocusLabelIdRef = useRef<string | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
+  const sceneArtRef = useRef<HTMLImageElement>(null);
+  const magnifiedPhotoRef = useRef<HTMLCanvasElement>(null);
   const continuousTileRef = useRef<HTMLDivElement>(null);
   const focusedDetailZoneRef = useRef<HTMLDivElement>(null);
   const labelLayerRef = useRef<HTMLDivElement>(null);
+  const minimapCollapsedRef = useRef(minimapCollapsed);
+  // The name is kept for the existing layout cache contract. The value is the
+  // measured minimap rectangle in both collapsed and expanded states.
+  const foldedMinimapRef = useRef<SceneLabelProtectedRegion | undefined>(undefined);
+  const legendRef = useRef<HTMLElement>(null);
+  const upperControlsRef = useRef<SceneLabelProtectedRegion[]>([]);
+  const labelCanvasRef = useRef<HTMLCanvasElement>(null);
+  const attachLabelCanvas = useCallback((host: HTMLSpanElement | null) => {
+    if (!host) {
+      const canvas = labelCanvasRef.current;
+      if (!canvas) return;
+      clearLabelCanvas(canvas);
+      canvas.remove();
+      delete (canvas as HTMLCanvasElement & { paintedLabels?: PaintedLabel[] }).paintedLabels;
+      delete canvas.dataset.readableCount;
+      if (!worldLabelCanvas) releaseLabelCanvas(canvas);
+      labelCanvasRef.current = null;
+      return;
+    }
+    // Scene viewports are keyed to reset their cameras. Move the same drawing
+    // surface with the active viewport so each visit can reuse its pixel buffer.
+    let canvas = worldLabelCanvas?.current;
+    if (!canvas) {
+      canvas = host.ownerDocument.createElement("canvas");
+      canvas.width = canvas.height = 0;
+      canvas.className = "label-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.hidden = true;
+      if (worldLabelCanvas) worldLabelCanvas.current = canvas;
+    }
+    labelCanvasRef.current = canvas;
+    host.appendChild(canvas);
+  }, [worldLabelCanvas]);
+  const hoveredLabelIdRef = useRef<string | null>(null);
+  const labelPaintStateRef = useRef<PaintedSceneView | null>(null);
+  const stationaryWordViewRef = useRef<LabelView | null>(null);
+  const tapStartRef = useRef<{ pointerId: number; x: number; y: number } | null>(null);
+  const suppressPortalClickRef = useRef(false);
   // Camera frames address labels through their stable authored ids. Keeping
   // the mounted nodes in a ref avoids rebuilding a NodeList and re-reading a
   // data attribute for every word on every wheel/pinch animation frame.
@@ -852,18 +952,18 @@ export function SceneViewport({
   const cameraRef = useRef<Camera>({ x: 0, y: 0, scale: 1, fit: 1 });
   const resolvedSceneAssets = useMemo(() => resolveSceneAssets(scene), [scene]);
   const [sceneAssetRuntime, setSceneAssetRuntime] = useState<SceneAssetRuntimeSnapshot>(
-    () => createSceneAssetRuntimeSnapshot(scene.id),
+    () => createSceneAssetRuntimeSnapshot(scene, outgoingArtTier),
   );
   const sceneAssetRuntimeRef = useRef(sceneAssetRuntime);
   const publishedSceneAssetRuntimeRef = useRef(sceneAssetRuntime);
   const sceneAssetPreloadRequestRef = useRef(0);
   const pointersRef = useRef(new Map<number, Point>());
   const previousPointersRef = useRef(new Map<number, Point>());
+  const pinchFrameRef = useRef<number | null>(null);
   const frameRef = useRef<number | null>(null);
   const cameraAnimationRef = useRef<number | null>(null);
   const wheelAnimationRef = useRef<number | null>(null);
   const wheelTargetRef = useRef<Camera | null>(null);
-  const wheelFrameTimeRef = useRef<number | null>(null);
   const navigationFrameRef = useRef<number | null>(null);
   const encounterDwellRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const visibleSinceRef = useRef<ReadonlyMap<string, number>>(new Map());
@@ -878,26 +978,38 @@ export function SceneViewport({
     readonly offsetX: number;
     readonly offsetY: number;
   }>());
-  const labelShiftTimersRef = useRef(new Map<string, number>());
+  const retainManualZoomSlotsRef = useRef(false);
+  // A settled view is what a reader can return to. Animation frames only
+  // need their predecessor and never enter this small, scene-local history.
+  const settledLabelLayoutsRef = useRef(new Map<string, SettledWordLayout>());
+  const inspectionOriginRef = useRef<SettledWordLayout | null>(null);
   const lastNavigationRef = useRef(0);
   const zoomFocusRef = useRef<Point | null>(null);
   const zoomDirectionRef = useRef<"in" | "out" | null>(null);
   const portalCandidateRef = useRef<ScenePortal | null>(null);
+  const portalGestureRef = useRef<{
+    input: ZoomInput;
+    origin: Point;
+    portal: ScenePortal | undefined;
+    lastInputAt: number;
+  } | null>(null);
   const previewPortalRef = useRef<ScenePortal | null>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
+  const previewDismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const previewRef = useRef<HTMLButtonElement>(null);
   const vocabularyAnnouncementRef = useRef<HTMLParagraphElement>(null);
   const vocabularySummaryRef = useRef<HTMLButtonElement>(null);
   const sceneWordProgressRef = useRef<HTMLParagraphElement>(null);
-  const semanticOverscrollRef = useRef(0);
-  const semanticOverscrollTimestampRef = useRef<number | null>(null);
+  const sceneDepthStatusRef = useRef<HTMLParagraphElement>(null);
+  const sceneDepthAtLimitRef = useRef(false);
   const atlasCategoryElementsRef = useRef(new Map<string, HTMLDivElement>());
-  const atlasCategoryCloseTimerRef = useRef<number | null>(null);
+  const atlasTitleSizesRef = useRef(new WeakMap<Element, FrameSize>());
+  const pendingAtlasHoverRef = useRef<{ timer: number; districtId: string | null } | null>(null);
   const previewPhaseRef = useRef<"preview" | "armed">("preview");
   const committingRef = useRef(false);
   const parentZoomPrefetchRef = useRef(false);
   const initialViewRef = useRef(effectiveInitialView);
   const initializedSceneRef = useRef<string | null>(null);
-  const fittedViewportSizeRef = useRef<{ readonly width: number; readonly height: number } | null>(null);
+  const fittedViewportSizeRef = useRef<(FrameSize & { followEntry: boolean }) | null>(null);
   const continuitySettlingRef = useRef(false);
   const continuityWheelGuardRef = useRef({
     active: Boolean(effectiveInitialView),
@@ -935,10 +1047,13 @@ export function SceneViewport({
   );
   const renderSceneAssetLoadState = sceneAssetRuntime.sceneId === scene.id
     ? sceneAssetRuntime.loadState
-    : createSceneAssetLoadState();
+    : createSceneAssetRuntimeSnapshot(scene, outgoingArtTier).loadState;
   const activeSceneAsset = resolvedSceneAssets.find(
     ({ tier }) => tier === renderSceneAssetLoadState.activeTier,
-  ) ?? resolvedSceneAssets[0]!;
+  ) ?? resolvedSceneAssets.find(({ tier }) => tier === "base")!;
+  useLayoutEffect(() => {
+    if (scene.assets?.overview) onOverviewArtChange?.(activeSceneAsset);
+  }, [activeSceneAsset, onOverviewArtChange, scene.assets]);
   // Camera frames own this purely presentational readiness flag. Keeping it in
   // the applyCamera dependency list would rebuild resetCamera after the first
   // frame and cancel a freshly mounted reverse-continuity animation. The ref
@@ -946,8 +1061,8 @@ export function SceneViewport({
   // depend on that state.
   const [interactionPositioned, setInteractionPositioned] = useState(false);
   const interactionPositionedRef = useRef(false);
-  const [encounterTick, setEncounterTick] = useState(0);
   const { labelsById, labelSemanticStyles, vocabularyZoomCues } = getScenePresentation(scene);
+  const sharedById = sharedPhotoPoints(scene)?.byId;
   const focusedDetailZone = useMemo(
     () => focusedDetailZoneId
       ? scene.detailZones?.find((zone) => zone.id === focusedDetailZoneId) ?? null
@@ -969,52 +1084,114 @@ export function SceneViewport({
       .filter((label) => labelIds.has(label.id))
       .sort((first, second) => first.priority - second.priority || first.id.localeCompare(second.id));
   }, [activeAtlasDistrict, scene.labels]);
-  const activeAtlasLabelIds = useMemo(
-    () => new Set(activeAtlasLabels.map((label) => label.id)),
-    [activeAtlasLabels],
-  );
+  const sceneWordCandidates = atlasOverviewMode ? activeAtlasLabels : scene.labels;
+  const labelsForRender = useMemo(() => {
+    if (transitionPhase === "outgoing") return [];
+    return sceneWordCandidates.filter((label) => mountedLabelIds.has(label.id));
+  }, [mountedLabelIds, sceneWordCandidates, transitionPhase]);
 
-  const cancelAtlasCategoryClose = useCallback(() => {
-    if (atlasCategoryCloseTimerRef.current === null) return;
-    window.clearTimeout(atlasCategoryCloseTimerRef.current);
-    atlasCategoryCloseTimerRef.current = null;
+  const cancelAtlasHover = useCallback(() => {
+    if (!pendingAtlasHoverRef.current) return;
+    window.clearTimeout(pendingAtlasHoverRef.current.timer);
+    pendingAtlasHoverRef.current = null;
   }, []);
 
   const activateAtlasCategory = useCallback((districtId: string) => {
-    cancelAtlasCategoryClose();
+    cancelAtlasHover();
     setAtlasCategoryId(districtId);
-  }, [cancelAtlasCategoryClose]);
+  }, [cancelAtlasHover]);
 
-  const scheduleAtlasCategoryClose = useCallback(() => {
-    cancelAtlasCategoryClose();
-    atlasCategoryCloseTimerRef.current = window.setTimeout(() => {
-      atlasCategoryCloseTimerRef.current = null;
-      setAtlasCategoryId(null);
+  const scheduleAtlasHover = useCallback((districtId: string | null) => {
+    if (pendingAtlasHoverRef.current?.districtId === districtId) return;
+    cancelAtlasHover();
+    const timer = window.setTimeout(() => {
+      pendingAtlasHoverRef.current = null;
+      setAtlasCategoryId(districtId);
     }, 160);
-  }, [cancelAtlasCategoryClose]);
+    pendingAtlasHoverRef.current = { timer, districtId };
+  }, [cancelAtlasHover]);
 
   const setAtlasCategoryElement = useCallback((districtId: string, element: HTMLDivElement | null) => {
     if (element) atlasCategoryElementsRef.current.set(districtId, element);
     else atlasCategoryElementsRef.current.delete(districtId);
   }, []);
 
-  const positionAtlasCategories = useCallback((camera: Camera) => {
+  const positionAtlasCategories = useCallback((
+    camera: Camera, viewportWidth: number, viewportHeight: number,
+    chromeRegions: readonly SceneLabelProtectedRegion[],
+  ) => {
     if (!atlasOverviewMode || !atlasDistricts) return;
-    for (const district of atlasDistricts) {
+    const occupied: SceneLabelProtectedRegion[] = [];
+    const selectedId = selectedLabelIdRef.current;
+    const selected = selectedId && activeAtlasDistrict?.labelIds.includes(selectedId)
+      ? labelsById.get(selectedId) : undefined;
+    const scale = camera.fit * camera.scale;
+    const anchor = selected ? { x: camera.x + selected.x * scale, y: camera.y + selected.y * scale } : null;
+    const gap = viewportWidth <= 900 ? 10 : 3;
+    // Camera movement projects the regions but does not resize their nameplates.
+    const titles = atlasDistricts.map(({ id }) => {
+      const button = atlasCategoryElementsRef.current.get(id)?.firstElementChild;
+      if (!(button instanceof HTMLButtonElement)) return null;
+      let size = atlasTitleSizesRef.current.get(button);
+      if (!size) {
+        size = { width: button.offsetWidth, height: button.offsetHeight };
+        atlasTitleSizesRef.current.set(button, size);
+      }
+      return { button, ...size };
+    });
+    for (const [index, district] of atlasDistricts.entries()) {
       const element = atlasCategoryElementsRef.current.get(district.id);
       if (!element) continue;
       const bounds = projectSceneRectToScreen(district, camera);
+      const title = titles[index];
+      if (title) {
+        const defaultX = bounds.x + bounds.width / 2;
+        const defaultY = bounds.y + bounds.height / 2;
+        const halfWidth = title.width / 2 + gap;
+        const halfHeight = title.height / 2 + gap;
+        let centerX = defaultX;
+        let centerY = defaultY;
+        // Use the empty margin on the outside of each atlas row. Keep the title
+        // within its own column and clear of the minimap and navigation controls.
+        const upperRow = district.y + district.height / 2 < scene.height / 2;
+        const marginY = upperRow ? bounds.y - halfHeight : bounds.y + bounds.height + halfHeight;
+        const firstX = Math.max(bounds.x, 0) + title.width / 2;
+        const lastX = Math.min(bounds.x + bounds.width, viewportWidth) - title.width / 2;
+        if (firstX <= lastX && marginY >= halfHeight && marginY + halfHeight <= viewportHeight) {
+          for (const x of [Math.max(firstX, Math.min(lastX, defaultX)), lastX, firstX]) {
+            const covered = chromeRegions.some(region =>
+              x + halfWidth > region.left && x - halfWidth < region.right
+              && marginY + halfHeight > region.top && marginY - halfHeight < region.bottom);
+            if (covered) continue;
+            centerX = x;
+            centerY = marginY;
+            break;
+          }
+        }
+        if (anchor && Math.abs(anchor.x - centerX) < halfWidth && Math.abs(anchor.y - centerY) < halfHeight) {
+          // Put the nearest edge of the title clear of the photographed object.
+          centerY = anchor.y >= centerY ? anchor.y - halfHeight : anchor.y + halfHeight;
+        }
+        const shift = centerY - defaultY;
+        setStylePropertyIfChanged(title.button.style, "margin-left", centerX !== defaultX ? `${(centerX - defaultX).toFixed(2)}px` : "");
+        setStylePropertyIfChanged(title.button.style, "margin-top", shift ? `${shift.toFixed(2)}px` : "");
+        occupied.push({
+          left: centerX - halfWidth, right: centerX + halfWidth,
+          top: centerY - halfHeight, bottom: centerY + halfHeight,
+        });
+      }
       setStylePropertyIfChanged(element.style, "left", `${bounds.x.toFixed(2)}px`);
       setStylePropertyIfChanged(element.style, "top", `${bounds.y.toFixed(2)}px`);
       setStylePropertyIfChanged(element.style, "width", `${Math.max(0, bounds.width).toFixed(2)}px`);
       setStylePropertyIfChanged(element.style, "height", `${Math.max(0, bounds.height).toFixed(2)}px`);
       setDatasetValueIfChanged(element, "positioned", "true");
     }
-  }, [atlasDistricts, atlasOverviewMode]);
+    return occupied;
+  }, [activeAtlasDistrict, atlasDistricts, atlasOverviewMode, labelsById, scene.height]);
 
   useEffect(() => () => {
-    cancelAtlasCategoryClose();
-  }, [cancelAtlasCategoryClose]);
+    cancelAtlasHover();
+  }, [cancelAtlasHover]);
 
   const setContinuousTileNode = useCallback((node: HTMLDivElement | null) => {
     continuousTileRef.current = node;
@@ -1053,16 +1230,52 @@ export function SceneViewport({
     setStylePropertyIfChanged(node.style, "--tile-progress", progressValue);
   }, [scene.portals]);
 
-  useEffect(() => () => {
-    for (const timer of labelShiftTimersRef.current.values()) window.clearTimeout(timer);
-    labelShiftTimersRef.current.clear();
-  }, []);
-
   const viewerInteractive = transitionPhase === "active" && !interactionLocked && !motionFrozen;
-  const viewerInteractiveRef = useRef(viewerInteractive);
+  const viewerInteractiveRef = useRef(false);
   const meaningVisibleRef = useRef(meaningVisible);
+  const canEncounterWords = viewerInteractive && !wordIndexOpen;
+  const reportClickedLabel = useCallback((label: Label) => {
+    visibleSinceRef.current = new Map(
+      [...visibleSinceRef.current].filter(([id]) => id !== label.id),
+    );
+    if (encounteredLabelIdsRef.current.has(label.id)) return;
+    encounteredLabelIdsRef.current.add(label.id);
+    onLabelEncountered(label);
+  }, [onLabelEncountered]);
 
-  useEffect(() => {
+  const updateLabelDwell = useCallback(function advance(visibleIds: Iterable<string>) {
+    if (encounterDwellRef.current !== null) {
+      clearTimeout(encounterDwellRef.current);
+      encounterDwellRef.current = null;
+    }
+    const dwell = advanceLabelDwell(
+      visibleSinceRef.current, visibleIds, encounteredLabelIdsRef.current, performance.now(),
+    );
+    visibleSinceRef.current = dwell.visibleSince;
+    if (dwell.newlyEncounteredIds.length) {
+      const encountered = dwell.newlyEncounteredIds.flatMap((id) => {
+        const label = labelsById.get(id);
+        if (!label) return [];
+        encounteredLabelIdsRef.current.add(id);
+        return [label];
+      });
+      if (encountered.length) onLabelsEncountered(encountered);
+    }
+    if (dwell.nextCheckInMs !== null) {
+      // A camera frame replaces this set when the visible words change. While
+      // the picture is still, only their remaining reading time can change.
+      encounterDwellRef.current = setTimeout(() => {
+        encounterDwellRef.current = null;
+        advance(visibleSinceRef.current.keys());
+      }, Math.ceil(dwell.nextCheckInMs));
+    }
+  }, [labelsById, onLabelsEncountered]);
+
+  useLayoutEffect(() => {
+    if (canEncounterWords) return () => updateLabelDwell([]);
+  }, [canEncounterWords, updateLabelDwell]);
+
+  useLayoutEffect(() => {
     onMotionFrozenChange?.(motionFrozen);
   }, [motionFrozen, onMotionFrozenChange]);
 
@@ -1101,6 +1314,9 @@ export function SceneViewport({
           image.onerror = () => reject(new Error(`Unable to decode ${asset.src}`));
         });
       }
+      if (asset.tier === "overview" && (image.naturalWidth !== asset.width || image.naturalHeight !== asset.height)) {
+        throw new Error(`Unexpected dimensions for ${asset.src}`);
+      }
       return image;
     });
     const settleForCurrentScene = (decoded: boolean) => {
@@ -1127,7 +1343,12 @@ export function SceneViewport({
     );
   }, [commitSceneAssetLoadState, scene.id]);
 
-  const reconcileSceneAssetForCamera = useCallback((camera: Camera, devicePixelRatio: number) => {
+  const reconcileSceneAssetForCamera = useCallback((
+    camera: Camera,
+    devicePixelRatio: number,
+    allowHighTier: boolean,
+    allowOverview: boolean,
+  ) => {
     const current = sceneAssetRuntimeRef.current;
     if (current.sceneId !== scene.id) return;
     const transition = reconcileSceneAssetLoad(
@@ -1135,21 +1356,28 @@ export function SceneViewport({
       current.loadState,
       camera,
       devicePixelRatio,
+      allowHighTier,
+      allowOverview,
+      resolvedSceneAssets,
     );
     if (!commitSceneAssetLoadState(scene.id, transition.state)) return;
     if (transition.preloadAsset) preloadSceneAsset(transition.preloadAsset);
-  }, [commitSceneAssetLoadState, preloadSceneAsset, scene]);
+  }, [commitSceneAssetLoadState, preloadSceneAsset, resolvedSceneAssets, scene]);
 
-  useEffect(() => {
-    const next = createSceneAssetRuntimeSnapshot(scene.id);
-    sceneAssetPreloadRequestRef.current += 1;
-    sceneAssetRuntimeRef.current = next;
+  useLayoutEffect(() => {
+    if (sceneAssetRuntimeRef.current.sceneId !== scene.id) {
+      sceneAssetRuntimeRef.current = createSceneAssetRuntimeSnapshot(scene, outgoingArtTier);
+    }
     return () => {
       sceneAssetPreloadRequestRef.current += 1;
     };
-  }, [scene.id]);
+  }, [scene, outgoingArtTier]);
 
   const showPortalPreview = useCallback((portal: ScenePortal | null) => {
+    if (previewDismissTimer.current !== null) {
+      clearTimeout(previewDismissTimer.current);
+      previewDismissTimer.current = null;
+    }
     if (
       committingRef.current
       && portalCandidateRef.current?.id !== portal?.id
@@ -1160,6 +1388,17 @@ export function SceneViewport({
     setPreviewPhase("preview");
     setPreviewPortal(portal);
   }, []);
+
+  const leavePortalPreview = (portal: ScenePortal) => {
+    if (previewDismissTimer.current !== null) clearTimeout(previewDismissTimer.current);
+    previewDismissTimer.current = setTimeout(() => {
+      previewDismissTimer.current = null;
+      if (previewPortalRef.current?.id !== portal.id || portalCandidateRef.current?.id === portal.id) return;
+      if (previewRef.current?.matches(":hover, :focus") || document.activeElement?.closest(".scene-hotspot")) return;
+      showPortalPreview(null);
+      requestCameraFrame();
+    }, 550);
+  };
 
   const requestContinuousTile = useCallback((portal: ScenePortal) => {
     if (
@@ -1189,16 +1428,18 @@ export function SceneViewport({
   }, [onPrefetchScene]);
 
   const clampCamera = useCallback(
-    (camera: Camera): Camera => {
+    (camera: Camera, viewportWidth?: number, viewportHeight?: number): Camera => {
       const viewport = viewportRef.current;
       if (!viewport) return camera;
+      const frameWidth = viewportWidth ?? viewport.clientWidth;
+      const frameHeight = viewportHeight ?? viewport.clientHeight;
       const width = scene.width * camera.fit * camera.scale;
       const height = scene.height * camera.fit * camera.scale;
-      const margin = Math.min(viewport.clientWidth, viewport.clientHeight) * 0.18;
-      const minX = Math.min(margin, viewport.clientWidth - width - margin);
-      const maxX = Math.max(viewport.clientWidth - width - margin, margin);
-      const minY = Math.min(margin, viewport.clientHeight - height - margin);
-      const maxY = Math.max(viewport.clientHeight - height - margin, margin);
+      const margin = Math.min(frameWidth, frameHeight) * 0.18;
+      const minX = Math.min(margin, frameWidth - width - margin);
+      const maxX = Math.max(frameWidth - width - margin, margin);
+      const minY = Math.min(margin, frameHeight - height - margin);
+      const maxY = Math.max(frameHeight - height - margin, margin);
       return {
         ...camera,
         x: Math.min(maxX, Math.max(minX, camera.x)),
@@ -1208,7 +1449,7 @@ export function SceneViewport({
     [scene.height, scene.width],
   );
 
-  const applyCamera = useCallback(() => {
+  const applyCamera = useCallback((wheelFrame?: { camera: Camera; width: number; height: number; dpr: number; settled: boolean }) => {
     frameRef.current = null;
     const surface = surfaceRef.current;
     const labelLayer = labelLayerRef.current;
@@ -1218,30 +1459,85 @@ export function SceneViewport({
     // Read layout once before this frame starts mutating styles. Re-reading
     // viewport geometry after the surface/overlays have been written forces a
     // synchronous layout in every camera frame.
-    const viewportWidth = viewport.clientWidth;
-    const viewportHeight = viewport.clientHeight;
-    const camera = (cameraRef.current = clampCamera(cameraRef.current));
-    const maximumScale = maximumSceneCameraScale(camera.fit);
+    const viewportWidth = wheelFrame?.width ?? viewport.clientWidth;
+    const viewportHeight = wheelFrame?.height ?? viewport.clientHeight;
+    const camera = wheelFrame?.camera ?? clampCamera(cameraRef.current, viewportWidth, viewportHeight);
+    cameraRef.current = camera;
+    const maximumScale = sceneDetailScale(camera.fit);
     const effectiveScale = camera.fit * camera.scale;
+    const devicePixelRatio = Math.max(1, wheelFrame?.dpr ?? (window.devicePixelRatio || 1));
+    const magnifiedPhoto = magnifiedPhotoRef.current;
+    const sceneArt = sceneArtRef.current;
+    const drawCrop = Boolean(magnifiedPhoto && sceneArt && Math.max(scene.width, scene.height) * effectiveScale > 2 ** 20
+      && paintMagnifiedPhoto(magnifiedPhoto, sceneArt, scene, camera, viewportWidth, viewportHeight, devicePixelRatio));
+    if (magnifiedPhoto && !drawCrop !== magnifiedPhoto.hidden) {
+      magnifiedPhoto.hidden = !drawCrop;
+      // An ordinary view has no need for a second viewport-sized bitmap.
+      if (!drawCrop) {
+        magnifiedPhoto.width = 0;
+        magnifiedPhoto.height = 0;
+      }
+    }
     const zoomLevel = sceneLodLevel(camera.scale);
     const sceneScaleValue = camera.scale.toFixed(3);
     setStylePropertyIfChanged(
       surface.style,
       "transform",
-      `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${effectiveScale})`,
+      drawCrop ? "none" : `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${effectiveScale})`,
     );
+    setStylePropertyIfChanged(surface.style, "visibility", drawCrop ? "hidden" : "");
     setDatasetValueIfChanged(surface, "zoomLevel", String(zoomLevel));
     setDatasetValueIfChanged(surface, "lodLevel", String(zoomLevel));
     setDatasetValueIfChanged(surface, "sceneScale", sceneScaleValue);
-    setDatasetValueIfChanged(surface, "maximumScale", maximumScale.toFixed(3));
-    const devicePixelRatio = Math.max(1, window.devicePixelRatio || 1);
-    reconcileSceneAssetForCamera(camera, devicePixelRatio);
-
+    setDatasetValueIfChanged(surface, "detailScale", maximumScale.toFixed(3));
     const activePortal = portalCandidateRef.current ?? previewPortalRef.current;
     const enterScale = activePortal?.enterScale ?? 3.6;
     const portalProgress = activePortal
       ? portalRevealProgress(camera.scale, enterScale)
       : 0;
+    if (sceneDepthStatusRef.current && !atlasOverviewMode && scene.portals.length === 0) {
+      const previousAtLimit = sceneDepthAtLimitRef.current;
+      const atDetailLimit = previousAtLimit
+        ? camera.scale >= maximumScale - 0.08
+        : camera.scale >= maximumScale - 0.04;
+      sceneDepthAtLimitRef.current = atDetailLimit;
+      const status = atDetailLimit
+        ? "已到最深层 · 继续放大仍在当前场景"
+        : "放大查看更多词";
+      if (sceneDepthStatusRef.current.textContent !== status) {
+        sceneDepthStatusRef.current.textContent = status;
+      }
+      setDatasetValueIfChanged(
+        sceneDepthStatusRef.current,
+        "depth",
+        atDetailLimit ? "terminal" : "spatial",
+      );
+    }
+    // Keep using the best parent photograph until the reader activates the entrance.
+    const tile = continuousTileRef.current;
+    const allowHighTier = !(
+      tile?.dataset.state === "active"
+      && (committingRef.current || continuitySettlingRef.current)
+    );
+    // While returning through a child tile the enlarged parent camera is
+    // transient. Choose the raster that the settled view actually needs.
+    const returningToParent = initialView?.direction === "back"
+      && (initializedSceneRef.current !== scene.id || continuitySettlingRef.current);
+    // The clicked portal brings its own child photo. Its brief approach never
+    // needs a larger desktop atlas; a reader zooming the atlas itself does.
+    const coveredOverview = scene.assets?.overview && (committingRef.current || transitionPhaseRef.current === "outgoing");
+    if (!coveredOverview) {
+      const target = wheelTargetRef.current;
+      let assetCamera = camera;
+      if (returningToParent) {
+        assetCamera = initialView.settledCamera ?? fittedSceneCamera(scene, { width: viewportWidth, height: viewportHeight });
+      } else if (scene.assets?.overview && target && target.scale > camera.scale) {
+        assetCamera = target;
+      }
+      reconcileSceneAssetForCamera(assetCamera, devicePixelRatio, allowHighTier,
+        canUseSceneOverview(scene, viewportWidth, viewportHeight));
+    }
+
     if (continuousTileRef.current) {
       if (shouldWriteContinuousTileProgress(continuousTileState, continuousTileDirection)) {
         const tilePortalId = continuousTileRef.current.dataset.portalId;
@@ -1280,13 +1576,16 @@ export function SceneViewport({
       && zoomDirectionRef.current === "out"
       && (wheelTargetRef.current?.scale ?? Number.POSITIVE_INFINITY) < EXIT_SCALE
     );
-    const frameMotionFrozen = committingRef.current
+    const frameMotionFrozen = motionFrozen || committingRef.current
       || continuitySettlingRef.current
       || imminentParentExit;
-    positionAtlasCategories(camera);
     syncMotionFrozenLayer(labelLayer, frameMotionFrozen);
     syncMotionFrozenLayer(interactionLayer, frameMotionFrozen);
-    if (frameMotionFrozen) {
+    // During a scene handoff these overlays are hidden by the transition
+    // layer. Keep the camera snapshot current, but avoid resolving collisions
+    // and rewriting hundreds of label/portal styles that cannot be painted.
+    if (frameMotionFrozen || transitionPhaseRef.current !== "active") {
+      if (encounterDwellRef.current !== null) updateLabelDwell([]);
       onCameraFrame?.({
         sceneId: scene.id,
         camera: { ...camera },
@@ -1295,6 +1594,15 @@ export function SceneViewport({
       });
       return;
     }
+    const protectedRegions = buildViewerChromeProtectedRegions(
+      viewportWidth, viewportHeight, wordIndexOpen, minimapCollapsedRef.current, {
+        foldedMinimap: foldedMinimapRef.current,
+        upperControls: upperControlsRef.current,
+        mobileHintVisible: atlasOverviewMode || Boolean(previewPortalRef.current),
+        terminalStatusVisible: scene.portals.length === 0 && !atlasOverviewMode && minimapCollapsedRef.current,
+      },
+    );
+    const titleRegions = positionAtlasCategories(camera, viewportWidth, viewportHeight, protectedRegions);
 
     const nextPreviewPhase = portalProgress >= PORTAL_ARMED_PROGRESS ? "armed" : "preview";
     if (activePortal && previewPortalRef.current?.id !== activePortal.id) {
@@ -1315,10 +1623,6 @@ export function SceneViewport({
     );
     const focusRegion = focusedDetailZoneRef.current;
     const activeFocusedDetailZone = focusedDetailZoneValueRef.current;
-    const focusedPriorityLabelIds = activeFocusedDetailZone
-      && (viewportWidth <= 900 || FOCUSED_PRIORITY_SCENES.has(scene.id))
-      ? new Set(activeFocusedDetailZone.labelIds)
-      : undefined;
     if (focusRegion) {
       if (activeFocusedDetailZone) {
         const bounds = projectSceneRectToScreen(activeFocusedDetailZone, camera);
@@ -1337,25 +1641,42 @@ export function SceneViewport({
         if (focusRegion.dataset.zoneId !== undefined) delete focusRegion.dataset.zoneId;
       }
     }
-    let portalOverlapsMinimap = false;
+    const labelViewport = {
+      width: viewportWidth,
+      height: viewportHeight,
+      compact: viewportWidth <= 900,
+    };
+    const portalCueRegions: SceneLabelProtectedRegion[] = [];
     for (const region of interactionLayer.querySelectorAll<HTMLElement>(".scene-hotspot-region")) {
       const portal = scene.portals.find((candidate) => candidate.id === region.dataset.portalId);
+      const hotspot = region.querySelector<HTMLElement>(".scene-hotspot");
       if (portal) {
         const bounds = projectSceneRectToScreen(portal, camera);
-        portalOverlapsMinimap = portalOverlapsMinimap
-          || portalIntersectsMinimap(portal, camera, {
-            width: viewportWidth,
-            height: viewportHeight,
-          });
         const left = snapToDevicePixel(bounds.x);
         const top = snapToDevicePixel(bounds.y);
         const right = snapToDevicePixel(bounds.x + bounds.width);
         const bottom = snapToDevicePixel(bounds.y + bounds.height);
-        const portalCenterX = bounds.x + bounds.width / 2;
+        const markerOffset = portalMarkerOffset(portal, camera.fit * camera.scale, labelViewport);
+        const size = portraitPortalButtonSize(portal, camera.fit * camera.scale, labelViewport);
+        if (portal.portraitMarker?.scaleToObject) {
+          setDatasetValueIfChanged(region, "sizedMarker", String(size !== undefined));
+          setStylePropertyIfChanged(region.style, "--portal-button-size", size === undefined ? "" : `${size}px`);
+        }
+        // The button and its label exclusion share the same snapped grid origin.
+        const markerX = (left + right) / 2 + markerOffset.x;
+        const markerY = (top + bottom) / 2 + markerOffset.y;
+        setDatasetValueIfChanged(region, "captionAbove", String(markerY > viewportHeight / 2));
+        const cue = portalCueProtectedRegion(markerX, markerY, labelViewport, size === undefined ? undefined : size + 2);
+        if (cue) portalCueRegions.push(cue);
+        if (portal.portraitMarker && hotspot) {
+          setStylePropertyIfChanged(hotspot.style, "left", drawCrop ? "0px" : `${markerOffset.x.toFixed(2)}px`);
+          setStylePropertyIfChanged(hotspot.style, "top", drawCrop ? "0px" : `${markerOffset.y.toFixed(2)}px`);
+        }
         const captionWidth = Math.min(
           viewportWidth <= 700 ? 180 : 190,
           Math.max(0, viewportWidth - 24),
         );
+        const portalCenterX = bounds.x + bounds.width / 2 + markerOffset.x;
         const captionShift = portalCenterX >= 0 && portalCenterX <= viewportWidth
           ? snapToDevicePixel(clampCenteredOverlayShift(
               portalCenterX,
@@ -1363,10 +1684,13 @@ export function SceneViewport({
               viewportWidth,
             ))
           : 0;
-        setStylePropertyIfChanged(region.style, "left", `${left.toFixed(2)}px`);
-        setStylePropertyIfChanged(region.style, "top", `${top.toFixed(2)}px`);
-        setStylePropertyIfChanged(region.style, "width", `${Math.max(0, right - left).toFixed(2)}px`);
-        setStylePropertyIfChanged(region.style, "height", `${Math.max(0, bottom - top).toFixed(2)}px`);
+        // At pixel-level magnification the rectangle itself may exceed the
+        // browser's layout range. Keep its screen-sized entrance at the anchor.
+        setStylePropertyIfChanged(region.style, "visibility", drawCrop && !cue ? "hidden" : "");
+        setStylePropertyIfChanged(region.style, "left", `${(drawCrop ? (cue ? markerX : 0) : left).toFixed(2)}px`);
+        setStylePropertyIfChanged(region.style, "top", `${(drawCrop ? (cue ? markerY : 0) : top).toFixed(2)}px`);
+        setStylePropertyIfChanged(region.style, "width", drawCrop ? "0px" : `${Math.max(0, right - left).toFixed(2)}px`);
+        setStylePropertyIfChanged(region.style, "height", drawCrop ? "0px" : `${Math.max(0, bottom - top).toFixed(2)}px`);
         setStylePropertyIfChanged(
           region.style,
           "--portal-caption-shift-x",
@@ -1380,7 +1704,6 @@ export function SceneViewport({
         "--portal-progress",
         selected ? portalProgress.toFixed(3) : "0",
       );
-      const hotspot = region.querySelector<HTMLElement>(".scene-hotspot");
       if (hotspot) {
         setDatasetValueIfChanged(hotspot, "candidate", String(selected));
         setDatasetValueIfChanged(hotspot, "cueState", selected
@@ -1393,72 +1716,114 @@ export function SceneViewport({
         );
       }
     }
-    setDatasetValueIfChanged(
-      interactionLayer,
-      "portalOverlapsMinimap",
-      String(portalOverlapsMinimap),
-    );
-    const viewerShell = interactionLayer.parentElement?.parentElement;
-    if (viewerShell) {
-      setStylePropertyIfChanged(
-        viewerShell.style,
-        "contain",
-        portalOverlapsMinimap ? "none" : "",
-      );
-      setDatasetValueIfChanged(
-        viewerShell,
-        "portalOverlapsMinimap",
-        String(portalOverlapsMinimap),
-      );
-    }
-    setStylePropertyIfChanged(
-      interactionLayer.style,
-      "z-index",
-      portalOverlapsMinimap ? "17" : "",
-    );
 
-    const labelsForCameraLayout: readonly Label[] = atlasOverviewMode
-      ? selectedLabelId ? [] : activeAtlasLabels
-      : scene.labels;
-    const labelViewport = {
-      width: viewportWidth,
-      height: viewportHeight,
-      compact: viewportWidth <= 900,
-    };
     const activeElement = document.activeElement;
     const focusedLabelId = activeElement instanceof HTMLButtonElement
-      && activeElement.matches(".word-label")
-      ? activeElement.dataset.labelId ?? null
+      && activeElement.dataset.labelId
+      && labelElementsRef.current.get(activeElement.dataset.labelId) === activeElement
+      ? activeElement.dataset.labelId
       : null;
     let pendingKeyboardFocusLabelId = pendingKeyboardFocusLabelIdRef.current;
-    const layout = computeSceneLabelLayout(
-      labelsForCameraLayout,
+    const wordView = stationaryWordViewRef.current;
+    if (wordView && (
+      wordView.camera.x !== camera.x || wordView.camera.y !== camera.y
+      || wordView.camera.scale !== camera.scale || wordView.camera.fit !== camera.fit
+      || wordView.viewportWidth !== viewportWidth || wordView.viewportHeight !== viewportHeight
+      || wordView.meaningVisible !== meaningVisibleRef.current
+    )) {
+      stationaryWordViewRef.current = null;
+    }
+    const stationary = stationaryWordViewRef.current;
+    const retainedFocusLabelId = stationary ? null : focusedLabelId;
+    // Reading a painted word must keep its slot when the card opens and closes.
+    // Index selections and a changed view still get normal placement priority.
+    const placementLabelId = retainedFocusLabelId ?? pendingKeyboardFocusLabelId
+      ?? (stationary ? stationary.placementLabelId : selectedLabelIdRef.current);
+    if (titleRegions?.length) protectedRegions.push(...titleRegions);
+    const overviewLabelIds = activeFocusedDetailZone ? undefined : portraitOverviewLabelIds(scene, labelViewport, camera.scale);
+    const settled = wheelFrame?.settled ?? (wheelAnimationRef.current === null
+      && cameraAnimationRef.current === null && pointersRef.current.size === 0);
+    // Inverse wheel factors reproduce the photo up to floating-point error.
+    // Keep translation and scale separate so a pan at the same zoom is a new view.
+    const viewKey = (view: Camera) => JSON.stringify([
+      Math.round(view.x * 1e5), Math.round(view.y * 1e5), Math.round(view.scale * 1e8), view.fit,
+      viewportWidth, viewportHeight, devicePixelRatio, meaningVisibleRef.current,
+      minimapCollapsedRef.current, wordIndexOpen, activeFocusedDetailZone?.id, placementLabelId,
+      foldedMinimapRef.current,
+    ]);
+    // Pinch and wheel zoom both retain slots. The atlas switches word sets on hover.
+    const tracksSlots = !atlasOverviewMode;
+    const layoutKey = settled && tracksSlots ? viewKey(camera) : null;
+    const history = settledLabelLayoutsRef.current;
+    const restored = layoutKey && retainManualZoomSlotsRef.current ? history.get(layoutKey) : undefined;
+    const target = wheelTargetRef.current;
+    const origin = inspectionOriginRef.current;
+    const approaching = !settled && tracksSlots && retainManualZoomSlotsRef.current;
+    let returning = approaching && target ? history.get(viewKey(target)) : undefined;
+    // A wheel reversal can leave the animated view moving inward for a frame.
+    // Reserve the origin only while the photo is actually shrinking toward it.
+    if (!returning && approaching && zoomDirectionRef.current === "out" && origin
+      && camera.scale > origin.camera.scale && (!target || target.scale < camera.scale)
+      && history.get(viewKey(origin.camera)) === origin) {
+      returning = origin;
+    }
+    if (returning && !returning.offsets) {
+      const visible = returning.layout.filter(item => item.interactive)
+        .sort((a, b) => a.placementOrder - b.placementOrder);
+      returning.offsets = new Map(visible.map(item => [item.id, item]));
+    }
+    const measureLabel = canvasLabelSizer(labelCanvasRef.current);
+    const fittedKey = settled && !atlasOverviewMode && camera.scale === 1
+      && !retainManualZoomSlotsRef.current && !activeFocusedDetailZone && !placementLabelId && !wordIndexOpen
+      ? JSON.stringify([camera.x, camera.y, camera.fit, viewportWidth, viewportHeight, devicePixelRatio,
+        meaningVisibleRef.current, minimapCollapsedRef.current, protectedRegions, portalCueRegions])
+      : null;
+    const fitted = fittedKey ? fittedWordLayouts.get(scene) : undefined;
+    const reusableLayout = fitted && fitted.key === fittedKey && fitted.measureLabel === measureLabel
+      ? fitted.layout : undefined;
+    const layout = restored?.layout ?? reusableLayout ?? computeScenePlacements(
+      sceneWordCandidates,
       camera,
       labelViewport,
       meaningVisibleRef.current,
       {
-        selectedLabelId: focusedLabelId
-          ?? pendingKeyboardFocusLabelId
-          ?? selectedLabelIdRef.current,
-        adaptiveRevealScale: adaptiveRevealScaleForScene(scene),
-        revealLabelIds: activeFocusedDetailZone
+        measureLabel,
+        photoSize: usesPortraitPhotoBounds(scene, labelViewport) ? scene : undefined,
+        selectedLabelId: placementLabelId,
+        preserveAtlasAnchors: atlasOverviewMode && !activeFocusedDetailZone,
+        priorityLabelIds: activeFocusedDetailZone
           ? new Set(activeFocusedDetailZone.labelIds)
+          : overviewLabelIds,
+        compactLandmarkPlacement: compactLandmarkPlacement(scene.id, overviewLabelIds),
+        allowShortLeaderFallback: minimapCollapsedRef.current && !atlasOverviewMode,
+        preferredOffsets: tracksSlots && retainManualZoomSlotsRef.current
+          ? labelPlacementOffsetsRef.current
           : undefined,
-        revealAtScale: activeFocusedDetailZone
-          ? Math.max(1, activeFocusedDetailZone.targetScale - 0.35)
+        returningOffsets: returning?.offsets,
+        // As the crop converges, a word pushed aside at the edge comes back
+        // with the image instead of waiting for the last camera frame.
+        remainingReturnTravel: returning
+          ? Math.hypot(viewportWidth, viewportHeight) * Math.abs(1 - returning.camera.scale / camera.scale)
+            + Math.hypot(camera.x - returning.camera.x, camera.y - returning.camera.y)
           : undefined,
-        priorityLabelIds: focusedPriorityLabelIds,
-        preferredOffsets: labelPlacementOffsetsRef.current,
-        protectedRegions: [
-          ...buildViewerChromeProtectedRegions(
-            labelViewport.width,
-            labelViewport.height,
-            wordIndexOpen,
-          ),
-          ...buildPortalCueProtectedRegions(scene.portals, camera, labelViewport),
-        ],
+        protectedRegions,
+        portalCueRegions,
       },
     );
+    if (fittedKey && measureLabel && !reusableLayout && !restored) {
+      fittedWordLayouts.set(scene, { key: fittedKey, measureLabel, layout });
+    }
+    if (layoutKey && !restored) {
+      // Keep the initial view plus the last few places where the reader stopped.
+      // An arbitrarily long wheel stream must not evict the original overview.
+      if (history.size >= 8 && !history.has(layoutKey)) {
+        const [, oldestStop] = history.keys();
+        history.delete(oldestStop);
+      }
+      const entry = { camera, layout };
+      history.set(layoutKey, entry);
+      if (!retainManualZoomSlotsRef.current) inspectionOriginRef.current = entry;
+    }
     if (pendingKeyboardFocusLabelId) {
       const resolvedKeyboardFocusLabelId = resolveInteractiveVocabularyFocusTarget(
         pendingKeyboardFocusLabelId,
@@ -1478,78 +1843,107 @@ export function SceneViewport({
         queuedKeyboardFocusLabelIdRef.current = null;
       }
     }
-    const previousLabelPlacementOffsets = labelPlacementOffsetsRef.current;
-    const nextLabelPlacementOffsets = new Map(layout
-      .filter((item) => item.interactive)
-      .map((item) => [item.id, {
-        offsetX: item.offsetX,
-        offsetY: item.offsetY,
-      }]));
-    // Retain a bounded warm slot for mounted labels whose authored anchor is
-    // just outside the viewport or was collision-blocked in this frame. The
-    // next layout can try the same object-relative slot before falling back to
-    // another direction, so coalesced input does not create a visible flip.
-    const memoryMargin = LABEL_PLACEMENT_MEMORY_OVERSCAN;
-    for (const [labelId, offset] of previousLabelPlacementOffsets) {
-      if (nextLabelPlacementOffsets.has(labelId) || !mountedLabelIdsRef.current.has(labelId)) continue;
-      const label = labelsById.get(labelId);
-      if (!label) continue;
-      const anchorX = camera.x + label.x * effectiveScale;
-      const anchorY = camera.y + label.y * effectiveScale;
-      if (
-        anchorX >= -memoryMargin
-        && anchorX <= viewportWidth + memoryMargin
-        && anchorY >= -memoryMargin
-        && anchorY <= viewportHeight + memoryMargin
-      ) {
-        nextLabelPlacementOffsets.set(labelId, offset);
-      }
-    }
-    labelPlacementOffsetsRef.current = nextLabelPlacementOffsets;
-    const nextMountedLabelIds = buildSceneLabelMountWindow(
-      labelsForCameraLayout,
-      layout,
-      labelViewport,
-      {
-        focusedLabelId: focusedLabelId ?? pendingKeyboardFocusLabelId,
-        selectedLabelId: selectedLabelIdRef.current,
-        preferredIds: activeFocusedDetailZone
-          ? new Set(activeFocusedDetailZone.labelIds)
-          : undefined,
-        previousIds: mountedLabelIdsRef.current,
-      },
-    );
-    if (!sameSceneLabelMountWindow(mountedLabelIdsRef.current, nextMountedLabelIds)) {
+    // Words are painted by the canvas, so every word of an ordinary scene keeps
+    // its keyboard mirror mounted. A camera-driven window would commit a React
+    // update (re-rendering every mirror) each time a word crossed the edge.
+    // The root atlas keeps the bounded window because it has 1,289 words.
+    const nextMountedLabelIds = atlasOverviewMode
+      ? buildSceneLabelMountWindow(
+        sceneWordCandidates,
+        layout,
+        labelViewport,
+        {
+          focusedLabelId: focusedLabelId ?? pendingKeyboardFocusLabelId,
+          selectedLabelId: selectedLabelIdRef.current,
+          preferredIds: activeFocusedDetailZone
+            ? new Set(activeFocusedDetailZone.labelIds)
+            : undefined,
+          previousIds: mountedLabelIdsRef.current,
+        },
+      )
+      : sceneLabelIds;
+    if (nextMountedLabelIds !== mountedLabelIdsRef.current
+      && !sameSceneLabelMountWindow(mountedLabelIdsRef.current, nextMountedLabelIds)) {
       mountedLabelIdsRef.current = nextMountedLabelIds;
-      rememberSceneLabelMountWindow(
-        labelsForCameraLayout,
-        meaningVisibleRef.current,
-        labelViewport.compact,
-        nextMountedLabelIds,
-      );
       pendingLabelWindowPaintRef.current = true;
       setMountedLabelIds(nextMountedLabelIds);
     }
-    const byId = new Map(layout.map((item) => [item.id, item]));
+    const previousSlots = labelPlacementOffsetsRef.current;
+    previousSlots.clear();
+    const byId = new Map<string, SceneLabelLayoutItem>();
     let visibleCount = 0;
     let emergingCount = 0;
+    let readableCount = 0;
     const dwellEligibleLabelIds: string[] = [];
+    // Every placed word is painted from the layout result, including words
+    // whose DOM mirror is not mounted. The DOM buttons only carry state for
+    // keyboard and assistive technology; they no longer move per frame.
+    const cameraScale = camera.fit * camera.scale;
+    const paintedLabels: PaintedLabel[] = [];
     for (const item of layout) {
-      const ownsFocus = item.id === focusedLabelId;
+      byId.set(item.id, item);
+      if (tracksSlots && item.interactive) previousSlots.set(item.id, item);
+      const ownsFocus = item.id === retainedFocusLabelId;
       const opacity = ownsFocus ? Math.max(1, item.opacity) : item.opacity;
       if (opacity >= LABEL_ENCOUNTER_OPACITY) visibleCount += 1;
       else if (opacity > 0.025) emergingCount += 1;
-      if (
-        viewerInteractiveRef.current
-        && item.interactive
-        && item.opacity >= LABEL_ENCOUNTER_OPACITY
-      ) {
-        dwellEligibleLabelIds.push(item.id);
+      if (opacity <= 0.025) continue;
+      const label = labelsById.get(item.id);
+      if (!label || !Number.isFinite(item.screenX) || !Number.isFinite(item.screenY)) continue;
+      const interactive = !wordIndexOpen && viewerInteractiveRef.current && (ownsFocus || item.interactive);
+      if (interactive && opacity >= LABEL_ENCOUNTER_OPACITY) {
+        readableCount++;
+        if (!sharedById?.has(item.id)) dwellEligibleLabelIds.push(item.id);
       }
+      paintedLabels.push({
+        id: item.id,
+        label,
+        word: label.word,
+        translation: label.translation ?? "",
+        anchorX: camera.x + label.x * cameraScale,
+        anchorY: camera.y + label.y * cameraScale,
+        centerX: item.screenX,
+        centerY: item.screenY,
+        width: item.width,
+        height: item.height,
+        // The word index is a deliberate reading surface; hide the spatial
+        // words for its entire lifetime.
+        opacity: wordIndexOpen ? 0 : opacity,
+        interactive,
+      });
+    }
+    const paintState = {
+      scene,
+      camera,
+      placementLabelId,
+      labels: paintedLabels,
+      width: viewportWidth,
+      height: viewportHeight,
+      compact: labelViewport.compact,
+      meaningVisible: meaningVisibleRef.current,
+      focusedId: focusedLabelId,
+      hoveredId: hoveredLabelIdRef.current,
+      selectedId: selectedLabelIdRef.current,
+    };
+    labelPaintStateRef.current = paintState;
+    paintLabelCanvas(labelCanvasRef.current, paintState, labelSemanticStyles);
+    // The canvas owns every visible word, so its readable count is the only
+    // truthful on-screen count. Tests read this attribute instead of the
+    // transparent keyboard mirrors.
+    if (labelCanvasRef.current) {
+      setDatasetValueIfChanged(
+        labelCanvasRef.current,
+        "readableCount",
+        String(readableCount),
+      );
+      // The painted geometry stays on the element object (not in the DOM) so
+      // browser tests can aim real pointer clicks at a word's drawn position.
+      (labelCanvasRef.current as HTMLCanvasElement & { paintedLabels?: PaintedLabel[] })
+        .paintedLabels = paintedLabels;
     }
     for (const [labelId, element] of labelElementsRef.current) {
       const item = byId.get(labelId);
-      const ownsFocus = activeElement === element;
+      const ownsFocus = labelId === retainedFocusLabelId;
       const opacity = ownsFocus ? Math.max(1, item?.opacity ?? 0) : item?.opacity ?? 0;
       // The word index is a deliberate reading surface. Hide the spatial
       // pills for its entire lifetime so the panel can never flash over a
@@ -1557,69 +1951,7 @@ export function SceneViewport({
       const interactive = !wordIndexOpen
         && viewerInteractiveRef.current
         && (ownsFocus || Boolean(item?.interactive));
-      const opacityStyle = opacity.toFixed(3);
-      const visibleValue = String(!wordIndexOpen && opacity > 0.025);
-      const interactiveValue = String(interactive);
-      const adaptiveValue = String(Boolean(item?.adaptive));
-      const hiddenValue = String(!interactive);
-      setStylePropertyIfChanged(element.style, "--label-opacity", opacityStyle);
-      // Collision-blocked and offscreen labels are aria-hidden, unfocusable and
-      // fully transparent. Their last geometry cannot be observed, so do not
-      // churn transform/leader custom properties until the label is actually
-      // painted again. A newly visible label receives every value in this same
-      // frame before data-visible opens its CSS visibility gate.
-      if (
-        (opacity > 0.025 || ownsFocus)
-        && item
-        && Number.isFinite(item.screenX)
-        && Number.isFinite(item.screenY)
-      ) {
-        const previousOffset = previousLabelPlacementOffsets.get(labelId);
-        const offsetShift = previousOffset
-          ? Math.hypot(
-            item.offsetX - previousOffset.offsetX,
-            item.offsetY - previousOffset.offsetY,
-          )
-          : 0;
-        if (offsetShift >= 12) {
-          setDatasetValueIfChanged(element, "layoutShift", "true");
-          const previousTimer = labelShiftTimersRef.current.get(labelId);
-          if (previousTimer !== undefined) window.clearTimeout(previousTimer);
-          const timer = window.setTimeout(() => {
-            if (labelShiftTimersRef.current.get(labelId) !== timer) return;
-            labelShiftTimersRef.current.delete(labelId);
-            if (element.isConnected) delete element.dataset.layoutShift;
-          }, 150);
-          labelShiftTimersRef.current.set(labelId, timer);
-        }
-        const anchorX = -item.offsetX;
-        const anchorY = -item.offsetY;
-        const displacement = Math.hypot(anchorX, anchorY);
-        const leaderAngle = Math.atan2(anchorY, anchorX) * 180 / Math.PI;
-        // The artwork keeps its single composited camera transform, while text
-        // is projected into this unscaled sibling overlay. A pixel-snapped
-        // translation keeps glyphs native-sized without invalidating layout.
-        const screenX = snapToDevicePixel(item.screenX).toFixed(2);
-        const screenY = snapToDevicePixel(item.screenY).toFixed(2);
-        setStylePropertyIfChanged(
-          element.style,
-          "transform",
-          `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, -50%)`,
-        );
-        setStylePropertyIfChanged(element.style, "--label-anchor-x", `${anchorX.toFixed(2)}px`);
-        setStylePropertyIfChanged(element.style, "--label-anchor-y", `${anchorY.toFixed(2)}px`);
-        setStylePropertyIfChanged(element.style, "--label-leader-length", `${displacement.toFixed(2)}px`);
-        setStylePropertyIfChanged(element.style, "--label-leader-angle", `${leaderAngle.toFixed(2)}deg`);
-        setDatasetValueIfChanged(element, "displaced", String(displacement >= 4));
-        setDatasetValueIfChanged(element, "leaderSpan", displacement >= 82 ? "long" : "short");
-        setDatasetValueIfChanged(element, "anchorMode", displacement >= 4 ? "leader" : "stem");
-      }
-      setDatasetValueIfChanged(element, "visible", visibleValue);
-      setDatasetValueIfChanged(element, "interactive", interactiveValue);
-      setDatasetValueIfChanged(element, "adaptive", adaptiveValue);
-      const nextTabIndex = interactive ? 0 : -1;
-      if (element.tabIndex !== nextTabIndex) element.tabIndex = nextTabIndex;
-      setAttributeIfChanged(element, "aria-hidden", hiddenValue);
+      syncWordMirror(element, !wordIndexOpen && opacity > 0.025, interactive, Boolean(item?.adaptive));
     }
     const pendingKeyboardFocusLabel = pendingKeyboardFocusLabelId
       ? labelElementsRef.current.get(pendingKeyboardFocusLabelId)
@@ -1677,34 +2009,28 @@ export function SceneViewport({
     setDatasetValueIfChanged(labelLayer, "sceneScale", sceneScaleValue);
     const sceneWordProgress = sceneWordProgressRef.current;
     if (sceneWordProgress) {
+      // Per-user direction: no "本景还有 N 个词" count in ordinary scenes. The
+      // home atlas keeps a one-line instruction for the current selection.
+      sceneWordProgress.hidden = wordIndexOpen || !(atlasOverviewMode || VOCABULARY_HINTS_ENABLED);
       const total = scene.labels.length;
       const remaining = atlasOverviewMode ? total : Math.max(0, total - visibleCount);
-      const maximumZoom = camera.scale >= maximumScale - 0.02;
       const action = atlasOverviewMode
-        ? "悬停大区显示该区锚点词，放大可见更多"
+        ? (visibleCount > 0 ? "点圆点或单词看释义" : "点分区名查看单词")
         : remaining === 0
-          ? maximumZoom
-            ? "本景词汇已全部在当前视野，已到最大倍率"
-            : "本景词汇已全部在当前视野"
-          : maximumZoom
-            ? `拖动探索其余 ${remaining} 个词，已到最大倍率`
-            : `放大或拖动探索其余 ${remaining} 个词`;
+          ? "本景词汇已全部在当前视野"
+          : `放大或拖动探索其余 ${remaining} 个词`;
       const compact = viewportWidth <= 560;
       const text = atlasOverviewMode
-        ? compact
-          ? "悬停大区查看锚点词"
-          : action
+        ? action
         : compact
-          ? `视野 ${visibleCount}/${total} · ${maximumZoom
-            ? "拖动看词 / 已到最大倍率"
-            : remaining === 0 ? "已全部展开" : `放大/拖动看其余 ${remaining}`}`
+          ? `视野 ${visibleCount}/${total} · ${remaining === 0 ? "已全部展开" : `放大/拖动看其余 ${remaining}`}`
           : `当前视野 ${visibleCount} / 本景 ${total} 个词 · ${action}`;
       if (sceneWordProgress.textContent !== text) sceneWordProgress.textContent = text;
       setAttributeIfChanged(
         sceneWordProgress,
         "aria-label",
         atlasOverviewMode
-          ? `首页有六个大类。悬停或聚焦大类查看该区锚点词，放大可见更多。`
+          ? "选择分区查看区内单词，选择实物圆点或词牌查看释义。放大可见更多。"
           : `当前视野 ${visibleCount} 个词，本场景共 ${total} 个词。${action}`,
       );
       setDatasetValueIfChanged(sceneWordProgress, "current", String(visibleCount));
@@ -1713,43 +2039,34 @@ export function SceneViewport({
       setDatasetValueIfChanged(
         sceneWordProgress,
         "cameraMode",
-        atlasOverviewMode ? "atlas-overview" : maximumZoom ? "pan" : "zoom-or-pan",
+        atlasOverviewMode ? "atlas-overview" : "zoom-or-pan",
       );
       setDatasetValueIfChanged(
         sceneWordProgress,
         "nextPlane",
         atlasOverviewMode
           ? "atlas-category"
-          : maximumZoom ? "spatial-terminal" : "spatial",
+          : "spatial",
       );
     }
 
-    if (encounterDwellRef.current) {
-      clearTimeout(encounterDwellRef.current);
-      encounterDwellRef.current = null;
+    if (canEncounterWords) updateLabelDwell(dwellEligibleLabelIds);
+
+    setDatasetValueIfChanged(interactionLayer, "sceneScale", sceneScaleValue);
+    if (!interactionPositionedRef.current) {
+      interactionPositionedRef.current = true;
+      setDatasetValueIfChanged(interactionLayer, "positioned", "true");
+      setInteractionPositioned(true);
     }
-    const dwell = advanceLabelDwell(
-      visibleSinceRef.current,
-      dwellEligibleLabelIds,
-      encounteredLabelIdsRef.current,
-      performance.now(),
-    );
-    visibleSinceRef.current = dwell.visibleSince;
-    if (dwell.newlyEncounteredIds.length > 0) {
-      const encountered = dwell.newlyEncounteredIds.flatMap((id) => {
-        const label = labelsById.get(id);
-        if (!label) return [];
-        encounteredLabelIdsRef.current.add(id);
-        return [label];
-      });
-      if (encountered.length > 0) onLabelsEncountered(encountered);
-    }
-    if (dwell.nextCheckInMs !== null) {
-      encounterDwellRef.current = setTimeout(() => {
-        encounterDwellRef.current = null;
-        setEncounterTick((current) => current + 1);
-      }, Math.max(1, Math.ceil(dwell.nextCheckInMs)));
-    }
+    onCameraFrame?.({
+      sceneId: scene.id,
+      camera: { ...camera },
+      viewportWidth,
+      viewportHeight,
+    });
+    // Disabled hint controls retain their initial hidden state. In particular,
+    // a wheel or pinch frame shouldn't compute a batch of words for them.
+    if (!VOCABULARY_HINTS_ENABLED) return;
 
     const visibleItemsInPlacementOrder = layout
       .filter((item) => item.interactive)
@@ -1759,7 +2076,7 @@ export function SceneViewport({
       visibleItemsInPlacementOrder,
     );
     const revealSummary = buildVocabularyRevealSummary(
-      labelsForCameraLayout,
+      sceneWordCandidates,
       camera.scale,
       maximumScale,
       LABEL_ENCOUNTER_OPACITY,
@@ -1767,14 +2084,10 @@ export function SceneViewport({
     );
     const globallyHiddenIds = new Set(revealSummary.hiddenLabels.map((label) => label.id));
     const cueCandidates = (atlasOverviewMode ? [] : vocabularyZoomCues).flatMap((cue) => {
-      const hidden = cue.labelIds
-        .map((id) => labelsById.get(id))
-        .filter((label): label is Label => Boolean(label))
-        .filter((label) => globallyHiddenIds.has(label.id));
       if (cue.source === "authored-zone") {
-        const state = buildVocabularyCueRevealState(
+        const state = buildVocabularyCueRevealStateFromSummary(
           cue,
-          hidden,
+          revealSummary,
           camera.scale,
           maximumScale,
           LABEL_ENCOUNTER_OPACITY,
@@ -1793,6 +2106,10 @@ export function SceneViewport({
           targetScale: state.targetScale,
         }];
       }
+      const hidden = cue.labelIds
+        .map((id) => labelsById.get(id))
+        .filter((label): label is Label => Boolean(label))
+        .filter((label) => globallyHiddenIds.has(label.id));
       const nextLod = hidden.reduce<number>(
         (lowest, label) => Math.min(lowest, sceneLabelLod(label)),
         Number.POSITIVE_INFINITY,
@@ -1840,7 +2157,7 @@ export function SceneViewport({
         visibleSceneWidth * 0.4,
         visibleSceneHeight * 0.4,
       );
-    const cueLimit = sceneVocabularyCueLimit(viewportWidth);
+    const cueLimit = VOCABULARY_HINTS_ENABLED ? sceneVocabularyCueLimit(viewportWidth) : 0;
     let activeCueCount = 0;
     for (const element of interactionLayer.querySelectorAll<HTMLButtonElement>(".vocabulary-zoom-cue")) {
       const batch = cueBatches.find((candidate) => candidate.cue.id === element.dataset.cueId);
@@ -1949,17 +2266,11 @@ export function SceneViewport({
       Number.isFinite(nextSceneLod) ? String(nextSceneLod) : "none",
     );
     setDatasetValueIfChanged(surface, "visibleVocabularyCueCount", String(activeCueCount));
-    setDatasetValueIfChanged(interactionLayer, "sceneScale", sceneScaleValue);
-    if (!interactionPositionedRef.current) {
-      interactionPositionedRef.current = true;
-      setDatasetValueIfChanged(interactionLayer, "positioned", "true");
-      setInteractionPositioned(true);
-    }
 
     const summaryElement = vocabularySummaryRef.current;
     if (summaryElement) {
       const leadingLabel = revealSummary.nextLabels[0];
-      const summaryActive = Boolean(
+      const summaryActive = VOCABULARY_HINTS_ENABLED && Boolean(
         leadingLabel
         && revealSummary.nextLod !== null
         && revealSummary.targetScale !== null
@@ -1995,18 +2306,12 @@ export function SceneViewport({
       }
       setAttributeIfChanged(summaryElement, "aria-label", "继续放大，显示下一批词");
     }
-    onCameraFrame?.({
-      sceneId: scene.id,
-      camera: { ...camera },
-      viewportWidth,
-      viewportHeight,
-    });
-  }, [activeAtlasLabels, atlasOverviewMode, clampCamera, continuousTileDirection, continuousTileState, labelsById, onCameraFrame, onLabelsEncountered, positionAtlasCategories, reconcileSceneAssetForCamera, scene, selectedLabelId, showPortalPreview, vocabularyZoomCues, wordIndexOpen]);
+  }, [atlasOverviewMode, canEncounterWords, clampCamera, continuousTileDirection, continuousTileState, initialView, labelSemanticStyles, labelsById, motionFrozen, onCameraFrame, positionAtlasCategories, reconcileSceneAssetForCamera, scene, sceneLabelIds, sceneWordCandidates, sharedById, showPortalPreview, updateLabelDwell, vocabularyZoomCues, wordIndexOpen]);
 
   useLayoutEffect(() => {
     if (pendingLabelWindowPaintRef.current) {
       pendingLabelWindowPaintRef.current = false;
-      // Ref callbacks have installed the new buttons. Paint their projected
+      // The word group has installed the new buttons. Paint their projected
       // geometry synchronously so data-visible never exposes a zero-position
       // label between the React window swap and the next browser frame.
       if (frameRef.current !== null) {
@@ -2017,14 +2322,141 @@ export function SceneViewport({
     }
   }, [applyCamera, mountedLabelIds]);
 
+  // A search starts its camera animation while the word index is still open.
+  // Every frame, including the last one, must paint with the current UI state.
+  const framePainterRef = useRef(applyCamera);
   const requestCameraFrame = useCallback(() => {
-    if (frameRef.current === null) frameRef.current = requestAnimationFrame(applyCamera);
-  }, [applyCamera]);
+    if (frameRef.current === null) frameRef.current = requestAnimationFrame(() => framePainterRef.current());
+  }, []);
+  useLayoutEffect(() => {
+    framePainterRef.current = applyCamera;
+    requestCameraFrame();
+  }, [applyCamera, requestCameraFrame]);
+  useEffect(() => {
+    if (scene.assets?.overview && renderSceneAssetLoadState.failedTiers.length) requestCameraFrame();
+  }, [scene.assets, renderSceneAssetLoadState.failedTiers, requestCameraFrame]);
+  useEffect(() => {
+    if (!scene.assets?.overview) return;
+    const retryAfterReconnect = () => {
+      const { sceneId, loadState } = sceneAssetRuntimeRef.current;
+      if (sceneId !== scene.id || !loadState.failedTiers.length) return;
+      commitSceneAssetLoadState(sceneId, { ...loadState, failedTiers: [] });
+      requestCameraFrame();
+    };
+    window.addEventListener("online", retryAfterReconnect);
+    return () => window.removeEventListener("online", retryAfterReconnect);
+  }, [scene.id, scene.assets, commitSceneAssetLoadState, requestCameraFrame]);
+  useEffect(() => {
+    if (!scene.assets?.overview || typeof window.matchMedia !== "function") return;
+    // Moving to another monitor can change DPR without resizing the stage.
+    const resolution = () => window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+    let query = resolution();
+    const onChange = () => {
+      query.removeEventListener("change", onChange);
+      query = resolution();
+      query.addEventListener("change", onChange);
+      requestCameraFrame();
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, [scene.assets, requestCameraFrame]);
+
+  const hasPortalPreview = Boolean(previewPortal);
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    const legend = legendRef.current;
+    if (!viewport || !legend) return;
+    const stage = viewport.closest<HTMLElement>(".world-stage");
+    const conversation = stage?.querySelector<HTMLElement>(":scope > .scene-conversation-toggle");
+    const sceneMinimap = stage?.querySelector<HTMLElement>(":scope > .scene-minimap");
+    let overlayObserver: ResizeObserver | undefined;
+    // These overlays are fixed over the photograph. Their real rectangles are
+    // used instead of estimated CSS footprints so a long scene title, a
+    // wrapped portal preview or a multi-choice word card cannot hide labels.
+    // The stage mutation observer picks up overlays that mount after this
+    // effect, such as the word dock and the scene-word index.
+    const measure = () => {
+      const origin = viewport.getBoundingClientRect();
+      const preview = previewRef.current;
+      const dynamicOverlays = [
+        legend,
+        conversation,
+        preview,
+        stage?.querySelector<HTMLElement>(":scope > .word-dock"),
+        stage?.querySelector<HTMLElement>(":scope > .scene-word-index"),
+        stage?.querySelector<HTMLElement>(":scope .scene-depth-status"),
+      ].filter((element, index, all): element is HTMLElement => (
+        Boolean(element) && all.indexOf(element) === index
+      ));
+      for (const overlay of dynamicOverlays) overlayObserver?.observe(overlay);
+      if (preview && stage) {
+        setStylePropertyIfChanged(stage.style, "--portal-preview-height", `${preview.offsetHeight}px`);
+      }
+      // The map is sized by its actual title, path and zone list, including the
+      // current language and font. Read it only when the controls change size.
+      const box = sceneMinimap?.getBoundingClientRect();
+      const footprint = box && box.width && box.height ? {
+        left: box.left - origin.left - 2, right: box.right - origin.left + 2,
+        top: box.top - origin.top - 2, bottom: box.bottom - origin.top + 2,
+      } : undefined;
+      const previousFootprint = foldedMinimapRef.current;
+      if (previousFootprint?.left !== footprint?.left || previousFootprint?.right !== footprint?.right
+        || previousFootprint?.top !== footprint?.top || previousFootprint?.bottom !== footprint?.bottom) {
+        foldedMinimapRef.current = footprint;
+        requestCameraFrame();
+      }
+      const regions = dynamicOverlays.flatMap(control => {
+        const rect = control.getBoundingClientRect();
+        if (!rect.width || !rect.height) return [];
+        return [{
+          left: rect.left - origin.left, right: rect.right - origin.left,
+          top: rect.top - origin.top, bottom: rect.bottom - origin.top,
+        }];
+      });
+      const previous = upperControlsRef.current;
+      if (previous.length === regions.length && regions.every((r, i) =>
+        r.left === previous[i].left && r.right === previous[i].right
+        && r.top === previous[i].top && r.bottom === previous[i].bottom)) return;
+      upperControlsRef.current = regions;
+      settledLabelLayoutsRef.current.clear();
+      inspectionOriginRef.current = null;
+      requestCameraFrame();
+    };
+    overlayObserver = new ResizeObserver(measure);
+    measure();
+    overlayObserver.observe(viewport);
+    for (const overlay of [legend, conversation, sceneMinimap]) {
+      if (overlay) overlayObserver.observe(overlay);
+    }
+    const mutations = stage ? new MutationObserver(() => measure()) : null;
+    if (mutations && stage) mutations.observe(stage, { childList: true });
+    return () => {
+      overlayObserver?.disconnect();
+      overlayObserver = undefined;
+      mutations?.disconnect();
+    };
+  }, [viewerInteractive, minimapCollapsed, hasPortalPreview, requestCameraFrame]);
+
+  useLayoutEffect(() => {
+    const previousPhase = transitionPhaseRef.current;
+    transitionPhaseRef.current = transitionPhase;
+    if (previousPhase !== transitionPhase && transitionPhase === "active") {
+      requestCameraFrame();
+    }
+  }, [requestCameraFrame, transitionPhase]);
 
   useLayoutEffect(() => {
     focusedDetailZoneValueRef.current = focusedDetailZone;
     requestCameraFrame();
   }, [focusedDetailZone, requestCameraFrame]);
+
+  // The mini-map reserves less room when collapsed, so words must re-place
+  // as soon as the user folds or unfolds it.
+  useLayoutEffect(() => {
+    if (minimapCollapsedRef.current === minimapCollapsed) return;
+    minimapCollapsedRef.current = minimapCollapsed;
+    requestCameraFrame();
+  }, [minimapCollapsed, requestCameraFrame]);
 
   // Category regions mount after the first scene frame. A layout effect gives
   // each region a concrete camera rectangle before the browser paints, so the
@@ -2033,13 +2465,34 @@ export function SceneViewport({
     if (atlasOverviewMode) requestCameraFrame();
   }, [atlasCategoryId, atlasDistricts, atlasOverviewMode, requestCameraFrame]);
 
-  const stopWheelAnimation = useCallback(() => {
+  useLayoutEffect(() => {
+    if (!atlasOverviewMode) return;
+    const sizes = atlasTitleSizesRef.current;
+    const observer = new ResizeObserver(entries => {
+      let changed = false;
+      for (const { target } of entries) {
+        if (!(target instanceof HTMLButtonElement)) continue;
+        const width = target.offsetWidth, height = target.offsetHeight;
+        const previous = sizes.get(target);
+        if (previous?.width === width && previous.height === height) continue;
+        sizes.set(target, { width, height });
+        changed = true;
+      }
+      if (changed) requestCameraFrame();
+    });
+    for (const region of atlasCategoryElementsRef.current.values()) {
+      if (region.firstElementChild) observer.observe(region.firstElementChild, { box: "border-box" });
+    }
+    return () => observer.disconnect();
+  }, [atlasDistricts, atlasOverviewMode, requestCameraFrame]);
+
+  const stopWheelAnimation = useCallback((keepPortalAim = false) => {
+    if (!keepPortalAim) portalGestureRef.current = null;
     if (wheelAnimationRef.current !== null) {
       cancelAnimationFrame(wheelAnimationRef.current);
       wheelAnimationRef.current = null;
     }
     wheelTargetRef.current = null;
-    wheelFrameTimeRef.current = null;
   }, []);
 
   const cancelCameraAnimation = useCallback(() => {
@@ -2059,11 +2512,6 @@ export function SceneViewport({
     setMotionFrozen(false);
     requestCameraFrame();
   }, [requestCameraFrame]);
-
-  const resetSemanticOverscroll = useCallback(() => {
-    semanticOverscrollRef.current = 0;
-    semanticOverscrollTimestampRef.current = null;
-  }, []);
 
   const resetParentExitHysteresis = useCallback(() => {
     parentExitHysteresisRef.current = createParentExitHysteresisState();
@@ -2088,39 +2536,42 @@ export function SceneViewport({
     }
   }, [scene.parentId]);
 
-  const updateZoomDirection = useCallback((next: "in" | "out" | null) => {
+  const updateZoomDirection = useCallback((next: "in" | "out" | null, manual = false) => {
+    // On either leg of a manual zoom gesture, recheck the last painted slots
+    // against the new camera before looking on the other side of an object.
+    retainManualZoomSlotsRef.current = manual && next !== null;
     const previous = zoomDirectionRef.current;
-    if (shouldResetLabelPlacementMemory(previous, next)) {
+    if (!manual && shouldResetLabelPlacementMemory(previous, next)) {
       labelPlacementOffsetsRef.current.clear();
     }
     zoomDirectionRef.current = next;
   }, []);
 
   useEffect(() => {
-    resetSemanticOverscroll();
     resetParentExitHysteresis();
-  }, [resetParentExitHysteresis, resetSemanticOverscroll, scene.id]);
+  }, [resetParentExitHysteresis, scene.id]);
 
-  useEffect(() => {
-    if (encounterTick > 0) requestCameraFrame();
-  }, [encounterTick, requestCameraFrame]);
-
-  const resetCamera = useCallback(() => {
+  const resetCamera = useCallback((framing: "fit" | "entry" = "fit") => {
     const viewport = viewportRef.current;
     if (!viewport || committingRef.current) return;
-    resetSemanticOverscroll();
     resetParentExitHysteresis();
+    stationaryWordViewRef.current = null;
     labelPlacementOffsetsRef.current.clear();
+    settledLabelLayoutsRef.current.clear();
+    inspectionOriginRef.current = null;
     stopWheelAnimation();
     cancelCameraAnimation();
-    const fittedCamera = fittedSceneCamera(
-      scene,
-      { width: viewport.clientWidth, height: viewport.clientHeight },
-    );
-    fittedViewportSizeRef.current = {
+    const size = {
       width: viewport.clientWidth,
       height: viewport.clientHeight,
     };
+    let fittedCamera = fittedSceneCamera(scene, size);
+    const fitPhoto = usesPortraitPhotoBounds(scene, size);
+    if (fitPhoto || scene.id === "airport") {
+      fittedCamera = framing === "entry" ? sceneEntryCamera(scene, size) : fullyFittedSceneCamera(scene, size);
+    }
+    fittedViewportSizeRef.current = { ...size, followEntry: framing === "entry" };
+    viewport.toggleAttribute("data-portrait-room", fitPhoto);
     const continuityView = initialViewRef.current;
     initialViewRef.current = undefined;
     continuityWheelGuardRef.current = {
@@ -2131,7 +2582,7 @@ export function SceneViewport({
     continuitySettlingRef.current = Boolean(continuityView && !reducedContinuityAtMount);
     setMotionFrozen(continuitySettlingRef.current);
     continuityProgressRef.current = continuityView?.direction === "back" && continuityView.tileScene ? 1 : 0;
-    zoomFocusRef.current = { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 };
+    zoomFocusRef.current = { x: size.width / 2, y: size.height / 2 };
     updateZoomDirection(null);
     portalCandidateRef.current = null;
     // ResizeObserver can fire just after keyboard focus enters a portal. Keep
@@ -2141,11 +2592,11 @@ export function SceneViewport({
       && document.activeElement.matches(".scene-hotspot");
     if (!portalHasFocus && !continuityView) showPortalPreview(null);
     requestCameraFrame();
-  }, [cancelCameraAnimation, reducedContinuityAtMount, requestCameraFrame, resetParentExitHysteresis, resetSemanticOverscroll, scene, showPortalPreview, stopWheelAnimation, updateZoomDirection]);
+  }, [cancelCameraAnimation, reducedContinuityAtMount, requestCameraFrame, resetParentExitHysteresis, scene, showPortalPreview, stopWheelAnimation, updateZoomDirection]);
 
   const beginPortalTransition = useCallback((
     portal: ScenePortal,
-    source: "zoom" | "pointer" | "keyboard",
+    source: "pointer" | "keyboard",
   ) => {
     const viewport = viewportRef.current;
     if (!viewport || committingRef.current || interactionLocked) return;
@@ -2197,7 +2648,6 @@ export function SceneViewport({
       viewport.clientHeight / portal.height,
     ) / start.fit;
     const targetScale = Math.max(
-      start.scale + 0.28,
       (portal.enterScale ?? 3.6) + 0.38,
       portalCoverScale * 1.025,
     );
@@ -2211,17 +2661,12 @@ export function SceneViewport({
     // The three explicit compositor yields below already preserve the exact
     // portal-cover frame. Keep the visible approach brisk; the independent
     // 180ms wheel guard still prevents the entering gesture from reversing.
-    const duration = source === "zoom" ? 90 : readiness === "warm" ? 110 : 130;
+    const duration = readiness === "warm" ? 110 : 130;
     const startedAt = performance.now();
     const animate = (now: number) => {
-      const linear = Math.min(1, (now - startedAt) / duration);
+      const linear = cameraAnimationProgress(now, startedAt, duration);
       const eased = 1 - (1 - linear) ** 3;
-      cameraRef.current = {
-        fit: start.fit,
-        scale: start.scale + (target.scale - start.scale) * eased,
-        x: start.x + (target.x - start.x) * eased,
-        y: start.y + (target.y - start.y) * eased,
-      };
+      cameraRef.current = { ...interpolateZoomCamera(start, target, eased), fit: start.fit };
       requestCameraFrame();
       if (linear < 1) {
         cameraAnimationRef.current = requestAnimationFrame(animate);
@@ -2330,21 +2775,6 @@ export function SceneViewport({
     const now = performance.now();
     if (now - lastNavigationRef.current < 350) return;
     const camera = cameraRef.current;
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    const focus = zoomFocusRef.current ?? { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 };
-    const candidate = portalCandidateRef.current ?? portalAtScreenPoint(scene.portals, camera, focus);
-    const portal = sceneUsesWheelPortalEntry(scene.id)
-      && zoomDirectionRef.current === "in"
-      && candidate
-      && camera.scale >= (candidate.enterScale ?? 3.6)
-      ? candidate
-      : undefined;
-    if (portal) {
-      lastNavigationRef.current = now;
-      beginPortalTransition(portal, "zoom");
-      return;
-    }
     if (
       scene.parentId
       && parentExitReadyRef.current
@@ -2355,7 +2785,7 @@ export function SceneViewport({
       resetParentExitHysteresis();
       onExitScene();
     }
-  }, [beginPortalTransition, onExitScene, resetParentExitHysteresis, scene.id, scene.parentId, scene.portals]);
+  }, [onExitScene, resetParentExitHysteresis, scene.parentId]);
 
   const scheduleNavigationCheck = useCallback(() => {
     if (navigationFrameRef.current !== null) return;
@@ -2365,82 +2795,38 @@ export function SceneViewport({
     });
   }, [evaluateNavigation]);
 
-  const trySemanticOverscroll = useCallback((
-    point: Point,
-    factor: number,
-    portal: ScenePortal | undefined,
-  ): boolean => {
-    // A spatial zoom must never turn into a semantic-world jump merely because
-    // the scene has some other portal. Only an explicit semantic bridge may
-    // call the semantic plane; the current product has no such spatial bridge.
-    // A portal under the focal point is left to evaluateNavigation, which owns
-    // the scene entry and keeps the object under the user's cursor.
-    if (!portal || scene.portals.length === 0) {
-      resetSemanticOverscroll();
-      return false;
-    }
+  const portalForZoom = useCallback((input: ZoomInput, camera: Camera, point: Point, previousPoint = point) => {
     const now = performance.now();
-    const result = advanceSemanticOverscroll(
-      semanticOverscrollRef.current,
-      factor,
-      cameraRef.current.scale >= maximumSceneCameraScale(cameraRef.current.fit) - 0.02,
-      Boolean(portal),
-      semanticOverscrollTimestampRef.current === null
-        ? Number.POSITIVE_INFINITY
-        : now - semanticOverscrollTimestampRef.current,
-      scene.portals.length > 0,
-    );
-    semanticOverscrollRef.current = result.accumulated;
-    semanticOverscrollTimestampRef.current = result.accumulated > 0 ? now : null;
-    if (!result.trigger || !onExploreSemanticPlane) return false;
-
-    const activeIds = new Set(
-      [...(labelLayerRef.current?.querySelectorAll<HTMLElement>(
-        '.word-label[data-interactive="true"]',
-      ) ?? [])].map((element) => element.dataset.labelId),
-    );
-    const nearest = scene.labels
-      .filter((label) => label.lexemeId && activeIds.has(label.id))
-      .map((label) => ({
-        label,
-        distance: distance(projectScenePointToScreen(label, cameraRef.current), point),
-      }))
-      .filter(({ distance: labelDistance }) => labelDistance <= 190)
-      .sort((a, b) => a.distance - b.distance)[0]?.label ?? null;
-
-    stopWheelAnimation();
-    cancelCameraAnimation();
-    // Semantic overscroll is the tail of an inward spatial gesture. Preserve
-    // that direction while the overlay is open so the first outward gesture
-    // after returning clears the inward-only callout placement memory.
-    updateZoomDirection("in");
-    onExploreSemanticPlane(nearest, "zoom");
-    return true;
-  }, [cancelCameraAnimation, onExploreSemanticPlane, resetSemanticOverscroll, scene.labels, scene.portals, stopWheelAnimation, updateZoomDirection]);
+    const gesture = portalGestureRef.current;
+    const continuing = gesture && gesture.input === input && input !== "step"
+      && (input === "pinch" || now - gesture.lastInputAt < DEFAULT_PARENT_EXIT_HYSTERESIS_POLICY.gestureGapMs);
+    // Camera clamping can move a narrow belt away from stationary fingers.
+    // Measure intentional retargeting from the original aim, not the last sample.
+    if (continuing && distance(gesture.origin, point) <= PORTAL_AIM_SLOP) {
+      gesture.lastInputAt = now;
+      return gesture.portal;
+    }
+    const origin = continuing || distance(previousPoint, point) > PORTAL_AIM_SLOP ? point : previousPoint;
+    const portal = portalAtScreenPoint(scene.portals, camera, origin);
+    portalGestureRef.current = { input, origin, portal, lastInputAt: now };
+    return portal;
+  }, [scene.portals]);
 
   const zoomAt = useCallback(
-    (point: Point, factor: number, previousPoint: Point = point) => {
+    (point: Point, factor: number, input: ZoomInput, previousPoint: Point = point) => {
       if (!viewerInteractive || committingRef.current || continuitySettlingRef.current) return;
-      if (factor <= 1) resetSemanticOverscroll();
-      stopWheelAnimation();
+      stopWheelAnimation(true);
       cancelCameraAnimation();
       const camera = cameraRef.current;
-      const previousFocus = zoomFocusRef.current;
       const minimum = scene.parentId ? 0.68 : 0.9;
       const nextScale = Math.min(
-        maximumSceneCameraScale(camera.fit),
+        cameraPrecisionLimit(camera.fit, scene.width, scene.height),
         Math.max(minimum, camera.scale * factor),
       );
       sampleParentExitHysteresis(factor, nextScale);
-      const semanticPortal = factor > 1 && sceneUsesWheelPortalEntry(scene.id)
-        ? portalAtScreenPoint(scene.portals, camera, previousPoint)
-        : undefined;
-      if (trySemanticOverscroll(point, factor, semanticPortal)) return;
-      if (
-        nextScale === camera.scale
-        && point.x === previousPoint.x
-        && point.y === previousPoint.y
-      ) return;
+      // At either scale limit the input can still nominate a portal or request
+      // a parent exit. Only a stationary, neutral sample has nothing to do.
+      if (factor === 1 && point.x === previousPoint.x && point.y === previousPoint.y) return;
       const ratio = nextScale / camera.scale;
       const nextCamera = {
         ...camera,
@@ -2450,24 +2836,25 @@ export function SceneViewport({
       };
       cameraRef.current = nextCamera;
       zoomFocusRef.current = point;
-      if (factor > 1) updateZoomDirection("in");
-      else if (factor < 1) updateZoomDirection("out");
+      if (factor > 1) updateZoomDirection("in", true);
+      else if (factor < 1) updateZoomDirection("out", true);
       else updateZoomDirection(null);
       if (factor > 1) {
-        const portal = portalAtScreenPoint(scene.portals, camera, previousPoint)
-          ?? portalAtScreenPoint(scene.portals, nextCamera, point);
+        const portal = portalForZoom(input, camera, point, previousPoint);
         if (portal) {
           portalCandidateRef.current = portal;
           showPortalPreview(portal);
-        } else if (!previousFocus || distance(previousFocus, point) > 16) {
+          if (scene.parentId && nextScale < 2.65) void onPrefetchScene(portal.childSceneId);
+        } else {
           portalCandidateRef.current = null;
           showPortalPreview(null);
         }
       } else if (factor < 1) {
+        portalGestureRef.current = null;
         portalCandidateRef.current = null;
         if (nextScale < 2.45) showPortalPreview(null);
       } else {
-        const portal = portalAtScreenPoint(scene.portals, nextCamera, point);
+        const portal = portalForZoom(input, camera, point, previousPoint);
         portalCandidateRef.current = portal ?? null;
         showPortalPreview(portal ?? null);
       }
@@ -2485,14 +2872,14 @@ export function SceneViewport({
         onPrefetchScene(scene.parentId);
       }
       requestCameraFrame();
-      scheduleNavigationCheck();
+      if (input === "pinch") evaluateNavigation();
+      else scheduleNavigationCheck();
     },
-    [cancelCameraAnimation, resetSemanticOverscroll, sampleParentExitHysteresis, viewerInteractive, onPrefetchScene, requestCameraFrame, requestContinuousTile, scene.id, scene.parentId, scene.portals, scheduleNavigationCheck, showPortalPreview, stopWheelAnimation, trySemanticOverscroll, updateZoomDirection],
+    [cancelCameraAnimation, evaluateNavigation, portalForZoom, sampleParentExitHysteresis, viewerInteractive, onPrefetchScene, requestCameraFrame, requestContinuousTile, scene.width, scene.height, scene.parentId, scheduleNavigationCheck, showPortalPreview, stopWheelAnimation, updateZoomDirection],
   );
 
-  const queueWheelZoom = useCallback((point: Point, factor: number) => {
+  const queueWheelZoom = useCallback((point: Point, factor: number, input: "wheel" | "step") => {
     if (!viewerInteractive || committingRef.current || continuitySettlingRef.current) return;
-    if (factor <= 1) resetSemanticOverscroll();
     if (navigationFrameRef.current !== null) {
       cancelAnimationFrame(navigationFrameRef.current);
       navigationFrameRef.current = null;
@@ -2500,10 +2887,9 @@ export function SceneViewport({
     cancelCameraAnimation();
 
     const base = wheelTargetRef.current ?? cameraRef.current;
-    const previousFocus = zoomFocusRef.current;
     const minimum = scene.parentId ? 0.68 : 0.9;
     const nextScale = Math.min(
-      maximumSceneCameraScale(base.fit),
+      cameraPrecisionLimit(base.fit, scene.width, scene.height),
       Math.max(minimum, base.scale * factor),
     );
     sampleParentExitHysteresis(factor, nextScale);
@@ -2514,29 +2900,24 @@ export function SceneViewport({
       x: point.x - (point.x - base.x) * ratio,
       y: point.y - (point.y - base.y) * ratio,
     });
-    const semanticPortal = factor > 1 && sceneUsesWheelPortalEntry(scene.id)
-      ? portalAtScreenPoint(scene.portals, cameraRef.current, point)
-        ?? portalAtScreenPoint(scene.portals, base, point)
-        ?? portalAtScreenPoint(scene.portals, target, point)
-      : undefined;
-    if (trySemanticOverscroll(point, factor, semanticPortal)) return;
     wheelTargetRef.current = target;
     zoomFocusRef.current = point;
-    if (factor > 1) updateZoomDirection("in");
-    else if (factor < 1) updateZoomDirection("out");
+    if (factor > 1) updateZoomDirection("in", true);
+    else if (factor < 1) updateZoomDirection("out", true);
 
     if (factor > 1) {
-      const portal = portalAtScreenPoint(scene.portals, base, point)
-        ?? portalAtScreenPoint(scene.portals, target, point);
+      const portal = portalForZoom(input, cameraRef.current, point);
       if (portal) {
         portalCandidateRef.current = portal;
         showPortalPreview(portal);
         if (target.scale >= 2.65) requestContinuousTile(portal);
-      } else if (!previousFocus || distance(previousFocus, point) > 16) {
+        else if (scene.parentId) void onPrefetchScene(portal.childSceneId);
+      } else {
         portalCandidateRef.current = null;
         showPortalPreview(null);
       }
     } else if (factor < 1) {
+      portalGestureRef.current = null;
       portalCandidateRef.current = null;
       if (target.scale < 2.45) showPortalPreview(null);
       if (
@@ -2549,44 +2930,53 @@ export function SceneViewport({
       }
     }
 
-    // Coalesce threshold checks to the next paint. There is no post-input
-    // dwell: once the camera crosses a portal/exit threshold the navigation
-    // can commit on that frame.
+    // The independent outward gesture commits when the painted camera reaches the overview.
     scheduleNavigationCheck();
 
     if (wheelAnimationRef.current !== null) return;
+    let motion: { from: Camera; to: Camera; startedAt: number } | null = null;
+    let previousFrameTime: number | null = null;
     const animate = (now: number) => {
       const nextTarget = wheelTargetRef.current;
-      if (!nextTarget || committingRef.current) {
+      const viewport = viewportRef.current;
+      if (!nextTarget || committingRef.current || !viewport) {
         wheelAnimationRef.current = null;
-        wheelFrameTimeRef.current = null;
         return;
       }
-      const previousTime = wheelFrameTimeRef.current ?? now - 16;
-      wheelFrameTimeRef.current = now;
       const current = cameraRef.current;
-      const smoothed = smoothCameraTowards(
-        current,
-        nextTarget,
-        // Exponential smoothing is bounded for any elapsed time. Clipping a
-        // delayed frame to 34ms makes slow devices chase an artificial clock
-        // and render extra catch-up frames after wheel input has stopped.
-        Math.max(0, now - previousTime),
-        WHEEL_RESPONSE_MS,
-      );
-      const settled = (
-        Math.abs(smoothed.x - nextTarget.x) <= WHEEL_POSITION_EPSILON
-        && Math.abs(smoothed.y - nextTarget.y) <= WHEEL_POSITION_EPSILON
-        && Math.abs(Math.log(smoothed.scale / nextTarget.scale)) <= WHEEL_SCALE_EPSILON
-      );
-      cameraRef.current = settled
-        ? { ...nextTarget }
-        : { ...smoothed, fit: nextTarget.fit };
+      if (!motion || motion.to.scale !== nextTarget.scale
+        || motion.to.x !== nextTarget.x || motion.to.y !== nextTarget.y) {
+        motion = { from: current, to: nextTarget, startedAt: previousFrameTime ?? now - 16 };
+      }
+      previousFrameTime = now;
+      const width = viewport.clientWidth;
+      const height = viewport.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      const target = clampCamera(nextTarget, width, height);
+      const progress = cameraAnimationProgress(now, motion.startedAt, WHEEL_SETTLE_MS);
+      const proposed = progress === 1 ? target : clampCamera({
+        ...interpolateZoomCamera(motion.from, target, 1 - (1 - progress) ** 4),
+        fit: target.fit,
+      }, width, height);
+      // Only the clamped outermost overview uses the shorter finish. Inverse
+      // wheel steps can return to fit a fraction below 1 while captions are
+      // still moving back into their original slots.
+      const outward = target.scale < motion.from.scale;
+      const atMinimum = outward && target.scale === minimum;
+      // Let a returning view paint its subpixel approach before restoring the
+      // saved layout, even when a browser frame was missed near the end.
+      const settleFrom = outward && !atMinimum ? current : proposed;
+      const scale = settleFrom.fit * settleFrom.scale;
+      const targetScale = target.fit * target.scale;
+      const dx = visibleAxisTravel(settleFrom.x, target.x, scale, targetScale, scene.width, width);
+      const dy = visibleAxisTravel(settleFrom.y, target.y, scale, targetScale, scene.height, height);
+      const settled = progress === 1 || Math.hypot(dx, dy) * dpr < (atMinimum ? 4 : 1);
+      const camera = settled ? target : proposed;
       if (frameRef.current !== null) {
         cancelAnimationFrame(frameRef.current);
         frameRef.current = null;
       }
-      applyCamera();
+      framePainterRef.current({ camera, width, height, dpr, settled });
       scheduleNavigationCheck();
       if (!settled) {
         wheelAnimationRef.current = requestAnimationFrame(animate);
@@ -2594,10 +2984,9 @@ export function SceneViewport({
       }
       wheelAnimationRef.current = null;
       wheelTargetRef.current = null;
-      wheelFrameTimeRef.current = null;
     };
     wheelAnimationRef.current = requestAnimationFrame(animate);
-  }, [applyCamera, cancelCameraAnimation, clampCamera, onPrefetchScene, requestContinuousTile, resetSemanticOverscroll, sampleParentExitHysteresis, scene.id, scene.parentId, scene.portals, scheduleNavigationCheck, showPortalPreview, trySemanticOverscroll, updateZoomDirection, viewerInteractive]);
+  }, [cancelCameraAnimation, clampCamera, onPrefetchScene, portalForZoom, requestContinuousTile, sampleParentExitHysteresis, scene.height, scene.parentId, scene.width, scheduleNavigationCheck, showPortalPreview, updateZoomDirection, viewerInteractive]);
 
   const focusVocabularyTarget = useCallback((
     fallbackLabelId: string,
@@ -2639,7 +3028,7 @@ export function SceneViewport({
     const defaultRevealScale = nextLod >= 2
       ? VOCABULARY_REVEAL_SCALE[nextLod as 2 | 3 | 4]
       : start.scale + 0.28;
-    const maximumScale = maximumSceneCameraScale(start.fit);
+    const maximumScale = sceneDetailScale(start.fit);
     const targetScale = element.dataset.cueSource === "authored-zone"
       ? Math.min(maximumScale, Math.max(start.scale + 0.28, authoredTarget))
       : Math.min(
@@ -2695,7 +3084,7 @@ export function SceneViewport({
     const startedAt = performance.now();
     const duration = 240;
     const animate = (now: number) => {
-      const linear = Math.min(1, (now - startedAt) / duration);
+      const linear = cameraAnimationProgress(now, startedAt, duration);
       const eased = 1 - (1 - linear) ** 3;
       cameraRef.current = {
         fit: start.fit,
@@ -2729,30 +3118,40 @@ export function SceneViewport({
       || !Number.isFinite(focusTarget.targetScale)
     ) return false;
 
+    if (focusTarget.kind === "word" && sharedById?.has(focusTarget.labelId)) {
+      const label = labelsById.get(focusTarget.labelId);
+      if (label) reportClickedLabel(label);
+    }
+    if (focusTarget.atlasDistrictId) activateAtlasCategory(focusTarget.atlasDistrictId);
     stopWheelAnimation();
     cancelCameraAnimation();
-    resetSemanticOverscroll();
     resetParentExitHysteresis();
     portalCandidateRef.current = null;
     showPortalPreview(null);
     updateZoomDirection("in");
+    stationaryWordViewRef.current = null;
     labelPlacementOffsetsRef.current.clear();
     zoomFocusRef.current = { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 };
     lastNavigationRef.current = performance.now();
 
     const start = { ...cameraRef.current };
+    const viewportSize = { width: viewport.clientWidth, height: viewport.clientHeight };
+    // On a narrow phone, a room may already open beyond a word's authored
+    // scale. Give object searches a closer view without compounding repeat searches.
+    const detailScale = focusTarget.kind === "word" && usesPortraitPhotoBounds(scene, viewportSize)
+      ? sceneEntryCamera(scene, viewportSize).scale * 1.2 : 1;
     let targetScale = Math.min(
-      maximumSceneCameraScale(start.fit),
-      Math.max(start.scale, focusTarget.targetScale),
+      cameraPrecisionLimit(start.fit, scene.width, scene.height),
+      Math.max(start.scale, focusTarget.targetScale, detailScale),
     );
-    const focusedZone = scene.detailZones?.find(({ id }) => id === focusTarget.id);
+    const focusedZone = scene.detailZones?.find(({ id }) => id === focusTarget.zoneId);
     // The state update that marks a zone active lands after this pointer event,
     // while the camera animation can already be producing frames. Mirror the
     // event's exact zone into the mutable frame ref immediately so the first
     // focused frame promotes and mounts that crop's labels instead of briefly
     // laying out the previous (or null) zone.
     focusedDetailZoneValueRef.current = focusedZone ?? null;
-    if (focusedZone && focusedZone.labelIds.length > 1) {
+    if (focusTarget.kind === "region" && focusedZone && focusedZone.labelIds.length > 1) {
       const points = focusedZone.labelIds
         .map((labelId) => labelsById.get(labelId))
         .filter((label): label is Label => Boolean(label));
@@ -2789,6 +3188,18 @@ export function SceneViewport({
     });
     const applyTarget = () => {
       cameraRef.current = target;
+      // A reader can dismiss the card while the index camera is still moving.
+      // Keep the searched object in the settled frame, even after a quick close.
+      if (focusTarget.kind === "word" && !atlasOverviewMode
+        && (!selectedLabelIdRef.current || selectedLabelIdRef.current === focusTarget.labelId)) {
+        stationaryWordViewRef.current = {
+          camera: target,
+          viewportWidth: viewportSize.width,
+          viewportHeight: viewportSize.height,
+          meaningVisible: meaningVisibleRef.current,
+          placementLabelId: focusTarget.labelId,
+        };
+      }
       requestCameraFrame();
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -2799,7 +3210,7 @@ export function SceneViewport({
     const startedAt = performance.now();
     const duration = source === "keyboard" ? 220 : 260;
     const animate = (now: number) => {
-      const progress = Math.min(1, (now - startedAt) / duration);
+      const progress = cameraAnimationProgress(now, startedAt, duration);
       const eased = 1 - (1 - progress) ** 3;
       cameraRef.current = clampCamera({
         fit: start.fit,
@@ -2817,7 +3228,7 @@ export function SceneViewport({
     };
     cameraAnimationRef.current = requestAnimationFrame(animate);
     return true;
-  }, [cancelCameraAnimation, clampCamera, labelsById, requestCameraFrame, resetParentExitHysteresis, resetSemanticOverscroll, scene.detailZones, showPortalPreview, stopWheelAnimation, updateZoomDirection, viewerInteractive]);
+  }, [activateAtlasCategory, atlasOverviewMode, cancelCameraAnimation, clampCamera, labelsById, reportClickedLabel, requestCameraFrame, resetParentExitHysteresis, scene, sharedById, showPortalPreview, stopWheelAnimation, updateZoomDirection, viewerInteractive]);
 
   useEffect(() => {
     if (!onFocusTargetNavigatorReady) return;
@@ -2826,13 +3237,24 @@ export function SceneViewport({
   }, [focusSceneTarget, onFocusTargetNavigatorReady]);
 
   useEffect(() => {
+    const view = stationaryWordViewRef.current;
+    const state = labelPaintStateRef.current;
+    if (selectedLabelId && view?.pointerLabelId !== selectedLabelId) {
+      stationaryWordViewRef.current = null;
+    } else if (!selectedLabelId && !view && !atlasOverviewMode && state?.placementLabelId
+      && state.placementLabelId === selectedLabelIdRef.current) {
+      // Closing a search result leaves the reader on this photograph. Give
+      // its dot the same slot until the camera, viewport or language changes.
+      stationaryWordViewRef.current = stationaryLabelView(state);
+    }
     selectedLabelIdRef.current = selectedLabelId && labelsById.has(selectedLabelId)
       ? selectedLabelId
       : null;
     requestCameraFrame();
-  }, [labelsById, requestCameraFrame, selectedLabelId]);
+  }, [atlasOverviewMode, labelsById, requestCameraFrame, selectedLabelId]);
 
   useEffect(() => {
+    stationaryWordViewRef.current = null;
     selectedLabelIdRef.current = null;
     pendingKeyboardFocusLabelIdRef.current = null;
     pendingKeyboardFocusBatchLabelIdsRef.current = [];
@@ -2852,22 +3274,23 @@ export function SceneViewport({
       // Hide the old frame synchronously with the panel render. The queued
       // camera pass will restore the labels after the index closes, but no
       // stale pill can flash beneath the panel during that first paint.
+      hoveredLabelIdRef.current = null;
+      if (viewportRef.current) viewportRef.current.style.removeProperty("cursor");
       for (const element of labelElementsRef.current.values()) {
-        setDatasetValueIfChanged(element, "visible", "false");
-        setDatasetValueIfChanged(element, "interactive", "false");
-        setAttributeIfChanged(element, "aria-hidden", "true");
-        if (element.tabIndex !== -1) element.tabIndex = -1;
+        syncWordMirror(element, false, false, false);
       }
     }
     requestCameraFrame();
   }, [focusedDetailZoneId, requestCameraFrame, wordIndexOpen]);
 
-  useEffect(() => {
+  // Install the entry camera before the first animation frame can paint or
+  // accept input. The authored image dimensions may exceed the viewport.
+  useLayoutEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     if (initializedSceneRef.current !== scene.id) {
       initializedSceneRef.current = scene.id;
-      resetCamera();
+      resetCamera("entry");
       const continuityView = initialView;
       if (continuityView) {
         const target = continuityView.settledCamera ?? fittedSceneCamera(
@@ -2892,7 +3315,7 @@ export function SceneViewport({
           // immediately reversing scene ownership.
           const duration = continuityView.direction === "back" ? 80 : 60;
           const animate = (now: number) => {
-            const linear = Math.min(1, (now - startedAt) / duration);
+            const linear = cameraAnimationProgress(now, startedAt, duration);
             const eased = 1 - (1 - linear) ** 3;
             cameraRef.current = {
               fit: start.fit + (target.fit - start.fit) * eased,
@@ -2930,13 +3353,9 @@ export function SceneViewport({
       }
     }
     let resizeFrame: number | null = null;
+    let pendingSize: FrameSize;
     const reconcileViewportSize = () => {
       resizeFrame = null;
-      const previousSize = fittedViewportSizeRef.current;
-      if (
-        previousSize?.width === viewport.clientWidth
-        && previousSize.height === viewport.clientHeight
-      ) return;
       const cameraBusy = continuitySettlingRef.current
         || committingRef.current
         || wheelAnimationRef.current !== null
@@ -2946,10 +3365,48 @@ export function SceneViewport({
         resizeFrame = requestAnimationFrame(reconcileViewportSize);
         return;
       }
-      resetCamera();
+      const previousSize = fittedViewportSizeRef.current;
+      const size = pendingSize;
+      if (!previousSize || !usesPortraitPhotoBounds(scene, previousSize) || !usesPortraitPhotoBounds(scene, size)) {
+        resetCamera();
+        return;
+      }
+      const current = cameraRef.current;
+      const entry = sceneEntryCamera(scene, previousSize);
+      if (
+        previousSize.followEntry
+        && Math.abs(current.scale - entry.scale) < 0.000001
+        && Math.abs(current.x - entry.x) < 0.01
+        && Math.abs(current.y - entry.y) < 0.01
+      ) {
+        resetCamera("entry");
+        return;
+      }
+      // Fit and user-adjusted views retain their zoom and the scene point at
+      // the viewport center as the available space changes.
+      const fit = fitScale(scene.width, scene.height, size.width, size.height);
+      const ratio = fit / current.fit;
+      cameraRef.current = {
+        ...current,
+        fit,
+        x: size.width / 2 - (previousSize.width / 2 - current.x) * ratio,
+        y: size.height / 2 - (previousSize.height / 2 - current.y) * ratio,
+      };
+      fittedViewportSizeRef.current = { ...size, followEntry: false };
+      requestCameraFrame();
     };
     const observer = new ResizeObserver(() => {
-      if (resizeFrame === null) resizeFrame = requestAnimationFrame(reconcileViewportSize);
+      const previousSize = fittedViewportSizeRef.current;
+      if (previousSize?.width === viewport.clientWidth && previousSize.height === viewport.clientHeight) {
+        if (resizeFrame === null) return;
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = null;
+        pendingSize = previousSize;
+      } else {
+        pendingSize = { width: viewport.clientWidth, height: viewport.clientHeight };
+        if (resizeFrame === null) resizeFrame = requestAnimationFrame(reconcileViewportSize);
+      }
+      viewport.toggleAttribute("data-portrait-room", usesPortraitPhotoBounds(scene, pendingSize));
     });
     observer.observe(viewport);
     return () => {
@@ -2958,10 +3415,19 @@ export function SceneViewport({
     };
   }, [initialView, reducedContinuityAtMount, requestCameraFrame, resetCamera, resetParentExitHysteresis, scene]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const wasInteractive = viewerInteractiveRef.current;
     viewerInteractiveRef.current = viewerInteractive;
+    if (meaningVisibleRef.current !== meaningVisible) retainManualZoomSlotsRef.current = false;
     meaningVisibleRef.current = meaningVisible;
-    requestCameraFrame();
+    if (viewerInteractive && !wasInteractive) {
+      // The first clickable frame must use the settled camera for both the
+      // photograph and its words, even if an animation frame is still queued.
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      framePainterRef.current();
+    } else {
+      requestCameraFrame();
+    }
   }, [meaningVisible, requestCameraFrame, viewerInteractive]);
 
   useEffect(() => {
@@ -2981,9 +3447,9 @@ export function SceneViewport({
       const point = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
       const factor = wheelZoomFactor(event.deltaY, event.deltaMode, viewport.clientHeight);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        zoomAt(point, factor);
+        zoomAt(point, factor, "wheel");
       } else {
-        queueWheelZoom(point, factor);
+        queueWheelZoom(point, factor, "wheel");
       }
     };
     viewport.addEventListener("wheel", onWheel, { passive: false });
@@ -2995,40 +3461,142 @@ export function SceneViewport({
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
       if (cameraAnimationRef.current !== null) cancelAnimationFrame(cameraAnimationRef.current);
       if (wheelAnimationRef.current !== null) cancelAnimationFrame(wheelAnimationRef.current);
+      if (pinchFrameRef.current !== null) cancelAnimationFrame(pinchFrameRef.current);
       if (navigationFrameRef.current !== null) cancelAnimationFrame(navigationFrameRef.current);
-      if (encounterDwellRef.current) clearTimeout(encounterDwellRef.current);
+      if (previewDismissTimer.current !== null) clearTimeout(previewDismissTimer.current);
     },
     [],
   );
 
-  const reportClickedLabel = useCallback((label: Label) => {
-    visibleSinceRef.current = new Map(
-      [...visibleSinceRef.current].filter(([id]) => id !== label.id),
-    );
-    if (encounteredLabelIdsRef.current.has(label.id)) return;
-    encounteredLabelIdsRef.current.add(label.id);
-    onLabelEncountered(label);
-  }, [onLabelEncountered]);
+  const paintWordFocus = useCallback((focusedId: string | null) => {
+    const state = labelPaintStateRef.current;
+    if (!state || state.focusedId === focusedId) return;
+    const next = { ...state, focusedId };
+    labelPaintStateRef.current = next;
+    paintLabelCanvas(labelCanvasRef.current, next, labelSemanticStyles);
+  }, [labelSemanticStyles]);
+
+  const focusWord = useCallback((id: string) => {
+    stationaryWordViewRef.current = null;
+    if (atlasOverviewMode) cancelAtlasHover();
+    const state = labelPaintStateRef.current;
+    if (!pendingKeyboardFocusLabelIdRef.current
+      && state?.labels.some((word) => word.id === id && word.interactive)) {
+      // Tabbing between words already on the canvas must preserve their spatial
+      // layout and tab order. Camera movement resumes normal focus retention.
+      stationaryWordViewRef.current = stationaryLabelView(state);
+      paintWordFocus(id);
+    } else {
+      requestCameraFrame();
+    }
+  }, [atlasOverviewMode, cancelAtlasHover, paintWordFocus, requestCameraFrame]);
+
+  const blurWord = useCallback((event: React.FocusEvent<HTMLDivElement>) => {
+    const hadStationaryFocus = stationaryWordViewRef.current !== null;
+    if (!stationaryWordViewRef.current?.pointerLabelId) stationaryWordViewRef.current = null;
+    const next = event.relatedTarget;
+    if (next instanceof HTMLButtonElement && next.dataset.labelId
+      && labelElementsRef.current.get(next.dataset.labelId) === next) return;
+    if (atlasOverviewMode) scheduleAtlasHover(null);
+    if (hadStationaryFocus) paintWordFocus(null);
+    else requestCameraFrame();
+  }, [atlasOverviewMode, paintWordFocus, requestCameraFrame, scheduleAtlasHover]);
+
+  const wordButtons = (
+    <SceneWordButtons labels={labelsForRender} elementsRef={labelElementsRef} styles={labelSemanticStyles}
+      category={atlasOverviewMode ? atlasCategoryId ?? undefined : undefined}
+      bilingual={meaningVisible} reset={resetWordMirror} onMountWords={requestCameraFrame}
+      onFocus={focusWord} onBlur={blurWord}
+      onSelect={id => {
+        const label = labelsById.get(id);
+        if (!label) return;
+        if (atlasOverviewMode) cancelAtlasHover();
+        selectedLabelIdRef.current = id;
+        requestCameraFrame();
+        reportClickedLabel(label);
+        onSelectWord(label);
+      }}
+    />
+  );
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!viewerInteractive || committingRef.current || continuitySettlingRef.current) return;
-    if ((event.target as Element).closest("button")) return;
-    resetSemanticOverscroll();
+    if (pointersRef.current.size > 0) tapStartRef.current = null;
+    const target = event.target as Element;
+    const button = target.closest("button");
+    if (button && !button.matches(".scene-hotspot")) return;
     stopWheelAnimation();
+    portalCandidateRef.current = null;
     cancelCameraAnimation();
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (!button) showPortalPreview(null);
+    // Keep the native button click target while its gestures bubble to the viewport.
+    (button ? target : event.currentTarget).setPointerCapture(event.pointerId);
     const point = { x: event.clientX, y: event.clientY };
+    tapStartRef.current = event.isPrimary && event.button === 0 && pointersRef.current.size === 0
+      ? { pointerId: event.pointerId, ...point }
+      : null;
     pointersRef.current.set(event.pointerId, point);
     previousPointersRef.current.set(event.pointerId, point);
+  };
+
+  const updateCanvasLabelHover = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = labelPaintStateRef.current;
+    if (!state || state.scene !== scene || wordIndexOpen || !viewerInteractive || interactionLocked
+      || committingRef.current || continuitySettlingRef.current) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const hit = sceneWordAtPoint(scene, state.camera, state, event.clientX - bounds.left,
+      event.clientY - bounds.top, "mouse", state.placementLabelId);
+    setStylePropertyIfChanged(event.currentTarget.style, "cursor", hit ? "pointer" : "");
+    // An object without a caption needs the pointer cue, but has no pill to repaint.
+    const nextId = hit && !hit.choices && state.labels.some(item => item.id === hit.label.id) ? hit.label.id : null;
+    if (nextId === hoveredLabelIdRef.current) return;
+    hoveredLabelIdRef.current = nextId;
+    const next = { ...state, hoveredId: nextId };
+    labelPaintStateRef.current = next;
+    paintLabelCanvas(labelCanvasRef.current, next, labelSemanticStyles);
+  };
+
+  // Canvas words are hit-tested by pointer on release. Keyboard users reach the
+  // focusable DOM mirror buttons, whose own click handlers stay in place.
+  const activateCanvasLabel = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = labelPaintStateRef.current;
+    if (!state || state.scene !== scene || wordIndexOpen) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
+    const hit = sceneWordAtPoint(scene, state.camera, state, x, y, event.pointerType, state.placementLabelId);
+    if (!hit) return;
+    const view = stationaryLabelView(state);
+    const select = (label: Label) => {
+      if (atlasOverviewMode) cancelAtlasHover();
+      else stationaryWordViewRef.current = { ...view, pointerLabelId: label.id };
+      selectedLabelIdRef.current = label.id;
+      requestCameraFrame();
+      reportClickedLabel(label);
+      onSelectWord(label);
+    };
+    if (hit.choices) {
+      stationaryWordViewRef.current = view;
+      onSelectSharedPoint?.(hit.choices, select);
+    } else {
+      select(hit.label);
+    }
   };
 
   const updateAtlasCategoryHover = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!atlasOverviewMode || !atlasDistricts || !viewerInteractiveRef.current) return;
     if (pointersRef.current.has(event.pointerId)) return;
     const target = event.target instanceof Element ? event.target : null;
-    const hoveredWord = target?.closest<HTMLElement>("[data-atlas-category-word=\"true\"]");
-    if (hoveredWord?.dataset.categoryId === atlasCategoryId) {
-      cancelAtlasCategoryClose();
+    const nameplate = target?.closest<HTMLElement>(".atlas-category-hit");
+    if (nameplate?.dataset.categoryId) {
+      activateAtlasCategory(nameplate.dataset.categoryId);
+      return;
+    }
+    if (target?.closest("button")) {
+      scheduleAtlasHover(null);
+      return;
+    }
+    if (atlasCategoryId && hoveredLabelIdRef.current) {
+      cancelAtlasHover();
       return;
     }
     const viewportBounds = event.currentTarget.getBoundingClientRect();
@@ -3043,62 +3611,112 @@ export function SceneViewport({
         && point.y >= bounds.y
         && point.y <= bounds.y + bounds.height;
     });
-    if (hoveredDistrict) {
-      activateAtlasCategory(hoveredDistrict.id);
-    } else if (atlasCategoryId) {
-      scheduleAtlasCategoryClose();
+    const districtId = hoveredDistrict?.id ?? null;
+    if (districtId === atlasCategoryId) {
+      cancelAtlasHover();
+    } else if (!atlasCategoryId && districtId) {
+      activateAtlasCategory(districtId);
+    } else {
+      // A placed word can sit across the district boundary from its anchor.
+      // Give the pointer time to reach it before replacing the word layer.
+      scheduleAtlasHover(districtId);
     }
   };
 
+  const applyPinch = () => {
+    pinchFrameRef.current = null;
+    const viewport = viewportRef.current;
+    if (!viewport || pointersRef.current.size !== 2) return;
+    const [[firstId, first], [secondId, second]] = pointersRef.current;
+    const previousFirst = previousPointersRef.current.get(firstId) ?? first;
+    const previousSecond = previousPointersRef.current.get(secondId) ?? second;
+    const bounds = viewport.getBoundingClientRect();
+    const midpoint = (a: Point, b: Point) => ({
+      x: (a.x + b.x) / 2 - bounds.left,
+      y: (a.y + b.y) / 2 - bounds.top,
+    });
+    zoomAt(
+      midpoint(first, second),
+      Math.max(1, distance(first, second)) / Math.max(1, distance(previousFirst, previousSecond)),
+      "pinch",
+      midpoint(previousFirst, previousSecond),
+    );
+    previousPointersRef.current.set(firstId, first);
+    previousPointersRef.current.set(secondId, second);
+  };
+
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointersRef.current.has(event.pointerId)) updateCanvasLabelHover(event);
     if (!pointersRef.current.has(event.pointerId)) {
       updateAtlasCategoryHover(event);
       return;
     }
     if (!viewerInteractive || committingRef.current || continuitySettlingRef.current) return;
     const current = { x: event.clientX, y: event.clientY };
+    const start = tapStartRef.current;
+    if (start && Math.hypot(current.x - start.x, current.y - start.y) > 6) tapStartRef.current = null;
     const previous = previousPointersRef.current.get(event.pointerId) ?? current;
     pointersRef.current.set(event.pointerId, current);
 
-    const points = [...pointersRef.current.entries()];
-    if (points.length === 1) {
-      resetSemanticOverscroll();
+    if (pointersRef.current.size === 2) {
+      // The browser reports each finger separately, even for one symmetric
+      // pinch. Sample the pair together so a half-updated midpoint cannot retarget it.
+      if (pinchFrameRef.current === null) pinchFrameRef.current = requestAnimationFrame(applyPinch);
+      return;
+    }
+    if (pointersRef.current.size === 1) {
       const camera = cameraRef.current;
+      if (current.x !== previous.x || current.y !== previous.y) retainManualZoomSlotsRef.current = false;
       cameraRef.current = {
         ...camera,
         x: camera.x + current.x - previous.x,
         y: camera.y + current.y - previous.y,
       };
       requestCameraFrame();
-    } else if (points.length === 2) {
-      const [[firstId, first], [secondId, second]] = points;
-      const previousFirst = previousPointersRef.current.get(firstId) ?? first;
-      const previousSecond = previousPointersRef.current.get(secondId) ?? second;
-      const previousDistance = Math.max(1, distance(previousFirst, previousSecond));
-      const nextDistance = Math.max(1, distance(first, second));
-      const bounds = event.currentTarget.getBoundingClientRect();
-      const previousCenter = {
-        x: (previousFirst.x + previousSecond.x) / 2 - bounds.left,
-        y: (previousFirst.y + previousSecond.y) / 2 - bounds.top,
-      };
-      const nextCenter = {
-        x: (first.x + second.x) / 2 - bounds.left,
-        y: (first.y + second.y) / 2 - bounds.top,
-      };
-      zoomAt(
-        nextCenter,
-        nextDistance / previousDistance,
-        previousCenter,
-      );
     }
     previousPointersRef.current.set(event.pointerId, current);
   };
 
   const releasePointer = (event: React.PointerEvent<HTMLDivElement>) => {
-    resetSemanticOverscroll();
+    if (!pointersRef.current.has(event.pointerId)) return;
+    if (pointersRef.current.size === 2) {
+      if (pinchFrameRef.current !== null) {
+        cancelAnimationFrame(pinchFrameRef.current);
+        pinchFrameRef.current = null;
+        // Process a final movement that arrived in the same frame as lift.
+        if (event.type === "pointerup") applyPinch();
+      }
+      if (event.type === "pointerup") evaluateNavigation();
+      portalGestureRef.current = null;
+      if (event.type === "pointercancel" && !committingRef.current) {
+        portalCandidateRef.current = null;
+        showPortalPreview(null);
+      }
+    }
+    const start = tapStartRef.current;
+    const isTap = event.type === "pointerup" && start?.pointerId === event.pointerId
+      && Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 6
+      && viewerInteractive && !committingRef.current && !continuitySettlingRef.current && !event.defaultPrevented;
+    const control = (event.target as Element).closest<HTMLElement>("button, a, input, textarea, select");
+    if (control?.matches(".scene-hotspot")) {
+      suppressPortalClickRef.current = !isTap;
+      // Touch target adjustment can send a tap on the surrounding photo to
+      // this button. Only a touch inside the visible marker should enter it.
+      if (isTap && event.pointerType === "touch" && control.closest('[data-sized-marker="true"]')) {
+        const { left, top, right, bottom } = control.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+          suppressPortalClickRef.current = true;
+          activateCanvasLabel(event);
+        }
+      }
+    } else if (isTap && !control) {
+      activateCanvasLabel(event);
+    }
+    tapStartRef.current = null;
     pointersRef.current.delete(event.pointerId);
     previousPointersRef.current.delete(event.pointerId);
-    if (viewerInteractive && !committingRef.current) scheduleNavigationCheck();
+    // A pan has no wheel animation to paint its final, returnable view.
+    if (pointersRef.current.size === 0 && !isTap) requestCameraFrame();
   };
 
   const viewportCenter = () => {
@@ -3108,12 +3726,11 @@ export function SceneViewport({
       : { x: 0, y: 0 };
   };
 
-  const requestSteppedZoom = (factor: number) => {
-    const point = viewportCenter();
+  const requestSteppedZoom = (factor: number, point = viewportCenter()) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      zoomAt(point, factor);
+      zoomAt(point, factor, "step");
     } else {
-      queueWheelZoom(point, factor);
+      queueWheelZoom(point, factor, "step");
     }
   };
 
@@ -3139,31 +3756,40 @@ export function SceneViewport({
         aria-busy={interactionLocked}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerLeave={scheduleAtlasCategoryClose}
+        onPointerLeave={atlasOverviewMode ? (event) => {
+          if (event.pointerType !== "touch") scheduleAtlasHover(null);
+        } : undefined}
         onPointerUp={releasePointer}
         onPointerCancel={releasePointer}
         onLostPointerCapture={releasePointer}
+        onDoubleClick={(event) => {
+          if ((event.target as Element).closest("button, a, input")) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          requestSteppedZoom(2, { x: event.clientX - bounds.left, y: event.clientY - bounds.top });
+        }}
       >
         <div
           ref={surfaceRef}
           className="scene-surface"
-          data-zoom-level={effectiveInitialView ? sceneLodLevel(effectiveInitialView.camera.scale) : 0}
-          data-lod-level={effectiveInitialView ? sceneLodLevel(effectiveInitialView.camera.scale) : 0}
-          data-scene-scale={effectiveInitialView?.camera.scale.toFixed(3)}
+          data-zoom-level={initialSurfaceCamera ? sceneLodLevel(initialSurfaceCamera.scale) : 0}
+          data-lod-level={initialSurfaceCamera ? sceneLodLevel(initialSurfaceCamera.scale) : 0}
+          data-scene-scale={initialSurfaceCamera?.scale.toFixed(3)}
           style={{
             width: scene.width,
             height: scene.height,
-            ...(effectiveInitialView ? {
-              transform: `translate3d(${effectiveInitialView.camera.x}px, ${effectiveInitialView.camera.y}px, 0) scale(${effectiveInitialView.camera.fit * effectiveInitialView.camera.scale})`,
+            ...(initialSurfaceCamera ? {
+              transform: `translate3d(${initialSurfaceCamera.x}px, ${initialSurfaceCamera.y}px, 0) scale(${initialSurfaceCamera.fit * initialSurfaceCamera.scale})`,
             } : {}),
           } as CSSProperties}
         >
           <img
+            ref={sceneArtRef}
             className="scene-art"
             src={activeSceneAsset.src}
             data-asset-tier={renderSceneAssetLoadState.activeTier}
             alt=""
             draggable={false}
+            onLoad={requestCameraFrame}
           />
           {continuousTile ? (
             <div
@@ -3188,13 +3814,14 @@ export function SceneViewport({
               <img
                 className="scene-continuous-tile-art"
                 data-testid="scene-continuous-tile-art"
-                src={continuousTile.scene.asset}
+                src={preparedSceneAsset(continuousTile.scene).src}
                 alt=""
                 draggable={false}
               />
             </div>
           ) : null}
         </div>
+        <canvas ref={magnifiedPhotoRef} className="magnified-scene-art" width={0} height={0} hidden aria-hidden="true" />
         <div
           ref={interactionLayerRef}
           className="scene-interaction-layer"
@@ -3205,7 +3832,7 @@ export function SceneViewport({
           inert={motionFrozen ? true : undefined}
           aria-hidden={motionFrozen ? true : undefined}
         >
-          {atlasOverviewMode && atlasDistricts && !selectedLabelId ? (
+          {atlasOverviewMode && atlasDistricts ? (
             <div
               className="atlas-category-layer"
               data-testid="atlas-category-layer"
@@ -3215,33 +3842,35 @@ export function SceneViewport({
               {atlasDistricts.map((district) => {
                 const active = atlasCategoryId === district.id;
                 return (
-                  <div
-                    key={district.id}
-                    ref={(element) => setAtlasCategoryElement(district.id, element)}
-                    className="atlas-category-region"
-                    data-testid="atlas-category"
-                    data-category-id={district.id}
-                    data-active={String(active)}
-                    data-positioned="false"
-                  >
-                    <button
-                      type="button"
-                      className="atlas-category-hit"
-                      data-testid="atlas-category-hit"
+                  <Fragment key={district.id}>
+                    <div
+                      ref={(element) => setAtlasCategoryElement(district.id, element)}
+                      className="atlas-category-region"
+                      data-testid="atlas-category"
                       data-category-id={district.id}
-                      aria-expanded={active}
-                      aria-label={`${district.label}，${district.translation}，${district.labelCount} 个词。悬停显示该区锚点词`}
-                      disabled={!viewerInteractive}
-                      onFocus={() => activateAtlasCategory(district.id)}
-                      onBlur={scheduleAtlasCategoryClose}
-                      onClick={() => activateAtlasCategory(district.id)}
+                      data-active={String(active)}
+                      data-positioned="false"
                     >
-                      <span className="atlas-category-nameplate" data-testid="atlas-category-nameplate">
-                        <strong>{district.label}</strong>
-                        {meaningVisible ? <small>{district.translation}</small> : null}
-                      </span>
-                    </button>
-                  </div>
+                      <button
+                        type="button"
+                        className="atlas-category-hit"
+                        data-testid="atlas-category-hit"
+                        data-category-id={district.id}
+                        aria-expanded={active}
+                        aria-label={`${district.label}，${district.translation}，${district.labelCount} 个词。选择后显示区内单词`}
+                        disabled={!viewerInteractive}
+                        onFocus={() => activateAtlasCategory(district.id)}
+                        onBlur={() => scheduleAtlasHover(null)}
+                        onClick={() => activateAtlasCategory(district.id)}
+                      >
+                        <span className="atlas-category-nameplate" data-testid="atlas-category-nameplate">
+                          <strong>{district.label}</strong>
+                          {meaningVisible ? <small>{district.translation}</small> : null}
+                        </span>
+                      </button>
+                    </div>
+                    {active ? wordButtons : null}
+                  </Fragment>
                 );
               })}
             </div>
@@ -3314,7 +3943,7 @@ export function SceneViewport({
               key={portal.id}
               className="scene-hotspot-region"
               data-portal-id={portal.id}
-              data-portal-entry-mode={sceneUsesWheelPortalEntry(scene.id) ? "zoom-or-click" : "click"}
+              data-portal-entry-mode="click"
               data-visual-region={portal.sourceVisualRegion}
               data-candidate="false"
             >
@@ -3332,6 +3961,7 @@ export function SceneViewport({
                 aria-describedby={previewPortal?.id === portal.id ? `portal-preview-${scene.id}` : undefined}
                 onClick={(event) => {
                   event.stopPropagation();
+                  if (event.detail !== 0 && suppressPortalClickRef.current) return;
                   beginPortalTransition(portal, event.detail === 0 ? "keyboard" : "pointer");
                 }}
                 onFocus={() => {
@@ -3339,28 +3969,18 @@ export function SceneViewport({
                   requestCameraFrame();
                   requestContinuousTile(portal);
                 }}
-                onBlur={() => {
-                  if (portalCandidateRef.current?.id !== portal.id) {
-                    showPortalPreview(null);
-                    requestCameraFrame();
-                  }
-                }}
                 onPointerEnter={() => {
                   showPortalPreview(portal);
                   requestCameraFrame();
                   requestContinuousTile(portal);
                 }}
-                onPointerLeave={() => {
-                  if (portalCandidateRef.current?.id !== portal.id) {
-                    showPortalPreview(null);
-                    requestCameraFrame();
-                  }
-                }}
+                onPointerLeave={() => leavePortalPreview(portal)}
+                onBlur={() => leavePortalPreview(portal)}
                 aria-label={`进入 ${portalTargetTitles[portal.childSceneId] ?? portal.label}${meaningVisible && portal.translation ? `，${portal.translation}` : ""}`}
               >
-                <span className="scene-hotspot-icon" aria-hidden="true">↘</span>
+                <span className="scene-hotspot-icon" aria-hidden="true">🚪</span>
                 <span className="scene-hotspot-caption" aria-hidden="true">
-                  {sceneUsesWheelPortalEntry(scene.id) ? "继续放大" : "点击进入"}
+                  点击进入
                   {" · "}{portalTargetTitles[portal.childSceneId] ?? portal.label}
                 </span>
               </button>
@@ -3372,67 +3992,15 @@ export function SceneViewport({
           className="label-layer"
           data-testid="scene-label-layer"
           data-coordinate-space="screen"
+          data-paint="canvas"
           data-motion-frozen={String(motionFrozen)}
           inert={motionFrozen ? true : undefined}
           aria-hidden={motionFrozen ? true : undefined}
           aria-label="Words in this scene"
         >
-          {scene.labels.filter((label) => (
-            (!atlasOverviewMode || (!selectedLabelId && activeAtlasLabelIds.has(label.id)))
-            && transitionPhase !== "outgoing" && mountedLabelIds.has(label.id)
-          )).map((label) => {
-            const semanticStyle = labelSemanticStyles.get(label.id);
-            return (
-              <button
-                key={label.id}
-                ref={(element) => {
-                  if (element) {
-                    labelElementsRef.current.set(label.id, element);
-                    if (label.id === pendingKeyboardFocusLabelIdRef.current) {
-                      requestCameraFrame();
-                    }
-                  } else labelElementsRef.current.delete(label.id);
-                }}
-                type="button"
-                className="word-label"
-                data-testid={atlasOverviewMode ? "atlas-category-word" : "word-label"}
-                data-atlas-category-word={atlasOverviewMode ? "true" : undefined}
-                data-category-id={atlasOverviewMode ? atlasCategoryId ?? undefined : undefined}
-                data-label-id={label.id}
-                data-word={label.word}
-                data-lod={label.minLevel ?? 0}
-                data-anchor-x={label.x}
-                data-anchor-y={label.y}
-                data-semantic-group={semanticStyle?.semanticGroup}
-                data-palette-index={semanticStyle?.paletteIndex}
-                data-visible="false"
-                data-interactive="false"
-                data-adaptive="false"
-                tabIndex={-1}
-                aria-hidden="true"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  if (atlasOverviewMode) setAtlasCategoryId(null);
-                  selectedLabelIdRef.current = label.id;
-                  requestCameraFrame();
-                  reportClickedLabel(label);
-                  onSelectWord(label);
-                }}
-                onPointerEnter={atlasOverviewMode ? cancelAtlasCategoryClose : undefined}
-                onPointerLeave={atlasOverviewMode ? scheduleAtlasCategoryClose : undefined}
-                onFocus={atlasOverviewMode ? cancelAtlasCategoryClose : undefined}
-              >
-                {label.word}
-                {meaningVisible ? (
-                  <span className="word-translation" data-testid="word-translation">
-                    {label.translation}
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
+          <span ref={attachLabelCanvas} aria-hidden="true" />
+          {atlasOverviewMode ? null : wordButtons}
         </div>
-        <div className="viewport-vignette" aria-hidden="true" />
       </div>
 
       {viewerInteractive ? (
@@ -3461,22 +4029,36 @@ export function SceneViewport({
           >
             继续放大 · <strong>显示下一批词</strong>
           </button>
-          <aside className="scene-cue-legend" data-testid="scene-cue-legend" aria-label="缩放提示图例">
-            <span><i data-kind="portal" aria-hidden="true" />
-              {sceneUsesWheelPortalEntry(scene.id) ? "继续放大进入细节" : "点击入口进入细节"}
-            </span>
+          <aside ref={legendRef} className="scene-cue-legend" data-testid="scene-cue-legend" aria-label="缩放提示图例">
+            {scene.portals.length > 0 && (
+              <span><i data-kind="portal" aria-hidden="true" />
+                点击入口进入细节
+              </span>
+            )}
             <span><i data-kind="vocabulary" aria-hidden="true" />
-              {atlasOverviewMode ? "悬停大区查看锚点词" : "放大显示更多词"}
+              {atlasOverviewMode ? "圆点标出实物" : "放大显示更多词"}
             </span>
           </aside>
+          {!atlasOverviewMode && scene.portals.length === 0 && minimapCollapsed ? (
+            <p
+              ref={sceneDepthStatusRef}
+              className="scene-depth-status"
+              data-testid="scene-depth-status"
+              data-depth="spatial"
+              aria-live="polite"
+            >
+              放大查看更多词
+            </p>
+          ) : null}
           <p ref={vocabularyAnnouncementRef} className="sr-only" aria-live="polite" />
           <div className="zoom-controls" aria-label="Zoom controls">
             <button type="button" onClick={() => requestSteppedZoom(1.34)} aria-label="Zoom in">＋</button>
             <button type="button" onClick={() => requestSteppedZoom(0.74)} aria-label="Zoom out">−</button>
-            <button type="button" onClick={resetCamera} aria-label="Fit scene">⌂</button>
+            <button type="button" onClick={() => resetCamera()} aria-label="Fit scene">⌂</button>
           </div>
           {previewPortal ? (
-            <div
+            <button
+              type="button"
               id={`portal-preview-${scene.id}`}
               ref={previewRef}
               className="scene-portal-preview"
@@ -3486,21 +4068,23 @@ export function SceneViewport({
               data-phase={previewPhase}
               data-progress="0.000"
               aria-live="polite"
+              onPointerLeave={() => leavePortalPreview(previewPortal)}
+              onBlur={() => leavePortalPreview(previewPortal)}
+              onClick={(event) => beginPortalTransition(previewPortal, event.detail === 0 ? "keyboard" : "pointer")}
             >
-              <span className="portal-progress-ring" aria-hidden="true"><span>＋</span></span>
+              <span className="portal-progress-ring" aria-hidden="true"><span>🚪</span></span>
               <span className="portal-preview-copy">
-                <small>{sceneUsesWheelPortalEntry(scene.id)
-                  ? previewPhase === "armed" ? "正在展开细节" : "继续放大"
-                  : "点击进入细节"}</small>
+                <small>点击进入</small>
                 <strong>{portalTargetTitles[previewPortal.childSceneId] ?? previewPortal.label}</strong>
                 {meaningVisible && previewPortal.translation ? <em>{previewPortal.translation}</em> : null}
               </span>
-            </div>
+            </button>
           ) : (
             <p
               ref={sceneWordProgressRef}
               className="gesture-hint"
               data-testid="scene-word-progress"
+              hidden={!VOCABULARY_HINTS_ENABLED}
               data-current="0"
               data-total={scene.labels.length}
               data-remaining={scene.labels.length}

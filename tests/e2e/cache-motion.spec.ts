@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const APP = '[data-testid="world-app"]';
@@ -211,17 +212,22 @@ test("a decoded parent stays hot when entering a child and zooming back out", as
     if (!response.ok) throw new Error(`Unable to read scene ${sceneId}`);
     const scene = await response.json() as {
       asset: string;
-      assets?: { base: { src: string }; high?: { src: string } };
+      width: number;
+      height: number;
+      assets?: { overview?: { src: string }; base: { src: string; width: number; height: number }; high?: { src: string } };
     };
     return {
       manifest: `/data/scenes/${sceneId}.json`,
       base: new URL(scene.assets?.base.src ?? scene.asset, window.location.href).pathname,
+      overview: scene.assets?.overview?.src,
+      baseWidth: scene.assets?.base.width ?? scene.width,
+      baseHeight: scene.assets?.base.height ?? scene.height,
       high: scene.assets?.high
         ? new URL(scene.assets.high.src, window.location.href).pathname
         : null,
     };
   }, parent);
-  expect(parentAsset).toBe(parentAssetContract.base);
+  expect([parentAssetContract.base, parentAssetContract.overview]).toContain(parentAsset);
   const child = await activateFirstPortal(page, app);
   await expect(app).toHaveAttribute("data-transition-state", "idle");
   await expect(page.locator(".viewer-shell[data-phase]")).toHaveCount(0);
@@ -252,19 +258,31 @@ test("a decoded parent stays hot when entering a child and zooming back out", as
 
   await returnToParentWithIndependentWheelGestures(page, app, child, parent);
   await expect(app).toHaveAttribute("data-scene-loading", "false");
+  await expect(page.locator(".scene-surface")).toHaveAttribute("data-scene-scale", "1.000");
+  await expect(page.getByTestId("scene-interaction-layer")).toHaveAttribute("data-motion-frozen", "false");
 
   const firstReturnRequests = sceneRequests.slice(requestsBeforeReturn).map((url) => new URL(url).pathname);
   expect(
     firstReturnRequests.filter((path) => (
-      path === parentAssetContract.manifest || path === parentAssetContract.base
+      path === parentAssetContract.manifest || path === parentAssetContract.base || path === parentAsset
     )),
-    "returning to the retained parent must not refetch its manifest or already-hot base image",
+    "returning to the retained parent must reuse its manifest and photograph",
   ).toEqual([]);
   const firstHighRequests = parentAssetContract.high
     ? firstReturnRequests.filter((path) => path === parentAssetContract.high)
     : [];
-  expect(firstHighRequests.length, "a high-density parent tier is fetched at most once on demand")
-    .toBeLessThanOrEqual(1);
+  const baseCoversOverview = await page.locator(".scene-art").evaluate((image, base) => {
+    const bounds = image.getBoundingClientRect();
+    return bounds.width * devicePixelRatio <= base.baseWidth
+      && bounds.height * devicePixelRatio <= base.baseHeight;
+  }, parentAssetContract);
+  if (baseCoversOverview) {
+    expect(firstHighRequests, "returning to a base-resolution overview must not fetch high art for the animation")
+      .toEqual([]);
+  } else {
+    expect(firstHighRequests.length, "a high-density parent tier is fetched at most once on demand")
+      .toBeLessThanOrEqual(1);
+  }
   expect(
     await page.evaluate((assetPath) => (
       (Reflect.get(window, "__hellowordsDecodeCalls") as string[])
@@ -303,6 +321,7 @@ test("a decoded parent stays hot when entering a child and zooming back out", as
       .map((url) => new URL(url).pathname)
       .filter((path) => (
         path === parentAssetContract.manifest
+        || path === parentAsset
         || path === parentAssetContract.base
         || path === parentAssetContract.high
       )),
@@ -499,6 +518,46 @@ test("continuous wheel input advances in monotonic animation frames without a sc
   }
 });
 
+test("wheel zoom keeps the photographed point beneath the pointer throughout the gesture", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile-chromium", "This is a desktop wheel gesture");
+  await openWorld(page);
+  const viewport = page.locator(`.viewer-shell:not([data-phase]) ${VIEWPORT}`);
+  const samples = await viewport.evaluate(async element => {
+    const photo = element.querySelector<HTMLImageElement>(".scene-art")!;
+    const viewportBounds = element.getBoundingClientRect();
+    const initial = photo.getBoundingClientRect();
+    const x = Math.round(viewportBounds.left + viewportBounds.width * 0.67);
+    const y = Math.round(viewportBounds.top + viewportBounds.height * 0.43);
+    const u = (x - initial.left) / initial.width;
+    const v = (y - initial.top) / initial.height;
+    const frames: { scale: number; drift: number }[] = [];
+
+    for (let index = 0; index < 10; index++) {
+      element.dispatchEvent(new WheelEvent("wheel", {
+        bubbles: true, cancelable: true, clientX: x, clientY: y, deltaY: -36,
+      }));
+    }
+    const started = performance.now();
+    let settledFrames = 0;
+    while (performance.now() - started < 2000 && settledFrames < 3) {
+      await new Promise(requestAnimationFrame);
+      const bounds = photo.getBoundingClientRect();
+      const scale = bounds.width / initial.width;
+      settledFrames = scale > 1.5 && scale === frames.at(-1)?.scale ? settledFrames + 1 : 0;
+      frames.push({ scale, drift: Math.hypot(bounds.left + u * bounds.width - x, bounds.top + v * bounds.height - y) });
+    }
+    return frames;
+  });
+  await testInfo.attach("wheel-pointer-trajectory", {
+    body: JSON.stringify(samples), contentType: "application/json",
+  });
+  expect(new Set(samples.map(frame => frame.scale)).size).toBeGreaterThan(2);
+  expect(samples.at(-1)!.scale).toBeGreaterThan(1.5);
+  expect(samples.at(-1)!.drift, "the wheel destination retains its original point").toBeLessThan(1);
+  expect(Math.max(...samples.map(frame => frame.drift)),
+    "the photographed point stays within one CSS pixel of the pointer in every frame").toBeLessThan(1);
+});
+
 test("continuous input prepares one preferred child only once", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile-chromium");
   const sceneDataRequests: string[] = [];
@@ -640,6 +699,7 @@ test("reduced motion and keyboard navigation preserve the warm parent path", asy
   await expect(portal).toBeFocused();
   await portal.press("Enter");
   await expect(app).toHaveAttribute("data-scene-id", child as string);
+  await setMinimapExpanded(page, true);
   const parentBreadcrumb = page.locator(
     `[data-testid="scene-minimap-breadcrumb"][data-scene-id="${parent}"][data-current="false"]`,
   );

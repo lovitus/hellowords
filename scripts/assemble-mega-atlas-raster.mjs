@@ -456,6 +456,7 @@ export async function runMegaAtlasRasterAssembler({
 function usage() {
   return `Usage:
   node scripts/assemble-mega-atlas-raster.mjs <top-left> <top-centre> <top-right> <bottom-left> <bottom-centre> <bottom-right> --high <5208x1978.png|jpg> --base <2604x989.png|jpg> [--force]
+  node scripts/assemble-mega-atlas-raster.mjs --overview-from-base <reviewed-2604x989.jpg> <1664x632.jpg>
 
 Inputs must be six distinct, still 1672 x 941 8-bit RGB/RGBA PNG, JPEG, WebP, AVIF or TIFF rasters. Tiles are copied without resizing or cropping around deterministic 96 px stone-path gutters. PNG is lossless; JPEG uses progressive 4:4:4 MozJPEG quality 85 for high and standard quality 88 for base. The base is an exact 1/2 Lanczos3 downsample of the original assembled pixels, never of the encoded high output.`;
 }
@@ -509,6 +510,19 @@ export function parseMegaAtlasRasterArguments(argv) {
 }
 
 async function main() {
+  if (process.argv[2] === "--overview-from-base") {
+    const [source, destination] = process.argv.slice(3);
+    if (!source || !destination || process.argv.length !== 5) throw new Error(usage());
+    const bytes = await readFile(source);
+    const metadata = await sharp(bytes).metadata();
+    if (metadata.width !== 2604 || metadata.height !== 989 || metadata.format !== "jpeg") {
+      throw new Error("Expected the reviewed 2604 × 989 atlas JPEG");
+    }
+    const overview = await sharp(bytes).resize(1664, 632, { fit: "fill", kernel: "lanczos3" })
+      .jpeg(JPEG_BASE_OPTIONS).toBuffer();
+    await writeFile(destination, overview, { flag: "wx" });
+    return;
+  }
   const arguments_ = parseMegaAtlasRasterArguments(process.argv.slice(2));
   if (arguments_.help) {
     console.log(usage());

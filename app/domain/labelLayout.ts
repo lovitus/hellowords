@@ -1,4 +1,4 @@
-import type { Label, Portal, SceneDetailZone } from "./types";
+import type { Label, Point, Portal, SceneDetailZone } from "./types";
 
 export interface SceneLabelCamera {
   readonly x: number;
@@ -28,6 +28,8 @@ export interface SceneLabelLayoutItem {
   /** Small screen-pixel displacement used to resolve a local collision. */
   readonly offsetX: number;
   readonly offsetY: number;
+  /** Slot before a two-word adjustment, used to preserve the next frame's readable set. */
+  readonly layoutOffset?: { readonly offsetX: number; readonly offsetY: number };
   /** Stable collision ownership order for retaining placements across frames. */
   readonly placementOrder: number;
 }
@@ -56,6 +58,10 @@ export interface SceneLabelLayoutOptions {
   readonly priorityLabelIds?: ReadonlySet<string>;
   /** Screen-space controls, such as portal cues, that word pills must avoid. */
   readonly protectedRegions?: readonly SceneLabelProtectedRegion[];
+  /** Omit fully hidden/offscreen placeholders for per-frame camera rendering. */
+  readonly includeHiddenItems?: boolean;
+  /** Preserve geometry for mounted hidden labels that can still enter the viewport. */
+  readonly retainedLabelIds?: ReadonlySet<string>;
   /** Previous interactive slots retained during one continuous camera direction. */
   readonly preferredOffsets?: ReadonlyMap<string, {
     readonly offsetX: number;
@@ -143,6 +149,18 @@ const DEFAULT_REVEAL_BANDS = [
 ] as const;
 
 type LabelLod = SceneLabelLayoutItem["lod"];
+
+interface SceneLabelCandidate {
+  readonly label: Label;
+  readonly lod: LabelLod;
+  readonly naturalOpacity: number;
+  readonly focusedReveal: boolean;
+  readonly futureRevealScale: number | null;
+  readonly screenX: number;
+  readonly screenY: number;
+  readonly width: number;
+  readonly height: number;
+}
 
 const revealScaleCache = new WeakMap<Label, Map<string, number | null>>();
 const estimatedSizeCache = new WeakMap<Label, Readonly<{
@@ -309,6 +327,55 @@ export function buildVocabularyCueRevealState(
 }
 
 /**
+ * Resolves an authored cue from the already sorted scene-wide hidden-word
+ * snapshot. Camera frames build that snapshot once; rebuilding and sorting a
+ * second summary for every detail zone only repeats the same reveal probes.
+ */
+export function buildVocabularyCueRevealStateFromSummary(
+  cue: VocabularyZoomCue,
+  sceneSummary: VocabularyRevealSummary,
+  currentScale: number,
+  maximumScale: number,
+  visibilityThreshold = 0.52,
+): VocabularyCueRevealState {
+  const cueLabelIds = new Set(cue.labelIds);
+  const hiddenLabels = sceneSummary.hiddenLabels.filter((label) => cueLabelIds.has(label.id));
+  const firstHiddenLabel = hiddenLabels[0];
+  if (!firstHiddenLabel) {
+    return { hiddenLabels: [], nextLabels: [], nextLod: null, targetScale: null };
+  }
+
+  // The scene summary is ordered by LOD, reveal threshold, priority, and id.
+  // Filtering it preserves the exact order the cue-local summary would use.
+  const nextLod = sceneLabelLod(firstHiddenLabel);
+  const nextLabels = hiddenLabels.filter((label) => sceneLabelLod(label) === nextLod);
+  const firstNextLabel = nextLabels[0];
+  if (!firstNextLabel) {
+    return { hiddenLabels, nextLabels: [], nextLod: null, targetScale: null };
+  }
+  const firstRevealScale = nextVocabularyRevealScale(
+    firstNextLabel,
+    currentScale,
+    maximumScale,
+    visibilityThreshold,
+  );
+  if (firstRevealScale === null) {
+    return { hiddenLabels, nextLabels: [], nextLod: null, targetScale: null };
+  }
+
+  return {
+    hiddenLabels,
+    nextLabels,
+    nextLod,
+    targetScale: Math.min(maximumScale, Math.max(
+      currentScale + 0.28,
+      firstRevealScale + 0.08,
+      cue.targetScale ?? 0,
+    )),
+  };
+}
+
+/**
  * Focus an authored cue on the vocabulary it is about to reveal. A detail
  * zone's authored centre can be far from its remaining labels after earlier
  * words have already appeared, which would make a truthful cue zoom to empty
@@ -366,37 +433,64 @@ export function sceneVocabularyCueLimit(viewportWidth: number): number {
   return viewportWidth <= 700 ? 2 : 3;
 }
 
+export const COMPACT_PORTAL_CUE_SIZE = 40;
+
 /**
  * Converts authored portal rectangles to the screen-space footprint of their
  * always-visible gold button. The caption is transient and overlays the word
  * layer only while the portal is hovered, focused, or selected as a candidate.
  */
+export function portalCueProtectedRegion(
+  centerX: number,
+  centerY: number,
+  viewport: SceneLabelViewport,
+  cueSize = viewport.compact ? COMPACT_PORTAL_CUE_SIZE : 58,
+): SceneLabelProtectedRegion | null {
+  // Desktop keeps the generous 44px button plus its progress halo. Compact
+  // scenes use the 32px control defined by the mobile stylesheet, leaving
+  // dense branch overviews enough real vocabulary space without overlap.
+  const cueHalf = cueSize / 2;
+  if (
+    centerX < -cueHalf
+    || centerX > viewport.width + cueHalf
+    || centerY < -cueHalf
+    || centerY > viewport.height + cueHalf
+  ) return null;
+  return { left: centerX - cueHalf, right: centerX + cueHalf, top: centerY - cueHalf, bottom: centerY + cueHalf };
+}
+
+const centeredMarkerOffset: Point = { x: 0, y: 0 };
+
+export function portraitPortalButtonSize(portal: Portal, scale: number, viewport: SceneLabelViewport): number | undefined {
+  if (!portal.portraitMarker?.scaleToObject || viewport.width > 560 || viewport.width >= viewport.height) return;
+  return clamp(Math.min(portal.width, portal.height) * scale, 12, 32);
+}
+
+export function portalMarkerOffset(portal: Portal, scale: number, viewport: SceneLabelViewport): Point {
+  const anchor = portal.portraitMarker;
+  if (!anchor || viewport.width > 560 || viewport.width >= viewport.height) return centeredMarkerOffset;
+  return {
+    x: (anchor.x - portal.x - portal.width / 2) * scale,
+    y: (anchor.y - portal.y - portal.height / 2) * scale,
+  };
+}
+
 export function buildPortalCueProtectedRegions(
   portals: readonly Portal[],
   camera: SceneLabelCamera,
   viewport: SceneLabelViewport,
 ): SceneLabelProtectedRegion[] {
   const effectiveScale = camera.fit * camera.scale;
-  // Desktop keeps the generous 44px button plus its progress halo. Compact
-  // scenes use the 32px control defined by the mobile stylesheet, leaving
-  // dense branch overviews enough real vocabulary space without overlap.
-  const cueSize = viewport.compact ? 40 : 58;
-  const cueHalf = cueSize / 2;
   return portals.flatMap((portal) => {
-    const centerX = camera.x + (portal.x + portal.width / 2) * effectiveScale;
-    const centerY = camera.y + (portal.y + portal.height / 2) * effectiveScale;
-    if (
-      centerX < -cueHalf
-      || centerX > viewport.width + cueHalf
-      || centerY < -cueHalf
-      || centerY > viewport.height + cueHalf
-    ) return [];
-    return [{
-      left: centerX - cueHalf,
-      right: centerX + cueHalf,
-      top: centerY - cueHalf,
-      bottom: centerY + cueHalf,
-    }];
+    const offset = portalMarkerOffset(portal, effectiveScale, viewport);
+    const size = portraitPortalButtonSize(portal, effectiveScale, viewport);
+    const cue = portalCueProtectedRegion(
+      camera.x + (portal.x + portal.width / 2) * effectiveScale + offset.x,
+      camera.y + (portal.y + portal.height / 2) * effectiveScale + offset.y,
+      viewport,
+      size === undefined ? undefined : size + 2,
+    );
+    return cue ? [cue] : [];
   });
 }
 
@@ -809,6 +903,8 @@ function insideViewport(
 
 function createCollisionIndex(cellSize: number) {
   const cells = new Map<number, LabelBounds[]>();
+  const lastVisitedByQuery = new WeakMap<LabelBounds, number>();
+  let queryToken = 0;
   const visitCells = (
     bounds: LabelBounds,
     padding: number,
@@ -831,12 +927,13 @@ function createCollisionIndex(cellSize: number) {
     overlaps(bounds: LabelBounds, padding: number): boolean {
       // A pill usually spans several grid cells. De-duplicate those references
       // inside one query so dense overview frames do not compare the same two
-      // bounds repeatedly for every shared cell.
-      const visited = new Set<LabelBounds>();
+      // bounds repeatedly for every shared cell. A query stamp avoids allocating
+      // a short-lived Set for every candidate position in the camera loop.
+      const currentQuery = ++queryToken;
       return visitCells(bounds, padding, (cell) => {
         for (const placed of cell) {
-          if (visited.has(placed)) continue;
-          visited.add(placed);
+          if (lastVisitedByQuery.get(placed) === currentQuery) continue;
+          lastVisitedByQuery.set(placed, currentQuery);
           if (overlaps(bounds, placed, padding)) return true;
         }
         return false;
@@ -889,7 +986,7 @@ export function sameSceneLabelMountWindow(
 }
 
 /**
- * Selects the bounded DOM window for a complete scene layout.
+ * Selects the bounded DOM window for a scene layout, complete or frame-sparse.
  *
  * Layout still owns all authored labels. Every painted/interactive label and
  * the active keyboard/selection targets enter first. Previous candidates then
@@ -903,15 +1000,21 @@ export function buildSceneLabelMountWindow(
   options: SceneLabelMountWindowOptions = {},
 ): Set<string> {
   const limit = sceneLabelMountLimit(viewport);
-  const labelIds = new Set(labels.map(({ id }) => id));
-  const layoutById = new Map(layout.map((item) => [item.id, item]));
-  const labelPriority = new Map(labels.map(({ id, priority }, index) => [
-    id,
-    { priority, index },
-  ]));
+  const labelIndex = new Map<string, number>();
+  for (let index = 0; index < labels.length; index += 1) {
+    labelIndex.set(labels[index].id, index);
+  }
+  const layoutById = new Map<string, SceneLabelLayoutItem>();
+  const essential: SceneLabelLayoutItem[] = [];
+  for (const item of layout) {
+    layoutById.set(item.id, item);
+    if (item.interactive || item.opacity > 0.025) {
+      essential.push(item);
+    }
+  }
   const mounted = new Set<string>();
   const add = (id: string | null | undefined) => {
-    if (!id || mounted.size >= limit || !labelIds.has(id)) return;
+    if (!id || mounted.size >= limit || !labelIndex.has(id)) return;
     mounted.add(id);
   };
 
@@ -928,17 +1031,16 @@ export function buildSceneLabelMountWindow(
     add(id);
   }
 
-  const stableOrder = (first: SceneLabelLayoutItem, second: SceneLabelLayoutItem) => (
-    first.placementOrder - second.placementOrder
-    || (labelPriority.get(first.id)?.priority ?? Number.POSITIVE_INFINITY)
-      - (labelPriority.get(second.id)?.priority ?? Number.POSITIVE_INFINITY)
-    || (labelPriority.get(first.id)?.index ?? Number.POSITIVE_INFINITY)
-      - (labelPriority.get(second.id)?.index ?? Number.POSITIVE_INFINITY)
-    || first.id.localeCompare(second.id)
-  );
-  const essential = layout
-    .filter((item) => item.interactive || item.opacity > 0.025)
-    .sort(stableOrder);
+  const stableOrder = (first: SceneLabelLayoutItem, second: SceneLabelLayoutItem) => {
+    const firstIndex = labelIndex.get(first.id);
+    const secondIndex = labelIndex.get(second.id);
+    return first.placementOrder - second.placementOrder
+      || (firstIndex === undefined ? Number.POSITIVE_INFINITY : labels[firstIndex].priority)
+        - (secondIndex === undefined ? Number.POSITIVE_INFINITY : labels[secondIndex].priority)
+      || (firstIndex ?? Number.POSITIVE_INFINITY) - (secondIndex ?? Number.POSITIVE_INFINITY)
+      || first.id.localeCompare(second.id);
+  };
+  essential.sort(stableOrder);
   for (const item of essential) add(item.id);
 
   // A production collision pass stays below the corresponding hard limit.
@@ -973,71 +1075,73 @@ export function computeSceneLabelLayout(
   // require a fully visible, non-overlapping pill. Compact screens keep the
   // original tight candidate window to protect touch-safe density.
   const cullingMargin = viewport.compact ? 18 : 72;
-  const candidates = labels
-    .flatMap((label) => {
-      const lod = sceneLabelLod(label);
-      const screenX = camera.x + label.x * effectiveScale;
-      const screenY = camera.y + label.y * effectiveScale;
-      // Future-reveal probing is a small binary search over the authored
-      // scale bands. Screen-space culling must happen first so a large scene
-      // does not spend that work on labels that cannot enter this frame or
-      // the bounded DOM window.
-      if (
-        screenX < -cullingMargin
-        || screenX > viewport.width + cullingMargin
-        || screenY < -cullingMargin
-        || screenY > viewport.height + cullingMargin
-      ) return [];
-      const naturalOpacity = sceneLabelRevealOpacity(label, camera.scale);
-      const focusedReveal = Boolean(
-        options.revealLabelIds?.has(label.id)
-        && camera.scale >= (options.revealAtScale ?? Number.POSITIVE_INFINITY),
-      );
-      const futureRevealScale = nextVocabularyRevealScale(
+  const candidates: SceneLabelCandidate[] = [];
+  for (const label of labels) {
+    const lod = sceneLabelLod(label);
+    const screenX = camera.x + label.x * effectiveScale;
+    const screenY = camera.y + label.y * effectiveScale;
+    // Future-reveal probing is a small binary search over the authored
+    // scale bands. Screen-space culling must happen first so a large scene
+    // does not spend that work on labels that cannot enter this frame or
+    // the bounded DOM window.
+    if (
+      screenX < -cullingMargin
+      || screenX > viewport.width + cullingMargin
+      || screenY < -cullingMargin
+      || screenY > viewport.height + cullingMargin
+    ) continue;
+    const naturalOpacity = sceneLabelRevealOpacity(label, camera.scale);
+    const focusedReveal = Boolean(
+      options.revealLabelIds?.has(label.id)
+      && camera.scale >= (options.revealAtScale ?? Number.POSITIVE_INFINITY),
+    );
+    const futureRevealScale = naturalOpacity >= 0.52
+      ? null
+      : nextVocabularyRevealScale(
         label,
         camera.scale,
         4.15,
         0.52,
       );
-      const size = estimatedLabelSize(label, meaningVisible, lod, viewport.compact);
-      return [{
-        label,
-        lod,
-        naturalOpacity,
-        focusedReveal,
-        futureRevealScale,
-        screenX,
-        screenY,
-        ...size,
-      }];
-    })
-    .filter(({ label, naturalOpacity, focusedReveal, futureRevealScale }) => (
-      (naturalOpacity > 0.025
-        || futureRevealScale !== null
-        || focusedReveal
-        || label.id === options.selectedLabelId)
-    ))
-    .sort((first, second) => {
-      const selected = Number(second.label.id === options.selectedLabelId)
-        - Number(first.label.id === options.selectedLabelId);
-      if (selected !== 0) return selected;
-      const focused = Number(options.priorityLabelIds?.has(second.label.id))
-        - Number(options.priorityLabelIds?.has(first.label.id));
-      if (focused !== 0) return focused;
-      // Keep labels that already own a readable slot ahead of newly emerging
-      // adaptive words. Map label engines use the same previous-placement
-      // preference: a newcomer should take the remaining slot instead of
-      // forcing an established callout to jump on every zoom frame.
-      const retained = Number(options.preferredOffsets?.has(second.label.id))
-        - Number(options.preferredOffsets?.has(first.label.id));
-      if (retained !== 0) return retained;
-      // Camera history must not decide collision ownership. A stable authored
-      // order makes an exact zoom round trip reproduce both the same labels
-      // and the same callout directions.
-      return first.label.priority - second.label.priority
-        || first.lod - second.lod
-        || first.label.id.localeCompare(second.label.id);
+    if (
+      naturalOpacity <= 0.025
+      && futureRevealScale === null
+      && !focusedReveal
+      && label.id !== options.selectedLabelId
+    ) continue;
+    const size = estimatedLabelSize(label, meaningVisible, lod, viewport.compact);
+    candidates.push({
+      label,
+      lod,
+      naturalOpacity,
+      focusedReveal,
+      futureRevealScale,
+      screenX,
+      screenY,
+      ...size,
     });
+  }
+  candidates.sort((first, second) => {
+    const selected = Number(second.label.id === options.selectedLabelId)
+      - Number(first.label.id === options.selectedLabelId);
+    if (selected !== 0) return selected;
+    const focused = Number(options.priorityLabelIds?.has(second.label.id))
+      - Number(options.priorityLabelIds?.has(first.label.id));
+    if (focused !== 0) return focused;
+    // Keep labels that already own a readable slot ahead of newly emerging
+    // adaptive words. Map label engines use the same previous-placement
+    // preference: a newcomer should take the remaining slot instead of
+    // forcing an established callout to jump on every zoom frame.
+    const retained = Number(options.preferredOffsets?.has(second.label.id))
+      - Number(options.preferredOffsets?.has(first.label.id));
+    if (retained !== 0) return retained;
+    // Camera history must not decide collision ownership. A stable authored
+    // order makes an exact zoom round trip reproduce both the same labels
+    // and the same callout directions.
+    return first.label.priority - second.label.priority
+      || first.lod - second.lod
+      || first.label.id.localeCompare(second.label.id);
+  });
 
   const collisionIndex = createCollisionIndex(viewport.compact ? 40 : 48);
   for (const region of options.protectedRegions ?? []) collisionIndex.add(region);
@@ -1070,7 +1174,8 @@ export function computeSceneLabelLayout(
     reservedPreferredOffsets.set(candidate.label.id, [preferred.offsetX, preferred.offsetY]);
   }
   const visible = new Map<string, SceneLabelLayoutItem>();
-  for (const [placementOrder, candidate] of candidates.entries()) {
+  for (let placementOrder = 0; placementOrder < candidates.length; placementOrder += 1) {
+    const candidate = candidates[placementOrder];
     const selected = candidate.label.id === options.selectedLabelId;
     const naturallyInteractive = candidate.naturalOpacity >= 0.52;
     // A free, readable slot is more useful than an artificial "more words"
@@ -1093,7 +1198,31 @@ export function computeSceneLabelLayout(
         : focusedReveal
           ? Math.max(0.82, candidate.naturalOpacity)
         : candidate.naturalOpacity;
-    if (candidateOpacity <= 0.025) continue;
+    if (candidateOpacity <= 0.025) {
+      if (
+        options.includeHiddenItems === false
+        && options.retainedLabelIds?.has(candidate.label.id)
+      ) {
+        // Keep an already-mounted hidden label warm while its anchor remains
+        // inside the candidate window. It doesn't reserve a collision slot;
+        // the next visible frame will compute its real placement as usual.
+        visible.set(candidate.label.id, {
+          id: candidate.label.id,
+          lod: candidate.lod,
+          opacity: 0,
+          interactive: false,
+          adaptive: false,
+          width: candidate.width,
+          height: candidate.height,
+          screenX: candidate.screenX,
+          screenY: candidate.screenY,
+          offsetX: 0,
+          offsetY: 0,
+          placementOrder,
+        });
+      }
+      continue;
+    }
     const reservedPlacement = reservedPreferredOffsets.get(candidate.label.id);
     const preferredOffset = options.preferredOffsets?.get(candidate.label.id);
     const hasPreferredOffset = Boolean(
@@ -1204,6 +1333,39 @@ export function computeSceneLabelLayout(
     });
   }
 
+  if (options.includeHiddenItems === false) {
+    const painted: SceneLabelLayoutItem[] = [];
+    for (const item of visible.values()) {
+      if (
+        item.interactive
+        || item.opacity > 0.025
+        || item.id === options.selectedLabelId
+        || options.retainedLabelIds?.has(item.id)
+      ) {
+        painted.push(item);
+      }
+    }
+    if (options.selectedLabelId && !visible.has(options.selectedLabelId)) {
+      const selectedLabel = labels.find(({ id }) => id === options.selectedLabelId);
+      if (selectedLabel) {
+        painted.push({
+          id: selectedLabel.id,
+          lod: sceneLabelLod(selectedLabel),
+          opacity: 0,
+          interactive: false,
+          adaptive: false,
+          width: 0,
+          height: 0,
+          screenX: Number.NaN,
+          screenY: Number.NaN,
+          offsetX: 0,
+          offsetY: 0,
+          placementOrder: Number.POSITIVE_INFINITY,
+        });
+      }
+    }
+    return painted;
+  }
   return labels.map((label) => visible.get(label.id) ?? {
     id: label.id,
     lod: sceneLabelLod(label),

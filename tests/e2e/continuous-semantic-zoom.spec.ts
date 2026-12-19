@@ -1,4 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import type { PaintedLabel } from "../../app/lib/label-canvas";
+import { clickPaintedWord, paintedWordState } from "./canvas-words";
 import {
   LEXICAL_WORLD_OVERVIEW_IMAGE,
   lexicalWorldRealmTiles,
@@ -124,7 +126,8 @@ async function openWorld(page: Page): Promise<Locator> {
 async function openSemanticWorld(page: Page): Promise<{ dialog: Locator; field: Locator }> {
   await page.goto("/#world", { waitUntil: "domcontentloaded" });
   await expect(page.locator(APP)).toHaveAttribute("data-scene-loading", "false");
-  await page.getByRole("button", { name: /打开 .*10,000 个词/ }).click();
+  await page.getByRole("button", { name: "打开词汇大全", exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const dialog = page.getByRole("dialog", { name: "一万个词的分层探索世界" });
   const field = dialog.locator(SEMANTIC_FIELD);
   await expect(dialog).toBeVisible();
@@ -512,6 +515,82 @@ async function assertSemanticProgressIsTruthful(field: Locator): Promise<void> {
   expect(snapshot.text).toContain(`拖动探索其余 ${snapshot.remaining.toLocaleString("en-US")} 词`);
 }
 
+test("the fitted apartment photograph stays aligned with its words after handoff", async ({ page }, testInfo) => {
+  const app = await openWorld(page);
+  const entrance = page.locator(`${HOTSPOT}[data-target-scene="apartment"]`);
+  await expect(entrance).toBeVisible();
+  const [observation] = await Promise.all([
+    app.evaluate(async root => {
+      const frames = [];
+      let photo = "";
+      while (frames.length < 12) {
+        await new Promise<void>(done => requestAnimationFrame(() => done()));
+        if (root.getAttribute("data-scene-id") !== "apartment") continue;
+        const viewport = root.querySelector(".viewer-shell:not([data-phase]) .world-viewport");
+        const art = viewport?.querySelector<HTMLImageElement>(".scene-art");
+        const controls = viewport?.querySelector<HTMLElement>(".scene-interaction-layer");
+        if (!viewport || !art || controls?.dataset.motionFrozen !== "false") continue;
+        const bounds = viewport.getBoundingClientRect();
+        const image = art.getBoundingClientRect();
+        const canvas = viewport.querySelector<HTMLCanvasElement & { paintedLabels?: PaintedLabel[] }>(".label-canvas");
+        const words = canvas?.paintedLabels?.filter(w => w.interactive && w.opacity >= 0.52) ?? [];
+        // Project the authored 1600 × 900 coordinates through the photograph
+        // actually on screen, independently of the camera used by the canvas.
+        const anchorError = words.reduce((largest, w) => Math.max(largest, Math.hypot(
+          image.left - bounds.left + w.label.x * image.width / 1600 - w.anchorX,
+          image.top - bounds.top + w.label.y * image.height / 900 - w.anchorY,
+        )), 0);
+        photo = new URL(art.currentSrc || art.src).pathname;
+        frames.push({
+          width: image.width, height: image.height, viewportWidth: bounds.width, viewportHeight: bounds.height,
+          overflow: Math.max(0, bounds.left - image.left, bounds.top - image.top,
+            image.right - bounds.right, image.bottom - bounds.bottom),
+          readable: words.length, anchorError,
+        });
+      }
+      return { scene: "apartment", photo, frames };
+    }),
+    entrance.click(),
+  ]);
+  await testInfo.attach("apartment-photo-frames", { body: JSON.stringify(observation), contentType: "application/json" });
+  expect(observation.photo).toBe("/scenes/apartment-bright-v2.jpg");
+  expect(Math.max(...observation.frames.map(f => f.overflow)),
+    "the four-room photograph stays inside the viewport on every unfrozen frame").toBeLessThanOrEqual(1);
+  expect(Math.min(...observation.frames.map(f => f.readable)), "every unfrozen frame has readable words").toBeGreaterThan(0);
+  expect(Math.max(...observation.frames.map(f => f.anchorError)),
+    "the apartment word dots stay on the fitted photograph").toBeLessThanOrEqual(1);
+});
+
+test("the apartment soap bottle can still be read at the smallest overview before exiting", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Reproduces a desktop wheel gesture on the four-room overview.");
+  const app = await openWorld(page);
+  await page.locator(`${HOTSPOT}[data-target-scene="apartment"]`).click();
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+  await expect(app).toHaveAttribute("data-transition-cache", "idle");
+  const surface = page.locator(".scene-surface");
+  await expect(surface).toHaveAttribute("data-scene-scale", "1.000");
+  await page.locator(VIEWPORT).hover({ force: true });
+  await expect.poll(async () => {
+    const word = await paintedWordState(page, "soap-bottle");
+    return word?.interactive ? word.opacity : 0;
+  }, { message: "the soap bottle is readable before leaving the fitted view" }).toBeGreaterThanOrEqual(0.52);
+
+  // A single wheel gesture shrinks the apartment to its minimum. Reading
+  // there must work before the next gesture takes the reader home.
+  await page.waitForTimeout(220);
+  await dispatchWheelBurstAtViewportCenter(page, 240, 4);
+  await expect(surface).toHaveAttribute("data-scene-scale", "0.680");
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+  await clickPaintedWord(page, "soap-bottle");
+  const card = page.getByRole("complementary", { name: "soap bottle word details" });
+  await expect(card).toContainText("肥皂瓶");
+  await card.getByRole("button", { name: "关闭单词卡" }).click();
+  await expect(card).toBeHidden();
+  await page.waitForTimeout(220);
+  await dispatchWheelBurstAtViewportCenter(page, 240, 1);
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+});
+
 test("Apartment handoff settles to the complete child before a fresh outward gesture can exit", async ({ page }) => {
   const app = await openWorld(page);
   const parentScene = await app.getAttribute("data-scene-id");
@@ -557,12 +636,16 @@ test("Apartment handoff settles to the complete child before a fresh outward ges
   // Start the outward stream only after the fitted child has completed its
   // settle and then observed a real quiet gap. Scene-id/idle are intentionally
   // earlier than the continuity-camera completion.
+  await expect(app).toHaveAttribute("data-transition-cache", "idle");
   await page.waitForTimeout(220);
 
   // Multiple samples from one wheel stream may reveal the child overview, but
   // cannot cascade immediately back to the parent scene.
   await dispatchWheelBurstAtViewportCenter(page, 240, 4);
-  await expect.poll(async () => Number(await childSurface.getAttribute("data-scene-scale"))).toBeLessThanOrEqual(0.7);
+  await expect.poll(async () => {
+    const scale = Number(await childSurface.getAttribute("data-scene-scale"));
+    return scale > 0 && scale <= 0.7;
+  }).toBe(true);
   await expect(app).toHaveAttribute("data-scene-id", "apartment");
 
   // After a real quiet gap, a second outward gesture deliberately crosses the
@@ -626,7 +709,9 @@ test("a warmed portal remains one continuous visual tile through forward and rev
     return Math.max(...trace.forwardPreviewProgress, ...trace.forwardActiveProgress, 0);
   }).toBeGreaterThan(0);
 
-  if (await app.getAttribute("data-scene-id") === parentScene) await portal.click();
+  await expect(app).toHaveAttribute("data-scene-id", parentScene!);
+  await expect(tile).toHaveCSS("opacity", "0");
+  await portal.click();
   await expect(app).toHaveAttribute("data-scene-id", childScene!);
   await expect(app).toHaveAttribute("data-scene-loading", "false");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
@@ -804,6 +889,17 @@ test("reduced motion commits the child on its stable fit frame without a portal-
   });
   expect(firstFrame).toEqual({ firstScale: "1.000", firstTileCount: 0 });
   await expect(page.locator(".loading-pill, .scene-transition-veil, [data-testid='scene-transition-layer']")).toHaveCount(0);
+
+  const surface = page.locator(".viewer-shell:not([data-phase]) .scene-surface");
+  await page.locator(VIEWPORT).hover();
+  await page.waitForTimeout(240);
+  await dispatchWheelBurstAtViewportCenter(page, 240, 2);
+  await expect(surface).toHaveAttribute("data-scene-scale", "0.680");
+  await expect(app).toHaveAttribute("data-scene-id", childScene!);
+  await page.waitForTimeout(240);
+  await page.mouse.wheel(0, 240);
+  await expect(app, "a fresh outward gesture at the minimum returns to the parent")
+    .toHaveAttribute("data-scene-id", "world-map");
 });
 
 test("the semantic field reveals approved realm tiles and native-size words on one plane", async ({ page }, testInfo) => {

@@ -183,7 +183,7 @@ const sourceZones = [
 const servicePortal = {
   id: "enter-service-core",
   label: "Enter the service core",
-  translation: "进入设备核心",
+  translation: "进入服务核心筒",
   childSceneId: "service-core",
   sourceVisualRegion: "portal-service-core",
   x: 1_320,
@@ -271,7 +271,7 @@ function buildScene() {
   return {
     id: "service-core",
     title: "Office service core",
-    translation: "写字楼设备核心",
+    translation: "写字楼服务核心筒",
     subtitle: "Power, air, fire safety and building logistics",
     asset: "/scenes/office-service-core-premium-v1.jpg",
     width: SCENE_WIDTH,

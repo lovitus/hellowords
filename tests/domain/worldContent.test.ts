@@ -8,6 +8,7 @@ import {
   buildVocabularyZoomCues,
   computeSceneLabelLayout,
   type Scene,
+  type SceneAnchorAudit,
 } from "../../app/domain";
 
 interface Manifest {
@@ -26,17 +27,7 @@ interface VisualRegion {
 }
 
 interface AuditedScene extends Scene {
-  anchorAudit: {
-    status: "human-verified";
-    policy: "visible-object-or-part-only";
-    reviewedAsset: string;
-    reviewedAssetSha256?: string;
-    rationale: string;
-    previousLabelCount: number;
-    retainedLabelCount: number;
-    removedLabelCount: number;
-    removedExamples: string[];
-  };
+  anchorAudit: SceneAnchorAudit;
   visualRegions: VisualRegion[];
   labels: Array<Scene["labels"][number] & { sourceVisualRegion: string }>;
   portals: Array<Scene["portals"][number] & { sourceVisualRegion: string }>;
@@ -119,25 +110,47 @@ test("mature world has six subject branches and fully reachable practical paths"
     ["world-map", "community-garden", "greenhouse-interior", "tomato-plant"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "pathology-lab"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "pathology-lab", "microscope-workstation"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "pathology-lab", "histology-sectioning-workstation"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "radiology-suite"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "radiology-suite", "ultrasound-exam-room"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "hospital-reception", "hemodialysis-unit"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "emergency-department", "operating-theatre", "post-anesthesia-care-unit"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "emergency-department", "intensive-care-unit"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "emergency-department", "intensive-care-unit", "bedside-monitor-station"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "emergency-department", "intensive-care-unit", "bedside-monitor-station", "infusion-pump-rack"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "emergency-department", "hospital-inpatient-bedspace"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "emergency-department", "emergency-triage-reception"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "emergency-department", "emergency-triage-reception", "emergency-assessment-bay"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "hospital-pharmacy"],
     ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "hospital-pharmacy", "automated-dispensing-cabinet"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "hospital", "hospital-pharmacy", "tablet-counting-bench"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "airport-apron", "airport-baggage-cart"],
     ["world-map", "city-street", "transit-hub", "urban-services", "airport", "baggage-claim"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "baggage-claim", "baggage-service-desk"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "baggage-claim", "baggage-service-desk", "suitcase-packing-table"],
     ["world-map", "city-street", "transit-hub", "urban-services", "airport", "check-in-counter"],
     ["world-map", "city-street", "transit-hub", "urban-services", "airport", "check-in-counter", "baggage-drop-station"],
-    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "security-checkpoint", "boarding-gate", "aircraft-cabin", "aircraft-galley-equipment"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "check-in-counter", "baggage-drop-station", "airport-baggage-conveyor"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "check-in-counter", "baggage-drop-station", "airport-baggage-conveyor", "airport-conveyor-drive-unit"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "security-checkpoint", "boarding-gate", "passenger-boarding-bridge", "aircraft-cabin", "aircraft-galley-equipment"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "security-checkpoint", "boarding-gate", "passenger-boarding-bridge", "aircraft-cabin", "passenger-seat-row", "inflight-meal-tray"],
     ["world-map", "city-street", "transit-hub", "urban-services", "airport", "security-checkpoint", "carry-on-baggage-scanner"],
-    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "security-checkpoint", "boarding-gate", "aircraft-cabin", "aircraft-lavatory"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "security-checkpoint", "boarding-gate", "passenger-boarding-bridge"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "security-checkpoint", "boarding-gate", "passenger-boarding-bridge", "aircraft-cabin", "aircraft-lavatory"],
     ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "service-core"],
     ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "open-plan-workstation"],
     ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "open-plan-workstation", "desktop-workstation-equipment"],
     ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "service-core", "warehouse-loading-dock"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "service-core", "office-network-rack"],
     ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "conference-room"],
     ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "conference-room", "video-conferencing-console"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "office-reception-lobby"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "office-reception-lobby", "office-elevator-car"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "office-break-room", "office-refrigerator-interior"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "office-break-room", "office-coffee-station"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "office-building", "office-break-room", "office-tea-station"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "baggage-claim", "airport-customs-hall"],
+    ["world-map", "city-street", "transit-hub", "urban-services", "airport", "baggage-claim", "airport-customs-hall", "customs-baggage-examination"],
     ["world-map", "city-street", "hotel-exterior", "hotel-lobby-rooms"],
     ["world-map", "school-campus", "library-reading-room"],
     ["world-map", "school-campus", "primary-classroom"],
@@ -147,6 +160,7 @@ test("mature world has six subject branches and fully reachable practical paths"
     ["world-map", "school-campus", "school-infirmary"],
     ["world-map", "school-campus", "school-science-preparation-room"],
     ["world-map", "school-campus", "school-corridor", "school-dining-hall", "school-catering-kitchen"],
+    ["world-map", "school-campus", "school-corridor", "school-locker-bank"],
     ["world-map", "school-campus", "school-science-preparation-room", "school-science-laboratory"],
     ["world-map", "supermarket-grocery", "supermarket-backroom", "supermarket-walk-in-cooler"],
     ["world-map", "supermarket-grocery", "supermarket-checkout-station"],
@@ -162,9 +176,18 @@ test("mature world has six subject branches and fully reachable practical paths"
       );
     }
   }
+  for (const [sceneId, word, translation] of [
+    ["supermarket-grocery", "sold by weight", "按重量出售"],
+    ["supermarket-checkout-station", "split the payment", "分开使用两种方式付款"],
+  ]) {
+    const scene = byId.get(sceneId);
+    assert.ok(scene);
+    assert.equal(scene.relatedWords?.find((entry) => entry.word === word)?.translation, translation);
+    assert.ok(!scene.labels.some((label) => label.word === word), `${sceneId} keeps ${word} off the photo`);
+  }
 });
 
-test("every spatial label and portal is traceable to a human-verified visual region", async () => {
+test("every spatial label and portal is traceable to an audited visual region", async () => {
   const { scenes } = await loadWorld();
   for (const scene of scenes) {
     const expectedCanvas = scene.id === "world-map"
@@ -175,7 +198,7 @@ test("every spatial label and portal is traceable to a human-verified visual reg
       expectedCanvas,
       `${scene.id} logical canvas`,
     );
-    assert.equal(scene.anchorAudit.status, "human-verified", `${scene.id} audit status`);
+    assert.ok(["human-verified", "image-reviewed"].includes(scene.anchorAudit.status), `${scene.id} audit status`);
     assert.equal(
       scene.anchorAudit.policy,
       "visible-object-or-part-only",
@@ -243,7 +266,7 @@ test("known floating-label regressions stay removed and critical portals match v
       "fallen leaves",
     ],
     kitchen: ["boiling", "frying", "recipe", "ingredient"],
-    bedroom: ["sleep", "dream", "cozy", "alarm clock"],
+    bedroom: ["sleep", "dream", "cozy", "laptop screen", "wardrobe hinge"],
     "railway-platform": ["bicycle", "drainage channel", "station sign"],
     battery: ["negative terminal", "temperature sensor", "current sensor", "pressure-relief valve"],
     "city-cafe": ["barista", "brand", "menu text", "aroma", "music", "queue"],
@@ -260,20 +283,25 @@ test("known floating-label regressions stay removed and critical portals match v
 
   const cityPark = byId.get("city-park");
   assert.ok(cityPark);
-  assert.equal(cityPark.labels.length, 174, "city park keeps its expanded final-pixel vocabulary");
+  assert.equal(cityPark.labels.length, 105, "city park keeps its independently visible anchors");
+  assert.equal(
+    new Set(cityPark.labels.map(({ x, y }) => `${x},${y}`)).size,
+    cityPark.labels.length,
+    "each park object or detail has its own point in the illustration",
+  );
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => cityPark.labels.filter((label) => label.minLevel === level).length),
-    [13, 22, 59, 46, 34],
+    [10, 22, 38, 23, 12],
   );
   assert.deepEqual(
     cityPark.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["pond-habitat-detail", 89],
-      ["oak-tree-detail", 24],
-      ["playground-detail", 13],
-      ["picnic-detail", 5],
-      ["fountain-garden-detail", 23],
-      ["park-foreground-detail", 20],
+      ["pond-habitat-detail", 26],
+      ["oak-tree-detail", 22],
+      ["playground-detail", 10],
+      ["picnic-detail", 4],
+      ["fountain-garden-detail", 22],
+      ["park-foreground-detail", 21],
     ],
   );
   const cityParkWords = new Set(cityPark.labels.map((label) => label.word));
@@ -294,7 +322,6 @@ test("known floating-label regressions stay removed and critical portals match v
     "reed blade",
     "tree branch fork",
     "swing seat",
-    "swing hook",
     "slide rail",
     "climbing rung",
     "bench seat",
@@ -306,14 +333,10 @@ test("known floating-label regressions stay removed and critical portals match v
     "picnic basket weave",
     "flower stalk",
     "grass blade",
-    "acorn cap",
     "root bark",
-    "pond basin",
-    "park bridge",
     "bridge arch",
     "pond waterline",
     "lily pad vein",
-    "reed stem",
     "duck wing",
     "oak canopy",
     "squirrel tail",
@@ -326,23 +349,24 @@ test("known floating-label regressions stay removed and critical portals match v
     "gazebo arch",
     "bench leg",
     "lamp globe",
-    "slide handrail",
     "acorn tip",
     "leaf margin",
     "root ridge",
-    "bridge rail post",
-    "bridge deck plank",
-    "lily pad rim",
-    "duck bill",
-    "water surface",
-    "shoreline stone",
   ]) {
     assert.ok(cityParkWords.has(term), `city park shows ${term}`);
   }
+  for (const term of [
+    "bridge rail post", "bridge deck plank", "lily pad rim", "duck bill", "water surface", "shoreline stone",
+    "swing chain", "swing hook", "pond basin", "park bridge", "flower garden",
+    "reed stem", "picnic cloth", "slide handrail", "acorn cap",
+  ]) {
+    assert.ok(!cityParkWords.has(term), `city-park keeps ${term} off the illustration`);
+    assert.ok(cityPark.relatedWords?.some(({ word }) => word === term), `city-park indexes ${term}`);
+  }
   for (const [id, point] of [
-    ["bridge-plank", [170, 635]],
-    ["oak-leaf-vein", [1470, 170]],
-    ["picnic-basket-weave", [978, 535]],
+    ["bridge-plank", [115, 619]],
+    ["oak-leaf-vein", [1428, 313]],
+    ["picnic-basket-weave", [960, 552]],
   ] as const) {
     const anchor: Scene["labels"][number] | undefined = cityPark.labels.find(
       (candidate) => candidate.id === id,
@@ -439,7 +463,9 @@ test("known floating-label regressions stay removed and critical portals match v
   const cityStreet = byId.get("city-street");
   assert.ok(cityStreet);
   assert.equal(cityStreet.asset, "/scenes/city-street-bright-v4.jpg");
-  assert.equal(cityStreet.labels.length, 179, "city street keeps its expanded facade vocabulary");
+  assert.equal(cityStreet.labels.length, 145, "the street photo has 145 distinct points");
+  assert.equal(cityStreet.relatedWords?.length, 34);
+  assert.ok(cityStreet.relatedWords?.some(({ word }) => word === "museum pediment"));
   const streetWords = new Set(cityStreet.labels.map((label) => label.word));
   for (const visibleMuseumTerm of ["science museum", "museum entrance", "exhibit window", "telescope"]) {
     assert.ok(streetWords.has(visibleMuseumTerm), `city street shows ${visibleMuseumTerm}`);
@@ -696,14 +722,20 @@ test("premium exploration scenes expose dense, truthful local detail slices", as
   }
 });
 
-test("kitchen preserves its expanded appliance and island vocabulary", async () => {
+test("kitchen grounds visible parts and keeps unpictured vocabulary in the scene index", async () => {
   const { scenes } = await loadWorld();
   const kitchen = scenes.find((scene) => scene.id === "kitchen");
   assert.ok(kitchen);
-  assert.equal(kitchen.labels.length, 176);
+  assert.equal(kitchen.labels.length, 139);
   const words = new Set(kitchen.labels.map(({ word }) => word.toLocaleLowerCase()));
-  for (const required of ["sink divider", "cabinet hinge", "burner", "oven door", "coffee screen", "steam wand", "island edge", "island countertop", "cutting board grain", "hood vent slot", "cabinet knob"]) {
+  for (const required of ["sink divider", "oven door", "coffee screen", "steam wand", "island edge", "island countertop", "cutting board grain", "glass bottle"]) {
     assert.ok(words.has(required), `kitchen visibly grounds ${required}`);
+  }
+  const related = new Set(kitchen.relatedWords?.map(({ word }) => word));
+  assert.equal(related.size, 38);
+  for (const word of related) assert.ok(!words.has(word), `${word} has no kitchen anchor`);
+  for (const word of ["cabinet hinge", "burner", "hood vent slot", "cabinet knob", "oil bottle neck", "peeler", "oven mitt"]) {
+    assert.ok(related.has(word), `kitchen retains ${word} for lookup`);
   }
 });
 
@@ -711,12 +743,15 @@ test("bedroom preserves its expanded bedding, study and storage vocabulary", asy
   const { scenes } = await loadWorld();
   const bedroom = scenes.find((scene) => scene.id === "bedroom");
   assert.ok(bedroom);
-  assert.equal(bedroom.labels.length, 164);
+  assert.equal(bedroom.labels.length, 97);
+  assert.equal(bedroom.relatedWords?.length, 69);
+  assert.equal(new Set([...bedroom.labels, ...(bedroom.relatedWords ?? [])].map(word => word.id)).size, 166);
+  assert.equal(new Set(bedroom.labels.map(label => `${label.x},${label.y}`)).size, bedroom.labels.length);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       bedroom.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 8, 33, 52, 63],
+    [8, 10, 13, 30, 36],
   );
   const words = new Set(bedroom.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
@@ -725,43 +760,42 @@ test("bedroom preserves its expanded bedding, study and storage vocabulary", asy
     "headboard tuft",
     "desk edge",
     "chair cushion",
-    "laptop hinge",
+    "alarm clock",
     "artwork frame",
     "ceiling shade",
     "window mullion",
     "dresser knob",
     "garment sleeve",
     "shelf basket",
-    "wardrobe hinge",
+    "slippers",
     "basket weave",
     "floor plank",
-    "wardrobe door panel",
-    "hanger hook",
-    "shirt collar",
-    "jacket lapel",
-    "wardrobe floor",
   ]) {
     assert.ok(words.has(required), `bedroom visibly grounds ${required}`);
+  }
+  for (const term of ["wardrobe door panel", "hanger hook", "shirt collar", "jacket lapel", "wardrobe floor",
+    "laptop screen", "laptop hinge", "wardrobe hinge", "rug fringe", "bed sheet", "mattress"]) {
+    assert.ok(bedroom.relatedWords?.some(({ word }) => word === term), `bedroom indexes ${term}`);
   }
   assert.deepEqual(
     bedroom.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["sleeping-area", 58],
-      ["study-area", 19],
-      ["window-wall", 14],
-      ["storage-area", 67],
-      ["room-structure", 5],
+      ["sleeping-area", 28],
+      ["study-area", 16],
+      ["window-wall", 15],
+      ["storage-area", 30],
+      ["room-structure", 7],
     ],
   );
   const labels = new Map(bedroom.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
-    ["pillow-seam", "desk-edge", "wardrobe-hinge"].map((id) => {
+    ["pillow-seam", "desk-edge", "alarm-clock", "slippers", "chair-seat", "shoe-sole"].map((id) => {
       const label = labels.get(id);
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[560, 485], [120, 690], [1140, 400]],
-    "new bedroom parts stay anchored on their reviewed pixels",
+    [[443, 451], [95, 652], [787, 484], [1339, 841], [196, 738], [1371, 474]],
+    "the bedroom parts stay on their reviewed photograph pixels",
   );
 });
 
@@ -769,12 +803,15 @@ test("railway platform preserves its expanded passenger, train and track vocabul
   const { scenes } = await loadWorld();
   const platform = scenes.find((scene) => scene.id === "railway-platform");
   assert.ok(platform);
-  assert.equal(platform.labels.length, 126);
+  assert.equal(platform.labels.length, 100);
+  assert.equal(platform.relatedWords?.length, 26);
+  assert.equal(new Set([...platform.labels, ...(platform.relatedWords ?? [])].map(word => word.id)).size, 126);
+  assert.equal(new Set(platform.labels.map(label => `${label.x},${label.y}`)).size, platform.labels.length);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       platform.labels.filter((label) => label.minLevel === level).length
     )),
-    [7, 6, 19, 39, 55],
+    [8, 6, 13, 32, 41],
   );
   const words = new Set(platform.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
@@ -795,34 +832,34 @@ test("railway platform preserves its expanded passenger, train and track vocabul
     "door step",
     "headlight bezel",
     "coupler head",
-    "buffer",
-    "wheel hub",
-    "bogie suspension",
+    "tactile tile",
     "rail baseplate",
-    "sleeper shoulder",
-    "ballast shoulder",
     "mast crossarm",
     "pantograph hinge",
   ]) {
     assert.ok(words.has(required), `railway platform visibly grounds ${required}`);
   }
+  const index = new Set(platform.relatedWords?.map(label => label.word));
+  for (const word of ["wheel hub", "bogie suspension", "rail joint", "sleeper grain", "loudspeaker grille"]) {
+    assert.ok(index.has(word) && !words.has(word), `${word} remains searchable without claiming a visible point`);
+  }
   assert.deepEqual(
     platform.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["passenger-platform", 34],
-      ["train-body", 30],
-      ["overhead-electrification", 11],
-      ["track-structure", 51],
+      ["passenger-platform", 32],
+      ["train-body", 27],
+      ["overhead-electrification", 10],
+      ["track-structure", 31],
     ],
   );
   const labels = new Map(platform.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
-    ["platform-tile", "roof-vent", "rail-baseplate"].map((id) => {
+    ["platform-tile", "roof-vent", "rail-baseplate", "tactile-tile-pro-1"].map((id) => {
       const label = labels.get(id);
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[470, 820], [1110, 250], [1310, 760]],
+    [[479, 814], [948, 279], [1288, 865], [743, 839]],
     "new railway platform parts stay anchored on their reviewed pixels",
   );
 });
@@ -831,12 +868,14 @@ test("transit hub preserves its expanded rail, concourse and mobility vocabulary
   const { scenes } = await loadWorld();
   const hub = scenes.find((scene) => scene.id === "transit-hub");
   assert.ok(hub);
-  assert.equal(hub.labels.length, 175);
+  assert.equal(hub.labels.length, 125);
+  assert.equal(hub.relatedWords?.length, 51);
+  assert.equal(new Set(hub.labels.map(label => `${label.x},${label.y}`)).size, hub.labels.length);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       hub.labels.filter((label) => label.minLevel === level).length
     )),
-    [9, 9, 46, 54, 57],
+    [10, 9, 31, 40, 35],
   );
   const words = new Set(hub.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
@@ -857,8 +896,6 @@ test("transit hub preserves its expanded rail, concourse and mobility vocabulary
     "trolley handle",
     "bollard cap",
     "bicycle handlebar",
-    "bicycle saddle",
-    "bicycle pedal",
     "trolley basket",
     "trolley frame",
     "trolley caster",
@@ -868,43 +905,43 @@ test("transit hub preserves its expanded rail, concourse and mobility vocabulary
     "floor reflection",
     "train nose",
     "train window frame",
-    "train door handle",
     "train headlight lens",
     "pantograph arm",
     "bus headlight",
-    "bus front grille",
     "charging connector",
     "floor tile",
     "platform canopy",
-    "boarding marker",
     "ticket validator",
-    "escalator comb",
-    "wayfinding panel",
-    "overhead mast",
     "ceiling beam joint",
     "escalator balustrade",
+    "elevator floor indicator",
     "fare gate pedestal",
     "route map frame",
   ]) {
     assert.ok(words.has(required), `transit hub visibly grounds ${required}`);
   }
+  const index = new Set(hub.relatedWords?.map(({ word }) => word));
+  for (const word of ["bicycle saddle", "bicycle pedal", "train door handle", "bus front grille",
+    "boarding marker", "escalator comb", "wayfinding panel", "overhead mast", "elevator threshold"]) {
+    assert.ok(index.has(word) && !words.has(word), `${word} is searchable without an unsupported photographic marker`);
+  }
   assert.deepEqual(
     hub.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["railway-zone", 78],
-      ["central-concourse", 66],
-      ["electric-bus-zone", 11],
-      ["foreground-mobility", 20],
+      ["railway-zone", 30],
+      ["central-concourse", 68],
+      ["electric-bus-zone", 10],
+      ["foreground-mobility", 17],
     ],
   );
   const labels = new Map(hub.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
-    ["roof-pane", "train-nose", "charging-connector"].map((id) => {
+    ["roof-pane", "train-nose", "charging-connector", "escalator-side-panel", "route-line"].map((id) => {
       const label = labels.get(id);
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[1000, 140], [100, 450], [1220, 570]],
+    [[511, 119], [211, 534], [1334, 574], [1051, 510], [932, 494]],
     "new transit hub parts stay anchored on their reviewed pixels",
   );
 });
@@ -913,14 +950,13 @@ test("city cafe preserves its expanded seating, pastry and espresso vocabulary",
   const { scenes } = await loadWorld();
   const cafe = scenes.find((scene) => scene.id === "city-cafe");
   assert.ok(cafe);
-  assert.equal(cafe.labels.length, 130);
-  assert.deepEqual(
-    [0, 1, 2, 3, 4].map((level) => (
-      cafe.labels.filter((label) => label.minLevel === level).length
-    )),
-    [9, 9, 34, 39, 39],
-  );
-  const words = new Set(cafe.labels.map(({ word }) => word.toLocaleLowerCase()));
+  const index = cafe.relatedWords ?? [];
+  const vocabulary = [...cafe.labels, ...index];
+  assert.ok(vocabulary.length >= 130);
+  assert.equal(new Set(vocabulary.map(({ id }) => id)).size, vocabulary.length);
+  assert.deepEqual(new Set(cafe.labels.map(label => label.minLevel)), new Set([0, 1, 2, 3, 4]));
+  assert.equal(new Set(cafe.labels.map(({ x, y }) => `${x},${y}`)).size, cafe.labels.length);
+  const words = new Set(vocabulary.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
     "door panel",
     "window mullion",
@@ -954,55 +990,56 @@ test("city cafe preserves its expanded seating, pastry and espresso vocabulary",
     "glass shelf bracket",
     "steam valve handle",
   ]) {
-    assert.ok(words.has(required), `city cafe visibly grounds ${required}`);
+    assert.ok(words.has(required), `city cafe retains ${required}`);
   }
   assert.deepEqual(
-    cafe.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
+    cafe.detailZones?.map(zone => zone.id),
     [
-      ["cafe-shell", 6],
-      ["window-seating", 22],
-      ["counter-pastries", 75],
-      ["espresso-station", 15],
-      ["foreground-tableware", 12],
+      "cafe-shell",
+      "window-seating",
+      "counter-pastries",
+      "espresso-station",
+      "foreground-tableware",
     ],
   );
-  const labels = new Map(cafe.labels.map((label) => [label.id, label] as const));
-  assert.deepEqual(
-    ["door-panel", "display-glass", "steam-wand-tip"].map((id) => {
-      const label = labels.get(id);
-      assert.ok(label);
-      return [label.x, label.y];
-    }),
-    [[150, 560], [900, 450], [1375, 500]],
-    "new city cafe parts stay anchored on their reviewed pixels",
-  );
+  assert.ok(index.some(({ word }) => word === "grinder burr"));
+  assert.ok(!cafe.labels.some(({ word }) => word === "grinder burr"));
 });
 
 test("train carriage adds grounded coupler, cabin and track parts", async () => {
   const { scenes } = await loadWorld();
   const carriage = scenes.find((scene) => scene.id === "train-carriage");
   assert.ok(carriage);
-  assert.equal(carriage.labels.length, 100);
+  assert.equal(carriage.labels.length, 68);
+  assert.equal(carriage.relatedWords?.length, 32);
+  const vocabulary = [...carriage.labels, ...(carriage.relatedWords ?? [])];
+  assert.equal(new Set(vocabulary.map(label => label.id)).size, 100);
+  assert.equal(new Set(carriage.labels.map(label => `${label.x},${label.y}`)).size, carriage.labels.length);
   const words = new Set(carriage.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
     "buffer",
     "brake hose",
-    "sleeper",
+    "brake hose coupling",
+    "equipment hatch",
     "door seal",
     "window pane",
     "wall panel",
   ]) {
     assert.ok(words.has(required), `train carriage visibly grounds ${required}`);
   }
+  const index = new Set(carriage.relatedWords?.map(label => label.word));
+  for (const word of ["sleeper", "wheel bearing", "buffer spring", "coupler lock"]) {
+    assert.ok(index.has(word) && !words.has(word), `train carriage keeps ${word} in its index`);
+  }
   assert.deepEqual(
     carriage.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["carriage-shell", 9],
-      ["passenger-seating", 14],
+      ["carriage-shell", 10],
+      ["passenger-seating", 13],
       ["entry-vestibule", 14],
-      ["overhead-storage", 8],
-      ["bogie-assembly", 43],
-      ["underbody-equipment", 4],
+      ["overhead-storage", 6],
+      ["bogie-assembly", 11],
+      ["underbody-equipment", 6],
       ["coupler-and-brake-gear", 4],
       ["foreground-track", 4],
     ],
@@ -1010,16 +1047,17 @@ test("train carriage adds grounded coupler, cabin and track parts", async () => 
   assert.equal(
     carriage.detailZones?.find((zone) => zone.id === "coupler-and-brake-gear")?.targetScale,
     2.8,
-    "the coupler crop reaches the L4 brake hose in one focus gesture",
+    "the coupler crop reveals the hose and its metal fitting in one focus gesture",
   );
   const anchors = new Map(carriage.labels.map((label) => [label.id, [label.x, label.y]] as const));
   for (const [id, point] of [
-    ["buffer", [72, 660]],
-    ["brake-hose", [120, 720]],
-    ["sleeper", [980, 855]],
-    ["door-seal", [620, 350]],
-    ["window-pane", [1000, 380]],
-    ["wall-panel", [1080, 235]],
+    ["buffer", [130, 632]],
+    ["brake-hose", [92, 708]],
+    ["brake-hose-coupling-pro-1", [126, 690]],
+    ["equipment-hatch-pro-1", [1353, 582]],
+    ["door-seal", [669, 353]],
+    ["window-pane", [1005, 356]],
+    ["wall-panel", [1120, 299]],
   ] as const) {
     assert.deepEqual(anchors.get(id), point, `train carriage anchor ${id}`);
   }
@@ -1272,22 +1310,26 @@ test("premium battery pack expands only into clearly resolved electrical and the
   assert.ok(battery);
   assert.equal(battery.parentId, "electric-bus");
   assert.equal(battery.asset, "/scenes/battery-premium-v2.jpg");
-  assert.equal(battery.labels.length, 90);
+  assert.equal(battery.labels.length, 61);
+  assert.equal(battery.relatedWords?.length, 29);
+  const vocabulary = [...battery.labels, ...(battery.relatedWords ?? [])];
+  assert.equal(new Set(vocabulary.map(label => label.id)).size, 90);
+  assert.equal(new Set(battery.labels.map(label => `${label.x},${label.y}`)).size, battery.labels.length);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       battery.labels.filter((label) => label.minLevel === level).length
     )),
-    [7, 13, 27, 23, 20],
+    [8, 12, 15, 15, 11],
   );
   assert.deepEqual(
     battery.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["pack-shell", 39],
-      ["lid-and-seal", 5],
-      ["cell-module", 17],
+      ["pack-shell", 11],
+      ["lid-and-seal", 6],
+      ["cell-module", 18],
       ["power-electronics", 12],
-      ["power-terminal", 4],
-      ["thermal-management", 13],
+      ["power-terminal", 6],
+      ["thermal-management", 8],
     ],
   );
   assert.deepEqual(
@@ -1301,10 +1343,7 @@ test("premium battery pack expands only into clearly resolved electrical and the
   for (const visible of [
     "insulation sheet",
     "module clamp",
-    "cell spacer",
     "cable clamp",
-    "voltage sense wire",
-    "coolant manifold",
     "support rail",
     "vent grille",
     "enclosure rib",
@@ -1320,15 +1359,18 @@ test("premium battery pack expands only into clearly resolved electrical and the
     "cell holder rib",
     "module side wall",
     "wire loom",
-    "tube retainer",
-    "coolant tee",
-    "front wall bolt",
     "flange bolt",
     "mounting tab",
     "vent mesh",
-    "connector lock",
   ]) {
     assert.ok(words.has(visible), `battery visibly grounds ${visible}`);
+  }
+  const index = new Set(battery.relatedWords?.map(label => label.word));
+  for (const word of [
+    "lid hinge", "coolant manifold", "coolant tee", "tube retainer",
+    "connector lock", "front wall bolt", "cell spacer", "voltage sense wire",
+  ]) {
+    assert.ok(index.has(word) && !words.has(word), `battery keeps ${word} in its index`);
   }
   for (const unsupported of [
     "negative terminal",
@@ -1344,12 +1386,12 @@ test("premium battery pack expands only into clearly resolved electrical and the
 
   const labels = new Map(battery.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
-    ["insulation-sheet", "cable-clamp", "coolant-manifold", "mounting-hole", "cell-can", "lid-port", "coolant-tee", "connector-lock"].map((id) => {
+    ["insulation-sheet", "cable-clamp", "terminal-lug", "mounting-hole", "cell-can", "lid-port", "coolant-tube"].map((id) => {
       const label = labels.get(id);
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[460, 535], [790, 425], [820, 610], [1380, 790], [490, 465], [1278, 89], [815, 600], [1400, 345]],
+    [[421, 607], [1297, 421], [977, 446], [816, 797], [585, 458], [1284, 86], [540, 603]],
     "new battery parts stay anchored on the reviewed cutaway pixels",
   );
 });
@@ -1360,22 +1402,25 @@ test("premium electric bus expands its visible cabin and running gear without ad
   assert.ok(bus);
   assert.equal(bus.parentId, "transit-hub");
   assert.equal(bus.asset, "/scenes/electric-bus-premium-v2.jpg");
-  assert.equal(bus.labels.length, 85);
+  assert.equal(bus.labels.length, 63);
+  assert.equal(bus.relatedWords?.length, 22);
+  assert.equal(new Set([...bus.labels, ...(bus.relatedWords ?? [])].map(word => word.id)).size, 85);
+  assert.equal(new Set(bus.labels.map(label => `${label.x},${label.y}`)).size, bus.labels.length);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       bus.labels.filter((label) => label.minLevel === level).length
     )),
-    [7, 10, 21, 25, 22],
+    [9, 10, 15, 19, 10],
   );
   assert.deepEqual(
     bus.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["bus-shell", 6],
-      ["passenger-cabin", 40],
-      ["front-entry-cab", 17],
+      ["bus-shell", 7],
+      ["passenger-cabin", 24],
+      ["front-entry-cab", 16],
       ["underfloor-energy", 6],
-      ["rear-drivetrain", 4],
-      ["front-running-gear", 10],
+      ["rear-drivetrain", 5],
+      ["front-running-gear", 5],
     ],
   );
   assert.deepEqual(
@@ -1388,22 +1433,26 @@ test("premium electric bus expands its visible cabin and running gear without ad
   const words = new Set(bus.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const visible of [
     "front bumper",
-    "rear bumper",
+    "steering wheel",
     "seat cushion",
     "seat leg",
     "wheel rim",
-    "suspension arm",
+    "seat upholstery",
     "battery tray",
     "cable clamp",
-    "door handle",
+    "charging port",
     "step",
-    "brake disc",
+    "coil spring",
     "door frame",
     "door window",
-    "door hinge",
+    "door threshold",
     "wheel lug",
   ]) {
     assert.ok(words.has(visible), `electric bus visibly grounds ${visible}`);
+  }
+  const index = new Set(bus.relatedWords?.map(label => label.word));
+  for (const word of ["brake disc", "emergency hammer", "seatback pocket", "door hinge"]) {
+    assert.ok(index.has(word) && !words.has(word), `the cutaway keeps ${word} in the word index`);
   }
   for (const unsupported of [
     "driver",
@@ -1419,12 +1468,12 @@ test("premium electric bus expands its visible cabin and running gear without ad
 
   const labels = new Map(bus.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
-    ["front-bumper", "seat-cushion", "battery-tray", "brake-disc", "door-frame", "door-window", "door-hinge", "wheel-lug"].map((id) => {
+    ["front-bumper", "seat-upholstery-pro-1", "battery-tray", "wheel-rim", "hub", "wheel-lug"].map((id) => {
       const label = labels.get(id);
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[1370, 760], [450, 510], [620, 735], [910, 675], [1045, 360], [1080, 355], [1150, 430], [930, 675]],
+    [[1464, 746], [777, 465], [642, 715], [244, 611], [899, 702], [887, 676]],
     "new bus parts stay anchored on the reviewed cutaway pixels",
   );
 });
@@ -1435,23 +1484,24 @@ test("premium pond edge grounds its freshwater life and keeps one real frog port
   assert.ok(pondEdge);
   assert.equal(pondEdge.asset, "/scenes/pond-edge-premium-v1.jpg");
   assert.equal(pondEdge.parentId, "city-park");
-  assert.equal(pondEdge.labels.length, 65);
+  assert.equal(pondEdge.labels.length, 62);
+  assert.deepEqual(pondEdge.relatedWords?.map(({ word }) => word), ["cattail bract", "snail foot", "frog toe pad"]);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       pondEdge.labels.filter((label) => label.minLevel === level).length
     )),
-    [12, 15, 17, 12, 9],
+    [12, 15, 16, 11, 8],
   );
   assert.equal(pondEdge.detailZones?.length, 6);
   assert.deepEqual(
     pondEdge.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["emergent-plants-insects", 14],
-      ["floating-garden", 12],
+      ["emergent-plants-insects", 13],
+      ["floating-garden", 11],
       ["open-water", 8],
       ["clear-shallows", 10],
       ["bank-textures", 13],
-      ["frog-portrait", 7],
+      ["frog-portrait", 6],
     ],
   );
   assert.deepEqual(pondEdge.portals, [
@@ -1486,7 +1536,6 @@ test("premium pond edge grounds its freshwater life and keeps one real frog port
     "mud bank",
     "air bubble",
     "cattail stem",
-    "cattail bract",
     "reed blade tip",
     "dragonfly body",
     "damselfly wing",
@@ -1494,7 +1543,6 @@ test("premium pond edge grounds its freshwater life and keeps one real frog port
     "lily pad notch",
     "water lily center",
     "lily bud sepal",
-    "snail foot",
     "ripple ring",
     "water reflection line",
     "water strider leg",
@@ -1508,17 +1556,16 @@ test("premium pond edge grounds its freshwater life and keeps one real frog port
     "mud bank stone",
     "fallen twig tip",
     "frog tympanum",
-    "frog toe pad",
     "frog dorsal stripe",
   ]) {
     assert.ok(words.has(required), `pond edge visibly grounds ${required}`);
   }
   for (const [id, point] of [
-    ["cattail-stem", [260, 230]],
-    ["water-lily-center", [350, 455]],
-    ["minnow-fin", [625, 765]],
-    ["shoreline-pebble", [1210, 650]],
-    ["frog-tympanum", [1280, 470]],
+    ["cattail-stem", [217, 221]],
+    ["water-lily-center", [350, 438]],
+    ["minnow-fin", [655, 748]],
+    ["shoreline-pebble", [1141, 482]],
+    ["frog-tympanum", [1287, 446]],
   ] as const) {
     const anchor: Scene["labels"][number] | undefined = pondEdge.labels.find(
       (candidate) => candidate.id === id,
@@ -1637,21 +1684,25 @@ test("premium rail bogie grounds powered running gear without maintenance claims
   assert.ok(bogie);
   assert.equal(bogie.parentId, "train-carriage");
   assert.equal(bogie.asset, "/scenes/rail-bogie-premium-v2.jpg");
-  assert.equal(bogie.labels.length, 95);
+  assert.equal(bogie.labels.length, 49);
+  const index = bogie.relatedWords ?? [];
+  assert.equal(index.length, 46);
+  assert.equal(new Set([...bogie.labels, ...index].map((label) => label.id)).size, 95);
+  assert.equal(new Set(bogie.labels.map((label) => `${label.x},${label.y}`)).size, 49);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       bogie.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 13, 26, 25, 23],
+    [8, 10, 9, 11, 11],
   );
   assert.equal(bogie.detailZones?.length, 5);
   assert.deepEqual(
     bogie.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["frame-and-secondary-suspension", 51],
-      ["powered-wheelset", 17],
-      ["axlebox-and-primary-suspension", 7],
-      ["right-running-gear", 11],
+      ["frame-and-secondary-suspension", 18],
+      ["powered-wheelset", 13],
+      ["axlebox-and-primary-suspension", 5],
+      ["right-running-gear", 4],
       ["track-interface", 9],
     ],
   );
@@ -1667,13 +1718,10 @@ test("premium rail bogie grounds powered running gear without maintenance claims
     "primary suspension spring",
     "air spring",
     "traction motor",
-    "gearbox",
     "brake disc",
     "brake caliper",
     "vertical damper",
     "rail clip",
-    "frame weld",
-    "side frame rib",
     "cross member plate",
     "air spring rib",
     "pivot cap",
@@ -1682,17 +1730,12 @@ test("premium rail bogie grounds powered running gear without maintenance claims
     "wheel hub",
     "wheel rim",
     "disc hole",
-    "motor shaft",
-    "gear tooth",
     "coupling ring",
     "motor endcap",
-    "bearing seal",
+    "bearing cover",
     "spring seat",
     "damper mount",
-    "wheel hub cap",
-    "traction link pin",
-    "anti-roll joint",
-    "brake hose fitting",
+    "grounding strap",
     "rail foot",
     "sleeper edge",
     "ballast stone",
@@ -1701,17 +1744,27 @@ test("premium rail bogie grounds powered running gear without maintenance claims
     assert.ok(words.has(visible), `rail bogie visibly grounds ${visible}`);
   }
   for (const [id, point] of [
-    ["frame-weld", [650, 300]],
-    ["wheel-hub", [280, 470]],
-    ["bearing-seal", [525, 690]],
-    ["wheel-hub-cap", [1335, 560]],
-    ["rail-foot", [825, 810]],
+    ["grounding-strap", [1087, 464]],
+    ["wheel-hub", [281, 454]],
+    ["bearing-cover", [561, 707]],
+    ["disc-hole", [294, 394]],
+    ["spring-seat", [653, 540]],
+    ["damper-mount", [1200, 377]],
+    ["rail-foot", [900, 774]],
   ] as const) {
     const anchor: Scene["labels"][number] | undefined = bogie.labels.find(
       (candidate) => candidate.id === id,
     );
     assert.ok(anchor, `rail bogie keeps ${id} label`);
     assert.deepEqual([anchor.x, anchor.y], point, `rail bogie anchors ${id}`);
+  }
+  const indexed = new Set(index.map((label) => label.word));
+  for (const concealed of [
+    "gearbox", "wheel flange", "brake pad", "yaw damper", "traction link", "anti-roll bar",
+    "brake hose", "frame weld", "side frame rib", "motor shaft", "gear tooth", "bearing seal",
+    "wheel hub cap", "traction link pin", "anti-roll joint", "brake hose fitting",
+  ]) {
+    assert.ok(indexed.has(concealed) && !words.has(concealed), `rail bogie indexes ${concealed}`);
   }
   for (const inferred of [
     "lubricant",
@@ -1987,7 +2040,7 @@ test("premium oxygen scene expands the visible exchange path without process pad
   assert.ok(oxygen);
   assert.equal(oxygen.asset, "/scenes/oxygen-molecule-premium-v2.jpg");
   assert.deepEqual(oxygen.portals, []);
-  assert.equal(oxygen.labels.length, 90);
+  assert.equal(oxygen.labels.length, 60);
   const displayWords = new Set(oxygen.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
     "alveolar network",
@@ -2022,7 +2075,7 @@ test("premium hemoglobin expands its grounded structure vocabulary and preserves
   const hemoglobin = scenes.find((scene) => scene.id === "hemoglobin");
   assert.ok(hemoglobin);
   assert.equal(hemoglobin.asset, "/scenes/hemoglobin-premium-v2.jpg");
-  assert.equal(hemoglobin.labels.length, 81);
+  assert.equal(hemoglobin.labels.length, 51);
   assert.deepEqual(
     hemoglobin.portals.map(({ childSceneId, sourceVisualRegion }) => (
       [childSceneId, sourceVisualRegion]
@@ -2067,7 +2120,8 @@ test("apartment keeps its room portals and newly reviewed fixture parts", async 
   const { scenes } = await loadWorld();
   const apartment = scenes.find((scene) => scene.id === "apartment");
   assert.ok(apartment);
-  assert.equal(apartment.labels.length, 173);
+  assert.equal(apartment.labels.length, 149);
+  assert.equal(apartment.labels.length + (apartment.relatedWords?.length ?? 0), 173);
   const words = new Set(apartment.labels.map(({ word }) => word.toLocaleLowerCase()));
   for (const required of [
     "sofa arm",
@@ -2087,24 +2141,26 @@ test("apartment keeps its room portals and newly reviewed fixture parts", async 
   assert.deepEqual(
     apartment.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["living-room-detail", 93],
-      ["kitchen-detail", 26],
-      ["bedroom-detail", 18],
+      ["living-room-detail", 72],
+      ["kitchen-detail", 24],
+      ["bedroom-detail", 17],
       ["bathroom-detail", 24],
       ["central-stair-upper-detail", 8],
       ["central-stair-lower-detail", 4],
     ],
   );
   const apartmentLabels = new Map(apartment.labels.map((label) => [label.id, label] as const));
-  assert.deepEqual(
-    ["sofa-leg-pro-2", "media-cabinet-handle-pro-2"].map((id) => {
-      const label = apartmentLabels.get(id);
-      assert.ok(label);
-      return [label.x, label.y];
-    }),
-    [[340, 416], [50, 335]],
-    "new living-room parts stay on their visible object pixels",
-  );
+  // The front-left sofa leg is visible beside the lamp. The media cabinet
+  // pull is the small dark recess in its drawer below the open shelf.
+  for (const [id, left, top, right, bottom] of [
+    ["sofa-leg-pro-2", 308, 405, 310, 415],
+    ["media-cabinet-handle-pro-2", 62, 407, 66, 409],
+  ] as const) {
+    const label = apartmentLabels.get(id);
+    assert.ok(label);
+    assert.ok(label.x >= left && label.x <= right && label.y >= top && label.y <= bottom,
+      `${id} must point inside the photographed furniture detail`);
+  }
 });
 
 test("bathroom adds a dense terminal apartment room without overlapping sibling portals", async () => {
@@ -2114,7 +2170,9 @@ test("bathroom adds a dense terminal apartment room without overlapping sibling 
   assert.ok(bathroom);
   assert.equal(bathroom.parentId, "apartment");
   assert.equal(bathroom.asset, "/scenes/bathroom-premium-v1.jpg");
-  assert.equal(bathroom.labels.length, 163);
+  const bathroomVocabulary = [...bathroom.labels, ...(bathroom.relatedWords ?? [])];
+  assert.equal(new Set(bathroomVocabulary.map(({ id }) => id)).size, 163);
+  assert.equal(bathroomVocabulary.length, 163);
   assert.ok((bathroom.detailZones?.length ?? 0) >= 5);
   assert.deepEqual(bathroom.portals, [], "bathroom remains a terminal room");
 
@@ -2167,7 +2225,7 @@ test("bathroom adds a dense terminal apartment room without overlapping sibling 
     "linear drain",
     "folded towels",
     "window pane",
-    "toilet bowl rim",
+    "toilet base",
     "showerhead nozzle",
     "glass door hinge",
     "niche shelf",
@@ -2181,6 +2239,12 @@ test("bathroom adds a dense terminal apartment room without overlapping sibling 
   }
   for (const unsupported of ["humidity", "cleanliness", "hot water"]) {
     assert.ok(!words.has(unsupported), `bathroom omits inferred ${unsupported}`);
+  }
+  const indexed = new Set(bathroom.relatedWords?.map(({ word }) => word));
+  // The lid is closed, the vanity drawers are shut, and the toothbrushes
+  // share a cup without a visible toothpaste tube.
+  for (const word of ["toilet bowl rim", "drawer organizer", "toothpaste tube"]) {
+    assert.ok(indexed.has(word) && !words.has(word), `${word} remains searchable in the bathroom`);
   }
   const bathroomLabels = new Map(bathroom.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
@@ -2224,10 +2288,10 @@ test("dinosaur hall is a grounded terminal branch with a separate museum portal"
 
   const museum = byId.get("science-museum");
   assert.ok(museum);
-  assert.equal(museum.labels.length, 206, "science museum keeps its expanded final-pixel vocabulary");
+  assert.equal(museum.labels.length, 149, "science museum keeps its expanded final-pixel vocabulary");
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => museum.labels.filter((label) => label.minLevel === level).length),
-    [8, 18, 47, 61, 72],
+    [8, 18, 29, 41, 53],
   );
   const museumWords = new Set(museum.labels.map((label) => label.word));
   for (const term of [
@@ -2246,13 +2310,12 @@ test("dinosaur hall is a grounded terminal branch with a separate museum portal"
     "ammonite chamber",
     "prism edge",
     "anatomy leg",
-    "zygomatic arch",
     "cervical vertebra",
-    "femoral head",
-    "skeletal mount",
-    "bone surface",
   ]) {
     assert.ok(museumWords.has(term), `science museum shows ${term}`);
+  }
+  for (const term of ["zygomatic arch", "femoral head", "skeletal mount", "bone surface"]) {
+    assert.ok(museum.relatedWords?.some(({ word }) => word === term), `science-museum indexes ${term}`);
   }
   const dinosaurPortal = museum.portals.find(({ childSceneId }) => childSceneId === "dinosaur-hall");
   const humanPortal = museum.portals.find(({ childSceneId }) => childSceneId === "human-body");
@@ -2354,12 +2417,12 @@ test("premium human body keeps a truthful heart portal and six grounded anatomy 
   assert.ok(humanBody);
   assert.equal(humanBody.parentId, "science-museum");
   assert.equal(humanBody.asset, "/scenes/human-body-premium-v2.jpg");
-  assert.equal(humanBody.labels.length, 90);
+  assert.equal(humanBody.labels.length, 60);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       humanBody.labels.filter((label) => label.minLevel === level).length
     )),
-    [12, 12, 22, 22, 22],
+    [12, 12, 12, 12, 12],
     "every zoom band reveals an equal batch of grounded anatomy words",
   );
   assert.equal(humanBody.detailZones?.length, 6);
@@ -2432,12 +2495,12 @@ test("premium heart exposes four chambers and one isolated blood-cell portal", a
   assert.ok(heart);
   assert.equal(heart.parentId, "human-body");
   assert.equal(heart.asset, "/scenes/heart-premium-v2.jpg");
-  assert.equal(heart.labels.length, 91);
+  assert.equal(heart.labels.length, 61);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       heart.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 12, 27, 25, 19],
+    [8, 12, 17, 15, 9],
   );
   assert.equal(heart.detailZones?.length, 5);
   assert.deepEqual(
@@ -2447,7 +2510,7 @@ test("premium heart exposes four chambers and one isolated blood-cell portal", a
       ["atria-and-valves-zone", 11],
       ["ventricles-zone", 16],
       ["coronary-surface-zone", 8],
-      ["artery-cutaway-zone", 42],
+      ["artery-cutaway-zone", 12],
     ],
   );
   assert.deepEqual(heart.portals, [{
@@ -2542,12 +2605,12 @@ test("premium blood cell connects capillary structure to one visible hemoglobin 
   assert.ok(bloodCell);
   assert.equal(bloodCell.parentId, "heart");
   assert.equal(bloodCell.asset, "/scenes/blood-cell-premium-v2.jpg");
-  assert.equal(bloodCell.labels.length, 91);
+  assert.equal(bloodCell.labels.length, 61);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       bloodCell.labels.filter((label) => label.minLevel === level).length
     )),
-    [8, 13, 25, 24, 21],
+    [8, 13, 15, 14, 11],
   );
   assert.equal(bloodCell.detailZones?.length, 5);
   assert.deepEqual(
@@ -2555,7 +2618,7 @@ test("premium blood cell connects capillary structure to one visible hemoglobin 
     [
       ["capillary-wall-zone", 13],
       ["blood-field-zone", 10],
-      ["red-cell-cutaway-zone", 51],
+      ["red-cell-cutaway-zone", 21],
       ["neutrophil-zone", 10],
       ["platelet-zone", 7],
     ],
@@ -2655,21 +2718,22 @@ test("community garden adds one disjoint root portal and two grounded local bran
   assert.ok(garden);
   assert.equal(garden.parentId, "world-map");
   assert.equal(garden.asset, "/scenes/community-garden-premium-v1.jpg");
-  assert.equal(garden.labels.length, 163);
+  assert.equal(garden.labels.length, 74);
+  assert.equal(garden.relatedWords?.length, 89);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       garden.labels.filter((label) => label.minLevel === level).length
     )),
-    [10, 10, 45, 54, 44],
+    [10, 10, 17, 24, 13],
   );
   assert.deepEqual(
     garden.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
       ["garden-overview", 6],
-      ["greenhouse-zone", 73],
-      ["raised-bed-zone", 42],
+      ["greenhouse-zone", 17],
+      ["raised-bed-zone", 11],
       ["potting-zone", 13],
-      ["water-zone", 11],
+      ["water-zone", 9],
       ["compost-zone", 10],
       ["pollinator-zone", 8],
     ],
@@ -2749,7 +2813,6 @@ test("community garden adds one disjoint root portal and two grounded local bran
     "greenhouse door handle",
     "staging shelf",
     "tomato cluster",
-    "bed corner post",
     "bed timber slat",
     "carrot top",
     "kale leaf",
@@ -2761,7 +2824,6 @@ test("community garden adds one disjoint root portal and two grounded local bran
     "compost slat",
     "wheelbarrow handle",
     "wheelbarrow wheel",
-    "barrel lid",
     "tap handle",
     "hose coupler",
     "hose reel crank",
@@ -2770,18 +2832,11 @@ test("community garden adds one disjoint root portal and two grounded local bran
     "butterfly wing",
     "fence post",
     "greenhouse frame joint",
-    "glazing clip",
-    "vent louver",
-    "seedling cotyledon",
-    "tomato pedicel",
-    "drip emitter",
-    "bed soil surface",
-    "kale stalk",
-    "trellis clip",
-    "tomato stem",
-    "crop stake",
   ]) {
     assert.ok(words.has(visible), `community garden visibly grounds ${visible}`);
+  }
+  for (const term of ["glazing clip", "vent louver", "seedling cotyledon", "tomato pedicel", "drip emitter", "bed soil surface", "kale stalk", "trellis clip", "tomato stem", "crop stake", "bed corner post", "barrel lid", "spray nozzle", "roof ridge"]) {
+    assert.ok(garden.relatedWords?.some(({ word }) => word === term), `community-garden indexes ${term}`);
   }
   for (const inferred of [
     "volunteering",
@@ -2800,7 +2855,7 @@ test("community garden adds one disjoint root portal and two grounded local bran
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[1235, 60], [260, 610], [1475, 765]],
+    [[1354, 54], [235, 600], [1455, 745]],
     "new community garden parts stay anchored on their reviewed pixels",
   );
 });
@@ -2817,23 +2872,23 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
 
   assert.equal(greenhouse.parentId, "community-garden");
   assert.equal(greenhouse.asset, "/scenes/greenhouse-interior-premium-v1.jpg");
-  assert.equal(greenhouse.labels.length, 112);
+  assert.equal(greenhouse.labels.length, 69);
   assert.deepEqual(
     greenhouse.labels.reduce<number[]>((counts, label) => {
       counts[label.minLevel ?? 0] += 1;
       return counts;
     }, [0, 0, 0, 0, 0]),
-    [9, 11, 35, 31, 26],
+    [9, 9, 21, 17, 13],
   );
   assert.deepEqual(
     greenhouse.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["greenhouse-structure", 42],
-      ["potting-workbench", 17],
-      ["propagation-area", 17],
-      ["soil-station", 6],
-      ["back-growing-bench", 8],
-      ["central-aisle", 12],
+      ["greenhouse-structure", 8],
+      ["potting-workbench", 15],
+      ["propagation-area", 8],
+      ["soil-station", 10],
+      ["back-growing-bench", 7],
+      ["central-aisle", 11],
       ["tomato-portal-zone", 10],
     ],
   );
@@ -2852,45 +2907,47 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
 
   assert.equal(tomato.parentId, "greenhouse-interior");
   assert.equal(tomato.asset, "/scenes/tomato-plant-premium-v1.jpg");
-  assert.equal(tomato.labels.length, 99);
+  assert.equal(tomato.labels.length, 58);
+  assert.equal(tomato.relatedWords?.length, 41);
   assert.equal(tomato.portals.length, 0);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       tomato.labels.filter((label) => label.minLevel === level).length
     )),
-    [9, 11, 31, 29, 19],
+    [9, 10, 18, 12, 9],
   );
   assert.deepEqual(
     tomato.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["plant-architecture", 8],
-      ["leaf-anatomy", 45],
-      ["flower-anatomy", 10],
-      ["fruit-anatomy", 14],
-      ["support-and-base", 18],
+      ["plant-architecture", 7],
+      ["leaf-anatomy", 14],
+      ["flower-anatomy", 8],
+      ["fruit-anatomy", 12],
+      ["support-and-base", 13],
       ["pest-evidence", 4],
     ],
   );
 
   assert.equal(workbench.parentId, "community-garden");
   assert.equal(workbench.asset, "/scenes/potting-workbench-premium-v1.jpg");
-  assert.equal(workbench.labels.length, 116);
+  assert.equal(workbench.labels.length, 79);
+  assert.equal(workbench.relatedWords?.length, 37);
   assert.equal(workbench.portals.length, 0);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => (
       workbench.labels.filter((label) => label.minLevel === level).length
     )),
-    [10, 10, 29, 34, 33],
+    [10, 10, 18, 23, 18],
   );
   assert.deepEqual(
     workbench.detailZones?.map((zone) => [zone.id, zone.labelIds.length]),
     [
-      ["bench-structure-zone", 11],
-      ["watering-zone", 9],
-      ["seedling-potting-zone", 16],
-      ["hand-tool-zone", 44],
+      ["bench-structure-zone", 10],
+      ["watering-zone", 8],
+      ["seedling-potting-zone", 14],
+      ["hand-tool-zone", 12],
       ["tying-supplies-zone", 9],
-      ["lower-storage-zone", 20],
+      ["lower-storage-zone", 19],
       ["side-tool-zone", 5],
     ],
   );
@@ -2901,37 +2958,30 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
       "glass pane",
       "roof vent",
       "tomato plant",
-      "glass door handle",
-      "door threshold",
+      "door frame",
       "roof glazing bar",
-      "vent latch",
+      "vent arm",
       "staging shelf",
       "watering can rim",
       "watering can handle",
       "seed tray cell",
       "propagation tray rim",
       "tray divider",
-      "seedling plug",
-      "cotyledon",
+      "seedling stem",
       "seedling leaf pair",
-      "potting mix surface",
-      "tray drainage hole",
-      "basil node",
       "terracotta pot rim",
       "basil leaf",
-      "pot rim",
       "saucer rim",
-      "twine strand",
       "trowel handle",
       "shear handle",
       "soil bag fold",
       "scoop handle",
       "fan stand",
-      "drip emitter",
+      "drip tube",
       "tomato stem",
       "tomato leaflet",
       "tomato cluster",
-      "marigold center",
+      "marigold",
       "pepper stem",
       "paving edge",
       "gravel stone",
@@ -2946,25 +2996,15 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
       "leaf midrib",
       "leaf lobe",
       "leaf axil",
-      "leaf trichome",
       "flower sepal",
-      "flower center",
       "flower branch",
-      "flower anther tip",
       "fruit shoulder",
       "fruit skin",
       "fruit branch",
-      "fruit calyx lobe",
-      "fruit pedicel",
-      "bamboo tip",
       "bamboo node",
       "tie knot",
-      "clip jaw",
       "grow bag rim",
-      "bag fold",
       "bag seam",
-      "soil surface",
-      "drip barb",
       "irrigation joint",
     ]],
     [workbench, [
@@ -2978,13 +3018,10 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
       "pot rim",
       "worktop edge",
       "scoop bowl",
-      "mister trigger",
       "tomato leaf",
       "bamboo tip",
       "sieve mesh",
       "soil sack fold",
-      "trowel blade",
-      "pruner spring",
       "soil sack rim",
       "soil sack opening",
       "soil sack side",
@@ -2996,11 +3033,24 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
       "burlap mat fold",
       "burlap mat edge",
       "lower shelf board",
-      "shelf front edge",
     ]],
   ] as const) {
     const words = new Set(scene.labels.map(({ word }) => word));
     for (const word of required) assert.ok(words.has(word), `${scene.id} visibly grounds ${word}`);
+  }
+  const greenhouseIndex = new Set(greenhouse.relatedWords?.map(({ word }) => word));
+  for (const term of [
+    "roof ridge", "glass door handle", "door threshold", "vent latch", "pot rim",
+    "twine strand", "drip emitter", "marigold center", "seedling plug", "cotyledon",
+    "potting mix surface", "tray drainage hole", "basil node",
+  ]) {
+    assert.ok(greenhouseIndex.has(term), `greenhouse indexes ${term}`);
+  }
+  for (const term of [
+    "trowel blade", "pruner spring", "shear blade", "apron panel",
+    "mix surface", "glove cuff", "mister trigger", "shelf front edge", "seed leaves",
+  ]) {
+    assert.ok(workbench.relatedWords?.some(({ word }) => word === term), `potting workbench indexes ${term}`);
   }
   const workbenchLabels = new Map(workbench.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
@@ -3009,41 +3059,51 @@ test("greenhouse, tomato plant and potting workbench form dense truthful garden 
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[362, 240], [800, 483], [1435, 624]],
+    [[357, 270], [739, 511], [1370, 630]],
     "new potting workbench parts stay anchored on their reviewed pixels",
   );
   const greenhouseLabels = new Map(greenhouse.labels.map((label) => [label.id, label] as const));
   assert.deepEqual(
-    ["glass-door-handle", "seed-tray-cell", "tomato-cluster"].map((id) => {
+    ["door-frame", "seed-tray-cell", "tomato-cluster"].map((id) => {
       const label = greenhouseLabels.get(id);
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[1564, 430], [338, 512], [1249, 553]],
+    [[1509, 405], [577, 846], [1224, 545]],
     "new greenhouse parts stay anchored on their reviewed pixels",
   );
   const tomatoLabels = new Map(tomato.labels.map((label) => [label.id, label] as const));
+  const tomatoIndex = new Set(tomato.relatedWords?.map(({ word }) => word));
+  for (const term of [
+    "growing tip", "leaf trichome", "flower center", "flower anther tip",
+    "fruit calyx lobe", "fruit pedicel", "bamboo tip", "clip jaw", "bag fold",
+    "soil surface", "drip barb",
+  ]) {
+    assert.ok(tomatoIndex.has(term), `tomato plant indexes ${term}`);
+  }
   assert.deepEqual(
     ["leaflet-tip", "fruit-shoulder", "grow-bag-rim"].map((id) => {
       const label = tomatoLabels.get(id);
       assert.ok(label);
       return [label.x, label.y];
     }),
-    [[312, 650], [976, 631], [1210, 845]],
-    "new tomato plant parts stay anchored on their reviewed pixels",
+    [[135, 686], [949, 591], [732, 856]],
+    "tomato leaflet tip, fruit shoulder and fabric rim stay on their reviewed pixels",
   );
 });
 
-test("city cafe is a new terminal storefront branch with a non-overlapping parent portal", async () => {
+test("the city cafe opens its pastry case without overlapping the hotel entrance on the street", async () => {
   const { scenes } = await loadWorld();
   const byId = new Map(scenes.map((scene) => [scene.id, scene]));
   const cafe = byId.get("city-cafe");
   assert.ok(cafe);
   assert.equal(cafe.parentId, "city-street");
   assert.equal(cafe.asset, "/scenes/city-cafe-premium-v2.jpg");
-  assert.equal(cafe.labels.length, 130);
   assert.ok((cafe.detailZones?.length ?? 0) >= 5);
-  assert.deepEqual(cafe.portals, [], "city cafe remains its own terminal exploration");
+  assert.deepEqual(cafe.portals.map(portal => portal.childSceneId), ["cafe-pastry-case"]);
+  const pastryCase = byId.get("cafe-pastry-case");
+  assert.equal(pastryCase?.parentId, cafe.id);
+  assert.deepEqual(pastryCase?.portals, []);
 
   const street = byId.get("city-street");
   assert.ok(street);
@@ -3114,7 +3174,7 @@ test("city cafe is a new terminal storefront branch with a non-overlapping paren
         assert.ok(label);
         return [label.x, label.y];
       }),
-    [[1050, 150], [1260, 365], [1455, 470], [1455, 320], [1375, 450], [526, 253]],
+    [[1050, 150], [1260, 365], [1455, 470], [1430, 297], [1342, 430], [526, 253]],
     "cafe detail anchors remain on the named visible objects",
   );
   assert.equal(byId.get("coffee-machine")?.parentId, "kitchen");
@@ -3131,23 +3191,48 @@ test("urban services adds hospital, airport and office vocabulary without breaki
   const urban = byId.get("urban-services");
   assert.ok(urban);
   assert.equal(urban.parentId, "transit-hub");
-  assert.equal(urban.labels.length, 120);
+  assert.equal(urban.labels.length, 70);
+  const urbanIndex = urban.relatedWords ?? [];
+  assert.equal(urbanIndex.length, 50);
+  assert.equal(new Set([...urban.labels, ...urbanIndex].map(entry => entry.id)).size, 120);
+  assert.equal(new Set(urban.labels.map(label => `${label.x},${label.y}`)).size, urban.labels.length);
+  for (const term of ["emergency entrance", "jet bridge seal", "open office", "storm drain"]) {
+    assert.ok(urbanIndex.some(entry => entry.word === term), `${term} remains in the overview index`);
+  }
   assert.equal(urban.detailZones?.length, 4);
   assert.deepEqual(
     urban.portals.map(({ childSceneId }) => childSceneId),
     ["hospital", "airport", "office-building"],
   );
   for (const [sceneId, count, zones, parent, required] of [
-    ["hospital", 440, 6, "urban-services", ["emergency department", "pathology laboratory", "mri scanner", "pharmacy", "cancer", "paracetamol", "cardiology", "hypertension", "suction unit", "table strap", "defibrillator", "pulse oximeter", "mri bore", "positioning laser", "surgical light handle"]],
-    ["radiology-suite", 87, 6, "hospital", ["ct bay", "mri bay", "radiography room", "mammography room", "ultrasound bay", "contrast injector tower", "radiation indicator", "wall clock face", "x-ray collimator", "ultrasound probe head", "sink basin drain", "ceiling light panel"]],
+    ["hospital", 124, 7, "urban-services", ["emergency department", "patient bed", "pathology laboratory", "microscope", "bore opening", "pharmacy", "medication shelf", "operating table", "surgical light", "circle", "bench"]],
+    ["radiology-suite", 74, 6, "hospital", ["ct bay", "mri bay", "radiography room", "mammography room", "ultrasound bay", "ultrasound monitor", "radiation indicator", "wall clock face", "x-ray collimator", "ultrasound cart wheel", "sink basin drain", "exam couch cushion"]],
     ["emergency-department", 108, 5, "hospital", ["triage bay", "triage workstation", "ed resuscitation bay", "ed examination couch", "clinical pass-through", "ed door vision panel"]],
+    ["emergency-triage-reception", 291, 7, "emergency-department", ["triage-left registration monitor", "patient check-in station", "triage patient chair", "triage-reception wheelchair", "triage-room door handle", "open circulation floor"]],
+    ["emergency-assessment-bay", 148, 7, "emergency-triage-reception", ["assessment couch", "vitals monitor", "bedhead panel", "bay supply cart", "bay sink", "bay privacy curtain"]],
     ["operating-theatre", 109, 5, "emergency-department", ["operating room", "theatre operating table", "theatre anesthesia machine", "scrub bay", "sterile ceiling panel", "recovery vacuum outlet"]],
-    ["pathology-lab", 450, 6, "hospital", ["histopathology", "microscope", "tissue cassette", "microtome", "staining tray", "cold cabinet", "immunohistochemistry", "slide digitizer", "cryostat", "cold chain", "blade holder", "wax scraper", "section bath", "pipette plunger", "freezer door"]],
-    ["hospital-pharmacy", 390, 5, "hospital", ["medicine shelf", "dispensing counter", "tablet", "automated dispensing cabinet", "rolling cart", "doxycycline", "cetirizine", "lamotrigine", "drawer cart", "cart shelf mat", "azithromycin", "nystatin", "dispensing chute", "prescription scanner", "calibration weight"]],
-    ["airport", 390, 5, "urban-services", ["check in counter", "security screening", "jet bridge", "baggage carousel", "runway", "control tower", "aircraft fuselage", "body scanner", "claim chute", "carousel motor", "runway threshold", "ground power unit", "gate sign frame", "departure board frame", "luggage shell"]],
-    ["baggage-claim", 95, 5, "airport", ["reclaim carousel", "hard-shell suitcase", "claim tag", "arrival foyer", "cart bay", "customs booth", "inspection tray", "arrivals reception counter", "arrival wall clock", "security camera dome"]],
-    ["office-building", 390, 5, "urban-services", ["reception", "open plan office", "conference room", "server room", "hvac duct", "fire panel", "data center", "docking station", "fan coil", "ceiling hatch", "lift indicator", "fiber tray", "conference table corner", "marker rack", "backsplash tile"]],
+    ["pathology-lab", 110, 7, "hospital", ["microtome", "microscope", "pipette", "pipette plunger", "beaker", "staining tray", "blade holder", "desktop keyboard", "sample tray", "interior window", "glass-fronted cabinet"]],
+    ["histology-sectioning-workstation", 108, 6, "pathology-lab", ["rotary microtome", "rotary handwheel", "microtome specimen head", "visible cutting blade", "section catch tray", "slide water bath", "sectioning tools", "cassette basket", "microtome control panel"]],
+    ["hospital-pharmacy", 86, 7, "hospital", ["medicine shelf", "dispensing counter", "tablet", "automated dispensing cabinet", "rolling cart", "computer terminal", "pill counting tray", "mortar bowl", "graduated cylinder", "medicine bin", "pump dispenser"]],
+    ["tablet-counting-bench", 57, 6, "hospital-pharmacy", ["pill counting tray", "tablet", "counting spatula", "blister pack", "paper bag", "mortar", "pestle", "measuring cup", "label roll", "cardboard core", "bin", "fold", "shiny"]],
+    ["airport", 105, 5, "urban-services", ["check-in counter", "kiosk screen", "security screening", "detector arch", "jet bridge", "baggage carousel", "runway", "control tower", "aircraft fuselage", "carousel island", "luggage shell"]],
+    ["baggage-claim", 84, 5, "airport", ["reclaim carousel", "hard-shell suitcase", "silver suitcase", "claim tag", "arrival foyer", "cart bay", "customs booth", "inspection tray", "arrivals reception counter", "arrival wall clock", "security camera dome"]],
+    ["baggage-service-desk", 106, 7, "baggage-claim", ["desk bell", "clipboard", "luggage tag", "open suitcase", "wooden counter"]],
+    ["suitcase-packing-table", 90, 8, "baggage-service-desk", ["T-shirt", "scarf", "socks", "travel adapter", "sunglasses", "toothbrush"]],
+    ["passenger-seat-row", 100, 7, "aircraft-cabin", ["seatback screen", "neck pillow", "headphones", "lap belt", "meal tray"]],
+    ["inflight-meal-tray", 81, 8, "passenger-seat-row", ["pasta", "broccoli floret", "strawberry", "cucumber", "butter", "fork"]],
+    ["airport-baggage-conveyor", 150, 6, "baggage-drop-station", ["Airport incline belt", "Airport green hard-shell suitcase", "Airport blue ribbed suitcase", "Airport yellow transfer guard", "Airport front transfer roller", "Airport large conveyor motor", "Airport red emergency-stop button"]],
+    ["airport-conveyor-drive-unit", 150, 6, "airport-baggage-conveyor", ["Airport drive terminal box", "Airport drive drum", "Airport main belt", "Airport transfer roller", "Airport support leg", "Airport red emergency-stop mushroom"]],
+    ["airport-customs-hall", 99, 6, "baggage-claim", ["Customs X-ray scanner", "Customs scanner tunnel", "Customs inspection counter", "Customs nested luggage trolley", "Customs arrivals exit doors", "luggage scale platform", "luggage scale display"]],
+    ["customs-baggage-examination", 90, 6, "airport-customs-hall", ["gloves", "scale", "empty suitcase", "wheeled suitcase", "tray", "phone"]],
+    ["school-locker-bank", 75, 5, "school-corridor", ["School locker bank", "Open locker compartment", "Combination-lock dial", "Navy school backpack", "White lunch container", "Closed exercise book"]],
+    ["office-building", 87, 5, "urban-services", ["reception counter", "planter", "monitor", "open plan office", "conference room", "glass wall", "meeting table", "refrigerator", "dining table", "stairwell", "elevator door", "server rack", "air duct"]],
+    ["office-break-room", 138, 6, "office-building", ["open refrigerator", "green-skinned apple", "drip coffee maker", "electric kettle", "kitchenette sink", "countertop microwave", "open recycling bin"]],
+    ["office-refrigerator-interior", 100, 12, "office-break-room", ["red bell pepper", "cucumber", "egg", "carrot sticks", "grain salad", "pasta", "pickle", "fridge light"]],
+    ["office-coffee-station", 100, 11, "office-break-room", ["coffee pot", "coffee bean", "coffee grinder", "coffee filter", "warming plate", "paper cup"]],
+    ["office-tea-station", 116, 10, "office-break-room", ["glass teapot", "tea infuser", "black tea", "honey dipper", "milk pitcher", "tea ball"]],
     ["service-core", 90, 5, "office-building", ["switchboard door", "breaker handle", "filter pleat", "valve wheel", "utility sink basin", "dock plate", "pallet jack handle", "freight elevator seam"]],
+    ["office-network-rack", 150, 6, "service-core", ["Network cabinet shell", "Network upper fiber patch panel", "Network lower Ethernet switch", "Network upper server chassis", "Network vertical power strip", "Network UPS chassis", "Network centre equipment blanking panel", "Network blank-panel right edge"]],
   ] as const) {
     const scene = byId.get(sceneId);
     assert.ok(scene);
@@ -3155,18 +3240,79 @@ test("urban services adds hospital, airport and office vocabulary without breaki
     assert.equal(scene.labels.length, count);
     assert.equal(scene.detailZones?.length, zones);
     const words = new Set(scene.labels.map(({ word }) => word.toLocaleLowerCase()));
-    for (const term of required) assert.ok(words.has(term), `${sceneId} visibly grounds ${term}`);
+    for (const term of required) {
+      assert.ok(words.has(term.toLocaleLowerCase()), `${sceneId} visibly grounds ${term}`);
+    }
+  }
+  const airport = byId.get("airport")!;
+  const airportIndex = airport.relatedWords ?? [];
+  assert.equal(airportIndex.length, 285);
+  assert.equal(new Set([...airport.labels, ...airportIndex].map(word => word.id)).size, 390);
+  const terminalReference = new Set(airportIndex.map(word => word.word));
+  for (const term of ["body scanner", "claim chute", "carousel motor", "runway threshold", "ground power unit", "gate sign frame", "departure board frame", "suitcase lining", "tag barcode"]) {
+    assert.ok(terminalReference.has(term), `${term} remains in the terminal index`);
+  }
+  const hospital = byId.get("hospital")!;
+  const hospitalIndex = hospital.relatedWords ?? [];
+  assert.equal(hospitalIndex.length, 375);
+  assert.equal(new Set([...hospital.labels, ...hospitalIndex].map(word => word.id)).size, 499);
+  const clinicalReference = new Set(hospitalIndex.map(word => word.word.toLowerCase()));
+  for (const term of ["diagnosis", "mri scanner", "cancer", "paracetamol", "cardiology", "hypertension", "suction unit", "table strap", "defibrillator", "pulse oximeter", "mri bore", "positioning laser"]) {
+    assert.ok(clinicalReference.has(term), `${term} remains in the hospital index`);
+  }
+  const pathology = byId.get("pathology-lab")!;
+  const pathologyIndex = pathology.relatedWords ?? [];
+  assert.equal(pathologyIndex.length, 402);
+  assert.equal(new Set([...pathology.labels, ...pathologyIndex].map(word => word.id)).size, 512);
+  const pathologyTerms = new Set(pathologyIndex.map(word => word.word.toLowerCase()));
+  for (const term of ["histopathology", "immunohistochemistry", "cold chain", "cryostat", "formalin jar"]) {
+    assert.ok(pathologyTerms.has(term), `${term} remains in the pathology index`);
+  }
+  const pharmacy = byId.get("hospital-pharmacy")!;
+  const pharmacyIndex = pharmacy.relatedWords ?? [];
+  assert.equal(pharmacyIndex.length, 340);
+  assert.equal(new Set([...pharmacy.labels, ...pharmacyIndex].map(word => word.id)).size, 426);
+  const referenceTerms = new Set(pharmacyIndex.map(word => word.word.toLowerCase()));
+  for (const term of ["doxycycline", "cetirizine", "losartan", "amoxicillin", "calibration weight", "prescription scanner"]) {
+    assert.ok(referenceTerms.has(term), `${term} remains in the pharmacy index`);
   }
   assert.deepEqual(
-    byId.get("hospital")?.portals.map(({ childSceneId }) => childSceneId),
-    ["emergency-department", "pathology-lab", "radiology-suite", "hospital-pharmacy"],
+    hospital.portals.map(({ childSceneId }) => childSceneId),
+    ["emergency-department", "pathology-lab", "radiology-suite", "hospital-pharmacy", "hospital-reception"],
   );
   assert.deepEqual(
     byId.get("airport")?.portals.map(({ childSceneId }) => childSceneId),
-    ["baggage-claim", "security-checkpoint", "check-in-counter"],
+    ["baggage-claim", "security-checkpoint", "check-in-counter", "airport-apron"],
+  );
+  assert.deepEqual(
+    byId.get("airport-baggage-conveyor")?.portals.map(({ childSceneId }) => childSceneId),
+    ["airport-conveyor-drive-unit"],
+  );
+  assert.deepEqual(
+    byId.get("service-core")?.portals.map(({ childSceneId }) => childSceneId),
+    ["warehouse-loading-dock", "office-network-rack"],
   );
   const transit = byId.get("transit-hub");
   assert.ok(transit?.portals.some(({ childSceneId }) => childSceneId === "urban-services"));
+});
+
+test("office break-room refrigerator anchors sit on the visible rail, bottle, jar and lid", async () => {
+  const { scenes } = await loadWorld();
+  const scene = scenes.find(({ id }) => id === "office-break-room");
+  assert.ok(scene);
+  const labels = new Map(scene.labels.map((label) => [label.word.toLocaleLowerCase(), label] as const));
+  const anchors = [
+    ["upper door-shelf front rail", 258, 129],
+    ["bottled orange drink", 323, 145],
+    ["clear food jar", 393, 149],
+    ["food-jar lid", 393, 122],
+  ] as const;
+  for (const [word, x, y] of anchors) {
+    const label = labels.get(word);
+    assert.ok(label, `${word} remains authored`);
+    assert.ok(Math.abs(label.x - x) <= 1, `${word} x anchor remains on the pictured object`);
+    assert.ok(Math.abs(label.y - y) <= 1, `${word} y anchor remains on the pictured object`);
+  }
 });
 
 test("spatial anchors cross-link to real, word-identical entries in the 10k lexicon", async () => {

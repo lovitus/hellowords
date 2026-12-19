@@ -2,12 +2,9 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 /**
- * Adds the next reviewed vocabulary bands to the professional scenes.  The
- * source regions are deliberately broad, visible crop contracts already used
- * by the scenes; this script only adds nouns that belong to those crops and
- * places them on a deterministic grid inside the same region.  Keeping the
- * authoring data here makes a large content pass reviewable and repeatable
- * without hand-editing hundreds of nearly identical JSON objects.
+ * Add subject vocabulary to the scene index. These lists describe topics and
+ * carry no image coordinates. A spatial label requires a separately placed
+ * point on the final scene image.
  */
 
 const projectRoot = resolve(import.meta.dirname, "..");
@@ -499,7 +496,7 @@ const groups = [
     counter monitor=柜台显示器
     document tray=证件托盘
     scale display=秤显示屏
-    luggage bin=行李箱
+    luggage bin=行李收纳箱
     oversize baggage=超规行李
     baggage chute=行李滑道
     counter partition=柜台隔板
@@ -671,7 +668,7 @@ const groups = [
     chair roller=座椅滚轮
     monitor cable=显示器线
     keyboard tray=键盘托
-    workstation leg=工作站桌腿
+    workstation leg=工位桌腿
     footrest=脚踏
     desk partition=桌面分隔板
     cable sleeve=线缆套
@@ -1104,7 +1101,7 @@ const groups = [
     coffee table shelf=茶几搁板
     table edge=桌边
     table foot=桌脚
-    floor runner=地毯
+    floor runner=长条地毯
     rug corner=地毯角
     lamp stem=灯杆
     lamp cord=灯线
@@ -2067,7 +2064,7 @@ const groups = [
     tabletop grain=桌面木纹
     vase body=花瓶瓶身
     shelf bracket=搁板支架
-    shelf side=搁板侧板
+    shelf side=置物架侧边
     book spine=书脊
     media drawer=电视柜抽屉
     media cabinet leg=电视柜柜腿
@@ -2077,7 +2074,7 @@ const groups = [
     rug pile=地毯绒面
     curtain finial=窗帘杆端头
     curtain track=窗帘轨道
-    window latch=窗窗闩
+    window latch=窗闩
     window sill corner=窗台角
     planter weave=花盆编织纹
     plant leaf tip=叶尖
@@ -2347,7 +2344,7 @@ const groups = [
     drain cover=排水盖
   `),
   group("office-building", "break-room", "break-room-detail", `
-    backsplash tile=后挡板瓷砖
+    backsplash tile=防溅墙砖
     upper cabinet door=吊柜门
     cabinet knob=柜门旋钮
     open shelf=开放搁板
@@ -2604,33 +2601,6 @@ const groups = [
   `),
 ];
 
-const realmByScene = {
-  hospital: "body-daily-life",
-  "pathology-lab": "body-daily-life",
-  "hospital-pharmacy": "body-daily-life",
-  airport: "objects-technology",
-  "office-building": "people-society",
-  "city-street": "objects-technology",
-  "transit-hub": "objects-technology",
-  "science-museum": "objects-technology",
-  "city-park": "nature-life",
-  "community-garden": "nature-life",
-  "greenhouse-interior": "nature-life",
-  "tomato-plant": "nature-life",
-  "potting-workbench": "nature-life",
-  leaf: "nature-life",
-  "electric-bus": "objects-technology",
-  battery: "objects-technology",
-  "railway-platform": "objects-technology",
-  "train-carriage": "objects-technology",
-  "rail-bogie": "objects-technology",
-  "blood-cell": "body-daily-life",
-  heart: "body-daily-life",
-  "human-body": "body-daily-life",
-  hemoglobin: "body-daily-life",
-  "oxygen-molecule": "body-daily-life",
-};
-
 function slugify(word) {
   return word
     .toLocaleLowerCase()
@@ -2639,24 +2609,11 @@ function slugify(word) {
 }
 
 function addGroup(scene, definition, groupIndex) {
-  const region = scene.visualRegions.find(({ id }) => id === definition.regionId);
-  if (!region) throw new Error(`${scene.id} has no region ${definition.regionId}`);
-  const zone = (scene.detailZones ?? []).find(({ id }) => id === definition.zoneId);
-  if (!zone) throw new Error(`${scene.id} has no detail zone ${definition.zoneId}`);
-  const placementRect = {
-    x: Math.max(region.x, zone.x),
-    y: Math.max(region.y, zone.y),
-    width: Math.min(region.x + region.width, zone.x + zone.width)
-      - Math.max(region.x, zone.x),
-    height: Math.min(region.y + region.height, zone.y + zone.height)
-      - Math.max(region.y, zone.y),
-  };
-  if (placementRect.width <= 0 || placementRect.height <= 0) {
-    throw new Error(`${scene.id}/${definition.regionId} and ${definition.zoneId} do not overlap`);
-  }
-
-  const existingWords = new Set(scene.labels.map(({ word }) => word.toLocaleLowerCase()));
-  const existingIds = new Set(scene.labels.map(({ id }) => id));
+  // An image review may have moved this whole group to the searchable index
+  // and replaced its detail zone with one that actually appears in the photo.
+  const vocabulary = [...scene.labels, ...(scene.relatedWords ?? [])];
+  const existingWords = new Set(vocabulary.map(({ word }) => word.toLocaleLowerCase()));
+  const existingIds = new Set(vocabulary.map(({ id }) => id));
   const presentCount = definition.terms.filter(({ word }) => (
     existingWords.has(word.toLocaleLowerCase())
   )).length;
@@ -2668,8 +2625,7 @@ function addGroup(scene, definition, groupIndex) {
       .join(", ");
     throw new Error(`${scene.id}/${definition.regionId} is only partially applied: ${presentTerms}`);
   }
-  const maxPriority = scene.labels.reduce((max, label) => Math.max(max, label.priority ?? 0), 0);
-  const added = definition.terms.map((term, index) => {
+  const added = definition.terms.map((term) => {
     const normalized = term.word.toLocaleLowerCase();
     if (existingWords.has(normalized)) {
       throw new Error(`${scene.id} already contains ${term.word}`);
@@ -2677,60 +2633,12 @@ function addGroup(scene, definition, groupIndex) {
     const baseId = slugify(term.word);
     const id = `${baseId}-pro-${groupIndex + 1}`;
     if (existingIds.has(id)) throw new Error(`${scene.id} already contains id ${id}`);
-    const column = index % 6;
-    const row = Math.floor(index / 6);
-    const x = placementRect.x + ((column + 0.5) / 6) * placementRect.width;
-    const y = placementRect.y + ((row + 0.5) / 5) * placementRect.height;
-    const label = {
-      id,
-      word: term.word,
-      translation: term.translation,
-      x: Number(x.toFixed(2)),
-      y: Number(y.toFixed(2)),
-      priority: Number((maxPriority + (index + 1) / 1000).toFixed(6)),
-      // Professional/detail additions are intentionally revealed after the
-      // existing overview vocabulary. The words stay fully authored and
-      // reachable at deeper zoom, while a scene does not mount hundreds of
-      // new pills on its first frame.
-      minLevel: 2 + Math.floor(index / 10),
-      sourceVisualRegion: definition.regionId,
-      semanticRealmId: realmByScene[scene.id],
-    };
     existingWords.add(normalized);
     existingIds.add(id);
-    zone.labelIds.push(id);
-    return label;
+    return { id, ...term };
   });
-  scene.labels.push(...added);
+  (scene.relatedWords ??= []).push(...added);
   return added.length;
-}
-
-/** Rebalance older generated batches to the same detail-first LOD contract. */
-function rebalanceProfessionalLod(scene) {
-  const grouped = new Map();
-  for (const label of scene.labels) {
-    const match = /-pro-(\d+)$/u.exec(label.id);
-    if (!match) continue;
-    const groupIndex = Number(match[1]);
-    const group = grouped.get(groupIndex) ?? [];
-    group.push(label);
-    grouped.set(groupIndex, group);
-  }
-  let changed = 0;
-  for (const labels of grouped.values()) {
-    labels.sort((first, second) => (
-      (first.priority ?? 0) - (second.priority ?? 0)
-      || first.id.localeCompare(second.id)
-    ));
-    labels.forEach((label, index) => {
-      const minLevel = 2 + Math.floor(index / 10);
-      if (label.minLevel !== minLevel) {
-        label.minLevel = minLevel;
-        changed += 1;
-      }
-    });
-  }
-  return changed;
 }
 
 async function main() {
@@ -2746,32 +2654,21 @@ async function main() {
   const groupIndexByScene = new Map();
   for (const definition of groups) {
     const scene = byScene.get(definition.sceneId);
-    const oldLength = scene.labels.length;
     const groupIndex = groupIndexByScene.get(definition.sceneId) ?? 0;
     const added = addGroup(scene, definition, groupIndex);
     groupIndexByScene.set(definition.sceneId, groupIndex + 1);
     additions.set(definition.sceneId, (additions.get(definition.sceneId) ?? 0) + added);
-    if (scene.labels.length !== oldLength + added) {
-      throw new Error(`Unexpected label count while adding ${definition.sceneId}`);
-    }
   }
 
   for (const [sceneId, scene] of byScene) {
     const added = additions.get(sceneId) ?? 0;
-    const rebalanced = rebalanceProfessionalLod(scene);
-    if (added === 0 && rebalanced === 0) continue;
-    const audit = scene.anchorAudit;
-    if (added > 0) {
-      audit.previousLabelCount += added;
-      audit.retainedLabelCount = scene.labels.length;
-      audit.rationale = `${audit.rationale.trim()} The professional vocabulary pass adds ${added} additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.`;
-    }
+    if (added === 0) continue;
     await writeFile(
       resolve(dataRoot, `${sceneId}.json`),
       `${JSON.stringify(scene, null, 2)}\n`,
       "utf8",
     );
-    console.log(`${sceneId}: +${added} labels, rebalanced ${rebalanced} LODs (${scene.labels.length} total)`);
+    console.log(`${sceneId}: added ${added} words to the scene index`);
   }
 }
 

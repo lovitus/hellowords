@@ -87,8 +87,8 @@
       "id": "pond-water",
       "word": "pond water",
       "translation": "池水",
-      "x": 250,
-      "y": 760,
+      "x": 301,
+      "y": 802,
       "priority": 1.007,
       "minLevel": 0,
       "sourceVisualRegion": "verified-pond"
@@ -97,8 +97,8 @@
       "id": "oak-leaf",
       "word": "oak leaf",
       "translation": "橡树叶",
-      "x": 1470,
-      "y": 170,
+      "x": 1420,
+      "y": 306,
       "priority": 1.008,
       "minLevel": 0,
       "sourceVisualRegion": "verified-tree-canopy"
@@ -107,8 +107,8 @@
       "id": "gazebo",
       "word": "gazebo",
       "translation": "凉亭",
-      "x": 878,
-      "y": 430,
+      "x": 867,
+      "y": 419,
       "priority": 2.007,
       "minLevel": 1,
       "sourceVisualRegion": "verified-gazebo"
@@ -168,8 +168,8 @@
       "id": "pond-edge",
       "word": "pond edge",
       "translation": "池塘边缘",
-      "x": 520,
-      "y": 690,
+      "x": 473,
+      "y": 670,
       "priority": 2.013,
       "minLevel": 1,
       "sourceVisualRegion": "pond-edge"
@@ -178,8 +178,8 @@
       "id": "bridge-deck",
       "word": "bridge deck",
       "translation": "桥面",
-      "x": 170,
-      "y": 635,
+      "x": 188,
+      "y": 609,
       "priority": 2.014,
       "minLevel": 1,
       "sourceVisualRegion": "verified-wooden-bridge"
@@ -188,8 +188,8 @@
       "id": "bridge-post",
       "word": "bridge post",
       "translation": "桥柱",
-      "x": 110,
-      "y": 625,
+      "x": 163,
+      "y": 604,
       "priority": 2.015,
       "minLevel": 1,
       "sourceVisualRegion": "verified-wooden-bridge"
@@ -198,8 +198,8 @@
       "id": "reed-cluster",
       "word": "reed cluster",
       "translation": "芦苇簇",
-      "x": 500,
-      "y": 700,
+      "x": 521,
+      "y": 651,
       "priority": 2.016,
       "minLevel": 1,
       "sourceVisualRegion": "verified-reed"
@@ -208,8 +208,8 @@
       "id": "fountain-pool",
       "word": "fountain pool",
       "translation": "喷泉水池",
-      "x": 590,
-      "y": 545,
+      "x": 664,
+      "y": 519,
       "priority": 2.017,
       "minLevel": 1,
       "sourceVisualRegion": "verified-fountain-basin"
@@ -218,8 +218,8 @@
       "id": "gazebo-steps",
       "word": "gazebo steps",
       "translation": "凉亭台阶",
-      "x": 878,
-      "y": 495,
+      "x": 846,
+      "y": 493,
       "priority": 2.018,
       "minLevel": 1,
       "sourceVisualRegion": "verified-gazebo"
@@ -228,8 +228,8 @@
       "id": "flower-border",
       "word": "flower border",
       "translation": "花卉边界",
-      "x": 1100,
-      "y": 490,
+      "x": 1072,
+      "y": 520,
       "priority": 2.019,
       "minLevel": 1,
       "sourceVisualRegion": "verified-flower-bed"
@@ -238,8 +238,8 @@
       "id": "flower",
       "word": "flower",
       "translation": "花",
-      "x": 410,
-      "y": 535,
+      "x": 402,
+      "y": 517,
       "priority": 3.014,
       "minLevel": 2,
       "sourceVisualRegion": "verified-flower",
@@ -260,18 +260,18 @@
       "id": "tree-canopy",
       "word": "tree canopy",
       "translation": "树冠",
-      "x": 980,
-      "y": 90,
+      "x": 709,
+      "y": 334,
       "priority": 3.016,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-tree-canopy"
+      "sourceVisualRegion": "garden-tree-crown"
     },
     {
       "id": "branch",
       "word": "branch",
       "translation": "树枝",
-      "x": 1050,
-      "y": 180,
+      "x": 1066,
+      "y": 114,
       "priority": 3.017,
       "minLevel": 2,
       "sourceVisualRegion": "verified-branch"
@@ -312,8 +312,8 @@
       "id": "lily-pad",
       "word": "lily pad",
       "translation": "睡莲叶",
-      "x": 160,
-      "y": 825,
+      "x": 154,
+      "y": 812,
       "priority": 3.021,
       "minLevel": 2,
       "sourceVisualRegion": "verified-lily-pad"
@@ -333,8 +333,8 @@
       "id": "climbing-frame",
       "word": "climbing frame",
       "translation": "攀爬架",
-      "x": 120,
-      "y": 430,
+      "x": 113,
+      "y": 432,
       "priority": 3.023,
       "minLevel": 2,
       "sourceVisualRegion": "verified-climbing-frame"
@@ -343,8 +343,8 @@
       "id": "slide",
       "word": "slide",
       "translation": "滑梯",
-      "x": 220,
-      "y": 480,
+      "x": 195,
+      "y": 484,
       "priority": 3.024,
       "minLevel": 2,
       "sourceVisualRegion": "verified-slide",
@@ -354,8 +354,8 @@
       "id": "water-ripple",
       "word": "water ripple",
       "translation": "水面波纹",
-      "x": 350,
-      "y": 800,
+      "x": 349,
+      "y": 775,
       "priority": 3.025,
       "minLevel": 2,
       "sourceVisualRegion": "verified-pond"
@@ -374,8 +374,8 @@
       "id": "pond-rock",
       "word": "pond rock",
       "translation": "池边岩石",
-      "x": 390,
-      "y": 670,
+      "x": 433,
+      "y": 667,
       "priority": 3.027,
       "minLevel": 2,
       "sourceVisualRegion": "verified-rock"
@@ -384,8 +384,8 @@
       "id": "acorn-cup",
       "word": "acorn cup",
       "translation": "橡果杯",
-      "x": 1510,
-      "y": 340,
+      "x": 1484,
+      "y": 299,
       "priority": 3.028,
       "minLevel": 2,
       "sourceVisualRegion": "verified-acorn"
@@ -394,8 +394,8 @@
       "id": "playground-tower",
       "word": "playground tower",
       "translation": "游乐塔",
-      "x": 95,
-      "y": 385,
+      "x": 118,
+      "y": 397,
       "priority": 3.029,
       "minLevel": 2,
       "sourceVisualRegion": "verified-climbing-frame"
@@ -405,7 +405,7 @@
       "word": "bench backrest",
       "translation": "长椅靠背",
       "x": 1500,
-      "y": 545,
+      "y": 550,
       "priority": 3.03,
       "minLevel": 2,
       "sourceVisualRegion": "verified-bench"
@@ -414,8 +414,8 @@
       "id": "daisy-petal",
       "word": "daisy petal",
       "translation": "雏菊花瓣",
-      "x": 1400,
-      "y": 735,
+      "x": 1499,
+      "y": 716,
       "priority": 3.031,
       "minLevel": 2,
       "sourceVisualRegion": "verified-daisy"
@@ -434,8 +434,8 @@
       "id": "picnic-blanket",
       "word": "picnic blanket",
       "translation": "野餐垫",
-      "x": 995,
-      "y": 558,
+      "x": 1035,
+      "y": 563,
       "priority": 4.026,
       "minLevel": 3,
       "sourceVisualRegion": "verified-picnic-blanket"
@@ -444,8 +444,8 @@
       "id": "picnic-basket",
       "word": "picnic basket",
       "translation": "野餐篮",
-      "x": 978,
-      "y": 535,
+      "x": 982,
+      "y": 549,
       "priority": 4.027,
       "minLevel": 3,
       "sourceVisualRegion": "verified-picnic-basket"
@@ -474,8 +474,8 @@
       "id": "reed",
       "word": "reed",
       "translation": "芦苇",
-      "x": 500,
-      "y": 670,
+      "x": 587,
+      "y": 734,
       "priority": 4.03,
       "minLevel": 3,
       "sourceVisualRegion": "verified-reed"
@@ -495,8 +495,8 @@
       "id": "ladder",
       "word": "ladder",
       "translation": "梯子",
-      "x": 120,
-      "y": 470,
+      "x": 136,
+      "y": 491,
       "priority": 4.032,
       "minLevel": 3,
       "sourceVisualRegion": "verified-ladder",
@@ -506,8 +506,8 @@
       "id": "swing",
       "word": "swing",
       "translation": "秋千",
-      "x": 285,
-      "y": 470,
+      "x": 288,
+      "y": 498,
       "priority": 4.033,
       "minLevel": 3,
       "sourceVisualRegion": "verified-swing"
@@ -516,28 +516,18 @@
       "id": "fountain-basin",
       "word": "fountain basin",
       "translation": "喷泉池",
-      "x": 590,
-      "y": 520,
+      "x": 625,
+      "y": 548,
       "priority": 4.034,
       "minLevel": 3,
       "sourceVisualRegion": "verified-fountain-basin"
     },
     {
-      "id": "swing-chain",
-      "word": "swing chain",
-      "translation": "秋千链条",
-      "x": 250,
-      "y": 410,
-      "priority": 4.035,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-swing"
-    },
-    {
       "id": "fountain-spray",
       "word": "fountain spray",
       "translation": "喷泉水花",
-      "x": 620,
-      "y": 410,
+      "x": 634,
+      "y": 457,
       "priority": 4.036,
       "minLevel": 3,
       "sourceVisualRegion": "verified-water-jet"
@@ -546,8 +536,8 @@
       "id": "gazebo-railing",
       "word": "gazebo railing",
       "translation": "凉亭栏杆",
-      "x": 840,
-      "y": 450,
+      "x": 850,
+      "y": 464,
       "priority": 4.037,
       "minLevel": 3,
       "sourceVisualRegion": "verified-gazebo"
@@ -556,8 +546,8 @@
       "id": "root-flare",
       "word": "root flare",
       "translation": "根颈",
-      "x": 1100,
-      "y": 620,
+      "x": 1242,
+      "y": 610,
       "priority": 4.038,
       "minLevel": 3,
       "sourceVisualRegion": "verified-root"
@@ -566,28 +556,18 @@
       "id": "fern-frond",
       "word": "fern frond",
       "translation": "蕨叶",
-      "x": 940,
-      "y": 620,
+      "x": 915,
+      "y": 614,
       "priority": 4.039,
       "minLevel": 3,
       "sourceVisualRegion": "verified-fern"
     },
     {
-      "id": "picnic-cloth",
-      "word": "picnic cloth",
-      "translation": "野餐布",
-      "x": 990,
-      "y": 560,
-      "priority": 4.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-picnic-blanket"
-    },
-    {
       "id": "basket-handle",
       "word": "basket handle",
       "translation": "篮子提手",
-      "x": 980,
-      "y": 510,
+      "x": 978,
+      "y": 518,
       "priority": 4.041,
       "minLevel": 3,
       "sourceVisualRegion": "verified-picnic-basket"
@@ -596,8 +576,8 @@
       "id": "tree-hollow",
       "word": "tree hollow",
       "translation": "树洞",
-      "x": 1210,
-      "y": 235,
+      "x": 1202,
+      "y": 252,
       "priority": 5.035,
       "minLevel": 4,
       "sourceVisualRegion": "verified-tree-hollow"
@@ -606,8 +586,8 @@
       "id": "acorn",
       "word": "acorn",
       "translation": "橡果",
-      "x": 1475,
-      "y": 286,
+      "x": 1483,
+      "y": 315,
       "priority": 5.036,
       "minLevel": 4,
       "sourceVisualRegion": "verified-acorn"
@@ -616,8 +596,8 @@
       "id": "bridge-rail",
       "word": "bridge rail",
       "translation": "桥栏杆",
-      "x": 165,
-      "y": 585,
+      "x": 144,
+      "y": 575,
       "priority": 5.037,
       "minLevel": 4,
       "sourceVisualRegion": "verified-bridge-rail"
@@ -626,8 +606,8 @@
       "id": "water-jet",
       "word": "water jet",
       "translation": "水柱",
-      "x": 590,
-      "y": 445,
+      "x": 597,
+      "y": 435,
       "priority": 5.038,
       "minLevel": 4,
       "sourceVisualRegion": "verified-water-jet"
@@ -636,8 +616,8 @@
       "id": "bench-armrest",
       "word": "bench armrest",
       "translation": "长椅扶手",
-      "x": 1560,
-      "y": 610,
+      "x": 1411,
+      "y": 566,
       "priority": 5.039,
       "minLevel": 4,
       "sourceVisualRegion": "verified-bench"
@@ -646,8 +626,8 @@
       "id": "daisy-center",
       "word": "daisy center",
       "translation": "雏菊花心",
-      "x": 1450,
-      "y": 790,
+      "x": 1484,
+      "y": 793,
       "priority": 5.04,
       "minLevel": 4,
       "sourceVisualRegion": "verified-daisy"
@@ -656,8 +636,8 @@
       "id": "bridge-plank",
       "word": "bridge plank",
       "translation": "桥面木板",
-      "x": 170,
-      "y": 635,
+      "x": 115,
+      "y": 619,
       "priority": 7.001,
       "minLevel": 1,
       "sourceVisualRegion": "verified-wooden-bridge"
@@ -666,8 +646,8 @@
       "id": "gazebo-post",
       "word": "gazebo post",
       "translation": "凉亭立柱",
-      "x": 878,
-      "y": 430,
+      "x": 915,
+      "y": 446,
       "priority": 7.002,
       "minLevel": 1,
       "sourceVisualRegion": "verified-gazebo"
@@ -676,8 +656,8 @@
       "id": "gazebo-roof",
       "word": "gazebo roof",
       "translation": "凉亭屋顶",
-      "x": 878,
-      "y": 380,
+      "x": 889,
+      "y": 401,
       "priority": 7.003,
       "minLevel": 1,
       "sourceVisualRegion": "verified-gazebo"
@@ -686,8 +666,8 @@
       "id": "shoreline-rock",
       "word": "shoreline rock",
       "translation": "岸边岩石",
-      "x": 520,
-      "y": 690,
+      "x": 481,
+      "y": 650,
       "priority": 7.004,
       "minLevel": 2,
       "sourceVisualRegion": "pond-edge"
@@ -696,8 +676,8 @@
       "id": "lily-center",
       "word": "lily center",
       "translation": "睡莲花心",
-      "x": 195,
-      "y": 840,
+      "x": 115,
+      "y": 781,
       "priority": 7.005,
       "minLevel": 2,
       "sourceVisualRegion": "verified-water-lily"
@@ -706,8 +686,8 @@
       "id": "lily-petal",
       "word": "lily petal",
       "translation": "睡莲花瓣",
-      "x": 195,
-      "y": 820,
+      "x": 183,
+      "y": 837,
       "priority": 7.006,
       "minLevel": 2,
       "sourceVisualRegion": "verified-water-lily"
@@ -716,8 +696,8 @@
       "id": "reed-blade",
       "word": "reed blade",
       "translation": "芦苇叶片",
-      "x": 500,
-      "y": 700,
+      "x": 582,
+      "y": 712,
       "priority": 7.007,
       "minLevel": 2,
       "sourceVisualRegion": "verified-reed"
@@ -726,8 +706,8 @@
       "id": "fountain-rim",
       "word": "fountain rim",
       "translation": "喷泉池沿",
-      "x": 590,
-      "y": 545,
+      "x": 683,
+      "y": 524,
       "priority": 7.008,
       "minLevel": 2,
       "sourceVisualRegion": "verified-fountain-basin"
@@ -736,8 +716,8 @@
       "id": "tree-branch-fork",
       "word": "tree branch fork",
       "translation": "树枝分叉",
-      "x": 1050,
-      "y": 180,
+      "x": 1167,
+      "y": 157,
       "priority": 7.009,
       "minLevel": 2,
       "sourceVisualRegion": "verified-branch"
@@ -746,8 +726,8 @@
       "id": "swing-seat",
       "word": "swing seat",
       "translation": "秋千座椅",
-      "x": 285,
-      "y": 470,
+      "x": 242,
+      "y": 498,
       "priority": 7.01,
       "minLevel": 2,
       "sourceVisualRegion": "verified-swing"
@@ -756,8 +736,8 @@
       "id": "slide-rail",
       "word": "slide rail",
       "translation": "滑梯护栏",
-      "x": 220,
-      "y": 480,
+      "x": 206,
+      "y": 505,
       "priority": 7.011,
       "minLevel": 2,
       "sourceVisualRegion": "verified-slide"
@@ -766,8 +746,8 @@
       "id": "climbing-rung",
       "word": "climbing rung",
       "translation": "攀爬横档",
-      "x": 120,
-      "y": 430,
+      "x": 130,
+      "y": 456,
       "priority": 7.012,
       "minLevel": 2,
       "sourceVisualRegion": "verified-climbing-frame"
@@ -776,8 +756,8 @@
       "id": "bench-seat",
       "word": "bench seat",
       "translation": "长椅座面",
-      "x": 1490,
-      "y": 610,
+      "x": 1503,
+      "y": 604,
       "priority": 7.013,
       "minLevel": 2,
       "sourceVisualRegion": "verified-bench"
@@ -796,8 +776,8 @@
       "id": "path-stone",
       "word": "path stone",
       "translation": "小径石板",
-      "x": 800,
-      "y": 720,
+      "x": 836,
+      "y": 777,
       "priority": 7.015,
       "minLevel": 2,
       "sourceVisualRegion": "verified-path"
@@ -806,8 +786,8 @@
       "id": "path-edge",
       "word": "path edge",
       "translation": "小径边缘",
-      "x": 680,
-      "y": 720,
+      "x": 682,
+      "y": 718,
       "priority": 7.016,
       "minLevel": 3,
       "sourceVisualRegion": "verified-path"
@@ -816,8 +796,8 @@
       "id": "daisy-stalk",
       "word": "daisy stalk",
       "translation": "雏菊花梗",
-      "x": 1450,
-      "y": 780,
+      "x": 1472,
+      "y": 856,
       "priority": 7.017,
       "minLevel": 3,
       "sourceVisualRegion": "verified-daisy"
@@ -826,8 +806,8 @@
       "id": "fern-leaflet",
       "word": "fern leaflet",
       "translation": "蕨叶小叶",
-      "x": 940,
-      "y": 645,
+      "x": 948,
+      "y": 603,
       "priority": 7.018,
       "minLevel": 3,
       "sourceVisualRegion": "verified-fern"
@@ -836,8 +816,8 @@
       "id": "picnic-basket-weave",
       "word": "picnic basket weave",
       "translation": "野餐篮编织纹",
-      "x": 978,
-      "y": 535,
+      "x": 960,
+      "y": 552,
       "priority": 7.019,
       "minLevel": 4,
       "sourceVisualRegion": "verified-picnic-basket"
@@ -846,41 +826,31 @@
       "id": "flower-stalk",
       "word": "flower stalk",
       "translation": "花茎",
-      "x": 410,
-      "y": 535,
+      "x": 1433,
+      "y": 750,
       "priority": 7.02,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-flower"
+      "sourceVisualRegion": "verified-daisy"
     },
     {
       "id": "grass-blade",
       "word": "grass blade",
       "translation": "草叶",
-      "x": 1040,
-      "y": 600,
+      "x": 1063,
+      "y": 768,
       "priority": 7.021,
       "minLevel": 2,
-      "sourceVisualRegion": "verified-lawn"
+      "sourceVisualRegion": "pathside-grass"
     },
     {
       "id": "oak-leaf-vein",
       "word": "oak leaf vein",
       "translation": "橡树叶脉",
-      "x": 1470,
-      "y": 170,
+      "x": 1428,
+      "y": 313,
       "priority": 7.022,
       "minLevel": 4,
       "sourceVisualRegion": "verified-tree-canopy"
-    },
-    {
-      "id": "acorn-cap",
-      "word": "acorn cap",
-      "translation": "橡果帽",
-      "x": 1510,
-      "y": 340,
-      "priority": 7.023,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-acorn"
     },
     {
       "id": "root-bark",
@@ -893,61 +863,21 @@
       "sourceVisualRegion": "verified-root"
     },
     {
-      "id": "swing-hook",
-      "word": "swing hook",
-      "translation": "秋千挂钩",
-      "x": 250,
-      "y": 410,
-      "priority": 7.025,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-swing"
-    },
-    {
-      "id": "pond-basin",
-      "word": "pond basin",
-      "translation": "池塘盆地",
-      "x": 250,
-      "y": 760,
-      "priority": 1.009,
-      "minLevel": 0,
-      "sourceVisualRegion": "verified-pond"
-    },
-    {
-      "id": "flower-garden",
-      "word": "flower garden",
-      "translation": "花园花圃",
-      "x": 1080,
-      "y": 500,
-      "priority": 1.01,
-      "minLevel": 0,
-      "sourceVisualRegion": "verified-flower-bed"
-    },
-    {
       "id": "oak-canopy",
       "word": "oak canopy",
       "translation": "橡树树冠",
-      "x": 980,
-      "y": 90,
+      "x": 910,
+      "y": 76,
       "priority": 1.011,
       "minLevel": 0,
       "sourceVisualRegion": "verified-tree-canopy"
     },
     {
-      "id": "park-bridge",
-      "word": "park bridge",
-      "translation": "公园小桥",
-      "x": 170,
-      "y": 620,
-      "priority": 1.012,
-      "minLevel": 0,
-      "sourceVisualRegion": "verified-wooden-bridge"
-    },
-    {
       "id": "bridge-arch",
       "word": "bridge arch",
       "translation": "桥拱",
-      "x": 170,
-      "y": 600,
+      "x": 208,
+      "y": 631,
       "priority": 2.02,
       "minLevel": 1,
       "sourceVisualRegion": "verified-wooden-bridge"
@@ -956,8 +886,8 @@
       "id": "fountain-nozzle",
       "word": "fountain nozzle",
       "translation": "喷泉喷嘴",
-      "x": 590,
-      "y": 430,
+      "x": 598,
+      "y": 521,
       "priority": 2.021,
       "minLevel": 1,
       "sourceVisualRegion": "verified-water-jet"
@@ -966,8 +896,8 @@
       "id": "lamp-base",
       "word": "lamp base",
       "translation": "路灯底座",
-      "x": 773,
-      "y": 600,
+      "x": 772,
+      "y": 599,
       "priority": 2.022,
       "minLevel": 1,
       "sourceVisualRegion": "verified-lamp-post"
@@ -976,8 +906,8 @@
       "id": "gazebo-roofline",
       "word": "gazebo roofline",
       "translation": "凉亭屋脊线",
-      "x": 878,
-      "y": 380,
+      "x": 872,
+      "y": 400,
       "priority": 2.023,
       "minLevel": 1,
       "sourceVisualRegion": "verified-gazebo"
@@ -986,8 +916,8 @@
       "id": "playground-rail",
       "word": "playground rail",
       "translation": "游乐设施栏杆",
-      "x": 250,
-      "y": 420,
+      "x": 267,
+      "y": 426,
       "priority": 2.024,
       "minLevel": 1,
       "sourceVisualRegion": "verified-playground"
@@ -996,8 +926,8 @@
       "id": "pond-waterline",
       "word": "pond waterline",
       "translation": "池塘水线",
-      "x": 520,
-      "y": 690,
+      "x": 435,
+      "y": 674,
       "priority": 2.025,
       "minLevel": 1,
       "sourceVisualRegion": "pond-edge"
@@ -1006,28 +936,18 @@
       "id": "lily-pad-vein",
       "word": "lily pad vein",
       "translation": "睡莲叶脉",
-      "x": 160,
-      "y": 825,
+      "x": 146,
+      "y": 872,
       "priority": 3.032,
       "minLevel": 2,
       "sourceVisualRegion": "verified-lily-pad"
     },
     {
-      "id": "reed-stem",
-      "word": "reed stem",
-      "translation": "芦苇茎",
-      "x": 500,
-      "y": 760,
-      "priority": 3.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-reed"
-    },
-    {
       "id": "duck-wing",
       "word": "duck wing",
       "translation": "鸭翼",
-      "x": 310,
-      "y": 746,
+      "x": 332,
+      "y": 750,
       "priority": 3.034,
       "minLevel": 2,
       "sourceVisualRegion": "verified-duck"
@@ -1036,8 +956,8 @@
       "id": "squirrel-tail",
       "word": "squirrel tail",
       "translation": "松鼠尾巴",
-      "x": 1308,
-      "y": 365,
+      "x": 1338,
+      "y": 384,
       "priority": 3.035,
       "minLevel": 2,
       "sourceVisualRegion": "verified-squirrel"
@@ -1046,8 +966,8 @@
       "id": "acorn-stem",
       "word": "acorn stem",
       "translation": "橡果果梗",
-      "x": 1475,
-      "y": 250,
+      "x": 1479,
+      "y": 287,
       "priority": 3.036,
       "minLevel": 2,
       "sourceVisualRegion": "verified-acorn"
@@ -1056,8 +976,8 @@
       "id": "bark-groove",
       "word": "bark groove",
       "translation": "树皮沟槽",
-      "x": 1185,
-      "y": 460,
+      "x": 1226,
+      "y": 494,
       "priority": 3.037,
       "minLevel": 2,
       "sourceVisualRegion": "verified-bark"
@@ -1066,8 +986,8 @@
       "id": "root-fork",
       "word": "root fork",
       "translation": "树根分叉",
-      "x": 1120,
-      "y": 645,
+      "x": 1179,
+      "y": 684,
       "priority": 3.038,
       "minLevel": 2,
       "sourceVisualRegion": "verified-root"
@@ -1086,8 +1006,8 @@
       "id": "fountain-stone",
       "word": "fountain stone",
       "translation": "喷泉石墙",
-      "x": 470,
-      "y": 510,
+      "x": 681,
+      "y": 542,
       "priority": 4.042,
       "minLevel": 3,
       "sourceVisualRegion": "verified-fountain"
@@ -1096,8 +1016,8 @@
       "id": "gazebo-arch",
       "word": "gazebo arch",
       "translation": "凉亭拱架",
-      "x": 850,
-      "y": 410,
+      "x": 861,
+      "y": 428,
       "priority": 4.043,
       "minLevel": 3,
       "sourceVisualRegion": "verified-gazebo"
@@ -1106,8 +1026,8 @@
       "id": "bench-leg",
       "word": "bench leg",
       "translation": "长椅椅腿",
-      "x": 1490,
-      "y": 620,
+      "x": 1540,
+      "y": 644,
       "priority": 4.044,
       "minLevel": 3,
       "sourceVisualRegion": "verified-bench"
@@ -1116,28 +1036,18 @@
       "id": "lamp-globe",
       "word": "lamp globe",
       "translation": "路灯灯罩",
-      "x": 773,
-      "y": 390,
+      "x": 772,
+      "y": 380,
       "priority": 4.045,
       "minLevel": 3,
       "sourceVisualRegion": "verified-lamp-post"
     },
     {
-      "id": "slide-handrail",
-      "word": "slide handrail",
-      "translation": "滑梯扶手",
-      "x": 220,
-      "y": 460,
-      "priority": 4.046,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-slide"
-    },
-    {
       "id": "acorn-tip",
       "word": "acorn tip",
       "translation": "橡果尖端",
-      "x": 1510,
-      "y": 300,
+      "x": 1480,
+      "y": 325,
       "priority": 5.041,
       "minLevel": 4,
       "sourceVisualRegion": "verified-acorn"
@@ -1146,8 +1056,8 @@
       "id": "leaf-margin",
       "word": "leaf margin",
       "translation": "叶缘",
-      "x": 1470,
-      "y": 170,
+      "x": 1410,
+      "y": 320,
       "priority": 5.042,
       "minLevel": 4,
       "sourceVisualRegion": "verified-tree-canopy"
@@ -1156,671 +1066,11 @@
       "id": "root-ridge",
       "word": "root ridge",
       "translation": "根部隆脊",
-      "x": 1100,
-      "y": 620,
+      "x": 1284,
+      "y": 649,
       "priority": 5.043,
       "minLevel": 4,
       "sourceVisualRegion": "verified-root"
-    },
-    {
-      "id": "shoreline-pebble-pro-1",
-      "word": "shoreline pebble",
-      "translation": "岸边卵石",
-      "x": 50,
-      "y": 666,
-      "priority": 7.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "waterline-ripple-pro-1",
-      "word": "waterline ripple",
-      "translation": "水线波纹",
-      "x": 150,
-      "y": 666,
-      "priority": 7.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "reed-node-pro-1",
-      "word": "reed node",
-      "translation": "芦苇节",
-      "x": 250,
-      "y": 666,
-      "priority": 7.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "reed-sheath-pro-1",
-      "word": "reed sheath",
-      "translation": "芦苇鞘",
-      "x": 350,
-      "y": 666,
-      "priority": 7.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "lily-pad-notch-pro-1",
-      "word": "lily pad notch",
-      "translation": "睡莲叶缺口",
-      "x": 450,
-      "y": 666,
-      "priority": 7.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "lily-pad-stem-pro-1",
-      "word": "lily pad stem",
-      "translation": "睡莲叶柄",
-      "x": 550,
-      "y": 666,
-      "priority": 7.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "water-lily-stamen-pro-1",
-      "word": "water lily stamen",
-      "translation": "睡莲雄蕊",
-      "x": 50,
-      "y": 718,
-      "priority": 7.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pond-pebble-pro-1",
-      "word": "pond pebble",
-      "translation": "池塘卵石",
-      "x": 150,
-      "y": 718,
-      "priority": 7.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "duck-beak-pro-1",
-      "word": "duck beak",
-      "translation": "鸭嘴",
-      "x": 250,
-      "y": 718,
-      "priority": 7.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "duck-eye-pro-1",
-      "word": "duck eye",
-      "translation": "鸭眼",
-      "x": 350,
-      "y": 718,
-      "priority": 7.035,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "duck-feather-pro-1",
-      "word": "duck feather",
-      "translation": "鸭羽",
-      "x": 450,
-      "y": 718,
-      "priority": 7.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "water-shadow-pro-1",
-      "word": "water shadow",
-      "translation": "水面倒影",
-      "x": 550,
-      "y": 718,
-      "priority": 7.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "ripple-crest-pro-1",
-      "word": "ripple crest",
-      "translation": "波纹脊",
-      "x": 50,
-      "y": 770,
-      "priority": 7.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bank-pebble-pro-1",
-      "word": "bank pebble",
-      "translation": "岸坡石",
-      "x": 150,
-      "y": 770,
-      "priority": 7.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shore-mud-pro-1",
-      "word": "shore mud",
-      "translation": "岸泥",
-      "x": 250,
-      "y": 770,
-      "priority": 7.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "water-edge-pro-1",
-      "word": "water edge",
-      "translation": "水边",
-      "x": 350,
-      "y": 770,
-      "priority": 7.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-rail-joint-pro-1",
-      "word": "bridge rail joint",
-      "translation": "桥栏接缝",
-      "x": 450,
-      "y": 770,
-      "priority": 7.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-post-cap-pro-1",
-      "word": "bridge post cap",
-      "translation": "桥柱帽",
-      "x": 550,
-      "y": 770,
-      "priority": 7.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-deck-grain-pro-1",
-      "word": "bridge deck grain",
-      "translation": "桥面木纹",
-      "x": 50,
-      "y": 822,
-      "priority": 7.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "stone-arch-pro-1",
-      "word": "stone arch",
-      "translation": "石拱",
-      "x": 150,
-      "y": 822,
-      "priority": 7.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "path-paver-pro-1",
-      "word": "path paver",
-      "translation": "小路铺石",
-      "x": 250,
-      "y": 822,
-      "priority": 7.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "lily-leaf-vein-pro-1",
-      "word": "lily leaf vein",
-      "translation": "睡莲叶脉",
-      "x": 350,
-      "y": 822,
-      "priority": 7.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "reed-blade-tip-pro-1",
-      "word": "reed blade tip",
-      "translation": "芦苇叶尖",
-      "x": 450,
-      "y": 822,
-      "priority": 7.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "duck-tail-pro-1",
-      "word": "duck tail",
-      "translation": "鸭尾",
-      "x": 550,
-      "y": 822,
-      "priority": 7.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "duck-neck-pro-1",
-      "word": "duck neck",
-      "translation": "鸭颈",
-      "x": 50,
-      "y": 874,
-      "priority": 7.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "water-reflection-pro-1",
-      "word": "water reflection",
-      "translation": "水面反光",
-      "x": 150,
-      "y": 874,
-      "priority": 7.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pond-surface-pro-1",
-      "word": "pond surface",
-      "translation": "池塘水面",
-      "x": 250,
-      "y": 874,
-      "priority": 7.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shoreline-curve-pro-1",
-      "word": "shoreline curve",
-      "translation": "岸线弧面",
-      "x": 350,
-      "y": 874,
-      "priority": 7.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "rock-lichen-pro-1",
-      "word": "rock lichen",
-      "translation": "石面地衣",
-      "x": 450,
-      "y": 874,
-      "priority": 7.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "aquatic-leaf-pro-1",
-      "word": "aquatic leaf",
-      "translation": "水生叶片",
-      "x": 550,
-      "y": 874,
-      "priority": 7.055,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shoreline-shelf-pro-2",
-      "word": "shoreline shelf",
-      "translation": "岸缘台阶",
-      "x": 50,
-      "y": 666,
-      "priority": 7.056,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pond-inlet-pro-2",
-      "word": "pond inlet",
-      "translation": "池塘入口",
-      "x": 150,
-      "y": 666,
-      "priority": 7.057,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pond-outlet-pro-2",
-      "word": "pond outlet",
-      "translation": "池塘出口",
-      "x": 250,
-      "y": 666,
-      "priority": 7.058,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-underside-pro-2",
-      "word": "bridge underside",
-      "translation": "桥底",
-      "x": 350,
-      "y": 666,
-      "priority": 7.059,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-joist-pro-2",
-      "word": "bridge joist",
-      "translation": "桥托梁",
-      "x": 450,
-      "y": 666,
-      "priority": 7.06,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-bolt-pro-2",
-      "word": "bridge bolt",
-      "translation": "桥梁螺栓",
-      "x": 550,
-      "y": 666,
-      "priority": 7.061,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "handrail-post-pro-2",
-      "word": "handrail post",
-      "translation": "扶手立柱",
-      "x": 50,
-      "y": 718,
-      "priority": 7.062,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bank-root-pro-2",
-      "word": "bank root",
-      "translation": "岸边树根",
-      "x": 150,
-      "y": 718,
-      "priority": 7.063,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "mud-bank-pro-2",
-      "word": "mud bank",
-      "translation": "泥岸",
-      "x": 250,
-      "y": 718,
-      "priority": 7.064,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "water-glint-pro-2",
-      "word": "water glint",
-      "translation": "水面闪光",
-      "x": 350,
-      "y": 718,
-      "priority": 7.065,
-      "minLevel": 2,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "ripple-ring-pro-2",
-      "word": "ripple ring",
-      "translation": "涟漪环",
-      "x": 450,
-      "y": 718,
-      "priority": 7.066,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bubble-trail-pro-2",
-      "word": "bubble trail",
-      "translation": "气泡串",
-      "x": 550,
-      "y": 718,
-      "priority": 7.067,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "duck-foot-pro-2",
-      "word": "duck foot",
-      "translation": "鸭足",
-      "x": 50,
-      "y": 770,
-      "priority": 7.068,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "lily-underside-pro-2",
-      "word": "lily underside",
-      "translation": "睡莲叶背",
-      "x": 150,
-      "y": 770,
-      "priority": 7.069,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "lily-stem-pro-2",
-      "word": "lily stem",
-      "translation": "睡莲茎",
-      "x": 250,
-      "y": 770,
-      "priority": 7.07,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "reed-tassel-pro-2",
-      "word": "reed tassel",
-      "translation": "芦苇穗",
-      "x": 350,
-      "y": 770,
-      "priority": 7.071,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-rail-post-pro-2",
-      "word": "bridge rail post",
-      "translation": "桥栏立柱",
-      "x": 450,
-      "y": 770,
-      "priority": 7.072,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-rail-slat-pro-2",
-      "word": "bridge rail slat",
-      "translation": "桥栏横板",
-      "x": 550,
-      "y": 770,
-      "priority": 7.073,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "bridge-deck-plank-pro-2",
-      "word": "bridge deck plank",
-      "translation": "桥面木板",
-      "x": 50,
-      "y": 822,
-      "priority": 7.074,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pond-rock-face-pro-2",
-      "word": "pond rock face",
-      "translation": "池石表面",
-      "x": 150,
-      "y": 822,
-      "priority": 7.075,
-      "minLevel": 3,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "lily-pad-rim-pro-2",
-      "word": "lily pad rim",
-      "translation": "睡莲叶缘",
-      "x": 250,
-      "y": 822,
-      "priority": 7.076,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "lily-flower-center-pro-2",
-      "word": "lily flower center",
-      "translation": "睡莲花心",
-      "x": 350,
-      "y": 822,
-      "priority": 7.077,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "duck-bill-pro-2",
-      "word": "duck bill",
-      "translation": "鸭嘴",
-      "x": 450,
-      "y": 822,
-      "priority": 7.078,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "reed-clump-pro-2",
-      "word": "reed clump",
-      "translation": "芦苇丛",
-      "x": 550,
-      "y": 822,
-      "priority": 7.079,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "water-surface-pro-2",
-      "word": "water surface",
-      "translation": "水面",
-      "x": 50,
-      "y": 874,
-      "priority": 7.08,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shoreline-stone-pro-2",
-      "word": "shoreline stone",
-      "translation": "岸边石",
-      "x": 150,
-      "y": 874,
-      "priority": 7.081,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "moss-patch-pro-2",
-      "word": "moss patch",
-      "translation": "苔藓斑",
-      "x": 250,
-      "y": 874,
-      "priority": 7.082,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "stone-edge-pro-2",
-      "word": "stone edge",
-      "translation": "石头边缘",
-      "x": 350,
-      "y": 874,
-      "priority": 7.083,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "pond-reflection-pro-2",
-      "word": "pond reflection",
-      "translation": "池塘倒影",
-      "x": 450,
-      "y": 874,
-      "priority": 7.084,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "shoreline-bank-pro-2",
-      "word": "shoreline bank",
-      "translation": "岸线",
-      "x": 550,
-      "y": 874,
-      "priority": 7.085,
-      "minLevel": 4,
-      "sourceVisualRegion": "verified-pond",
-      "semanticRealmId": "nature-life"
     }
   ],
   "portals": [
@@ -1850,21 +1100,24 @@
     }
   ],
   "anchorAudit": {
-    "status": "human-verified",
+    "status": "image-reviewed",
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/city-park-bright-v2.jpg",
     "reviewedAssetSha256": "1c55bb1f7b24f1854d1de7507d903d6e730cfc6b9742078f327a3492b8e94782",
-    "rationale": "Re-audited every label and both navigation crops against the final bright 1600 by 900 park JPEG, adding only distinct pond, bridge, playground, fountain, gazebo, oak, bench, daisy and picnic parts that remain independently pointable. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
+    "rationale": "Reviewed all 114 former labels against the 1600 by 900 park illustration. The 105 visible anchors distinguish whole objects and their parts, including the two swings, individual leaves, fountain coping and bridge planks. Nine unresolved details or duplicate names moved to the scene index. Both navigation regions enclose the oak and pond.",
     "previousLabelCount": 195,
-    "retainedLabelCount": 174,
-    "removedLabelCount": 21,
+    "retainedLabelCount": 105,
+    "removedLabelCount": 90,
     "removedExamples": [
       "sprinkler",
       "barbecue",
       "rabbit",
       "drinking fountain",
       "bird feeder",
-      "kite"
+      "kite",
+      "swing hook",
+      "pond basin",
+      "acorn cap"
     ]
   },
   "visualRegions": [
@@ -2218,6 +1471,24 @@
       "y": 370,
       "width": 155,
       "height": 165
+    },
+    {
+      "id": "pathside-grass",
+      "kind": "part",
+      "description": "Narrow upright grass blades growing against the grey stone at the right edge of the path",
+      "x": 1043,
+      "y": 752,
+      "width": 73,
+      "height": 54
+    },
+    {
+      "id": "garden-tree-crown",
+      "kind": "part",
+      "description": "Leafy crown of the separate background tree between the fountain and the lamppost",
+      "x": 646,
+      "y": 282,
+      "width": 105,
+      "height": 83
     }
   ],
   "detailZones": [
@@ -2254,73 +1525,10 @@
         "lily-center",
         "lily-petal",
         "reed-blade",
-        "pond-basin",
-        "park-bridge",
         "bridge-arch",
         "pond-waterline",
         "lily-pad-vein",
-        "reed-stem",
-        "duck-wing",
-        "shoreline-pebble-pro-1",
-        "waterline-ripple-pro-1",
-        "reed-node-pro-1",
-        "reed-sheath-pro-1",
-        "lily-pad-notch-pro-1",
-        "lily-pad-stem-pro-1",
-        "water-lily-stamen-pro-1",
-        "pond-pebble-pro-1",
-        "duck-beak-pro-1",
-        "duck-eye-pro-1",
-        "duck-feather-pro-1",
-        "water-shadow-pro-1",
-        "ripple-crest-pro-1",
-        "bank-pebble-pro-1",
-        "shore-mud-pro-1",
-        "water-edge-pro-1",
-        "bridge-rail-joint-pro-1",
-        "bridge-post-cap-pro-1",
-        "bridge-deck-grain-pro-1",
-        "stone-arch-pro-1",
-        "path-paver-pro-1",
-        "lily-leaf-vein-pro-1",
-        "reed-blade-tip-pro-1",
-        "duck-tail-pro-1",
-        "duck-neck-pro-1",
-        "water-reflection-pro-1",
-        "pond-surface-pro-1",
-        "shoreline-curve-pro-1",
-        "rock-lichen-pro-1",
-        "aquatic-leaf-pro-1",
-        "shoreline-shelf-pro-2",
-        "pond-inlet-pro-2",
-        "pond-outlet-pro-2",
-        "bridge-underside-pro-2",
-        "bridge-joist-pro-2",
-        "bridge-bolt-pro-2",
-        "handrail-post-pro-2",
-        "bank-root-pro-2",
-        "mud-bank-pro-2",
-        "water-glint-pro-2",
-        "ripple-ring-pro-2",
-        "bubble-trail-pro-2",
-        "duck-foot-pro-2",
-        "lily-underside-pro-2",
-        "lily-stem-pro-2",
-        "reed-tassel-pro-2",
-        "bridge-rail-post-pro-2",
-        "bridge-rail-slat-pro-2",
-        "bridge-deck-plank-pro-2",
-        "pond-rock-face-pro-2",
-        "lily-pad-rim-pro-2",
-        "lily-flower-center-pro-2",
-        "duck-bill-pro-2",
-        "reed-clump-pro-2",
-        "water-surface-pro-2",
-        "shoreline-stone-pro-2",
-        "moss-patch-pro-2",
-        "stone-edge-pro-2",
-        "pond-reflection-pro-2",
-        "shoreline-bank-pro-2"
+        "duck-wing"
       ]
     },
     {
@@ -2335,7 +1543,6 @@
       "targetScale": 2.3,
       "labelIds": [
         "oak-tree",
-        "tree-canopy",
         "branch",
         "trunk",
         "bark",
@@ -2348,7 +1555,6 @@
         "root-flare",
         "tree-branch-fork",
         "oak-leaf-vein",
-        "acorn-cap",
         "root-bark",
         "oak-canopy",
         "squirrel-tail",
@@ -2377,13 +1583,10 @@
         "ladder",
         "swing",
         "playground-tower",
-        "swing-chain",
         "swing-seat",
-        "swing-hook",
         "slide-rail",
         "climbing-rung",
-        "playground-rail",
-        "slide-handrail"
+        "playground-rail"
       ]
     },
     {
@@ -2400,7 +1603,6 @@
         "picnic-blanket",
         "picnic-basket",
         "picnic-basket-weave",
-        "picnic-cloth",
         "basket-handle"
       ]
     },
@@ -2428,16 +1630,15 @@
         "gazebo-steps",
         "gazebo-railing",
         "fountain-rim",
-        "flower-stalk",
         "gazebo-post",
         "gazebo-roof",
-        "flower-garden",
         "fountain-nozzle",
         "gazebo-roofline",
         "fountain-stone",
         "gazebo-arch",
         "flower-cluster",
-        "lamp-globe"
+        "lamp-globe",
+        "tree-canopy"
       ]
     },
     {
@@ -2470,8 +1671,356 @@
         "fern-leaflet",
         "grass-blade",
         "lamp-base",
-        "bench-leg"
+        "bench-leg",
+        "flower-stalk"
       ]
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "shoreline-pebble-pro-1",
+      "word": "shoreline pebble",
+      "translation": "岸边卵石"
+    },
+    {
+      "id": "waterline-ripple-pro-1",
+      "word": "waterline ripple",
+      "translation": "水线波纹"
+    },
+    {
+      "id": "reed-node-pro-1",
+      "word": "reed node",
+      "translation": "芦苇节"
+    },
+    {
+      "id": "reed-sheath-pro-1",
+      "word": "reed sheath",
+      "translation": "芦苇鞘"
+    },
+    {
+      "id": "lily-pad-notch-pro-1",
+      "word": "lily pad notch",
+      "translation": "睡莲叶缺口"
+    },
+    {
+      "id": "lily-pad-stem-pro-1",
+      "word": "lily pad stem",
+      "translation": "睡莲叶柄"
+    },
+    {
+      "id": "water-lily-stamen-pro-1",
+      "word": "water lily stamen",
+      "translation": "睡莲雄蕊"
+    },
+    {
+      "id": "pond-pebble-pro-1",
+      "word": "pond pebble",
+      "translation": "池塘卵石"
+    },
+    {
+      "id": "duck-beak-pro-1",
+      "word": "duck beak",
+      "translation": "鸭嘴"
+    },
+    {
+      "id": "duck-eye-pro-1",
+      "word": "duck eye",
+      "translation": "鸭眼"
+    },
+    {
+      "id": "duck-feather-pro-1",
+      "word": "duck feather",
+      "translation": "鸭羽"
+    },
+    {
+      "id": "water-shadow-pro-1",
+      "word": "water shadow",
+      "translation": "水面倒影"
+    },
+    {
+      "id": "ripple-crest-pro-1",
+      "word": "ripple crest",
+      "translation": "波纹脊"
+    },
+    {
+      "id": "bank-pebble-pro-1",
+      "word": "bank pebble",
+      "translation": "岸坡石"
+    },
+    {
+      "id": "shore-mud-pro-1",
+      "word": "shore mud",
+      "translation": "岸泥"
+    },
+    {
+      "id": "water-edge-pro-1",
+      "word": "water edge",
+      "translation": "水边"
+    },
+    {
+      "id": "bridge-rail-joint-pro-1",
+      "word": "bridge rail joint",
+      "translation": "桥栏接缝"
+    },
+    {
+      "id": "bridge-post-cap-pro-1",
+      "word": "bridge post cap",
+      "translation": "桥柱帽"
+    },
+    {
+      "id": "bridge-deck-grain-pro-1",
+      "word": "bridge deck grain",
+      "translation": "桥面木纹"
+    },
+    {
+      "id": "stone-arch-pro-1",
+      "word": "stone arch",
+      "translation": "石拱"
+    },
+    {
+      "id": "path-paver-pro-1",
+      "word": "path paver",
+      "translation": "小路铺石"
+    },
+    {
+      "id": "lily-leaf-vein-pro-1",
+      "word": "lily leaf vein",
+      "translation": "睡莲叶脉"
+    },
+    {
+      "id": "reed-blade-tip-pro-1",
+      "word": "reed blade tip",
+      "translation": "芦苇叶尖"
+    },
+    {
+      "id": "duck-tail-pro-1",
+      "word": "duck tail",
+      "translation": "鸭尾"
+    },
+    {
+      "id": "duck-neck-pro-1",
+      "word": "duck neck",
+      "translation": "鸭颈"
+    },
+    {
+      "id": "water-reflection-pro-1",
+      "word": "water reflection",
+      "translation": "水面反光"
+    },
+    {
+      "id": "pond-surface-pro-1",
+      "word": "pond surface",
+      "translation": "池塘水面"
+    },
+    {
+      "id": "shoreline-curve-pro-1",
+      "word": "shoreline curve",
+      "translation": "岸线弧面"
+    },
+    {
+      "id": "rock-lichen-pro-1",
+      "word": "rock lichen",
+      "translation": "石面地衣"
+    },
+    {
+      "id": "aquatic-leaf-pro-1",
+      "word": "aquatic leaf",
+      "translation": "水生叶片"
+    },
+    {
+      "id": "shoreline-shelf-pro-2",
+      "word": "shoreline shelf",
+      "translation": "岸缘台阶"
+    },
+    {
+      "id": "pond-inlet-pro-2",
+      "word": "pond inlet",
+      "translation": "池塘入口"
+    },
+    {
+      "id": "pond-outlet-pro-2",
+      "word": "pond outlet",
+      "translation": "池塘出口"
+    },
+    {
+      "id": "bridge-underside-pro-2",
+      "word": "bridge underside",
+      "translation": "桥底"
+    },
+    {
+      "id": "bridge-joist-pro-2",
+      "word": "bridge joist",
+      "translation": "桥托梁"
+    },
+    {
+      "id": "bridge-bolt-pro-2",
+      "word": "bridge bolt",
+      "translation": "桥梁螺栓"
+    },
+    {
+      "id": "handrail-post-pro-2",
+      "word": "handrail post",
+      "translation": "扶手立柱"
+    },
+    {
+      "id": "bank-root-pro-2",
+      "word": "bank root",
+      "translation": "岸边树根"
+    },
+    {
+      "id": "mud-bank-pro-2",
+      "word": "mud bank",
+      "translation": "泥岸"
+    },
+    {
+      "id": "water-glint-pro-2",
+      "word": "water glint",
+      "translation": "水面闪光"
+    },
+    {
+      "id": "ripple-ring-pro-2",
+      "word": "ripple ring",
+      "translation": "涟漪环"
+    },
+    {
+      "id": "bubble-trail-pro-2",
+      "word": "bubble trail",
+      "translation": "气泡串"
+    },
+    {
+      "id": "duck-foot-pro-2",
+      "word": "duck foot",
+      "translation": "鸭足"
+    },
+    {
+      "id": "lily-underside-pro-2",
+      "word": "lily underside",
+      "translation": "睡莲叶背"
+    },
+    {
+      "id": "lily-stem-pro-2",
+      "word": "lily stem",
+      "translation": "睡莲茎"
+    },
+    {
+      "id": "reed-tassel-pro-2",
+      "word": "reed tassel",
+      "translation": "芦苇穗"
+    },
+    {
+      "id": "bridge-rail-post-pro-2",
+      "word": "bridge rail post",
+      "translation": "桥栏立柱"
+    },
+    {
+      "id": "bridge-rail-slat-pro-2",
+      "word": "bridge rail slat",
+      "translation": "桥栏横板"
+    },
+    {
+      "id": "bridge-deck-plank-pro-2",
+      "word": "bridge deck plank",
+      "translation": "桥面木板"
+    },
+    {
+      "id": "pond-rock-face-pro-2",
+      "word": "pond rock face",
+      "translation": "池石表面"
+    },
+    {
+      "id": "lily-pad-rim-pro-2",
+      "word": "lily pad rim",
+      "translation": "睡莲叶缘"
+    },
+    {
+      "id": "lily-flower-center-pro-2",
+      "word": "lily flower center",
+      "translation": "睡莲花心"
+    },
+    {
+      "id": "duck-bill-pro-2",
+      "word": "duck bill",
+      "translation": "鸭嘴"
+    },
+    {
+      "id": "reed-clump-pro-2",
+      "word": "reed clump",
+      "translation": "芦苇丛"
+    },
+    {
+      "id": "water-surface-pro-2",
+      "word": "water surface",
+      "translation": "水面"
+    },
+    {
+      "id": "shoreline-stone-pro-2",
+      "word": "shoreline stone",
+      "translation": "岸边石"
+    },
+    {
+      "id": "moss-patch-pro-2",
+      "word": "moss patch",
+      "translation": "苔藓斑"
+    },
+    {
+      "id": "stone-edge-pro-2",
+      "word": "stone edge",
+      "translation": "石头边缘"
+    },
+    {
+      "id": "pond-reflection-pro-2",
+      "word": "pond reflection",
+      "translation": "池塘倒影"
+    },
+    {
+      "id": "shoreline-bank-pro-2",
+      "word": "shoreline bank",
+      "translation": "岸线"
+    },
+    {
+      "id": "swing-chain",
+      "word": "swing chain",
+      "translation": "秋千链条"
+    },
+    {
+      "id": "picnic-cloth",
+      "word": "picnic cloth",
+      "translation": "野餐布"
+    },
+    {
+      "id": "acorn-cap",
+      "word": "acorn cap",
+      "translation": "橡果帽"
+    },
+    {
+      "id": "swing-hook",
+      "word": "swing hook",
+      "translation": "秋千挂钩"
+    },
+    {
+      "id": "pond-basin",
+      "word": "pond basin",
+      "translation": "池塘盆地"
+    },
+    {
+      "id": "flower-garden",
+      "word": "flower garden",
+      "translation": "花园花圃"
+    },
+    {
+      "id": "park-bridge",
+      "word": "park bridge",
+      "translation": "公园小桥"
+    },
+    {
+      "id": "reed-stem",
+      "word": "reed stem",
+      "translation": "芦苇茎"
+    },
+    {
+      "id": "slide-handrail",
+      "word": "slide handrail",
+      "translation": "滑梯扶手"
     }
   ]
 }

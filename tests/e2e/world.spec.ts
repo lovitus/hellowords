@@ -1,4 +1,8 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { labelDiscoveryKey } from "../../app/domain/discovery";
+import type { PaintedLabel } from "../../app/lib/label-canvas";
+import { clickPaintedWord, paintedWordCount, paintedWordState } from "./canvas-words";
 
 const APP = '[data-testid="world-app"]';
 const VIEWPORT = '[data-testid="world-viewport"]';
@@ -11,12 +15,15 @@ interface WordTransitionStyle {
 interface MobileLabelLayout {
   count: number;
   overlaps: string[];
+  visible: Array<{ name: string; rect: { left: number; right: number; top: number; bottom: number; width: number; height: number } }>;
 }
 
 interface SceneLabelContract {
   readonly id: string;
   readonly labels: ReadonlyArray<{
     readonly id: string;
+    readonly word: string;
+    readonly translation: string;
     readonly x: number;
     readonly y: number;
     readonly minLevel?: number;
@@ -48,20 +55,13 @@ async function currentSceneLabelContract(page: Page): Promise<SceneLabelContract
   }, currentId);
 }
 
-async function renderedWordCount(page: Page, minimumOpacity = 0.52) {
-  return page.getByTestId("word-label").evaluateAll((labels, opacityThreshold) =>
-    labels.filter((label) => {
-      const style = window.getComputedStyle(label);
-      return (
-        style.display !== "none" &&
-        style.visibility !== "hidden" &&
-        // Adaptive spare-space labels are deliberately promoted to 0.82.
-        // They are readable and keyboard-interactive even before their natural
-        // LOD reaches full opacity, so the density contract must count them.
-        Number.parseFloat(style.opacity) >= opacityThreshold
-      );
-    }).length, minimumOpacity,
-  );
+async function renderedWordCount(page: Page): Promise<number> {
+  // Words are drawn by the label canvas. Its readable count covers hit-testable
+  // words at or above the 0.52 legibility floor, including promoted spare-space
+  // labels, so the density contract counts what is actually on screen.
+  return page.locator(".label-canvas").evaluate((canvas) => (
+    Number((canvas as HTMLCanvasElement).dataset.readableCount ?? "0")
+  ));
 }
 
 async function wordTransitionStyle(label: Locator): Promise<WordTransitionStyle> {
@@ -160,28 +160,39 @@ async function authoredAnchorScreenPoint(
 }
 
 async function mobileLabelLayout(page: Page): Promise<MobileLabelLayout> {
-  return page.getByTestId("word-label").evaluateAll((labels) => {
-    const viewport = document.querySelector<HTMLElement>('[data-testid="world-viewport"]');
-    if (!viewport) throw new Error("world viewport is required for mobile layout checks");
-    const viewportRect = viewport.getBoundingClientRect();
-    const visible = labels.flatMap((label) => {
-      const style = window.getComputedStyle(label);
-      if (
-        style.display === "none" ||
-        style.visibility === "hidden" ||
-        (label as HTMLElement).dataset.interactive !== "true" ||
-        Number.parseFloat(style.opacity) < 0.52
-      ) {
-        return [];
-      }
-      const rect = label.getBoundingClientRect();
+  // Words are drawn on the canvas; each drawn word carries its painted box in
+  // viewport coordinates. Overlap is judged on those boxes, as before.
+  return page.locator(".label-canvas").evaluate((canvas) => {
+    const painted = (canvas as HTMLCanvasElement & { paintedLabels?: Array<{
+      word: string;
+      interactive: boolean;
+      opacity: number;
+      centerX: number;
+      centerY: number;
+      width: number;
+      height: number;
+    }> }).paintedLabels ?? [];
+    const canvasRect = canvas.getBoundingClientRect();
+    const visible = painted.flatMap((label) => {
+      if (!label.interactive || label.opacity < 0.52) return [];
+      const left = canvasRect.left + label.centerX - label.width / 2;
+      const top = canvasRect.top + label.centerY - label.height / 2;
+      const rect = {
+        left,
+        top,
+        right: left + label.width,
+        bottom: top + label.height,
+        width: label.width,
+        height: label.height,
+      };
+      const viewportRect = canvasRect;
       const centerInsideViewport =
         rect.left + rect.width / 2 >= viewportRect.left &&
         rect.right - rect.width / 2 <= viewportRect.right &&
         rect.top + rect.height / 2 >= viewportRect.top &&
         rect.bottom - rect.height / 2 <= viewportRect.bottom;
       if (!centerInsideViewport) return [];
-      return [{ name: label.textContent?.trim() ?? "word", rect }];
+      return [{ name: label.word, rect }];
     });
 
     const overlaps: string[] = [];
@@ -197,38 +208,18 @@ async function mobileLabelLayout(page: Page): Promise<MobileLabelLayout> {
       }
     }
 
-    return { count: visible.length, overlaps };
+    return { count: visible.length, overlaps, visible };
   });
 }
 
-async function zoomIntoFirstHotspot(page: Page, app: Locator) {
+async function clickFirstEntrance(page: Page, app: Locator) {
   const hotspot = page.locator('[data-testid="scene-hotspot"]').first();
   await expect(hotspot).toBeVisible();
   const target = await hotspot.getAttribute("data-target-scene");
   expect(target, "scene hotspots must expose data-target-scene").toBeTruthy();
 
-  const box = await hotspot.boundingBox();
-  expect(box, "the first scene hotspot must have a rendered hit area").not.toBeNull();
   await hotspot.click();
-  const viewport = page.locator(VIEWPORT);
-  const viewportBox = await viewport.boundingBox();
-  expect(viewportBox).not.toBeNull();
-  await page.mouse.move(
-    viewportBox!.x + viewportBox!.width / 2,
-    viewportBox!.y + viewportBox!.height / 2,
-  );
-
-  await expect
-    .poll(
-      async () => {
-        if ((await app.getAttribute("data-scene-id")) !== target) {
-          await page.mouse.wheel(0, -24);
-        }
-        return app.getAttribute("data-scene-id");
-      },
-      { intervals: [220], timeout: 8_000 },
-    )
-    .toBe(target);
+  await expect(app).toHaveAttribute("data-scene-id", target!, { timeout: 8_000 });
   await expect(app).not.toHaveAttribute("data-scene-loading", "true");
   return target as string;
 }
@@ -255,16 +246,15 @@ async function zoomOutTo(page: Page, app: Locator, target: string) {
 
 test("starts as a calm target-language world and persists the meaning toggle", async ({
   page,
+  isMobile,
 }) => {
   await openWorld(page);
 
   const toggle = page.getByTestId("meaning-toggle");
-  const translations = page.getByTestId("word-translation");
   const detailCue = page.locator(
     '[data-testid="scene-vocabulary-cue"][data-cue-source="authored-zone"]',
   ).first();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
-  await expect(translations).toHaveCount(0);
   await expect(detailCue).toHaveCount(0);
   await expect(page.getByTestId("word-label")).toHaveCount(0);
   const category = page.getByTestId("atlas-category").first();
@@ -274,7 +264,9 @@ test("starts as a calm target-language world and persists the meaning toggle", a
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(category.getByTestId("atlas-category-nameplate")).toContainText("校园");
-  await category.hover();
+  const title = category.getByTestId("atlas-category-hit");
+  if (isMobile) await title.tap();
+  else await title.hover();
   await expect(page.getByTestId("atlas-category-layer")).toHaveAttribute(
     "data-active-category",
     "school",
@@ -282,6 +274,12 @@ test("starts as a calm target-language world and persists the meaning toggle", a
   const categoryWords = page.getByTestId("atlas-category-word");
   await expect.poll(() => categoryWords.count()).toBeGreaterThan(0);
   await expect(categoryWords.first()).toHaveAttribute("data-category-id", "school");
+  const readable = categoryWords.and(page.locator('[data-interactive="true"]')).first();
+  const labelId = await readable.getAttribute("data-label-id");
+  const contract = (await currentSceneLabelContract(page)).labels.find(label => label.id === labelId);
+  if (!contract) throw new Error(`School word ${labelId} is missing from the scene contract`);
+  await expect(categoryWords.and(page.locator(`[data-label-id="${contract.id}"]`)))
+    .toHaveAccessibleName(`${contract.word} ${contract.translation}`);
   await expect(page.locator('[data-testid="atlas-category-word"][data-category-id="science"]'))
     .toHaveCount(0);
   await expect(page.getByTestId("atlas-category-vocabulary")).toHaveCount(0);
@@ -307,7 +305,8 @@ test("loads the 10,000-word field only on request and searches all 44 shards onc
   await openWorld(page);
   expect(lexicalRequests).toHaveLength(0);
 
-  await page.getByRole("button", { name: "打开 10 个视觉领域、758 个分层入口和 10,000 个词" }).click();
+  await page.getByRole("button", { name: "打开词汇大全", exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const universe = page.getByRole("dialog", { name: "一万个词的分层探索世界" });
   const field = universe.getByTestId("semantic-zoom-field");
   await expect(field).toHaveAttribute("data-level", "realm");
@@ -336,6 +335,74 @@ test("loads the 10,000-word field only on request and searches all 44 shards onc
   await expect(field.locator(".semantic-zoom-field__node > span:not(.semantic-zoom-field__node-dot)")).toHaveCount(0);
 });
 
+test("apartment words need a fresh readable dwell after the scene word index closes", async ({ page, isMobile }, testInfo) => {
+  const dwellMs = 600;
+  await page.clock.install();
+  await openWorld(page);
+  const response = await page.request.get("/data/scenes/apartment.json");
+  expect(response.ok()).toBe(true);
+  const apartment: { labels: { id: string; lexemeId?: string }[] } = await response.json();
+  const keyById = new Map(apartment.labels.map(label => [label.id, labelDiscoveryKey(label)]));
+  const canvas = page.locator('[data-testid="world-app"][data-scene-id="apartment"] .viewer-shell:not([data-phase]) .label-canvas');
+  const snapshot = () => canvas.evaluate(el => {
+    const bounds = el.getBoundingClientRect();
+    const words = (el as HTMLCanvasElement & { paintedLabels?: {
+      id: string; opacity: number; interactive: boolean; centerX: number; centerY: number;
+    }[] }).paintedLabels ?? [];
+    return {
+      readable: words.filter(w => w.interactive && w.opacity >= 0.52 &&
+        w.centerX >= 0 && w.centerX < bounds.width && w.centerY >= 0 && w.centerY < bounds.height).map(w => w.id),
+      seen: JSON.parse(localStorage.getItem("hellowords:encountered-labels:v2") ?? "[]") as string[],
+    };
+  });
+  const activate = (control: Locator) => isMobile ? control.tap() : control.click();
+  await setMinimapExpanded(page, true);
+  await activate(page.getByTestId("scene-minimap").locator('[data-target-scene="apartment"][data-testid="scene-minimap-child"]'));
+  await expect.poll(async () => (await snapshot()).readable.length, { intervals: [16] }).toBeGreaterThan(0);
+  const before = await snapshot();
+  await activate(page.getByTestId("scene-word-index-toggle"));
+  const index = page.getByTestId("scene-word-index");
+  await expect(index).toBeVisible();
+  const opened = await snapshot();
+  await index.getByRole("searchbox").fill("no-such-apartment-word");
+  await expect(index.getByTestId("scene-word-index-result")).toHaveCount(0);
+  const fresh = before.readable.filter(id => keyById.has(id) && !opened.seen.includes(keyById.get(id)!));
+  expect(fresh, "the index interrupts a group of previously unseen apartment words").not.toHaveLength(0);
+
+  // Hold the empty index beyond a full dwell, then control the precise
+  // interval after closing it regardless of the browser worker's speed.
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + dwellMs + 100));
+  await page.clock.runFor(32);
+  const hidden = await snapshot();
+  expect(hidden.readable).toEqual([]);
+  const hiddenCredits = fresh.filter(id => hidden.seen.includes(keyById.get(id)!));
+  await testInfo.attach("index-hidden-encounters", {
+    body: JSON.stringify({ previouslySeen: opened.seen, fresh, hiddenCredits }), contentType: "application/json",
+  });
+  expect(hiddenCredits, "hidden apartment words must stay unencountered while the empty scene index is open").toEqual([]);
+
+  const close = index.getByTestId("scene-word-index-close");
+  const point = await close.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  if (isMobile) await page.touchscreen.tap(point.x, point.y);
+  else await page.mouse.click(point.x, point.y);
+  await page.clock.runFor(dwellMs - 1);
+  await expect(index).toBeHidden();
+  const early = await snapshot();
+  const restored = fresh.filter(id => early.readable.includes(id));
+  expect(restored, "the photograph exposes previously unseen words again").not.toHaveLength(0);
+  expect(restored.filter(id => early.seen.includes(keyById.get(id)!)),
+    "closing the index starts a new full dwell for exposed words").toEqual([]);
+  await page.clock.resume();
+  await expect.poll(async () => {
+    const latest = await snapshot();
+    const stillReadable = restored.filter(id => latest.readable.includes(id));
+    return stillReadable.length > 0 && stillReadable.every(id => latest.seen.includes(keyById.get(id)!));
+  }, { message: "words that stay readable after closing the index are encountered" }).toBe(true);
+});
+
 test("a selected word reveals its meaning while global scene meanings stay off", async ({ page }) => {
   await openWorld(page);
   await expect(page.getByLabel(/已遇见 \d+ 个词/)).toBeVisible();
@@ -348,13 +415,13 @@ test("a selected word reveals its meaning while global scene meanings stay off",
   await expect(label).toBeVisible();
   const word = await label.getAttribute("data-word");
   expect(word, "the selected visible label must expose its target-language word").toBeTruthy();
-  await label.click();
+  await expect(label).toHaveAccessibleName(word!);
+  await clickPaintedWord(page, (await label.getAttribute("data-label-id"))!);
   const card = page.getByRole("complementary", { name: `${word!} word details` });
   await expect(card).toBeVisible();
   const selectedMeaning = card.locator("p").first();
   await expect(selectedMeaning).toContainText(/\p{Script=Han}/u);
   await expect(selectedMeaning).not.toContainText("释义已关闭");
-  await expect(page.getByTestId("word-translation")).toHaveCount(0);
 
   const meaning = await selectedMeaning.innerText();
   await toggle.click();
@@ -365,7 +432,7 @@ test("a selected word reveals its meaning while global scene meanings stay off",
   await expect(card).toBeHidden();
 });
 
-test("the home atlas keeps its artwork clear and reveals only the hovered district words", async ({ page }) => {
+test("the home atlas keeps its artwork clear and reveals only the hovered district words", async ({ page, isMobile }) => {
   await openWorld(page);
   const sceneContract = await currentSceneLabelContract(page);
   const progress = page.getByTestId("scene-word-progress");
@@ -393,7 +460,14 @@ test("the home atlas keeps its artwork clear and reveals only the hovered distri
 
   const categoryIds = ["school", "science", "transport", "farm", "market", "wetland"];
   for (let index = 0; index < expectedCounts.length; index += 1) {
-    await categories.nth(index).hover();
+    const district = categories.nth(index);
+    if (isMobile) {
+      await district.getByTestId("atlas-category-hit").tap();
+    } else {
+      const photo = await district.boundingBox();
+      expect(photo).not.toBeNull();
+      await page.mouse.move(photo!.x + photo!.width / 2, photo!.y + photo!.height / 2);
+    }
     await expect(page.getByTestId("atlas-category-layer")).toHaveAttribute(
       "data-active-category",
       categoryIds[index],
@@ -422,10 +496,248 @@ test("the home atlas keeps its artwork clear and reveals only the hovered distri
   await expect(categories).toHaveCount(expectedCounts.length);
 });
 
+async function paintedAtlasWordPoint(page: Page, id: string) {
+  return page.locator(".label-canvas").evaluate((element, id) => {
+    const canvas = element as HTMLCanvasElement & { paintedLabels?: readonly PaintedLabel[] };
+    const word = canvas.paintedLabels?.find(label => label.id === id && label.interactive && label.opacity >= 0.52);
+    if (!word || !canvas.width || !canvas.height) return null;
+    const bounds = canvas.getBoundingClientRect();
+    const sample = document.createElement("canvas");
+    sample.width = sample.height = 3;
+    const ctx = sample.getContext("2d")!;
+    const sx = canvas.width / bounds.width;
+    const sy = canvas.height / bounds.height;
+    ctx.drawImage(canvas, (word.centerX - 1.5) * sx, (word.centerY - 1.5) * sy, 3 * sx, 3 * sy, 0, 0, 3, 3);
+    const pixels = ctx.getImageData(0, 0, 3, 3).data;
+    if (!pixels.some((value, index) => index % 4 === 3 && value > 0)) return null;
+    return { x: bounds.left + word.centerX, y: bounds.top + word.centerY };
+  }, id);
+}
+
+function atlasPhotoPoint(page: Page, x: number, y: number) {
+  return page.locator(".scene-art").evaluate((element, point) => {
+    const box = element.getBoundingClientRect();
+    return { x: box.left + box.width * point.x / 2604, y: box.top + box.height * point.y / 989 };
+  }, { x, y });
+}
+
+test("home atlas district journey search paints the selected tractor and keeps district navigation available", async ({ page, isMobile }, testInfo) => {
+  await page.clock.install();
+  const app = await openWorld(page);
+  const activate = (button: Locator) => isMobile ? button.tap() : button.click();
+  await activate(page.getByTestId("scene-word-index-toggle"));
+  const index = page.getByTestId("scene-word-index");
+  await index.getByRole("searchbox").fill("farm tractor");
+  const tractorId = "farm-yard-farm-tractor";
+  const photo = page.locator(".scene-art");
+  const entryBounds = await photo.boundingBox();
+  const result = index.locator(`[data-testid="scene-word-index-result"][data-label-id="${tractorId}"]`);
+  await expect(result).toBeVisible();
+  const resultBounds = (await result.boundingBox())!;
+  const resultX = resultBounds.x + resultBounds.width / 2;
+  const resultY = resultBounds.y + resultBounds.height / 2;
+  // Finish the camera move but hold time short of the passive 600 ms encounter.
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100));
+  if (isMobile) await page.touchscreen.tap(resultX, resultY);
+  else await page.mouse.click(resultX, resultY);
+  await page.clock.runFor(384);
+  await expect(page.locator(".word-dock strong")).toHaveText("farm tractor");
+  await expect(index).toBeHidden();
+  await expect.poll(() => photo.boundingBox()).not.toEqual(entryBounds);
+  await expect.poll(() => paintedAtlasWordPoint(page, tractorId), {
+    message: "the searched tractor is drawn and interactive while its card is open",
+  }).not.toBeNull();
+  const encountered = () => page.evaluate(key => {
+    const words: string[] = JSON.parse(localStorage.getItem("hellowords:encountered-labels:v2") ?? "[]");
+    return words.includes(key);
+  }, labelDiscoveryKey({ id: tractorId }));
+  expect(await encountered()).toBe(false);
+  await clickPaintedWord(page, tractorId, isMobile ? "touch" : "mouse");
+  await expect.poll(encountered, { message: "the direct tap records the tractor before passive dwell" }).toBe(true);
+  await expect(page.locator(".word-dock strong")).toHaveText("farm tractor");
+  await page.clock.resume();
+  await testInfo.attach("tractor-on-map", { body: await page.screenshot(), contentType: "image/png" });
+
+  const layer = page.getByTestId("atlas-category-layer");
+  const campus = page.getByRole("button", { name: /^Campus\b/ });
+  if (isMobile) await campus.tap();
+  else await campus.hover();
+  await expect(layer).toHaveAttribute("data-active-category", "school");
+  await expect(page.locator('[data-testid="atlas-category-word"][data-category-id="school"][data-interactive="true"]').first()).toBeVisible();
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+
+  await setMinimapExpanded(page, true);
+  const minimap = page.getByTestId("scene-minimap");
+  await activate(minimap.locator('[data-testid="scene-minimap-district"][data-district-id="science"]'));
+  await expect(minimap.getByTestId("scene-minimap-districts")).toHaveAttribute("data-mode", "zones");
+  await expect(layer).toHaveAttribute("data-active-category", "science");
+  await expect(page.locator('[data-testid="atlas-category-word"][data-category-id="science"][data-interactive="true"]').first()).toBeVisible();
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+});
+
+test("home atlas district journey photo anchors open the preparation room and the school gate enters campus", async ({ page, isMobile }, testInfo) => {
+  const app = await openWorld(page);
+  const activate = (button: Locator) => isMobile ? button.tap() : button.click();
+  const campus = page.getByRole("button", { name: /^Campus\b/ });
+  if (isMobile) await campus.tap();
+  else await campus.hover();
+
+  const id = "school-prep-room-space";
+  await expect.poll(() => paintedAtlasWordPoint(page, id)).not.toBeNull();
+  // Both targets come from the original photograph, independently of overlays.
+  const room = await atlasPhotoPoint(page, 700, 340);
+  if (isMobile) await page.touchscreen.tap(room.x, room.y);
+  else await page.mouse.click(room.x, room.y);
+  const card = page.getByRole("complementary", { name: "preparation room word details", exact: true });
+  await expect(card.locator("strong"), "the preparation room photo opens its own word card").toHaveText("preparation room");
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+  await testInfo.attach("preparation-room-on-map", { body: await page.screenshot(), contentType: "image/png" });
+  await activate(card.getByRole("button", { name: "关闭单词卡" }));
+
+  // Frame the gate on both viewports so the phone can reach the western edge of the atlas.
+  await setMinimapExpanded(page, true);
+  await activate(page.locator('[data-testid="scene-minimap-district"][data-district-id="school"]'));
+  const zone = page.locator('[data-testid="scene-minimap-zone"][data-zone-id="school-entry-classroom"]');
+  const targetScale = Number(await zone.getAttribute("data-target-scale"));
+  expect(targetScale).toBeGreaterThan(1);
+  await activate(zone);
+  await expect(page.locator(".scene-surface")).toHaveAttribute("data-scene-scale", targetScale.toFixed(3));
+  const photo = await page.locator(".scene-art").elementHandle();
+  await photo.waitForElementState("stable");
+
+  // Capture the native hit before navigation replaces the atlas photograph.
+  const gatePress = await photo.evaluateHandle(image => {
+    let observed: { targetScene: string | null; x: number; y: number; photoX: number; photoY: number; scale: number } | null = null;
+    window.addEventListener("pointerdown", event => {
+      const bounds = image.getBoundingClientRect();
+      observed = {
+        targetScene: event.target instanceof Element
+          ? event.target.closest("[data-target-scene]")?.getAttribute("data-target-scene") ?? null
+          : null,
+        x: event.clientX, y: event.clientY,
+        photoX: (event.clientX - bounds.left) / bounds.width * 2604,
+        photoY: (event.clientY - bounds.top) / bounds.height * 989,
+        scale: Number(image.closest(".scene-surface")?.getAttribute("data-scene-scale")),
+      };
+    }, { capture: true, once: true });
+    return () => observed;
+  });
+  const gate = await atlasPhotoPoint(page, 170, 98);
+  if (isMobile) await page.touchscreen.tap(gate.x, gate.y);
+  else await page.mouse.click(gate.x, gate.y);
+  const press = await gatePress.evaluate(read => read());
+  await testInfo.attach("school-gate-press", { body: JSON.stringify(press), contentType: "application/json" });
+  expect(press?.targetScene, "pressing the photographed gate must hit the campus entrance").toBe("school-campus");
+  await expect(app).toHaveAttribute("data-scene-id", "school-campus");
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+  await testInfo.attach("campus-from-school-gate", { body: await page.screenshot(), contentType: "image/png" });
+  await activate(page.getByRole("button", { name: "← 返回上一层", exact: true }));
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+});
+
+test("home atlas district journey mobile reads the city bus photo and enters and returns from the city street", async ({ page, isMobile }, testInfo) => {
+  test.skip(!isMobile, "This journey uses touch on the phone atlas.");
+  const app = await openWorld(page);
+  const transit = page.getByRole("button", { name: /^Transit\b/ });
+  const openPhotoWord = async (id: string, word: string, x: number, y: number) => {
+    await expect.poll(() => paintedAtlasWordPoint(page, id)).not.toBeNull();
+    const point = await atlasPhotoPoint(page, x, y);
+    await page.touchscreen.tap(point.x, point.y);
+    const card = page.getByRole("complementary", { name: `${word} word details`, exact: true });
+    await expect(card.locator("strong"), `the ${word} photo opens its own word card`).toHaveText(word);
+    await expect(app).toHaveAttribute("data-scene-id", "world-map");
+    return card;
+  };
+
+  await transit.tap();
+  const bus = await openPhotoWord("transport-city-bus", "city bus", 1809, 105);
+  await testInfo.attach("city-bus-on-map", { body: await page.screenshot(), contentType: "image/png" });
+  await bus.getByRole("button", { name: "关闭单词卡" }).tap();
+  await expect(bus).toBeHidden();
+  await page.locator('[data-testid="scene-hotspot"][data-target-scene="city-street"]').tap();
+  await expect(app).toHaveAttribute("data-scene-id", "city-street");
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+  await testInfo.attach("city-street-from-atlas", { body: await page.screenshot(), contentType: "image/png" });
+  await page.getByRole("button", { name: "← 返回上一层", exact: true }).tap();
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+
+  await transit.tap();
+  const sedan = await openPhotoWord("transport-sedan", "sedan", 1839, 57.5);
+  await sedan.getByRole("button", { name: "关闭单词卡" }).tap();
+  await page.getByRole("button", { name: /^Wetland\b/ }).tap();
+  await openPhotoWord("wetland-pond", "pond", 1933, 628.5);
+});
+
+test("home atlas district journey pointer opens a Campus word drawn over Science", async ({ page, isMobile }, testInfo) => {
+  test.skip(isMobile, "The desktop pointer crosses the neighboring district on the way to this word.");
+  const app = await openWorld(page);
+  const layer = page.getByTestId("atlas-category-layer");
+  const campus = page.getByRole("button", { name: /^Campus\b/ });
+  await campus.hover();
+  const id = "school-prep-recycling-bin";
+  await expect.poll(() => paintedAtlasWordPoint(page, id)).not.toBeNull();
+  const point = (await paintedAtlasWordPoint(page, id))!;
+  const science = page.locator('[data-testid="atlas-category"][data-category-id="science"]');
+  expect(await science.evaluate((element, point) => {
+    const rect = element.getBoundingClientRect();
+    return point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom;
+  }, point), "at the desktop entry camera the Campus pill lies over Science").toBe(true);
+
+  await page.mouse.move(point.x, point.y, { steps: 12 });
+  // Give a pending district change time to take effect while the reader pauses over the word.
+  await page.waitForTimeout(350);
+  await page.mouse.click(point.x, point.y);
+  const card = page.getByRole("complementary", { name: "blue recycling bin word details", exact: true });
+  await expect(card.locator("strong"), "the cross-boundary word opens its own card").toHaveText("blue recycling bin");
+  await testInfo.attach("campus-word-open", { body: await page.screenshot(), contentType: "image/png" });
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+  await card.getByRole("button", { name: "关闭单词卡" }).click();
+
+  await campus.hover();
+  await expect(layer).toHaveAttribute("data-active-category", "school");
+  await expect(page.locator('[data-testid="atlas-category"][data-active="true"]')).toHaveCount(1);
+  await expect.poll(() => renderedWordCount(page)).toBeGreaterThan(0);
+  await expect(page.locator('[data-testid="atlas-category-word"]:not([data-category-id="school"])')).toHaveCount(0);
+  const bounds = (await page.locator(VIEWPORT).boundingBox())!;
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height - 3);
+  await expect(layer).toHaveAttribute("data-active-category", "none");
+  await expect(page.getByTestId("atlas-category-word")).toHaveCount(0);
+  await expect.poll(() => renderedWordCount(page)).toBe(0);
+});
+
+test("home atlas district journey keyboard tabs from the Campus title to a drawn word and back", async ({ page }, testInfo) => {
+  const app = await openWorld(page);
+  const campus = page.getByRole("button", { name: /^Campus\b/ });
+  const tabLimit = await page.locator("button:enabled, a[href], input, [tabindex='0']").count();
+  for (let i = 0; i < tabLimit && !await campus.evaluate(el => el === document.activeElement); i++) {
+    await page.keyboard.press("Tab");
+  }
+  await expect(campus).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => renderedWordCount(page)).toBeGreaterThan(0);
+  await page.keyboard.press("Tab");
+  const focused = page.locator('[data-testid="atlas-category-word"][data-category-id="school"]:focus');
+  await expect(focused, "Tab from Campus focuses a drawn Campus word").toBeVisible();
+  const id = (await focused.getAttribute("data-label-id"))!;
+  const word = (await focused.getAttribute("data-word"))!;
+  await expect.poll(() => paintedAtlasWordPoint(page, id)).not.toBeNull();
+  await testInfo.attach("focused-campus-word", { body: await page.screenshot(), contentType: "image/png" });
+  await page.keyboard.press("Shift+Tab");
+  await expect(campus).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(focused).toHaveAttribute("data-label-id", id);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("complementary", { name: `${word} word details`, exact: true }).locator("strong")).toHaveText(word);
+  await expect(app).toHaveAttribute("data-scene-id", "world-map");
+});
+
 test("five authored LOD bands use spare space and remain readable while zooming", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile-chromium");
   await openWorld(page);
   const app = page.locator(APP);
+  await setMinimapExpanded(page, true);
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="city-street"]',
   ).click();
@@ -459,20 +771,16 @@ test("five authored LOD bands use spare space and remain readable while zooming"
   const detailLabel = page.locator(`.word-label[data-label-id="${detailContract.id}"]`);
   if (await detailLabel.count() === 1) {
     const initialDetailStyle = await wordTransitionStyle(detailLabel);
-    const initiallyAdaptive = await detailLabel.getAttribute("data-adaptive") === "true";
     expect(initialDetailStyle.display, "a mounted authored detail remains renderable").not.toBe("none");
-    if (initiallyAdaptive) {
-      expect(
-        initialDetailStyle.opacity,
-        "a future LOD promoted into spare space must already be readable",
-      ).toBeGreaterThanOrEqual(0.52);
+    // Behaviour: a detail word is either drawn readable and reachable, or not
+    // drawn at all and out of the keyboard order. The painted state decides.
+    const painted = await paintedWordState(page, detailContract.id);
+    if (painted?.interactive) {
+      expect(painted.opacity, "a drawn detail word must be readable").toBeGreaterThanOrEqual(0.52);
       await expect(detailLabel).toHaveAttribute("aria-hidden", "false");
       await expect(detailLabel).toHaveAttribute("tabindex", "0");
     } else {
-      expect(
-        initialDetailStyle.opacity,
-        "a mounted detail without a collision-free adaptive slot remains hidden until zoomed",
-      ).toBeLessThanOrEqual(0.05);
+      expect(initialDetailStyle.opacity, "an undrawn detail word stays transparent").toBeLessThanOrEqual(0.05);
       await expect(detailLabel).toHaveAttribute("aria-hidden", "true");
       await expect(detailLabel).toHaveAttribute("tabindex", "-1");
     }
@@ -492,165 +800,100 @@ test("five authored LOD bands use spare space and remain readable while zooming"
   await expect(surface).toHaveAttribute("data-lod-level", "4");
   await expect(detailLabel).toHaveCount(1);
   await expect(detailLabel).toBeVisible();
-  await expect.poll(async () => (await wordTransitionStyle(detailLabel)).opacity).toBeGreaterThanOrEqual(0.95);
+  // The canvas draws the word; its DOM mirror stays transparent by design.
+  await expect.poll(async () => (await paintedWordState(page, detailContract.id))?.opacity ?? 0)
+    .toBeGreaterThanOrEqual(0.95);
   await expect(detailLabel).toHaveAttribute("aria-hidden", "false");
   await expect(detailLabel).toHaveAttribute("tabindex", "0");
 });
 
-test("scene-wide zoom guidance honestly reports zero or more words after adaptive layout", async ({ page }, testInfo) => {
-  await openWorld(page);
-  const surface = page.locator(".scene-surface");
-  const summary = page.getByTestId("scene-vocabulary-summary");
-
-  await expect(summary).toHaveAttribute("data-hidden-word-count", /^\d+$/);
-  const hiddenBefore = Number(await summary.getAttribute("data-hidden-word-count"));
-  if (hiddenBefore === 0) {
-    await expect(summary).toHaveAttribute("data-active", "false");
-    await expect(summary).toHaveAttribute("data-next-lod", "none");
-    await expect(summary).toHaveAttribute("data-next-batch-count", "0");
-    await expect(summary).toHaveAttribute("aria-label", "继续放大，显示下一批词");
-    await expect(summary).toBeHidden();
-    return;
-  }
-
-  await expect(summary).toHaveAttribute("data-active", "true");
-  const nextLod = Number(await summary.getAttribute("data-next-lod"));
-  expect(nextLod, "the scene-wide cue reports a reachable next LOD").toBeGreaterThanOrEqual(2);
-  await expect(summary).toHaveAttribute("aria-label", "继续放大，显示下一批词");
-
-  const activeRegionCues = page.locator(
-    '[data-testid="scene-vocabulary-cue"][data-active="true"]',
-  );
-  for (let index = 0; index < await activeRegionCues.count(); index += 1) {
-    const cue = activeRegionCues.nth(index);
-    const count = Number(await cue.getAttribute("data-hidden-word-count"));
-    const nextBatchCount = Number(await cue.getAttribute("data-next-batch-count"));
-    const mode = await cue.getAttribute("data-cue-mode");
-    const source = await cue.getAttribute("data-cue-source");
-    const zoneTitle = await cue.getAttribute("data-zone-title");
-    expect(source).toBe("authored-zone");
-    expect(zoneTitle).toBeTruthy();
-    expect(nextBatchCount).toBeGreaterThan(0);
-    expect(nextBatchCount).toBeLessThanOrEqual(count);
-    expect(Number(await cue.getAttribute("data-authored-target-scale"))).toBeGreaterThan(1);
-    expect(Number(await cue.getAttribute("data-focus-x"))).toBeGreaterThanOrEqual(0);
-    expect(Number(await cue.getAttribute("data-focus-y"))).toBeGreaterThanOrEqual(0);
-    expect(["region", "compact"]).toContain(mode);
-    if (mode === "region") {
-      expect(count, "a full local marker represents a useful region").toBeGreaterThanOrEqual(4);
-    } else {
-      expect(count, "a compact marker honestly preserves a sparse remainder").toBeGreaterThan(0);
-      expect(count).toBeLessThan(4);
-    }
-    await expect(cue).toHaveAttribute("aria-hidden", "false");
-    await expect(cue).toHaveAttribute("tabindex", "0");
-    await expect(cue).toHaveAttribute("aria-label", `${zoneTitle}还有 ${count} 个词，放大查看`);
-    await expect(cue.locator(".vocabulary-zoom-cue-count")).toHaveText(
-      `${zoneTitle} · 还剩 ${count} 个词`,
-    );
-  }
-
-  await summary.focus();
-  await expect(summary).toBeFocused();
-  const summaryNextLabelId = await summary.getAttribute("data-next-label-id");
-  expect(summaryNextLabelId).toBeTruthy();
-  const promisedSummaryLabelIds = new Set(
-    (await summary.getAttribute("data-next-label-ids") ?? summaryNextLabelId ?? "")
-      .split(/\s+/u)
-      .filter(Boolean),
-  );
-  expect(promisedSummaryLabelIds.has(summaryNextLabelId as string)).toBe(true);
-  await page.keyboard.press("Enter");
-  await expect(surface).toHaveAttribute("data-lod-level", String(nextLod));
-  await expect.poll(async () => page.locator(
-    `.word-label[data-lod="${nextLod}"][data-interactive="true"]`,
-  ).count(), {
-    message: "activating the scene-wide cue must make its next LOD keyboard-readable",
-  }).toBeGreaterThan(0);
-  const summaryFocusedLabel = page.locator(".word-label:focus");
-  await expect(summaryFocusedLabel).toHaveCount(1);
-  const resolvedSummaryFocusId = await summaryFocusedLabel.getAttribute("data-label-id");
-  expect(resolvedSummaryFocusId).toBeTruthy();
-  expect(
-    promisedSummaryLabelIds.has(resolvedSummaryFocusId as string),
-    "the collision-safe focused word belongs to the batch promised before activation",
-  ).toBe(true);
-  const mountCeiling = testInfo.project.name === "mobile-chromium" ? 128 : 256;
-  expect(
-    await page.getByTestId("word-label").count(),
-    "the keyboard focus handoff must preserve the viewport DOM mount ceiling",
-  ).toBeLessThanOrEqual(mountCeiling);
-
-  const activeAfter = await summary.getAttribute("data-active");
-  const hiddenAfter = Number(await summary.getAttribute("data-hidden-word-count"));
-  if (activeAfter === "true") {
-    expect(hiddenAfter, "the remaining count decreases after revealing the next batch").toBeLessThan(hiddenBefore);
-    await expect(summary).toHaveAttribute("aria-label", "继续放大，显示下一批词");
-  } else {
-    expect(hiddenAfter, "the summary becomes inactive only when no revealable words remain").toBe(0);
-  }
-});
-
-test("an authored detail-zone cue zooms within the scene and reduces its truthful remainder", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile-chromium");
+test("the apartment minimap reveals a detail zone and leaves its drawn words keyboard accessible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const app = await openWorld(page);
-  await page.locator(
-    '[data-testid="scene-minimap-child"][data-target-scene="apartment"]',
-  ).click();
+  await setMinimapExpanded(page, true);
+  await page.locator('[data-testid="scene-minimap-child"][data-target-scene="apartment"]').click();
   await expect(app).toHaveAttribute("data-scene-id", "apartment");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
-  await expect(page.getByTestId("scene-interaction-layer")).toHaveAttribute("data-motion-frozen", "false");
-  await expect(page.getByTestId("scene-interaction-layer")).toHaveAttribute("data-positioned", "true");
-  const originalScene = await sceneId(app);
-  const surface = page.locator(".scene-surface");
-  const cue = page.locator(
-    '[data-testid="scene-vocabulary-cue"][data-cue-source="authored-zone"][data-active="true"]',
-  ).first();
-  await expect(cue).toHaveAttribute("data-cue-source", "authored-zone");
-  await expect(cue).toHaveAttribute("data-active", "true");
-  const cueId = await cue.getAttribute("data-cue-id");
-  expect(cueId).toBeTruthy();
-  const stableCue = page.locator(`[data-testid="scene-vocabulary-cue"][data-cue-id="${cueId}"]`);
-
-  const remainingBefore = Number(await cue.getAttribute("data-hidden-word-count"));
-  const nextBatchCount = Number(await cue.getAttribute("data-next-batch-count"));
-  const nextLabelId = await cue.getAttribute("data-next-label-id");
-  const nextLod = Number(await cue.getAttribute("data-next-lod"));
-  const targetScale = Number(await cue.getAttribute("data-target-scale"));
-  const promisedBatchLabelIds = (await cue.getAttribute("data-next-label-ids"))
-    ?.split(/\s+/)
-    .filter(Boolean) ?? [];
-  expect(remainingBefore).toBeGreaterThanOrEqual(nextBatchCount);
-  expect(nextBatchCount).toBeGreaterThan(0);
-  expect(nextLabelId).toBeTruthy();
-  expect(targetScale).toBeGreaterThan(1);
-
-  await cue.focus();
-  await cue.press("Enter");
-  await expect(app).toHaveAttribute("data-scene-id", originalScene);
-  await expect.poll(
-    async () => Number(await surface.getAttribute("data-scene-scale")),
-  ).toBeGreaterThanOrEqual(targetScale * 0.995);
-  await expect.poll(() => page.locator(
-    `.word-label[data-lod="${nextLod}"][data-interactive="true"]`,
-  ).count()).toBeGreaterThan(0);
-  const focusedLabel = page.locator(".word-label:focus");
-  await expect(focusedLabel).toHaveCount(1);
-  const resolvedCueFocusId = await focusedLabel.getAttribute("data-label-id");
-  expect(resolvedCueFocusId).toBeTruthy();
-  expect(
-    promisedBatchLabelIds,
-    "the keyboard focus handoff must stay inside the exact batch promised before activation",
-  ).toContain(resolvedCueFocusId);
-  await expect.poll(
-    async () => (await stableCue.getAttribute("data-active")) === "false"
-      ? 0
-      : Number(await stableCue.getAttribute("data-hidden-word-count")),
-    { message: "the authored zone count must decrease after its next batch is revealed" },
-  ).toBeLessThan(remainingBefore);
+  const zoneId = "kitchen-detail";
+  const zone = page.locator(`[data-testid="scene-minimap-zone"][data-zone-id="${zoneId}"]`);
+  await zone.focus();
+  await zone.press("Enter");
+  await expect(zone).toHaveAttribute("aria-current", "location");
+  await expect(page.getByTestId("scene-zone-focus-region")).toHaveAttribute("data-zone-id", zoneId);
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+  await expect(page.getByTestId("scene-vocabulary-summary")).toBeHidden();
+  const labelIds = await page.evaluate(async (id) => {
+    const payload = await (await fetch("/data/scenes/apartment.json")).json();
+    return payload.detailZones.find((zone: { id: string }) => zone.id === id).labelIds as string[];
+  }, zoneId);
+  const label = page.locator(labelIds.map((id) => `.word-label[data-label-id="${id}"]:focus`).join(","));
+  // Start from the activated minimap zone and use the document's real tab
+  // order. A forced focus on a word would bypass a broken keyboard path.
+  const tabLimit = await page.locator("button:enabled, a[href], input, [tabindex='0']").count();
+  for (let step = 0; step < tabLimit && await label.count() === 0; step += 1) {
+    await page.keyboard.press("Tab");
+  }
+  await expect(label, "Tab must reach a word in the selected kitchen zone").toBeFocused();
+  await expect(label).toHaveAttribute("tabindex", "0");
+  const id = await label.getAttribute("data-label-id");
+  const word = await label.getAttribute("data-word");
+  const painted = await paintedWordState(page, id!);
+  expect(painted?.interactive, `${word} must be drawn and interactive`).toBe(true);
+  expect(painted!.opacity).toBeGreaterThanOrEqual(0.52);
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".word-dock strong")).toHaveText(word!);
 });
 
-test("enters a scene slice on zoom and returns to its parent", async ({ page }) => {
+test("portrait bilingual apartment returns keyboard focus from living room to the apartment word", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Portrait phone with a keyboard");
+  const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
+  await page.locator('[data-testid="scene-minimap-child"][data-target-scene="apartment"]').tap();
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+  const meanings = page.getByTestId("meaning-toggle");
+  if (await meanings.getAttribute("aria-pressed") === "false") await meanings.tap();
+  await expect(meanings).toHaveAttribute("aria-pressed", "true");
+
+  const hasPaintedFocusRing = (id: string) => page.locator(".label-canvas").evaluate((element, id) => {
+    const canvas = element as HTMLCanvasElement & { paintedLabels?: readonly PaintedLabel[] };
+    const word = canvas.paintedLabels?.find(label => label.id === id && label.interactive);
+    if (!word) return false;
+    const bounds = canvas.getBoundingClientRect();
+    const dx = canvas.width / bounds.width, dy = canvas.height / bounds.height;
+    // Sample the straight portion of the visible outline just above the pill.
+    // Copying the bitmap also works when the painter owns an OffscreenCanvas.
+    const sample = document.createElement("canvas");
+    sample.width = 8;
+    sample.height = 3;
+    const context = sample.getContext("2d")!;
+    context.drawImage(canvas, (word.centerX - 4) * dx, (word.centerY - word.height / 2 - 4) * dy,
+      8 * dx, 3 * dy, 0, 0, 8, 3);
+    const pixels = context.getImageData(0, 0, 8, 3).data;
+    return [0, 1, 2].some(row => pixels.subarray(row * 32, (row + 1) * 32)
+      .every((value, index) => index % 4 !== 3 || value >= 128));
+  }, id);
+
+  const apartment = page.locator('[data-testid="word-label"][data-label-id="apartment"]');
+  const tabLimit = await page.locator("button:enabled, a[href], input, [tabindex='0']").count();
+  for (let step = 0; step < tabLimit && !await apartment.evaluate(el => el === document.activeElement); step++) {
+    await page.keyboard.press("Tab");
+  }
+  await expect(apartment).toBeFocused();
+  await expect.poll(() => hasPaintedFocusRing("apartment")).toBe(true);
+  await page.keyboard.press("Tab");
+  await expect(page.locator('[data-testid="word-label"][data-label-id="living-room"]')).toBeFocused();
+  await expect.poll(() => hasPaintedFocusRing("living-room"), { message: "the living room focus ring is painted" }).toBe(true);
+  await page.keyboard.press("Shift+Tab");
+  await expect(apartment, "Shift+Tab from living room returns to the apartment word").toBeFocused();
+  await page.keyboard.press("Enter");
+  const card = page.getByRole("complementary", { name: "apartment word details", exact: true });
+  await expect(card.locator("strong")).toHaveText("apartment");
+  await expect(card.locator("p").first()).toHaveText("公寓");
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+});
+
+test("opens a scene at its entrance and zooms back to its parent", async ({ page }) => {
   const requestedSceneAssets: string[] = [];
   page.on("response", (response) => {
     const url = response.url();
@@ -661,7 +904,7 @@ test("enters a scene slice on zoom and returns to its parent", async ({ page }) 
 
   const app = await openWorld(page);
   const parent = await sceneId(app);
-  const child = await zoomIntoFirstHotspot(page, app);
+  const child = await clickFirstEntrance(page, app);
   expect(child).not.toBe(parent);
   await expect(page.getByTestId("word-label").first()).toBeVisible();
 
@@ -669,7 +912,7 @@ test("enters a scene slice on zoom and returns to its parent", async ({ page }) 
   expect(await sceneId(app)).toBe(parent);
 
   const requestedBeforeRevisit = new Set(requestedSceneAssets);
-  await zoomIntoFirstHotspot(page, app);
+  await clickFirstEntrance(page, app);
   await zoomOutTo(page, app, parent);
   expect(
     new Set(requestedSceneAssets),
@@ -677,92 +920,60 @@ test("enters a scene slice on zoom and returns to its parent", async ({ page }) 
   ).toEqual(requestedBeforeRevisit);
 });
 
-test("battery pack exposes its expanded grounded vocabulary through the real portal path", async ({ page }) => {
+test("battery pack exposes its expanded grounded vocabulary through the real portal path", async ({ page, isMobile }) => {
   const app = await openWorld(page);
-  for (const target of ["city-street", "transit-hub", "electric-bus", "battery"]) {
-    await page.locator(
-      `[data-testid="scene-hotspot"][data-target-scene="${target}"]`,
-    ).first().click();
+  const viewer = page.locator(".viewer-shell:not([data-phase])");
+  const map = page.getByTestId("scene-minimap");
+  const activate = (control: Locator) => isMobile ? control.tap() : control.click();
+  const settled = async (target: string) => {
     await expect(app).toHaveAttribute("data-scene-id", target);
     await expect(app).toHaveAttribute("data-scene-loading", "false");
     await expect(app).toHaveAttribute("data-transition-state", "idle");
-    if (target === "hemoglobin") {
-      await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "51");
-      await expect.poll(() => page.locator(
-        '[data-testid="word-label"][data-visible="true"][data-interactive="true"]',
-      ).count()).toBeGreaterThan(8);
-      for (const [zoneId, word] of [
-        ["alpha-folds", "helix bundle"],
-        ["tetramer-core", "alpha beta dimer"],
-        ["heme-architecture", "heme plane"],
-        ["oxygen-coordination", "oxygen ligand"],
-        ["histidine-pocket", "histidine ring"],
-      ] as const) {
-        const zone = page.locator(
-          `[data-testid="scene-minimap-zone"][data-zone-id="${zoneId}"]`,
-        );
-        await zone.click();
-        await expect(zone).toHaveAttribute("data-active", "true");
-        await expect.poll(() => page.locator(
-          `[data-testid="word-label"][data-word="${word}"][data-visible="true"]`,
-        ).count()).toBeGreaterThan(0);
-      }
-      await page.getByRole("button", { name: "Fit scene" }).click();
-      await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "51");
-    }
+    await expect(viewer).toHaveAttribute("data-interaction-locked", "false");
+  };
+  const focusZone = async (zoneId: string, labelId: string) => {
+    const zone = map.locator(`[data-testid="scene-minimap-zone"][data-zone-id="${zoneId}"]`);
+    await zone.scrollIntoViewIfNeeded();
+    await activate(zone);
+    await expect(zone).toHaveAttribute("data-active", "true");
+    await expect.poll(async () => {
+      const label = await paintedWordState(page, labelId);
+      return label?.interactive ? label.opacity : 0;
+    }, { message: `${labelId} becomes readable in ${zoneId}` }).toBeGreaterThanOrEqual(0.52);
+  };
+
+  for (const target of ["city-street", "transit-hub", "electric-bus", "battery"]) {
+    await activate(viewer.locator(
+      `[data-testid="scene-hotspot"][data-target-scene="${target}"]`,
+    ));
+    await settled(target);
   }
 
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "90");
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-visible="true"][data-interactive="true"]',
-  ).count()).toBeGreaterThan(8);
+  if (!isMobile) await page.mouse.move(5, 5);
+  await expect(viewer.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "61");
+  await expect.poll(() => renderedWordCount(page)).toBeGreaterThan(8);
 
-  const indexToggle = page.getByTestId("scene-word-index-toggle");
-  await indexToggle.click();
+  await activate(page.getByTestId("scene-word-index-toggle"));
   const index = page.getByTestId("scene-word-index");
-  await expect(index).toBeVisible();
-  const search = index.getByRole("searchbox");
-  await search.fill("coolant tee");
-  await expect(index.getByTestId("scene-word-index-result").first()).toContainText("coolant tee");
-  await index.getByRole("button", { name: "关闭场景词索引" }).click();
+  // The index includes the 61 photographed objects and all 29 related words.
+  await expect(index.getByTestId("scene-word-index-summary")).toContainText("本场景 90 个词");
+  await index.getByRole("searchbox").fill("coolant tee");
+  await activate(index.getByRole("button", { name: "coolant tee，冷却液三通，图中未标注", exact: true }));
+  const coolant = page.getByRole("complementary", { name: "coolant tee word details", exact: true });
+  await expect(coolant.getByText("冷却液三通", { exact: true })).toBeVisible();
+  await expect(coolant.getByText("相关词 · 图中未标注", { exact: true })).toBeVisible();
+  await activate(coolant.getByRole("button", { name: "关闭单词卡" }));
+  await expect(coolant).toBeHidden();
 
-  const lidZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="lid-and-seal"]',
-  );
-  await lidZone.click();
-  await expect(lidZone).toHaveAttribute("data-active", "true");
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="lid port"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
+  await setMinimapExpanded(page, true);
+  await focusZone("lid-and-seal", "lid-port");
+  await focusZone("power-terminal", "terminal-lug");
 
-  const terminalZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="power-terminal"]',
-  );
-  await terminalZone.click();
-  await expect(terminalZone).toHaveAttribute("data-active", "true");
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="terminal lug"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
-
-  await page.getByTestId("scene-minimap-children").getByRole("button", {
-    name: "进入 Lithium-ion cell",
-  }).click();
-  await expect(app).toHaveAttribute("data-scene-id", "lithium-ion-cell");
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "60");
-  const cellLidZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="positive-terminal-detail"]',
-  );
-  await cellLidZone.click();
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="positive terminal seal"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
-  const layerZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="unfolded-layer-edges"]',
-  );
-  await layerZone.click();
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="electrode fold"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
+  await activate(map.getByTestId("scene-minimap-children").getByRole("button", { name: "进入 Lithium-ion cell", exact: true }));
+  await settled("lithium-ion-cell");
+  await expect(viewer.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "60");
+  await focusZone("positive-terminal-detail", "positive-terminal-seal");
+  await focusZone("unfolded-layer-edges", "electrode-fold");
 });
 
 test("water tank exposes its new lid, water-surface, filter, and base parts", async ({ page }) => {
@@ -777,37 +988,30 @@ test("water tank exposes its new lid, water-surface, filter, and base parts", as
   }
 
   await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "61");
+  await setMinimapExpanded(page, true);
   const lidZone = page.locator(
     '[data-testid="scene-minimap-zone"][data-zone-id="lid-corner-detail"]',
   );
   await lidZone.click();
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="lid corner"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
+  await expect.poll(() => paintedWordCount(page, "lid corner")).toBeGreaterThan(0);
 
   const waterZone = page.locator(
     '[data-testid="scene-minimap-zone"][data-zone-id="surface-ripple-detail"]',
   );
   await waterZone.click();
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="surface ripple"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
+  await expect.poll(() => paintedWordCount(page, "surface ripple")).toBeGreaterThan(0);
 
   const outletZone = page.locator(
     '[data-testid="scene-minimap-zone"][data-zone-id="filter-cup-detail"]',
   );
   await outletZone.click();
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="filter cup"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
+  await expect.poll(() => paintedWordCount(page, "filter cup")).toBeGreaterThan(0);
 
   const baseZone = page.locator(
     '[data-testid="scene-minimap-zone"][data-zone-id="base-bracket-detail"]',
   );
   await baseZone.click();
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="base bracket"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
+  await expect.poll(() => paintedWordCount(page, "base bracket")).toBeGreaterThan(0);
 });
 
 test("plant cell exposes its organelle subparts through the real leaf path", async ({ page }, testInfo) => {
@@ -833,10 +1037,9 @@ test("plant cell exposes its organelle subparts through the real leaf path", asy
       )).toBeGreaterThan(0);
       return;
     }
-    await expect.poll(() => page.locator(
-      `[data-testid="word-label"][data-word="${word}"][data-visible="true"]`,
-    ).count(), { message: `${word} should be visible` }).toBeGreaterThan(0);
+    await expect.poll(() => paintedWordCount(page, word), { message: `${word} should be visible` }).toBeGreaterThan(0);
   };
+  await setMinimapExpanded(page, true);
   const nucleusZone = page.locator(
     '[data-testid="scene-minimap-zone"][data-zone-id="nucleus-and-er"]',
   );
@@ -881,7 +1084,8 @@ test("oxygen scene exposes its expanded exchange path through the real blood rou
     await expect(app).toHaveAttribute("data-transition-state", "idle");
   }
 
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "90");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "60");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
     ["airway-cluster", "alveolar network"],
     ["alveolar-chamber", "alveolar opening"],
@@ -893,9 +1097,7 @@ test("oxygen scene exposes its expanded exchange path through the real blood rou
     );
     await zone.click();
     await expect(zone).toHaveAttribute("data-active", "true");
-    await expect.poll(() => page.locator(
-      `[data-testid="word-label"][data-word="${word}"][data-visible="true"]`,
-    ).count(), { message: `${zoneId}/${word} should be visible` }).toBeGreaterThan(0);
+    await expect.poll(() => paintedWordCount(page, word), { message: `${zoneId}/${word} should be visible` }).toBeGreaterThan(0);
   }
 });
 
@@ -911,6 +1113,7 @@ test("polymer scene exposes its expanded material structures through the machine
   }
 
   await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "60");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
     ["macro-material-forms", "material cross section"],
     ["semicrystalline-morphology", "spherulite ray"],
@@ -922,9 +1125,7 @@ test("polymer scene exposes its expanded material structures through the machine
     );
     await zone.click();
     await expect(zone).toHaveAttribute("data-active", "true");
-    await expect.poll(() => page.locator(
-      `[data-testid="word-label"][data-word="${word}"][data-visible="true"]`,
-    ).count()).toBeGreaterThan(0);
+    await expect.poll(() => paintedWordCount(page, word)).toBeGreaterThan(0);
   }
 });
 
@@ -945,7 +1146,8 @@ test("science museum exposes additional exhibit parts without losing its child p
     museumViewport!.x + museumViewport!.width / 2,
     museumViewport!.y + museumViewport!.height - 36,
   );
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "206");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "149");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
     ["dinosaur-gallery", "vertebra"],
     ["space-observatory", "mounting knob"],
@@ -963,9 +1165,7 @@ test("science museum exposes additional exhibit parts without losing its child p
         await page.locator(".scene-surface").getAttribute("data-visible-label-count"),
       )).toBeGreaterThan(0);
     } else {
-      await expect.poll(() => page.locator(
-        `[data-testid="word-label"][data-word="${word}"][data-visible="true"]`,
-      ).count()).toBeGreaterThan(0);
+      await expect.poll(() => paintedWordCount(page, word)).toBeGreaterThan(0);
     }
   }
 
@@ -986,13 +1186,14 @@ test("city park exposes its expanded nature and fixture vocabulary without losin
   await expect(app).toHaveAttribute("data-scene-loading", "false");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
 
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "174");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "105");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
-    ["pond-habitat-detail", "pond basin"],
+    ["pond-habitat-detail", "pond water"],
     ["oak-tree-detail", "acorn stem"],
     ["playground-detail", "playground rail"],
     ["fountain-garden-detail", "fountain nozzle"],
-    ["park-foreground-detail", "root flare"],
+    ["park-foreground-detail", "path stone"],
   ] as const) {
     const zone = page.locator(
       `[data-testid="scene-minimap-zone"][data-zone-id="${zoneId}"]`,
@@ -1004,9 +1205,7 @@ test("city park exposes its expanded nature and fixture vocabulary without losin
         await page.locator(".scene-surface").getAttribute("data-visible-label-count"),
       )).toBeGreaterThan(0);
     } else {
-      await expect.poll(() => page.locator(
-        `[data-testid="word-label"][data-word="${word}"][data-visible="true"]`,
-      ).count()).toBeGreaterThan(0);
+      await expect.poll(() => paintedWordCount(page, word)).toBeGreaterThan(0);
     }
   }
 
@@ -1016,6 +1215,10 @@ test("city park exposes its expanded nature and fixture vocabulary without losin
   await expect(page.locator(
     '[data-testid="scene-hotspot"][data-target-scene="pond-edge"]',
   )).toBeVisible();
+  await page.getByTestId("scene-word-index-toggle").click();
+  const index = page.getByTestId("scene-word-index");
+  await index.getByRole("searchbox").fill("pond basin");
+  await expect(index.getByRole("button", { name: /pond basin，.+，图中未标注/ })).toBeVisible();
 });
 
 test("urban services exposes hospital, airport and office vocabulary through the transit path", async ({ page }, testInfo) => {
@@ -1035,12 +1238,13 @@ test("urban services exposes hospital, airport and office vocabulary through the
     urbanViewport!.x + urbanViewport!.width / 2,
     urbanViewport!.y + urbanViewport!.height - 36,
   );
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "120");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "70");
+  await setMinimapExpanded(page, true);
   for (const [zoneId, word] of [
-    ["hospital-campus-detail", "medical center"],
+    ["hospital-campus-detail", "hospital"],
     ["airport-campus-detail", "terminal"],
-    ["office-campus-detail", "office lobby"],
-    ["district-connectors-detail", "planting bed"],
+    ["office-campus-detail", "office tower"],
+    ["district-connectors-detail", "river"],
   ] as const) {
     const zone = page.locator(
       `[data-testid="scene-minimap-zone"][data-zone-id="${zoneId}"]`,
@@ -1052,9 +1256,7 @@ test("urban services exposes hospital, airport and office vocabulary through the
         await page.locator(".scene-surface").getAttribute("data-visible-label-count"),
       )).toBeGreaterThan(0);
     } else {
-      await expect.poll(() => page.locator(
-        `[data-testid="word-label"][data-word="${word}"][data-visible="true"]`,
-      ).count()).toBeGreaterThan(0);
+      await expect.poll(() => paintedWordCount(page, word)).toBeGreaterThan(0);
     }
   }
   for (const target of ["hospital", "airport", "office-building"] as const) {
@@ -1067,86 +1269,62 @@ test("urban services exposes hospital, airport and office vocabulary through the
     '[data-testid="scene-minimap-child"][data-target-scene="hospital"]',
   ).click();
   await expect(app).toHaveAttribute("data-scene-id", "hospital");
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "440");
-  const emergencyZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="emergency-department-detail"]',
-  );
-  await emergencyZone.click();
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="defibrillator"][data-visible="true"]',
-  ).count(), { message: "hospital emergency focus should show defibrillator" }).toBeGreaterThan(0);
-  const pathologyZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="pathology-laboratory-detail"]',
-  );
-  await pathologyZone.click();
-  if (testInfo.project.name === "mobile-chromium") {
-    await expect.poll(async () => Number(
-      await page.locator(".scene-surface").getAttribute("data-visible-label-count"),
-    )).toBeGreaterThan(0);
-  } else {
-    await expect.poll(() => page.locator(
-      '[data-testid="word-label"][data-word="microscope"][data-visible="true"]',
-    ).count()).toBeGreaterThan(0);
-  }
-  const clinicalZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="clinical-reference-detail"]',
-  );
-  await clinicalZone.click();
-  await expect.poll(() => page.locator(
-    '[data-testid="word-label"][data-word="diagnosis"][data-visible="true"]',
-  ).count()).toBeGreaterThan(0);
-  const pharmacyZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="pharmacy-dispensary-detail"]',
-  );
-  await pharmacyZone.click();
-  if (testInfo.project.name === "mobile-chromium") {
-    await expect.poll(async () => Number(
-      await page.locator(".scene-surface").getAttribute("data-visible-label-count"),
-    )).toBeGreaterThan(0);
-  } else {
-    await expect.poll(() => page.locator(
-      '[data-testid="word-label"][data-word="ibuprofen"][data-visible="true"]',
-    ).count()).toBeGreaterThan(0);
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "124");
+  for (const [zoneId, word] of [
+    ["emergency-department-detail", "patient bed"],
+    ["pathology-laboratory-detail", "microscope"],
+    ["atrium-signs-detail", "square"],
+    ["pharmacy-dispensary-detail", "medication shelf"],
+  ] as const) {
+    const zone = page.locator(`[data-testid="scene-minimap-zone"][data-zone-id="${zoneId}"]`);
+    if (testInfo.project.name === "mobile-chromium") await zone.tap();
+    else await zone.click();
+    await expect(zone).toHaveAttribute("data-active", "true");
+    await expect.poll(() => page.locator(".label-canvas").evaluate((element, word) => {
+      const canvas = element as HTMLCanvasElement & { paintedLabels?: readonly PaintedLabel[] };
+      const { width, height } = canvas.getBoundingClientRect();
+      return canvas.paintedLabels?.some(label =>
+        label.word === word && label.interactive && label.opacity >= 0.52
+        && label.centerX >= 0 && label.centerX < width && label.centerY >= 0 && label.centerY < height);
+    }, word), { message: `focusing ${zoneId} shows a readable ${word} on the hospital photograph` }).toBe(true);
   }
 
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="pathology-lab"]',
   ).click();
   await expect(app).toHaveAttribute("data-scene-id", "pathology-lab");
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "450");
-  const labDisplayZone = page.locator(
-    '[data-testid="scene-minimap-zone"][data-zone-id="clinical-display-detail"]',
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "110");
+  const sectioningZone = page.locator(
+    '[data-testid="scene-minimap-zone"][data-zone-id="sectioning-machine-detail"]',
   );
-  await labDisplayZone.click();
-  if (testInfo.project.name === "mobile-chromium") {
-    await expect.poll(async () => Number(
-      await page.locator(".scene-surface").getAttribute("data-visible-label-count"),
-    )).toBeGreaterThan(0);
-  } else {
-    await expect.poll(() => page.locator(
-      '[data-testid="word-label"][data-word="histology slide"][data-visible="true"]',
-    ).count()).toBeGreaterThan(0);
-  }
+  const input = testInfo.project.name === "mobile-chromium" ? "touch" : "mouse";
+  if (input === "touch") await sectioningZone.tap();
+  else await sectioningZone.click();
+  await expect(sectioningZone).toHaveAttribute("data-active", "true");
+  await expect.poll(() => paintedWordState(page, "microtome")).toMatchObject({ interactive: true });
+  await (await page.locator(".viewer-shell:not([data-phase]) img.scene-art").elementHandle()).waitForElementState("stable");
+  await clickPaintedWord(page, "microtome", input);
+  const microtomeCard = page.getByRole("complementary", { name: "microtome word details", exact: true });
+  await expect(microtomeCard.getByText("切片机", { exact: true })).toBeVisible();
+  await microtomeCard.getByRole("button", { name: "关闭单词卡" }).click();
   await page.getByRole("button", { name: "← 返回上一层" }).click();
   await expect(app).toHaveAttribute("data-scene-id", "hospital");
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="hospital-pharmacy"]',
   ).click();
   await expect(app).toHaveAttribute("data-scene-id", "hospital-pharmacy");
-  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "390");
+  await expect(page.getByTestId("scene-word-progress")).toHaveAttribute("data-total", "86");
   const medicineZone = page.locator(
     '[data-testid="scene-minimap-zone"][data-zone-id="medicine-shelves-detail"]',
   );
-  await medicineZone.click();
-  if (testInfo.project.name === "mobile-chromium") {
-    await expect.poll(async () => Number(
-      await page.locator(".scene-surface").getAttribute("data-visible-label-count"),
-    )).toBeGreaterThan(0);
-  } else {
-    await expect.poll(() => page.locator(
-      '[data-testid="word-label"][data-word="losartan"][data-visible="true"]',
-    ).count()).toBeGreaterThan(0);
-  }
+  if (input === "touch") await medicineZone.tap();
+  else await medicineZone.click();
+  await expect(medicineZone).toHaveAttribute("data-active", "true");
+  await expect.poll(() => paintedWordState(page, "medicine-shelf")).toMatchObject({ interactive: true });
+  await (await page.locator(".viewer-shell:not([data-phase]) img.scene-art").elementHandle()).waitForElementState("stable");
+  await clickPaintedWord(page, "medicine-shelf", input);
+  const shelfCard = page.getByRole("complementary", { name: "medicine shelf word details", exact: true });
+  await expect(shelfCard.getByText("药品货架", { exact: true })).toBeVisible();
 });
 
 test("root atlas wheel zoom stays on one scene until an entry is explicitly clicked", async ({ page }) => {
@@ -1172,6 +1350,7 @@ test("root atlas wheel zoom stays on one scene until an entry is explicitly clic
   await expect(page.locator(
     `.scene-hotspot-region[data-portal-entry-mode="click"]`,
   )).toHaveCount(6);
+  await setMinimapExpanded(page, true);
   const mapEntry = page.locator(
     `[data-testid="scene-minimap-child"][data-target-scene="${target}"]`,
   );
@@ -1190,7 +1369,22 @@ test("the current-scene word index finds and focuses a real label without a scen
   const index = page.getByTestId("scene-word-index");
   await expect(index).toBeVisible();
   await expect(index.getByTestId("scene-word-index-summary")).toContainText("1289");
-  await expect(index.getByTestId("scene-word-index-result")).toHaveCount(32);
+  const rows = index.getByTestId("scene-word-index-result");
+  await expect(rows).toHaveCount(32);
+  const next = index.getByRole("button", { name: "下一页", exact: true });
+  await expect(next, "the scene index can browse past its first 32 words").toBeVisible();
+  const firstWord = await rows.first().getAttribute("data-word");
+  const camera = page.locator(".scene-surface");
+  const transform = await camera.evaluate(element => getComputedStyle(element).transform);
+  await next.click();
+  await expect(index.getByTestId("scene-word-index-summary")).toContainText("33–64");
+  await expect(rows).toHaveCount(32);
+  await expect(rows.first()).toBeFocused();
+  expect(await rows.first().getAttribute("data-word")).not.toBe(firstWord);
+  expect(await camera.evaluate(element => getComputedStyle(element).transform)).toBe(transform);
+  await index.getByRole("button", { name: "上一页", exact: true }).click();
+  expect(await rows.first().getAttribute("data-word")).toBe(firstWord);
+  await next.click();
   await expect(index.getByRole("searchbox")).toBeVisible();
   expect(await page.evaluate(() => {
     const panel = document.querySelector("[data-testid='scene-word-index']")?.getBoundingClientRect();
@@ -1205,6 +1399,7 @@ test("the current-scene word index finds and focuses a real label without a scen
 
   const input = index.getByRole("searchbox");
   await input.fill("tractor");
+  await expect(next).toHaveCount(0);
   await expect.poll(() => index.getByTestId("scene-word-index-result").count()).toBeGreaterThan(0);
   const result = index.getByTestId("scene-word-index-result").filter({ hasText: "farm tractor" });
   await expect(result).toHaveCount(1);
@@ -1221,10 +1416,36 @@ test("the current-scene word index finds and focuses a real label without a scen
   })).toBe(true);
 });
 
+test("keyboard selection from the scene word index keeps the next action on the selected card", async ({ page }, testInfo) => {
+  const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
+  await page.locator('[data-testid="scene-minimap-child"][data-target-scene="apartment"]').click();
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+  const toggle = page.getByTestId("scene-word-index-toggle");
+  await toggle.click();
+  const index = page.getByTestId("scene-word-index");
+  await index.getByRole("searchbox").fill("basin");
+  await page.keyboard.press("Tab");
+  await expect(index.getByRole("button", { name: "basin，洗手盆", exact: true })).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  const card = page.getByRole("complementary", { name: "basin word details", exact: true });
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("洗手盆");
+  await expect(card, "the selected word card receives keyboard focus after its index result disappears").toBeFocused();
+  await testInfo.attach("basin-index-keyboard-focus", { body: await page.screenshot(), contentType: "image/png" });
+  await page.keyboard.press("Tab");
+  await expect(card.getByRole("button", { name: "关闭单词卡" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(card).toHaveCount(0);
+  await expect(toggle).toBeFocused();
+  await expect(app).toHaveAttribute("data-scene-id", "apartment");
+});
+
 test("hysteresis prevents scene thrashing near a zoom boundary", async ({ page }) => {
   const app = await openWorld(page);
   const parent = await sceneId(app);
-  const child = await zoomIntoFirstHotspot(page, app);
+  const child = await clickFirstEntrance(page, app);
   const observed: string[] = [];
 
   const viewport = page.locator(VIEWPORT);
@@ -1245,6 +1466,7 @@ test("mobile viewport exposes touch-safe labels and hotspots", async ({ page }, 
   test.skip(testInfo.project.name !== "mobile-chromium");
   await openWorld(page);
   const app = page.locator(APP);
+  await setMinimapExpanded(page, true);
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="city-street"]',
   ).click();
@@ -1288,8 +1510,31 @@ test("mobile viewport exposes touch-safe labels and hotspots", async ({ page }, 
     });
   });
   expect(clippedPortalCaptions, "visible mobile portal captions stay inside the viewport").toEqual([]);
-  const visibleLabel = page.locator('.word-label[data-interactive="true"]').first();
-  const labelBox = await visibleLabel.boundingBox();
-  expect(labelBox).not.toBeNull();
-  expect(Math.min(labelBox!.width, labelBox!.height)).toBeGreaterThanOrEqual(28);
+  const { visible } = await mobileLabelLayout(page);
+  const target = visible.find(({ rect, name }) => {
+    const centerX = (rect.left + rect.right) / 2;
+    return rect.height <= 18 && !visible.some((other) => other.name !== name
+      && centerX >= other.rect.left - 5 && centerX <= other.rect.right + 5
+      && rect.top - 5 <= other.rect.bottom + 5 && rect.bottom + 5 >= other.rect.top - 5);
+  });
+  expect(target, "a compact painted word with free space for a 28px touch target").toBeDefined();
+  const { rect, name } = target!;
+  await page.touchscreen.tap((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2 + 13);
+  await expect(page.locator(".word-dock strong")).toHaveText(name);
+  await page.getByRole("button", { name: "关闭单词卡" }).click();
+  await expect(page.locator(".word-dock")).toHaveCount(0);
+  const wordAfterClosing = (await mobileLabelLayout(page)).visible.find((label) => label.name === name);
+  expect(wordAfterClosing).toBeDefined();
+  const { left, right, top, bottom } = wordAfterClosing!.rect;
+  const x = (left + right) / 2;
+  const y = (top + bottom) / 2;
+  const touch = await page.context().newCDPSession(page);
+  const finger = { x, y, id: 1 };
+  const direction = x < page.viewportSize()!.width / 2 ? 1 : -1;
+  await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [finger] });
+  await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ ...finger, x: x + direction * 34 }] });
+  await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [finger] });
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(page.locator(".word-dock")).toHaveCount(0);
+  await touch.detach();
 });

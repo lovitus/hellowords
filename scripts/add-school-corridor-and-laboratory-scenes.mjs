@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sharp from "sharp";
+import { scienceLaboratoryEntrance } from "./add-school-science-preparation-room-scene.mjs";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const sceneRoot = resolve(projectRoot, "public/data/scenes");
@@ -151,6 +152,9 @@ const scenes = [
   },
   {
     id: "school-science-laboratory",
+    // Coordinates in this scene refer directly to the reviewed 1600×900 JPEG.
+    // Two-field rows are scene-index entries.
+    reviewedInPublishedImage: true,
     title: "School science laboratory",
     translation: "学校科学实验室",
     subtitle: "Teaching benches, glassware, models, microscopy and safety equipment",
@@ -166,79 +170,123 @@ const scenes = [
         description: "Inspect the preparation doorway, glass cabinet, emergency eyewash and nearby storage.",
         x: 0, y: 0, width: 460, height: 941, targetScale: 2.65,
         labels: [
-          ["Laboratory preparation doorway", "实验室准备室门口", 250, 470, 0], ["Preparation-door frame", "准备室门框", 250, 430, 1],
-          ["Preparation-door jamb", "准备室门梃", 245, 470, 3], ["Preparation-door hinge", "准备室门铰链", 235, 510, 4],
-          ["Preparation-door threshold", "准备室门槛", 260, 820, 2], ["Preparation-room counter", "准备室台面", 90, 610, 0],
-          ["Preparation counter edge", "准备台边缘", 95, 610, 3], ["Preparation sink basin", "准备室水槽盆", 90, 640, 1],
-          ["Preparation sink drain", "准备室水槽排水口", 90, 650, 4], ["Emergency eyewash unit", "紧急洗眼装置", 105, 535, 0],
-          ["Eyewash green bowl", "洗眼绿色盆", 105, 555, 1], ["Eyewash spray nozzle", "洗眼喷嘴", 95, 530, 3],
-          ["Eyewash activation handle", "洗眼启动手柄", 110, 500, 3], ["Eyewash drain pipe", "洗眼排水管", 105, 590, 2],
-          ["Preparation glass cabinet", "准备室玻璃柜", 90, 220, 0], ["Glass-cabinet shelf", "玻璃柜搁板", 90, 250, 2],
-          ["Glass-cabinet door", "玻璃柜门", 90, 230, 1], ["Glass-cabinet handle", "玻璃柜把手", 130, 260, 3],
-          ["Cabinet reagent jar", "柜内试剂罐", 105, 260, 1], ["Reagent-jar cap", "试剂罐盖", 105, 245, 3],
-          ["Preparation light switch", "准备室灯开关", 205, 445, 2], ["Light-switch faceplate", "灯开关面板", 205, 445, 4],
-          ["Preparation lower shelf", "准备室下层搁板", 95, 850, 1], ["Preparation storage tray", "准备室储物盘", 95, 850, 2],
-          ["Doorway wall corner", "门口墙角", 330, 430, 3],
+          ["Laboratory preparation doorway", "实验室准备室门口", 358, 370, 0],
+          ["Preparation-door frame", "准备室门框", 249, 284, 1],
+          ["Preparation-door jamb", "准备室门梃", 352, 367, 3],
+          ["Preparation-door hinge", "准备室门铰链"],
+          ["Preparation-door threshold", "准备室门槛"],
+          ["Preparation-room counter", "准备室台面", 134, 679, 0],
+          ["Preparation counter edge", "准备台边缘", 90, 720, 3],
+          ["Preparation sink basin", "准备室水槽盆"],
+          ["Preparation sink drain", "准备室水槽排水口"],
+          ["Emergency eyewash unit", "紧急洗眼装置", 34, 494, 0],
+          ["Eyewash green bowl", "洗眼绿色盆", 69, 566, 1],
+          ["Eyewash spray nozzle", "洗眼喷嘴", 50, 455, 3],
+          ["Eyewash activation handle", "洗眼启动手柄"],
+          ["Eyewash drain pipe", "洗眼排水管"],
+          ["Preparation glass cabinet", "准备室玻璃柜", 124, 175, 0],
+          ["Glass-cabinet shelf", "玻璃柜搁板", 82, 287, 2],
+          ["Glass-cabinet door", "玻璃柜门", 18, 194, 1],
+          ["Glass-cabinet handle", "玻璃柜把手"],
+          ["Cabinet reagent jar", "柜内试剂罐", 43, 259, 1],
+          ["Reagent-jar cap", "试剂罐盖", 44, 222, 3],
+          ["Preparation light switch", "准备室灯开关", 196, 369, 2],
+          ["Light-switch faceplate", "灯开关面板"],
+          ["Preparation lower shelf", "准备室下层搁板", 90, 873, 1],
+          ["Preparation storage tray", "准备室储物盘", 56, 830, 2],
+          ["Doorway wall corner", "门口墙角", 155, 403, 3],
         ],
       },
       {
         id: "student-benches-and-glassware", title: "Student benches and glassware", translation: "学生实验台与玻璃器皿",
-        description: "Explore the fixed student benches, sinks, stools, outlets, glassware and support fittings.",
+        description: "Find the student benches, the sink just inside the door, a blue stool and beakers on the island.",
         x: 330, y: 250, width: 760, height: 691, targetScale: 2.55,
         labels: [
-          ["Front student laboratory bench", "前排学生实验台", 650, 650, 0], ["Student bench countertop", "学生实验台面", 650, 560, 1],
-          ["Student bench cabinet", "学生实验台柜", 650, 690, 0], ["Student cabinet door", "学生实验台柜门", 650, 700, 2],
-          ["Student cabinet handle", "学生柜门把手", 650, 660, 3], ["Student bench end panel", "学生实验台端板", 790, 700, 2],
-          ["Student bench plinth", "学生实验台底座", 650, 800, 2], ["Student bench outlet", "学生实验台插座", 760, 560, 1],
-          ["Student outlet faceplate", "学生插座面板", 760, 560, 4], ["Student laboratory stool", "学生实验凳", 470, 680, 0],
-          ["Stool round seat", "实验凳圆座", 470, 650, 1], ["Stool tubular leg", "实验凳管腿", 470, 730, 3],
-          ["Student bench sink", "学生实验台水槽", 400, 575, 0], ["Student sink rim", "学生水槽边沿", 400, 570, 3],
-          ["Student gooseneck faucet", "学生台鹅颈水龙头", 415, 520, 1], ["Student faucet handle", "学生水龙头把手", 425, 540, 3],
-          ["Laboratory beaker group", "实验室烧杯组", 545, 430, 0], ["Tall laboratory beaker", "高型实验室烧杯", 570, 420, 1],
-          ["Laboratory conical flask", "实验室锥形瓶", 640, 420, 0], ["Conical-flask neck", "锥形瓶瓶颈", 640, 390, 3],
-          ["Laboratory graduated cylinder", "实验室量筒", 725, 390, 0], ["Cylinder base foot", "量筒底座", 725, 440, 3],
-          ["Blue laboratory tray", "蓝色实验托盘", 610, 440, 1], ["Laboratory wash bottle", "实验室洗瓶", 770, 440, 1],
-          ["Wash-bottle nozzle", "洗瓶喷嘴", 770, 420, 3],
+          ["Front student laboratory bench", "前排学生实验台", 638, 504, 0],
+          ["Student bench countertop", "学生实验台面", 694, 413, 1],
+          ["Student bench cabinet", "学生实验台柜", 579, 521, 0],
+          ["Student cabinet door", "学生实验台柜门"],
+          ["Student cabinet handle", "学生柜门把手"],
+          ["Student bench end panel", "学生实验台端板", 725, 536, 2],
+          ["Student bench plinth", "学生实验台底座", 700, 641, 2],
+          ["Student bench outlet", "学生实验台插座"],
+          ["Student outlet faceplate", "学生插座面板"],
+          ["Student laboratory stool", "学生实验凳", 457, 502, 0],
+          ["Stool round seat", "实验凳圆座", 468, 483, 1],
+          ["Stool tubular leg", "实验凳管腿", 526, 516, 3],
+          ["Student bench sink", "学生实验台水槽", 412, 554, 0],
+          ["Student sink rim", "学生水槽边沿", 453, 551, 3],
+          ["Student gooseneck faucet", "学生台鹅颈水龙头"],
+          ["Student faucet handle", "学生水龙头把手"],
+          ["Laboratory beaker group", "实验室烧杯组", 451, 377, 0],
+          ["Tall laboratory beaker", "高型实验室烧杯", 655, 385, 1],
+          ["Laboratory graduated cylinder", "实验室量筒"],
+          ["Cylinder base foot", "量筒底座"],
+          ["Blue laboratory tray", "蓝色实验托盘"],
         ],
       },
       {
         id: "teacher-demonstration-bench", title: "Teacher demonstration bench", translation: "教师演示台",
-        description: "Inspect the teacher bench, sink, computer equipment, storage, presentation arm and safety fittings.",
+        description: "Explore the long demonstration bench, its presentation camera, monitor and high chrome faucet.",
         x: 1_000, y: 180, width: 672, height: 560, targetScale: 2.65,
         labels: [
-          ["Teacher demonstration bench", "教师演示台", 1_300, 470, 0], ["Demonstration countertop", "演示台面", 1_300, 430, 1],
-          ["Demonstration front panel", "演示台前板", 1_300, 540, 2], ["Demonstration cabinet door", "演示台柜门", 1_250, 540, 2],
-          ["Demonstration cabinet handle", "演示台柜门把手", 1_250, 500, 3], ["Demonstration bench plinth", "演示台底座", 1_300, 610, 3],
-          ["Teacher bench sink", "教师台水槽", 1_430, 420, 0], ["Teacher sink basin", "教师水槽盆", 1_430, 420, 2],
-          ["Teacher sink faucet", "教师台水龙头", 1_445, 350, 1], ["Teacher faucet lever", "教师水龙头手柄", 1_460, 380, 3],
-          ["Teacher workstation monitor", "教师工作站显示器", 1_280, 340, 0], ["Monitor support stand", "显示器支架", 1_280, 385, 2],
-          ["Teacher workstation keyboard", "教师工作站键盘", 1_300, 410, 1], ["Teacher pointing device", "教师指点设备", 1_350, 410, 2],
-          ["Document-camera arm", "实物展台支臂", 1_200, 330, 0], ["Document-camera head", "实物展台镜头", 1_200, 320, 2],
-          ["Teacher specimen tray", "教师标本盘", 1_365, 410, 1], ["Demonstration gas tap", "演示台燃气嘴", 1_155, 410, 1],
-          ["Gas-tap control knob", "燃气嘴控制旋钮", 1_155, 410, 3], ["Teacher bench outlet strip", "教师台插座条", 1_100, 425, 2],
-          ["Teacher laboratory stool", "教师实验凳", 1_030, 505, 1], ["Teacher stool footrest", "教师凳脚踏", 1_030, 560, 3],
-          ["Teacher bench end cap", "教师台端盖", 1_050, 500, 3], ["Demonstration splashback", "演示台挡水板", 1_420, 330, 2],
-          ["Bench cable grommet", "实验台穿线孔", 1_250, 420, 4],
+          ["Teacher demonstration bench", "教师演示台", 1213, 399, 0],
+          ["Demonstration countertop", "演示台面", 1132, 335, 1],
+          ["Demonstration front panel", "演示台前板", 1160, 390, 2],
+          ["Demonstration cabinet door", "演示台柜门"],
+          ["Demonstration cabinet handle", "演示台柜门把手"],
+          ["Demonstration bench plinth", "演示台底座", 1310, 464, 3],
+          ["Teacher bench sink", "教师台水槽"],
+          ["Teacher sink basin", "教师水槽盆"],
+          ["Teacher sink faucet", "教师台水龙头", 1320, 280, 1],
+          ["Teacher faucet lever", "教师水龙头手柄"],
+          ["Teacher workstation monitor", "教师工作站显示器", 1256, 276, 0],
+          ["Monitor support stand", "显示器支架", 1240, 332, 2],
+          ["Teacher workstation keyboard", "教师工作站键盘"],
+          ["Teacher pointing device", "教师指点设备"],
+          ["Document-camera arm", "实物展台支臂", 1209, 300, 0],
+          ["Document-camera head", "实物展台镜头", 1170, 265, 2],
+          ["Teacher specimen tray", "教师标本盘"],
+          ["Demonstration gas tap", "演示台燃气嘴"],
+          ["Gas-tap control knob", "燃气嘴控制旋钮"],
+          ["Teacher bench outlet strip", "教师台插座条"],
+          ["Teacher laboratory stool", "教师实验凳", 982, 400, 1],
+          ["Teacher stool footrest", "教师凳脚踏", 978, 436, 3],
+          ["Teacher bench end cap", "教师台端盖", 1402, 399, 3],
+          ["Demonstration splashback", "演示台挡水板"],
+          ["Bench cable grommet", "实验台穿线孔"],
         ],
       },
       {
         id: "fume-cupboard-and-instruments", title: "Fume cupboard and instruments", translation: "通风柜与实验仪器",
-        description: "Inspect the complete fume cupboard, extraction path, stands, clamps, balance and heating equipment.",
+        description: "The fume cupboard and its silver duct stand behind the laboratory balance and clamping equipment.",
         x: 700, y: 40, width: 430, height: 560, targetScale: 2.75,
         labels: [
-          ["School laboratory fume cupboard", "学校实验室通风柜", 930, 255, 0], ["Fume-cupboard sash", "通风柜视窗", 930, 280, 1],
-          ["Sash lifting frame", "视窗升降框", 930, 260, 3], ["Fume-cupboard work surface", "通风柜工作面", 930, 405, 1],
-          ["Fume-cupboard side panel", "通风柜侧板", 850, 300, 2], ["Fume-cupboard lower cabinet", "通风柜下柜", 930, 470, 1],
-          ["Fume-cupboard cabinet handle", "通风柜柜把手", 930, 455, 3], ["Fume-cupboard extraction hood", "通风柜排风罩", 930, 175, 1],
-          ["Fume extraction duct", "通风柜排风管", 930, 80, 0], ["Extraction-duct collar", "排风管套环", 930, 120, 3],
-          ["Laboratory retort stand", "实验室铁架台", 820, 390, 0], ["Retort stand rod", "铁架台立杆", 820, 330, 2],
-          ["Retort bosshead", "铁架台万向夹", 820, 350, 3], ["Retort utility clamp", "铁架台通用夹", 820, 380, 2],
-          ["Retort stand base", "铁架台底座", 820, 430, 1], ["Laboratory digital balance", "实验室电子天平", 760, 410, 0],
-          ["Laboratory balance pan", "实验室天平秤盘", 760, 395, 2], ["Laboratory balance display", "实验室天平显示屏", 760, 425, 3],
-          ["Laboratory hot plate", "实验室加热板", 1_040, 410, 0], ["Hot-plate ceramic top", "加热板陶瓷面", 1_040, 400, 2],
-          ["Hot-plate control dial", "加热板控制旋钮", 1_070, 420, 3], ["Laboratory tripod", "实验室三脚架", 885, 390, 1],
-          ["Tripod wire gauze", "三脚架石棉网", 885, 375, 2], ["Laboratory thermometer", "实验室温度计", 1_000, 350, 1],
-          ["Thermometer support clip", "温度计固定夹", 1_000, 365, 4],
+          ["School laboratory fume cupboard", "学校实验室通风柜", 971, 212, 0],
+          ["Fume-cupboard sash", "通风柜视窗", 902, 254, 1],
+          ["Sash lifting frame", "视窗升降框", 944, 312, 3],
+          ["Fume-cupboard work surface", "通风柜工作面", 886, 304, 1],
+          ["Fume-cupboard side panel", "通风柜侧板", 985, 244, 2],
+          ["Fume-cupboard lower cabinet", "通风柜下柜"],
+          ["Fume-cupboard cabinet handle", "通风柜柜把手"],
+          ["Fume-cupboard extraction hood", "通风柜排风罩", 916, 165, 1],
+          ["Fume extraction duct", "通风柜排风管", 916, 99, 0],
+          ["Extraction-duct collar", "排风管套环", 918, 58, 4],
+          ["Laboratory retort stand", "实验室铁架台", 848, 336, 0],
+          ["Retort stand rod", "铁架台立杆", 820, 334, 2],
+          ["Retort bosshead", "铁架台万向夹", 850, 268, 3],
+          ["Retort utility clamp", "铁架台通用夹", 864, 268, 2],
+          ["Retort stand base", "铁架台底座", 819, 360, 1],
+          ["Laboratory digital balance", "实验室电子天平", 756, 350, 0],
+          ["Laboratory balance pan", "实验室天平秤盘", 747, 340, 2],
+          ["Laboratory balance display", "实验室天平显示屏", 736, 349, 3],
+          ["Laboratory hot plate", "实验室加热板"],
+          ["Hot-plate ceramic top", "加热板陶瓷面"],
+          ["Hot-plate control dial", "加热板控制旋钮"],
+          ["Laboratory tripod", "实验室三脚架"],
+          ["Tripod wire gauze", "三脚架石棉网"],
+          ["Laboratory thermometer", "实验室温度计"],
+          ["Thermometer support clip", "温度计固定夹"],
         ],
       },
       {
@@ -246,39 +294,67 @@ const scenes = [
         description: "Explore the anatomy and molecular models, window planting, display board, safety boxes and protective clothing.",
         x: 360, y: 60, width: 1_312, height: 470, targetScale: 2.6,
         labels: [
-          ["Laboratory skeleton model", "实验室骨骼模型", 1_080, 290, 0], ["Skeleton model skull", "骨骼模型颅骨", 1_080, 200, 1],
-          ["Skeleton model rib cage", "骨骼模型胸廓", 1_080, 280, 2], ["Skeleton model pelvis", "骨骼模型骨盆", 1_080, 370, 2],
-          ["Laboratory torso model", "实验室躯干模型", 580, 300, 0], ["Torso-model head", "躯干模型头部", 580, 235, 1],
-          ["Torso-model chest panel", "躯干模型胸腔板", 580, 320, 2], ["Laboratory molecular model", "实验室分子模型", 690, 330, 0],
-          ["Molecular-model atom sphere", "分子模型原子球", 690, 330, 2], ["Molecular-model bond rod", "分子模型键杆", 690, 330, 3],
-          ["Laboratory globe", "实验室地球仪", 520, 280, 0], ["Globe meridian ring", "地球仪经线圈", 520, 280, 3],
-          ["Laboratory potted specimen", "实验室盆栽标本", 470, 250, 1], ["Specimen plant leaf", "标本植物叶片", 470, 220, 3],
-          ["Laboratory broad window", "实验室大窗", 430, 190, 0], ["Laboratory window mullion", "实验室窗竖梃", 430, 190, 3],
-          ["Laboratory display board", "实验室展示板", 1_260, 200, 0], ["Display-board frame", "展示板框", 1_260, 200, 2],
-          ["Laboratory wall clock", "实验室挂钟", 1_465, 145, 1], ["Laboratory clock rim", "挂钟外圈", 1_465, 145, 3],
-          ["Laboratory fire blanket box", "实验室灭火毯盒", 1_480, 235, 1], ["Laboratory first-aid box", "实验室急救箱", 1_535, 235, 1],
-          ["Laboratory extinguisher", "实验室灭火器", 1_505, 335, 0], ["Laboratory coat hook rail", "实验服挂钩条", 1_575, 245, 2],
-          ["White laboratory coat", "白色实验服", 1_600, 315, 0],
+          ["Laboratory skeleton model", "实验室骨骼模型", 1025, 324, 0],
+          ["Skeleton model skull", "骨骼模型颅骨", 1033, 213, 1],
+          ["Skeleton model rib cage", "骨骼模型胸廓", 1033, 248, 2],
+          ["Skeleton model pelvis", "骨骼模型骨盆", 1031, 298, 2],
+          ["Laboratory torso model", "实验室躯干模型", 562, 322, 0],
+          ["Torso-model head", "躯干模型头部", 564, 252, 1],
+          ["Torso-model chest panel", "躯干模型胸腔板", 565, 289, 2],
+          ["Laboratory molecular model", "实验室分子模型", 628, 310, 0],
+          ["Molecular-model atom sphere", "分子模型原子球", 640, 324, 2],
+          ["Molecular-model bond rod", "分子模型键杆", 655, 329, 4],
+          ["Laboratory globe", "实验室地球仪", 515, 278, 0],
+          ["Globe meridian ring", "地球仪经线圈", 498, 289, 4],
+          ["Laboratory potted specimen", "实验室盆栽标本", 441, 287, 1],
+          ["Specimen plant leaf", "标本植物叶片", 464, 246, 3],
+          ["Laboratory broad window", "实验室大窗", 494, 185, 0],
+          ["Laboratory window mullion", "实验室窗竖梃", 435, 190, 3],
+          ["Laboratory display board", "实验室展示板", 1194, 204, 0],
+          ["Display-board frame", "展示板框", 1264, 147, 2],
+          ["Laboratory wall clock", "实验室挂钟", 1402, 132, 1],
+          ["Laboratory clock rim", "挂钟外圈", 1420, 135, 3],
+          ["Laboratory fire blanket box", "实验室灭火毯盒", 1384, 224, 1],
+          ["Laboratory first-aid box", "实验室急救箱", 1429, 239, 1],
+          ["Laboratory extinguisher", "实验室灭火器", 1429, 329, 0],
+          ["Laboratory coat hook rail", "实验服挂钩条", 1539, 216, 2],
+          ["White laboratory coat", "白色实验服", 1484, 289, 0],
         ],
       },
       {
         id: "microscope-workstation", title: "Microscope workstation", translation: "显微镜工作台",
-        description: "Inspect the foreground microscope, its optical and mechanical parts, slides, test tubes and workstation furniture.",
+        description: "Inspect the microscope and its slide case beside a tube rack, wash bottle and conical flask.",
         x: 980, y: 430, width: 692, height: 511, targetScale: 2.85,
         labels: [
-          ["School microscope workstation", "学校显微镜工作台", 1_350, 690, 0], ["School laboratory microscope", "学校实验室显微镜", 1_300, 600, 0],
-          ["Binocular microscope eyepiece", "双目显微镜目镜", 1_285, 505, 1], ["Microscope eyepiece tube", "显微镜目镜筒", 1_290, 530, 3],
-          ["School microscope nosepiece", "学校显微镜转换器", 1_300, 575, 2], ["Microscope objective lens", "显微镜物镜", 1_300, 590, 2],
-          ["Microscope specimen stage", "显微镜载物台", 1_305, 620, 0], ["Microscope stage clip", "显微镜载物台夹", 1_305, 620, 3],
-          ["School microscope condenser", "学校显微镜聚光器", 1_305, 640, 2], ["Microscope coarse-focus knob", "显微镜粗调旋钮", 1_380, 610, 2],
-          ["Microscope fine-focus knob", "显微镜微调旋钮", 1_382, 625, 3], ["Microscope curved arm", "显微镜弯臂", 1_350, 570, 1],
-          ["School microscope illuminator", "学校显微镜照明器外壳", 1_310, 660, 2], ["Microscope weighted base", "显微镜加重底座", 1_320, 675, 0],
-          ["Microscope power lead", "显微镜电源线", 1_360, 690, 3], ["Laboratory slide box", "实验室载玻片盒", 1_180, 635, 1],
-          ["Slide-box lid", "载玻片盒盖", 1_180, 630, 3], ["Prepared microscope slide", "显微镜预制玻片", 1_215, 645, 1],
-          ["Microscope bench surface", "显微镜台面", 1_360, 715, 1], ["School microscope bench edge", "学校显微镜台面边缘", 1_360, 730, 3],
-          ["Microscope bench leg", "显微镜台腿", 1_480, 815, 2], ["Microscope workstation stool", "显微镜工作凳", 1_250, 820, 0],
-          ["Microscope stool seat", "显微镜凳座面", 1_250, 750, 2], ["Microscope test-tube rack", "显微镜台试管架", 1_510, 610, 0],
-          ["Microscope rack test tube", "显微镜台试管", 1_520, 570, 2],
+          ["School microscope workstation", "学校显微镜工作台", 1111, 622, 0],
+          ["School laboratory microscope", "学校实验室显微镜", 1242, 496, 0],
+          ["Binocular microscope eyepiece", "双目显微镜目镜", 1168, 427, 1],
+          ["Microscope eyepiece tube", "显微镜目镜筒", 1198, 455, 3],
+          ["School microscope nosepiece", "学校显微镜转换器", 1218, 509, 2],
+          ["Microscope objective lens", "显微镜物镜", 1219, 528, 2],
+          ["Microscope specimen stage", "显微镜载物台", 1189, 555, 0],
+          ["Microscope stage clip", "显微镜载物台夹", 1263, 553, 4],
+          ["School microscope condenser", "学校显微镜聚光器", 1219, 578, 2],
+          ["Microscope coarse-focus knob", "显微镜粗调旋钮", 1298, 598, 2],
+          ["Microscope fine-focus knob", "显微镜微调旋钮"],
+          ["Microscope curved arm", "显微镜弯臂", 1280, 511, 1],
+          ["School microscope illuminator", "学校显微镜照明器外壳", 1225, 614, 2],
+          ["Microscope weighted base", "显微镜加重底座", 1264, 641, 0],
+          ["Microscope power lead", "显微镜电源线"],
+          ["Laboratory slide box", "实验室载玻片盒", 1106, 592, 1],
+          ["Slide-box lid", "载玻片盒盖", 1102, 573, 3],
+          ["Prepared microscope slide", "显微镜预制玻片"],
+          ["Microscope bench surface", "显微镜台面", 1393, 653, 1],
+          ["School microscope bench edge", "学校显微镜台面边缘", 1385, 692, 3],
+          ["Microscope bench leg", "显微镜台腿", 1010, 737, 2],
+          ["Microscope workstation stool", "显微镜工作凳", 1110, 794, 0],
+          ["Microscope stool seat", "显微镜凳座面", 1242, 744, 2],
+          ["Microscope test-tube rack", "显微镜台试管架", 1413, 613, 0],
+          ["Microscope rack test tube", "显微镜台试管", 1419, 542, 2],
+          ["Laboratory conical flask", "实验室锥形瓶", 1541, 626, 0],
+          ["Conical-flask neck", "锥形瓶瓶颈", 1543, 550, 3],
+          ["Laboratory wash bottle", "实验室洗瓶", 1488, 599, 1],
+          ["Wash-bottle nozzle", "洗瓶喷嘴", 1514, 536, 3],
         ],
       },
     ],
@@ -293,14 +369,21 @@ function sceneRectangle(value) {
 }
 function buildScene(config) {
   const labels = []; const visualRegions = []; const detailZones = []; let priorityIndex = 0;
+  const relatedWords = [];
   for (const zone of config.zones) {
     const labelIds = [];
     for (const [word, translation, x, y, minLevel] of zone.labels) {
       const id = `${config.id}-${slugify(word)}`;
-      const sourceX = Math.max(0, Math.min(SOURCE_WIDTH - 44, x - 22));
-      const sourceY = Math.max(0, Math.min(SOURCE_HEIGHT - 44, y - 22));
+      if (x === undefined) {
+        relatedWords.push({ id, word, translation });
+        continue;
+      }
+      const nativeX = config.reviewedInPublishedImage ? x / SCALE_X : x;
+      const nativeY = config.reviewedInPublishedImage ? y / SCALE_Y : y;
+      const sourceX = Math.max(0, Math.min(SOURCE_WIDTH - 44, nativeX - 22));
+      const sourceY = Math.max(0, Math.min(SOURCE_HEIGHT - 44, nativeY - 22));
       const regionId = `${config.id}-region-${slugify(word)}`;
-      labels.push({ id, word, translation, x: scenePoint(x, "x"), y: scenePoint(y, "y"), priority: Number((1 + priorityIndex / 1000).toFixed(6)), minLevel, sourceVisualRegion: regionId, semanticRealmId: "body-daily-life" });
+      labels.push({ id, word, translation, x: scenePoint(nativeX, "x"), y: scenePoint(nativeY, "y"), priority: Number((1 + priorityIndex / 1000).toFixed(6)), minLevel, sourceVisualRegion: regionId, semanticRealmId: "body-daily-life" });
       visualRegions.push({ id: regionId, description: `${word} visible in ${zone.title}`, kind: "object", x: scenePoint(sourceX, "x"), y: scenePoint(sourceY, "y"), width: scenePoint(44, "x"), height: scenePoint(44, "y") });
       labelIds.push(id); priorityIndex += 1;
     }
@@ -310,12 +393,15 @@ function buildScene(config) {
     id: config.id, title: config.title, translation: config.translation, subtitle: config.subtitle, asset: config.asset,
     width: SCENE_WIDTH, height: SCENE_HEIGHT, parentId: config.parentId, visualRegions, detailZones,
     anchorAudit: {
-      status: "human-verified", policy: "visible-object-or-part-only", reviewedAsset: config.asset, reviewedAssetSha256: config.assetSha256,
-      rationale: `The generated source and final JPEG were inspected at native and final pixels. This scene retains ${labels.length} independently pointable objects and visible parts across ${detailZones.length} bounded zones. People, identity, readable text, brands, hidden contents, inferred processes and unsupported states were excluded.`,
-      previousLabelCount: labels.length + config.removedExamples.length, retainedLabelCount: labels.length,
-      removedLabelCount: config.removedExamples.length, removedExamples: config.removedExamples,
+      status: config.reviewedInPublishedImage ? "image-reviewed" : "human-verified", policy: "visible-object-or-part-only", reviewedAsset: config.asset, reviewedAssetSha256: config.assetSha256,
+      rationale: config.reviewedInPublishedImage
+        ? `A visual model checked all 150 former labels against the published laboratory photograph. The ${labels.length} separate anchors identify the models, glassware, hood, microscope, benches and safety equipment. The other ${relatedWords.length} terms remain in the scene index.`
+        : `The generated source and final JPEG were inspected at native and final pixels. This scene retains ${labels.length} independently pointable objects and visible parts across ${detailZones.length} bounded zones. People, identity, readable text, brands, hidden contents, inferred processes and unsupported states were excluded.`,
+      previousLabelCount: labels.length + relatedWords.length + config.removedExamples.length, retainedLabelCount: labels.length,
+      removedLabelCount: relatedWords.length + config.removedExamples.length, removedExamples: config.removedExamples,
     },
     labels, portals: [],
+    ...(relatedWords.length ? { relatedWords } : {}),
   };
 }
 
@@ -356,11 +442,7 @@ const integrations = [
     portal: { id: "enter-school-corridor", label: "Enter the school corridor", translation: "进入学校走廊", childSceneId: "school-corridor", sourceVisualRegion: "portal-school-corridor", x: 382, y: 545, width: 668, height: 220, enterScale: 3.15 },
     description: "Complete central locker corridor visible between the lower school rooms",
   },
-  {
-    parentId: "school-science-preparation-room", childId: "school-science-laboratory", title: "School science laboratory",
-    portal: { id: "enter-school-science-laboratory", label: "Enter the science laboratory", translation: "进入学校科学实验室", childSceneId: "school-science-laboratory", sourceVisualRegion: "portal-school-science-laboratory", x: 285, y: 110, width: 155, height: 330, enterScale: 3.2 },
-    description: "Complete glazed preparation-room doorway leading into the teaching laboratory",
-  },
+  scienceLaboratoryEntrance,
 ];
 async function integrateScenes() {
   const changes = {};
@@ -384,12 +466,13 @@ async function integrateScenes() {
 export async function buildSchoolCorridorAndLaboratoryScenes() {
   const builtScenes = scenes.map(buildScene);
   for (const scene of builtScenes) {
-    if (scene.labels.length !== 150) throw new Error(`${scene.id} must contain exactly 150 labels; got ${scene.labels.length}`);
-    if (scene.detailZones.length !== 6 || scene.detailZones.some(({ labelIds }) => labelIds.length !== 25)) throw new Error(`${scene.id} must contain six 25-word zones`);
+    if (scene.labels.length + (scene.relatedWords?.length ?? 0) !== 150) throw new Error(`${scene.id} must retain all 150 vocabulary entries`);
+    if (scene.detailZones.length !== 6) throw new Error(`${scene.id} must contain six detail zones`);
+    if (scene.id === "school-corridor" && scene.detailZones.some(({ labelIds }) => labelIds.length !== 25)) throw new Error("The school corridor must contain six 25-word zones");
   }
   await assertUniqueWords(builtScenes);
   const result = { scenes: [] };
-  for (let index = 0; index < scenes.length; index += 1) result.scenes.push({ id: scenes[index].id, labels: 150, assetChanged: await ensureAsset(scenes[index]), sceneChanged: await writeIfChanged(resolve(sceneRoot, `${scenes[index].id}.json`), builtScenes[index]) });
+  for (let index = 0; index < scenes.length; index += 1) result.scenes.push({ id: scenes[index].id, labels: builtScenes[index].labels.length, assetChanged: await ensureAsset(scenes[index]), sceneChanged: await writeIfChanged(resolve(sceneRoot, `${scenes[index].id}.json`), builtScenes[index]) });
   if (integrate) Object.assign(result, await integrateScenes());
   return result;
 }

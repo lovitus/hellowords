@@ -1,0 +1,1472 @@
+{
+  "id": "ironing-station",
+  "title": "Ironing station",
+  "translation": "熨烫台",
+  "subtitle": "Press a shirt, hang clean clothes and mend a loose button at the sewing table.",
+  "asset": "/scenes/ironing-station-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "home-laundry",
+  "portraitOverviewLabelIds": [
+    "ironing-station-white-shirt"
+  ],
+  "visualRegions": [
+    {
+      "id": "ironing-station-wooden-hanger-region",
+      "description": "Visible wooden hanger in the clothes on the rack area.",
+      "kind": "object",
+      "x": 74,
+      "y": 78,
+      "width": 158,
+      "height": 64
+    },
+    {
+      "id": "ironing-station-hanger-hook-region",
+      "description": "Visible hanger hook in the clothes on the rack area.",
+      "kind": "part",
+      "x": 131,
+      "y": 52,
+      "width": 31,
+      "height": 47
+    },
+    {
+      "id": "ironing-station-hanger-bar-region",
+      "description": "Visible hanger bar in the clothes on the rack area.",
+      "kind": "part",
+      "x": 78,
+      "y": 182,
+      "width": 93,
+      "height": 11
+    },
+    {
+      "id": "ironing-station-peg-rail-region",
+      "description": "Visible peg rail in the clothes on the rack area.",
+      "kind": "object",
+      "x": 212,
+      "y": 7,
+      "width": 113,
+      "height": 36
+    },
+    {
+      "id": "ironing-station-wooden-peg-region",
+      "description": "Visible wooden peg in the clothes on the rack area.",
+      "kind": "part",
+      "x": 225,
+      "y": 22,
+      "width": 36,
+      "height": 24
+    },
+    {
+      "id": "ironing-station-clip-hanger-region",
+      "description": "Visible clip hanger in the clothes on the rack area.",
+      "kind": "object",
+      "x": 262,
+      "y": 77,
+      "width": 180,
+      "height": 22
+    },
+    {
+      "id": "ironing-station-hanger-clip-region",
+      "description": "Visible hanger clip in the clothes on the rack area.",
+      "kind": "part",
+      "x": 420,
+      "y": 88,
+      "width": 19,
+      "height": 33
+    },
+    {
+      "id": "ironing-station-black-skirt-region",
+      "description": "Visible black skirt in the clothes on the rack area.",
+      "kind": "object",
+      "x": 252,
+      "y": 160,
+      "width": 185,
+      "height": 141
+    },
+    {
+      "id": "ironing-station-skirt-waistband-region",
+      "description": "Visible skirt waistband in the clothes on the rack area.",
+      "kind": "part",
+      "x": 282,
+      "y": 120,
+      "width": 116,
+      "height": 19
+    },
+    {
+      "id": "ironing-station-green-sweater-region",
+      "description": "Visible green sweater in the clothes on the rack area.",
+      "kind": "object",
+      "x": 470,
+      "y": 81,
+      "width": 61,
+      "height": 148
+    },
+    {
+      "id": "ironing-station-ribbed-cuff-region",
+      "description": "Visible ribbed cuff in the clothes on the rack area.",
+      "kind": "part",
+      "x": 516,
+      "y": 205,
+      "width": 34,
+      "height": 28
+    },
+    {
+      "id": "ironing-station-ironing-board-region",
+      "description": "Visible ironing board in the at the ironing board area.",
+      "kind": "object",
+      "x": 156,
+      "y": 404,
+      "width": 135,
+      "height": 68
+    },
+    {
+      "id": "ironing-station-ironing-board-cover-region",
+      "description": "Visible ironing board cover in the at the ironing board area.",
+      "kind": "object",
+      "x": 913,
+      "y": 320,
+      "width": 145,
+      "height": 45
+    },
+    {
+      "id": "ironing-station-board-nose-region",
+      "description": "Visible board nose in the at the ironing board area.",
+      "kind": "part",
+      "x": 142,
+      "y": 464,
+      "width": 47,
+      "height": 43
+    },
+    {
+      "id": "ironing-station-white-shirt-region",
+      "description": "Visible white shirt in the at the ironing board area.",
+      "kind": "object",
+      "x": 500,
+      "y": 295,
+      "width": 166,
+      "height": 179
+    },
+    {
+      "id": "ironing-station-shirt-collar-region",
+      "description": "Visible shirt collar in the at the ironing board area.",
+      "kind": "object",
+      "x": 636,
+      "y": 230,
+      "width": 102,
+      "height": 59
+    },
+    {
+      "id": "ironing-station-shirt-pocket-region",
+      "description": "Visible shirt pocket in the at the ironing board area.",
+      "kind": "object",
+      "x": 724,
+      "y": 325,
+      "width": 102,
+      "height": 50
+    },
+    {
+      "id": "ironing-station-shirt-sleeve-region",
+      "description": "Visible shirt sleeve in the at the ironing board area.",
+      "kind": "object",
+      "x": 394,
+      "y": 322,
+      "width": 108,
+      "height": 107
+    },
+    {
+      "id": "ironing-station-shirt-cuff-region",
+      "description": "Visible shirt cuff in the at the ironing board area.",
+      "kind": "part",
+      "x": 330,
+      "y": 448,
+      "width": 128,
+      "height": 60
+    },
+    {
+      "id": "ironing-station-cuff-button-region",
+      "description": "Visible cuff button in the at the ironing board area.",
+      "kind": "part",
+      "x": 430,
+      "y": 483,
+      "width": 13,
+      "height": 13
+    },
+    {
+      "id": "ironing-station-button-placket-region",
+      "description": "Visible button placket in the at the ironing board area.",
+      "kind": "part",
+      "x": 637,
+      "y": 354,
+      "width": 37,
+      "height": 80
+    },
+    {
+      "id": "ironing-station-shirt-button-region",
+      "description": "Visible shirt button in the at the ironing board area.",
+      "kind": "part",
+      "x": 618,
+      "y": 474,
+      "width": 14,
+      "height": 16
+    },
+    {
+      "id": "ironing-station-shirt-hem-region",
+      "description": "Visible shirt hem in the at the ironing board area.",
+      "kind": "part",
+      "x": 664,
+      "y": 568,
+      "width": 94,
+      "height": 12
+    },
+    {
+      "id": "ironing-station-folding-leg-region",
+      "description": "Visible folding leg in the at the ironing board area.",
+      "kind": "part",
+      "x": 555,
+      "y": 718,
+      "width": 54,
+      "height": 87
+    },
+    {
+      "id": "ironing-station-pivot-bolt-region",
+      "description": "Visible pivot bolt in the at the ironing board area.",
+      "kind": "part",
+      "x": 890,
+      "y": 601,
+      "width": 13,
+      "height": 13
+    },
+    {
+      "id": "ironing-station-rubber-foot-region",
+      "description": "Visible rubber foot in the at the ironing board area.",
+      "kind": "part",
+      "x": 496,
+      "y": 830,
+      "width": 34,
+      "height": 33
+    },
+    {
+      "id": "ironing-station-steam-iron-region",
+      "description": "Visible steam iron in the iron and spray bottle area.",
+      "kind": "object",
+      "x": 1037,
+      "y": 184,
+      "width": 127,
+      "height": 102
+    },
+    {
+      "id": "ironing-station-soleplate-region",
+      "description": "Visible soleplate in the iron and spray bottle area.",
+      "kind": "object",
+      "x": 1016,
+      "y": 105,
+      "width": 48,
+      "height": 123
+    },
+    {
+      "id": "ironing-station-steam-holes-region",
+      "description": "Visible steam holes in the iron and spray bottle area.",
+      "kind": "part",
+      "x": 1053,
+      "y": 115,
+      "width": 18,
+      "height": 41
+    },
+    {
+      "id": "ironing-station-iron-handle-region",
+      "description": "Visible iron handle in the iron and spray bottle area.",
+      "kind": "part",
+      "x": 1139,
+      "y": 158,
+      "width": 23,
+      "height": 65
+    },
+    {
+      "id": "ironing-station-temperature-dial-region",
+      "description": "Visible temperature dial in the iron and spray bottle area.",
+      "kind": "part",
+      "x": 1102,
+      "y": 174,
+      "width": 16,
+      "height": 35
+    },
+    {
+      "id": "ironing-station-power-cord-region",
+      "description": "Visible power cord in the iron and spray bottle area.",
+      "kind": "part",
+      "x": 1194,
+      "y": 437,
+      "width": 10,
+      "height": 65
+    },
+    {
+      "id": "ironing-station-iron-rest-region",
+      "description": "Visible iron rest in the iron and spray bottle area.",
+      "kind": "object",
+      "x": 1156,
+      "y": 231,
+      "width": 147,
+      "height": 51
+    },
+    {
+      "id": "ironing-station-spray-bottle-region",
+      "description": "Visible spray bottle in the iron and spray bottle area.",
+      "kind": "object",
+      "x": 929,
+      "y": 182,
+      "width": 56,
+      "height": 97
+    },
+    {
+      "id": "ironing-station-spray-trigger-region",
+      "description": "Visible spray trigger in the iron and spray bottle area.",
+      "kind": "part",
+      "x": 919,
+      "y": 147,
+      "width": 21,
+      "height": 23
+    },
+    {
+      "id": "ironing-station-dip-tube-region",
+      "description": "Visible dip tube in the iron and spray bottle area.",
+      "kind": "part",
+      "x": 960,
+      "y": 217,
+      "width": 11,
+      "height": 42
+    },
+    {
+      "id": "ironing-station-dressmaking-scissors-region",
+      "description": "Visible dressmaking scissors in the sewing table area.",
+      "kind": "object",
+      "x": 968,
+      "y": 676,
+      "width": 167,
+      "height": 63
+    },
+    {
+      "id": "ironing-station-scissor-blade-region",
+      "description": "Visible scissor blade in the sewing table area.",
+      "kind": "part",
+      "x": 1102,
+      "y": 747,
+      "width": 74,
+      "height": 43
+    },
+    {
+      "id": "ironing-station-scissor-pivot-region",
+      "description": "Visible scissor pivot in the sewing table area.",
+      "kind": "part",
+      "x": 1071,
+      "y": 716,
+      "width": 13,
+      "height": 12
+    },
+    {
+      "id": "ironing-station-spool-of-thread-region",
+      "description": "Visible spool of thread in the sewing table area.",
+      "kind": "object",
+      "x": 1121,
+      "y": 585,
+      "width": 61,
+      "height": 95
+    },
+    {
+      "id": "ironing-station-red-thread-region",
+      "description": "Visible red thread in the sewing table area.",
+      "kind": "part",
+      "x": 1136,
+      "y": 626,
+      "width": 42,
+      "height": 34
+    },
+    {
+      "id": "ironing-station-tape-measure-region",
+      "description": "Visible tape measure in the sewing table area.",
+      "kind": "object",
+      "x": 1194,
+      "y": 582,
+      "width": 121,
+      "height": 77
+    },
+    {
+      "id": "ironing-station-pincushion-region",
+      "description": "Visible pincushion in the sewing table area.",
+      "kind": "object",
+      "x": 1349,
+      "y": 665,
+      "width": 109,
+      "height": 74
+    },
+    {
+      "id": "ironing-station-straight-pin-region",
+      "description": "Visible straight pin in the sewing table area.",
+      "kind": "part",
+      "x": 1433,
+      "y": 621,
+      "width": 8,
+      "height": 26
+    },
+    {
+      "id": "ironing-station-spare-button-region",
+      "description": "Visible spare button in the sewing table area.",
+      "kind": "object",
+      "x": 1215,
+      "y": 736,
+      "width": 44,
+      "height": 27
+    },
+    {
+      "id": "ironing-station-four-hole-button-region",
+      "description": "Visible four-hole button in the sewing table area.",
+      "kind": "part",
+      "x": 1268,
+      "y": 745,
+      "width": 32,
+      "height": 19
+    },
+    {
+      "id": "ironing-station-saucer-region",
+      "description": "Visible saucer in the sewing table area.",
+      "kind": "part",
+      "x": 1181,
+      "y": 714,
+      "width": 53,
+      "height": 31
+    },
+    {
+      "id": "ironing-station-folded-trousers-region",
+      "description": "Visible folded trousers in the sewing table area.",
+      "kind": "object",
+      "x": 1382,
+      "y": 472,
+      "width": 174,
+      "height": 114
+    },
+    {
+      "id": "ironing-station-belt-loop-region",
+      "description": "Visible belt loop in the sewing table area.",
+      "kind": "part",
+      "x": 1556,
+      "y": 440,
+      "width": 21,
+      "height": 38
+    },
+    {
+      "id": "ironing-station-wicker-basket-region",
+      "description": "Visible wicker basket in the linen basket area.",
+      "kind": "object",
+      "x": 50,
+      "y": 617,
+      "width": 247,
+      "height": 181
+    },
+    {
+      "id": "ironing-station-woven-rim-region",
+      "description": "Visible woven rim in the linen basket area.",
+      "kind": "part",
+      "x": 131,
+      "y": 612,
+      "width": 94,
+      "height": 20
+    },
+    {
+      "id": "ironing-station-folded-towel-region",
+      "description": "Visible folded towel in the linen basket area.",
+      "kind": "object",
+      "x": 114,
+      "y": 522,
+      "width": 141,
+      "height": 52
+    },
+    {
+      "id": "ironing-station-woven-rug-region",
+      "description": "Visible woven rug in the linen basket area.",
+      "kind": "part",
+      "x": 14,
+      "y": 832,
+      "width": 91,
+      "height": 56
+    },
+    {
+      "id": "ironing-station-potted-plant-region",
+      "description": "Visible potted plant in the at the window area.",
+      "kind": "object",
+      "x": 1349,
+      "y": 132,
+      "width": 146,
+      "height": 106
+    },
+    {
+      "id": "ironing-station-flowerpot-region",
+      "description": "Visible flowerpot in the at the window area.",
+      "kind": "part",
+      "x": 1423,
+      "y": 214,
+      "width": 96,
+      "height": 75
+    },
+    {
+      "id": "ironing-station-trailing-vine-region",
+      "description": "Visible trailing vine in the at the window area.",
+      "kind": "part",
+      "x": 1333,
+      "y": 371,
+      "width": 19,
+      "height": 52
+    },
+    {
+      "id": "ironing-station-windowsill-region",
+      "description": "Visible windowsill in the at the window area.",
+      "kind": "part",
+      "x": 1522,
+      "y": 312,
+      "width": 71,
+      "height": 32
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "ironing-station-rail",
+      "title": "Clothes on the rack",
+      "translation": "挂起来的衣物",
+      "description": "Follow the wall pegs, the wooden hanger and the clips holding the dark skirt.",
+      "x": 5,
+      "y": 0,
+      "width": 569,
+      "height": 406,
+      "targetScale": 2.55,
+      "labelIds": [
+        "ironing-station-wooden-hanger",
+        "ironing-station-hanger-hook",
+        "ironing-station-hanger-bar",
+        "ironing-station-peg-rail",
+        "ironing-station-wooden-peg",
+        "ironing-station-clip-hanger",
+        "ironing-station-hanger-clip",
+        "ironing-station-black-skirt",
+        "ironing-station-skirt-waistband",
+        "ironing-station-green-sweater",
+        "ironing-station-ribbed-cuff"
+      ]
+    },
+    {
+      "id": "ironing-station-shirt",
+      "title": "At the ironing board",
+      "translation": "熨衣板上的衬衫",
+      "description": "Find the individual details of the white shirt, then follow the board down to its folding feet.",
+      "x": 110,
+      "y": 218,
+      "width": 1144,
+      "height": 679,
+      "targetScale": 2.55,
+      "labelIds": [
+        "ironing-station-ironing-board",
+        "ironing-station-ironing-board-cover",
+        "ironing-station-board-nose",
+        "ironing-station-white-shirt",
+        "ironing-station-shirt-collar",
+        "ironing-station-shirt-pocket",
+        "ironing-station-shirt-sleeve",
+        "ironing-station-shirt-cuff",
+        "ironing-station-cuff-button",
+        "ironing-station-button-placket",
+        "ironing-station-shirt-button",
+        "ironing-station-shirt-hem",
+        "ironing-station-folding-leg",
+        "ironing-station-pivot-bolt",
+        "ironing-station-rubber-foot"
+      ]
+    },
+    {
+      "id": "ironing-station-steam",
+      "title": "Iron and spray bottle",
+      "translation": "熨斗和喷壶",
+      "description": "Locate the iron controls, perforated soleplate, spray trigger and iron rest.",
+      "x": 901,
+      "y": 29,
+      "width": 446,
+      "height": 509,
+      "targetScale": 2.55,
+      "labelIds": [
+        "ironing-station-steam-iron",
+        "ironing-station-soleplate",
+        "ironing-station-steam-holes",
+        "ironing-station-iron-handle",
+        "ironing-station-temperature-dial",
+        "ironing-station-power-cord",
+        "ironing-station-iron-rest",
+        "ironing-station-spray-bottle",
+        "ironing-station-spray-trigger",
+        "ironing-station-dip-tube"
+      ]
+    },
+    {
+      "id": "ironing-station-mending",
+      "title": "Sewing table",
+      "translation": "缝补桌",
+      "description": "Identify tools for measuring, cutting and mending beside the folded trousers.",
+      "x": 780,
+      "y": 411,
+      "width": 820,
+      "height": 487,
+      "targetScale": 2.55,
+      "labelIds": [
+        "ironing-station-dressmaking-scissors",
+        "ironing-station-scissor-blade",
+        "ironing-station-scissor-pivot",
+        "ironing-station-spool-of-thread",
+        "ironing-station-red-thread",
+        "ironing-station-tape-measure",
+        "ironing-station-pincushion",
+        "ironing-station-straight-pin",
+        "ironing-station-spare-button",
+        "ironing-station-four-hole-button",
+        "ironing-station-saucer",
+        "ironing-station-folded-trousers",
+        "ironing-station-belt-loop"
+      ]
+    },
+    {
+      "id": "ironing-station-linen",
+      "title": "Linen basket",
+      "translation": "藤篮与毛巾",
+      "description": "Look inside the wicker basket for clean towels and follow its woven edge down to the rug.",
+      "x": 0,
+      "y": 440,
+      "width": 353,
+      "height": 460,
+      "targetScale": 2,
+      "labelIds": [
+        "ironing-station-wicker-basket",
+        "ironing-station-woven-rim",
+        "ironing-station-folded-towel",
+        "ironing-station-woven-rug"
+      ]
+    },
+    {
+      "id": "ironing-station-window",
+      "title": "At the window",
+      "translation": "窗边绿植",
+      "description": "Follow the leafy vine from the painted pot down the edge of the windowsill.",
+      "x": 1273,
+      "y": 48,
+      "width": 327,
+      "height": 430,
+      "targetScale": 2.55,
+      "labelIds": [
+        "ironing-station-potted-plant",
+        "ironing-station-flowerpot",
+        "ironing-station-trailing-vine",
+        "ironing-station-windowsill"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/ironing-station-v1.jpg",
+    "reviewedAssetSha256": "670842ff3c9601e06e8ed86b12c6039e59dbe617a91975247fea7a858330a048",
+    "rationale": "The shirt and its placket are pinned separately; the spare button sits on the saucer and the pin sits in the red pincushion. The socket, a sewing needle and the care label cannot be identified in the final frame. Mending and ironing actions belong in the index.",
+    "previousLabelCount": 60,
+    "retainedLabelCount": 57,
+    "removedLabelCount": 3,
+    "removedExamples": [
+      "care label",
+      "sewing needle",
+      "electrical outlet"
+    ]
+  },
+  "labels": [
+    {
+      "id": "ironing-station-wooden-hanger",
+      "word": "wooden hanger",
+      "translation": "木衣架",
+      "x": 153,
+      "y": 110,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-wooden-hanger-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-hanger-hook",
+      "word": "hanger hook",
+      "translation": "衣架挂钩",
+      "x": 146,
+      "y": 76,
+      "priority": 4.01,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-hanger-hook-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-hanger-bar",
+      "word": "hanger bar",
+      "translation": "衣架横杆",
+      "x": 124,
+      "y": 187,
+      "priority": 4.02,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-hanger-bar-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-peg-rail",
+      "word": "peg rail",
+      "translation": "挂钩板",
+      "x": 269,
+      "y": 25,
+      "priority": 2.03,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-peg-rail-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-wooden-peg",
+      "word": "wooden peg",
+      "translation": "木挂钩",
+      "x": 243,
+      "y": 34,
+      "priority": 3.04,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-wooden-peg-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-clip-hanger",
+      "word": "clip hanger",
+      "translation": "裤裙夹架",
+      "x": 352,
+      "y": 88,
+      "priority": 2.05,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-clip-hanger-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-hanger-clip",
+      "word": "hanger clip",
+      "translation": "衣架夹子",
+      "x": 430,
+      "y": 104,
+      "priority": 4.06,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-hanger-clip-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-black-skirt",
+      "word": "black skirt",
+      "translation": "黑色半身裙",
+      "x": 344,
+      "y": 230,
+      "priority": 1.07,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-black-skirt-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-skirt-waistband",
+      "word": "skirt waistband",
+      "translation": "裙腰",
+      "x": 340,
+      "y": 129,
+      "priority": 3.08,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-skirt-waistband-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-green-sweater",
+      "word": "green sweater",
+      "translation": "绿色毛衣",
+      "x": 500,
+      "y": 155,
+      "priority": 2.09,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-green-sweater-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-ribbed-cuff",
+      "word": "ribbed cuff",
+      "translation": "罗纹袖口",
+      "x": 533,
+      "y": 219,
+      "priority": 4,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-ribbed-cuff-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-ironing-board",
+      "word": "ironing board",
+      "translation": "熨衣板",
+      "x": 224,
+      "y": 438,
+      "priority": 1.01,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-ironing-board-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-ironing-board-cover",
+      "word": "ironing board cover",
+      "translation": "熨衣板套",
+      "x": 986,
+      "y": 342,
+      "priority": 2.02,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-ironing-board-cover-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-board-nose",
+      "word": "board nose",
+      "translation": "熨衣板尖端",
+      "x": 166,
+      "y": 486,
+      "priority": 4.03,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-board-nose-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-white-shirt",
+      "word": "white shirt",
+      "translation": "白衬衫",
+      "x": 583,
+      "y": 384,
+      "priority": 1.04,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-white-shirt-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-shirt-collar",
+      "word": "shirt collar",
+      "translation": "衬衫领",
+      "x": 687,
+      "y": 259,
+      "priority": 2.05,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-shirt-collar-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-shirt-pocket",
+      "word": "shirt pocket",
+      "translation": "衬衫口袋",
+      "x": 775,
+      "y": 350,
+      "priority": 2.06,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-shirt-pocket-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-shirt-sleeve",
+      "word": "shirt sleeve",
+      "translation": "衬衫袖子",
+      "x": 448,
+      "y": 376,
+      "priority": 2.07,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-shirt-sleeve-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-shirt-cuff",
+      "word": "shirt cuff",
+      "translation": "衬衫袖口",
+      "x": 394,
+      "y": 478,
+      "priority": 3.08,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-shirt-cuff-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-cuff-button",
+      "word": "cuff button",
+      "translation": "袖口纽扣",
+      "x": 436,
+      "y": 490,
+      "priority": 5.09,
+      "minLevel": 4,
+      "sourceVisualRegion": "ironing-station-cuff-button-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-button-placket",
+      "word": "button placket",
+      "translation": "衬衫门襟",
+      "x": 656,
+      "y": 394,
+      "priority": 4,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-button-placket-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-shirt-button",
+      "word": "shirt button",
+      "translation": "衬衫纽扣",
+      "x": 625,
+      "y": 482,
+      "priority": 5.01,
+      "minLevel": 4,
+      "sourceVisualRegion": "ironing-station-shirt-button-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-shirt-hem",
+      "word": "shirt hem",
+      "translation": "衬衫下摆",
+      "x": 711,
+      "y": 574,
+      "priority": 4.02,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-shirt-hem-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-folding-leg",
+      "word": "folding leg",
+      "translation": "折叠支腿",
+      "x": 582,
+      "y": 761,
+      "priority": 3.03,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-folding-leg-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-pivot-bolt",
+      "word": "pivot bolt",
+      "translation": "支架枢轴螺栓",
+      "x": 897,
+      "y": 607,
+      "priority": 5.04,
+      "minLevel": 4,
+      "sourceVisualRegion": "ironing-station-pivot-bolt-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-rubber-foot",
+      "word": "rubber foot",
+      "translation": "橡胶脚套",
+      "x": 513,
+      "y": 846,
+      "priority": 3.05,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-rubber-foot-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-steam-iron",
+      "word": "steam iron",
+      "translation": "蒸汽熨斗",
+      "x": 1100,
+      "y": 235,
+      "priority": 1.06,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-steam-iron-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-soleplate",
+      "word": "soleplate",
+      "translation": "熨斗底板",
+      "x": 1040,
+      "y": 166,
+      "priority": 2.07,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-soleplate-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-steam-holes",
+      "word": "steam holes",
+      "translation": "蒸汽孔",
+      "x": 1062,
+      "y": 136,
+      "priority": 5.08,
+      "minLevel": 4,
+      "sourceVisualRegion": "ironing-station-steam-holes-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-iron-handle",
+      "word": "iron handle",
+      "translation": "熨斗手柄",
+      "x": 1150,
+      "y": 190,
+      "priority": 3.09,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-iron-handle-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-temperature-dial",
+      "word": "temperature dial",
+      "translation": "温度旋钮",
+      "x": 1110,
+      "y": 191,
+      "priority": 4,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-temperature-dial-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-power-cord",
+      "word": "power cord",
+      "translation": "电源线",
+      "x": 1199,
+      "y": 470,
+      "priority": 3.01,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-power-cord-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-iron-rest",
+      "word": "iron rest",
+      "translation": "熨斗搁架",
+      "x": 1230,
+      "y": 256,
+      "priority": 2.02,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-iron-rest-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-spray-bottle",
+      "word": "spray bottle",
+      "translation": "喷壶",
+      "x": 957,
+      "y": 230,
+      "priority": 1.03,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-spray-bottle-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-spray-trigger",
+      "word": "spray trigger",
+      "translation": "喷壶扳机",
+      "x": 929,
+      "y": 159,
+      "priority": 4.04,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-spray-trigger-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-dip-tube",
+      "word": "dip tube",
+      "translation": "喷壶吸液管",
+      "x": 966,
+      "y": 238,
+      "priority": 5.05,
+      "minLevel": 4,
+      "sourceVisualRegion": "ironing-station-dip-tube-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-dressmaking-scissors",
+      "word": "dressmaking scissors",
+      "translation": "裁缝剪刀",
+      "x": 1052,
+      "y": 708,
+      "priority": 1.06,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-dressmaking-scissors-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-scissor-blade",
+      "word": "scissor blade",
+      "translation": "剪刀刀刃",
+      "x": 1139,
+      "y": 769,
+      "priority": 3.07,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-scissor-blade-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-scissor-pivot",
+      "word": "scissor pivot",
+      "translation": "剪刀转轴",
+      "x": 1078,
+      "y": 722,
+      "priority": 5.08,
+      "minLevel": 4,
+      "sourceVisualRegion": "ironing-station-scissor-pivot-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-spool-of-thread",
+      "word": "spool of thread",
+      "translation": "一轴缝纫线",
+      "x": 1151,
+      "y": 632,
+      "priority": 1.09,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-spool-of-thread-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-red-thread",
+      "word": "red thread",
+      "translation": "红色缝纫线",
+      "x": 1157,
+      "y": 643,
+      "priority": 3,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-red-thread-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-tape-measure",
+      "word": "tape measure",
+      "translation": "软尺",
+      "x": 1255,
+      "y": 621,
+      "priority": 1.01,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-tape-measure-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-pincushion",
+      "word": "pincushion",
+      "translation": "针插",
+      "x": 1404,
+      "y": 702,
+      "priority": 1.02,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-pincushion-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-straight-pin",
+      "word": "straight pin",
+      "translation": "大头针",
+      "x": 1437,
+      "y": 634,
+      "priority": 5.03,
+      "minLevel": 4,
+      "sourceVisualRegion": "ironing-station-straight-pin-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-spare-button",
+      "word": "spare button",
+      "translation": "备用纽扣",
+      "x": 1237,
+      "y": 750,
+      "priority": 2.04,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-spare-button-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-four-hole-button",
+      "word": "four-hole button",
+      "translation": "四孔纽扣",
+      "x": 1284,
+      "y": 755,
+      "priority": 5.05,
+      "minLevel": 4,
+      "sourceVisualRegion": "ironing-station-four-hole-button-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-saucer",
+      "word": "saucer",
+      "translation": "小碟",
+      "x": 1208,
+      "y": 730,
+      "priority": 3.06,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-saucer-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-folded-trousers",
+      "word": "folded trousers",
+      "translation": "折好的长裤",
+      "x": 1469,
+      "y": 529,
+      "priority": 2.07,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-folded-trousers-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-belt-loop",
+      "word": "belt loop",
+      "translation": "裤腰袢",
+      "x": 1567,
+      "y": 459,
+      "priority": 4.08,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-belt-loop-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-wicker-basket",
+      "word": "wicker basket",
+      "translation": "柳编衣篮",
+      "x": 173,
+      "y": 708,
+      "priority": 1.09,
+      "minLevel": 0,
+      "sourceVisualRegion": "ironing-station-wicker-basket-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-woven-rim",
+      "word": "woven rim",
+      "translation": "编织篮沿",
+      "x": 178,
+      "y": 622,
+      "priority": 4,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-woven-rim-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-folded-towel",
+      "word": "folded towel",
+      "translation": "叠好的毛巾",
+      "x": 185,
+      "y": 548,
+      "priority": 2.01,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-folded-towel-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-woven-rug",
+      "word": "woven rug",
+      "translation": "编织地垫",
+      "x": 59,
+      "y": 860,
+      "priority": 3.02,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-woven-rug-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-potted-plant",
+      "word": "potted plant",
+      "translation": "盆栽",
+      "x": 1422,
+      "y": 185,
+      "priority": 2.03,
+      "minLevel": 1,
+      "sourceVisualRegion": "ironing-station-potted-plant-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-flowerpot",
+      "word": "flowerpot",
+      "translation": "花盆",
+      "x": 1471,
+      "y": 252,
+      "priority": 3.04,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-flowerpot-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-trailing-vine",
+      "word": "trailing vine",
+      "translation": "垂藤",
+      "x": 1343,
+      "y": 397,
+      "priority": 4.05,
+      "minLevel": 3,
+      "sourceVisualRegion": "ironing-station-trailing-vine-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "ironing-station-windowsill",
+      "word": "windowsill",
+      "translation": "窗台",
+      "x": 1558,
+      "y": 328,
+      "priority": 3.06,
+      "minLevel": 2,
+      "sourceVisualRegion": "ironing-station-windowsill-region",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "ironing-station-iron-a-shirt",
+      "word": "iron a shirt",
+      "translation": "熨一件衬衫"
+    },
+    {
+      "id": "ironing-station-smooth-out-a-wrinkle",
+      "word": "smooth out a wrinkle",
+      "translation": "把褶皱抚平"
+    },
+    {
+      "id": "ironing-station-turn-the-shirt-inside-out",
+      "word": "turn the shirt inside out",
+      "translation": "把衬衫翻到反面"
+    },
+    {
+      "id": "ironing-station-press-the-collar",
+      "word": "press the collar",
+      "translation": "熨平领子"
+    },
+    {
+      "id": "ironing-station-unbutton-the-cuffs",
+      "word": "unbutton the cuffs",
+      "translation": "解开袖口"
+    },
+    {
+      "id": "ironing-station-lay-the-sleeve-flat",
+      "word": "lay the sleeve flat",
+      "translation": "把袖子铺平"
+    },
+    {
+      "id": "ironing-station-spray-the-fabric-lightly",
+      "word": "spray the fabric lightly",
+      "translation": "在布料上轻轻喷水"
+    },
+    {
+      "id": "ironing-station-hang-up-the-shirt",
+      "word": "hang up the shirt",
+      "translation": "挂起衬衫"
+    },
+    {
+      "id": "ironing-station-fold-along-the-crease",
+      "word": "fold along the crease",
+      "translation": "沿折痕折叠"
+    },
+    {
+      "id": "ironing-station-check-the-care-label",
+      "word": "check the care label",
+      "translation": "查看洗护标签"
+    },
+    {
+      "id": "ironing-station-low-heat-setting",
+      "word": "low heat setting",
+      "translation": "低温档"
+    },
+    {
+      "id": "ironing-station-steam-setting",
+      "word": "steam setting",
+      "translation": "蒸汽档"
+    },
+    {
+      "id": "ironing-station-dry-iron",
+      "word": "dry iron",
+      "translation": "干熨"
+    },
+    {
+      "id": "ironing-station-heat-sensitive-fabric",
+      "word": "heat-sensitive fabric",
+      "translation": "不耐高温的面料"
+    },
+    {
+      "id": "ironing-station-pressing-cloth",
+      "word": "pressing cloth",
+      "translation": "熨烫垫布"
+    },
+    {
+      "id": "ironing-station-fill-the-water-tank",
+      "word": "fill the water tank",
+      "translation": "往水箱里加水"
+    },
+    {
+      "id": "ironing-station-empty-the-iron",
+      "word": "empty the iron",
+      "translation": "倒空熨斗里的水"
+    },
+    {
+      "id": "ironing-station-unplug-the-iron",
+      "word": "unplug the iron",
+      "translation": "拔掉熨斗插头"
+    },
+    {
+      "id": "ironing-station-let-the-iron-cool",
+      "word": "let the iron cool",
+      "translation": "让熨斗冷却"
+    },
+    {
+      "id": "ironing-station-fold-up-the-ironing-board",
+      "word": "fold up the ironing board",
+      "translation": "收起熨衣板"
+    },
+    {
+      "id": "ironing-station-mend-a-torn-seam",
+      "word": "mend a torn seam",
+      "translation": "缝补开裂的接缝"
+    },
+    {
+      "id": "ironing-station-sew-on-a-button",
+      "word": "sew on a button",
+      "translation": "缝一颗纽扣"
+    },
+    {
+      "id": "ironing-station-thread-a-needle",
+      "word": "thread a needle",
+      "translation": "穿针"
+    },
+    {
+      "id": "ironing-station-tie-a-knot",
+      "word": "tie a knot",
+      "translation": "打一个结"
+    },
+    {
+      "id": "ironing-station-measure-the-hem",
+      "word": "measure the hem",
+      "translation": "测量下摆"
+    },
+    {
+      "id": "ironing-station-shorten-the-trousers",
+      "word": "shorten the trousers",
+      "translation": "把裤脚改短"
+    },
+    {
+      "id": "ironing-station-trim-the-loose-thread",
+      "word": "trim the loose thread",
+      "translation": "剪掉多余的线头"
+    },
+    {
+      "id": "ironing-station-could-you-pass-me-the-scissors",
+      "word": "Could you pass me the scissors?",
+      "translation": "可以把剪刀递给我吗？"
+    },
+    {
+      "id": "ironing-station-this-button-is-coming-loose",
+      "word": "This button is coming loose.",
+      "translation": "这颗纽扣快掉了。"
+    },
+    {
+      "id": "ironing-station-does-this-shirt-need-ironing",
+      "word": "Does this shirt need ironing?",
+      "translation": "这件衬衫需要熨吗？"
+    },
+    {
+      "id": "ironing-station-the-iron-is-still-hot",
+      "word": "The iron is still hot.",
+      "translation": "熨斗还烫。"
+    },
+    {
+      "id": "ironing-station-where-do-the-clean-towels-go",
+      "word": "Where do the clean towels go?",
+      "translation": "干净的毛巾放哪里？"
+    }
+  ],
+  "portals": []
+}

@@ -96,12 +96,7 @@ async function enterFirstChild(page: Page, app: Locator) {
   );
   await expect
     .poll(
-      async () => {
-        if ((await app.getAttribute("data-scene-id")) !== target) {
-          await page.mouse.wheel(0, -24);
-        }
-        return app.getAttribute("data-scene-id");
-      },
+      () => app.getAttribute("data-scene-id"),
       { intervals: [220], timeout: 8_000 },
     )
     .toBe(target);
@@ -109,25 +104,89 @@ async function enterFirstChild(page: Page, app: Locator) {
   return { target: target as string, durationMs: performance.now() - started };
 }
 
+async function dispatchWheelBurstAtViewportCenter(page: Page, deltaY: number, count: number) {
+  const delivered = await page.locator(
+    `.viewer-shell:not([data-phase]) ${VIEWPORT}`,
+  ).evaluate(
+    (viewport, { wheelDeltaY, wheelCount }) => {
+      const bounds = viewport.getBoundingClientRect();
+      for (let index = 0; index < wheelCount; index += 1) {
+        viewport.dispatchEvent(new WheelEvent("wheel", {
+          bubbles: true,
+          cancelable: true,
+          clientX: bounds.left + bounds.width / 2,
+          clientY: bounds.top + bounds.height / 2,
+          deltaY: wheelDeltaY,
+          deltaMode: WheelEvent.DOM_DELTA_PIXEL,
+        }));
+      }
+      return wheelCount;
+    },
+    { wheelDeltaY: deltaY, wheelCount: count },
+  );
+  expect(delivered).toBe(count);
+}
+
+async function waitForFittedHandoff(app: Locator, sceneId: string) {
+  // Only the current navigation can restore the idle cache after its settled event.
+  await expect.poll(() => app.evaluate((root) => {
+    const shell = root.querySelector(".viewer-shell:not([data-phase])");
+    return {
+      sceneId: root.getAttribute("data-scene-id"),
+      cache: root.getAttribute("data-transition-cache"),
+      transition: root.getAttribute("data-transition-state"),
+      loading: root.getAttribute("data-scene-loading"),
+      locked: shell?.getAttribute("data-interaction-locked"),
+      scale: shell?.querySelector(".scene-surface")?.getAttribute("data-scene-scale"),
+      frozen: shell?.querySelector('[data-testid="scene-interaction-layer"]')
+        ?.getAttribute("data-motion-frozen"),
+    };
+  }), { intervals: [16, 32, 64] }).toEqual({
+    sceneId, cache: "idle", transition: "idle", loading: "false",
+    locked: "false", scale: "1.000", frozen: "false",
+  });
+}
+
 async function exitToParent(page: Page, app: Locator, parent: string) {
-  const viewport = page.locator(VIEWPORT);
+  const child = await currentScene(app);
+  const activeShell = page.locator(".viewer-shell:not([data-phase])");
+  const viewport = activeShell.locator(VIEWPORT);
+  const surface = activeShell.locator(".scene-surface");
+  await waitForFittedHandoff(app, child);
   const box = await viewport.boundingBox();
   expect(box).not.toBeNull();
   await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+
+  // Match the tested product contract: wait for the forward handoff guard,
+  // send one continuous overview gesture, then a fresh outward gesture after
+  // the required quiet gap. Polling one wheel notch every 220ms accidentally
+  // turned this into three separate animations and included the harness's
+  // polling cadence in the reported transition time.
+  await page.waitForTimeout(220);
   const started = performance.now();
-  await expect
-    .poll(
-      async () => {
-        if ((await app.getAttribute("data-scene-id")) !== parent) {
-          await page.mouse.wheel(0, 120);
-        }
-        return app.getAttribute("data-scene-id");
-      },
-      { intervals: [220], timeout: 8_000 },
-    )
-    .toBe(parent);
+  await dispatchWheelBurstAtViewportCenter(page, 240, 4);
+  await expect.poll(
+    async () => {
+      const scale = Number(await surface.getAttribute("data-scene-scale"));
+      return Number.isFinite(scale) && scale > 0 ? scale : NaN;
+    },
+    { intervals: [16, 32, 64], timeout: 4_000 },
+  ).toBeLessThanOrEqual(0.7);
+  await expect(app).toHaveAttribute("data-scene-id", child);
+  await page.waitForTimeout(220);
+  await dispatchWheelBurstAtViewportCenter(page, 240, 4);
+  await expect.poll(
+    () => app.getAttribute("data-scene-id"),
+    { intervals: [16, 32, 64], timeout: 8_000 },
+  ).toBe(parent);
   await expect(app).not.toHaveAttribute("data-scene-loading", "true");
-  return performance.now() - started;
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+  await expect(surface).toHaveAttribute("data-scene-scale", "1.000");
+  await expect(activeShell.locator("[data-testid='scene-interaction-layer']"))
+    .toHaveAttribute("data-motion-frozen", "false");
+  const durationMs = performance.now() - started;
+  await waitForFittedHandoff(app, parent);
+  return durationMs;
 }
 
 function scenarioSummary(metrics: BrowserMetricsSummary, transitionMs: number[]) {
@@ -221,7 +280,7 @@ test("scene slices stay within CPU and memory budgets", async ({ browser, page }
   const visualTransitionP95Ms = percentile(browserState.sceneTransitions, 0.95);
   const summary = {
     schemaVersion: 1,
-    gitSha: process.env.GITHUB_SHA ?? null,
+    gitSha: process.env.PERF_SOURCE_SHA ?? process.env.GITHUB_SHA ?? null,
     environment: {
       platform: process.platform,
       release: release(),
@@ -286,6 +345,7 @@ test("scene slices stay within CPU and memory budgets", async ({ browser, page }
   // Keep the measured bottleneck readable in failed-step logs even when the
   // account cannot retain Actions artifacts. This does not change any budget.
   console.log("SCENE_PERFORMANCE", JSON.stringify({
+    gitSha: summary.gitSha,
     environment: summary.environment,
     cold: summary.cold,
     result: summary.result,
@@ -344,7 +404,8 @@ test("the lexical world searches 44 shards without duplicate requests or an unbo
 
   const sampler = new BrowserMetricsSampler(browser, page);
   await sampler.start();
-  await page.getByRole("button", { name: "打开 10 个视觉领域、758 个分层入口和 10,000 个词" }).click();
+  await page.getByRole("button", { name: "打开词汇大全", exact: true }).click();
+  await page.getByRole("dialog", { name: "词汇大全", exact: true }).getByRole("button", { name: "语义地图" }).click();
   const dialog = page.getByRole("dialog", { name: "一万个词的分层探索世界" });
   await expect(dialog).toBeVisible();
   const field = dialog.getByTestId("semantic-zoom-field");

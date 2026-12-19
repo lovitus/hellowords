@@ -35,6 +35,8 @@ yarn-error.log*
 .vercel
 
 /dist/
+/public/scene-previews/
+/public/data/word-library/
 /.wrangler/
 /outputs/
 /work/

@@ -1,6 +1,6 @@
 import type { Camera, Point } from "./types";
 
-/** Existing authored LOD/portal scale ceiling on viewports with ample pixels. */
+/** Highest magnification targeted by authored vocabulary cues on a large viewport. */
 export const BASE_SCENE_CAMERA_MAX_SCALE = 4.15;
 
 /**
@@ -35,13 +35,18 @@ const positive = (value: number, name: string): number => {
   return value;
 };
 
-/** A responsive spatial ceiling that preserves both legacy LOD depth and native atlas detail. */
-export function maximumSceneCameraScale(fit: number): number {
+/** Magnification at which every authored detail tier can be reached. */
+export function sceneDetailScale(fit: number): number {
   positive(fit, "fit");
   return Math.max(
     BASE_SCENE_CAMERA_MAX_SCALE,
     NATIVE_SCENE_EFFECTIVE_MAX_SCALE / fit,
   );
+}
+
+/** Keep quarter-pixel translations representable even at the far edge of the photograph. */
+export function cameraPrecisionLimit(fit: number, width: number, height: number): number {
+  return Number.MAX_SAFE_INTEGER / (4 * fit * Math.max(width, height));
 }
 
 export function clamp(value: number, minimum: number, maximum: number): number {
@@ -128,6 +133,24 @@ export function zoomAndClampCamera(
   bounds: CameraClampBounds,
 ): Camera {
   return clampCamera(zoomCameraAboutPoint(camera, nextScale, point), bounds);
+}
+
+/** Use the same scale change to project the image and its origin about the zoom point. */
+export function interpolateZoomCamera(from: Camera, to: Camera, progress: number): Camera {
+  assertCamera(from);
+  assertCamera(to);
+  finite(progress, "progress");
+  if (progress <= 0) return { ...from };
+  if (progress >= 1) return { ...to };
+  const logRatio = Math.log(to.scale / from.scale);
+  const logStep = logRatio * progress;
+  // A pure pan has no zoom point. expm1 keeps the ratio accurate for small wheel steps.
+  const panProgress = logRatio === 0 ? progress : Math.expm1(logStep) / Math.expm1(logRatio);
+  return {
+    x: from.x + (to.x - from.x) * panProgress,
+    y: from.y + (to.y - from.y) * panProgress,
+    scale: from.scale * Math.exp(logStep),
+  };
 }
 
 /**

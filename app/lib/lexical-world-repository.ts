@@ -548,7 +548,10 @@ export class LexicalWorldRepository {
               .filter(Boolean)
               .map((path) => resolvePath(path, manifest.source.semanticManifest));
             const groups = await Promise.all(paths.map((path) => this.loadSemanticShard(path)));
-            const unique = new Map(groups.flat().map((word) => [word.id, word]));
+            const unique = new Map<string, LexicalWord>();
+            for (const group of groups) {
+              for (const word of group) unique.set(word.id, word);
+            }
             return [...unique.values()];
           }))
         .catch((error) => {

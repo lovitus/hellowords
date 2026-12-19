@@ -1,0 +1,3020 @@
+{
+  "id": "office-break-room",
+  "title": "Office break room",
+  "translation": "写字楼休息区",
+  "subtitle": "Kitchenette appliances, drinks, dishes, pantry storage, seating and recycling",
+  "asset": "/scenes/office-break-room-premium-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "office-building",
+  "visualRegions": [
+    {
+      "id": "office-break-room-region-open-refrigerator",
+      "description": "open refrigerator in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 440,
+      "y": 150.5,
+      "width": 24,
+      "height": 31
+    },
+    {
+      "id": "office-break-room-region-refrigerator-body",
+      "description": "refrigerator body in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 295.5,
+      "y": 385.5,
+      "width": 35,
+      "height": 7
+    },
+    {
+      "id": "office-break-room-region-refrigerator-door",
+      "description": "open fridge door in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 203,
+      "y": 212.5,
+      "width": 8,
+      "height": 25
+    },
+    {
+      "id": "office-break-room-region-upper-door-shelf",
+      "description": "upper door shelf in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 220.5,
+      "y": 106,
+      "width": 7,
+      "height": 16
+    },
+    {
+      "id": "office-break-room-region-middle-door-shelf",
+      "description": "middle door shelf in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 229.5,
+      "y": 192.5,
+      "width": 19,
+      "height": 7
+    },
+    {
+      "id": "office-break-room-region-lower-door-shelf",
+      "description": "lower door shelf in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 224.5,
+      "y": 302.5,
+      "width": 19,
+      "height": 11
+    },
+    {
+      "id": "office-break-room-region-top-refrigerator-rack",
+      "description": "top refrigerator rack in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 294,
+      "y": 171.5,
+      "width": 26,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-middle-refrigerator-rack",
+      "description": "middle refrigerator rack in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 352,
+      "y": 230.5,
+      "width": 32,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-green-produce-container-rim",
+      "description": "green produce-container rim in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 310.5,
+      "y": 199.5,
+      "width": 23,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-transparent-produce-drawer",
+      "description": "transparent produce drawer in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 380,
+      "y": 318.5,
+      "width": 16,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-refrigerator-gasket",
+      "description": "refrigerator gasket in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 188,
+      "y": 217.5,
+      "width": 4,
+      "height": 33
+    },
+    {
+      "id": "office-break-room-region-refrigerator-handle",
+      "description": "fridge door handle in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 168.5,
+      "y": 236.5,
+      "width": 3,
+      "height": 33
+    },
+    {
+      "id": "office-break-room-region-orange-drink-bottle",
+      "description": "bottled orange drink in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 316,
+      "y": 133.5,
+      "width": 14,
+      "height": 23
+    },
+    {
+      "id": "office-break-room-region-upper-door-shelf-front-rail",
+      "description": "upper door-shelf front rail in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 244,
+      "y": 127.5,
+      "width": 28,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-clear-food-jar",
+      "description": "clear food jar in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 388,
+      "y": 138.5,
+      "width": 10,
+      "height": 21
+    },
+    {
+      "id": "office-break-room-region-food-jar-lid",
+      "description": "food-jar lid in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 387,
+      "y": 120.5,
+      "width": 12,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-small-storage-tub",
+      "description": "small storage tub in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 368,
+      "y": 223.5,
+      "width": 20,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-storage-tub-lid",
+      "description": "storage-tub lid in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 371,
+      "y": 214,
+      "width": 18,
+      "height": 2
+    },
+    {
+      "id": "office-break-room-region-green-produce-container",
+      "description": "green produce container in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 316.5,
+      "y": 212,
+      "width": 21,
+      "height": 8
+    },
+    {
+      "id": "office-break-room-region-red-produce-container",
+      "description": "red produce container in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 368.5,
+      "y": 205,
+      "width": 23,
+      "height": 6
+    },
+    {
+      "id": "office-break-room-region-green-apple",
+      "description": "green-skinned apple in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 373,
+      "y": 340,
+      "width": 14,
+      "height": 12
+    },
+    {
+      "id": "office-break-room-region-red-apple",
+      "description": "red-skinned apple in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 326.5,
+      "y": 334.5,
+      "width": 11,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-yellow-fruit",
+      "description": "yellow fruit in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 305,
+      "y": 331.5,
+      "width": 8,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-refrigerator-side-panel",
+      "description": "fridge side panel in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 459,
+      "y": 283.5,
+      "width": 18,
+      "height": 29
+    },
+    {
+      "id": "office-break-room-region-refrigerator-top-edge",
+      "description": "refrigerator top edge in the refrigerator and stored food area",
+      "kind": "object",
+      "x": 334,
+      "y": 62.5,
+      "width": 30,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-drip-coffee-maker",
+      "description": "drip coffee maker in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 585.5,
+      "y": 237.5,
+      "width": 7,
+      "height": 23
+    },
+    {
+      "id": "office-break-room-region-coffee-maker-top-lid",
+      "description": "coffee-maker top lid in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 551.5,
+      "y": 226,
+      "width": 31,
+      "height": 4
+    },
+    {
+      "id": "office-break-room-region-coffee-carafe",
+      "description": "coffee carafe in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 552,
+      "y": 289,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "office-break-room-region-carafe-glass-body",
+      "description": "carafe glass body in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 550,
+      "y": 279.5,
+      "width": 6,
+      "height": 9
+    },
+    {
+      "id": "office-break-room-region-carafe-handle",
+      "description": "carafe handle in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 526,
+      "y": 284,
+      "width": 4,
+      "height": 12
+    },
+    {
+      "id": "office-break-room-region-carafe-lid",
+      "description": "carafe lid in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 552.5,
+      "y": 269.5,
+      "width": 15,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-coffee-maker-warming-plate",
+      "description": "coffee-maker warming plate in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 543,
+      "y": 316.5,
+      "width": 24,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-coffee-maker-base",
+      "description": "coffee-maker base in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 565,
+      "y": 326,
+      "width": 16,
+      "height": 4
+    },
+    {
+      "id": "office-break-room-region-electric-kettle",
+      "description": "electric kettle in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 640.5,
+      "y": 282,
+      "width": 15,
+      "height": 22
+    },
+    {
+      "id": "office-break-room-region-kettle-spout",
+      "description": "kettle pouring lip in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 620,
+      "y": 259,
+      "width": 4,
+      "height": 6
+    },
+    {
+      "id": "office-break-room-region-kettle-handle",
+      "description": "kettle grip in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 675,
+      "y": 279,
+      "width": 4,
+      "height": 10
+    },
+    {
+      "id": "office-break-room-region-kettle-lid",
+      "description": "kettle top in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 633.5,
+      "y": 256.5,
+      "width": 13,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-dark-ceramic-mug",
+      "description": "dark ceramic mug in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 595,
+      "y": 308.5,
+      "width": 14,
+      "height": 17
+    },
+    {
+      "id": "office-break-room-region-mug-handle",
+      "description": "ceramic mug handle in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 612.5,
+      "y": 312.5,
+      "width": 3,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-white-mug",
+      "description": "white mug in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 770.5,
+      "y": 105.5,
+      "width": 15,
+      "height": 13
+    },
+    {
+      "id": "office-break-room-region-stacked-paper-cups",
+      "description": "stacked paper cups in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 702,
+      "y": 269,
+      "width": 18,
+      "height": 16
+    },
+    {
+      "id": "office-break-room-region-paper-cup-rim",
+      "description": "paper-cup rim in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 706,
+      "y": 240,
+      "width": 12,
+      "height": 2
+    },
+    {
+      "id": "office-break-room-region-tea-packet-tray",
+      "description": "tea packet tray in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 710.5,
+      "y": 324.5,
+      "width": 45,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-tea-sachet",
+      "description": "tea sachet in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 710.5,
+      "y": 310.5,
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "office-break-room-region-clear-dry-goods-jar",
+      "description": "clear dry-goods jar in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 915.5,
+      "y": 96.5,
+      "width": 19,
+      "height": 17
+    },
+    {
+      "id": "office-break-room-region-open-drink-shelf",
+      "description": "open drink shelf in the coffee and hot drinks area",
+      "kind": "object",
+      "x": 794.5,
+      "y": 133.5,
+      "width": 33,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-sink",
+      "description": "kitchenette sink in the sink and dishwashing area",
+      "kind": "object",
+      "x": 833,
+      "y": 335.5,
+      "width": 28,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-sink-basin",
+      "description": "shallow sink basin in the sink and dishwashing area",
+      "kind": "object",
+      "x": 887,
+      "y": 335.5,
+      "width": 14,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-sink-rim",
+      "description": "sink rim in the sink and dishwashing area",
+      "kind": "object",
+      "x": 798,
+      "y": 333,
+      "width": 12,
+      "height": 2
+    },
+    {
+      "id": "office-break-room-region-gooseneck-faucet",
+      "description": "gooseneck faucet in the sink and dishwashing area",
+      "kind": "object",
+      "x": 869,
+      "y": 231,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "office-break-room-region-faucet-spout",
+      "description": "tap spout in the sink and dishwashing area",
+      "kind": "object",
+      "x": 857,
+      "y": 269,
+      "width": 4,
+      "height": 6
+    },
+    {
+      "id": "office-break-room-region-faucet-lever",
+      "description": "faucet lever in the sink and dishwashing area",
+      "kind": "object",
+      "x": 899,
+      "y": 296,
+      "width": 2,
+      "height": 10
+    },
+    {
+      "id": "office-break-room-region-faucet-base",
+      "description": "kitchen tap base in the sink and dishwashing area",
+      "kind": "object",
+      "x": 877,
+      "y": 319,
+      "width": 6,
+      "height": 10
+    },
+    {
+      "id": "office-break-room-region-liquid-soap-dispenser",
+      "description": "liquid-soap dispenser in the sink and dishwashing area",
+      "kind": "object",
+      "x": 821,
+      "y": 301,
+      "width": 12,
+      "height": 20
+    },
+    {
+      "id": "office-break-room-region-soap-pump-head",
+      "description": "soap-pump head in the sink and dishwashing area",
+      "kind": "object",
+      "x": 820,
+      "y": 277.5,
+      "width": 12,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-dish-drying-rack",
+      "description": "dish-drying rack in the sink and dishwashing area",
+      "kind": "object",
+      "x": 951.5,
+      "y": 325.5,
+      "width": 23,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-rack-wire-divider",
+      "description": "rack wire divider in the sink and dishwashing area",
+      "kind": "object",
+      "x": 965,
+      "y": 315.5,
+      "width": 2,
+      "height": 7
+    },
+    {
+      "id": "office-break-room-region-upright-dinner-plate",
+      "description": "upright dinner plate in the sink and dishwashing area",
+      "kind": "object",
+      "x": 1017,
+      "y": 274,
+      "width": 10,
+      "height": 20
+    },
+    {
+      "id": "office-break-room-region-second-dinner-plate",
+      "description": "second dinner plate in the sink and dishwashing area",
+      "kind": "object",
+      "x": 994.5,
+      "y": 268,
+      "width": 3,
+      "height": 18
+    },
+    {
+      "id": "office-break-room-region-dish-rack-base-wires",
+      "description": "dish rack base wires in the sink and dishwashing area",
+      "kind": "object",
+      "x": 1049.5,
+      "y": 324,
+      "width": 13,
+      "height": 2
+    },
+    {
+      "id": "office-break-room-region-striped-dish-towel",
+      "description": "striped dish towel in the sink and dishwashing area",
+      "kind": "object",
+      "x": 939.5,
+      "y": 353,
+      "width": 17,
+      "height": 26
+    },
+    {
+      "id": "office-break-room-region-towel-edge",
+      "description": "towel edge in the sink and dishwashing area",
+      "kind": "object",
+      "x": 964,
+      "y": 393.5,
+      "width": 8,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-stainless-dishwasher",
+      "description": "stainless dishwasher in the sink and dishwashing area",
+      "kind": "object",
+      "x": 1083.5,
+      "y": 479,
+      "width": 39,
+      "height": 28
+    },
+    {
+      "id": "office-break-room-region-dishwasher-door",
+      "description": "dishwasher door in the sink and dishwashing area",
+      "kind": "object",
+      "x": 1013,
+      "y": 449.5,
+      "width": 30,
+      "height": 25
+    },
+    {
+      "id": "office-break-room-region-dishwasher-handle",
+      "description": "dishwasher handle in the sink and dishwashing area",
+      "kind": "object",
+      "x": 1043,
+      "y": 384,
+      "width": 50,
+      "height": 6
+    },
+    {
+      "id": "office-break-room-region-dishwasher-kickplate",
+      "description": "dishwasher kickplate in the sink and dishwashing area",
+      "kind": "object",
+      "x": 1048,
+      "y": 600,
+      "width": 50,
+      "height": 6
+    },
+    {
+      "id": "office-break-room-region-sink-base-cabinet-door",
+      "description": "sink-base cabinet door in the sink and dishwashing area",
+      "kind": "object",
+      "x": 862.5,
+      "y": 467,
+      "width": 33,
+      "height": 36
+    },
+    {
+      "id": "office-break-room-region-sink-base-cabinet-pull",
+      "description": "sink-base cabinet pull in the sink and dishwashing area",
+      "kind": "object",
+      "x": 847,
+      "y": 432.5,
+      "width": 4,
+      "height": 21
+    },
+    {
+      "id": "office-break-room-region-backsplash-tile",
+      "description": "ceramic backsplash tile in the sink and dishwashing area",
+      "kind": "object",
+      "x": 828,
+      "y": 228,
+      "width": 22,
+      "height": 10
+    },
+    {
+      "id": "office-break-room-region-countertop-microwave",
+      "description": "countertop microwave in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1110,
+      "y": 250.5,
+      "width": 30,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-microwave-door",
+      "description": "microwave door in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1109,
+      "y": 286.5,
+      "width": 8,
+      "height": 21
+    },
+    {
+      "id": "office-break-room-region-microwave-viewing-window",
+      "description": "microwave viewing window in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1143,
+      "y": 285.5,
+      "width": 36,
+      "height": 17
+    },
+    {
+      "id": "office-break-room-region-microwave-handle",
+      "description": "microwave handle in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1212.5,
+      "y": 283,
+      "width": 5,
+      "height": 24
+    },
+    {
+      "id": "office-break-room-region-microwave-keypad",
+      "description": "microwave keypad in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1231.5,
+      "y": 288,
+      "width": 9,
+      "height": 22
+    },
+    {
+      "id": "office-break-room-region-small-toaster-oven",
+      "description": "small toaster oven in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1275,
+      "y": 326.5,
+      "width": 10,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-toaster-oven-glass-door",
+      "description": "toaster-oven glass door in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1311.5,
+      "y": 283.5,
+      "width": 31,
+      "height": 7
+    },
+    {
+      "id": "office-break-room-region-toaster-oven-handle",
+      "description": "toaster-oven handle in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1299,
+      "y": 270.5,
+      "width": 44,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-toaster-oven-control-dial",
+      "description": "toaster-oven control dial in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1382.5,
+      "y": 301.5,
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": "office-break-room-region-toaster-oven-rack",
+      "description": "toaster-oven rack in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1307.5,
+      "y": 304,
+      "width": 37,
+      "height": 2
+    },
+    {
+      "id": "office-break-room-region-snack-glass-jar",
+      "description": "snack glass jar in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1439,
+      "y": 288.5,
+      "width": 24,
+      "height": 9
+    },
+    {
+      "id": "office-break-room-region-jar-lid",
+      "description": "snack canister lid in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1439.5,
+      "y": 280.5,
+      "width": 27,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-orange-dry-snacks",
+      "description": "orange dry snacks in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1450.5,
+      "y": 306.5,
+      "width": 17,
+      "height": 15
+    },
+    {
+      "id": "office-break-room-region-second-pantry-jar",
+      "description": "second pantry jar in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1483.5,
+      "y": 299.5,
+      "width": 11,
+      "height": 15
+    },
+    {
+      "id": "office-break-room-region-second-pantry-jar-lid",
+      "description": "second pantry jar lid in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1486,
+      "y": 278.5,
+      "width": 24,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-countertop-fruit-bowl",
+      "description": "countertop fruit bowl in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1557,
+      "y": 333,
+      "width": 28,
+      "height": 10
+    },
+    {
+      "id": "office-break-room-region-lemon-in-fruit-bowl",
+      "description": "lemon in fruit bowl in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1579,
+      "y": 312.5,
+      "width": 10,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-hanging-wooden-board",
+      "description": "hanging wooden board in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1542,
+      "y": 241.5,
+      "width": 18,
+      "height": 29
+    },
+    {
+      "id": "office-break-room-region-wooden-chopping-board-edge",
+      "description": "wooden chopping-board edge in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1522.5,
+      "y": 255.5,
+      "width": 3,
+      "height": 29
+    },
+    {
+      "id": "office-break-room-region-countertop-front-edge",
+      "description": "countertop front edge in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1265.5,
+      "y": 349.5,
+      "width": 61,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-small-glass-snack-jar",
+      "description": "small glass snack jar in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1507.5,
+      "y": 310,
+      "width": 19,
+      "height": 18
+    },
+    {
+      "id": "office-break-room-region-snack-jar-lid",
+      "description": "snack-jar lid in the microwave and snack counter area",
+      "kind": "object",
+      "x": 1504,
+      "y": 297.5,
+      "width": 20,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-left-dining-table",
+      "description": "left dining table in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 421.5,
+      "y": 518.5,
+      "width": 51,
+      "height": 19
+    },
+    {
+      "id": "office-break-room-region-left-table-top",
+      "description": "left table top in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 192,
+      "y": 546,
+      "width": 46,
+      "height": 18
+    },
+    {
+      "id": "office-break-room-region-left-table-front-edge",
+      "description": "left table front edge in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 372.5,
+      "y": 621.5,
+      "width": 35,
+      "height": 7
+    },
+    {
+      "id": "office-break-room-region-left-table-side-edge",
+      "description": "left table side edge in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 618.5,
+      "y": 589.5,
+      "width": 13,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-table-corner",
+      "description": "dining table corner in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 485.5,
+      "y": 629,
+      "width": 9,
+      "height": 6
+    },
+    {
+      "id": "office-break-room-region-table-pedestal-leg",
+      "description": "table pedestal leg in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 681.5,
+      "y": 699,
+      "width": 13,
+      "height": 44
+    },
+    {
+      "id": "office-break-room-region-table-leg-foot",
+      "description": "table leg base in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 681.5,
+      "y": 865,
+      "width": 11,
+      "height": 6
+    },
+    {
+      "id": "office-break-room-region-front-left-dining-chair",
+      "description": "front-left dining chair in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 225,
+      "y": 667.5,
+      "width": 24,
+      "height": 31
+    },
+    {
+      "id": "office-break-room-region-front-left-chair-back",
+      "description": "front-left chair back in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 175.5,
+      "y": 651.5,
+      "width": 21,
+      "height": 23
+    },
+    {
+      "id": "office-break-room-region-front-left-chair-seat",
+      "description": "front-left chair seat in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 292,
+      "y": 795,
+      "width": 34,
+      "height": 20
+    },
+    {
+      "id": "office-break-room-region-front-left-chair-frame",
+      "description": "front-left chair frame in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 351,
+      "y": 777.5,
+      "width": 6,
+      "height": 19
+    },
+    {
+      "id": "office-break-room-region-front-left-chair-leg",
+      "description": "front-left chair leg in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 125.5,
+      "y": 862.5,
+      "width": 5,
+      "height": 21
+    },
+    {
+      "id": "office-break-room-region-centre-upholstered-chair",
+      "description": "centre upholstered chair in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 545,
+      "y": 498,
+      "width": 26,
+      "height": 18
+    },
+    {
+      "id": "office-break-room-region-centre-chair-backrest",
+      "description": "centre chair backrest in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 591,
+      "y": 486.5,
+      "width": 34,
+      "height": 15
+    },
+    {
+      "id": "office-break-room-region-centre-chair-seat",
+      "description": "centre chair seat in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 560,
+      "y": 643,
+      "width": 26,
+      "height": 10
+    },
+    {
+      "id": "office-break-room-region-chair-fabric-surface",
+      "description": "chair fabric surface in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 621,
+      "y": 507,
+      "width": 12,
+      "height": 10
+    },
+    {
+      "id": "office-break-room-region-right-round-table",
+      "description": "right round table in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 1446.5,
+      "y": 409.5,
+      "width": 29,
+      "height": 11
+    },
+    {
+      "id": "office-break-room-region-round-tabletop-edge",
+      "description": "round tabletop edge in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 1396.5,
+      "y": 433.5,
+      "width": 21,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-round-table-pedestal",
+      "description": "round-table pedestal in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 1437,
+      "y": 469,
+      "width": 10,
+      "height": 36
+    },
+    {
+      "id": "office-break-room-region-bar-stool-seat",
+      "description": "padded stool seat in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 1345.5,
+      "y": 526.5,
+      "width": 33,
+      "height": 13
+    },
+    {
+      "id": "office-break-room-region-bar-stool-back",
+      "description": "bar stool back in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 1278,
+      "y": 489.5,
+      "width": 12,
+      "height": 7
+    },
+    {
+      "id": "office-break-room-region-bar-stool-footrest",
+      "description": "bar stool footrest in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 1366,
+      "y": 737.5,
+      "width": 14,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-blue-recycling-bin",
+      "description": "open recycling bin in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 1476.5,
+      "y": 653,
+      "width": 21,
+      "height": 34
+    },
+    {
+      "id": "office-break-room-region-grey-waste-bin",
+      "description": "gray trash bin in the tables, chairs and recycling area",
+      "kind": "object",
+      "x": 1555,
+      "y": 677.5,
+      "width": 24,
+      "height": 33
+    },
+    {
+      "id": "office-break-room-region-upper-cabinet-run",
+      "description": "upper cabinet run in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 1289.5,
+      "y": 65.5,
+      "width": 71,
+      "height": 43
+    },
+    {
+      "id": "office-break-room-region-left-upper-cabinet-door",
+      "description": "left upper cabinet door in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 1112,
+      "y": 60.5,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "office-break-room-region-right-upper-cabinet-door",
+      "description": "right upper cabinet door in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 1420,
+      "y": 67.5,
+      "width": 42,
+      "height": 37
+    },
+    {
+      "id": "office-break-room-region-upper-cabinet-pull",
+      "description": "upper cabinet pull in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 1187.5,
+      "y": 134.5,
+      "width": 3,
+      "height": 17
+    },
+    {
+      "id": "office-break-room-region-second-upper-cabinet-pull",
+      "description": "second upper cabinet pull in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 1497.5,
+      "y": 137,
+      "width": 3,
+      "height": 18
+    },
+    {
+      "id": "office-break-room-region-open-wall-shelf",
+      "description": "open wall shelf in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 843,
+      "y": 134.5,
+      "width": 32,
+      "height": 5
+    },
+    {
+      "id": "office-break-room-region-shelf-glass-canister",
+      "description": "shelf glass canister in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 953.5,
+      "y": 92,
+      "width": 19,
+      "height": 20
+    },
+    {
+      "id": "office-break-room-region-shelf-white-mug",
+      "description": "shelf white mug in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 713,
+      "y": 107,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "office-break-room-region-shelf-green-plant",
+      "description": "shelf green plant in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 566,
+      "y": 39,
+      "width": 26,
+      "height": 14
+    },
+    {
+      "id": "office-break-room-region-hanging-plant-leaf",
+      "description": "hanging plant leaf in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 619,
+      "y": 146,
+      "width": 8,
+      "height": 10
+    },
+    {
+      "id": "office-break-room-region-plant-pot",
+      "description": "metal plant pot in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 576,
+      "y": 104.5,
+      "width": 12,
+      "height": 17
+    },
+    {
+      "id": "office-break-room-region-countertop-herb-pot",
+      "description": "countertop herb pot in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 496,
+      "y": 299,
+      "width": 14,
+      "height": 18
+    },
+    {
+      "id": "office-break-room-region-herb-pot-leaves",
+      "description": "herb-pot leaves in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 493,
+      "y": 265,
+      "width": 10,
+      "height": 8
+    },
+    {
+      "id": "office-break-room-region-lower-cabinet-bank",
+      "description": "lower cabinet bank in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 736,
+      "y": 439,
+      "width": 34,
+      "height": 40
+    },
+    {
+      "id": "office-break-room-region-left-lower-cabinet-door",
+      "description": "left lower cabinet door in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 500,
+      "y": 417.5,
+      "width": 22,
+      "height": 23
+    },
+    {
+      "id": "office-break-room-region-lower-cabinet-drawer",
+      "description": "lower cabinet drawer in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 650,
+      "y": 372,
+      "width": 32,
+      "height": 14
+    },
+    {
+      "id": "office-break-room-region-lower-drawer-pull",
+      "description": "drawer bar pull in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 615,
+      "y": 364.5,
+      "width": 24,
+      "height": 3
+    },
+    {
+      "id": "office-break-room-region-cabinet-door-pull",
+      "description": "cabinet door pull in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 572,
+      "y": 427,
+      "width": 4,
+      "height": 20
+    },
+    {
+      "id": "office-break-room-region-cabinet-toe-kick",
+      "description": "cabinet toe-kick in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 882,
+      "y": 587,
+      "width": 42,
+      "height": 8
+    },
+    {
+      "id": "office-break-room-region-countertop-backsplash",
+      "description": "countertop backsplash in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 735,
+      "y": 211,
+      "width": 32,
+      "height": 12
+    },
+    {
+      "id": "office-break-room-region-counter-splashback-grout",
+      "description": "counter splashback grout in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 790.5,
+      "y": 240,
+      "width": 19,
+      "height": 2
+    },
+    {
+      "id": "office-break-room-region-under-cabinet-light-strip",
+      "description": "under-cabinet light strip in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 890,
+      "y": 144,
+      "width": 36,
+      "height": 2
+    },
+    {
+      "id": "office-break-room-region-lower-cabinet-door-seam",
+      "description": "lower-cabinet door seam in the cabinetry, plants and pantry area",
+      "kind": "object",
+      "x": 700,
+      "y": 462,
+      "width": 2,
+      "height": 38
+    },
+    {
+      "id": "portal-office-refrigerator-interior",
+      "description": "Lit ceiling at the top of the open refrigerator compartment.",
+      "kind": "object",
+      "x": 344,
+      "y": 77,
+      "width": 56,
+      "height": 21
+    },
+    {
+      "id": "portal-office-coffee-station",
+      "description": "Brushed metal face on the upper left of the drip brewer, above its glass pot.",
+      "kind": "object",
+      "x": 536,
+      "y": 230,
+      "width": 33,
+      "height": 29
+    },
+    {
+      "id": "portal-office-tea-station",
+      "description": "Orange packet at the right-hand end of the wooden tea organizer.",
+      "kind": "object",
+      "x": 743,
+      "y": 300,
+      "width": 16,
+      "height": 19
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "office-break-room-zone-refrigerator-and-stored-food",
+      "title": "Refrigerator and stored food",
+      "translation": "冰箱与储存食物",
+      "description": "Explore the open refrigerator, its visible racks and containers, and the clearly pictured produce and bottles.",
+      "x": 145,
+      "y": 38,
+      "width": 345,
+      "height": 363,
+      "targetScale": 2.55,
+      "labelIds": [
+        "office-break-room-open-refrigerator",
+        "office-break-room-refrigerator-body",
+        "office-break-room-refrigerator-door",
+        "office-break-room-upper-door-shelf",
+        "office-break-room-middle-door-shelf",
+        "office-break-room-lower-door-shelf",
+        "office-break-room-top-refrigerator-rack",
+        "office-break-room-middle-refrigerator-rack",
+        "office-break-room-green-produce-container-rim",
+        "office-break-room-transparent-produce-drawer",
+        "office-break-room-refrigerator-gasket",
+        "office-break-room-refrigerator-handle",
+        "office-break-room-orange-drink-bottle",
+        "office-break-room-upper-door-shelf-front-rail",
+        "office-break-room-clear-food-jar",
+        "office-break-room-food-jar-lid",
+        "office-break-room-small-storage-tub",
+        "office-break-room-storage-tub-lid",
+        "office-break-room-green-produce-container",
+        "office-break-room-red-produce-container",
+        "office-break-room-green-apple",
+        "office-break-room-red-apple",
+        "office-break-room-yellow-fruit",
+        "office-break-room-refrigerator-side-panel",
+        "office-break-room-refrigerator-top-edge"
+      ]
+    },
+    {
+      "id": "office-break-room-zone-coffee-and-hot-drinks",
+      "title": "Coffee and hot drinks",
+      "translation": "咖啡与热饮",
+      "description": "Inspect the drip coffee maker, glass carafe, kettle, mugs, stacked cups, tea packets and the shelf above.",
+      "x": 460,
+      "y": 53,
+      "width": 595,
+      "height": 298,
+      "targetScale": 2.55,
+      "labelIds": [
+        "office-break-room-drip-coffee-maker",
+        "office-break-room-coffee-maker-top-lid",
+        "office-break-room-coffee-carafe",
+        "office-break-room-carafe-glass-body",
+        "office-break-room-carafe-handle",
+        "office-break-room-carafe-lid",
+        "office-break-room-coffee-maker-warming-plate",
+        "office-break-room-coffee-maker-base",
+        "office-break-room-electric-kettle",
+        "office-break-room-kettle-spout",
+        "office-break-room-kettle-handle",
+        "office-break-room-kettle-lid",
+        "office-break-room-dark-ceramic-mug",
+        "office-break-room-mug-handle",
+        "office-break-room-white-mug",
+        "office-break-room-stacked-paper-cups",
+        "office-break-room-paper-cup-rim",
+        "office-break-room-tea-packet-tray",
+        "office-break-room-tea-sachet",
+        "office-break-room-clear-dry-goods-jar",
+        "office-break-room-open-drink-shelf"
+      ]
+    },
+    {
+      "id": "office-break-room-zone-sink-and-dishwashing",
+      "title": "Sink and dishwashing",
+      "translation": "水槽与餐具清洗",
+      "description": "Explore the sink, faucet, soap dispenser, dish rack, plates, towel, countertop and dishwasher front.",
+      "x": 773,
+      "y": 202,
+      "width": 380,
+      "height": 420,
+      "targetScale": 2.6,
+      "labelIds": [
+        "office-break-room-sink",
+        "office-break-room-sink-basin",
+        "office-break-room-sink-rim",
+        "office-break-room-gooseneck-faucet",
+        "office-break-room-faucet-spout",
+        "office-break-room-faucet-lever",
+        "office-break-room-faucet-base",
+        "office-break-room-liquid-soap-dispenser",
+        "office-break-room-soap-pump-head",
+        "office-break-room-dish-drying-rack",
+        "office-break-room-rack-wire-divider",
+        "office-break-room-upright-dinner-plate",
+        "office-break-room-second-dinner-plate",
+        "office-break-room-dish-rack-base-wires",
+        "office-break-room-striped-dish-towel",
+        "office-break-room-towel-edge",
+        "office-break-room-stainless-dishwasher",
+        "office-break-room-dishwasher-door",
+        "office-break-room-dishwasher-handle",
+        "office-break-room-dishwasher-kickplate",
+        "office-break-room-sink-base-cabinet-door",
+        "office-break-room-sink-base-cabinet-pull",
+        "office-break-room-backsplash-tile"
+      ]
+    },
+    {
+      "id": "office-break-room-zone-microwave-and-snack-counter",
+      "title": "Microwave and snack counter",
+      "translation": "微波炉与零食台面",
+      "description": "Inspect the microwave, small toaster oven, counter-top jars and bowls, fruit and wall-mounted chopping board.",
+      "x": 1081,
+      "y": 192,
+      "width": 519,
+      "height": 183,
+      "targetScale": 2.6,
+      "labelIds": [
+        "office-break-room-countertop-microwave",
+        "office-break-room-microwave-door",
+        "office-break-room-microwave-viewing-window",
+        "office-break-room-microwave-handle",
+        "office-break-room-microwave-keypad",
+        "office-break-room-small-toaster-oven",
+        "office-break-room-toaster-oven-glass-door",
+        "office-break-room-toaster-oven-handle",
+        "office-break-room-toaster-oven-control-dial",
+        "office-break-room-toaster-oven-rack",
+        "office-break-room-snack-glass-jar",
+        "office-break-room-jar-lid",
+        "office-break-room-orange-dry-snacks",
+        "office-break-room-second-pantry-jar",
+        "office-break-room-second-pantry-jar-lid",
+        "office-break-room-countertop-fruit-bowl",
+        "office-break-room-lemon-in-fruit-bowl",
+        "office-break-room-hanging-wooden-board",
+        "office-break-room-wooden-chopping-board-edge",
+        "office-break-room-countertop-front-edge",
+        "office-break-room-small-glass-snack-jar",
+        "office-break-room-snack-jar-lid"
+      ]
+    },
+    {
+      "id": "office-break-room-zone-tables-chairs-and-recycling",
+      "title": "Tables, chairs and recycling",
+      "translation": "桌椅与回收设施",
+      "description": "Explore the dining tables, upholstered chairs, bar stools, waste and recycling bins, plants and open floor.",
+      "x": 0,
+      "y": 390,
+      "width": 1600,
+      "height": 510,
+      "targetScale": 2.45,
+      "labelIds": [
+        "office-break-room-left-dining-table",
+        "office-break-room-left-table-top",
+        "office-break-room-left-table-front-edge",
+        "office-break-room-left-table-side-edge",
+        "office-break-room-table-corner",
+        "office-break-room-table-pedestal-leg",
+        "office-break-room-table-leg-foot",
+        "office-break-room-front-left-dining-chair",
+        "office-break-room-front-left-chair-back",
+        "office-break-room-front-left-chair-seat",
+        "office-break-room-front-left-chair-frame",
+        "office-break-room-front-left-chair-leg",
+        "office-break-room-centre-upholstered-chair",
+        "office-break-room-centre-chair-backrest",
+        "office-break-room-centre-chair-seat",
+        "office-break-room-chair-fabric-surface",
+        "office-break-room-right-round-table",
+        "office-break-room-round-tabletop-edge",
+        "office-break-room-round-table-pedestal",
+        "office-break-room-bar-stool-seat",
+        "office-break-room-bar-stool-back",
+        "office-break-room-bar-stool-footrest",
+        "office-break-room-blue-recycling-bin",
+        "office-break-room-grey-waste-bin"
+      ]
+    },
+    {
+      "id": "office-break-room-zone-cabinetry-plants-and-pantry",
+      "title": "Cabinetry, plants and pantry",
+      "translation": "橱柜、绿植与食品储藏",
+      "description": "Inspect the upper and lower cabinets, shelf jars, houseplants, counter fittings and visible storage surfaces.",
+      "x": 422,
+      "y": 0,
+      "width": 1135,
+      "height": 622,
+      "targetScale": 2.5,
+      "labelIds": [
+        "office-break-room-upper-cabinet-run",
+        "office-break-room-left-upper-cabinet-door",
+        "office-break-room-right-upper-cabinet-door",
+        "office-break-room-upper-cabinet-pull",
+        "office-break-room-second-upper-cabinet-pull",
+        "office-break-room-open-wall-shelf",
+        "office-break-room-shelf-glass-canister",
+        "office-break-room-shelf-white-mug",
+        "office-break-room-shelf-green-plant",
+        "office-break-room-hanging-plant-leaf",
+        "office-break-room-plant-pot",
+        "office-break-room-countertop-herb-pot",
+        "office-break-room-herb-pot-leaves",
+        "office-break-room-lower-cabinet-bank",
+        "office-break-room-left-lower-cabinet-door",
+        "office-break-room-lower-cabinet-drawer",
+        "office-break-room-lower-drawer-pull",
+        "office-break-room-cabinet-door-pull",
+        "office-break-room-cabinet-toe-kick",
+        "office-break-room-countertop-backsplash",
+        "office-break-room-counter-splashback-grout",
+        "office-break-room-under-cabinet-light-strip",
+        "office-break-room-lower-cabinet-door-seam"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/office-break-room-premium-v1.jpg",
+    "reviewedAssetSha256": "1fe63b2f3ca69e6a33f655c583c01655118ad4400b8b0d95342f04ab75f0f53d",
+    "rationale": "Distinct parts are located on the final break-room photograph. Occluded fittings and items that cannot be distinguished at this distance are included in the room index.",
+    "previousLabelCount": 150,
+    "retainedLabelCount": 138,
+    "removedLabelCount": 12,
+    "removedExamples": [
+      "coffee filter basket",
+      "coffee-maker water chamber",
+      "kettle switch",
+      "brown pantry jar",
+      "sink drain",
+      "small side plate",
+      "microwave side grille",
+      "oranges in fruit bowl",
+      "countertop corner",
+      "recycling-bin lid",
+      "shelf bracket",
+      "canister wooden lid"
+    ]
+  },
+  "labels": [
+    {
+      "id": "office-break-room-open-refrigerator",
+      "word": "open refrigerator",
+      "translation": "敞开的冰箱",
+      "x": 452,
+      "y": 166,
+      "priority": 0.05,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-open-refrigerator"
+    },
+    {
+      "id": "office-break-room-refrigerator-body",
+      "word": "refrigerator body",
+      "translation": "冰箱箱体",
+      "x": 313,
+      "y": 389,
+      "priority": 1.001,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-refrigerator-body"
+    },
+    {
+      "id": "office-break-room-refrigerator-door",
+      "word": "open fridge door",
+      "translation": "敞开的冰箱门",
+      "x": 207,
+      "y": 225,
+      "priority": 1.002,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-refrigerator-door"
+    },
+    {
+      "id": "office-break-room-upper-door-shelf",
+      "word": "upper door shelf",
+      "translation": "冰箱门上层搁架",
+      "x": 224,
+      "y": 114,
+      "priority": 1.003,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-upper-door-shelf"
+    },
+    {
+      "id": "office-break-room-middle-door-shelf",
+      "word": "middle door shelf",
+      "translation": "冰箱门中层搁架",
+      "x": 239,
+      "y": 196,
+      "priority": 1.004,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-middle-door-shelf"
+    },
+    {
+      "id": "office-break-room-lower-door-shelf",
+      "word": "lower door shelf",
+      "translation": "冰箱门下层搁架",
+      "x": 234,
+      "y": 308,
+      "priority": 1.005,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-lower-door-shelf"
+    },
+    {
+      "id": "office-break-room-top-refrigerator-rack",
+      "word": "top refrigerator rack",
+      "translation": "冰箱上层搁板",
+      "x": 307,
+      "y": 173,
+      "priority": 1.006,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-top-refrigerator-rack"
+    },
+    {
+      "id": "office-break-room-middle-refrigerator-rack",
+      "word": "middle refrigerator rack",
+      "translation": "冰箱中层搁板",
+      "x": 368,
+      "y": 232,
+      "priority": 1.007,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-middle-refrigerator-rack"
+    },
+    {
+      "id": "office-break-room-green-produce-container-rim",
+      "word": "green produce-container rim",
+      "translation": "绿色果蔬盒上沿",
+      "x": 322,
+      "y": 201,
+      "priority": 1.008,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-green-produce-container-rim"
+    },
+    {
+      "id": "office-break-room-transparent-produce-drawer",
+      "word": "transparent produce drawer",
+      "translation": "透明果蔬抽屉",
+      "x": 388,
+      "y": 321,
+      "priority": 1.009,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-transparent-produce-drawer"
+    },
+    {
+      "id": "office-break-room-refrigerator-gasket",
+      "word": "refrigerator gasket",
+      "translation": "冰箱门封条",
+      "x": 190,
+      "y": 234,
+      "priority": 1.01,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-refrigerator-gasket"
+    },
+    {
+      "id": "office-break-room-refrigerator-handle",
+      "word": "fridge door handle",
+      "translation": "冰箱门把手",
+      "x": 170,
+      "y": 253,
+      "priority": 1.011,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-refrigerator-handle"
+    },
+    {
+      "id": "office-break-room-orange-drink-bottle",
+      "word": "bottled orange drink",
+      "translation": "瓶装橙色饮料",
+      "x": 323,
+      "y": 145,
+      "priority": 1.012,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-orange-drink-bottle"
+    },
+    {
+      "id": "office-break-room-upper-door-shelf-front-rail",
+      "word": "upper door-shelf front rail",
+      "translation": "冰箱门上层搁架前沿",
+      "x": 258,
+      "y": 129,
+      "priority": 1.013,
+      "minLevel": 4,
+      "sourceVisualRegion": "office-break-room-region-upper-door-shelf-front-rail"
+    },
+    {
+      "id": "office-break-room-clear-food-jar",
+      "word": "clear food jar",
+      "translation": "透明食品罐",
+      "x": 393,
+      "y": 149,
+      "priority": 1.014,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-clear-food-jar"
+    },
+    {
+      "id": "office-break-room-food-jar-lid",
+      "word": "food-jar lid",
+      "translation": "食品罐盖",
+      "x": 393,
+      "y": 122,
+      "priority": 1.015,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-food-jar-lid"
+    },
+    {
+      "id": "office-break-room-small-storage-tub",
+      "word": "small storage tub",
+      "translation": "小型储物盒",
+      "x": 378,
+      "y": 226,
+      "priority": 1.016,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-small-storage-tub"
+    },
+    {
+      "id": "office-break-room-storage-tub-lid",
+      "word": "storage-tub lid",
+      "translation": "储物盒盖",
+      "x": 380,
+      "y": 215,
+      "priority": 1.017,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-storage-tub-lid"
+    },
+    {
+      "id": "office-break-room-green-produce-container",
+      "word": "green produce container",
+      "translation": "绿色果蔬盒",
+      "x": 327,
+      "y": 216,
+      "priority": 1.018,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-green-produce-container"
+    },
+    {
+      "id": "office-break-room-red-produce-container",
+      "word": "red produce container",
+      "translation": "红色果蔬盒",
+      "x": 380,
+      "y": 208,
+      "priority": 1.019,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-red-produce-container"
+    },
+    {
+      "id": "office-break-room-green-apple",
+      "word": "green-skinned apple",
+      "translation": "青苹果",
+      "x": 380,
+      "y": 346,
+      "priority": 1.02,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-green-apple"
+    },
+    {
+      "id": "office-break-room-red-apple",
+      "word": "red-skinned apple",
+      "translation": "红苹果",
+      "x": 332,
+      "y": 337,
+      "priority": 1.021,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-red-apple"
+    },
+    {
+      "id": "office-break-room-yellow-fruit",
+      "word": "yellow fruit",
+      "translation": "黄色水果",
+      "x": 309,
+      "y": 334,
+      "priority": 1.022,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-yellow-fruit"
+    },
+    {
+      "id": "office-break-room-refrigerator-side-panel",
+      "word": "fridge side panel",
+      "translation": "冰箱侧板",
+      "x": 468,
+      "y": 298,
+      "priority": 1.023,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-refrigerator-side-panel"
+    },
+    {
+      "id": "office-break-room-refrigerator-top-edge",
+      "word": "refrigerator top edge",
+      "translation": "冰箱顶部边缘",
+      "x": 349,
+      "y": 65,
+      "priority": 1.024,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-refrigerator-top-edge"
+    },
+    {
+      "id": "office-break-room-drip-coffee-maker",
+      "word": "drip coffee maker",
+      "translation": "滴滤式咖啡机",
+      "stackCompactTranslation": true,
+      "x": 589,
+      "y": 249,
+      "priority": 1.025,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-drip-coffee-maker"
+    },
+    {
+      "id": "office-break-room-coffee-maker-top-lid",
+      "word": "coffee-maker top lid",
+      "translation": "咖啡机顶盖",
+      "x": 567,
+      "y": 228,
+      "priority": 1.026,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-coffee-maker-top-lid"
+    },
+    {
+      "id": "office-break-room-coffee-carafe",
+      "word": "coffee carafe",
+      "translation": "咖啡玻璃壶",
+      "stackCompactTranslation": true,
+      "x": 558,
+      "y": 295,
+      "priority": 1.029,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-coffee-carafe"
+    },
+    {
+      "id": "office-break-room-carafe-glass-body",
+      "word": "carafe glass body",
+      "translation": "玻璃咖啡壶身",
+      "x": 553,
+      "y": 284,
+      "priority": 1.03,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-carafe-glass-body"
+    },
+    {
+      "id": "office-break-room-carafe-handle",
+      "word": "carafe handle",
+      "translation": "咖啡壶把手",
+      "x": 528,
+      "y": 290,
+      "priority": 1.031,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-carafe-handle"
+    },
+    {
+      "id": "office-break-room-carafe-lid",
+      "word": "carafe lid",
+      "translation": "咖啡壶盖",
+      "x": 560,
+      "y": 271,
+      "priority": 1.032,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-carafe-lid"
+    },
+    {
+      "id": "office-break-room-coffee-maker-warming-plate",
+      "word": "coffee-maker warming plate",
+      "translation": "咖啡机保温盘",
+      "x": 555,
+      "y": 318,
+      "priority": 1.033,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-coffee-maker-warming-plate"
+    },
+    {
+      "id": "office-break-room-coffee-maker-base",
+      "word": "coffee-maker base",
+      "translation": "咖啡机底座",
+      "x": 573,
+      "y": 328,
+      "priority": 1.034,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-coffee-maker-base"
+    },
+    {
+      "id": "office-break-room-electric-kettle",
+      "word": "electric kettle",
+      "translation": "电热水壶",
+      "x": 648,
+      "y": 293,
+      "priority": 1.035,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-electric-kettle"
+    },
+    {
+      "id": "office-break-room-kettle-spout",
+      "word": "kettle pouring lip",
+      "translation": "壶嘴出水口",
+      "x": 622,
+      "y": 262,
+      "priority": 1.036,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-kettle-spout"
+    },
+    {
+      "id": "office-break-room-kettle-handle",
+      "word": "kettle grip",
+      "translation": "水壶把手",
+      "x": 677,
+      "y": 284,
+      "priority": 1.037,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-kettle-handle"
+    },
+    {
+      "id": "office-break-room-kettle-lid",
+      "word": "kettle top",
+      "translation": "水壶盖",
+      "x": 640,
+      "y": 258,
+      "priority": 1.038,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-kettle-lid"
+    },
+    {
+      "id": "office-break-room-dark-ceramic-mug",
+      "word": "dark ceramic mug",
+      "translation": "深色陶瓷杯",
+      "x": 602,
+      "y": 317,
+      "priority": 1.04,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-dark-ceramic-mug"
+    },
+    {
+      "id": "office-break-room-mug-handle",
+      "word": "ceramic mug handle",
+      "translation": "陶瓷杯把手",
+      "x": 614,
+      "y": 315,
+      "priority": 1.041,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-mug-handle"
+    },
+    {
+      "id": "office-break-room-white-mug",
+      "word": "white mug",
+      "translation": "白色马克杯",
+      "x": 778,
+      "y": 112,
+      "priority": 1.042,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-white-mug"
+    },
+    {
+      "id": "office-break-room-stacked-paper-cups",
+      "word": "stacked paper cups",
+      "translation": "叠放纸杯",
+      "x": 711,
+      "y": 277,
+      "priority": 1.043,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-stacked-paper-cups"
+    },
+    {
+      "id": "office-break-room-paper-cup-rim",
+      "word": "paper-cup rim",
+      "translation": "纸杯杯口",
+      "x": 712,
+      "y": 241,
+      "priority": 1.044,
+      "minLevel": 4,
+      "sourceVisualRegion": "office-break-room-region-paper-cup-rim"
+    },
+    {
+      "id": "office-break-room-tea-packet-tray",
+      "word": "tea packet tray",
+      "translation": "茶包托盘",
+      "x": 733,
+      "y": 327,
+      "priority": 1.045,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-tea-packet-tray"
+    },
+    {
+      "id": "office-break-room-tea-sachet",
+      "word": "tea sachet",
+      "translation": "茶包",
+      "x": 716,
+      "y": 316,
+      "priority": 1.046,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-tea-sachet"
+    },
+    {
+      "id": "office-break-room-clear-dry-goods-jar",
+      "word": "clear dry-goods jar",
+      "translation": "透明干货罐",
+      "x": 925,
+      "y": 105,
+      "priority": 1.048,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-clear-dry-goods-jar"
+    },
+    {
+      "id": "office-break-room-open-drink-shelf",
+      "word": "open drink shelf",
+      "translation": "开放式饮品搁板",
+      "x": 811,
+      "y": 136,
+      "priority": 1.049,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-open-drink-shelf"
+    },
+    {
+      "id": "office-break-room-sink",
+      "word": "kitchenette sink",
+      "translation": "茶水间水槽",
+      "x": 847,
+      "y": 337,
+      "priority": 1.05,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-sink"
+    },
+    {
+      "id": "office-break-room-sink-basin",
+      "word": "shallow sink basin",
+      "translation": "浅水槽盆体",
+      "x": 894,
+      "y": 337,
+      "priority": 1.051,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-sink-basin"
+    },
+    {
+      "id": "office-break-room-sink-rim",
+      "word": "sink rim",
+      "translation": "水槽边沿",
+      "x": 804,
+      "y": 334,
+      "priority": 1.052,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-sink-rim"
+    },
+    {
+      "id": "office-break-room-gooseneck-faucet",
+      "word": "gooseneck faucet",
+      "translation": "鹅颈水龙头",
+      "x": 872,
+      "y": 233,
+      "priority": 1.054,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-gooseneck-faucet"
+    },
+    {
+      "id": "office-break-room-faucet-spout",
+      "word": "tap spout",
+      "translation": "水龙头出水嘴",
+      "x": 859,
+      "y": 272,
+      "priority": 1.055,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-faucet-spout"
+    },
+    {
+      "id": "office-break-room-faucet-lever",
+      "word": "faucet lever",
+      "translation": "水龙头扳手",
+      "x": 900,
+      "y": 301,
+      "priority": 1.056,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-faucet-lever"
+    },
+    {
+      "id": "office-break-room-faucet-base",
+      "word": "kitchen tap base",
+      "translation": "水龙头底座",
+      "x": 880,
+      "y": 324,
+      "priority": 1.057,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-faucet-base"
+    },
+    {
+      "id": "office-break-room-liquid-soap-dispenser",
+      "word": "liquid-soap dispenser",
+      "translation": "洗手液压瓶",
+      "x": 827,
+      "y": 311,
+      "priority": 1.058,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-liquid-soap-dispenser"
+    },
+    {
+      "id": "office-break-room-soap-pump-head",
+      "word": "soap-pump head",
+      "translation": "洗手液泵头",
+      "x": 826,
+      "y": 279,
+      "priority": 1.059,
+      "minLevel": 4,
+      "sourceVisualRegion": "office-break-room-region-soap-pump-head"
+    },
+    {
+      "id": "office-break-room-dish-drying-rack",
+      "word": "dish-drying rack",
+      "translation": "餐具沥水架",
+      "x": 963,
+      "y": 327,
+      "priority": 1.06,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-dish-drying-rack"
+    },
+    {
+      "id": "office-break-room-rack-wire-divider",
+      "word": "rack wire divider",
+      "translation": "沥水架金属隔片",
+      "x": 966,
+      "y": 319,
+      "priority": 1.061,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-rack-wire-divider"
+    },
+    {
+      "id": "office-break-room-upright-dinner-plate",
+      "word": "upright dinner plate",
+      "translation": "竖放餐盘",
+      "x": 1022,
+      "y": 284,
+      "priority": 1.062,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-upright-dinner-plate"
+    },
+    {
+      "id": "office-break-room-second-dinner-plate",
+      "word": "second dinner plate",
+      "translation": "第二只餐盘",
+      "x": 996,
+      "y": 277,
+      "priority": 1.063,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-second-dinner-plate"
+    },
+    {
+      "id": "office-break-room-dish-rack-base-wires",
+      "word": "dish rack base wires",
+      "translation": "沥水架底部金属线",
+      "x": 1056,
+      "y": 325,
+      "priority": 1.065,
+      "minLevel": 4,
+      "sourceVisualRegion": "office-break-room-region-dish-rack-base-wires"
+    },
+    {
+      "id": "office-break-room-striped-dish-towel",
+      "word": "striped dish towel",
+      "translation": "条纹擦碗巾",
+      "x": 948,
+      "y": 366,
+      "priority": 1.066,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-striped-dish-towel"
+    },
+    {
+      "id": "office-break-room-towel-edge",
+      "word": "towel edge",
+      "translation": "毛巾边缘",
+      "x": 968,
+      "y": 395,
+      "priority": 1.067,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-towel-edge"
+    },
+    {
+      "id": "office-break-room-stainless-dishwasher",
+      "word": "stainless dishwasher",
+      "translation": "不锈钢洗碗机",
+      "x": 1103,
+      "y": 493,
+      "priority": 1.068,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-stainless-dishwasher"
+    },
+    {
+      "id": "office-break-room-dishwasher-door",
+      "word": "dishwasher door",
+      "translation": "洗碗机门板",
+      "x": 1028,
+      "y": 462,
+      "priority": 1.069,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-dishwasher-door"
+    },
+    {
+      "id": "office-break-room-dishwasher-handle",
+      "word": "dishwasher handle",
+      "translation": "洗碗机把手",
+      "x": 1068,
+      "y": 387,
+      "priority": 1.07,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-dishwasher-handle"
+    },
+    {
+      "id": "office-break-room-dishwasher-kickplate",
+      "word": "dishwasher kickplate",
+      "translation": "洗碗机踢脚板",
+      "x": 1073,
+      "y": 603,
+      "priority": 1.071,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-dishwasher-kickplate"
+    },
+    {
+      "id": "office-break-room-sink-base-cabinet-door",
+      "word": "sink-base cabinet door",
+      "translation": "水槽下柜门",
+      "x": 879,
+      "y": 485,
+      "priority": 1.072,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-sink-base-cabinet-door"
+    },
+    {
+      "id": "office-break-room-sink-base-cabinet-pull",
+      "word": "sink-base cabinet pull",
+      "translation": "水槽下柜拉手",
+      "x": 849,
+      "y": 443,
+      "priority": 1.073,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-sink-base-cabinet-pull"
+    },
+    {
+      "id": "office-break-room-backsplash-tile",
+      "word": "ceramic backsplash tile",
+      "translation": "防溅墙瓷砖",
+      "x": 839,
+      "y": 233,
+      "priority": 1.074,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-backsplash-tile"
+    },
+    {
+      "id": "office-break-room-countertop-microwave",
+      "word": "countertop microwave",
+      "translation": "台式微波炉",
+      "x": 1125,
+      "y": 253,
+      "priority": 1.075,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-countertop-microwave"
+    },
+    {
+      "id": "office-break-room-microwave-door",
+      "word": "microwave door",
+      "translation": "微波炉门",
+      "x": 1113,
+      "y": 297,
+      "priority": 1.076,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-microwave-door"
+    },
+    {
+      "id": "office-break-room-microwave-viewing-window",
+      "word": "microwave viewing window",
+      "translation": "微波炉观察窗",
+      "x": 1161,
+      "y": 294,
+      "priority": 1.077,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-microwave-viewing-window"
+    },
+    {
+      "id": "office-break-room-microwave-handle",
+      "word": "microwave handle",
+      "translation": "微波炉把手",
+      "x": 1215,
+      "y": 295,
+      "priority": 1.078,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-microwave-handle"
+    },
+    {
+      "id": "office-break-room-microwave-keypad",
+      "word": "microwave keypad",
+      "translation": "微波炉按键区",
+      "x": 1236,
+      "y": 299,
+      "priority": 1.079,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-microwave-keypad"
+    },
+    {
+      "id": "office-break-room-small-toaster-oven",
+      "word": "small toaster oven",
+      "translation": "小型烤面包烤箱",
+      "x": 1280,
+      "y": 329,
+      "priority": 1.081,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-small-toaster-oven"
+    },
+    {
+      "id": "office-break-room-toaster-oven-glass-door",
+      "word": "toaster-oven glass door",
+      "translation": "小烤箱玻璃门",
+      "x": 1327,
+      "y": 287,
+      "priority": 1.082,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-toaster-oven-glass-door"
+    },
+    {
+      "id": "office-break-room-toaster-oven-handle",
+      "word": "toaster-oven handle",
+      "translation": "小烤箱把手",
+      "x": 1321,
+      "y": 272,
+      "priority": 1.083,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-toaster-oven-handle"
+    },
+    {
+      "id": "office-break-room-toaster-oven-control-dial",
+      "word": "toaster-oven control dial",
+      "translation": "小烤箱控制旋钮",
+      "x": 1386,
+      "y": 305,
+      "priority": 1.084,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-toaster-oven-control-dial"
+    },
+    {
+      "id": "office-break-room-toaster-oven-rack",
+      "word": "toaster-oven rack",
+      "translation": "小烤箱烤架",
+      "x": 1326,
+      "y": 305,
+      "priority": 1.085,
+      "minLevel": 4,
+      "sourceVisualRegion": "office-break-room-region-toaster-oven-rack"
+    },
+    {
+      "id": "office-break-room-snack-glass-jar",
+      "word": "snack glass jar",
+      "translation": "零食玻璃罐",
+      "x": 1451,
+      "y": 293,
+      "priority": 1.086,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-snack-glass-jar"
+    },
+    {
+      "id": "office-break-room-jar-lid",
+      "word": "snack canister lid",
+      "translation": "零食罐盖",
+      "x": 1453,
+      "y": 282,
+      "priority": 1.087,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-jar-lid"
+    },
+    {
+      "id": "office-break-room-orange-dry-snacks",
+      "word": "orange dry snacks",
+      "translation": "橙色干点心",
+      "x": 1459,
+      "y": 314,
+      "priority": 1.088,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-orange-dry-snacks"
+    },
+    {
+      "id": "office-break-room-second-pantry-jar",
+      "word": "second pantry jar",
+      "translation": "第二只食品罐",
+      "x": 1489,
+      "y": 307,
+      "priority": 1.089,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-second-pantry-jar"
+    },
+    {
+      "id": "office-break-room-second-pantry-jar-lid",
+      "word": "second pantry jar lid",
+      "translation": "第二只食品罐盖",
+      "x": 1498,
+      "y": 280,
+      "priority": 1.09,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-second-pantry-jar-lid"
+    },
+    {
+      "id": "office-break-room-countertop-fruit-bowl",
+      "word": "countertop fruit bowl",
+      "translation": "台面水果碗",
+      "x": 1571,
+      "y": 338,
+      "priority": 1.091,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-countertop-fruit-bowl"
+    },
+    {
+      "id": "office-break-room-lemon-in-fruit-bowl",
+      "word": "lemon in fruit bowl",
+      "translation": "水果碗里的柠檬",
+      "x": 1584,
+      "y": 315,
+      "priority": 1.092,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-lemon-in-fruit-bowl"
+    },
+    {
+      "id": "office-break-room-hanging-wooden-board",
+      "word": "hanging wooden board",
+      "translation": "悬挂木砧板",
+      "x": 1551,
+      "y": 256,
+      "priority": 1.094,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-hanging-wooden-board"
+    },
+    {
+      "id": "office-break-room-wooden-chopping-board-edge",
+      "word": "wooden chopping-board edge",
+      "translation": "木砧板边缘",
+      "x": 1524,
+      "y": 270,
+      "priority": 1.095,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-wooden-chopping-board-edge"
+    },
+    {
+      "id": "office-break-room-countertop-front-edge",
+      "word": "countertop front edge",
+      "translation": "台面前沿",
+      "x": 1296,
+      "y": 352,
+      "priority": 1.096,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-countertop-front-edge"
+    },
+    {
+      "id": "office-break-room-small-glass-snack-jar",
+      "word": "small glass snack jar",
+      "translation": "小号玻璃零食罐",
+      "x": 1517,
+      "y": 319,
+      "priority": 1.098,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-small-glass-snack-jar"
+    },
+    {
+      "id": "office-break-room-snack-jar-lid",
+      "word": "snack-jar lid",
+      "translation": "零食罐盖",
+      "x": 1514,
+      "y": 299,
+      "priority": 1.099,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-snack-jar-lid"
+    },
+    {
+      "id": "office-break-room-left-dining-table",
+      "word": "left dining table",
+      "translation": "左侧餐桌",
+      "x": 447,
+      "y": 528,
+      "priority": 1.1,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-left-dining-table"
+    },
+    {
+      "id": "office-break-room-left-table-top",
+      "word": "left table top",
+      "translation": "左侧桌面",
+      "x": 215,
+      "y": 555,
+      "priority": 1.101,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-left-table-top"
+    },
+    {
+      "id": "office-break-room-left-table-front-edge",
+      "word": "left table front edge",
+      "translation": "左侧桌前沿",
+      "x": 390,
+      "y": 625,
+      "priority": 1.102,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-left-table-front-edge"
+    },
+    {
+      "id": "office-break-room-left-table-side-edge",
+      "word": "left table side edge",
+      "translation": "左侧桌侧沿",
+      "x": 625,
+      "y": 591,
+      "priority": 1.103,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-left-table-side-edge"
+    },
+    {
+      "id": "office-break-room-table-corner",
+      "word": "dining table corner",
+      "translation": "餐桌桌角",
+      "x": 490,
+      "y": 632,
+      "priority": 1.104,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-table-corner"
+    },
+    {
+      "id": "office-break-room-table-pedestal-leg",
+      "word": "table pedestal leg",
+      "translation": "桌面支撑桌腿",
+      "x": 688,
+      "y": 721,
+      "priority": 1.105,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-table-pedestal-leg"
+    },
+    {
+      "id": "office-break-room-table-leg-foot",
+      "word": "table leg base",
+      "translation": "桌腿底脚",
+      "x": 687,
+      "y": 868,
+      "priority": 1.106,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-table-leg-foot"
+    },
+    {
+      "id": "office-break-room-front-left-dining-chair",
+      "word": "front-left dining chair",
+      "translation": "左前方餐椅",
+      "x": 237,
+      "y": 683,
+      "priority": 1.107,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-front-left-dining-chair"
+    },
+    {
+      "id": "office-break-room-front-left-chair-back",
+      "word": "front-left chair back",
+      "translation": "左前方椅背",
+      "x": 186,
+      "y": 663,
+      "priority": 1.108,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-front-left-chair-back"
+    },
+    {
+      "id": "office-break-room-front-left-chair-seat",
+      "word": "front-left chair seat",
+      "translation": "左前方椅座",
+      "x": 309,
+      "y": 805,
+      "priority": 1.109,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-front-left-chair-seat"
+    },
+    {
+      "id": "office-break-room-front-left-chair-frame",
+      "word": "front-left chair frame",
+      "translation": "左前方椅架",
+      "x": 354,
+      "y": 787,
+      "priority": 1.11,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-front-left-chair-frame"
+    },
+    {
+      "id": "office-break-room-front-left-chair-leg",
+      "word": "front-left chair leg",
+      "translation": "左前方椅腿",
+      "x": 128,
+      "y": 873,
+      "priority": 1.111,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-front-left-chair-leg"
+    },
+    {
+      "id": "office-break-room-centre-upholstered-chair",
+      "word": "centre upholstered chair",
+      "translation": "中央软包餐椅",
+      "x": 558,
+      "y": 507,
+      "priority": 1.112,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-centre-upholstered-chair"
+    },
+    {
+      "id": "office-break-room-centre-chair-backrest",
+      "word": "centre chair backrest",
+      "translation": "中央餐椅靠背",
+      "x": 608,
+      "y": 494,
+      "priority": 1.113,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-centre-chair-backrest"
+    },
+    {
+      "id": "office-break-room-centre-chair-seat",
+      "word": "centre chair seat",
+      "translation": "中央餐椅椅座",
+      "x": 573,
+      "y": 648,
+      "priority": 1.114,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-centre-chair-seat"
+    },
+    {
+      "id": "office-break-room-chair-fabric-surface",
+      "word": "chair fabric surface",
+      "translation": "椅面织物",
+      "x": 627,
+      "y": 512,
+      "priority": 1.115,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-chair-fabric-surface"
+    },
+    {
+      "id": "office-break-room-right-round-table",
+      "word": "right round table",
+      "translation": "右侧圆桌",
+      "x": 1461,
+      "y": 415,
+      "priority": 1.116,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-right-round-table"
+    },
+    {
+      "id": "office-break-room-round-tabletop-edge",
+      "word": "round tabletop edge",
+      "translation": "圆桌桌沿",
+      "x": 1407,
+      "y": 436,
+      "priority": 1.117,
+      "minLevel": 4,
+      "sourceVisualRegion": "office-break-room-region-round-tabletop-edge"
+    },
+    {
+      "id": "office-break-room-round-table-pedestal",
+      "word": "round-table pedestal",
+      "translation": "圆桌支柱",
+      "x": 1442,
+      "y": 487,
+      "priority": 1.118,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-round-table-pedestal"
+    },
+    {
+      "id": "office-break-room-bar-stool-seat",
+      "word": "padded stool seat",
+      "translation": "软垫高脚凳座面",
+      "x": 1362,
+      "y": 533,
+      "priority": 1.119,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-bar-stool-seat"
+    },
+    {
+      "id": "office-break-room-bar-stool-back",
+      "word": "bar stool back",
+      "translation": "吧凳靠背",
+      "x": 1284,
+      "y": 493,
+      "priority": 1.12,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-bar-stool-back"
+    },
+    {
+      "id": "office-break-room-bar-stool-footrest",
+      "word": "bar stool footrest",
+      "translation": "吧凳脚踏杆",
+      "x": 1373,
+      "y": 739,
+      "priority": 1.121,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-bar-stool-footrest"
+    },
+    {
+      "id": "office-break-room-blue-recycling-bin",
+      "word": "open recycling bin",
+      "translation": "敞口回收桶",
+      "x": 1487,
+      "y": 670,
+      "priority": 0.1,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-blue-recycling-bin"
+    },
+    {
+      "id": "office-break-room-grey-waste-bin",
+      "word": "gray trash bin",
+      "translation": "灰色垃圾桶",
+      "x": 1567,
+      "y": 694,
+      "priority": 1.124,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-grey-waste-bin"
+    },
+    {
+      "id": "office-break-room-upper-cabinet-run",
+      "word": "upper cabinet run",
+      "translation": "上排橱柜",
+      "x": 1325,
+      "y": 87,
+      "priority": 1.125,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-upper-cabinet-run"
+    },
+    {
+      "id": "office-break-room-left-upper-cabinet-door",
+      "word": "left upper cabinet door",
+      "translation": "左侧上柜门",
+      "x": 1130,
+      "y": 78,
+      "priority": 1.126,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-left-upper-cabinet-door"
+    },
+    {
+      "id": "office-break-room-right-upper-cabinet-door",
+      "word": "right upper cabinet door",
+      "translation": "右侧上柜门",
+      "x": 1441,
+      "y": 86,
+      "priority": 1.127,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-right-upper-cabinet-door"
+    },
+    {
+      "id": "office-break-room-upper-cabinet-pull",
+      "word": "upper cabinet pull",
+      "translation": "上柜拉手",
+      "x": 1189,
+      "y": 143,
+      "priority": 1.128,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-upper-cabinet-pull"
+    },
+    {
+      "id": "office-break-room-second-upper-cabinet-pull",
+      "word": "second upper cabinet pull",
+      "translation": "第二个上柜拉手",
+      "x": 1499,
+      "y": 146,
+      "priority": 1.129,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-second-upper-cabinet-pull"
+    },
+    {
+      "id": "office-break-room-open-wall-shelf",
+      "word": "open wall shelf",
+      "translation": "开放式墙架",
+      "x": 859,
+      "y": 137,
+      "priority": 1.13,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-open-wall-shelf"
+    },
+    {
+      "id": "office-break-room-shelf-glass-canister",
+      "word": "shelf glass canister",
+      "translation": "搁板玻璃储物罐",
+      "x": 963,
+      "y": 102,
+      "priority": 1.132,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-shelf-glass-canister"
+    },
+    {
+      "id": "office-break-room-shelf-white-mug",
+      "word": "shelf white mug",
+      "translation": "搁板白色马克杯",
+      "x": 719,
+      "y": 113,
+      "priority": 1.134,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-shelf-white-mug"
+    },
+    {
+      "id": "office-break-room-shelf-green-plant",
+      "word": "shelf green plant",
+      "translation": "搁板绿植",
+      "x": 579,
+      "y": 46,
+      "priority": 1.135,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-shelf-green-plant"
+    },
+    {
+      "id": "office-break-room-hanging-plant-leaf",
+      "word": "hanging plant leaf",
+      "translation": "垂吊植物叶片",
+      "x": 623,
+      "y": 151,
+      "priority": 1.136,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-hanging-plant-leaf"
+    },
+    {
+      "id": "office-break-room-plant-pot",
+      "word": "metal plant pot",
+      "translation": "金属花盆",
+      "x": 582,
+      "y": 113,
+      "priority": 1.137,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-plant-pot"
+    },
+    {
+      "id": "office-break-room-countertop-herb-pot",
+      "word": "countertop herb pot",
+      "translation": "台面香草盆栽",
+      "x": 503,
+      "y": 308,
+      "priority": 1.138,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-countertop-herb-pot"
+    },
+    {
+      "id": "office-break-room-herb-pot-leaves",
+      "word": "herb-pot leaves",
+      "translation": "香草盆栽叶片",
+      "x": 498,
+      "y": 269,
+      "priority": 1.139,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-herb-pot-leaves"
+    },
+    {
+      "id": "office-break-room-lower-cabinet-bank",
+      "word": "lower cabinet bank",
+      "translation": "下排储物柜",
+      "x": 753,
+      "y": 459,
+      "priority": 1.14,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-break-room-region-lower-cabinet-bank"
+    },
+    {
+      "id": "office-break-room-left-lower-cabinet-door",
+      "word": "left lower cabinet door",
+      "translation": "左侧下柜门",
+      "x": 511,
+      "y": 429,
+      "priority": 1.141,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-left-lower-cabinet-door"
+    },
+    {
+      "id": "office-break-room-lower-cabinet-drawer",
+      "word": "lower cabinet drawer",
+      "translation": "下柜抽屉",
+      "x": 666,
+      "y": 379,
+      "priority": 1.142,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-lower-cabinet-drawer"
+    },
+    {
+      "id": "office-break-room-lower-drawer-pull",
+      "word": "drawer bar pull",
+      "translation": "抽屉长条拉手",
+      "x": 627,
+      "y": 366,
+      "priority": 1.143,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-lower-drawer-pull"
+    },
+    {
+      "id": "office-break-room-cabinet-door-pull",
+      "word": "cabinet door pull",
+      "translation": "橱柜门拉手",
+      "x": 574,
+      "y": 437,
+      "priority": 1.144,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-cabinet-door-pull"
+    },
+    {
+      "id": "office-break-room-cabinet-toe-kick",
+      "word": "cabinet toe-kick",
+      "translation": "橱柜踢脚板",
+      "x": 903,
+      "y": 591,
+      "priority": 1.145,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-cabinet-toe-kick"
+    },
+    {
+      "id": "office-break-room-countertop-backsplash",
+      "word": "countertop backsplash",
+      "translation": "台面防溅墙板",
+      "x": 751,
+      "y": 217,
+      "priority": 1.146,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-break-room-region-countertop-backsplash"
+    },
+    {
+      "id": "office-break-room-counter-splashback-grout",
+      "word": "counter splashback grout",
+      "translation": "防溅墙板接缝",
+      "x": 800,
+      "y": 241,
+      "priority": 1.147,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-break-room-region-counter-splashback-grout"
+    },
+    {
+      "id": "office-break-room-under-cabinet-light-strip",
+      "word": "under-cabinet light strip",
+      "translation": "吊柜底部灯带",
+      "x": 908,
+      "y": 145,
+      "priority": 1.148,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-break-room-region-under-cabinet-light-strip"
+    },
+    {
+      "id": "office-break-room-lower-cabinet-door-seam",
+      "word": "lower-cabinet door seam",
+      "translation": "下柜门板接缝",
+      "x": 701,
+      "y": 481,
+      "priority": 1.149,
+      "minLevel": 4,
+      "sourceVisualRegion": "office-break-room-region-lower-cabinet-door-seam"
+    }
+  ],
+  "portals": [
+    {
+      "id": "enter-office-refrigerator-interior",
+      "label": "Look inside the refrigerator",
+      "translation": "查看冰箱内部",
+      "childSceneId": "office-refrigerator-interior",
+      "sourceVisualRegion": "portal-office-refrigerator-interior",
+      "x": 344,
+      "y": 77,
+      "width": 56,
+      "height": 21,
+      "portraitMarker": {
+        "x": 347,
+        "y": 82
+      },
+      "enterScale": 3.4
+    },
+    {
+      "id": "enter-office-coffee-station",
+      "label": "Explore the coffee station",
+      "translation": "探索滴滤咖啡台",
+      "childSceneId": "office-coffee-station",
+      "sourceVisualRegion": "portal-office-coffee-station",
+      "x": 536,
+      "y": 230,
+      "width": 33,
+      "height": 29,
+      "portraitMarker": {"x": 537, "y": 231, "scaleToObject": true},
+      "enterScale": 3.4
+    },
+    {
+      "id": "enter-office-tea-station",
+      "label": "Explore the tea station",
+      "translation": "探索泡茶台",
+      "childSceneId": "office-tea-station",
+      "sourceVisualRegion": "portal-office-tea-station",
+      "x": 743,
+      "y": 300,
+      "width": 16,
+      "height": 19,
+      "portraitMarker": {"x": 758, "y": 303, "scaleToObject": true},
+      "enterScale": 3.4
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "office-break-room-coffee-filter-basket",
+      "word": "coffee filter basket",
+      "translation": "咖啡滤篮"
+    },
+    {
+      "id": "office-break-room-coffee-maker-water-chamber",
+      "word": "coffee-maker water chamber",
+      "translation": "咖啡机水箱"
+    },
+    {
+      "id": "office-break-room-kettle-switch",
+      "word": "kettle switch",
+      "translation": "水壶开关"
+    },
+    {
+      "id": "office-break-room-brown-pantry-jar",
+      "word": "brown pantry jar",
+      "translation": "棕色食品储存罐"
+    },
+    {
+      "id": "office-break-room-sink-drain",
+      "word": "sink drain",
+      "translation": "水槽排水口"
+    },
+    {
+      "id": "office-break-room-small-side-plate",
+      "word": "small side plate",
+      "translation": "小号餐碟"
+    },
+    {
+      "id": "office-break-room-microwave-side-grille",
+      "word": "microwave side grille",
+      "translation": "微波炉侧散热格栅"
+    },
+    {
+      "id": "office-break-room-oranges-in-fruit-bowl",
+      "word": "oranges in fruit bowl",
+      "translation": "水果碗里的橙子"
+    },
+    {
+      "id": "office-break-room-countertop-corner",
+      "word": "countertop corner",
+      "translation": "台面转角"
+    },
+    {
+      "id": "office-break-room-recycling-bin-lid",
+      "word": "recycling-bin lid",
+      "translation": "回收桶盖"
+    },
+    {
+      "id": "office-break-room-shelf-bracket",
+      "word": "shelf bracket",
+      "translation": "搁板支架"
+    },
+    {
+      "id": "office-break-room-canister-wooden-lid",
+      "word": "canister wooden lid",
+      "translation": "玻璃罐木盖"
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "office-break-room-open-refrigerator",
+    "office-break-room-coffee-carafe",
+    "office-break-room-electric-kettle",
+    "office-break-room-drip-coffee-maker",
+    "office-break-room-blue-recycling-bin"
+  ]
+}

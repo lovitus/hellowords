@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   buildPortalCueProtectedRegions,
   buildVocabularyCueRevealState,
+  buildVocabularyCueRevealStateFromSummary,
   buildVocabularyRevealSummary,
   buildVocabularyZoomCues,
   consolidateVocabularyCueBatches,
@@ -77,6 +78,45 @@ test("default LOD words stay revealed at maximum zoom unless an author explicitl
       `LOD ${lod} remains readable at maximum zoom`,
     );
   }
+});
+
+test("camera rendering omits hidden placeholders but preserves focused and mounted targets", () => {
+  const labels = [
+    label("visible", 180, 1, 0, 120),
+    label("future", 360, 2, 4, 120),
+    label("focused-offscreen", 980, 3, 0, 120),
+    label("hidden-offscreen", 1200, 4, 0, 120),
+  ];
+  const camera = { x: 0, y: 0, fit: 1, scale: 1 };
+  const viewport = { width: 600, height: 300, compact: false };
+  const complete = computeSceneLabelLayout(labels, camera, viewport, false, {
+    selectedLabelId: "focused-offscreen",
+    adaptiveRevealScale: 4,
+    retainedLabelIds: new Set(["future"]),
+  });
+  const sparse = computeSceneLabelLayout(labels, camera, viewport, false, {
+    selectedLabelId: "focused-offscreen",
+    adaptiveRevealScale: 4,
+    includeHiddenItems: false,
+    retainedLabelIds: new Set(["future"]),
+  });
+
+  assert.ok(complete.length > sparse.length, "offscreen and not-yet-revealed words need no frame object");
+  const sparseById = new Map(sparse.map((item) => [item.id, item]));
+  for (const item of complete.filter((candidate) => (
+    candidate.interactive
+    || candidate.opacity > 0.025
+    || candidate.id === "focused-offscreen"
+  ))) {
+    assert.deepEqual(sparseById.get(item.id), item, `${item.id} keeps its complete-layout geometry`);
+  }
+  assert.ok(sparse.some((item) => item.id === "focused-offscreen" && Number.isNaN(item.screenX)));
+  assert.ok(sparse.some((item) => (
+    item.id === "future"
+    && item.opacity === 0
+    && Number.isFinite(item.screenX)
+  )));
+  assert.ok(!sparseById.has("hidden-offscreen"));
 });
 
 test("focused detail batches promote their own LOD4 words only at the crop scale", () => {
@@ -543,16 +583,55 @@ test("authored cue counts all remaining words but targets only the nearest revea
   )[0];
 
   const overview = buildVocabularyCueRevealState(cue, labels, 1, 4);
+  assert.deepEqual(
+    buildVocabularyCueRevealStateFromSummary(
+      cue,
+      buildVocabularyRevealSummary(labels, 1, 4),
+      1,
+      4,
+    ),
+    overview,
+    "the camera-frame fast path must preserve the exact cue disclosure state",
+  );
   assert.deepEqual(overview.hiddenLabels.map((item) => item.id), ["near", "later", "deep"]);
   assert.deepEqual(overview.nextLabels.map((item) => item.id), ["near"]);
   assert.equal(overview.nextLod, 2);
   assert.ok(overview.targetScale! > cue.targetScale!);
 
   const afterFirstReveal = buildVocabularyCueRevealState(cue, labels, 1.4, 4);
+  assert.deepEqual(
+    buildVocabularyCueRevealStateFromSummary(
+      cue,
+      buildVocabularyRevealSummary(labels, 1.4, 4),
+      1.4,
+      4,
+    ),
+    afterFirstReveal,
+    "the optimized cue path must preserve remaining count and target scale after a reveal",
+  );
   assert.deepEqual(afterFirstReveal.hiddenLabels.map((item) => item.id), ["later", "deep"]);
   assert.deepEqual(afterFirstReveal.nextLabels.map((item) => item.id), ["later"]);
   assert.equal(afterFirstReveal.nextLod, 3);
   assert.ok(afterFirstReveal.targetScale! > overview.targetScale!);
+
+  const encountered = new Set(["later"]);
+  const encounterAwareSummary = buildVocabularyRevealSummary(
+    labels,
+    1,
+    4,
+    0.52,
+    encountered,
+  );
+  assert.deepEqual(
+    buildVocabularyCueRevealStateFromSummary(cue, encounterAwareSummary, 1, 4),
+    buildVocabularyCueRevealState(
+      cue,
+      labels.filter((item) => !encountered.has(item.id)),
+      1,
+      4,
+    ),
+    "encountered words stay excluded from a cue derived from the global snapshot",
+  );
 });
 
 test("authored cues focus the next real anchors instead of an empty zone centre", () => {

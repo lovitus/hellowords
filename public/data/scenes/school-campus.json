@@ -1693,6 +1693,278 @@
       "sourceVisualRegion": "school-campus-region-tree-planter-wall"
     }
   ],
+  "relatedWords": [
+    {
+      "id": "school-campus-new-student-orientation",
+      "word": "new student orientation",
+      "translation": "新生入学说明会"
+    },
+    {
+      "id": "school-campus-first-day-of-school",
+      "word": "first day of school",
+      "translation": "开学第一天"
+    },
+    {
+      "id": "school-campus-school-office",
+      "word": "school office",
+      "translation": "学校办公室"
+    },
+    {
+      "id": "school-campus-school-secretary",
+      "word": "school secretary",
+      "translation": "学校行政秘书"
+    },
+    {
+      "id": "school-campus-check-in-at-the-office",
+      "word": "check in at the office",
+      "translation": "到办公室报到"
+    },
+    {
+      "id": "school-campus-enrollment-form",
+      "word": "enrollment form",
+      "translation": "入学登记表"
+    },
+    {
+      "id": "school-campus-proof-of-address",
+      "word": "proof of address",
+      "translation": "住址证明"
+    },
+    {
+      "id": "school-campus-previous-school",
+      "word": "previous school",
+      "translation": "原就读学校"
+    },
+    {
+      "id": "school-campus-school-records",
+      "word": "school records",
+      "translation": "学籍档案"
+    },
+    {
+      "id": "school-campus-student-id-number",
+      "word": "student ID number",
+      "translation": "学号"
+    },
+    {
+      "id": "school-campus-preferred-name",
+      "word": "preferred name",
+      "translation": "希望别人称呼自己的名字"
+    },
+    {
+      "id": "school-campus-home-language",
+      "word": "home language",
+      "translation": "家中使用的语言"
+    },
+    {
+      "id": "school-campus-emergency-contact",
+      "word": "emergency contact",
+      "translation": "紧急联系人"
+    },
+    {
+      "id": "school-campus-parent-or-guardian",
+      "word": "parent or guardian",
+      "translation": "家长或监护人"
+    },
+    {
+      "id": "school-campus-grade-level",
+      "word": "grade level",
+      "translation": "就读年级"
+    },
+    {
+      "id": "school-campus-class-placement",
+      "word": "class placement",
+      "translation": "分班安排"
+    },
+    {
+      "id": "school-campus-homeroom-teacher",
+      "word": "homeroom teacher",
+      "translation": "班主任"
+    },
+    {
+      "id": "school-campus-class-list",
+      "word": "class list",
+      "translation": "班级名单"
+    },
+    {
+      "id": "school-campus-campus-tour",
+      "word": "campus tour",
+      "translation": "校园参观"
+    },
+    {
+      "id": "school-campus-school-supply-list",
+      "word": "school supply list",
+      "translation": "学习用品清单"
+    },
+    {
+      "id": "school-campus-class-timetable",
+      "word": "class timetable",
+      "translation": "课程表"
+    },
+    {
+      "id": "school-campus-room-number",
+      "word": "room number",
+      "translation": "教室编号"
+    },
+    {
+      "id": "school-campus-first-period",
+      "word": "first period",
+      "translation": "第一节课"
+    },
+    {
+      "id": "school-campus-next-class",
+      "word": "next class",
+      "translation": "下一节课"
+    },
+    {
+      "id": "school-campus-morning-bell",
+      "word": "morning bell",
+      "translation": "早晨上课铃"
+    },
+    {
+      "id": "school-campus-morning-announcements",
+      "word": "morning announcements",
+      "translation": "晨间通知"
+    },
+    {
+      "id": "school-campus-take-attendance",
+      "word": "take attendance",
+      "translation": "点名"
+    },
+    {
+      "id": "school-campus-report-an-absence",
+      "word": "report an absence",
+      "translation": "告知学校孩子会缺课"
+    },
+    {
+      "id": "school-campus-late-pass",
+      "word": "late pass",
+      "translation": "迟到入班凭条"
+    },
+    {
+      "id": "school-campus-recess",
+      "word": "recess",
+      "translation": "课间休息"
+    },
+    {
+      "id": "school-campus-lunch-break",
+      "word": "lunch break",
+      "translation": "午餐休息时间"
+    },
+    {
+      "id": "school-campus-lunch-account",
+      "word": "lunch account",
+      "translation": "学校午餐账户"
+    },
+    {
+      "id": "school-campus-room-change",
+      "word": "room change",
+      "translation": "教室变更"
+    },
+    {
+      "id": "school-campus-substitute-teacher",
+      "word": "substitute teacher",
+      "translation": "代课老师"
+    },
+    {
+      "id": "school-campus-school-calendar",
+      "word": "school calendar",
+      "translation": "校历"
+    },
+    {
+      "id": "school-campus-after-school-club",
+      "word": "after-school club",
+      "translation": "课后社团"
+    },
+    {
+      "id": "school-campus-after-school-care",
+      "word": "after-school care",
+      "translation": "放学后托管"
+    },
+    {
+      "id": "school-campus-dismissal-time",
+      "word": "dismissal time",
+      "translation": "放学时间"
+    },
+    {
+      "id": "school-campus-early-dismissal",
+      "word": "early dismissal",
+      "translation": "提早放学"
+    },
+    {
+      "id": "school-campus-early-pickup",
+      "word": "early pickup",
+      "translation": "提前接孩子"
+    },
+    {
+      "id": "school-campus-pickup-list",
+      "word": "pickup list",
+      "translation": "获准接孩子的人员名单"
+    },
+    {
+      "id": "school-campus-photo-id",
+      "word": "photo ID",
+      "translation": "带照片的身份证件"
+    },
+    {
+      "id": "school-campus-pickup-location",
+      "word": "pickup location",
+      "translation": "接孩子的地点"
+    },
+    {
+      "id": "school-campus-pickup-line",
+      "word": "pickup line",
+      "translation": "接孩子的队伍"
+    },
+    {
+      "id": "school-campus-drop-off-zone",
+      "word": "drop-off zone",
+      "translation": "送学生下车区"
+    },
+    {
+      "id": "school-campus-wait-at-the-gate",
+      "word": "wait at the gate",
+      "translation": "在校门口等候"
+    },
+    {
+      "id": "school-campus-sign-out",
+      "word": "sign out",
+      "translation": "登记离校"
+    },
+    {
+      "id": "school-campus-change-of-plans",
+      "word": "change of plans",
+      "translation": "计划有变"
+    },
+    {
+      "id": "school-campus-running-late",
+      "word": "running late",
+      "translation": "要晚到了"
+    },
+    {
+      "id": "school-campus-bus-route",
+      "word": "bus route",
+      "translation": "校车线路"
+    },
+    {
+      "id": "school-campus-bus-stop",
+      "word": "bus stop",
+      "translation": "校车停靠站"
+    },
+    {
+      "id": "school-campus-bus-number",
+      "word": "bus number",
+      "translation": "校车编号"
+    },
+    {
+      "id": "school-campus-walk-home",
+      "word": "walk home",
+      "translation": "步行回家"
+    },
+    {
+      "id": "school-campus-crossing-guard",
+      "word": "crossing guard",
+      "translation": "护送学生过马路的人员"
+    }
+  ],
   "portals": [
     {
       "id": "enter-primary-classroom",

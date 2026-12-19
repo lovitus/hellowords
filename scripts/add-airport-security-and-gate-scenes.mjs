@@ -2,13 +2,14 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import sharp from "sharp";
+import { scannerEntrance, scannerEntranceRegion } from "./add-carry-on-baggage-scanner-scene.mjs";
 
 /**
  * Build the connected airport security -> boarding-gate batch from reviewed
- * source photographs. All labels are newly composed, pixel-audited component
- * terms; passenger actions, airline identity, flight status and hidden system
- * behaviour are intentionally excluded.
+ * source photographs. Rows without image coordinates remain in the searchable
+ * scene vocabulary. Pointable terms may link to a matching 10k dictionary entry.
  */
 
 const projectRoot = resolve(import.meta.dirname, "..");
@@ -43,163 +44,199 @@ const securityZones = [
     id: "queue-divestiture",
     title: "Checkpoint queue and divestiture",
     translation: "安检排队与置物区",
-    description: "Follow the queue rails, tray stacks, floor stripes and accessible lane.",
+    description: "Follow the empty queuing lane alongside its belt barriers, sign stands and wheeled cart of trays.",
     x: 0,
     y: 0,
     width: 500,
     height: 900,
     labels: [
-      ["checkpoint queue", "安检队列", 120, 250],
-      ["security queue rail", "安检排队栏杆", 160, 320],
-      ["stanchion pole", "隔离柱杆", 120, 400],
-      ["stanchion foot", "隔离柱底座", 120, 500],
-      ["belt hook", "隔离带挂钩", 160, 350],
-      ["queue belt buckle", "排队隔离带扣", 160, 450],
-      ["queue sign panel", "排队牌面板", 80, 520],
-      ["floor wayfinding stripe", "地面导向条", 300, 700],
-      ["security document tray", "安检证件托盘", 300, 740],
-      ["boarding pass holder", "登机牌夹", 260, 760],
-      ["identity document tray", "身份证件托盘", 350, 780],
-      ["passenger bin stack", "乘客置物箱堆", 100, 760],
-      ["accessible queue lane", "无障碍排队通道", 420, 700],
-      ["queue corner", "排队转角", 420, 400],
-      ["barrier base", "隔离栏底座", 240, 350],
-      ["checkpoint lane divider", "安检通道分隔栏", 350, 450],
-      ["tray cart", "托盘车", 120, 700],
-      ["tray cart wheel", "托盘车轮", 130, 820],
-      ["queue rail cap", "排队栏杆帽", 170, 320],
-      ["queue post collar", "隔离柱环", 120, 400],
+      ["stanchion pole", "隔离柱杆", 388, 803, 6, 32],
+      ["queue lane", "排队通道", 235, 510, 28, 16],
+      ["checkpoint queue", "安检队列"],
+      ["security queue rail", "安检排队栏杆", 252, 402, 8, 6],
+      ["stanchion foot", "隔离柱底座", 50, 558, 16, 6],
+      ["belt hook", "隔离带挂钩"],
+      ["queue belt buckle", "排队隔离带扣"],
+      ["queue sign panel", "排队牌面板", 425, 604, 28, 34],
+      ["floor wayfinding stripe", "地面导向条", 242, 479, 8, 2],
+      ["security document tray", "安检证件托盘"],
+      ["boarding pass holder", "登机牌夹"],
+      ["identity document tray", "身份证件托盘"],
+      ["passenger bin stack", "乘客置物箱堆", 84, 783, 24, 30],
+      ["accessible queue lane", "无障碍排队通道"],
+      ["queue corner", "排队转角", 35, 285, 8, 6],
+      ["barrier base", "隔离栏底座", 284, 540, 14, 5],
+      ["checkpoint lane divider", "安检通道分隔栏", 222, 386, 4, 3],
+      ["tray cart", "托盘车", 201, 827, 8, 3],
+      ["tray cart wheel", "托盘车轮", 288, 796, 4, 5],
+      ["queue rail cap", "排队栏杆帽", 383, 707, 7, 4],
+      ["queue post collar", "隔离柱环"],
+      ["plastic bin", "塑料置物箱", 67, 693, 28, 18],
+      ["retractable belt", "伸缩隔离带", 98, 474, 4, 3],
+      ["stack", "一摞（叠放的托盘）", 215, 675, 12, 24, "en-6ee08e6eb3bc6f45"],
+      ["yellow", "黄色", 462, 656, 10, 4, "en-c685a2c9bab235cc"],
+    ],
+    additionalPoints: [
+      { row: ["queue sign stand", "排队指示牌支架", 437, 775, 5, 22], priority: 1.075, minLevel: 3 },
     ],
   },
   {
     id: "document-check",
     title: "Document check podium",
     translation: "证件检查台",
-    description: "Inspect the document podium, reader housings, glass partition and counter hardware.",
-    x: 500,
-    y: 0,
-    width: 350,
-    height: 900,
+    description: "Find the desk behind the clear screen, its keyboard shelf and the small trays beside it.",
+    x: 280,
+    y: 175,
+    width: 340,
+    height: 390,
     labels: [
-      ["identity-check podium", "身份检查台", 550, 350],
-      ["checkpoint passport scanner", "安检护照扫描器", 610, 400],
-      ["boarding-pass scanner", "登机牌扫描器", 670, 400],
-      ["document scanner bed", "证件扫描台面", 590, 470],
-      ["checkpoint scanner glass", "安检扫描玻璃", 590, 460],
-      ["monitor housing", "显示器外壳", 550, 300],
-      ["keyboard deck", "键盘台面", 560, 450],
-      ["inspection counter shelf", "检查柜台搁板", 560, 500],
-      ["privacy glass", "隐私玻璃", 700, 350],
-      ["counter cable cover", "柜台电缆盖", 650, 500],
-      ["check-in reader", "值机读卡器", 680, 430],
-      ["document reader stand", "证件读卡器支架", 680, 450],
-      ["checkpoint inspection tray", "安检检查托盘", 740, 450],
-      ["document tray rim", "证件托盘边", 760, 480],
-      ["inspection podium drawer", "检查台抽屉", 550, 520],
-      ["inspection podium foot", "检查台脚座", 550, 580],
-      ["scanner hood", "扫描器罩", 610, 300],
-      ["scanner status light", "扫描器状态灯", 630, 300],
-      ["checkpoint glass partition post", "安检玻璃隔断柱", 730, 300],
-      ["desk stool", "检查台凳", 580, 600],
+      ["identity-check podium", "身份检查台", 398, 438, 22, 46],
+      ["checkpoint passport scanner", "安检护照扫描器"],
+      ["boarding-pass scanner", "登机牌扫描器"],
+      ["document scanner bed", "证件扫描台面"],
+      ["checkpoint scanner glass", "安检扫描玻璃"],
+      ["monitor housing", "显示器外壳", 468, 340, 3, 16],
+      ["keyboard deck", "键盘台面", 449, 412, 16, 3],
+      ["inspection counter shelf", "检查柜台搁板", 486, 373, 15, 4],
+      ["privacy glass", "隐私玻璃"],
+      ["counter cable cover", "柜台电缆盖"],
+      ["check-in reader", "值机读卡器"],
+      ["document reader stand", "证件读卡器支架"],
+      ["checkpoint inspection tray", "安检检查托盘", 566, 428, 21, 6],
+      ["document tray rim", "证件托盘边"],
+      ["inspection podium drawer", "检查台抽屉"],
+      ["inspection podium foot", "检查台脚座"],
+      ["podium base", "检查台底座", 451, 482, 12, 4],
+      ["scanner hood", "扫描器罩"],
+      ["scanner status light", "扫描器状态灯"],
+      ["checkpoint glass partition post", "安检玻璃隔断柱", 337, 262, 3, 45],
+      ["desk stool", "检查台凳"],
+      ["computer monitor", "电脑显示器", 442, 341, 27, 20],
+      ["glass screen", "玻璃挡板", 311, 310, 17, 46],
+      ["empty tray", "空托盘", 580, 519, 17, 6],
+      ["keyboard", "键盘", 451, 399, 17, 3, "en-91f060a9ad4b39eb"],
     ],
   },
   {
     id: "ct-screening",
-    title: "CT and conveyor lanes",
-    translation: "CT 与传送带通道",
-    description: "Study the checkpoint scanners, conveyor rollers, trays and operator controls.",
-    x: 850,
-    y: 0,
-    width: 300,
-    height: 600,
+    title: "Baggage screening and conveyors",
+    translation: "行李安检与输送带",
+    description: "Compare the enclosed baggage scanner with the open detector arch, roller bed and colored trays.",
+    x: 430,
+    y: 125,
+    width: 750,
+    height: 394,
     labels: [
-      ["checkpoint ct scanner", "安检 CT 扫描器", 920, 220],
-      ["ct scanner tunnel", "CT 扫描通道", 920, 300],
-      ["ct conveyor roller", "CT 传送带滚筒", 1_000, 320],
-      ["conveyor side guard", "传送带侧护板", 1_000, 350],
-      ["operator console", "操作台", 870, 400],
-      ["ct console monitor", "CT 操作台显示器", 890, 370],
-      ["tunnel curtain", "通道软帘", 930, 300],
-      ["exit conveyor", "出口传送带", 1_040, 420],
-      ["entrance conveyor", "入口传送带", 860, 420],
-      ["divestiture table", "置物台", 1_050, 500],
-      ["gray tray", "灰色托盘", 1_000, 500],
-      ["blue tray", "蓝色托盘", 950, 500],
-      ["tray nest", "托盘嵌套架", 900, 520],
-      ["tray return rack", "托盘回收架", 1_090, 500],
-      ["x-ray unit housing", "X 光设备外壳", 1_000, 200],
-      ["walk-through detector arch", "步行探测门框", 1_060, 260],
-      ["walk-through detector mat", "探测门脚垫", 1_070, 380],
-      ["security shoe tray", "安检鞋物托盘", 1_030, 520],
-      ["laptop tray", "电脑托盘", 1_020, 550],
-      ["bag inspection table", "行李检查台", 1_080, 550],
-      ["scanner belt", "扫描传送带", 980, 400],
-      ["scanner belt roller", "扫描传送带滚轮", 990, 410],
-      ["ct scanner panel", "CT 扫描器面板", 940, 250],
-      ["scanner vent", "扫描器通风口", 960, 200],
-      ["scanner foot", "扫描器脚座", 930, 480],
+      ["checkpoint ct scanner", "安检 CT 扫描器"],
+      ["ct scanner tunnel", "CT 扫描通道"],
+      ["ct conveyor roller", "CT 传送带滚筒"],
+      ["conveyor side guard", "传送带侧护板", 650, 382, 8, 2],
+      ["operator console", "操作台", 642, 352, 6, 3],
+      ["ct console monitor", "CT 操作台显示器"],
+      ["tunnel curtain", "通道软帘", 748, 278, 18, 11],
+      ["exit conveyor", "出口传送带"],
+      ["entrance conveyor", "入口传送带"],
+      ["divestiture table", "置物台"],
+      ["gray tray", "灰色托盘", 744, 372, 18, 5],
+      ["blue tray", "蓝色托盘", 713, 357, 20, 6],
+      ["tray nest", "托盘嵌套架"],
+      ["tray return rack", "托盘回收架"],
+      ["x-ray unit housing", "X 光设备外壳"],
+      ["baggage scanner housing", "行李扫描仪外壳", 653, 265, 30, 24],
+      ["walk-through detector arch", "步行探测门框", 925, 338, 15, 48],
+      ["walk-through detector mat", "探测门脚垫"],
+      ["detector threshold", "探测门门槛", 875, 436, 20, 7],
+      ["security shoe tray", "安检鞋物托盘"],
+      ["laptop tray", "电脑托盘"],
+      ["bag inspection table", "行李检查台"],
+      ["scanner belt", "扫描传送带", 611, 390, 20, 9],
+      ["scanner belt roller", "扫描传送带滚轮", 625, 411, 2, 2],
+      ["ct scanner panel", "CT 扫描器面板"],
+      ["scanner vent", "扫描器通风口", 626, 228, 12, 4],
+      ["scanner foot", "扫描器脚座"],
+      ["baggage scanner", "行李扫描仪", 739, 238, 23, 8],
+      ["roller track", "滚筒输送轨道", 775, 303, 8, 3],
     ],
   },
   {
     id: "secondary-inspection",
     title: "Secondary inspection",
     translation: "复检区",
-    description: "Inspect the hand-search table, swab kit, inspection light and evidence containers.",
-    x: 500,
-    y: 600,
-    width: 650,
-    height: 300,
+    description: "Look across the inspection desk for the lamp, shallow trays, swivel stool, pump bottle and wastebasket.",
+    x: 695,
+    y: 418,
+    width: 471,
+    height: 398,
     labels: [
-      ["secondary inspection table", "复检台", 900, 700],
-      ["inspection task light", "复检工作灯", 940, 650],
-      ["hand-search tray", "人工检查托盘", 900, 750],
-      ["swab kit", "擦拭采样套件", 930, 760],
-      ["swab holder", "采样棒支架", 940, 770],
-      ["test-device housing", "检测设备外壳", 850, 700],
-      ["privacy screen panel", "隐私屏风面板", 780, 650],
-      ["evidence bin", "检查物品箱", 1_000, 750],
-      ["secondary glove dispenser", "复检手套分配盒", 780, 740],
-      ["secondary inspection counter", "复检柜台", 850, 820],
-      ["inspection stool", "复检凳", 900, 850],
-      ["camera dome", "摄像机穹顶", 1_050, 630],
-      ["floor mat edge", "地垫边", 980, 870],
-      ["inspection cabinet", "复检柜", 700, 700],
-      ["tray support", "托盘支撑", 850, 760],
-      ["secondary counter drawer", "复检柜台抽屉", 860, 840],
-      ["bin liner", "箱内衬", 1_000, 780],
-      ["search light", "检查灯", 950, 660],
+      ["secondary inspection table", "复检台", 847, 573, 16, 6],
+      ["inspection task light", "复检工作灯"],
+      ["magnifier arm", "放大镜支臂", 988, 529, 4, 16],
+      ["hand-search tray", "人工检查托盘", 882, 557, 22, 7],
+      ["swab kit", "擦拭采样套件"],
+      ["swab holder", "采样棒支架"],
+      ["test-device housing", "检测设备外壳"],
+      ["privacy screen panel", "隐私屏风面板", 1090, 518, 65, 35],
+      ["evidence bin", "检查物品箱"],
+      ["secondary glove dispenser", "复检手套分配盒"],
+      ["secondary inspection counter", "复检柜台"],
+      ["inspection stool", "复检凳", 909, 686, 37, 14],
+      ["floor mat edge", "地垫边", 757, 586, 4, 3],
+      ["inspection cabinet", "复检柜", 838, 685, 18, 25],
+      ["tray support", "托盘支撑"],
+      ["secondary counter drawer", "复检柜台抽屉", 838, 629, 15, 7],
+      ["bin liner", "箱内衬"],
+      ["search light", "检查灯"],
+      ["pump bottle", "按压瓶", 977, 583, 7, 13],
+      ["magnifier", "放大镜", 961, 490, 18, 8],
+      ["wastebasket", "废纸篓", 1008, 766, 21, 36],
+      ["stool wheel", "凳轮", 918, 804, 5, 5],
+      ["rubber mat", "橡胶垫", 770, 556, 34, 15],
+      ["mat", "垫子", 782, 672, 18, 9, "en-0c1c541af9cc252a"],
+      ["rim", "边沿", 1010, 727, 6, 2, "en-1569ec5b93084cc1"],
     ],
   },
   {
     id: "sterile-exit",
     title: "Sterile departure exit",
     translation: "安检后出发区出口",
-    description: "Follow the access pedestal, departure corridor, gate seating and boarding doorway.",
-    x: 1_150,
-    y: 0,
-    width: 450,
-    height: 600,
+    description: "Find the glass gate, seats, clock and exit in the waiting area beyond the inspection tables.",
+    x: 1015,
+    y: 65,
+    width: 585,
+    height: 825,
     labels: [
-      ["access-control pedestal", "门禁立柱", 1_260, 420],
-      ["boarding reader", "登机读卡器", 1_260, 400],
-      ["glass swing gate", "玻璃摆闸", 1_330, 380],
-      ["sterile gate latch", "洁净区闸门插销", 1_340, 400],
-      ["exit barrier", "出口隔离栏", 1_430, 350],
-      ["departure-side corridor", "出发侧走廊", 1_460, 220],
-      ["jet-bridge doorway", "登机廊桥门", 1_520, 220],
-      ["sterile gate podium", "洁净区登机台", 1_280, 500],
-      ["gate seating", "登机区座椅", 1_400, 450],
-      ["seating armrest", "座椅扶手", 1_430, 450],
-      ["charging shelf", "充电搁板", 1_490, 500],
-      ["checkpoint wall clock", "安检区挂钟", 1_550, 180],
-      ["checkpoint ceiling light panel", "安检区顶面灯板", 1_400, 100],
-      ["acoustic ceiling baffle", "吸音吊板", 1_300, 100],
-      ["terrazzo floor tile", "水磨石地砖", 1_400, 550],
-      ["tactile floor strip", "盲道条", 1_500, 550],
-      ["checkpoint fire door", "安检区防火门", 1_200, 100],
-      ["checkpoint emergency light", "安检区应急灯", 1_210, 120],
-      ["extinguisher cabinet", "灭火器柜", 1_220, 220],
-      ["sterile exit threshold", "洁净区出口门槛", 1_510, 400],
+      ["access-control pedestal", "门禁立柱", 1203, 563, 18, 32],
+      ["boarding reader", "登机读卡器"],
+      ["glass swing gate", "玻璃摆闸", 1271, 520, 46, 36],
+      ["sterile gate latch", "安检后区域闸门插销"],
+      ["exit barrier", "出口隔离栏", 1400, 561, 39, 24],
+      ["departure-side corridor", "出发侧走廊", 1433, 325, 46, 18],
+      ["jet-bridge doorway", "登机廊桥门"],
+      ["sterile gate podium", "安检后区域登机台"],
+      ["gate seating", "登机区座椅", 1122, 310, 26, 17],
+      ["seating armrest", "座椅扶手", 1161, 305, 9, 2],
+      ["charging shelf", "充电搁板", 1563, 359, 17, 4],
+      ["checkpoint wall clock", "安检区挂钟", 1563, 201, 20, 15],
+      ["checkpoint ceiling light panel", "安检区顶面灯板"],
+      ["acoustic ceiling baffle", "吸音吊板"],
+      ["terrazzo floor tile", "水磨石地砖"],
+      ["tactile floor strip", "盲道条", 1388, 793, 13, 23],
+      ["checkpoint fire door", "安检区防火门"],
+      ["checkpoint emergency light", "安检区应急灯"],
+      ["extinguisher cabinet", "灭火器柜", 1026, 261, 3, 22],
+      ["sterile exit threshold", "安检后区域出口门槛"],
+      ["camera dome", "摄像机穹顶", 1185, 117, 11, 8],
+      ["power outlet", "电源插座", 1579, 349, 6, 5],
+      ["row of seats", "一排座椅", 1252, 278, 12, 12],
+      ["sliding glass door", "玻璃移门", 1291, 195, 18, 20],
+      ["exit door", "出口门", 1102, 187, 39, 41],
+      ["frame", "门框", 1505, 163, 3, 22, "en-9dff50df08c63581"],
+      ["glass", "玻璃", 1381, 532, 23, 17, "en-132a1a391cce181c"],
+      ["blue", "蓝色", 1530, 646, 12, 11, "en-16477688c0e00699"],
+    ],
+    additionalPoints: [
+      { row: ["exit door push bar", "出口门推杆", 1090, 234, 12, 2], priority: 1.074, minLevel: 3 },
+      { row: ["portable fire extinguisher", "手提式灭火器", 1037, 267, 5, 12], priority: 1.076, minLevel: 4 },
     ],
   },
 ];
@@ -209,194 +246,275 @@ const gateZones = [
     id: "lounge",
     title: "Gate lounge",
     translation: "登机候机区",
-    description: "Explore the lounge seats, charging shelf, blank display and finish details.",
+    description: "The seating rows face the wall clock, blank display, drinking fountain and waste bin.",
     x: 0,
     y: 0,
-    width: 500,
+    width: 713,
     height: 900,
     labels: [
-      ["terminal gate lounge", "航站楼登机候机区", 200, 450],
-      ["lounge seat", "候机座椅", 100, 550],
-      ["lounge armrest", "候机座椅扶手", 150, 550],
-      ["lounge seat leg", "候机座椅椅腿", 120, 620],
-      ["lounge seat bracket", "候机座椅支架", 150, 620],
-      ["lounge seat cushion", "候机座椅坐垫", 100, 500],
-      ["overhead luggage shelf", "头顶行李搁板", 350, 120],
-      ["lounge side table", "候机边桌", 260, 500],
-      ["gate charging shelf", "登机区充电搁板", 300, 600],
+      ["terminal gate lounge", "航站楼登机候机区"],
+      ["lounge seat", "候机座椅", 121, 610],
+      ["lounge armrest", "候机座椅扶手", 103, 676],
+      ["lounge seat leg", "候机座椅椅腿", 54, 822],
+      ["lounge seat bracket", "候机座椅支架"],
+      ["lounge seat cushion", "候机座椅坐垫", 90, 717, 36, 14],
+      ["overhead luggage shelf", "头顶行李搁板"],
+      ["lounge side table", "候机边桌"],
+      ["gate charging shelf", "登机区充电搁板"],
       ["gate wall panel", "登机区墙板", 300, 250],
       ["gate acoustic baffle", "登机区吸音板", 300, 60],
-      ["gate wall clock", "登机区挂钟", 180, 200],
-      ["gate planter", "登机区花盆", 100, 400],
-      ["gate waste bin", "登机区垃圾桶", 420, 430],
-      ["gate water fountain", "登机区饮水机", 430, 300],
-      ["blank gate display", "空白登机屏", 350, 250],
-      ["gate display bezel", "登机屏边框", 350, 250],
-      ["lounge window mullion", "候机窗竖框", 460, 180],
-      ["lounge floor tile", "候机区地砖", 250, 800],
-      ["carpet runner", "地毯通道", 200, 700],
-      ["lounge floor seam", "候机区地面接缝", 300, 820],
-      ["gate lighting strip", "登机区灯带", 350, 70],
-      ["seating row", "座椅排", 150, 550],
-      ["seat pedestal", "座椅底座", 140, 650],
-      ["lounge seat frame", "候机座椅框架", 120, 600],
+      ["gate wall clock", "登机区挂钟", 315, 213],
+      ["gate planter", "登机区花盆", 188, 469],
+      ["gate waste bin", "登机区垃圾桶", 243, 458],
+      ["gate water fountain", "登机区饮水机", 307, 415],
+      ["blank gate display", "空白登机屏", 466, 215],
+      ["gate display bezel", "登机屏边框", 523, 211],
+      ["lounge window mullion", "候机窗竖框", 90, 295],
+      ["lounge floor tile", "候机区地砖", 415, 837],
+      ["carpet runner", "地毯通道", 322, 675],
+      ["lounge floor seam", "候机区地面接缝", 461, 726],
+      ["gate lighting strip", "登机区灯带", 705, 21],
+      ["seating row", "座椅排", 84, 472],
+      ["seat pedestal", "座椅底座", 102, 762],
+      ["lounge seat frame", "候机座椅框架", 226, 708],
+    ],
+    additionalPoints: [
+      { row: ["boarding lounge window", "候机区窗户", 146, 215, 28, 22], priority: 1.121, minLevel: 3 },
     ],
   },
   {
     id: "boarding-podium",
     title: "Boarding podium",
     translation: "登机台",
-    description: "Inspect the boarding podium, reader stand, glass gate and queue hardware.",
-    x: 500,
+    description: "The counter, microphone, readers, glass gate and retractable belt occupy the gate lane.",
+    x: 407,
     y: 0,
-    width: 350,
-    height: 450,
+    width: 443,
+    height: 758,
     labels: [
-      ["boarding gate podium", "登机闸台", 580, 300],
-      ["gate boarding reader", "登机读卡器", 650, 300],
-      ["reader stand", "读卡器支架", 650, 350],
-      ["podium monitor housing", "登机台显示器外壳", 580, 250],
-      ["podium keyboard deck", "登机台键盘台面", 580, 330],
-      ["podium microphone", "登机台麦克风", 600, 220],
-      ["podium shelf", "登机台搁板", 570, 380],
-      ["gate stanchion", "登机区隔离柱", 800, 350],
-      ["gate belt strap", "登机区隔离带", 760, 350],
-      ["boarding gate barrier foot", "登机区栏杆底座", 800, 400],
-      ["self-boarding gate", "自助登机闸机", 700, 300],
-      ["gate glass panel", "登机闸机玻璃板", 740, 320],
-      ["gate access pedestal", "登机门禁立柱", 780, 300],
-      ["boarding reader bezel", "登机读卡器边框", 650, 300],
-      ["gate latch plate", "登机闸机锁扣板", 740, 340],
-      ["podium screen frame", "登机台屏幕框", 580, 250],
-      ["gate queue post", "登机排队柱", 800, 350],
-      ["boarding podium pass slot", "登机台登机牌插槽", 650, 320],
-      ["podium cable cover", "登机台电缆盖", 600, 380],
-      ["podium foot", "登机台脚座", 580, 410],
+      ["boarding gate podium", "登机闸台", 467, 535],
+      ["gate boarding reader", "登机读卡器", 670, 446],
+      ["reader stand", "读卡器支架", 540, 495],
+      ["podium monitor housing", "登机台显示器外壳"],
+      ["podium keyboard deck", "登机台键盘台面"],
+      ["podium microphone", "登机台麦克风", 524, 352],
+      ["podium shelf", "登机台搁板", 480, 457],
+      ["gate stanchion", "登机区隔离柱", 580, 599],
+      ["gate belt strap", "登机区隔离带", 505, 510],
+      ["boarding gate barrier foot", "登机区栏杆底座", 571, 750],
+      ["self-boarding gate", "自助登机闸机", 562, 468],
+      ["gate glass panel", "登机闸机玻璃板", 752, 548],
+      ["gate access pedestal", "登机门禁立柱", 685, 604],
+      ["boarding reader bezel", "登机读卡器边框", 689, 440],
+      ["gate latch plate", "登机闸机锁扣板"],
+      ["podium screen frame", "登机台屏幕框", 434, 361],
+      ["gate queue post", "登机排队柱", 415, 573],
+      ["boarding podium pass slot", "登机台登机牌插槽"],
+      ["podium cable cover", "登机台电缆盖"],
     ],
   },
   {
     id: "podium-floor",
     title: "Gate floor and access lane",
     translation: "登机区地面与通道",
-    description: "Follow the access lane, mats, floor joints and podium base hardware.",
-    x: 500,
+    description: "The metal podium base and glass post foot stand beside the floor stripe and tile joint.",
+    x: 460,
     y: 450,
-    width: 350,
+    width: 390,
     height: 450,
     labels: [
-      ["gate floor stripe", "登机区地面条", 650, 600],
-      ["gate queue mat", "登机排队垫", 600, 700],
-      ["podium drawer", "登机台抽屉", 580, 500],
-      ["podium wheel", "登机台轮", 580, 520],
-      ["gate barrier rail", "登机区隔离栏杆", 780, 600],
-      ["reader cable", "读卡器电缆", 660, 500],
+      ["podium foot", "登机台脚座", 468, 609],
+      ["gate floor stripe", "登机区地面条", 795, 808],
+      ["gate queue mat", "登机排队垫"],
+      ["podium drawer", "登机台抽屉"],
+      ["podium wheel", "登机台轮"],
+      ["gate barrier rail", "登机区隔离栏杆"],
+      ["reader cable", "读卡器电缆"],
       ["gate floor joint", "登机区地面接缝", 700, 800],
-      ["boarding mat", "登机垫", 650, 700],
-      ["gate footplate", "登机闸机脚板", 800, 700],
-      ["podium side panel", "登机台侧板", 580, 550],
+      ["boarding mat", "登机垫"],
+      ["gate footplate", "登机闸机脚板", 793, 651],
+      ["podium side panel", "登机台侧板"],
     ],
   },
   {
     id: "boarding-bridge",
     title: "Passenger boarding bridge",
     translation: "旅客登机廊桥",
-    description: "Study the rotunda, bridge tunnel, bellows, rails, windows and service doors.",
-    x: 850,
+    description: "The glazed corridor leads past its rail and threshold to the bellows and support wheel.",
+    x: 845,
     y: 0,
-    width: 350,
+    width: 355,
     height: 900,
     labels: [
       ["passenger boarding bridge", "旅客登机廊桥", 900, 300],
-      ["terminal rotunda", "航站楼旋转厅", 910, 240],
-      ["bridge support column", "廊桥支柱", 900, 500],
-      ["bridge tunnel corridor", "廊桥通道", 1_030, 300],
-      ["bridge floor joint", "廊桥地面接缝", 1_050, 700],
-      ["boarding bridge handrail", "登机廊桥扶手", 1_000, 450],
-      ["bridge sidewall", "廊桥侧墙", 1_050, 200],
-      ["bridge ceiling light", "廊桥顶灯", 1_000, 100],
-      ["bridge bellows", "廊桥伸缩罩", 1_170, 280],
-      ["aircraft-end rotunda", "飞机端旋转厅", 1_180, 300],
-      ["boarding bridge window", "登机廊桥窗", 1_000, 250],
-      ["boarding bridge door", "登机廊桥门", 900, 220],
-      ["bridge threshold", "廊桥门槛", 900, 420],
-      ["bridge guide rail", "廊桥导轨", 1_050, 500],
-      ["bridge support wheel", "廊桥支撑轮", 1_100, 650],
-      ["bridge emergency door", "廊桥应急门", 880, 650],
-      ["bridge floor mat", "廊桥地垫", 1_000, 600],
-      ["bridge wall panel", "廊桥墙板", 1_080, 350],
-      ["bridge window mullion", "廊桥窗竖框", 1_050, 250],
-      ["bridge door hinge", "廊桥门铰链", 900, 230],
-      ["passenger bridge door seal", "旅客廊桥门密封条", 900, 250],
-      ["bridge ceiling baffle", "廊桥吸音板", 950, 100],
-      ["bridge pivot cover", "廊桥转轴盖", 930, 220],
-      ["rotunda handrail", "旋转厅扶手", 1_120, 400],
-      ["bridge sill", "廊桥窗台", 1_000, 420],
+      ["terminal rotunda", "航站楼旋转厅"],
+      ["bridge support column", "廊桥支柱", 1113, 553],
+      ["bridge tunnel corridor", "廊桥通道", 957, 483],
+      ["bridge floor joint", "廊桥地面接缝", 878, 553],
+      ["boarding bridge handrail", "登机廊桥扶手", 886, 380, 12, 2],
+      ["bridge sidewall", "廊桥侧墙", 1050, 200],
+      ["bridge ceiling light", "廊桥顶灯", 945, 214],
+      ["bridge bellows", "廊桥伸缩罩", 1124, 156],
+      ["aircraft-end rotunda", "飞机端旋转厅"],
+      ["boarding bridge window", "登机廊桥窗", 882, 342],
+      ["boarding bridge door", "登机廊桥门", 994, 343],
+      ["bridge threshold", "廊桥门槛", 902, 574],
+      ["bridge guide rail", "廊桥导轨"],
+      ["bridge support wheel", "廊桥支撑轮", 1107, 622, 20, 18],
+      ["bridge emergency door", "廊桥应急门"],
+      ["bridge floor mat", "廊桥地垫", 865, 535],
+      ["bridge wall panel", "廊桥墙板", 954, 127],
+      ["bridge window mullion", "廊桥窗竖框", 853, 345],
+      ["bridge door hinge", "廊桥门铰链"],
+      ["passenger bridge door seal", "旅客廊桥门密封条"],
+      ["bridge ceiling baffle", "廊桥吸音板"],
+      ["bridge pivot cover", "廊桥转轴盖"],
+      ["rotunda handrail", "旋转厅扶手"],
+      ["bridge sill", "廊桥窗台", 882, 447],
     ],
   },
   {
     id: "aircraft-cabin",
     title: "Aircraft doorway and cabin",
     translation: "飞机舱门与客舱",
-    description: "Inspect the aircraft doorway, cabin seats, overhead storage and service fittings.",
-    x: 1_200,
+    description: "The open aircraft door reveals the curtain, cabin windows, seats and overhead bins.",
+    x: 1143,
     y: 0,
-    width: 400,
+    width: 457,
     height: 550,
     labels: [
-      ["aircraft doorway", "飞机舱门", 1_300, 300],
-      ["aircraft door frame", "飞机舱门框", 1_300, 250],
-      ["aircraft door handle", "飞机舱门把手", 1_280, 330],
-      ["aircraft door sill", "飞机舱门槛", 1_300, 420],
-      ["aircraft door seal", "飞机舱门密封条", 1_320, 250],
-      ["aircraft handrail", "飞机舱门扶手", 1_270, 340],
-      ["aircraft galley curtain", "飞机厨房帘", 1_450, 300],
-      ["cabin aisle", "客舱过道", 1_470, 500],
-      ["cabin seat row", "客舱座椅排", 1_500, 450],
-      ["cabin seat shell", "客舱座椅外壳", 1_530, 450],
-      ["cabin seat cushion", "客舱座椅坐垫", 1_530, 500],
-      ["aircraft seatback pocket", "飞机座椅背袋", 1_530, 530],
-      ["aircraft tray table", "飞机小桌板", 1_510, 520],
-      ["aircraft armrest", "飞机座椅扶手", 1_540, 500],
-      ["aircraft overhead bin", "飞机头顶行李舱", 1_500, 180],
-      ["aircraft reading light", "飞机阅读灯", 1_480, 160],
-      ["cabin air vent nozzle", "客舱通风口喷嘴", 1_460, 170],
-      ["cabin window shade", "客舱窗遮板", 1_500, 250],
-      ["cabin window", "客舱窗", 1_540, 250],
-      ["cabin wall panel", "客舱墙板", 1_450, 260],
-      ["aircraft lavatory door", "飞机洗手间门", 1_380, 550],
-      ["cabin service cart", "客舱服务车", 1_400, 520],
-      ["aircraft luggage compartment", "飞机行李舱", 1_250, 500],
-      ["aircraft door latch", "飞机舱门插销", 1_310, 330],
-      ["aircraft threshold strip", "飞机门槛条", 1_300, 430],
+      ["aircraft doorway", "飞机舱门口", 1344, 453, 18, 8],
+      ["aircraft door frame", "飞机舱门框", 1476, 278],
+      ["aircraft door handle", "飞机舱门把手", 1151, 342],
+      ["aircraft door sill", "飞机舱门槛", 1355, 483],
+      ["aircraft door seal", "飞机舱门密封条", 1380, 182, 12, 3],
+      ["aircraft handrail", "飞机舱门扶手", 1450, 345, 5, 34],
+      ["aircraft galley curtain", "飞机厨房帘", 1385, 329],
+      ["cabin aisle", "客舱过道", 1386, 464],
+      ["cabin seat row", "客舱座椅排", 1349, 347],
+      ["cabin seat shell", "客舱座椅外壳"],
+      ["cabin seat cushion", "客舱座椅坐垫", 1308, 396],
+      ["aircraft seatback pocket", "飞机座椅背袋"],
+      ["aircraft tray table", "飞机小桌板"],
+      ["aircraft armrest", "飞机座椅扶手", 1334, 378],
+      ["aircraft overhead bin", "飞机头顶行李舱", 1339, 249],
+      ["aircraft reading light", "飞机阅读灯"],
+      ["cabin air vent nozzle", "客舱通风口喷嘴"],
+      ["cabin window shade", "客舱窗遮板"],
+      ["cabin window", "客舱窗", 1333, 320],
+      ["cabin wall panel", "客舱墙板", 1342, 301],
+      ["aircraft lavatory door", "飞机洗手间门"],
+      ["cabin service cart", "客舱服务车"],
+      ["aircraft luggage compartment", "飞机行李舱"],
+      ["aircraft door latch", "飞机舱门插销"],
+      ["aircraft threshold strip", "飞机门槛条", 1420, 489],
+    ],
+    additionalPoints: [
+      { row: ["seatback", "座椅靠背", 1308, 367, 14, 14], priority: 1.120, minLevel: 3 },
+      { row: ["open aircraft door", "打开的飞机舱门", 1170, 400, 26, 20], priority: 1.122, minLevel: 3 },
     ],
   },
   {
     id: "airside-service",
     title: "Airside service edge",
     translation: "机坪服务边缘",
-    description: "Follow the apron paving, safety line, service carts, cable and ground equipment.",
-    x: 1_200,
-    y: 550,
-    width: 400,
-    height: 350,
+    description: "The cone, wheel chock, ground equipment and marked pavement sit below the aircraft.",
+    x: 1019,
+    y: 467,
+    width: 581,
+    height: 433,
     labels: [
-      ["apron paving", "机坪铺面", 1_500, 800],
-      ["airside safety line", "机坪安全线", 1_450, 700],
-      ["airside wheel chock", "机坪轮挡", 1_320, 700],
-      ["airside baggage cart", "机坪行李车", 1_450, 650],
-      ["service stair", "服务梯", 1_220, 700],
-      ["ground-power cable", "地面电源电缆", 1_350, 750],
-      ["airside cone", "机坪锥桶", 1_450, 780],
-      ["airside bollard", "机坪防撞柱", 1_550, 650],
-      ["jet-bridge safety rail", "登机廊桥安全栏", 1_300, 700],
-      ["airside drainage channel", "机坪排水沟", 1_500, 880],
-      ["aircraft-side light", "机身侧灯", 1_250, 600],
-      ["service cart wheel", "服务车轮", 1_400, 720],
-      ["ground-unit wheel", "地面设备轮", 1_500, 700],
-      ["aircraft step", "飞机踏步", 1_250, 650],
-      ["aircraft fuselage panel", "飞机机身面板", 1_500, 600],
+      ["apron paving", "机坪铺面", 1222, 837],
+      ["airside safety line", "机坪安全线", 1253, 814],
+      ["airside wheel chock", "机坪轮挡", 1151, 643],
+      ["airside baggage cart", "机坪行李车", 1450, 650],
+      ["service stair", "服务梯"],
+      ["ground-power cable", "地面电源电缆", 1204, 550],
+      ["airside cone", "机坪锥桶", 1212, 743],
+      ["airside bollard", "机坪防撞柱"],
+      ["jet-bridge safety rail", "登机廊桥安全栏", 1027, 717],
+      ["airside drainage channel", "机坪排水沟"],
+      ["aircraft-side light", "机身侧灯"],
+      ["service cart wheel", "服务车轮", 1402, 808],
+      ["ground-unit wheel", "地面设备轮", 1339, 742],
+      ["aircraft step", "飞机踏步"],
+      ["aircraft fuselage panel", "飞机机身面板", 1528, 475],
     ],
   },
+];
+
+const securityPassengerWords = [
+  ["photo identification", "带照片的身份证件"],
+  ["security officer", "安检员"],
+  ["resealable plastic bag", "可重复封口的塑料袋"],
+  ["empty water bottle", "空水瓶"],
+  ["prescription medication", "处方药"],
+  ["medical implant", "植入式医疗器械"],
+  ["pat-down screening", "人工触身检查"],
+  ["prohibited items", "禁止携带的物品"],
+  ["Do I need to take my laptop out?", "我需要把笔记本电脑拿出来吗？"],
+  ["Can I leave my shoes on?", "我可以不脱鞋吗？"],
+  ["I have a pacemaker.", "我装有心脏起搏器。"],
+  ["Where do I collect my belongings?", "我在哪里取回随身物品？"],
+  ["personal belongings", "随身物品"],
+  ["travel-size toiletries", "旅行装洗漱用品"],
+  ["clear liquids bag", "装液体用品的透明袋"],
+  ["spare tray", "备用托盘"],
+  ["assistance lane", "无障碍协助通道"],
+  ["screening instructions", "安检指引"],
+  ["liquid medication", "液体药物"],
+  ["copy of a prescription", "处方复印件"],
+  ["doctor's letter", "医生证明信"],
+  ["cooling gel pack", "冷藏用凝胶冰袋"],
+  ["medical equipment", "医疗设备"],
+  ["baby formula", "婴儿配方奶"],
+  ["baby food pouch", "袋装婴儿辅食"],
+  ["Is this the end of the queue?", "请问是在这里排队吗？"],
+  ["Do you need to see my boarding pass?", "需要看我的登机牌吗？"],
+  ["Could I have another tray?", "可以再给我一个托盘吗？"],
+  ["Can you help me lift my bag?", "能帮我把包抬起来吗？"],
+  ["I need my walking stick.", "我走路需要用手杖。"],
+  ["This medicine needs to stay cold.", "这种药需要冷藏。"],
+  ["I left my jacket in a tray.", "我把外套落在托盘里了。"],
+  ["My glasses are still in the tray.", "我的眼镜还在托盘里。"],
+  ["Where can I repack my bag?", "我可以在哪里重新整理行李？"],
+];
+
+const gatePassengerWords = [
+  ["boarding group", "登机组别"],
+  ["final boarding call", "最后登机广播"],
+  ["gate agent", "登机口工作人员"],
+  ["preboarding", "提前登机"],
+  ["standby passenger", "候补旅客"],
+  ["mobile boarding pass", "手机登机牌"],
+  ["gate closing time", "登机口关闭时间"],
+  ["gate-checked bag", "在登机口托运的行李"],
+  ["Am I in the right line?", "我排对队了吗？"],
+  ["Has my group been called?", "已经叫到我的登机组了吗？"],
+  ["Can we board together?", "我们可以一起登机吗？"],
+  ["Where do I pick up my gate-checked bag?", "我在哪里领取在登机口托运的行李？"],
+  ["gate number", "登机口编号"],
+  ["gate change", "登机口变更"],
+  ["boarding announcement", "登机广播"],
+  ["family boarding", "家庭旅客登机"],
+  ["boarding assistance", "登机协助"],
+  ["wheelchair assistance", "轮椅协助服务"],
+  ["boarding pass barcode", "登机牌条形码"],
+  ["confirmed seat", "已确认的座位"],
+  ["seat change", "换座"],
+  ["delayed departure", "延误起飞"],
+  ["boarding sequence", "登机顺序"],
+  ["Is this the gate for my flight?", "我的航班是在这个登机口登机吗？"],
+  ["Has the gate changed?", "登机口换了吗？"],
+  ["Where is the new gate?", "新的登机口在哪里？"],
+  ["What time does boarding start?", "几点开始登机？"],
+  ["I didn't hear the announcement.", "我没听清刚才的广播。"],
+  ["My boarding pass won't scan.", "我的登机牌扫不出来。"],
+  ["May I have a paper boarding pass?", "可以给我一张纸质登机牌吗？"],
+  ["Could we sit together?", "我们能坐在一起吗？"],
+  ["Can I board with my child?", "我能带孩子一起登机吗？"],
+  ["Do I leave the stroller here?", "婴儿车是交在这里吗？"],
+  ["Will I have time to make my connection?", "我来得及赶上转机航班吗？"],
 ];
 
 const securityPortal = {
@@ -405,11 +523,35 @@ const securityPortal = {
   translation: "进入登机口",
   childSceneId: "boarding-gate",
   sourceVisualRegion: "portal-boarding-gate",
-  x: 1_250,
-  y: 140,
-  width: 350,
-  height: 380,
+  x: 1366,
+  y: 338,
+  width: 56,
+  height: 30,
   enterScale: 3.4,
+};
+
+const boardingBridgePortal = {
+  id: "enter-passenger-boarding-bridge",
+  label: "Enter the passenger boarding bridge",
+  translation: "进入旅客登机廊桥",
+  childSceneId: "passenger-boarding-bridge",
+  sourceVisualRegion: "portal-passenger-boarding-bridge",
+  x: 885,
+  y: 521,
+  width: 60,
+  height: 30,
+  portraitMarker: { x: 915, y: 536, scaleToObject: true },
+  enterScale: 3.45,
+};
+
+const boardingBridgePortalRegion = {
+  id: boardingBridgePortal.sourceVisualRegion,
+  description: "Open boarding-bridge corridor entrance between the gate lounge and aircraft-side bridge",
+  kind: "object",
+  x: boardingBridgePortal.x,
+  y: boardingBridgePortal.y,
+  width: boardingBridgePortal.width,
+  height: boardingBridgePortal.height,
 };
 
 const securityPortalRegion = {
@@ -427,41 +569,54 @@ function sha256(bytes) {
 }
 
 function slug(value) {
-  return value.replace(/[^a-z]+/gu, "-").replace(/^-|-$/gu, "");
+  return value.toLowerCase().replace(/[^a-z]+/gu, "-").replace(/^-|-$/gu, "");
 }
 
-function makeScene(id, title, translation, subtitle, zones, asset, assetSha256, portal) {
+function makeScene(id, title, translation, subtitle, zones, asset, assetSha256, options) {
   const labels = [];
+  const relatedWords = [];
   const visualRegions = [];
   const detailZones = [];
-  let priority = 0;
+  const vocabularyEntry = ([word, translation]) => ({ id: `${id}-${slug(word)}`, word, translation });
+  function addPoint(cropTitle, labelIds, row, priority, minLevel) {
+    const [word, , x, y, width = 40, height = 40, lexemeId] = row;
+    const entry = vocabularyEntry(row);
+    const region = {
+      id: `${id}-region-${slug(word)}`,
+      description: `Pixel-audited “${word}” inside the ${cropTitle} crop of the airport photograph`,
+      kind: "part",
+      x: Math.max(0, x - Math.floor(width / 2)),
+      y: Math.max(0, y - Math.floor(height / 2)),
+      width,
+      height,
+    };
+    labels.push({
+      ...entry, x, y, priority, minLevel, sourceVisualRegion: region.id,
+      ...(lexemeId && { lexemeId }),
+      ...(options.pointOverrides?.[word]?.stackCompactTranslation && { stackCompactTranslation: true }),
+    });
+    visualRegions.push(region);
+    labelIds.push(entry.id);
+  }
+  let originalIndex = 0;
   for (const zone of zones) {
     const labelIds = [];
-    for (const [word, labelTranslation, x, y] of zone.labels) {
-      const idSuffix = slug(word);
-      const region = {
-        id: `${id}-region-${idSuffix}`,
-        description: `Pixel-audited “${word}” inside the ${zone.title} crop of the airport photograph`,
-        kind: "part",
-        x: Math.max(0, x - 20),
-        y: Math.max(0, y - 20),
-        width: 40,
-        height: 40,
-      };
-      const localIndex = zone.labels.findIndex((row) => row[0] === word);
-      labels.push({
-        id: `${id}-${idSuffix}`,
-        word,
-        translation: labelTranslation,
-        x,
-        y,
-        priority: Number((1 + priority / 1000).toFixed(6)),
-        minLevel: localIndex < 2 ? 0 : localIndex < 4 ? 1 : 2 + ((priority + 1) % 3),
-        sourceVisualRegion: region.id,
-      });
-      visualRegions.push(region);
-      labelIds.push(`${id}-${idSuffix}`);
-      priority += 1;
+    for (const [rowIndex, row] of zone.labels.entries()) {
+      if (row[2] === undefined) {
+        relatedWords.push(vocabularyEntry(row));
+        // The gate photograph audit kept the original display ranks of the surviving points.
+        if (options.keepOriginalGateRanks) originalIndex++;
+        continue;
+      }
+      const localIndex = options.keepOriginalGateRanks ? rowIndex : labelIds.length;
+      const priority = (1000 + originalIndex) / 1000;
+      const minLevel = localIndex < 2 ? 0 : localIndex < 4 ? 1 : 2 + ((originalIndex + 1) % 3);
+      const reviewed = options.pointOverrides?.[row[0]];
+      addPoint(reviewed?.cropTitle ?? zone.title, labelIds, row, reviewed?.priority ?? priority, reviewed?.minLevel ?? minLevel);
+      originalIndex++;
+    }
+    for (const { row, priority, minLevel } of zone.additionalPoints ?? []) {
+      addPoint(zone.title, labelIds, row, priority, minLevel);
     }
     detailZones.push({
       id: `${id}-zone-${zone.id}`,
@@ -476,7 +631,6 @@ function makeScene(id, title, translation, subtitle, zones, asset, assetSha256, 
       labelIds,
     });
   }
-  if (portal?.region) visualRegions.push(portal.region);
   return {
     id,
     title,
@@ -485,22 +639,24 @@ function makeScene(id, title, translation, subtitle, zones, asset, assetSha256, 
     asset,
     width: WIDTH,
     height: HEIGHT,
-    parentId: portal?.parentId,
-    visualRegions,
+    parentId: options.parentId,
+    visualRegions: [...visualRegions, ...options.portalRegions],
     detailZones,
     anchorAudit: {
-      status: "human-verified",
+      status: options.reviewStatus,
       policy: "visible-object-or-part-only",
       reviewedAsset: asset,
       reviewedAssetSha256: assetSha256,
-      rationale: portal?.rationale,
-      previousLabelCount: labels.length + 8,
+      rationale: options.rationale,
+      previousLabelCount: labels.length + options.removedLabelCount,
       retainedLabelCount: labels.length,
-      removedLabelCount: 8,
-      removedExamples: portal?.removedExamples,
+      removedLabelCount: options.removedLabelCount,
+      removedExamples: options.removedExamples,
     },
     labels,
-    portals: portal?.value ? [portal.value] : [],
+    relatedWords: [...relatedWords, ...options.passengerWords.map(vocabularyEntry)],
+    portals: options.portals,
+    ...(options.portraitOverviewLabelIds && { portraitOverviewLabelIds: options.portraitOverviewLabelIds }),
   };
 }
 
@@ -519,17 +675,16 @@ async function writeIfChanged(path, value) {
 async function ensureAsset(kind) {
   const source = await readFile(sourceAssets[kind]);
   if (sha256(source) !== SOURCE_SHA256[kind]) throw new Error(`${kind} airport source bytes changed; rerun the pixel audit`);
+  try {
+    if (sha256(await readFile(publicAssets[kind])) === PUBLIC_ASSET_SHA256[kind]) return false;
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
   const output = await sharp(source, { failOn: "error", sequentialRead: true })
     .resize({ width: WIDTH, height: HEIGHT, fit: "fill", kernel: sharp.kernel.lanczos3 })
     .jpeg({ quality: 88, chromaSubsampling: "4:4:4", progressive: false, mozjpeg: true })
     .toBuffer();
   if (sha256(output) !== PUBLIC_ASSET_SHA256[kind]) throw new Error(`${kind} airport JPEG is not reproducible`);
-  try {
-    const current = await readFile(publicAssets[kind]);
-    if (Buffer.compare(current, output) === 0) return false;
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-  }
   await writeFile(publicAssets[kind], output);
   return true;
 }
@@ -549,6 +704,7 @@ async function updateAirport() {
     enterScale: 3.4,
   };
   const index = airport.portals.findIndex(({ id }) => id === securityPortal.id);
+  if (index !== -1 && isDeepStrictEqual(airport.portals[index], securityPortal)) return false;
   if (index === -1) airport.portals.push(securityPortal);
   else airport.portals[index] = securityPortal;
   return writeIfChanged(airportPath, airport);
@@ -567,10 +723,8 @@ async function updateManifest() {
   return writeIfChanged(manifestPath, manifest);
 }
 
-export async function buildAirportSecurityAndGateScenes() {
-  const securityAssetChanged = await ensureAsset("security");
-  const gateAssetChanged = await ensureAsset("gate");
-  const security = makeScene(
+export function makeSecurityCheckpointScene() {
+  return makeScene(
     "security-checkpoint",
     "Security checkpoint",
     "机场安检区",
@@ -580,13 +734,19 @@ export async function buildAirportSecurityAndGateScenes() {
     PUBLIC_ASSET_SHA256.security,
     {
       parentId: "airport",
-      value: securityPortal,
-      region: securityPortalRegion,
-      rationale: "The final 1600 by 900 security-checkpoint photograph was inspected at source and output resolution. It retains 103 independently pointable queue, document, CT screening, secondary-inspection and sterile-exit parts. Passenger identity, screening outcomes, prohibited items, security performance, operational procedures and written signs were excluded.",
-      removedExamples: ["passenger identity", "screening result", "prohibited item", "security procedure", "flight status", "airline brand"],
+      portals: [scannerEntrance, securityPortal],
+      portalRegions: [scannerEntranceRegion, securityPortalRegion],
+      reviewStatus: "image-reviewed",
+      rationale: "Points were rechecked on the final checkpoint photograph. The monitor rim, scanner grille, rollers and drawer face have distinct targets. The scanner entrance uses a clear patch of its housing and the boarding entrance uses the open doorway floor. The unloading function of the far conveyor is unconfirmed, so divestiture table remains in the index. The earlier review retained 74 of 140 candidate points and removed 66. Later pixel checks identified the exit door push bar, separated the queue sign from its stand and the extinguisher from its cabinet, and centered the sliding door and seating labels on the glass and blue upholstery. Passenger phrases and terms added directly to the index have never had map points.",
+      passengerWords: securityPassengerWords,
+      removedLabelCount: 66,
+      removedExamples: ["divestiture table", "queue post collar", "checkpoint passport scanner", "swab kit", "checkpoint ct scanner"],
     },
   );
-  const gate = makeScene(
+}
+
+function makeBoardingGateScene() {
+  return makeScene(
     "boarding-gate",
     "Boarding gate",
     "登机口",
@@ -596,18 +756,35 @@ export async function buildAirportSecurityAndGateScenes() {
     PUBLIC_ASSET_SHA256.gate,
     {
       parentId: "security-checkpoint",
-      value: null,
-      region: null,
-      rationale: "The final 1600 by 900 boarding-gate photograph was inspected at source and output resolution. It retains 120 independently pointable lounge, podium, boarding-bridge, aircraft-cabin and airside service parts. Gate numbers, airline identity, passenger actions, flight status, hidden aircraft systems and operational claims were excluded.",
-      removedExamples: ["gate number", "airline brand", "boarding action", "flight delay", "passenger identity", "aircraft control"],
+      portals: [boardingBridgePortal],
+      portalRegions: [boardingBridgePortalRegion],
+      portraitOverviewLabelIds: ["boarding-gate-gate-wall-clock", "boarding-gate-seatback"],
+      keepOriginalGateRanks: true,
+      pointOverrides: {
+        "gate wall clock": { priority: 0.5, minLevel: 0 },
+        "gate boarding reader": { stackCompactTranslation: true },
+        "podium foot": { cropTitle: "Boarding podium", minLevel: 2 },
+      },
+      reviewStatus: "image-reviewed",
+      rationale: "The clock, readers, queue posts, bridge interior, aircraft doorway and ground equipment were located on the released photograph. Unresolved shelf functions, hidden podium mechanisms, distant cabin fittings and earlier operational exclusions have no map points. The earlier review retained 79 of 128 candidate points and removed 49. Later pixel checks separated the blue seatback from its cushion, the open door panel from its doorway, and the lounge window from its mullion. The bridge wheel and handrail labels sit on the wheel hub and rail itself. Passenger phrases and terms added directly to the index have never had map points.",
+      passengerWords: gatePassengerWords,
+      removedLabelCount: 49,
+      removedExamples: ["gate charging shelf", "boarding podium pass slot", "cabin air vent nozzle", "passenger identity"],
     },
   );
+}
+
+export async function buildAirportSecurityAndGateScenes() {
+  const securityAssetChanged = await ensureAsset("security");
+  const gateAssetChanged = await ensureAsset("gate");
+  const security = makeSecurityCheckpointScene();
+  const gate = makeBoardingGateScene();
   const newWordSources = new Map();
-  for (const [sceneId, labels] of [[security.id, security.labels], [gate.id, gate.labels]]) {
-    for (const label of labels) {
+  for (const scene of [security, gate]) {
+    for (const label of [...scene.labels, ...(scene.relatedWords ?? [])]) {
       const normalized = label.word.toLocaleLowerCase();
       const sources = newWordSources.get(normalized) ?? [];
-      sources.push(`${sceneId}:${label.id}`);
+      sources.push(`${scene.id}:${label.id}`);
       newWordSources.set(normalized, sources);
     }
   }
@@ -617,7 +794,12 @@ export async function buildAirportSecurityAndGateScenes() {
   if (duplicateWords.length > 0) {
     throw new Error(`airport security/gate batches contain duplicate display words: ${duplicateWords.join("; ")}`);
   }
-  const allNewWords = new Set(newWordSources.keys());
+  // Previously reviewed points can name the same object in different photographs.
+  // Compare this vocabulary expansion against the photographed words in other scenes.
+  const addedPointRows = [...securityZones, ...gateZones]
+    .flatMap(zone => (zone.additionalPoints ?? []).map(point => point.row));
+  const addedWords = [...addedPointRows, ...securityPassengerWords, ...gatePassengerWords]
+    .map(([word]) => word.toLocaleLowerCase());
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   const existingWords = new Set();
   for (const entry of manifest.scenes) {
@@ -625,7 +807,7 @@ export async function buildAirportSecurityAndGateScenes() {
     const other = JSON.parse(await readFile(resolve(projectRoot, "public/data/scenes", `${entry.id}.json`), "utf8"));
     for (const label of other.labels) existingWords.add(label.word.toLocaleLowerCase());
   }
-  const existingDuplicates = [...allNewWords].filter((word) => existingWords.has(word));
+  const existingDuplicates = addedWords.filter((word) => existingWords.has(word));
   if (existingDuplicates.length > 0) {
     throw new Error(`airport security/gate term duplicates existing words: ${existingDuplicates.join(", ")}`);
   }

@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -5,7 +6,10 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 const APP = '[data-testid="world-app"]';
 const INTERACTION_LAYER = '[data-testid="scene-interaction-layer"]';
 const HOTSPOT = '[data-testid="scene-hotspot"]';
+const VIEWPORT = '[data-testid="world-viewport"]';
 const AUTHORED_CUE = '[data-testid="scene-vocabulary-cue"][data-cue-source="authored-zone"]';
+const DIALOG_NAME = "一万个词的分层探索世界";
+const INDEPENDENT_WHEEL_GESTURE_GAP_MS = 240;
 const projectRoot = process.cwd();
 
 interface SceneFile {
@@ -32,6 +36,7 @@ interface NewSceneContract {
   desktopMinimumWords: number;
   mobileMinimumWords: number;
   runOnMobile: boolean;
+  terminal?: boolean;
 }
 
 interface ReturnTrace {
@@ -49,7 +54,7 @@ function contract(
   target: string,
   parent: string,
   path: string[],
-  options: Pick<NewSceneContract, "desktopMinimumWords" | "mobileMinimumWords" | "runOnMobile">,
+  options: Pick<NewSceneContract, "desktopMinimumWords" | "mobileMinimumWords" | "runOnMobile" | "terminal">,
 ): NewSceneContract {
   const scene = readScene(target);
   const labelById = new Map(scene.labels.map((label) => [label.id, label]));
@@ -148,6 +153,85 @@ const newSceneContracts: NewSceneContract[] = [
     mobileMinimumWords: 7,
     runOnMobile: true,
   }),
+  contract("school-locker-bank", "school-corridor", ["school-campus", "school-corridor"], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
+  contract("hospital-inpatient-bedspace", "emergency-department", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "hospital",
+    "emergency-department",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
+  contract("office-reception-lobby", "office-building", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "office-building",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
+  contract("office-elevator-car", "office-reception-lobby", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "office-building",
+    "office-reception-lobby",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+    terminal: true,
+  }),
+  contract("office-break-room", "office-building", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "office-building",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
+  ...["office-refrigerator-interior", "office-coffee-station", "office-tea-station"].map(target => contract(target, "office-break-room", [
+    "city-street", "transit-hub", "urban-services", "office-building", "office-break-room",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+    terminal: true,
+  })),
+  contract("airport-customs-hall", "baggage-claim", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "airport",
+    "baggage-claim",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
+  contract("customs-baggage-examination", "airport-customs-hall", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "airport",
+    "baggage-claim",
+    "airport-customs-hall",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
   contract("supermarket-grocery", "world-map", [], {
     desktopMinimumWords: 12,
     mobileMinimumWords: 7,
@@ -220,6 +304,7 @@ const newSceneContracts: NewSceneContract[] = [
     "airport",
     "security-checkpoint",
     "boarding-gate",
+    "passenger-boarding-bridge",
     "aircraft-cabin",
   ], {
     desktopMinimumWords: 12,
@@ -259,6 +344,18 @@ const newSceneContracts: NewSceneContract[] = [
     mobileMinimumWords: 7,
     runOnMobile: true,
   }),
+  contract("histology-sectioning-workstation", "pathology-lab", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "hospital",
+    "pathology-lab",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+    terminal: true,
+  }),
   contract("automated-dispensing-cabinet", "hospital-pharmacy", [
     "city-street",
     "transit-hub",
@@ -291,6 +388,18 @@ const newSceneContracts: NewSceneContract[] = [
     desktopMinimumWords: 12,
     mobileMinimumWords: 7,
     runOnMobile: true,
+  }),
+  contract("office-network-rack", "service-core", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "office-building",
+    "service-core",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+    terminal: true,
   }),
   contract("greenhouse-interior", "community-garden", ["community-garden"], {
     desktopMinimumWords: 12,
@@ -331,6 +440,30 @@ const newSceneContracts: NewSceneContract[] = [
     desktopMinimumWords: 12,
     mobileMinimumWords: 7,
     runOnMobile: true,
+  }),
+  contract("emergency-triage-reception", "emergency-department", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "hospital",
+    "emergency-department",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
+  contract("emergency-assessment-bay", "emergency-triage-reception", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "hospital",
+    "emergency-department",
+    "emergency-triage-reception",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+    terminal: true,
   }),
   contract("operating-theatre", "emergency-department", [
     "city-street",
@@ -406,6 +539,17 @@ const newSceneContracts: NewSceneContract[] = [
     mobileMinimumWords: 7,
     runOnMobile: true,
   }),
+  contract("airport-baggage-conveyor", "baggage-drop-station", ["city-street", "transit-hub", "urban-services", "airport", "check-in-counter", "baggage-drop-station"], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
+  contract("airport-conveyor-drive-unit", "airport-baggage-conveyor", ["city-street", "transit-hub", "urban-services", "airport", "check-in-counter", "baggage-drop-station", "airport-baggage-conveyor"], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+    terminal: true,
+  }),
   contract("security-checkpoint", "airport", ["city-street", "transit-hub", "urban-services", "airport"], {
     desktopMinimumWords: 12,
     mobileMinimumWords: 7,
@@ -422,13 +566,26 @@ const newSceneContracts: NewSceneContract[] = [
     mobileMinimumWords: 7,
     runOnMobile: true,
   }),
-  contract("aircraft-cabin", "boarding-gate", [
+  contract("passenger-boarding-bridge", "boarding-gate", [
     "city-street",
     "transit-hub",
     "urban-services",
     "airport",
     "security-checkpoint",
     "boarding-gate",
+  ], {
+    desktopMinimumWords: 12,
+    mobileMinimumWords: 7,
+    runOnMobile: true,
+  }),
+  contract("aircraft-cabin", "passenger-boarding-bridge", [
+    "city-street",
+    "transit-hub",
+    "urban-services",
+    "airport",
+    "security-checkpoint",
+    "boarding-gate",
+    "passenger-boarding-bridge",
   ], {
     desktopMinimumWords: 12,
     mobileMinimumWords: 7,
@@ -441,6 +598,7 @@ const newSceneContracts: NewSceneContract[] = [
     "airport",
     "security-checkpoint",
     "boarding-gate",
+    "passenger-boarding-bridge",
     "aircraft-cabin",
   ], {
     desktopMinimumWords: 12,
@@ -494,6 +652,53 @@ async function enterScene(page: Page, app: Locator, target: string): Promise<voi
   await expect(page.locator(INTERACTION_LAYER)).toHaveAttribute("data-positioned", "true");
 }
 
+async function wheelSceneAt(page: Page, point: { x: number; y: number }, deltaY: number): Promise<void> {
+  await page.locator(VIEWPORT).dispatchEvent("wheel", {
+    clientX: point.x,
+    clientY: point.y,
+    deltaY,
+    deltaMode: 0,
+    bubbles: true,
+    cancelable: true,
+  });
+}
+
+async function assertTerminalSceneDoesNotOpenSemanticWorld(
+  page: Page,
+  app: Locator,
+  sceneId: string,
+): Promise<void> {
+  await expect(page.getByTestId("scene-minimap")).toHaveAttribute("data-terminal", "true");
+  const surface = page.locator(".viewer-shell:not([data-phase]) .scene-surface");
+  await expect(surface).toHaveAttribute("data-detail-scale", /\d/u);
+  const detailScale = Number(await surface.getAttribute("data-detail-scale"));
+  const bounds = await page.locator(VIEWPORT).boundingBox();
+  expect(bounds).not.toBeNull();
+  const point = { x: bounds!.x + bounds!.width / 2, y: bounds!.y + bounds!.height / 2 };
+  await page.mouse.move(point.x, point.y);
+  await page.waitForTimeout(INDEPENDENT_WHEEL_GESTURE_GAP_MS);
+  const requiredScale = detailScale - 0.021;
+  await expect.poll(async () => {
+    const scale = Number(await surface.getAttribute("data-scene-scale"));
+    if (Number.isFinite(scale) && scale < requiredScale) await wheelSceneAt(page, point, -480);
+    return Number(await surface.getAttribute("data-scene-scale"));
+  }, { intervals: [45], timeout: 8_000 }).toBeGreaterThanOrEqual(requiredScale);
+
+  const progress = page.getByTestId("scene-word-progress");
+  await expect(progress).toHaveAttribute("data-next-plane", "spatial");
+  const dialog = page.getByRole("dialog", { name: DIALOG_NAME });
+  await expect(dialog).toHaveCount(0);
+  await expect(app).toHaveAttribute("data-scene-id", sceneId);
+  await expect(app).toHaveAttribute("data-semantic-transition-state", "idle");
+
+  const beforeExtraZoom = Number(await surface.getAttribute("data-scene-scale"));
+  for (let index = 0; index < 3; index += 1) await wheelSceneAt(page, point, -240);
+  await expect.poll(async () => Number(await surface.getAttribute("data-scene-scale"))).toBeGreaterThan(beforeExtraZoom);
+  await expect(dialog).toHaveCount(0);
+  await expect(app).toHaveAttribute("data-scene-id", sceneId);
+  await expect(progress).toHaveAttribute("data-next-plane", "spatial");
+}
+
 async function navigateToParent(
   page: Page,
   app: Locator,
@@ -503,15 +708,11 @@ async function navigateToParent(
 }
 
 async function readableWordCount(page: Page): Promise<number> {
-  return page.getByTestId("word-label").evaluateAll((labels) => labels.filter((label) => {
-    const style = window.getComputedStyle(label);
-    return (
-      (label as HTMLElement).dataset.interactive === "true"
-      && style.display !== "none"
-      && style.visibility !== "hidden"
-      && Number.parseFloat(style.opacity) >= 0.8
-    );
-  }).length);
+  // Words are painted by the label canvas; its readable count is the number of
+  // words actually drawn at full strength and hit-testable.
+  return page.locator(".label-canvas").evaluate((canvas) => (
+    Number((canvas as HTMLCanvasElement).dataset.readableCount ?? "0")
+  ));
 }
 
 async function startReturnTrace(page: Page): Promise<void> {
@@ -558,6 +759,7 @@ for (const sceneContract of newSceneContracts) {
   test(`${sceneContract.parent} enters grounded ${sceneContract.target} and returns warm`, async ({
     page,
     request,
+    isMobile,
   }, testInfo) => {
     test.skip(
       testInfo.project.name === "mobile-chromium" && !sceneContract.runOnMobile,
@@ -565,6 +767,16 @@ for (const sceneContract of newSceneContracts) {
     );
 
     const app = await openWorld(page);
+    if (isMobile && (sceneContract.path[0] ?? sceneContract.target) === "school-campus") {
+      // The phone's initial atlas crop leaves the photographed school gate offscreen.
+      await setMinimapExpanded(page, true);
+      const minimap = page.getByTestId("scene-minimap");
+      await minimap.locator('[data-testid="scene-minimap-district"][data-district-id="school"]').tap();
+      const schoolGate = minimap.locator('[data-testid="scene-minimap-zone"][data-zone-id="school-entry-classroom"]');
+      const scale = Number(await schoolGate.getAttribute("data-target-scale"));
+      await schoolGate.tap();
+      await expect(page.locator(".scene-surface")).toHaveAttribute("data-scene-scale", scale.toFixed(3));
+    }
     await navigateToParent(page, app, sceneContract.path);
     await expect(app).toHaveAttribute("data-scene-id", sceneContract.parent);
 
@@ -595,6 +807,7 @@ for (const sceneContract of newSceneContracts) {
     const scenePayload = await sceneResponse.json() as SceneFile;
     expect(scenePayload.detailZones?.length ?? 0).toBe(sceneContract.authoredZoneCount);
     expect(sceneContract.authoredZoneCount).toBeGreaterThanOrEqual(5);
+    if (sceneContract.terminal) expect(scenePayload.portals).toHaveLength(0);
     const authoredCues = page.locator(AUTHORED_CUE);
     expect(sceneContract.eligibleAuthoredZoneCount).toBeGreaterThanOrEqual(4);
     // SceneViewport intentionally mounts at most eight navigation cues. Every
@@ -617,6 +830,9 @@ for (const sceneContract of newSceneContracts) {
       ? sceneContract.mobileMinimumWords
       : sceneContract.desktopMinimumWords;
     await expect.poll(() => readableWordCount(page)).toBeGreaterThanOrEqual(minimumWords);
+    if (sceneContract.terminal) {
+      await assertTerminalSceneDoesNotOpenSemanticWorld(page, app, sceneContract.target);
+    }
 
     await expect(app).toHaveAttribute("data-transition-cache", "idle");
     await startReturnTrace(page);

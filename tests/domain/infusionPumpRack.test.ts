@@ -28,38 +28,54 @@ interface PumpRackScene {
   readonly width: number;
   readonly height: number;
   readonly labels: readonly { id: string; word: string; x: number; y: number; minLevel: number; sourceVisualRegion: string }[];
+  readonly relatedWords: readonly { id: string; word: string }[];
   readonly visualRegions: readonly Region[];
   readonly detailZones: readonly { id: string; x: number; y: number; width: number; height: number; labelIds: readonly string[] }[];
   readonly portals: readonly unknown[];
   readonly anchorAudit: { status: string; policy: string; reviewedAsset: string; reviewedAssetSha256: string; retainedLabelCount: number };
 }
 
-test("the infusion pump rack grounds 150 distinct visible equipment terms", async () => {
+test("the infusion pump rack keeps all 150 terms and anchors the 109 visible features", async () => {
   const scene = await readJson<PumpRackScene>("infusion-pump-rack.json");
   assert.deepEqual(
     [scene.id, scene.parentId, scene.asset],
     ["infusion-pump-rack", "bedside-monitor-station", "/scenes/infusion-pump-rack-premium-v1.jpg"],
   );
   assert.deepEqual([scene.width, scene.height], [1600, 900]);
-  assert.equal(scene.labels.length, 150);
-  assert.equal(new Set(scene.labels.map(({ word }) => word)).size, 150);
-  assert.equal(new Set(scene.labels.map(({ id }) => id)).size, 150);
-  assert.equal(scene.visualRegions.length, 150);
+  const allTerms = [...scene.labels, ...scene.relatedWords];
+  assert.deepEqual([scene.labels.length, scene.relatedWords.length], [109, 41]);
+  assert.equal(new Set(allTerms.map(({ word }) => word)).size, 150);
+  assert.equal(new Set(allTerms.map(({ id }) => id)).size, 150);
+  assert.equal(new Set(scene.labels.map(({ x, y }) => `${x},${y}`)).size, scene.labels.length);
+  assert.equal(scene.visualRegions.length, scene.labels.length);
+  for (const [word, x, y] of [
+    ["Syringe pump barrel cradle", 799, 657],
+    ["Ventilator blank screen", 1345, 485],
+    ["Suction canister lid", 1143, 624],
+  ] as const) {
+    const label = scene.labels.find((entry) => entry.word === word);
+    assert.ok(label, word);
+    assert.deepEqual([label.x, label.y], [x, y], word);
+  }
+  const indexed = new Set(scene.relatedWords.map(({ word }) => word));
+  for (const word of ["Headwall oxygen outlet", "Top pump access door", "Ventilator green control panel"]) {
+    assert.ok(indexed.has(word), `${word} remains in the scene index`);
+  }
   assert.deepEqual(scene.detailZones.map(({ id, labelIds }) => [id, labelIds.length]), [
-    ["infusion-pump-rack-zone-upper-pump-modules", 25],
-    ["infusion-pump-rack-zone-lower-pump-and-carrier", 25],
-    ["infusion-pump-rack-zone-carrier-and-tubing", 25],
-    ["infusion-pump-rack-zone-headwall-and-bedside", 25],
-    ["infusion-pump-rack-zone-airway-and-suction", 25],
-    ["infusion-pump-rack-zone-rear-bay-and-clinical-cart", 25],
+    ["infusion-pump-rack-zone-upper-pump-modules", 21],
+    ["infusion-pump-rack-zone-lower-pump-and-carrier", 18],
+    ["infusion-pump-rack-zone-carrier-and-tubing", 17],
+    ["infusion-pump-rack-zone-headwall-and-bedside", 27],
+    ["infusion-pump-rack-zone-airway-and-suction", 15],
+    ["infusion-pump-rack-zone-rear-bay-and-clinical-cart", 11],
   ]);
-  assert.deepEqual([0, 1, 2, 3, 4].map((level) => scene.labels.filter(({ minLevel }) => minLevel === level).length), [32, 26, 47, 36, 9]);
-  assert.equal(new Set(scene.detailZones.flatMap(({ labelIds }) => labelIds)).size, 150);
+  assert.deepEqual([0, 1, 2, 3, 4].map((level) => scene.labels.filter(({ minLevel }) => minLevel === level).length), [29, 22, 29, 23, 6]);
+  assert.equal(new Set(scene.detailZones.flatMap(({ labelIds }) => labelIds)).size, scene.labels.length);
   assert.deepEqual(scene.portals, []);
-  assert.equal(scene.anchorAudit.status, "human-verified");
+  assert.equal(scene.anchorAudit.status, "image-reviewed");
   assert.equal(scene.anchorAudit.policy, "visible-object-or-part-only");
   assert.equal(scene.anchorAudit.reviewedAsset, scene.asset);
-  assert.equal(scene.anchorAudit.retainedLabelCount, 150);
+  assert.equal(scene.anchorAudit.retainedLabelCount, scene.labels.length);
 
   const regions = new Map(scene.visualRegions.map((region) => [region.id, region]));
   for (const label of scene.labels) {
@@ -73,7 +89,7 @@ test("the infusion pump rack grounds 150 distinct visible equipment terms", asyn
     assert.ok(label.y >= zone.y && label.y <= zone.y + zone.height, `${label.word} zone y`);
   }
 
-  const sceneWords = new Set(scene.labels.map(({ word }) => word.trim().toLocaleLowerCase("en-US")));
+  const sceneWords = new Set(allTerms.map(({ word }) => word.trim().toLocaleLowerCase("en-US")));
   const existingWords = new Set<string>();
   for (const file of (await readdir(sceneRoot)).filter((name) => name.endsWith(".json") && name !== "infusion-pump-rack.json")) {
     const other = JSON.parse(await readFile(resolve(sceneRoot, file), "utf8")) as { labels?: readonly { word: string }[] };

@@ -12,8 +12,8 @@
       "id": "tomato-plant",
       "word": "tomato plant",
       "translation": "番茄植株",
-      "x": 800,
-      "y": 450,
+      "x": 822,
+      "y": 737,
       "priority": 1,
       "minLevel": 0,
       "sourceVisualRegion": "whole-plant"
@@ -22,8 +22,8 @@
       "id": "main-stem",
       "word": "main stem",
       "translation": "主茎",
-      "x": 804,
-      "y": 382,
+      "x": 817,
+      "y": 584,
       "priority": 1.001,
       "minLevel": 0,
       "sourceVisualRegion": "plant-architecture"
@@ -32,7 +32,7 @@
       "id": "compound-leaf",
       "word": "compound leaf",
       "translation": "复叶",
-      "x": 329,
+      "x": 337,
       "y": 548,
       "priority": 1.002,
       "minLevel": 0,
@@ -42,8 +42,8 @@
       "id": "flower-truss",
       "word": "flower truss",
       "translation": "花序",
-      "x": 425,
-      "y": 191,
+      "x": 544,
+      "y": 196,
       "priority": 1.003,
       "minLevel": 0,
       "sourceVisualRegion": "flower-cluster"
@@ -52,8 +52,8 @@
       "id": "fruit-truss",
       "word": "fruit truss",
       "translation": "果序",
-      "x": 1088,
-      "y": 487,
+      "x": 1107,
+      "y": 393,
       "priority": 1.004,
       "minLevel": 0,
       "sourceVisualRegion": "fruit-cluster"
@@ -82,8 +82,8 @@
       "id": "bamboo-cane",
       "word": "bamboo cane",
       "translation": "竹支竿",
-      "x": 838,
-      "y": 390,
+      "x": 834,
+      "y": 197,
       "priority": 1.007,
       "minLevel": 0,
       "sourceVisualRegion": "support-base"
@@ -102,19 +102,9 @@
       "id": "side-stem",
       "word": "side stem",
       "translation": "侧茎",
-      "x": 655,
-      "y": 367,
+      "x": 835,
+      "y": 310,
       "priority": 2.009,
-      "minLevel": 1,
-      "sourceVisualRegion": "plant-architecture"
-    },
-    {
-      "id": "growing-tip",
-      "word": "growing tip",
-      "translation": "生长点",
-      "x": 548,
-      "y": 58,
-      "priority": 2.01,
       "minLevel": 1,
       "sourceVisualRegion": "plant-architecture"
     },
@@ -132,8 +122,8 @@
       "id": "lateral-leaflet",
       "word": "lateral leaflet",
       "translation": "侧生小叶",
-      "x": 224,
-      "y": 589,
+      "x": 189,
+      "y": 579,
       "priority": 2.012,
       "minLevel": 1,
       "sourceVisualRegion": "left-foliage"
@@ -142,8 +132,8 @@
       "id": "petiole",
       "word": "petiole",
       "translation": "叶柄",
-      "x": 558,
-      "y": 404,
+      "x": 703,
+      "y": 400,
       "priority": 2.013,
       "minLevel": 1,
       "sourceVisualRegion": "left-foliage"
@@ -152,8 +142,8 @@
       "id": "tomato-flower",
       "word": "tomato flower",
       "translation": "番茄花",
-      "x": 382,
-      "y": 207,
+      "x": 416,
+      "y": 206,
       "priority": 2.014,
       "minLevel": 1,
       "sourceVisualRegion": "flower-cluster"
@@ -162,8 +152,8 @@
       "id": "flower-bud",
       "word": "flower bud",
       "translation": "花蕾",
-      "x": 512,
-      "y": 159,
+      "x": 465,
+      "y": 207,
       "priority": 2.015,
       "minLevel": 1,
       "sourceVisualRegion": "flower-cluster"
@@ -192,8 +182,8 @@
       "id": "node",
       "word": "node",
       "translation": "茎节",
-      "x": 767,
-      "y": 291,
+      "x": 878,
+      "y": 265,
       "priority": 3.018,
       "minLevel": 2,
       "sourceVisualRegion": "plant-architecture"
@@ -202,8 +192,8 @@
       "id": "internode",
       "word": "internode",
       "translation": "节间",
-      "x": 721,
-      "y": 341,
+      "x": 889,
+      "y": 219,
       "priority": 3.019,
       "minLevel": 2,
       "sourceVisualRegion": "plant-architecture"
@@ -212,8 +202,8 @@
       "id": "petiolule",
       "word": "petiolule",
       "translation": "小叶柄",
-      "x": 292,
-      "y": 560,
+      "x": 277,
+      "y": 512,
       "priority": 3.02,
       "minLevel": 2,
       "sourceVisualRegion": "left-foliage"
@@ -222,8 +212,8 @@
       "id": "rachis",
       "word": "rachis",
       "translation": "叶轴",
-      "x": 361,
-      "y": 572,
+      "x": 372,
+      "y": 481,
       "priority": 3.021,
       "minLevel": 2,
       "sourceVisualRegion": "left-foliage"
@@ -232,8 +222,8 @@
       "id": "serrated-margin",
       "word": "serrated margin",
       "translation": "锯齿叶缘",
-      "x": 198,
-      "y": 629,
+      "x": 290,
+      "y": 451,
       "priority": 3.022,
       "minLevel": 2,
       "sourceVisualRegion": "left-foliage"
@@ -242,8 +232,8 @@
       "id": "leaf-vein",
       "word": "leaf vein",
       "translation": "叶脉",
-      "x": 304,
-      "y": 676,
+      "x": 343,
+      "y": 669,
       "priority": 3.023,
       "minLevel": 2,
       "sourceVisualRegion": "left-foliage"
@@ -252,8 +242,8 @@
       "id": "flower-petal",
       "word": "flower petal",
       "translation": "花瓣",
-      "x": 365,
-      "y": 158,
+      "x": 368,
+      "y": 143,
       "priority": 3.024,
       "minLevel": 2,
       "sourceVisualRegion": "flower-cluster"
@@ -262,8 +252,8 @@
       "id": "immature-tomato",
       "word": "immature tomato",
       "translation": "幼小番茄",
-      "x": 1136,
-      "y": 665,
+      "x": 1082,
+      "y": 679,
       "priority": 3.025,
       "minLevel": 2,
       "sourceVisualRegion": "fruit-cluster"
@@ -272,8 +262,8 @@
       "id": "plant-tie",
       "word": "plant tie",
       "translation": "绑蔓绳",
-      "x": 828,
-      "y": 466,
+      "x": 836,
+      "y": 425,
       "priority": 3.026,
       "minLevel": 2,
       "sourceVisualRegion": "support-base"
@@ -282,8 +272,8 @@
       "id": "stem-hair",
       "word": "stem hair",
       "translation": "茎毛",
-      "x": 768,
-      "y": 482,
+      "x": 802,
+      "y": 692,
       "priority": 4.027,
       "minLevel": 3,
       "sourceVisualRegion": "plant-architecture"
@@ -292,8 +282,8 @@
       "id": "leaf-surface",
       "word": "leaf surface",
       "translation": "叶面",
-      "x": 439,
-      "y": 474,
+      "x": 486,
+      "y": 447,
       "priority": 4.028,
       "minLevel": 3,
       "sourceVisualRegion": "left-foliage"
@@ -302,8 +292,8 @@
       "id": "anther-cone",
       "word": "anther cone",
       "translation": "花药筒",
-      "x": 386,
-      "y": 192,
+      "x": 370,
+      "y": 163,
       "priority": 4.029,
       "minLevel": 3,
       "sourceVisualRegion": "flower-cluster"
@@ -312,8 +302,8 @@
       "id": "flower-stalk",
       "word": "flower stalk",
       "translation": "花梗",
-      "x": 463,
-      "y": 211,
+      "x": 352,
+      "y": 200,
       "priority": 4.03,
       "minLevel": 3,
       "sourceVisualRegion": "flower-cluster"
@@ -322,8 +312,8 @@
       "id": "peduncle",
       "word": "peduncle",
       "translation": "果序梗",
-      "x": 1085,
-      "y": 333,
+      "x": 1072,
+      "y": 282,
       "priority": 4.031,
       "minLevel": 3,
       "sourceVisualRegion": "fruit-cluster"
@@ -332,8 +322,8 @@
       "id": "fruit-stalk",
       "word": "fruit stalk",
       "translation": "果梗",
-      "x": 974,
-      "y": 561,
+      "x": 996,
+      "y": 555,
       "priority": 4.032,
       "minLevel": 3,
       "sourceVisualRegion": "fruit-cluster"
@@ -342,8 +332,8 @@
       "id": "calyx",
       "word": "calyx",
       "translation": "花萼",
-      "x": 985,
-      "y": 572,
+      "x": 989,
+      "y": 590,
       "priority": 4.033,
       "minLevel": 3,
       "sourceVisualRegion": "fruit-cluster"
@@ -352,8 +342,8 @@
       "id": "plant-clip",
       "word": "plant clip",
       "translation": "植株固定夹",
-      "x": 840,
-      "y": 368,
+      "x": 858,
+      "y": 378,
       "priority": 4.034,
       "minLevel": 3,
       "sourceVisualRegion": "support-base"
@@ -372,8 +362,8 @@
       "id": "sepal",
       "word": "sepal",
       "translation": "萼片",
-      "x": 1008,
-      "y": 565,
+      "x": 1011,
+      "y": 585,
       "priority": 5.036,
       "minLevel": 4,
       "sourceVisualRegion": "fruit-cluster"
@@ -382,8 +372,8 @@
       "id": "perlite",
       "word": "perlite",
       "translation": "珍珠岩",
-      "x": 904,
-      "y": 849,
+      "x": 941,
+      "y": 882,
       "priority": 5.037,
       "minLevel": 4,
       "sourceVisualRegion": "support-base"
@@ -392,8 +382,8 @@
       "id": "irrigation-tube",
       "word": "irrigation tube",
       "translation": "灌溉管",
-      "x": 742,
-      "y": 748,
+      "x": 761,
+      "y": 757,
       "priority": 5.038,
       "minLevel": 4,
       "sourceVisualRegion": "support-base"
@@ -412,8 +402,8 @@
       "id": "whitefly",
       "word": "whitefly",
       "translation": "白粉虱",
-      "x": 390,
-      "y": 748,
+      "x": 361,
+      "y": 755,
       "priority": 5.04,
       "minLevel": 4,
       "sourceVisualRegion": "left-pest-leaf"
@@ -422,7 +412,7 @@
       "id": "ladybird",
       "word": "ladybird",
       "translation": "瓢虫",
-      "x": 780,
+      "x": 811,
       "y": 475,
       "priority": 5.041,
       "minLevel": 4,
@@ -432,8 +422,8 @@
       "id": "leaf-miner-trail",
       "word": "leaf miner trail",
       "translation": "潜叶虫道",
-      "x": 1351,
-      "y": 691,
+      "x": 1318,
+      "y": 709,
       "priority": 5.042,
       "minLevel": 4,
       "sourceVisualRegion": "leaf-miner-leaf"
@@ -452,8 +442,8 @@
       "id": "leaflet-tip",
       "word": "leaflet tip",
       "translation": "小叶尖端",
-      "x": 312,
-      "y": 650,
+      "x": 135,
+      "y": 686,
       "priority": 7.001,
       "minLevel": 1,
       "sourceVisualRegion": "left-foliage"
@@ -462,8 +452,8 @@
       "id": "leaflet-base",
       "word": "leaflet base",
       "translation": "小叶基部",
-      "x": 292,
-      "y": 560,
+      "x": 338,
+      "y": 584,
       "priority": 7.002,
       "minLevel": 2,
       "sourceVisualRegion": "left-foliage"
@@ -472,8 +462,8 @@
       "id": "leaf-midrib",
       "word": "leaf midrib",
       "translation": "叶片中脉",
-      "x": 304,
-      "y": 676,
+      "x": 322,
+      "y": 662,
       "priority": 7.003,
       "minLevel": 2,
       "sourceVisualRegion": "left-foliage"
@@ -482,8 +472,8 @@
       "id": "leaf-lobe",
       "word": "leaf lobe",
       "translation": "叶裂片",
-      "x": 198,
-      "y": 629,
+      "x": 418,
+      "y": 642,
       "priority": 7.004,
       "minLevel": 2,
       "sourceVisualRegion": "left-foliage"
@@ -492,39 +482,19 @@
       "id": "leaf-axil",
       "word": "leaf axil",
       "translation": "叶腋",
-      "x": 655,
-      "y": 367,
+      "x": 810,
+      "y": 641,
       "priority": 7.005,
       "minLevel": 3,
       "sourceVisualRegion": "plant-architecture"
     },
     {
-      "id": "leaf-trichome",
-      "word": "leaf trichome",
-      "translation": "叶片毛状体",
-      "x": 500,
-      "y": 474,
-      "priority": 7.006,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage"
-    },
-    {
       "id": "flower-sepal",
       "word": "flower sepal",
       "translation": "花萼片",
-      "x": 382,
-      "y": 207,
+      "x": 448,
+      "y": 245,
       "priority": 7.007,
-      "minLevel": 2,
-      "sourceVisualRegion": "flower-cluster"
-    },
-    {
-      "id": "flower-center",
-      "word": "flower center",
-      "translation": "花心",
-      "x": 386,
-      "y": 192,
-      "priority": 7.008,
       "minLevel": 2,
       "sourceVisualRegion": "flower-cluster"
     },
@@ -532,28 +502,18 @@
       "id": "flower-branch",
       "word": "flower branch",
       "translation": "花序分枝",
-      "x": 425,
-      "y": 191,
+      "x": 398,
+      "y": 145,
       "priority": 7.009,
       "minLevel": 2,
-      "sourceVisualRegion": "flower-cluster"
-    },
-    {
-      "id": "flower-anther-tip",
-      "word": "flower anther tip",
-      "translation": "花药尖端",
-      "x": 390,
-      "y": 192,
-      "priority": 7.01,
-      "minLevel": 3,
       "sourceVisualRegion": "flower-cluster"
     },
     {
       "id": "fruit-shoulder",
       "word": "fruit shoulder",
       "translation": "果肩",
-      "x": 976,
-      "y": 631,
+      "x": 949,
+      "y": 591,
       "priority": 7.011,
       "minLevel": 1,
       "sourceVisualRegion": "fruit-cluster"
@@ -562,8 +522,8 @@
       "id": "fruit-skin",
       "word": "fruit skin",
       "translation": "果皮",
-      "x": 1088,
-      "y": 487,
+      "x": 1204,
+      "y": 394,
       "priority": 7.012,
       "minLevel": 2,
       "sourceVisualRegion": "fruit-cluster"
@@ -572,48 +532,18 @@
       "id": "fruit-branch",
       "word": "fruit branch",
       "translation": "果序分枝",
-      "x": 1085,
-      "y": 333,
+      "x": 1073,
+      "y": 465,
       "priority": 7.013,
       "minLevel": 2,
       "sourceVisualRegion": "fruit-cluster"
     },
     {
-      "id": "fruit-calyx-lobe",
-      "word": "fruit calyx lobe",
-      "translation": "果实萼片裂片",
-      "x": 985,
-      "y": 572,
-      "priority": 7.014,
-      "minLevel": 3,
-      "sourceVisualRegion": "fruit-cluster"
-    },
-    {
-      "id": "fruit-pedicel",
-      "word": "fruit pedicel",
-      "translation": "果实小梗",
-      "x": 1136,
-      "y": 665,
-      "priority": 7.015,
-      "minLevel": 3,
-      "sourceVisualRegion": "fruit-cluster"
-    },
-    {
-      "id": "bamboo-tip",
-      "word": "bamboo tip",
-      "translation": "竹竿尖端",
-      "x": 838,
-      "y": 70,
-      "priority": 7.016,
-      "minLevel": 2,
-      "sourceVisualRegion": "support-base"
-    },
-    {
       "id": "bamboo-node",
       "word": "bamboo node",
       "translation": "竹节",
-      "x": 838,
-      "y": 390,
+      "x": 839,
+      "y": 493,
       "priority": 7.017,
       "minLevel": 2,
       "sourceVisualRegion": "support-base"
@@ -622,19 +552,9 @@
       "id": "tie-knot",
       "word": "tie knot",
       "translation": "绑带结",
-      "x": 828,
-      "y": 466,
+      "x": 869,
+      "y": 428,
       "priority": 7.018,
-      "minLevel": 3,
-      "sourceVisualRegion": "support-base"
-    },
-    {
-      "id": "clip-jaw",
-      "word": "clip jaw",
-      "translation": "固定夹夹口",
-      "x": 840,
-      "y": 368,
-      "priority": 7.019,
       "minLevel": 3,
       "sourceVisualRegion": "support-base"
     },
@@ -642,391 +562,31 @@
       "id": "grow-bag-rim",
       "word": "grow bag rim",
       "translation": "种植袋口沿",
-      "x": 1210,
-      "y": 845,
+      "x": 732,
+      "y": 856,
       "priority": 7.02,
       "minLevel": 2,
-      "sourceVisualRegion": "support-base"
-    },
-    {
-      "id": "bag-fold",
-      "word": "bag fold",
-      "translation": "种植袋折边",
-      "x": 1210,
-      "y": 845,
-      "priority": 7.021,
-      "minLevel": 3,
       "sourceVisualRegion": "support-base"
     },
     {
       "id": "bag-seam",
       "word": "bag seam",
       "translation": "种植袋缝线",
-      "x": 1210,
-      "y": 845,
+      "x": 651,
+      "y": 824,
       "priority": 7.022,
       "minLevel": 4,
-      "sourceVisualRegion": "support-base"
-    },
-    {
-      "id": "soil-surface",
-      "word": "soil surface",
-      "translation": "土壤表面",
-      "x": 1005,
-      "y": 820,
-      "priority": 7.023,
-      "minLevel": 2,
-      "sourceVisualRegion": "support-base"
-    },
-    {
-      "id": "drip-barb",
-      "word": "drip barb",
-      "translation": "滴灌倒钩",
-      "x": 758,
-      "y": 814,
-      "priority": 7.024,
-      "minLevel": 3,
       "sourceVisualRegion": "support-base"
     },
     {
       "id": "irrigation-joint",
       "word": "irrigation joint",
       "translation": "灌溉接头",
-      "x": 742,
-      "y": 748,
+      "x": 762,
+      "y": 789,
       "priority": 7.025,
       "minLevel": 3,
       "sourceVisualRegion": "support-base"
-    },
-    {
-      "id": "leaf-rachilla-pro-1",
-      "word": "leaf rachilla",
-      "translation": "小叶轴",
-      "x": 170,
-      "y": 360,
-      "priority": 7.026,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-serration-pro-1",
-      "word": "leaflet serration",
-      "translation": "小叶锯齿",
-      "x": 270,
-      "y": 360,
-      "priority": 7.027,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-margin-tooth-pro-1",
-      "word": "leaf margin tooth",
-      "translation": "叶缘齿",
-      "x": 370,
-      "y": 360,
-      "priority": 7.028,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-vein-branch-pro-1",
-      "word": "leaf vein branch",
-      "translation": "叶脉分支",
-      "x": 470,
-      "y": 360,
-      "priority": 7.029,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-tip-hair-pro-1",
-      "word": "leaf tip hair",
-      "translation": "叶尖毛",
-      "x": 570,
-      "y": 360,
-      "priority": 7.03,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "petiole-base-pro-1",
-      "word": "petiole base",
-      "translation": "叶柄基部",
-      "x": 670,
-      "y": 360,
-      "priority": 7.031,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "petiole-groove-pro-1",
-      "word": "petiole groove",
-      "translation": "叶柄沟",
-      "x": 170,
-      "y": 480,
-      "priority": 7.032,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-curl-pro-1",
-      "word": "leaf curl",
-      "translation": "叶片卷曲",
-      "x": 270,
-      "y": 480,
-      "priority": 7.033,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "veinlet-pro-1",
-      "word": "veinlet",
-      "translation": "细脉",
-      "x": 370,
-      "y": 480,
-      "priority": 7.034,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-pair-pro-1",
-      "word": "leaflet pair",
-      "translation": "小叶对",
-      "x": 470,
-      "y": 480,
-      "priority": 7.035,
-      "minLevel": 2,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-stalk-pro-1",
-      "word": "leaflet stalk",
-      "translation": "小叶柄",
-      "x": 570,
-      "y": 480,
-      "priority": 7.036,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-joint-pro-1",
-      "word": "leaflet joint",
-      "translation": "小叶连接处",
-      "x": 670,
-      "y": 480,
-      "priority": 7.037,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-lobe-edge-pro-1",
-      "word": "leaflet lobe edge",
-      "translation": "小叶裂片边",
-      "x": 170,
-      "y": 600,
-      "priority": 7.038,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-veinlet-pro-1",
-      "word": "leaflet veinlet",
-      "translation": "小叶细脉",
-      "x": 270,
-      "y": 600,
-      "priority": 7.039,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-hair-pro-1",
-      "word": "leaflet hair",
-      "translation": "小叶毛",
-      "x": 370,
-      "y": 600,
-      "priority": 7.04,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-fold-pro-1",
-      "word": "leaf fold",
-      "translation": "叶片折痕",
-      "x": 470,
-      "y": 600,
-      "priority": 7.041,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-crease-pro-1",
-      "word": "leaf crease",
-      "translation": "叶片褶皱",
-      "x": 570,
-      "y": 600,
-      "priority": 7.042,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-shadow-pro-1",
-      "word": "leaf shadow",
-      "translation": "叶片阴影",
-      "x": 670,
-      "y": 600,
-      "priority": 7.043,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-cluster-pro-1",
-      "word": "leaf cluster",
-      "translation": "叶簇",
-      "x": 170,
-      "y": 720,
-      "priority": 7.044,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-segment-pro-1",
-      "word": "leaf segment",
-      "translation": "叶片段",
-      "x": 270,
-      "y": 720,
-      "priority": 7.045,
-      "minLevel": 3,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-branch-pro-1",
-      "word": "leaf branch",
-      "translation": "叶片分支",
-      "x": 370,
-      "y": 720,
-      "priority": 7.046,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-surface-sheen-pro-1",
-      "word": "leaf surface sheen",
-      "translation": "叶面光泽",
-      "x": 470,
-      "y": 720,
-      "priority": 7.047,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-edge-pro-1",
-      "word": "leaf edge",
-      "translation": "叶片边缘",
-      "x": 570,
-      "y": 720,
-      "priority": 7.048,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-tip-notch-pro-1",
-      "word": "leaf tip notch",
-      "translation": "叶尖缺口",
-      "x": 670,
-      "y": 720,
-      "priority": 7.049,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-spot-edge-pro-1",
-      "word": "leaf spot edge",
-      "translation": "叶斑边缘",
-      "x": 170,
-      "y": 840,
-      "priority": 7.05,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-vein-junction-pro-1",
-      "word": "leaf vein junction",
-      "translation": "叶脉交汇",
-      "x": 270,
-      "y": 840,
-      "priority": 7.051,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-underside-pro-1",
-      "word": "leaf underside",
-      "translation": "叶片背面",
-      "x": 370,
-      "y": 840,
-      "priority": 7.052,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaf-base-crease-pro-1",
-      "word": "leaf base crease",
-      "translation": "叶基褶痕",
-      "x": 470,
-      "y": 840,
-      "priority": 7.053,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-midrib-pro-1",
-      "word": "leaflet midrib",
-      "translation": "小叶中脉",
-      "x": 570,
-      "y": 840,
-      "priority": 7.054,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
-    },
-    {
-      "id": "leaflet-tip-notch-pro-1",
-      "word": "leaflet tip notch",
-      "translation": "小叶尖缺口",
-      "x": 670,
-      "y": 840,
-      "priority": 7.055,
-      "minLevel": 4,
-      "sourceVisualRegion": "left-foliage",
-      "semanticRealmId": "nature-life"
     }
   ],
   "portals": [],
@@ -1035,7 +595,7 @@
       "id": "plant-architecture",
       "title": "Stem architecture",
       "translation": "茎的结构",
-      "description": "The central hairy main stem, lateral branch, growing tip, node and internode remain separately pointable around the support",
+      "description": "The hairy main stem and side stem meet at visible nodes, with internodes and a leaf axil beside the bamboo support",
       "x": 420,
       "y": 0,
       "width": 700,
@@ -1045,7 +605,6 @@
         "tomato-plant",
         "main-stem",
         "side-stem",
-        "growing-tip",
         "node",
         "internode",
         "stem-hair",
@@ -1076,38 +635,7 @@
         "leaflet-tip",
         "leaflet-base",
         "leaf-midrib",
-        "leaf-lobe",
-        "leaf-trichome",
-        "leaf-rachilla-pro-1",
-        "leaflet-serration-pro-1",
-        "leaf-margin-tooth-pro-1",
-        "leaf-vein-branch-pro-1",
-        "leaf-tip-hair-pro-1",
-        "petiole-base-pro-1",
-        "petiole-groove-pro-1",
-        "leaf-curl-pro-1",
-        "veinlet-pro-1",
-        "leaflet-pair-pro-1",
-        "leaflet-stalk-pro-1",
-        "leaflet-joint-pro-1",
-        "leaflet-lobe-edge-pro-1",
-        "leaflet-veinlet-pro-1",
-        "leaflet-hair-pro-1",
-        "leaf-fold-pro-1",
-        "leaf-crease-pro-1",
-        "leaf-shadow-pro-1",
-        "leaf-cluster-pro-1",
-        "leaf-segment-pro-1",
-        "leaf-branch-pro-1",
-        "leaf-surface-sheen-pro-1",
-        "leaf-edge-pro-1",
-        "leaf-tip-notch-pro-1",
-        "leaf-spot-edge-pro-1",
-        "leaf-vein-junction-pro-1",
-        "leaf-underside-pro-1",
-        "leaf-base-crease-pro-1",
-        "leaflet-midrib-pro-1",
-        "leaflet-tip-notch-pro-1"
+        "leaf-lobe"
       ]
     },
     {
@@ -1128,20 +656,18 @@
         "anther-cone",
         "flower-stalk",
         "flower-sepal",
-        "flower-center",
-        "flower-branch",
-        "flower-anther-tip"
+        "flower-branch"
       ]
     },
     {
       "id": "fruit-anatomy",
       "title": "Mixed fruit truss",
       "translation": "不同成熟度的果序",
-      "description": "One coherent fruit truss shows ripe, orange, green and immature fruit together with its peduncle, fruit stalk, calyx and sepal",
+      "description": "The shared fruit stalk joins the horizontal stem above a truss of red, orange and green tomatoes with visible calyxes and sepals",
       "x": 780,
-      "y": 300,
+      "y": 265,
       "width": 550,
-      "height": 470,
+      "height": 505,
       "targetScale": 2.85,
       "labelIds": [
         "fruit-truss",
@@ -1155,16 +681,14 @@
         "sepal",
         "fruit-shoulder",
         "fruit-skin",
-        "fruit-branch",
-        "fruit-calyx-lobe",
-        "fruit-pedicel"
+        "fruit-branch"
       ]
     },
     {
       "id": "support-and-base",
       "title": "Support and root zone",
       "translation": "支撑与基部",
-      "description": "Complete bamboo, twine and a reusable clip hold the plant above the fabric grow bag, granular soil, irrigation tube and drip emitter",
+      "description": "Twine and a clip hold the plant against the bamboo cane above the fabric grow bag, soil and drip emitter",
       "x": 520,
       "y": 0,
       "width": 820,
@@ -1179,15 +703,10 @@
         "perlite",
         "drip-emitter",
         "irrigation-tube",
-        "bamboo-tip",
         "bamboo-node",
         "tie-knot",
-        "clip-jaw",
         "grow-bag-rim",
-        "bag-fold",
         "bag-seam",
-        "soil-surface",
-        "drip-barb",
         "irrigation-joint"
       ]
     },
@@ -1210,14 +729,14 @@
     }
   ],
   "anchorAudit": {
-    "status": "human-verified",
+    "status": "image-reviewed",
     "policy": "visible-object-or-part-only",
     "reviewedAsset": "/scenes/tomato-plant-premium-v1.jpg",
     "reviewedAssetSha256": "bf640f84a6e83c33bdcbca3857954857e918945507e2b1659fc9d958f5d0ad7c",
-    "rationale": "Reviewed the final 1600 by 900 tomato study at original resolution and retained only externally visible plant architecture, leaf and flower parts, fruit stages, support hardware, substrate, irrigation fittings, insects and physical feeding traces; no invisible physiology or underground process is represented. The professional vocabulary pass adds 30 additional region-grounded nouns across the reviewed facilities, equipment, diagnostic, disease, medicine or building-system crops.",
+    "rationale": "A visual model checked all 69 former label positions on the 1600 by 900 tomato image, including 21 groups that shared coordinates. The 58 retained anchors distinguish plant parts, flower and fruit structures, support hardware, irrigation fittings, insects and feeding traces. Eleven terms for obscured or duplicate parts join the 30 earlier index terms. The scene has no navigation portals.",
     "previousLabelCount": 106,
-    "retainedLabelCount": 99,
-    "removedLabelCount": 7,
+    "retainedLabelCount": 58,
+    "removedLabelCount": 48,
     "removedExamples": [
       "photosynthesis",
       "pollination",
@@ -1225,13 +744,17 @@
       "transpiration",
       "nutrient uptake",
       "disease resistance",
-      "growth"
+      "growth",
+      "bamboo tip",
+      "flower center",
+      "fruit pedicel",
+      "drip barb"
     ]
   },
   "visualRegions": [
     {
       "id": "whole-plant",
-      "description": "Complete close greenhouse study of one supported tomato plant",
+      "description": "Close view of one supported tomato plant in the greenhouse",
       "kind": "whole",
       "x": 0,
       "y": 0,
@@ -1240,7 +763,7 @@
     },
     {
       "id": "plant-architecture",
-      "description": "Central main stem, side stem, nodes, internodes and growing tip",
+      "description": "Central main stem, side stem, nodes, internodes and leaf axil",
       "kind": "object",
       "x": 420,
       "y": 0,
@@ -1267,16 +790,16 @@
     },
     {
       "id": "fruit-cluster",
-      "description": "Center-right fruit truss with multiple ripeness stages and attachments",
+      "description": "Shared fruit stalk and branching truss bearing tomatoes at different stages of ripeness",
       "kind": "object",
       "x": 780,
-      "y": 300,
+      "y": 265,
       "width": 550,
-      "height": 470
+      "height": 505
     },
     {
       "id": "support-base",
-      "description": "Complete bamboo support, fasteners, grow bag, soil and drip fittings",
+      "description": "Bamboo cane, twine, clips, fabric grow bag, exposed soil and drip fittings",
       "kind": "object",
       "x": 520,
       "y": 0,
@@ -1285,7 +808,7 @@
     },
     {
       "id": "left-pest-leaf",
-      "description": "Lower-left leaf carrying aphids, one whitefly and a round chew hole",
+      "description": "Left foliage with a cluster of aphids and one whitefly on a lower leaflet and a round chew hole in another leaflet above",
       "kind": "part",
       "x": 180,
       "y": 430,
@@ -1309,6 +832,213 @@
       "y": 530,
       "width": 240,
       "height": 310
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "leaf-rachilla-pro-1",
+      "word": "leaf rachilla",
+      "translation": "小叶轴"
+    },
+    {
+      "id": "leaflet-serration-pro-1",
+      "word": "leaflet serration",
+      "translation": "小叶锯齿"
+    },
+    {
+      "id": "leaf-margin-tooth-pro-1",
+      "word": "leaf margin tooth",
+      "translation": "叶缘齿"
+    },
+    {
+      "id": "leaf-vein-branch-pro-1",
+      "word": "leaf vein branch",
+      "translation": "叶脉分支"
+    },
+    {
+      "id": "leaf-tip-hair-pro-1",
+      "word": "leaf tip hair",
+      "translation": "叶尖毛"
+    },
+    {
+      "id": "petiole-base-pro-1",
+      "word": "petiole base",
+      "translation": "叶柄基部"
+    },
+    {
+      "id": "petiole-groove-pro-1",
+      "word": "petiole groove",
+      "translation": "叶柄沟"
+    },
+    {
+      "id": "leaf-curl-pro-1",
+      "word": "leaf curl",
+      "translation": "叶片卷曲"
+    },
+    {
+      "id": "veinlet-pro-1",
+      "word": "veinlet",
+      "translation": "细脉"
+    },
+    {
+      "id": "leaflet-pair-pro-1",
+      "word": "leaflet pair",
+      "translation": "小叶对"
+    },
+    {
+      "id": "leaflet-stalk-pro-1",
+      "word": "leaflet stalk",
+      "translation": "小叶柄"
+    },
+    {
+      "id": "leaflet-joint-pro-1",
+      "word": "leaflet joint",
+      "translation": "小叶连接处"
+    },
+    {
+      "id": "leaflet-lobe-edge-pro-1",
+      "word": "leaflet lobe edge",
+      "translation": "小叶裂片边"
+    },
+    {
+      "id": "leaflet-veinlet-pro-1",
+      "word": "leaflet veinlet",
+      "translation": "小叶细脉"
+    },
+    {
+      "id": "leaflet-hair-pro-1",
+      "word": "leaflet hair",
+      "translation": "小叶毛"
+    },
+    {
+      "id": "leaf-fold-pro-1",
+      "word": "leaf fold",
+      "translation": "叶片折痕"
+    },
+    {
+      "id": "leaf-crease-pro-1",
+      "word": "leaf crease",
+      "translation": "叶片褶皱"
+    },
+    {
+      "id": "leaf-shadow-pro-1",
+      "word": "leaf shadow",
+      "translation": "叶片阴影"
+    },
+    {
+      "id": "leaf-cluster-pro-1",
+      "word": "leaf cluster",
+      "translation": "叶簇"
+    },
+    {
+      "id": "leaf-segment-pro-1",
+      "word": "leaf segment",
+      "translation": "叶片段"
+    },
+    {
+      "id": "leaf-branch-pro-1",
+      "word": "leaf branch",
+      "translation": "叶片分支"
+    },
+    {
+      "id": "leaf-surface-sheen-pro-1",
+      "word": "leaf surface sheen",
+      "translation": "叶面光泽"
+    },
+    {
+      "id": "leaf-edge-pro-1",
+      "word": "leaf edge",
+      "translation": "叶片边缘"
+    },
+    {
+      "id": "leaf-tip-notch-pro-1",
+      "word": "leaf tip notch",
+      "translation": "叶尖缺口"
+    },
+    {
+      "id": "leaf-spot-edge-pro-1",
+      "word": "leaf spot edge",
+      "translation": "叶斑边缘"
+    },
+    {
+      "id": "leaf-vein-junction-pro-1",
+      "word": "leaf vein junction",
+      "translation": "叶脉交汇"
+    },
+    {
+      "id": "leaf-underside-pro-1",
+      "word": "leaf underside",
+      "translation": "叶片背面"
+    },
+    {
+      "id": "leaf-base-crease-pro-1",
+      "word": "leaf base crease",
+      "translation": "叶基褶痕"
+    },
+    {
+      "id": "leaflet-midrib-pro-1",
+      "word": "leaflet midrib",
+      "translation": "小叶中脉"
+    },
+    {
+      "id": "leaflet-tip-notch-pro-1",
+      "word": "leaflet tip notch",
+      "translation": "小叶尖缺口"
+    },
+    {
+      "id": "growing-tip",
+      "word": "growing tip",
+      "translation": "生长点"
+    },
+    {
+      "id": "leaf-trichome",
+      "word": "leaf trichome",
+      "translation": "叶片毛状体"
+    },
+    {
+      "id": "flower-center",
+      "word": "flower center",
+      "translation": "花心"
+    },
+    {
+      "id": "flower-anther-tip",
+      "word": "flower anther tip",
+      "translation": "花药尖端"
+    },
+    {
+      "id": "fruit-calyx-lobe",
+      "word": "fruit calyx lobe",
+      "translation": "果实萼片裂片"
+    },
+    {
+      "id": "fruit-pedicel",
+      "word": "fruit pedicel",
+      "translation": "果实小梗"
+    },
+    {
+      "id": "bamboo-tip",
+      "word": "bamboo tip",
+      "translation": "竹竿尖端"
+    },
+    {
+      "id": "clip-jaw",
+      "word": "clip jaw",
+      "translation": "固定夹夹口"
+    },
+    {
+      "id": "bag-fold",
+      "word": "bag fold",
+      "translation": "种植袋折边"
+    },
+    {
+      "id": "soil-surface",
+      "word": "soil surface",
+      "translation": "土壤表面"
+    },
+    {
+      "id": "drip-barb",
+      "word": "drip barb",
+      "translation": "滴灌倒钩"
     }
   ]
 }

@@ -1,0 +1,1657 @@
+{
+  "id": "hotel-guest-bathroom",
+  "title": "Hotel guest bathroom",
+  "translation": "酒店客房浴室",
+  "subtitle": "Walk-in shower, washbasin, towel shelf and guest amenities",
+  "asset": "/scenes/hotel-guest-bathroom-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "hotel-guest-room",
+  "portraitOverviewLabelIds": [
+    "hotel-guest-bathroom-washbasin",
+    "hotel-guest-bathroom-bath-towel"
+  ],
+  "visualRegions": [
+    {
+      "id": "hotel-guest-bathroom-region-bathroom-door",
+      "description": "Oak door leaf along the left margin, above the handle.",
+      "kind": "object",
+      "x": 11,
+      "y": 221,
+      "width": 54,
+      "height": 90
+    },
+    {
+      "id": "hotel-guest-bathroom-region-door-handle",
+      "description": "Raised silver lever on the open bathroom door.",
+      "kind": "object",
+      "x": 68,
+      "y": 604,
+      "width": 43,
+      "height": 13
+    },
+    {
+      "id": "hotel-guest-bathroom-region-door-backplate",
+      "description": "Long rectangular metal plate behind the lever.",
+      "kind": "part",
+      "x": 39,
+      "y": 452,
+      "width": 31,
+      "height": 49
+    },
+    {
+      "id": "hotel-guest-bathroom-region-toilet",
+      "description": "White ceramic body below the closed oval lid.",
+      "kind": "object",
+      "x": 185,
+      "y": 776,
+      "width": 107,
+      "height": 68
+    },
+    {
+      "id": "hotel-guest-bathroom-region-toilet-lid",
+      "description": "Closed oval cover on top of the toilet.",
+      "kind": "part",
+      "x": 213,
+      "y": 682,
+      "width": 101,
+      "height": 39
+    },
+    {
+      "id": "hotel-guest-bathroom-region-toilet-tank",
+      "description": "White upright cistern behind the toilet lid.",
+      "kind": "part",
+      "x": 125,
+      "y": 565,
+      "width": 70,
+      "height": 63
+    },
+    {
+      "id": "hotel-guest-bathroom-region-flush-button",
+      "description": "Round silver button on top of the toilet tank.",
+      "kind": "part",
+      "x": 107,
+      "y": 511,
+      "width": 21,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-bathroom-region-toilet-paper",
+      "description": "Outer white paper surface on the hanging roll.",
+      "kind": "object",
+      "x": 264,
+      "y": 478,
+      "width": 17,
+      "height": 16
+    },
+    {
+      "id": "hotel-guest-bathroom-region-toilet-paper-holder",
+      "description": "Chrome support projecting from the wall over the roll.",
+      "kind": "object",
+      "x": 231,
+      "y": 453,
+      "width": 25,
+      "height": 7
+    },
+    {
+      "id": "hotel-guest-bathroom-region-cardboard-core",
+      "description": "Brown hollow core facing the door from the center of the paper roll.",
+      "kind": "part",
+      "x": 235,
+      "y": 498,
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "hotel-guest-bathroom-region-walk-in-shower",
+      "description": "Tiled standing area inside the clear shower enclosure, just behind the threshold.",
+      "kind": "object",
+      "x": 518,
+      "y": 669,
+      "width": 68,
+      "height": 31
+    },
+    {
+      "id": "hotel-guest-bathroom-region-rain-showerhead",
+      "description": "Large round overhead spray face near the top of the enclosure.",
+      "kind": "object",
+      "x": 479,
+      "y": 44,
+      "width": 59,
+      "height": 19
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shower-arm",
+      "description": "Horizontal chrome tube carrying the overhead spray.",
+      "kind": "part",
+      "x": 436,
+      "y": 13,
+      "width": 32,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-bathroom-region-handheld-showerhead",
+      "description": "Small oval spray head on the removable handset.",
+      "kind": "object",
+      "x": 418,
+      "y": 121,
+      "width": 17,
+      "height": 15
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shower-rail",
+      "description": "Upright chrome rail behind the handheld spray holder.",
+      "kind": "part",
+      "x": 380,
+      "y": 74,
+      "width": 5,
+      "height": 40
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shower-bracket",
+      "description": "Sliding metal holder joining the handset to the vertical rail.",
+      "kind": "part",
+      "x": 381,
+      "y": 188,
+      "width": 18,
+      "height": 6
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shower-hose",
+      "description": "Bottom curve of the flexible hose hanging below the handset.",
+      "kind": "part",
+      "x": 411,
+      "y": 487,
+      "width": 12,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-bathroom-region-mixer-handle",
+      "description": "Chrome control projecting from the circular mixer plate.",
+      "kind": "part",
+      "x": 383,
+      "y": 343,
+      "width": 15,
+      "height": 10
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shower-shelf",
+      "description": "Slim horizontal support underneath the shower bottles.",
+      "kind": "object",
+      "x": 484,
+      "y": 287,
+      "width": 68,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-bathroom-region-pump-bottle",
+      "description": "Plain pump-top bottle on the left end of the shower shelf.",
+      "kind": "object",
+      "x": 480,
+      "y": 243,
+      "width": 17,
+      "height": 35
+    },
+    {
+      "id": "hotel-guest-bathroom-region-bottle-cap",
+      "description": "Small pale screw cap on the center container.",
+      "kind": "part",
+      "x": 520,
+      "y": 232,
+      "width": 8,
+      "height": 7
+    },
+    {
+      "id": "hotel-guest-bathroom-region-squeeze-tube",
+      "description": "Tapered tube standing cap-down on the right of the shower shelf.",
+      "kind": "object",
+      "x": 550,
+      "y": 240,
+      "width": 15,
+      "height": 24
+    },
+    {
+      "id": "hotel-guest-bathroom-region-glass-shower-door",
+      "description": "Exposed vertical edge of the clear door below its pull and above the vanity.",
+      "kind": "object",
+      "x": 665,
+      "y": 425,
+      "width": 4,
+      "height": 40
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shower-door-pull",
+      "description": "Right side of the silver loop handle on the clear door.",
+      "kind": "part",
+      "x": 648,
+      "y": 337,
+      "width": 5,
+      "height": 39
+    },
+    {
+      "id": "hotel-guest-bathroom-region-door-hinge",
+      "description": "Lower rectangular hinge on the right side of the shower door.",
+      "kind": "part",
+      "x": 651,
+      "y": 648,
+      "width": 13,
+      "height": 26
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shower-drain",
+      "description": "Square dark drain grate in the shower floor.",
+      "kind": "part",
+      "x": 500,
+      "y": 648,
+      "width": 23,
+      "height": 8
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shower-threshold",
+      "description": "Raised cream sill between the shower floor and the bathroom floor.",
+      "kind": "part",
+      "x": 542,
+      "y": 742,
+      "width": 62,
+      "height": 11
+    },
+    {
+      "id": "hotel-guest-bathroom-region-washbasin",
+      "description": "Broad white front face of the rectangular ceramic washbasin.",
+      "kind": "object",
+      "x": 943,
+      "y": 492,
+      "width": 114,
+      "height": 26
+    },
+    {
+      "id": "hotel-guest-bathroom-region-faucet",
+      "description": "Chrome faucet body behind the basin.",
+      "kind": "object",
+      "x": 1059,
+      "y": 398,
+      "width": 13,
+      "height": 20
+    },
+    {
+      "id": "hotel-guest-bathroom-region-faucet-lever",
+      "description": "Slim horizontal lever above the faucet spout.",
+      "kind": "part",
+      "x": 1039,
+      "y": 353,
+      "width": 15,
+      "height": 4
+    },
+    {
+      "id": "hotel-guest-bathroom-region-faucet-spout",
+      "description": "Short projecting outlet beneath the faucet lever.",
+      "kind": "part",
+      "x": 1029,
+      "y": 381,
+      "width": 13,
+      "height": 6
+    },
+    {
+      "id": "hotel-guest-bathroom-region-drain-stopper",
+      "description": "Round silver plug near the bottom of the white basin.",
+      "kind": "part",
+      "x": 1043,
+      "y": 471,
+      "width": 20,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-bathroom-region-basin-rim",
+      "description": "Raised white rear edge near the right corner of the basin.",
+      "kind": "part",
+      "x": 1176,
+      "y": 422,
+      "width": 34,
+      "height": 7
+    },
+    {
+      "id": "hotel-guest-bathroom-region-basin-bowl",
+      "description": "Recessed white inner surface between the rim and the drain.",
+      "kind": "part",
+      "x": 938,
+      "y": 439,
+      "width": 61,
+      "height": 22
+    },
+    {
+      "id": "hotel-guest-bathroom-region-countertop",
+      "description": "Pale counter surface in front of the tumbler.",
+      "kind": "object",
+      "x": 706,
+      "y": 499,
+      "width": 57,
+      "height": 14
+    },
+    {
+      "id": "hotel-guest-bathroom-region-counter-edge",
+      "description": "Narrow stone front face of the counter below the tumbler.",
+      "kind": "part",
+      "x": 750,
+      "y": 531,
+      "width": 54,
+      "height": 6
+    },
+    {
+      "id": "hotel-guest-bathroom-region-drinking-glass",
+      "description": "Clear upright tumbler to the left of the basin.",
+      "kind": "object",
+      "x": 781,
+      "y": 433,
+      "width": 27,
+      "height": 36
+    },
+    {
+      "id": "hotel-guest-bathroom-region-coaster",
+      "description": "Flat round tan mat beneath the drinking glass.",
+      "kind": "object",
+      "x": 780,
+      "y": 486,
+      "width": 29,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-bathroom-region-glass-rim",
+      "description": "Thin curved upper edge of the drinking glass.",
+      "kind": "part",
+      "x": 783,
+      "y": 410,
+      "width": 14,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-bathroom-region-mirror",
+      "description": "Reflective area within the rectangular frame above the basin.",
+      "kind": "object",
+      "x": 1046,
+      "y": 112,
+      "width": 138,
+      "height": 94
+    },
+    {
+      "id": "hotel-guest-bathroom-region-mirror-frame",
+      "description": "Thin vertical metal border on the left side of the mirror.",
+      "kind": "part",
+      "x": 866,
+      "y": 162,
+      "width": 5,
+      "height": 66
+    },
+    {
+      "id": "hotel-guest-bathroom-region-wall-tile",
+      "description": "Exposed cream tile between the glass shower enclosure and the mirror.",
+      "kind": "object",
+      "x": 763,
+      "y": 182,
+      "width": 74,
+      "height": 46
+    },
+    {
+      "id": "hotel-guest-bathroom-region-hand-towel",
+      "description": "White towel hanging vertically to the right of the mirror.",
+      "kind": "object",
+      "x": 1400,
+      "y": 233,
+      "width": 67,
+      "height": 85
+    },
+    {
+      "id": "hotel-guest-bathroom-region-towel-ring",
+      "description": "Exposed chrome arc to the right of the hanging towel.",
+      "kind": "object",
+      "x": 1483,
+      "y": 155,
+      "width": 4,
+      "height": 17
+    },
+    {
+      "id": "hotel-guest-bathroom-region-wall-mount",
+      "description": "Round metal fitting fastening the towel ring to the wall.",
+      "kind": "part",
+      "x": 1425,
+      "y": 113,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "hotel-guest-bathroom-region-woven-border",
+      "description": "Decorative horizontal woven band near the bottom of the hand towel.",
+      "kind": "part",
+      "x": 1397,
+      "y": 350,
+      "width": 62,
+      "height": 11
+    },
+    {
+      "id": "hotel-guest-bathroom-region-towel-hem",
+      "description": "Narrow finished lower edge of the hanging towel.",
+      "kind": "part",
+      "x": 1397,
+      "y": 403,
+      "width": 51,
+      "height": 4
+    },
+    {
+      "id": "hotel-guest-bathroom-region-pump-dispenser",
+      "description": "Upright unmarked dispenser on the right side of the basin.",
+      "kind": "object",
+      "x": 1268,
+      "y": 431,
+      "width": 32,
+      "height": 55
+    },
+    {
+      "id": "hotel-guest-bathroom-region-pump-nozzle",
+      "description": "Narrow spout projecting to the left from the pump.",
+      "kind": "part",
+      "x": 1257,
+      "y": 373,
+      "width": 17,
+      "height": 3
+    },
+    {
+      "id": "hotel-guest-bathroom-region-pump-collar",
+      "description": "Metal collar between the dispenser pump and the bottle shoulder.",
+      "kind": "part",
+      "x": 1278,
+      "y": 394,
+      "width": 15,
+      "height": 10
+    },
+    {
+      "id": "hotel-guest-bathroom-region-toiletry-packet",
+      "description": "Sealed rectangular white packet resting in the shallow dish.",
+      "kind": "object",
+      "x": 1359,
+      "y": 492,
+      "width": 46,
+      "height": 14
+    },
+    {
+      "id": "hotel-guest-bathroom-region-wrapper-seam",
+      "description": "Crimped sealed end at the right side of the white packet.",
+      "kind": "part",
+      "x": 1415,
+      "y": 494,
+      "width": 5,
+      "height": 12
+    },
+    {
+      "id": "hotel-guest-bathroom-region-soap-dish",
+      "description": "Shallow oval dish under the wrapped item.",
+      "kind": "object",
+      "x": 1352,
+      "y": 516,
+      "width": 47,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-bathroom-region-vanity-unit",
+      "description": "Broad wooden front rail beneath the washbasin counter.",
+      "kind": "object",
+      "x": 966,
+      "y": 574,
+      "width": 84,
+      "height": 32
+    },
+    {
+      "id": "hotel-guest-bathroom-region-wood-grain",
+      "description": "Visible grain lines on the front of the oak vanity.",
+      "kind": "part",
+      "x": 748,
+      "y": 567,
+      "width": 74,
+      "height": 19
+    },
+    {
+      "id": "hotel-guest-bathroom-region-shelf",
+      "description": "Open wooden shelf supporting the white towels.",
+      "kind": "part",
+      "x": 915,
+      "y": 749,
+      "width": 74,
+      "height": 13
+    },
+    {
+      "id": "hotel-guest-bathroom-region-vanity-leg",
+      "description": "Right-hand upright wooden support of the vanity.",
+      "kind": "part",
+      "x": 1303,
+      "y": 775,
+      "width": 24,
+      "height": 55
+    },
+    {
+      "id": "hotel-guest-bathroom-region-bath-towel",
+      "description": "Large folded white bath towel on the left of the vanity shelf.",
+      "kind": "object",
+      "x": 822,
+      "y": 634,
+      "width": 119,
+      "height": 44
+    },
+    {
+      "id": "hotel-guest-bathroom-region-terry-cloth",
+      "description": "Looped white surface on the smaller folded towel.",
+      "kind": "part",
+      "x": 1119,
+      "y": 667,
+      "width": 68,
+      "height": 24
+    },
+    {
+      "id": "hotel-guest-bathroom-region-folded-edge",
+      "description": "Lower turned edge of the upper towel in the right-hand stack.",
+      "kind": "part",
+      "x": 1178,
+      "y": 712,
+      "width": 40,
+      "height": 5
+    },
+    {
+      "id": "hotel-guest-bathroom-region-bath-mat",
+      "description": "Cream textured mat across the floor in front of the vanity.",
+      "kind": "object",
+      "x": 870,
+      "y": 840,
+      "width": 181,
+      "height": 44
+    },
+    {
+      "id": "hotel-guest-bathroom-region-wastebasket",
+      "description": "Open cylindrical metal wastebasket to the right of the vanity.",
+      "kind": "object",
+      "x": 1406,
+      "y": 757,
+      "width": 61,
+      "height": 85
+    },
+    {
+      "id": "hotel-guest-bathroom-region-bin-rim",
+      "description": "Thin metal front lip at the opening of the wastebasket.",
+      "kind": "part",
+      "x": 1406,
+      "y": 721,
+      "width": 19,
+      "height": 4
+    },
+    {
+      "id": "hotel-guest-bathroom-region-floor-tile",
+      "description": "Exposed cream floor tile between the toilet and the bath mat.",
+      "kind": "object",
+      "x": 496,
+      "y": 810,
+      "width": 61,
+      "height": 42
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "hotel-guest-bathroom-zone-door-and-toilet",
+      "title": "Door and toilet",
+      "translation": "房门与坐便器",
+      "description": "Follow the wooden door past the paper roll to the tank and closed toilet lid.",
+      "x": 0,
+      "y": 160,
+      "width": 403,
+      "height": 740,
+      "targetScale": 2.35,
+      "labelIds": [
+        "hotel-guest-bathroom-bathroom-door",
+        "hotel-guest-bathroom-door-handle",
+        "hotel-guest-bathroom-door-backplate",
+        "hotel-guest-bathroom-toilet",
+        "hotel-guest-bathroom-toilet-lid",
+        "hotel-guest-bathroom-toilet-tank",
+        "hotel-guest-bathroom-flush-button",
+        "hotel-guest-bathroom-toilet-paper",
+        "hotel-guest-bathroom-toilet-paper-holder",
+        "hotel-guest-bathroom-cardboard-core"
+      ]
+    },
+    {
+      "id": "hotel-guest-bathroom-zone-walk-in-shower",
+      "title": "Walk-in shower",
+      "translation": "步入式淋浴间",
+      "description": "Inspect the overhead and handheld sprays, the unmarked bottles and the drain inside the glass enclosure.",
+      "x": 282,
+      "y": 0,
+      "width": 425,
+      "height": 773,
+      "targetScale": 2.35,
+      "labelIds": [
+        "hotel-guest-bathroom-walk-in-shower",
+        "hotel-guest-bathroom-rain-showerhead",
+        "hotel-guest-bathroom-shower-arm",
+        "hotel-guest-bathroom-handheld-showerhead",
+        "hotel-guest-bathroom-shower-rail",
+        "hotel-guest-bathroom-shower-bracket",
+        "hotel-guest-bathroom-shower-hose",
+        "hotel-guest-bathroom-mixer-handle",
+        "hotel-guest-bathroom-shower-shelf",
+        "hotel-guest-bathroom-pump-bottle",
+        "hotel-guest-bathroom-bottle-cap",
+        "hotel-guest-bathroom-squeeze-tube",
+        "hotel-guest-bathroom-glass-shower-door",
+        "hotel-guest-bathroom-shower-door-pull",
+        "hotel-guest-bathroom-door-hinge",
+        "hotel-guest-bathroom-shower-drain",
+        "hotel-guest-bathroom-shower-threshold"
+      ]
+    },
+    {
+      "id": "hotel-guest-bathroom-zone-basin-and-tumbler",
+      "title": "Basin and tumbler",
+      "translation": "洗面盆与水杯",
+      "description": "Look inside the basin, then follow the faucet and the drinking glass on its coaster.",
+      "x": 666,
+      "y": 340,
+      "width": 580,
+      "height": 244,
+      "targetScale": 2.55,
+      "labelIds": [
+        "hotel-guest-bathroom-washbasin",
+        "hotel-guest-bathroom-faucet",
+        "hotel-guest-bathroom-faucet-lever",
+        "hotel-guest-bathroom-faucet-spout",
+        "hotel-guest-bathroom-drain-stopper",
+        "hotel-guest-bathroom-basin-rim",
+        "hotel-guest-bathroom-basin-bowl",
+        "hotel-guest-bathroom-countertop",
+        "hotel-guest-bathroom-counter-edge",
+        "hotel-guest-bathroom-drinking-glass",
+        "hotel-guest-bathroom-coaster",
+        "hotel-guest-bathroom-glass-rim"
+      ]
+    },
+    {
+      "id": "hotel-guest-bathroom-zone-mirror-and-hand-towel",
+      "title": "Mirror and hand towel",
+      "translation": "镜子与擦手巾",
+      "description": "Find the framed mirror, the actual wall tile beside it and the hanging towel on its metal ring.",
+      "x": 720,
+      "y": 0,
+      "width": 818,
+      "height": 430,
+      "targetScale": 2.25,
+      "labelIds": [
+        "hotel-guest-bathroom-mirror",
+        "hotel-guest-bathroom-mirror-frame",
+        "hotel-guest-bathroom-wall-tile",
+        "hotel-guest-bathroom-hand-towel",
+        "hotel-guest-bathroom-towel-ring",
+        "hotel-guest-bathroom-wall-mount",
+        "hotel-guest-bathroom-woven-border",
+        "hotel-guest-bathroom-towel-hem"
+      ]
+    },
+    {
+      "id": "hotel-guest-bathroom-zone-counter-amenities",
+      "title": "Counter amenities",
+      "translation": "台面洗漱用品",
+      "description": "Inspect the unmarked pump dispenser, the sealed toiletry packet and the dish that holds it.",
+      "x": 1233,
+      "y": 352,
+      "width": 272,
+      "height": 195,
+      "targetScale": 3,
+      "labelIds": [
+        "hotel-guest-bathroom-pump-dispenser",
+        "hotel-guest-bathroom-pump-nozzle",
+        "hotel-guest-bathroom-pump-collar",
+        "hotel-guest-bathroom-toiletry-packet",
+        "hotel-guest-bathroom-wrapper-seam",
+        "hotel-guest-bathroom-soap-dish"
+      ]
+    },
+    {
+      "id": "hotel-guest-bathroom-zone-towels-and-floor",
+      "title": "Towels and floor",
+      "translation": "毛巾与地面",
+      "description": "Follow the oak vanity down to its shelf, the folded towels, the bath mat and the metal wastebasket.",
+      "x": 414,
+      "y": 545,
+      "width": 1110,
+      "height": 355,
+      "targetScale": 2.1,
+      "labelIds": [
+        "hotel-guest-bathroom-vanity-unit",
+        "hotel-guest-bathroom-wood-grain",
+        "hotel-guest-bathroom-shelf",
+        "hotel-guest-bathroom-vanity-leg",
+        "hotel-guest-bathroom-bath-towel",
+        "hotel-guest-bathroom-terry-cloth",
+        "hotel-guest-bathroom-folded-edge",
+        "hotel-guest-bathroom-bath-mat",
+        "hotel-guest-bathroom-wastebasket",
+        "hotel-guest-bathroom-bin-rim",
+        "hotel-guest-bathroom-floor-tile"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/hotel-guest-bathroom-v1.jpg",
+    "reviewedAssetSha256": "93d7e37a7c1cfe3cbf9961f6a25dc4678e026152b7493f6f778417df223cce71",
+    "rationale": "The unmarked shower bottles and counter dispenser are identified by their shapes and fittings. The white packet has a visible sealed end; its contents are not identifiable. The tile anchor is on the wall between the shower and the mirror, the mirror frame is marked on its metal edge, and the sink anchor is on the ceramic front face. Product contents and housekeeping services remain in the index.",
+    "previousLabelCount": 69,
+    "retainedLabelCount": 64,
+    "removedLabelCount": 5,
+    "removedExamples": [
+      "shampoo",
+      "conditioner",
+      "body lotion",
+      "bar soap",
+      "housekeeping"
+    ]
+  },
+  "labels": [
+    {
+      "id": "hotel-guest-bathroom-bathroom-door",
+      "word": "bathroom door",
+      "translation": "浴室门",
+      "x": 38,
+      "y": 266,
+      "priority": 2.01,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-bathroom-door",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-door-handle",
+      "word": "door handle",
+      "translation": "门把手",
+      "x": 89,
+      "y": 610,
+      "priority": 1.011,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-door-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-door-backplate",
+      "word": "door backplate",
+      "translation": "门把手底板",
+      "x": 54,
+      "y": 476,
+      "priority": 4.012,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-door-backplate",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-toilet",
+      "word": "toilet",
+      "translation": "坐便器",
+      "x": 238,
+      "y": 810,
+      "priority": 1.013,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-toilet",
+      "lexemeId": "en-74f7fd1cf08b145c"
+    },
+    {
+      "id": "hotel-guest-bathroom-toilet-lid",
+      "word": "toilet lid",
+      "translation": "马桶盖",
+      "x": 263,
+      "y": 701,
+      "priority": 2.014,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-toilet-lid",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-toilet-tank",
+      "word": "toilet tank",
+      "translation": "马桶水箱",
+      "x": 160,
+      "y": 596,
+      "priority": 2.015,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-toilet-tank",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-flush-button",
+      "word": "flush button",
+      "translation": "冲水按钮",
+      "x": 117,
+      "y": 513,
+      "priority": 3.016,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-flush-button",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-toilet-paper",
+      "word": "toilet paper",
+      "translation": "卫生纸",
+      "x": 272,
+      "y": 486,
+      "priority": 2.017,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-toilet-paper",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-toilet-paper-holder",
+      "word": "toilet paper holder",
+      "translation": "卫生纸架",
+      "x": 243,
+      "y": 456,
+      "priority": 3.018,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-toilet-paper-holder",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-cardboard-core",
+      "word": "cardboard core",
+      "translation": "纸筒芯",
+      "x": 240,
+      "y": 503,
+      "priority": 5.019,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-cardboard-core",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-walk-in-shower",
+      "word": "walk-in shower",
+      "translation": "步入式淋浴间",
+      "x": 552,
+      "y": 684,
+      "priority": 1.02,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-walk-in-shower",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-rain-showerhead",
+      "word": "rain showerhead",
+      "translation": "雨淋顶喷",
+      "x": 508,
+      "y": 53,
+      "priority": 1.021,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-rain-showerhead",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-arm",
+      "word": "shower arm",
+      "translation": "顶喷弯管",
+      "x": 452,
+      "y": 15,
+      "priority": 3.022,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shower-arm",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-handheld-showerhead",
+      "word": "handheld showerhead",
+      "translation": "手持花洒",
+      "x": 426,
+      "y": 128,
+      "priority": 2.023,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-handheld-showerhead",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-rail",
+      "word": "shower rail",
+      "translation": "花洒升降杆",
+      "x": 382,
+      "y": 94,
+      "priority": 4.024,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shower-rail",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-bracket",
+      "word": "shower bracket",
+      "translation": "花洒托架",
+      "x": 390,
+      "y": 191,
+      "priority": 5.025,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shower-bracket",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-hose",
+      "word": "shower hose",
+      "translation": "花洒软管",
+      "x": 417,
+      "y": 489,
+      "priority": 2.026,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shower-hose",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-mixer-handle",
+      "word": "shower mixer handle",
+      "translation": "淋浴混水阀手柄",
+      "x": 390,
+      "y": 348,
+      "priority": 3.027,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-mixer-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-shelf",
+      "word": "shower shelf",
+      "translation": "淋浴置物架",
+      "x": 518,
+      "y": 289,
+      "priority": 2.028,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shower-shelf",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-pump-bottle",
+      "word": "pump bottle",
+      "translation": "按压瓶",
+      "x": 488,
+      "y": 260,
+      "priority": 3.029,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-pump-bottle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-bottle-cap",
+      "word": "bottle cap",
+      "translation": "瓶盖",
+      "x": 524,
+      "y": 235,
+      "priority": 5.03,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-bottle-cap",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-squeeze-tube",
+      "word": "squeeze tube",
+      "translation": "挤压软管",
+      "x": 557,
+      "y": 252,
+      "priority": 4.031,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-squeeze-tube",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-glass-shower-door",
+      "word": "hinged glass shower door",
+      "translation": "平开式玻璃淋浴门",
+      "x": 667,
+      "y": 445,
+      "priority": 2.032,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-glass-shower-door",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-door-pull",
+      "word": "vertical shower door handle",
+      "translation": "淋浴门竖拉手",
+      "x": 650,
+      "y": 356,
+      "priority": 3.033,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shower-door-pull",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-door-hinge",
+      "word": "door hinge",
+      "translation": "门铰链",
+      "x": 657,
+      "y": 661,
+      "priority": 4.034,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-door-hinge",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-drain",
+      "word": "shower drain",
+      "translation": "淋浴地漏",
+      "x": 511,
+      "y": 652,
+      "priority": 2.035,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shower-drain",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-threshold",
+      "word": "shower threshold",
+      "translation": "淋浴挡水坎",
+      "x": 573,
+      "y": 747,
+      "priority": 4.036,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shower-threshold",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-washbasin",
+      "word": "washbasin",
+      "translation": "洗面盆",
+      "x": 1000,
+      "y": 505,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-washbasin",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-faucet",
+      "word": "faucet",
+      "translation": "水龙头",
+      "x": 1065,
+      "y": 408,
+      "priority": 1.038,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-faucet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-faucet-lever",
+      "word": "faucet lever",
+      "translation": "水龙头把手",
+      "x": 1046,
+      "y": 355,
+      "priority": 4.039,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-faucet-lever",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-faucet-spout",
+      "word": "faucet spout",
+      "translation": "水龙头出水嘴",
+      "x": 1035,
+      "y": 384,
+      "priority": 4.04,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-faucet-spout",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-drain-stopper",
+      "word": "drain stopper",
+      "translation": "排水塞",
+      "x": 1053,
+      "y": 473,
+      "priority": 3.041,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-drain-stopper",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-basin-rim",
+      "word": "basin rim",
+      "translation": "盆沿",
+      "x": 1193,
+      "y": 425,
+      "priority": 3.042,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-basin-rim",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-basin-bowl",
+      "word": "basin bowl",
+      "translation": "洗面盆内槽",
+      "x": 968,
+      "y": 450,
+      "priority": 4.043,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-basin-bowl",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-countertop",
+      "word": "countertop",
+      "translation": "台面",
+      "x": 734,
+      "y": 506,
+      "priority": 2.044,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-countertop",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-counter-edge",
+      "word": "counter edge",
+      "translation": "台面边缘",
+      "x": 777,
+      "y": 534,
+      "priority": 5.045,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-counter-edge",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-drinking-glass",
+      "word": "drinking glass",
+      "translation": "玻璃水杯",
+      "x": 794,
+      "y": 451,
+      "priority": 1.046,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-drinking-glass",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-coaster",
+      "word": "coaster",
+      "translation": "杯垫",
+      "x": 794,
+      "y": 488,
+      "priority": 3.047,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-coaster",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-glass-rim",
+      "word": "glass rim",
+      "translation": "杯口",
+      "x": 790,
+      "y": 411,
+      "priority": 5.048,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-glass-rim",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-mirror",
+      "word": "mirror",
+      "translation": "镜子",
+      "x": 1115,
+      "y": 159,
+      "priority": 1.049,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-mirror",
+      "lexemeId": "en-00154761637ca746"
+    },
+    {
+      "id": "hotel-guest-bathroom-mirror-frame",
+      "word": "mirror frame",
+      "translation": "镜框",
+      "x": 868,
+      "y": 195,
+      "priority": 2.05,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-mirror-frame",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-wall-tile",
+      "word": "wall tile",
+      "translation": "墙面瓷砖",
+      "x": 800,
+      "y": 205,
+      "priority": 2.051,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-wall-tile",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-hand-towel",
+      "word": "hand towel",
+      "translation": "擦手巾",
+      "x": 1433,
+      "y": 275,
+      "priority": 1.052,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-hand-towel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-towel-ring",
+      "word": "towel ring",
+      "translation": "毛巾环",
+      "x": 1485,
+      "y": 163,
+      "priority": 3.053,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-towel-ring",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-wall-mount",
+      "word": "wall mount",
+      "translation": "壁装底座",
+      "x": 1431,
+      "y": 119,
+      "priority": 5.054,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-wall-mount",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-woven-border",
+      "word": "woven border",
+      "translation": "织纹镶边",
+      "x": 1428,
+      "y": 355,
+      "priority": 4.055,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-woven-border",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-towel-hem",
+      "word": "towel hem",
+      "translation": "毛巾卷边",
+      "x": 1422,
+      "y": 405,
+      "priority": 5.056,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-towel-hem",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-pump-dispenser",
+      "word": "pump dispenser",
+      "translation": "按压式出液瓶",
+      "x": 1284,
+      "y": 458,
+      "priority": 1.057,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-pump-dispenser",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-pump-nozzle",
+      "word": "pump nozzle",
+      "translation": "按压泵嘴",
+      "x": 1265,
+      "y": 374,
+      "priority": 4.058,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-pump-nozzle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-pump-collar",
+      "word": "pump collar",
+      "translation": "泵头套环",
+      "x": 1285,
+      "y": 399,
+      "priority": 5.059,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-pump-collar",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-toiletry-packet",
+      "word": "toiletry packet",
+      "translation": "洗漱用品小包",
+      "x": 1382,
+      "y": 499,
+      "priority": 2.06,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-toiletry-packet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-wrapper-seam",
+      "word": "wrapper seam",
+      "translation": "包装封边",
+      "x": 1417,
+      "y": 500,
+      "priority": 5.061,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-wrapper-seam",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-soap-dish",
+      "word": "soap dish",
+      "translation": "皂碟",
+      "x": 1375,
+      "y": 518,
+      "priority": 3.062,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-soap-dish",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-vanity-unit",
+      "word": "vanity unit",
+      "translation": "浴室洗面台",
+      "x": 1008,
+      "y": 590,
+      "priority": 2.063,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-vanity-unit",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-wood-grain",
+      "word": "wood grain",
+      "translation": "木纹",
+      "x": 785,
+      "y": 576,
+      "priority": 4.064,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-wood-grain",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-shelf",
+      "word": "shelf",
+      "translation": "搁板",
+      "x": 952,
+      "y": 755,
+      "priority": 2.065,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-shelf",
+      "lexemeId": "en-3eefa42d52064c48"
+    },
+    {
+      "id": "hotel-guest-bathroom-vanity-leg",
+      "word": "vanity leg",
+      "translation": "洗面台支脚",
+      "x": 1315,
+      "y": 802,
+      "priority": 3.066,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-vanity-leg",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-bath-towel",
+      "word": "bath towel",
+      "translation": "浴巾",
+      "x": 881,
+      "y": 656,
+      "priority": 1.001,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-bath-towel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-terry-cloth",
+      "word": "terry cloth",
+      "translation": "毛圈布",
+      "x": 1153,
+      "y": 679,
+      "priority": 4.068,
+      "minLevel": 3,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-terry-cloth",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-folded-edge",
+      "word": "folded edge",
+      "translation": "折边",
+      "x": 1198,
+      "y": 714,
+      "priority": 5.069,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-folded-edge",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-bath-mat",
+      "word": "bath mat",
+      "translation": "浴室地垫",
+      "x": 960,
+      "y": 862,
+      "priority": 1.07,
+      "minLevel": 0,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-bath-mat",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-wastebasket",
+      "word": "wastebasket",
+      "translation": "废纸篓",
+      "x": 1436,
+      "y": 799,
+      "priority": 2.071,
+      "minLevel": 1,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-wastebasket",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-bin-rim",
+      "word": "bin rim",
+      "translation": "桶口边缘",
+      "x": 1415,
+      "y": 723,
+      "priority": 5.072,
+      "minLevel": 4,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-bin-rim",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hotel-guest-bathroom-floor-tile",
+      "word": "floor tile",
+      "translation": "地砖",
+      "x": 526,
+      "y": 831,
+      "priority": 3.073,
+      "minLevel": 2,
+      "sourceVisualRegion": "hotel-guest-bathroom-region-floor-tile",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "hotel-guest-bathroom-housekeeping",
+      "word": "housekeeping",
+      "translation": "客房清洁服务"
+    },
+    {
+      "id": "hotel-guest-bathroom-extra-towels",
+      "word": "extra towels",
+      "translation": "额外的毛巾"
+    },
+    {
+      "id": "hotel-guest-bathroom-fresh-towels",
+      "word": "fresh towels",
+      "translation": "干净的毛巾"
+    },
+    {
+      "id": "hotel-guest-bathroom-towel-replacement",
+      "word": "towel replacement",
+      "translation": "更换毛巾"
+    },
+    {
+      "id": "hotel-guest-bathroom-towel-reuse",
+      "word": "towel reuse",
+      "translation": "重复使用毛巾"
+    },
+    {
+      "id": "hotel-guest-bathroom-bathrobe",
+      "word": "bathrobe",
+      "translation": "浴袍"
+    },
+    {
+      "id": "hotel-guest-bathroom-slippers",
+      "word": "slippers",
+      "translation": "拖鞋"
+    },
+    {
+      "id": "hotel-guest-bathroom-shampoo",
+      "word": "shampoo",
+      "translation": "洗发水"
+    },
+    {
+      "id": "hotel-guest-bathroom-conditioner",
+      "word": "conditioner",
+      "translation": "护发素"
+    },
+    {
+      "id": "hotel-guest-bathroom-body-wash",
+      "word": "body wash",
+      "translation": "沐浴露"
+    },
+    {
+      "id": "hotel-guest-bathroom-body-lotion",
+      "word": "body lotion",
+      "translation": "润肤露"
+    },
+    {
+      "id": "hotel-guest-bathroom-bar-soap",
+      "word": "bar soap",
+      "translation": "香皂"
+    },
+    {
+      "id": "hotel-guest-bathroom-hand-soap",
+      "word": "hand soap",
+      "translation": "洗手液"
+    },
+    {
+      "id": "hotel-guest-bathroom-toothpaste",
+      "word": "toothpaste",
+      "translation": "牙膏"
+    },
+    {
+      "id": "hotel-guest-bathroom-toothbrush",
+      "word": "toothbrush",
+      "translation": "牙刷"
+    },
+    {
+      "id": "hotel-guest-bathroom-dental-kit",
+      "word": "dental kit",
+      "translation": "牙具套装"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-cap",
+      "word": "shower cap",
+      "translation": "浴帽"
+    },
+    {
+      "id": "hotel-guest-bathroom-razor",
+      "word": "razor",
+      "translation": "剃须刀"
+    },
+    {
+      "id": "hotel-guest-bathroom-shaving-cream",
+      "word": "shaving cream",
+      "translation": "剃须膏"
+    },
+    {
+      "id": "hotel-guest-bathroom-comb",
+      "word": "comb",
+      "translation": "梳子"
+    },
+    {
+      "id": "hotel-guest-bathroom-hair-dryer",
+      "word": "hair dryer",
+      "translation": "吹风机"
+    },
+    {
+      "id": "hotel-guest-bathroom-tissue-box",
+      "word": "tissue box",
+      "translation": "纸巾盒"
+    },
+    {
+      "id": "hotel-guest-bathroom-spare-roll",
+      "word": "spare roll",
+      "translation": "备用纸卷"
+    },
+    {
+      "id": "hotel-guest-bathroom-amenity-refill",
+      "word": "amenity refill",
+      "translation": "补充洗漱用品"
+    },
+    {
+      "id": "hotel-guest-bathroom-hot-water",
+      "word": "hot water",
+      "translation": "热水"
+    },
+    {
+      "id": "hotel-guest-bathroom-cold-water",
+      "word": "cold water",
+      "translation": "冷水"
+    },
+    {
+      "id": "hotel-guest-bathroom-water-pressure",
+      "word": "water pressure",
+      "translation": "水压"
+    },
+    {
+      "id": "hotel-guest-bathroom-slow-drain",
+      "word": "slow drain",
+      "translation": "排水缓慢"
+    },
+    {
+      "id": "hotel-guest-bathroom-blocked-toilet",
+      "word": "blocked toilet",
+      "translation": "马桶堵塞"
+    },
+    {
+      "id": "hotel-guest-bathroom-leaking-faucet",
+      "word": "leaking faucet",
+      "translation": "水龙头漏水"
+    },
+    {
+      "id": "hotel-guest-bathroom-slippery-floor",
+      "word": "slippery floor",
+      "translation": "地面湿滑"
+    },
+    {
+      "id": "hotel-guest-bathroom-maintenance-request",
+      "word": "maintenance request",
+      "translation": "报修请求"
+    },
+    {
+      "id": "hotel-guest-bathroom-cleaning-request",
+      "word": "cleaning request",
+      "translation": "清洁请求"
+    },
+    {
+      "id": "hotel-guest-bathroom-do-not-disturb",
+      "word": "do not disturb",
+      "translation": "请勿打扰"
+    },
+    {
+      "id": "hotel-guest-bathroom-accessible-bathroom",
+      "word": "accessible bathroom",
+      "translation": "无障碍浴室"
+    },
+    {
+      "id": "hotel-guest-bathroom-grab-bar",
+      "word": "grab bar",
+      "translation": "扶手"
+    },
+    {
+      "id": "hotel-guest-bathroom-shower-seat",
+      "word": "shower seat",
+      "translation": "淋浴座椅"
+    },
+    {
+      "id": "hotel-guest-bathroom-front-desk",
+      "word": "front desk",
+      "translation": "前台"
+    },
+    {
+      "id": "hotel-guest-bathroom-room-number",
+      "word": "room number",
+      "translation": "房号"
+    }
+  ],
+  "portals": []
+}

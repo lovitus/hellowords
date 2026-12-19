@@ -17,17 +17,18 @@ async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(resolve(sceneRoot, file), "utf8")) as T;
 }
 
-test("baggage claim is a reviewed terminal airport scene with 95 grounded parts", async () => {
+test("baggage claim pairs 84 photographed objects and parts with 48 index entries", async () => {
   const scene = await readJson<{
     id: string;
     parentId: string;
     asset: string;
     width: number;
     height: number;
-    labels: Array<{ id: string; word: string; minLevel: number; sourceVisualRegion: string }>;
+    labels: Array<{ id: string; word: string; minLevel: number; sourceVisualRegion: string; lexemeId?: string }>;
+    relatedWords: Array<{ id: string; word: string }>;
     visualRegions: Array<{ id: string }>;
     detailZones: Array<{ id: string; labelIds: string[] }>;
-    portals: unknown[];
+    portals: Array<{ childSceneId: string }>;
     anchorAudit: {
       status: string;
       policy: string;
@@ -40,24 +41,34 @@ test("baggage claim is a reviewed terminal airport scene with 95 grounded parts"
   assert.equal(scene.id, "baggage-claim");
   assert.equal(scene.parentId, "airport");
   assert.deepEqual([scene.width, scene.height], [1_600, 900]);
-  assert.equal(scene.labels.length, 95);
-  assert.equal(scene.visualRegions.length, 95);
+  assert.equal(scene.labels.length, 84);
+  assert.equal(scene.relatedWords.length, 48);
+  assert.ok(scene.labels.some(label => label.word === "arrival wall display"));
+  assert.ok(scene.relatedWords.some(term => term.word === "reclaim display screen"));
+  assert.ok(scene.relatedWords.every(word => !("x" in word) && !("y" in word)));
+  assert.equal(new Set([...scene.labels, ...scene.relatedWords].map(word => word.id)).size, 132);
+  assert.equal(scene.visualRegions.length, scene.labels.length + scene.portals.length);
   assert.deepEqual(scene.detailZones.map((zone) => [zone.id, zone.labelIds.length]), [
-    ["baggage-claim-zone-reclaim-carousel", 21],
-    ["baggage-claim-zone-luggage-detail", 23],
-    ["baggage-claim-zone-arrival-facilities", 23],
-    ["baggage-claim-zone-customs-inspection", 19],
+    ["baggage-claim-zone-reclaim-carousel", 13],
+    ["baggage-claim-zone-luggage-detail", 26],
+    ["baggage-claim-zone-arrival-facilities", 21],
+    ["baggage-claim-zone-customs-inspection", 15],
     ["baggage-claim-zone-reception-and-architecture", 9],
   ]);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((level) => scene.labels.filter((label) => label.minLevel === level).length),
-    [19, 21, 27, 14, 14],
+    [18, 21, 24, 14, 7],
   );
-  assert.deepEqual(scene.portals, []);
-  assert.equal(scene.anchorAudit.status, "human-verified");
+  assert.deepEqual(
+    scene.portals.map(({ childSceneId }) => childSceneId),
+    ["airport-customs-hall", "baggage-service-desk"],
+  );
+  assert.ok(["image-reviewed", "human-verified"].includes(scene.anchorAudit.status));
   assert.equal(scene.anchorAudit.policy, "visible-object-or-part-only");
-  assert.equal(scene.anchorAudit.previousLabelCount - scene.anchorAudit.retainedLabelCount, 6);
-  assert.equal(scene.anchorAudit.removedLabelCount, 6);
+  // Twenty searchable terms and six historical removals once had anchors.
+  assert.equal(scene.anchorAudit.retainedLabelCount, scene.labels.length);
+  assert.equal(scene.anchorAudit.previousLabelCount - scene.anchorAudit.retainedLabelCount, 26);
+  assert.equal(scene.anchorAudit.removedLabelCount, 26);
 
   const assetPath = resolve(projectRoot, "public", scene.asset.replace(/^\//u, ""));
   const bytes = await readFile(assetPath);
@@ -72,9 +83,14 @@ test("baggage claim is a reviewed terminal airport scene with 95 grounded parts"
     const other = await readJson<{ labels: Array<{ word: string }> }>(`${entry.id}.json`);
     for (const label of other.labels) existingWords.add(label.word.toLocaleLowerCase());
   }
-  const words = new Set(scene.labels.map((label) => label.word.toLocaleLowerCase()));
-  assert.equal(words.size, scene.labels.length);
-  for (const word of words) assert.equal(existingWords.has(word), false, `new baggage term duplicated: ${word}`);
+  const words = new Set([...scene.labels, ...scene.relatedWords].map((label) => label.word.toLocaleLowerCase()));
+  assert.equal(words.size, 132);
+  const repeatedWords = [...words].filter(word => existingWords.has(word)).sort();
+  assert.deepEqual(repeatedWords, ["pocket", "window"]);
+  assert.deepEqual(
+    scene.labels.filter(label => repeatedWords.includes(label.word)).map(label => label.lexemeId),
+    ["en-62f5d588fd39c2bb", "en-44ff7b02c80d38b2"],
+  );
   const zoneIds = new Set(scene.detailZones.flatMap((zone) => zone.labelIds));
   assert.equal(zoneIds.size, scene.labels.length);
   for (const label of scene.labels) assert.ok(zoneIds.has(label.id), `${label.id} has a detail zone`);

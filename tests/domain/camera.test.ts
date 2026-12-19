@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   BASE_SCENE_CAMERA_MAX_SCALE,
   clampCamera,
-  maximumSceneCameraScale,
+  sceneDetailScale,
   NATIVE_SCENE_EFFECTIVE_MAX_SCALE,
   sceneToViewport,
   smoothCameraTowards,
@@ -11,11 +11,11 @@ import {
   zoomCameraAboutPoint,
 } from "../../app/domain/camera";
 
-test("responsive scene ceiling preserves native high-tier detail on narrow viewports", () => {
-  assert.equal(maximumSceneCameraScale(0.8), BASE_SCENE_CAMERA_MAX_SCALE);
-  assert.equal(maximumSceneCameraScale(0.24375), NATIVE_SCENE_EFFECTIVE_MAX_SCALE / 0.24375);
-  assert.equal(maximumSceneCameraScale(0.24375) * 0.24375, 2);
-  assert.throws(() => maximumSceneCameraScale(0), RangeError);
+test("responsive detail scale reaches native high-tier resolution on narrow viewports", () => {
+  assert.equal(sceneDetailScale(0.8), BASE_SCENE_CAMERA_MAX_SCALE);
+  assert.equal(sceneDetailScale(0.24375), NATIVE_SCENE_EFFECTIVE_MAX_SCALE / 0.24375);
+  assert.equal(sceneDetailScale(0.24375) * 0.24375, 2);
+  assert.throws(() => sceneDetailScale(0), RangeError);
 });
 
 test("zoom about a point preserves the scene coordinate under the pointer", () => {

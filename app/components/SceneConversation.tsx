@@ -3,6 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { SCENE_CONVERSATIONS } from "../domain/sceneConversations";
 
+const MEDICAL_CONVERSATION_SCENE_IDS = new Set([
+  "hospital",
+  "hospital-inpatient-bedspace",
+  "ward-nursing-station",
+  "hospital-pharmacy",
+  "emergency-department",
+  "emergency-triage-reception",
+  "emergency-assessment-bay",
+  "intensive-care-unit",
+  "operating-theatre",
+  "radiology-suite",
+  "pathology-lab",
+  "histology-sectioning-workstation",
+]);
+
 export function SceneConversation({ sceneId, disabled, onOpenChange }: {
   sceneId: string;
   disabled: boolean;
@@ -10,6 +25,7 @@ export function SceneConversation({ sceneId, disabled, onOpenChange }: {
 }) {
   const conversations = SCENE_CONVERSATIONS[sceneId];
   const dialog = useRef<HTMLDialogElement>(null);
+  const touchStart = useRef<{ id: number; x: number; y: number } | null>(null);
   const [hideTranslation, setHideTranslation] = useState(false);
   const [speechError, setSpeechError] = useState("");
   const [speechAvailable, setSpeechAvailable] = useState(false);
@@ -27,14 +43,28 @@ export function SceneConversation({ sceneId, disabled, onOpenChange }: {
     speaking.current = false;
   }
 
+  function openConversation() {
+    if (disabled || !dialog.current || dialog.current.open) return;
+    setSpeechAvailable("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
+    setSpeechError("");
+    dialog.current.showModal();
+    onOpenChange(true);
+  }
+
   return <>
     <button type="button" className="scene-conversation-toggle" disabled={disabled}
-      onClick={() => {
-        setSpeechAvailable("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
-        setSpeechError("");
-        dialog.current?.showModal();
-        onOpenChange(true);
-      }}>
+      onPointerDown={event => {
+        touchStart.current = event.pointerType === "touch" && event.isPrimary
+          ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+      }}
+      onPointerCancel={() => { touchStart.current = null; }}
+      onPointerUp={event => {
+        const start = touchStart.current;
+        touchStart.current = null;
+        if (start?.id === event.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 6
+          && event.currentTarget.contains(document.elementFromPoint(event.clientX, event.clientY))) openConversation();
+      }}
+      onClick={openConversation}>
       情景会话
     </button>
     <dialog ref={dialog} className="scene-conversation" aria-labelledby="scene-conversation-title"
@@ -74,7 +104,9 @@ export function SceneConversation({ sceneId, disabled, onOpenChange }: {
         </section>)}
       </div>
       <p className="scene-conversation-note" role="status">{speechError || (!speechAvailable ? "当前浏览器不支持听读。" : "听读使用设备合成语音。关闭后回到原来的探索位置。")}</p>
-      {sceneId === "hospital" || sceneId === "hospital-pharmacy" ? <p className="scene-conversation-note">仅用于语言练习，不提供诊断或用药建议。</p> : null}
+      {MEDICAL_CONVERSATION_SCENE_IDS.has(sceneId)
+        ? <p className="scene-conversation-note">仅用于语言练习，不提供诊断或用药建议。</p>
+        : null}
     </dialog>
   </>;
 }

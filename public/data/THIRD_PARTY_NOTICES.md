@@ -8,6 +8,10 @@ distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/
 because its frequency ranking is derived from `wordfreq`. Application source
 code is licensed separately.
 
+The ranked dictionary rows in `public/data/word-library/words.json` reuse the same
+entries, meanings, pronunciations, frequency order, and licenses. The library
+adds editorial topic selections and separate bilingual terms from HelloWords scenes.
+
 ## wordfreq
 
 - Project: `wordfreq` 3.1.1
@@ -83,5 +87,7 @@ SOFTWARE.
 - License: Princeton WordNet License
 
 WordNet lexical categories, synsets and lemma relations are used to organize
-the derived semantic universe. The complete upstream license text is shipped
+the derived semantic universe. Matching dictionary entries also display
+WordNet's English gloss and, where available, an example using that word.
+The complete upstream license text is shipped
 at `public/data/semantic/WORDNET-LICENSE.txt`.

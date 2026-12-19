@@ -1,0 +1,2390 @@
+{
+  "id": "customs-baggage-examination",
+  "title": "Customs baggage examination",
+  "translation": "海关行李检查",
+  "subtitle": "Explore an empty suitcase, the weighing scale, the scanner and the tray beside a closed bag",
+  "asset": "/scenes/customs-baggage-examination-premium-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "airport-customs-hall",
+  "visualRegions": [
+    {
+      "id": "customs-baggage-examination-region-gloves",
+      "description": "Pixel-audited “gloves” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 199,
+      "y": 304,
+      "width": 31,
+      "height": 7
+    },
+    {
+      "id": "customs-baggage-examination-region-lamp",
+      "description": "Pixel-audited “lamp” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 235,
+      "y": 126,
+      "width": 24,
+      "height": 12
+    },
+    {
+      "id": "customs-baggage-examination-region-swivel-stool",
+      "description": "Pixel-audited “swivel stool” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 198,
+      "y": 378,
+      "width": 40,
+      "height": 11
+    },
+    {
+      "id": "customs-baggage-examination-region-flashlight",
+      "description": "Pixel-audited “flashlight” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 314,
+      "y": 240,
+      "width": 6,
+      "height": 38
+    },
+    {
+      "id": "customs-baggage-examination-region-customs-inspection-workbench",
+      "description": "Pixel-audited “Customs inspection workbench” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 345,
+      "y": 304,
+      "width": 37,
+      "height": 6
+    },
+    {
+      "id": "customs-baggage-examination-region-perforated-tool-board",
+      "description": "Pixel-audited “Perforated tool board” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 112,
+      "y": 201,
+      "width": 58,
+      "height": 34
+    },
+    {
+      "id": "customs-baggage-examination-region-gray-parts-tray",
+      "description": "Pixel-audited “Gray parts tray” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 85,
+      "y": 294,
+      "width": 46,
+      "height": 13
+    },
+    {
+      "id": "customs-baggage-examination-region-bench-tool-cup",
+      "description": "Pixel-audited “Bench tool cup” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 241,
+      "y": 269,
+      "width": 23,
+      "height": 21
+    },
+    {
+      "id": "customs-baggage-examination-region-underbench-storage-tub",
+      "description": "Pixel-audited “Underbench storage tub” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 272,
+      "y": 420,
+      "width": 66,
+      "height": 38
+    },
+    {
+      "id": "customs-baggage-examination-region-task-lamp-arm",
+      "description": "Pixel-audited “Task-lamp arm” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 180,
+      "y": 122,
+      "width": 11,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-task-lamp-pivot",
+      "description": "Pixel-audited “Task-lamp pivot” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 138,
+      "y": 132,
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "customs-baggage-examination-region-parts-tray-lip",
+      "description": "Pixel-audited “Parts-tray lip” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 106,
+      "y": 286,
+      "width": 13,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-workbench-front-rail",
+      "description": "Pixel-audited “Workbench front rail” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 171,
+      "y": 333,
+      "width": 20,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-workbench-right-support",
+      "description": "Pixel-audited “Workbench right support” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 391,
+      "y": 401,
+      "width": 5,
+      "height": 43
+    },
+    {
+      "id": "customs-baggage-examination-region-upper-tool-drawer",
+      "description": "Pixel-audited “Upper tool drawer” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 99,
+      "y": 373,
+      "width": 20,
+      "height": 4
+    },
+    {
+      "id": "customs-baggage-examination-region-lower-tool-drawer",
+      "description": "Pixel-audited “Lower tool drawer” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 72,
+      "y": 472,
+      "width": 38,
+      "height": 15
+    },
+    {
+      "id": "customs-baggage-examination-region-upper-drawer-pull",
+      "description": "Pixel-audited “Upper drawer pull” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 69,
+      "y": 363,
+      "width": 22,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-lower-drawer-pull",
+      "description": "Pixel-audited “Lower drawer pull” in the Inspection tool bench area of the final examination-room photograph",
+      "kind": "part",
+      "x": 83,
+      "y": 454,
+      "width": 18,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-scale",
+      "description": "Pixel-audited “scale” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 461,
+      "y": 446,
+      "width": 43,
+      "height": 11
+    },
+    {
+      "id": "customs-baggage-examination-region-scanner",
+      "description": "Pixel-audited “scanner” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 566,
+      "y": 173,
+      "width": 35,
+      "height": 44
+    },
+    {
+      "id": "customs-baggage-examination-region-roller",
+      "description": "Pixel-audited “roller” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 856,
+      "y": 331,
+      "width": 21,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-curtain-lined-scanner-tunnel",
+      "description": "Pixel-audited “Curtain-lined scanner tunnel” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 734,
+      "y": 189,
+      "width": 40,
+      "height": 42
+    },
+    {
+      "id": "customs-baggage-examination-region-x-ray-scanner-gantry",
+      "description": "Pixel-audited “X-ray scanner gantry” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 695,
+      "y": 124,
+      "width": 39,
+      "height": 20
+    },
+    {
+      "id": "customs-baggage-examination-region-upper-scanner-housing",
+      "description": "Pixel-audited “Upper scanner housing” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 660,
+      "y": 73,
+      "width": 76,
+      "height": 22
+    },
+    {
+      "id": "customs-baggage-examination-region-baggage-unit-tunnel-curtain",
+      "description": "Pixel-audited “Baggage-unit tunnel curtain” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 668,
+      "y": 219,
+      "width": 15,
+      "height": 35
+    },
+    {
+      "id": "customs-baggage-examination-region-lower-curtain-hem",
+      "description": "Pixel-audited “Lower curtain hem” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 710,
+      "y": 278,
+      "width": 9,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-conveyor-side-guide",
+      "description": "Pixel-audited “Conveyor side guide” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 921,
+      "y": 309,
+      "width": 10,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-scanner-frame-crosspiece",
+      "description": "Pixel-audited “Scanner frame crosspiece” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 863,
+      "y": 357,
+      "width": 40,
+      "height": 11
+    },
+    {
+      "id": "customs-baggage-examination-region-conveyor-support-leg",
+      "description": "Pixel-audited “Conveyor support leg” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 974,
+      "y": 381,
+      "width": 4,
+      "height": 24
+    },
+    {
+      "id": "customs-baggage-examination-region-opposite-scanner-pushbutton",
+      "description": "Pixel-audited “Opposite scanner pushbutton” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 855,
+      "y": 146,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "customs-baggage-examination-region-operator-display-screen",
+      "description": "Pixel-audited “Operator display screen” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 897,
+      "y": 140,
+      "width": 24,
+      "height": 35
+    },
+    {
+      "id": "customs-baggage-examination-region-scanner-housing-seam",
+      "description": "Pixel-audited “Scanner housing seam” in the Baggage X-ray conveyor area of the final examination-room photograph",
+      "kind": "part",
+      "x": 614,
+      "y": 191,
+      "width": 2,
+      "height": 35
+    },
+    {
+      "id": "customs-baggage-examination-region-empty-suitcase",
+      "description": "Pixel-audited “empty suitcase” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 657,
+      "y": 394,
+      "width": 47,
+      "height": 26
+    },
+    {
+      "id": "customs-baggage-examination-region-work-table",
+      "description": "Pixel-audited “work table” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 872,
+      "y": 568,
+      "width": 84,
+      "height": 36
+    },
+    {
+      "id": "customs-baggage-examination-region-luggage-handle",
+      "description": "Pixel-audited “luggage handle” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 749,
+      "y": 498,
+      "width": 41,
+      "height": 4
+    },
+    {
+      "id": "customs-baggage-examination-region-black-equipment-case",
+      "description": "Pixel-audited “Black equipment case” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 689,
+      "y": 779,
+      "width": 40,
+      "height": 24
+    },
+    {
+      "id": "customs-baggage-examination-region-lid-fabric-lining",
+      "description": "Pixel-audited “Lid fabric lining” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 614,
+      "y": 371,
+      "width": 27,
+      "height": 19
+    },
+    {
+      "id": "customs-baggage-examination-region-lining-edge-seam",
+      "description": "Pixel-audited “Lining edge seam” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 720,
+      "y": 397,
+      "width": 2,
+      "height": 12
+    },
+    {
+      "id": "customs-baggage-examination-region-case-zipper-track",
+      "description": "Pixel-audited “Case zipper track” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 558,
+      "y": 373,
+      "width": 3,
+      "height": 10
+    },
+    {
+      "id": "customs-baggage-examination-region-open-case-sidewall",
+      "description": "Pixel-audited “Open-case sidewall” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 804,
+      "y": 483,
+      "width": 18,
+      "height": 10
+    },
+    {
+      "id": "customs-baggage-examination-region-left-swivel-caster",
+      "description": "Pixel-audited “Left swivel caster” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 571,
+      "y": 500,
+      "width": 10,
+      "height": 12
+    },
+    {
+      "id": "customs-baggage-examination-region-right-swivel-caster",
+      "description": "Pixel-audited “Right swivel caster” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 658,
+      "y": 519,
+      "width": 9,
+      "height": 14
+    },
+    {
+      "id": "customs-baggage-examination-region-table-front-apron",
+      "description": "Pixel-audited “Table front apron” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 809,
+      "y": 692,
+      "width": 32,
+      "height": 9
+    },
+    {
+      "id": "customs-baggage-examination-region-left-square-tube-table-leg",
+      "description": "Pixel-audited “Left square-tube table leg” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 449,
+      "y": 636,
+      "width": 9,
+      "height": 41
+    },
+    {
+      "id": "customs-baggage-examination-region-right-square-tube-table-leg",
+      "description": "Pixel-audited “Right square-tube table leg” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1240,
+      "y": 782,
+      "width": 13,
+      "height": 45
+    },
+    {
+      "id": "customs-baggage-examination-region-adjustable-table-glide",
+      "description": "Pixel-audited “Adjustable table glide” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 450,
+      "y": 825,
+      "width": 10,
+      "height": 4
+    },
+    {
+      "id": "customs-baggage-examination-region-workbench-lower-shelf",
+      "description": "Pixel-audited “Workbench lower shelf” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 972,
+      "y": 800,
+      "width": 47,
+      "height": 22
+    },
+    {
+      "id": "customs-baggage-examination-region-under-table-gray-bin",
+      "description": "Pixel-audited “Under-table gray bin” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 533,
+      "y": 702,
+      "width": 37,
+      "height": 27
+    },
+    {
+      "id": "customs-baggage-examination-region-equipment-case-latch",
+      "description": "Pixel-audited “Equipment-case latch” in the Open baggage and examination table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 652,
+      "y": 774,
+      "width": 4,
+      "height": 10
+    },
+    {
+      "id": "customs-baggage-examination-region-wheeled-suitcase",
+      "description": "Pixel-audited “wheeled suitcase” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1176,
+      "y": 367,
+      "width": 35,
+      "height": 12
+    },
+    {
+      "id": "customs-baggage-examination-region-tray",
+      "description": "Pixel-audited “tray” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1407,
+      "y": 438,
+      "width": 42,
+      "height": 11
+    },
+    {
+      "id": "customs-baggage-examination-region-wheels",
+      "description": "Pixel-audited “wheels” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1250,
+      "y": 392,
+      "width": 10,
+      "height": 12
+    },
+    {
+      "id": "customs-baggage-examination-region-carry-on-top-shell",
+      "description": "Pixel-audited “Carry-on top shell” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1195,
+      "y": 354,
+      "width": 46,
+      "height": 5
+    },
+    {
+      "id": "customs-baggage-examination-region-carry-on-side-panel",
+      "description": "Pixel-audited “Carry-on side panel” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1160,
+      "y": 404,
+      "width": 27,
+      "height": 8
+    },
+    {
+      "id": "customs-baggage-examination-region-case-zipper-seam",
+      "description": "Pixel-audited “Case zipper seam” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1181,
+      "y": 392,
+      "width": 12,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-right-spinner-wheel",
+      "description": "Pixel-audited “Right spinner wheel” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1250,
+      "y": 425,
+      "width": 9,
+      "height": 12
+    },
+    {
+      "id": "customs-baggage-examination-region-inspection-tub-basin",
+      "description": "Pixel-audited “Inspection-tub basin” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1373,
+      "y": 380,
+      "width": 24,
+      "height": 6
+    },
+    {
+      "id": "customs-baggage-examination-region-tub-far-rim",
+      "description": "Pixel-audited “Tub far rim” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1440,
+      "y": 377,
+      "width": 9,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-secondary-table-worktop",
+      "description": "Pixel-audited “Secondary-table worktop” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1018,
+      "y": 423,
+      "width": 43,
+      "height": 6
+    },
+    {
+      "id": "customs-baggage-examination-region-right-worktop-edge",
+      "description": "Pixel-audited “Right worktop edge” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1528,
+      "y": 485,
+      "width": 16,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-front-table-edge",
+      "description": "Pixel-audited “Front table edge” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1293,
+      "y": 495,
+      "width": 15,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-table-lower-stretcher",
+      "description": "Pixel-audited “Table lower stretcher” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1486,
+      "y": 726,
+      "width": 14,
+      "height": 5
+    },
+    {
+      "id": "customs-baggage-examination-region-table-leg-end-cap",
+      "description": "Pixel-audited “Table leg end cap” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1375,
+      "y": 807,
+      "width": 10,
+      "height": 4
+    },
+    {
+      "id": "customs-baggage-examination-region-right-side-floor-tile",
+      "description": "Pixel-audited “Right-side floor tile” in the Closed baggage and tray table area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1501,
+      "y": 618,
+      "width": 35,
+      "height": 18
+    },
+    {
+      "id": "customs-baggage-examination-region-phone",
+      "description": "Pixel-audited “phone” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1391,
+      "y": 261,
+      "width": 9,
+      "height": 11
+    },
+    {
+      "id": "customs-baggage-examination-region-adjustable-desk-chair",
+      "description": "Pixel-audited “Adjustable desk chair” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1225,
+      "y": 290,
+      "width": 39,
+      "height": 29
+    },
+    {
+      "id": "customs-baggage-examination-region-blank-staff-monitor",
+      "description": "Pixel-audited “Blank staff monitor” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1306,
+      "y": 212,
+      "width": 38,
+      "height": 22
+    },
+    {
+      "id": "customs-baggage-examination-region-desk-keyboard",
+      "description": "Pixel-audited “Desk keyboard” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1296,
+      "y": 274,
+      "width": 23,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-baggage-inspection-workstation",
+      "description": "Pixel-audited “Baggage-inspection workstation” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1190,
+      "y": 273,
+      "width": 14,
+      "height": 4
+    },
+    {
+      "id": "customs-baggage-examination-region-monitor-outer-bezel",
+      "description": "Pixel-audited “Monitor outer bezel” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1368,
+      "y": 221,
+      "width": 2,
+      "height": 9
+    },
+    {
+      "id": "customs-baggage-examination-region-monitor-stand-neck",
+      "description": "Pixel-audited “Monitor stand neck” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1325,
+      "y": 258,
+      "width": 7,
+      "height": 8
+    },
+    {
+      "id": "customs-baggage-examination-region-telephone-base-keypad",
+      "description": "Pixel-audited “Telephone base keypad” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1401,
+      "y": 263,
+      "width": 3,
+      "height": 4
+    },
+    {
+      "id": "customs-baggage-examination-region-staff-desk-worktop",
+      "description": "Pixel-audited “Staff desk worktop” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1361,
+      "y": 282,
+      "width": 9,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-drawer-pedestal",
+      "description": "Pixel-audited “Drawer pedestal” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1385,
+      "y": 335,
+      "width": 27,
+      "height": 17
+    },
+    {
+      "id": "customs-baggage-examination-region-upper-pedestal-drawer-pull",
+      "description": "Pixel-audited “Upper pedestal-drawer pull” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1382,
+      "y": 303,
+      "width": 15,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-staff-chair-armrest",
+      "description": "Pixel-audited “Staff-chair armrest” in the Inspection staff workstation area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1306,
+      "y": 306,
+      "width": 9,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-rack",
+      "description": "Pixel-audited “rack” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1446,
+      "y": 146,
+      "width": 4,
+      "height": 42
+    },
+    {
+      "id": "customs-baggage-examination-region-door-pull-handle",
+      "description": "Pixel-audited “Door pull handle” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1143,
+      "y": 204,
+      "width": 3,
+      "height": 18
+    },
+    {
+      "id": "customs-baggage-examination-region-stacked-trays",
+      "description": "Pixel-audited “stacked trays” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1496,
+      "y": 255,
+      "width": 31,
+      "height": 14
+    },
+    {
+      "id": "customs-baggage-examination-region-glazed-room-partition",
+      "description": "Pixel-audited “Glazed room partition” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1202,
+      "y": 115,
+      "width": 18,
+      "height": 39
+    },
+    {
+      "id": "customs-baggage-examination-region-upper-rack-shelf",
+      "description": "Pixel-audited “Upper rack shelf” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1500,
+      "y": 215,
+      "width": 39,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-lower-rack-shelf",
+      "description": "Pixel-audited “Lower rack shelf” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1499,
+      "y": 361,
+      "width": 27,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-right-rack-upright",
+      "description": "Pixel-audited “Right rack upright” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1572,
+      "y": 171,
+      "width": 4,
+      "height": 26
+    },
+    {
+      "id": "customs-baggage-examination-region-tray-stack-upper-rim",
+      "description": "Pixel-audited “Tray stack upper rim” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1503,
+      "y": 129,
+      "width": 20,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-tray-stack-side-edge",
+      "description": "Pixel-audited “Tray stack side edge” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1554,
+      "y": 173,
+      "width": 8,
+      "height": 12
+    },
+    {
+      "id": "customs-baggage-examination-region-aluminum-vertical-stile",
+      "description": "Pixel-audited “Aluminum vertical stile” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1229,
+      "y": 89,
+      "width": 4,
+      "height": 34
+    },
+    {
+      "id": "customs-baggage-examination-region-partition-horizontal-rail",
+      "description": "Pixel-audited “Partition horizontal rail” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1387,
+      "y": 230,
+      "width": 14,
+      "height": 2
+    },
+    {
+      "id": "customs-baggage-examination-region-overhead-door-closer",
+      "description": "Pixel-audited “Overhead door closer” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1083,
+      "y": 58,
+      "width": 18,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-door-frame-header",
+      "description": "Pixel-audited “Door-frame header” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1127,
+      "y": 38,
+      "width": 17,
+      "height": 3
+    },
+    {
+      "id": "customs-baggage-examination-region-inspection-room-wall-panel",
+      "description": "Pixel-audited “Inspection-room wall panel” in the Tray storage and room fittings area of the final examination-room photograph",
+      "kind": "part",
+      "x": 1012,
+      "y": 123,
+      "width": 12,
+      "height": 22
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "customs-baggage-examination-zone-tool-bench",
+      "title": "Inspection tool bench",
+      "translation": "检查工具台",
+      "description": "Find the lamp above the pegboard, the gloves and flashlight on the bench, and the stool below.",
+      "x": 0,
+      "y": 78,
+      "width": 430,
+      "height": 500,
+      "targetScale": 3.15,
+      "labelIds": [
+        "customs-baggage-examination-gloves",
+        "customs-baggage-examination-lamp",
+        "customs-baggage-examination-swivel-stool",
+        "customs-baggage-examination-flashlight",
+        "customs-baggage-examination-customs-inspection-workbench",
+        "customs-baggage-examination-perforated-tool-board",
+        "customs-baggage-examination-gray-parts-tray",
+        "customs-baggage-examination-bench-tool-cup",
+        "customs-baggage-examination-underbench-storage-tub",
+        "customs-baggage-examination-task-lamp-arm",
+        "customs-baggage-examination-task-lamp-pivot",
+        "customs-baggage-examination-parts-tray-lip",
+        "customs-baggage-examination-workbench-front-rail",
+        "customs-baggage-examination-workbench-right-support",
+        "customs-baggage-examination-upper-tool-drawer",
+        "customs-baggage-examination-lower-tool-drawer",
+        "customs-baggage-examination-upper-drawer-pull",
+        "customs-baggage-examination-lower-drawer-pull"
+      ]
+    },
+    {
+      "id": "customs-baggage-examination-zone-scanner-conveyor",
+      "title": "Baggage X-ray conveyor",
+      "translation": "行李 X 光传送带",
+      "description": "Follow the black scanner curtain to the silver rollers. The separate platform scale stands to the left.",
+      "x": 390,
+      "y": 35,
+      "width": 638,
+      "height": 450,
+      "targetScale": 3.15,
+      "labelIds": [
+        "customs-baggage-examination-scale",
+        "customs-baggage-examination-scanner",
+        "customs-baggage-examination-roller",
+        "customs-baggage-examination-curtain-lined-scanner-tunnel",
+        "customs-baggage-examination-x-ray-scanner-gantry",
+        "customs-baggage-examination-upper-scanner-housing",
+        "customs-baggage-examination-baggage-unit-tunnel-curtain",
+        "customs-baggage-examination-lower-curtain-hem",
+        "customs-baggage-examination-conveyor-side-guide",
+        "customs-baggage-examination-scanner-frame-crosspiece",
+        "customs-baggage-examination-conveyor-support-leg",
+        "customs-baggage-examination-opposite-scanner-pushbutton",
+        "customs-baggage-examination-operator-display-screen",
+        "customs-baggage-examination-scanner-housing-seam"
+      ]
+    },
+    {
+      "id": "customs-baggage-examination-zone-open-case-table",
+      "title": "Open baggage and examination table",
+      "translation": "打开的行李与检查台",
+      "description": "Look inside the empty suitcase, then find its handle, the examination table and the storage on the shelf below.",
+      "x": 410,
+      "y": 300,
+      "width": 885,
+      "height": 600,
+      "targetScale": 3.15,
+      "labelIds": [
+        "customs-baggage-examination-empty-suitcase",
+        "customs-baggage-examination-work-table",
+        "customs-baggage-examination-luggage-handle",
+        "customs-baggage-examination-black-equipment-case",
+        "customs-baggage-examination-lid-fabric-lining",
+        "customs-baggage-examination-lining-edge-seam",
+        "customs-baggage-examination-case-zipper-track",
+        "customs-baggage-examination-open-case-sidewall",
+        "customs-baggage-examination-left-swivel-caster",
+        "customs-baggage-examination-right-swivel-caster",
+        "customs-baggage-examination-table-front-apron",
+        "customs-baggage-examination-left-square-tube-table-leg",
+        "customs-baggage-examination-right-square-tube-table-leg",
+        "customs-baggage-examination-adjustable-table-glide",
+        "customs-baggage-examination-workbench-lower-shelf",
+        "customs-baggage-examination-under-table-gray-bin",
+        "customs-baggage-examination-equipment-case-latch"
+      ]
+    },
+    {
+      "id": "customs-baggage-examination-zone-closed-bag-table",
+      "title": "Closed baggage and tray table",
+      "translation": "封闭行李与托盘台",
+      "description": "Compare the closed blue suitcase with the empty tray on the steel table. Look for the suitcase wheels and the table frame.",
+      "x": 925,
+      "y": 329,
+      "width": 675,
+      "height": 510,
+      "targetScale": 3.15,
+      "labelIds": [
+        "customs-baggage-examination-wheeled-suitcase",
+        "customs-baggage-examination-tray",
+        "customs-baggage-examination-wheels",
+        "customs-baggage-examination-carry-on-top-shell",
+        "customs-baggage-examination-carry-on-side-panel",
+        "customs-baggage-examination-case-zipper-seam",
+        "customs-baggage-examination-right-spinner-wheel",
+        "customs-baggage-examination-inspection-tub-basin",
+        "customs-baggage-examination-tub-far-rim",
+        "customs-baggage-examination-secondary-table-worktop",
+        "customs-baggage-examination-right-worktop-edge",
+        "customs-baggage-examination-front-table-edge",
+        "customs-baggage-examination-table-lower-stretcher",
+        "customs-baggage-examination-table-leg-end-cap",
+        "customs-baggage-examination-right-side-floor-tile"
+      ]
+    },
+    {
+      "id": "customs-baggage-examination-zone-staff-workstation",
+      "title": "Inspection staff workstation",
+      "translation": "检查工作人员操作台",
+      "description": "Find the desk phone next to the monitor, the compact keyboard, and the black office chair tucked beneath the desk.",
+      "x": 1134,
+      "y": 180,
+      "width": 304,
+      "height": 193,
+      "targetScale": 3.15,
+      "labelIds": [
+        "customs-baggage-examination-phone",
+        "customs-baggage-examination-adjustable-desk-chair",
+        "customs-baggage-examination-blank-staff-monitor",
+        "customs-baggage-examination-desk-keyboard",
+        "customs-baggage-examination-baggage-inspection-workstation",
+        "customs-baggage-examination-monitor-outer-bezel",
+        "customs-baggage-examination-monitor-stand-neck",
+        "customs-baggage-examination-telephone-base-keypad",
+        "customs-baggage-examination-staff-desk-worktop",
+        "customs-baggage-examination-drawer-pedestal",
+        "customs-baggage-examination-upper-pedestal-drawer-pull",
+        "customs-baggage-examination-staff-chair-armrest"
+      ]
+    },
+    {
+      "id": "customs-baggage-examination-zone-tray-storage-room",
+      "title": "Tray storage and room fittings",
+      "translation": "托盘储存与房间设施",
+      "description": "Find the trays stacked in the metal rack and the handle on the glass door behind the scanner.",
+      "x": 1007,
+      "y": 0,
+      "width": 593,
+      "height": 470,
+      "targetScale": 3.15,
+      "labelIds": [
+        "customs-baggage-examination-rack",
+        "customs-baggage-examination-door-pull-handle",
+        "customs-baggage-examination-stacked-trays",
+        "customs-baggage-examination-glazed-room-partition",
+        "customs-baggage-examination-upper-rack-shelf",
+        "customs-baggage-examination-lower-rack-shelf",
+        "customs-baggage-examination-right-rack-upright",
+        "customs-baggage-examination-tray-stack-upper-rim",
+        "customs-baggage-examination-tray-stack-side-edge",
+        "customs-baggage-examination-aluminum-vertical-stile",
+        "customs-baggage-examination-partition-horizontal-rail",
+        "customs-baggage-examination-overhead-door-closer",
+        "customs-baggage-examination-door-frame-header",
+        "customs-baggage-examination-inspection-room-wall-panel"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/customs-baggage-examination-premium-v1.jpg",
+    "reviewedAssetSha256": "14415cb0597bdd93dcda2448a9c05b2aaf41e341a466a2f238ecdc0a9e611688",
+    "rationale": "Points and individual region sizes were reviewed on the finished photograph, including the gloves, scale, empty suitcase, wheeled suitcase and tray. All original bilingual entries remain available. Unseen parts, uncertain functions and alternate names for the same visible object are in the index.",
+    "previousLabelCount": 166,
+    "retainedLabelCount": 90,
+    "removedLabelCount": 76,
+    "removedExamples": [
+      "Black work mat",
+      "Zipper slider",
+      "Top-mounted case handle",
+      "Top tray interior"
+    ]
+  },
+  "labels": [
+    {
+      "id": "customs-baggage-examination-gloves",
+      "word": "gloves",
+      "translation": "手套",
+      "x": 214,
+      "y": 307,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-gloves",
+      "lexemeId": "en-0e376c13c26b9a46",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-lamp",
+      "word": "lamp",
+      "translation": "灯",
+      "x": 247,
+      "y": 132,
+      "priority": 1.001,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-lamp",
+      "lexemeId": "en-c98e85f249002f03",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-swivel-stool",
+      "word": "swivel stool",
+      "translation": "转凳",
+      "x": 218,
+      "y": 383,
+      "priority": 1.002,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-swivel-stool",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-flashlight",
+      "word": "flashlight",
+      "translation": "手电筒",
+      "x": 317,
+      "y": 259,
+      "priority": 1.003,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-flashlight",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-customs-inspection-workbench",
+      "word": "Customs inspection workbench",
+      "translation": "海关检查工作台",
+      "x": 363,
+      "y": 307,
+      "priority": 1.004,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-customs-inspection-workbench",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-perforated-tool-board",
+      "word": "Perforated tool board",
+      "translation": "多孔工具板",
+      "x": 141,
+      "y": 218,
+      "priority": 1.005,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-perforated-tool-board",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-gray-parts-tray",
+      "word": "Gray parts tray",
+      "translation": "灰色零件托盘",
+      "x": 108,
+      "y": 300,
+      "priority": 1.006,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-gray-parts-tray",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-bench-tool-cup",
+      "word": "Bench tool cup",
+      "translation": "工作台工具杯",
+      "x": 252,
+      "y": 279,
+      "priority": 1.007,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-bench-tool-cup",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-underbench-storage-tub",
+      "word": "Underbench storage tub",
+      "translation": "工作台下储物箱",
+      "x": 305,
+      "y": 439,
+      "priority": 1.008,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-underbench-storage-tub",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-task-lamp-arm",
+      "word": "Task-lamp arm",
+      "translation": "工作灯灯臂",
+      "x": 185,
+      "y": 123,
+      "priority": 1.009,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-task-lamp-arm",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-task-lamp-pivot",
+      "word": "Task-lamp pivot",
+      "translation": "工作灯转轴",
+      "x": 140,
+      "y": 134,
+      "priority": 1.01,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-task-lamp-pivot",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-parts-tray-lip",
+      "word": "Parts-tray lip",
+      "translation": "零件托盘边沿",
+      "x": 112,
+      "y": 287,
+      "priority": 1.011,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-parts-tray-lip",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-workbench-front-rail",
+      "word": "Workbench front rail",
+      "translation": "工作台前横梁",
+      "x": 181,
+      "y": 334,
+      "priority": 1.012,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-workbench-front-rail",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-workbench-right-support",
+      "word": "Workbench right support",
+      "translation": "工作台右支撑",
+      "x": 393,
+      "y": 422,
+      "priority": 1.013,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-workbench-right-support",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-upper-tool-drawer",
+      "word": "Upper tool drawer",
+      "translation": "上层工具抽屉",
+      "x": 109,
+      "y": 375,
+      "priority": 1.014,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-upper-tool-drawer",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-lower-tool-drawer",
+      "word": "Lower tool drawer",
+      "translation": "下层工具抽屉",
+      "x": 91,
+      "y": 479,
+      "priority": 1.015,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-lower-tool-drawer",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-upper-drawer-pull",
+      "word": "Upper drawer pull",
+      "translation": "上层抽屉拉手",
+      "x": 80,
+      "y": 364,
+      "priority": 1.016,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-upper-drawer-pull",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-lower-drawer-pull",
+      "word": "Lower drawer pull",
+      "translation": "下层抽屉拉手",
+      "x": 92,
+      "y": 455,
+      "priority": 1.017,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-lower-drawer-pull",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-scale",
+      "word": "scale",
+      "translation": "秤",
+      "x": 482,
+      "y": 451,
+      "priority": 1.018,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-scale",
+      "lexemeId": "en-f469802a31447f90",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-scanner",
+      "word": "scanner",
+      "translation": "扫描仪",
+      "x": 583,
+      "y": 195,
+      "priority": 1.019,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-scanner",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-roller",
+      "word": "roller",
+      "translation": "滚筒",
+      "x": 866,
+      "y": 332,
+      "priority": 1.02,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-roller",
+      "lexemeId": "en-f2475e0873148217",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-curtain-lined-scanner-tunnel",
+      "word": "Curtain-lined scanner tunnel",
+      "translation": "带软帘的扫描通道",
+      "x": 754,
+      "y": 210,
+      "priority": 1.021,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-curtain-lined-scanner-tunnel",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-x-ray-scanner-gantry",
+      "word": "X-ray scanner gantry",
+      "translation": "X 光扫描器机架",
+      "x": 714,
+      "y": 134,
+      "priority": 1.022,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-x-ray-scanner-gantry",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-upper-scanner-housing",
+      "word": "Upper scanner housing",
+      "translation": "扫描器上部外壳",
+      "x": 698,
+      "y": 84,
+      "priority": 1.023,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-upper-scanner-housing",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-baggage-unit-tunnel-curtain",
+      "word": "Baggage-unit tunnel curtain",
+      "translation": "行李设备通道软帘",
+      "x": 675,
+      "y": 236,
+      "priority": 1.024,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-baggage-unit-tunnel-curtain",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-lower-curtain-hem",
+      "word": "Lower curtain hem",
+      "translation": "软帘下摆",
+      "x": 714,
+      "y": 279,
+      "priority": 1.025,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-lower-curtain-hem",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-conveyor-side-guide",
+      "word": "Conveyor side guide",
+      "translation": "传送带侧导向条",
+      "x": 926,
+      "y": 310,
+      "priority": 1.026,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-conveyor-side-guide",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-scanner-frame-crosspiece",
+      "word": "Scanner frame crosspiece",
+      "translation": "扫描器框架横梁",
+      "x": 883,
+      "y": 362,
+      "priority": 1.027,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-scanner-frame-crosspiece",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-conveyor-support-leg",
+      "word": "Conveyor support leg",
+      "translation": "传送带支腿",
+      "x": 976,
+      "y": 393,
+      "priority": 1.028,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-conveyor-support-leg",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-opposite-scanner-pushbutton",
+      "word": "Opposite scanner pushbutton",
+      "translation": "扫描器另一侧按钮",
+      "x": 858,
+      "y": 149,
+      "priority": 1.029,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-opposite-scanner-pushbutton",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-operator-display-screen",
+      "word": "Operator display screen",
+      "translation": "操作员显示屏",
+      "x": 909,
+      "y": 157,
+      "priority": 1.03,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-operator-display-screen",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-scanner-housing-seam",
+      "word": "Scanner housing seam",
+      "translation": "扫描器外壳接缝",
+      "x": 615,
+      "y": 208,
+      "priority": 1.031,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-scanner-housing-seam",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-empty-suitcase",
+      "word": "empty suitcase",
+      "translation": "空行李箱",
+      "x": 680,
+      "y": 407,
+      "priority": 1.032,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-empty-suitcase",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-work-table",
+      "word": "work table",
+      "translation": "工作台",
+      "x": 914,
+      "y": 586,
+      "priority": 1.033,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-work-table",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-luggage-handle",
+      "word": "luggage handle",
+      "translation": "行李箱提手",
+      "x": 769,
+      "y": 500,
+      "priority": 1.034,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-luggage-handle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-black-equipment-case",
+      "word": "Black equipment case",
+      "translation": "黑色设备箱",
+      "x": 709,
+      "y": 791,
+      "priority": 1.035,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-black-equipment-case",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-lid-fabric-lining",
+      "word": "Lid fabric lining",
+      "translation": "箱盖织物内衬",
+      "x": 627,
+      "y": 380,
+      "priority": 1.036,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-lid-fabric-lining",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-lining-edge-seam",
+      "word": "Lining edge seam",
+      "translation": "内衬边缘缝线",
+      "x": 721,
+      "y": 403,
+      "priority": 1.037,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-lining-edge-seam",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-case-zipper-track",
+      "word": "Case zipper track",
+      "translation": "箱体拉链轨",
+      "x": 559,
+      "y": 378,
+      "priority": 1.038,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-case-zipper-track",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-open-case-sidewall",
+      "word": "Open-case sidewall",
+      "translation": "打开箱体侧壁",
+      "x": 813,
+      "y": 488,
+      "priority": 1.039,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-open-case-sidewall",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-left-swivel-caster",
+      "word": "Left swivel caster",
+      "translation": "左侧万向脚轮",
+      "x": 576,
+      "y": 506,
+      "priority": 1.04,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-left-swivel-caster",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-right-swivel-caster",
+      "word": "Right swivel caster",
+      "translation": "右侧万向脚轮",
+      "x": 662,
+      "y": 526,
+      "priority": 1.041,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-right-swivel-caster",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-table-front-apron",
+      "word": "Table front apron",
+      "translation": "检查台前裙板",
+      "x": 825,
+      "y": 696,
+      "priority": 1.042,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-table-front-apron",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-left-square-tube-table-leg",
+      "word": "Left square-tube table leg",
+      "translation": "左侧方管桌腿",
+      "x": 453,
+      "y": 656,
+      "priority": 1.043,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-left-square-tube-table-leg",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-right-square-tube-table-leg",
+      "word": "Right square-tube table leg",
+      "translation": "右侧方管桌腿",
+      "x": 1246,
+      "y": 804,
+      "priority": 1.044,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-right-square-tube-table-leg",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-adjustable-table-glide",
+      "word": "Adjustable table glide",
+      "translation": "可调桌脚垫",
+      "x": 455,
+      "y": 827,
+      "priority": 1.045,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-adjustable-table-glide",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-workbench-lower-shelf",
+      "word": "Workbench lower shelf",
+      "translation": "工作台下层搁板",
+      "x": 995,
+      "y": 811,
+      "priority": 1.046,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-workbench-lower-shelf",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-under-table-gray-bin",
+      "word": "Under-table gray bin",
+      "translation": "台下灰色储物箱",
+      "x": 551,
+      "y": 715,
+      "priority": 1.047,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-under-table-gray-bin",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-equipment-case-latch",
+      "word": "Equipment-case latch",
+      "translation": "设备箱搭扣",
+      "x": 654,
+      "y": 779,
+      "priority": 1.048,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-equipment-case-latch",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-wheeled-suitcase",
+      "word": "wheeled suitcase",
+      "translation": "带轮行李箱",
+      "x": 1193,
+      "y": 373,
+      "priority": 1.049,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-wheeled-suitcase",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-tray",
+      "word": "tray",
+      "translation": "托盘",
+      "x": 1428,
+      "y": 443,
+      "priority": 1.05,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-tray",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-wheels",
+      "word": "wheels",
+      "translation": "轮子",
+      "x": 1255,
+      "y": 398,
+      "priority": 1.051,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-wheels",
+      "lexemeId": "en-864a2a8463c9d595",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-carry-on-top-shell",
+      "word": "Carry-on top shell",
+      "translation": "随身箱上部外壳",
+      "x": 1218,
+      "y": 356,
+      "priority": 1.052,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-carry-on-top-shell",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-carry-on-side-panel",
+      "word": "Carry-on side panel",
+      "translation": "随身箱侧面板",
+      "x": 1173,
+      "y": 408,
+      "priority": 1.053,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-carry-on-side-panel",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-case-zipper-seam",
+      "word": "Case zipper seam",
+      "translation": "箱体拉链缝",
+      "x": 1187,
+      "y": 393,
+      "priority": 1.054,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-case-zipper-seam",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-right-spinner-wheel",
+      "word": "Right spinner wheel",
+      "translation": "右侧万向轮",
+      "x": 1254,
+      "y": 431,
+      "priority": 1.055,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-right-spinner-wheel",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-inspection-tub-basin",
+      "word": "Inspection-tub basin",
+      "translation": "检查箱内盆",
+      "x": 1385,
+      "y": 383,
+      "priority": 1.056,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-inspection-tub-basin",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-tub-far-rim",
+      "word": "Tub far rim",
+      "translation": "储物箱后沿",
+      "x": 1444,
+      "y": 378,
+      "priority": 1.057,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-tub-far-rim",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-secondary-table-worktop",
+      "word": "Secondary-table worktop",
+      "translation": "第二检查台台面",
+      "x": 1039,
+      "y": 426,
+      "priority": 1.058,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-secondary-table-worktop",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-right-worktop-edge",
+      "word": "Right worktop edge",
+      "translation": "右侧台面边缘",
+      "x": 1536,
+      "y": 486,
+      "priority": 1.059,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-right-worktop-edge",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-front-table-edge",
+      "word": "Front table edge",
+      "translation": "前侧桌沿",
+      "x": 1300,
+      "y": 496,
+      "priority": 1.06,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-front-table-edge",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-table-lower-stretcher",
+      "word": "Table lower stretcher",
+      "translation": "桌腿下横档",
+      "x": 1493,
+      "y": 728,
+      "priority": 1.061,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-table-lower-stretcher",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-table-leg-end-cap",
+      "word": "Table leg end cap",
+      "translation": "桌腿端盖",
+      "x": 1380,
+      "y": 809,
+      "priority": 1.062,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-table-leg-end-cap",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-right-side-floor-tile",
+      "word": "Right-side floor tile",
+      "translation": "右侧地砖",
+      "x": 1518,
+      "y": 627,
+      "priority": 1.063,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-right-side-floor-tile",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-phone",
+      "word": "phone",
+      "translation": "电话",
+      "x": 1395,
+      "y": 266,
+      "priority": 1.064,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-phone",
+      "lexemeId": "en-45569da57f4b7bf4",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-adjustable-desk-chair",
+      "word": "Adjustable desk chair",
+      "translation": "可调节办公椅",
+      "x": 1244,
+      "y": 304,
+      "priority": 1.065,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-adjustable-desk-chair",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-blank-staff-monitor",
+      "word": "Blank staff monitor",
+      "translation": "未显示内容的工作人员显示器",
+      "x": 1325,
+      "y": 223,
+      "priority": 1.066,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-blank-staff-monitor",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-desk-keyboard",
+      "word": "Desk keyboard",
+      "translation": "桌面键盘",
+      "x": 1307,
+      "y": 275,
+      "priority": 1.067,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-desk-keyboard",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-baggage-inspection-workstation",
+      "word": "Baggage-inspection workstation",
+      "translation": "行李检查工作站",
+      "x": 1197,
+      "y": 275,
+      "priority": 1.068,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-baggage-inspection-workstation",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-monitor-outer-bezel",
+      "word": "Monitor outer bezel",
+      "translation": "显示器外框",
+      "x": 1369,
+      "y": 225,
+      "priority": 1.069,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-monitor-outer-bezel",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-monitor-stand-neck",
+      "word": "Monitor stand neck",
+      "translation": "显示器支架颈部",
+      "x": 1328,
+      "y": 262,
+      "priority": 1.07,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-monitor-stand-neck",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-telephone-base-keypad",
+      "word": "Telephone base keypad",
+      "translation": "电话底座按键",
+      "x": 1402,
+      "y": 265,
+      "priority": 1.071,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-telephone-base-keypad",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-staff-desk-worktop",
+      "word": "Staff desk worktop",
+      "translation": "工作人员桌面",
+      "x": 1365,
+      "y": 283,
+      "priority": 1.072,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-staff-desk-worktop",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-drawer-pedestal",
+      "word": "Drawer pedestal",
+      "translation": "抽屉柜",
+      "x": 1398,
+      "y": 343,
+      "priority": 1.073,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-drawer-pedestal",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-upper-pedestal-drawer-pull",
+      "word": "Upper pedestal-drawer pull",
+      "translation": "抽屉柜上层拉手",
+      "x": 1389,
+      "y": 304,
+      "priority": 1.074,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-upper-pedestal-drawer-pull",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-staff-chair-armrest",
+      "word": "Staff-chair armrest",
+      "translation": "工作人员椅扶手",
+      "x": 1310,
+      "y": 307,
+      "priority": 1.075,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-staff-chair-armrest",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-rack",
+      "word": "rack",
+      "translation": "架子",
+      "x": 1448,
+      "y": 167,
+      "priority": 1.076,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-rack",
+      "lexemeId": "en-8e9d1a8d5b1863f1",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-door-pull-handle",
+      "word": "Door pull handle",
+      "translation": "门拉手",
+      "x": 1144,
+      "y": 213,
+      "priority": 1.077,
+      "minLevel": 0,
+      "sourceVisualRegion": "customs-baggage-examination-region-door-pull-handle",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-stacked-trays",
+      "word": "stacked trays",
+      "translation": "叠放的托盘",
+      "x": 1511,
+      "y": 262,
+      "priority": 1.078,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-stacked-trays",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-glazed-room-partition",
+      "word": "Glazed room partition",
+      "translation": "玻璃隔断",
+      "x": 1211,
+      "y": 134,
+      "priority": 1.079,
+      "minLevel": 1,
+      "sourceVisualRegion": "customs-baggage-examination-region-glazed-room-partition",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-upper-rack-shelf",
+      "word": "Upper rack shelf",
+      "translation": "储物架上层",
+      "x": 1519,
+      "y": 216,
+      "priority": 1.08,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-upper-rack-shelf",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-lower-rack-shelf",
+      "word": "Lower rack shelf",
+      "translation": "储物架下层",
+      "x": 1512,
+      "y": 362,
+      "priority": 1.081,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-lower-rack-shelf",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-right-rack-upright",
+      "word": "Right rack upright",
+      "translation": "储物架右立柱",
+      "x": 1574,
+      "y": 184,
+      "priority": 1.082,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-right-rack-upright",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-tray-stack-upper-rim",
+      "word": "Tray stack upper rim",
+      "translation": "托盘堆上沿",
+      "x": 1513,
+      "y": 130,
+      "priority": 1.083,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-tray-stack-upper-rim",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-tray-stack-side-edge",
+      "word": "Tray stack side edge",
+      "translation": "托盘堆侧边",
+      "x": 1558,
+      "y": 179,
+      "priority": 1.084,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-tray-stack-side-edge",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-aluminum-vertical-stile",
+      "word": "Aluminum vertical stile",
+      "translation": "铝制竖框",
+      "x": 1231,
+      "y": 106,
+      "priority": 1.085,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-aluminum-vertical-stile",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-partition-horizontal-rail",
+      "word": "Partition horizontal rail",
+      "translation": "隔断横梁",
+      "x": 1394,
+      "y": 231,
+      "priority": 1.086,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-partition-horizontal-rail",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-overhead-door-closer",
+      "word": "Overhead door closer",
+      "translation": "顶部闭门器",
+      "x": 1092,
+      "y": 59,
+      "priority": 1.087,
+      "minLevel": 3,
+      "sourceVisualRegion": "customs-baggage-examination-region-overhead-door-closer",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-door-frame-header",
+      "word": "Door-frame header",
+      "translation": "门框上横档",
+      "x": 1135,
+      "y": 39,
+      "priority": 1.088,
+      "minLevel": 4,
+      "sourceVisualRegion": "customs-baggage-examination-region-door-frame-header",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "customs-baggage-examination-inspection-room-wall-panel",
+      "word": "Inspection-room wall panel",
+      "translation": "检查室墙板",
+      "x": 1018,
+      "y": 134,
+      "priority": 1.089,
+      "minLevel": 2,
+      "sourceVisualRegion": "customs-baggage-examination-region-inspection-room-wall-panel",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "customs-baggage-examination-tool-board-peg",
+      "word": "Tool-board peg",
+      "translation": "工具板挂钩"
+    },
+    {
+      "id": "customs-baggage-examination-articulated-task-lamp",
+      "word": "Articulated task lamp",
+      "translation": "可调节工作灯"
+    },
+    {
+      "id": "customs-baggage-examination-task-lamp-shade",
+      "word": "Task-lamp shade",
+      "translation": "工作灯灯罩"
+    },
+    {
+      "id": "customs-baggage-examination-lamp-base-clamp",
+      "word": "Lamp base clamp",
+      "translation": "灯座夹具"
+    },
+    {
+      "id": "customs-baggage-examination-upright-inspection-tool",
+      "word": "Upright inspection tool",
+      "translation": "竖放的检查工具"
+    },
+    {
+      "id": "customs-baggage-examination-yellow-handled-marker",
+      "word": "Yellow-handled marker",
+      "translation": "黄色笔杆记号笔"
+    },
+    {
+      "id": "customs-baggage-examination-black-work-mat",
+      "word": "Black work mat",
+      "translation": "黑色工作垫"
+    },
+    {
+      "id": "customs-baggage-examination-workbench-left-edge",
+      "word": "Workbench left edge",
+      "translation": "工作台左边缘"
+    },
+    {
+      "id": "customs-baggage-examination-drawer-cabinet-body",
+      "word": "Drawer cabinet body",
+      "translation": "抽屉柜体"
+    },
+    {
+      "id": "customs-baggage-examination-middle-tool-drawer",
+      "word": "Middle tool drawer",
+      "translation": "中层工具抽屉"
+    },
+    {
+      "id": "customs-baggage-examination-middle-drawer-pull",
+      "word": "Middle drawer pull",
+      "translation": "中层抽屉拉手"
+    },
+    {
+      "id": "customs-baggage-examination-baggage-examination-x-ray-unit",
+      "word": "Baggage examination X-ray unit",
+      "translation": "行李检查 X 光设备"
+    },
+    {
+      "id": "customs-baggage-examination-scanner-side-shell",
+      "word": "Scanner side shell",
+      "translation": "扫描器侧面外壳"
+    },
+    {
+      "id": "customs-baggage-examination-tunnel-curtain-fold",
+      "word": "Tunnel-curtain fold",
+      "translation": "通道软帘褶皱"
+    },
+    {
+      "id": "customs-baggage-examination-x-ray-conveyor-roller-lane",
+      "word": "X-ray conveyor roller lane",
+      "translation": "X 光传送滚筒通道"
+    },
+    {
+      "id": "customs-baggage-examination-outfeed-conveyor-roller",
+      "word": "Outfeed conveyor roller",
+      "translation": "出口传送滚筒"
+    },
+    {
+      "id": "customs-baggage-examination-scanner-conveyor-belt",
+      "word": "Scanner conveyor belt",
+      "translation": "扫描器传送带"
+    },
+    {
+      "id": "customs-baggage-examination-outfeed-belt-guard",
+      "word": "Outfeed belt guard",
+      "translation": "出口传送带护板"
+    },
+    {
+      "id": "customs-baggage-examination-roller-transition-plate",
+      "word": "Roller transition plate",
+      "translation": "滚筒过渡板"
+    },
+    {
+      "id": "customs-baggage-examination-scanner-side-yellow-button",
+      "word": "Scanner-side yellow button",
+      "translation": "扫描器侧黄色按钮"
+    },
+    {
+      "id": "customs-baggage-examination-baggage-kiosk-display-bezel",
+      "word": "Baggage-kiosk display bezel",
+      "translation": "行李操作台显示屏边框"
+    },
+    {
+      "id": "customs-baggage-examination-display-kiosk-column",
+      "word": "Display kiosk column",
+      "translation": "显示器立柱"
+    },
+    {
+      "id": "customs-baggage-examination-display-kiosk-floor-base",
+      "word": "Display kiosk floor base",
+      "translation": "显示器落地底座"
+    },
+    {
+      "id": "customs-baggage-examination-lower-scanner-plinth",
+      "word": "Lower scanner plinth",
+      "translation": "扫描器下底座"
+    },
+    {
+      "id": "customs-baggage-examination-conveyor-leg-foot",
+      "word": "Conveyor leg foot",
+      "translation": "传送带支脚"
+    },
+    {
+      "id": "customs-baggage-examination-open-carry-on-case",
+      "word": "Open carry-on case",
+      "translation": "打开的随身行李箱"
+    },
+    {
+      "id": "customs-baggage-examination-raised-suitcase-lid",
+      "word": "Raised suitcase lid",
+      "translation": "抬起的行李箱盖"
+    },
+    {
+      "id": "customs-baggage-examination-zipper-slider",
+      "word": "Zipper slider",
+      "translation": "拉链滑块"
+    },
+    {
+      "id": "customs-baggage-examination-molded-case-shell",
+      "word": "Molded case shell",
+      "translation": "模压箱壳"
+    },
+    {
+      "id": "customs-baggage-examination-front-carry-handle",
+      "word": "Front carry handle",
+      "translation": "前侧提手"
+    },
+    {
+      "id": "customs-baggage-examination-case-corner-bumper",
+      "word": "Case-corner bumper",
+      "translation": "箱角护块"
+    },
+    {
+      "id": "customs-baggage-examination-left-caster-hub",
+      "word": "Left caster hub",
+      "translation": "左侧脚轮轮毂"
+    },
+    {
+      "id": "customs-baggage-examination-manual-examination-table",
+      "word": "Manual examination table",
+      "translation": "人工检查台"
+    },
+    {
+      "id": "customs-baggage-examination-stainless-tabletop-surface",
+      "word": "Stainless tabletop surface",
+      "translation": "不锈钢台面"
+    },
+    {
+      "id": "customs-baggage-examination-rolled-tabletop-edge",
+      "word": "Rolled tabletop edge",
+      "translation": "卷边台面边缘"
+    },
+    {
+      "id": "customs-baggage-examination-examination-table-crossbar",
+      "word": "Examination-table crossbar",
+      "translation": "检查台横撑"
+    },
+    {
+      "id": "customs-baggage-examination-navy-roller-carry-on",
+      "word": "Navy roller carry-on",
+      "translation": "海军蓝滚轮随身箱"
+    },
+    {
+      "id": "customs-baggage-examination-zipper-slider-tab",
+      "word": "Zipper slider tab",
+      "translation": "拉链滑片"
+    },
+    {
+      "id": "customs-baggage-examination-side-carry-grip",
+      "word": "Side carry grip",
+      "translation": "侧面提手"
+    },
+    {
+      "id": "customs-baggage-examination-rear-wheel-housing",
+      "word": "Rear wheel housing",
+      "translation": "后侧轮罩"
+    },
+    {
+      "id": "customs-baggage-examination-left-spinner-wheel",
+      "word": "Left spinner wheel",
+      "translation": "左侧万向轮"
+    },
+    {
+      "id": "customs-baggage-examination-lower-corner-bumper",
+      "word": "Lower corner bumper",
+      "translation": "下角护块"
+    },
+    {
+      "id": "customs-baggage-examination-top-mounted-case-handle",
+      "word": "Top-mounted case handle",
+      "translation": "箱体顶部提手"
+    },
+    {
+      "id": "customs-baggage-examination-empty-gray-inspection-tub",
+      "word": "Empty gray inspection tub",
+      "translation": "空灰色检查箱"
+    },
+    {
+      "id": "customs-baggage-examination-tub-front-wall",
+      "word": "Tub front wall",
+      "translation": "储物箱前壁"
+    },
+    {
+      "id": "customs-baggage-examination-secondary-examination-table",
+      "word": "Secondary examination table",
+      "translation": "第二张检查台"
+    },
+    {
+      "id": "customs-baggage-examination-near-tubular-table-leg",
+      "word": "Near tubular table leg",
+      "translation": "近侧管状桌腿"
+    },
+    {
+      "id": "customs-baggage-examination-far-tubular-table-leg",
+      "word": "Far tubular table leg",
+      "translation": "远侧管状桌腿"
+    },
+    {
+      "id": "customs-baggage-examination-floor-tile-grout-line",
+      "word": "Floor-tile grout line",
+      "translation": "地砖填缝线"
+    },
+    {
+      "id": "customs-baggage-examination-monitor-display-panel",
+      "word": "Monitor display panel",
+      "translation": "显示器面板"
+    },
+    {
+      "id": "customs-baggage-examination-monitor-stand-base",
+      "word": "Monitor stand base",
+      "translation": "显示器支架底座"
+    },
+    {
+      "id": "customs-baggage-examination-keyboard-key-field",
+      "word": "Keyboard key field",
+      "translation": "键盘按键区"
+    },
+    {
+      "id": "customs-baggage-examination-workstation-telephone",
+      "word": "Workstation telephone",
+      "translation": "工作站电话"
+    },
+    {
+      "id": "customs-baggage-examination-telephone-handset",
+      "word": "Telephone handset",
+      "translation": "电话听筒"
+    },
+    {
+      "id": "customs-baggage-examination-handset-cradle",
+      "word": "Handset cradle",
+      "translation": "听筒座"
+    },
+    {
+      "id": "customs-baggage-examination-staff-desk-front-panel",
+      "word": "Staff desk front panel",
+      "translation": "工作人员桌前挡板"
+    },
+    {
+      "id": "customs-baggage-examination-upper-pedestal-drawer",
+      "word": "Upper pedestal drawer",
+      "translation": "抽屉柜上层抽屉"
+    },
+    {
+      "id": "customs-baggage-examination-lower-pedestal-drawer",
+      "word": "Lower pedestal drawer",
+      "translation": "抽屉柜下层抽屉"
+    },
+    {
+      "id": "customs-baggage-examination-lower-pedestal-drawer-pull",
+      "word": "Lower pedestal-drawer pull",
+      "translation": "抽屉柜下层拉手"
+    },
+    {
+      "id": "customs-baggage-examination-staff-chair-backrest",
+      "word": "Staff-chair backrest",
+      "translation": "工作人员椅背"
+    },
+    {
+      "id": "customs-baggage-examination-staff-chair-seat",
+      "word": "Staff-chair seat",
+      "translation": "工作人员椅座"
+    },
+    {
+      "id": "customs-baggage-examination-chair-gas-lift-column",
+      "word": "Chair gas-lift column",
+      "translation": "椅子气压升降柱"
+    },
+    {
+      "id": "customs-baggage-examination-five-star-chair-base",
+      "word": "Five-star chair base",
+      "translation": "五星椅脚"
+    },
+    {
+      "id": "customs-baggage-examination-customs-tray-storage-rack",
+      "word": "Customs tray-storage rack",
+      "translation": "海关托盘储物架"
+    },
+    {
+      "id": "customs-baggage-examination-middle-rack-shelf",
+      "word": "Middle rack shelf",
+      "translation": "储物架中层"
+    },
+    {
+      "id": "customs-baggage-examination-left-rack-upright",
+      "word": "Left rack upright",
+      "translation": "储物架左立柱"
+    },
+    {
+      "id": "customs-baggage-examination-shelf-support-crossbar",
+      "word": "Shelf support crossbar",
+      "translation": "搁板支撑横梁"
+    },
+    {
+      "id": "customs-baggage-examination-stacked-gray-inspection-trays",
+      "word": "Stacked gray inspection trays",
+      "translation": "叠放的灰色检查托盘"
+    },
+    {
+      "id": "customs-baggage-examination-top-tray-interior",
+      "word": "Top tray interior",
+      "translation": "顶层托盘内部"
+    },
+    {
+      "id": "customs-baggage-examination-lower-tray-stack",
+      "word": "Lower tray stack",
+      "translation": "下层托盘堆"
+    },
+    {
+      "id": "customs-baggage-examination-rack-base-shelf",
+      "word": "Rack base shelf",
+      "translation": "储物架底层搁板"
+    },
+    {
+      "id": "customs-baggage-examination-storage-rack-foot",
+      "word": "Storage-rack foot",
+      "translation": "储物架支脚"
+    },
+    {
+      "id": "customs-baggage-examination-partition-glass-pane",
+      "word": "Partition glass pane",
+      "translation": "隔断玻璃板"
+    },
+    {
+      "id": "customs-baggage-examination-inspection-room-ceiling-light-panel",
+      "word": "Inspection-room ceiling light panel",
+      "translation": "检查室天花照明板"
+    },
+    {
+      "id": "customs-baggage-examination-room-recessed-light",
+      "word": "Room recessed light",
+      "translation": "房间嵌入式顶灯"
+    },
+    {
+      "id": "customs-baggage-examination-partition-doorway-transition-strip",
+      "word": "Partition doorway transition strip",
+      "translation": "隔断门口地面过渡条"
+    }
+  ],
+  "portals": []
+}

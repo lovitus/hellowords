@@ -5,6 +5,7 @@
 import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
+  memo,
   useCallback,
   useEffect,
   useMemo,
@@ -167,7 +168,7 @@ function pinchSnapshot(points: readonly { readonly x: number; readonly y: number
   };
 }
 
-export function SemanticZoomField({
+export const SemanticZoomField = memo(function SemanticZoomField({
   open,
   viewportWidth,
   showMeanings,
@@ -178,8 +179,10 @@ export function SemanticZoomField({
   spatialEntryWord,
   onZoomOutBoundary,
 }: SemanticZoomFieldProps) {
-  const ownedRepository = useMemo(() => createLexicalWorldRepository(manifestUrl), [manifestUrl]);
-  const repository = providedRepository ?? ownedRepository;
+  const repository = useMemo(
+    () => providedRepository ?? createLexicalWorldRepository(manifestUrl),
+    [manifestUrl, providedRepository],
+  );
   const rootRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<SemanticZoomView>(INITIAL_VIEW);
   const targetViewRef = useRef<SemanticZoomView>(INITIAL_VIEW);
@@ -206,6 +209,10 @@ export function SemanticZoomField({
   const [selectedSubcluster, setSelectedSubcluster] = useState<LexicalLevelDescriptor>();
   const [dragging, setDragging] = useState(false);
   const [navigationAnnouncement, setNavigationAnnouncement] = useState("");
+  const [measuredCards, setMeasuredCards] = useState<{
+    layout: string;
+    heights: ReadonlyMap<string, number>;
+  }>();
 
   const resetZoomOutBoundary = useCallback(() => {
     zoomOutBoundaryRef.current = 0;
@@ -414,19 +421,52 @@ export function SemanticZoomField({
     () => semanticZoomLayoutBounds(currentLayout),
     [currentLayout],
   );
-  const camera = semanticZoomCamera(view, viewport, activeLayoutBounds);
-  const projectedNodes = placeSemanticZoomNodes(
-    projectSemanticZoomNodes(
+  const camera = useMemo(
+    () => semanticZoomCamera(view, viewport, activeLayoutBounds),
+    [view, viewport, activeLayoutBounds],
+  );
+  const cardLayout = `${viewport.width}:${displayLevel}:${showMeanings}`;
+  const observeCard = useMemo(() => {
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver((entries) => {
+      const tallerCards = new Map<string, number>();
+      for (const entry of entries) {
+        const card = entry.target as HTMLButtonElement;
+        const height = Math.ceil(entry.borderBoxSize?.[0]?.blockSize ?? card.offsetHeight);
+        if (card.dataset.id && height > Number(card.dataset.boxHeight)) {
+          tallerCards.set(card.dataset.id, height);
+        }
+      }
+      if (tallerCards.size) {
+        setMeasuredCards((previous) => ({
+          layout: cardLayout,
+          heights: new Map([...(previous?.layout === cardLayout ? previous.heights : []), ...tallerCards]),
+        }));
+      }
+    });
+    return (card: HTMLButtonElement | null) => {
+      if (!card) return;
+      observer.observe(card, { box: "border-box" });
+      return () => observer.unobserve(card);
+    };
+  }, [cardLayout]);
+  const visibleCandidates = useMemo(
+    () => projectSemanticZoomNodes(
       currentLayout,
       camera,
       viewport,
       semanticZoomNodeBudget(viewport.width),
       displayLevel === "subcluster" || displayLevel === "word" ? "shelf" : "spatial",
     ),
+    [currentLayout, camera, viewport, displayLevel],
+  );
+  const projectedNodes = placeSemanticZoomNodes(
+    visibleCandidates,
     viewport,
     displayLevel,
     {
       expanded: showMeanings,
+      minimumHeights: measuredCards?.layout === cardLayout ? measuredCards.heights : undefined,
       protectedRegions: [
         { x: 0, y: 0, width: viewport.width, height: viewport.width < 820 ? 94 : 88 },
         { x: 0, y: Math.max(0, viewport.height - 58), width: viewport.width, height: 58 },
@@ -996,6 +1036,10 @@ export function SemanticZoomField({
       >
         {projectedNodes.map((projected) => {
           const visual = semanticNodeVisual(displayLevel, projected.node.realmId, semanticZoomDepth(displayLevel));
+          const offsetX = projected.screenX - projected.anchorScreenX;
+          const offsetY = projected.screenY - projected.anchorScreenY;
+          const leaderLength = projected.node.authoredPoint ? Math.hypot(offsetX, offsetY) : 0;
+          const drawLeader = visualMode === "photo" && leaderLength > 8;
           const style = {
             left: `${projected.screenX}px`,
             top: `${projected.screenY}px`,
@@ -1007,20 +1051,17 @@ export function SemanticZoomField({
             "--semantic-node-radius": `${Math.round(projected.radius * visual.radiusScale)}px`,
             "--semantic-node-width": `${projected.boxWidth}px`,
             "--semantic-node-height": `${projected.boxHeight}px`,
+            ...(drawLeader && {
+              "--semantic-leader-x": `${projected.boxWidth / 2 - offsetX}px`,
+              "--semantic-leader-y": `${projected.boxHeight / 2 - offsetY}px`,
+              "--semantic-leader-length": `${leaderLength}px`,
+              "--semantic-leader-angle": `${Math.atan2(offsetY, offsetX) * 180 / Math.PI}deg`,
+            }),
           } as CSSProperties;
-          const leaderLength = Math.hypot(
-            projected.screenX - projected.anchorScreenX,
-            projected.screenY - projected.anchorScreenY,
-          );
-          const leaderAngle = Math.atan2(
-            projected.screenY - projected.anchorScreenY,
-            projected.screenX - projected.anchorScreenX,
-          ) * 180 / Math.PI;
-          const leaderX = projected.anchorScreenX - projected.screenX + projected.boxWidth / 2;
-          const leaderY = projected.anchorScreenY - projected.screenY + projected.boxHeight / 2;
           return (
               <button
                 key={`${displayLevel}:${projected.node.id}`}
+                ref={observeCard}
                 type="button"
                 className="semantic-zoom-field__node"
                 data-testid="semantic-zoom-node"
@@ -1035,14 +1076,8 @@ export function SemanticZoomField({
                 data-box-width={projected.boxWidth}
                 data-box-height={projected.boxHeight}
                 data-lexical-word-id={projected.node.word?.id}
-                data-leader={visualMode === "photo" && leaderLength > 8 ? "true" : "false"}
-                style={{
-                  ...style,
-                  "--semantic-leader-x": `${leaderX}px`,
-                  "--semantic-leader-y": `${leaderY}px`,
-                  "--semantic-leader-length": `${leaderLength}px`,
-                  "--semantic-leader-angle": `${leaderAngle}deg`,
-                } as CSSProperties}
+                data-leader={drawLeader ? "true" : "false"}
+                style={style}
                 onClick={() => activateNode(projected)}
                 onPointerDown={() => { keyboardActivationRef.current = false; }}
                 onKeyDown={onNodeKeyDown}
@@ -1063,7 +1098,9 @@ export function SemanticZoomField({
         <div className="semantic-zoom-field__context">
           <span>{spatialEntryWord
             ? `${spatialEntryWord} · 实景词 → 相关词域（其余词按语义组织）`
-            : displayLevel === "realm" ? "10 个词汇领域" : breadcrumb}</span>
+            : displayLevel === "realm" ? "10 个词汇领域"
+              : displayLevel === "topic" && selectedRealm ? `${selectedRealm.labelZh} · 领域插画`
+                : breadcrumb}</span>
           <strong>{`${levelLabel} · 当前 ${progressLabel}`}</strong>
         </div>
         <div className="semantic-zoom-field__controls" aria-label="缩放控制">
@@ -1090,4 +1127,4 @@ export function SemanticZoomField({
       <span className="semantic-zoom-field__sr-only" aria-live="polite">{navigationAnnouncement}</span>
     </div>
   );
-}
+});

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { requireCurrentAnchorReviews, summarizeAnchorReviews } from "./model-anchor-reviews.mjs";
 import {
   assertValidSceneGraph,
   assertSceneAssetIntegrity,
@@ -8,6 +9,7 @@ import {
   type Label,
   type Portal,
   type Scene,
+  type SceneAnchorAudit,
   type SceneDetailZone,
 } from "../app/domain/index";
 
@@ -29,18 +31,6 @@ interface VisualRegion {
   height: number;
 }
 
-interface AnchorAudit {
-  status: "human-verified";
-  policy: "visible-object-or-part-only";
-  reviewedAsset: string;
-  reviewedAssetSha256?: string;
-  rationale: string;
-  previousLabelCount: number;
-  retainedLabelCount: number;
-  removedLabelCount: number;
-  removedExamples: string[];
-}
-
 interface AuditedLabel extends Label {
   sourceVisualRegion: string;
 }
@@ -50,7 +40,7 @@ interface AuditedPortal extends Portal {
 }
 
 interface AuditedScene extends Scene {
-  anchorAudit: AnchorAudit;
+  anchorAudit: SceneAnchorAudit;
   visualRegions: VisualRegion[];
   detailZones?: SceneDetailZone[];
   labels: AuditedLabel[];
@@ -97,75 +87,105 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   "wardrobe-interior": 32,
   "cotton-shirt": 32,
   "city-street": 32,
-  // The urban-services overview anchors three clearly separated campus blocks
-  // and their shared connectors before handing off to the specialist scenes.
-  "urban-services": 80,
-  // The hospital raster visibly separates emergency, pathology, radiology,
-  // pharmacy and operating-theatre areas; its floor keeps disease and INN terms
-  // in the clinical-reference band without turning them into treatment advice.
-  hospital: 100,
+  "transit-hub": 32,
+  // The aerial view resolves 70 distinct points across the campuses and paths.
+  // Interior rooms and parts hidden at this scale stay in the scene index.
+  "urban-services": 70,
+  // Five departments plus the atrium have photographed objects and signs.
+  // Clinical conditions and the names of medicines stay in the hospital index.
+  hospital: 124,
   // The dedicated radiology photograph resolves CT, MRI, X-ray, mammography,
   // ultrasound and preparation fixtures without adding patient or dose claims.
   "radiology-suite": 64,
+  "ultrasound-exam-room": 75,
+  "hospital-reception": 80,
+  "outpatient-registration": 45,
+  "lab-patient-services": 55,
+  "lab-report-kiosk": 40,
+  "optometry-exam-room": 45,
+  "dental-operatory": 40,
+  "dental-instrument-tray": 28,
+  "hemodialysis-unit": 80,
   // Acute-care scenes retain only visible triage, resuscitation, examination,
   // theatre, scrub, sterile-store and recovery fixtures.
   "emergency-department": 90,
+  "emergency-triage-reception": 291,
+  "emergency-assessment-bay": 145,
   "operating-theatre": 90,
   "post-anesthesia-care-unit": 120,
   "intensive-care-unit": 140,
   "bedside-monitor-station": 140,
-  "infusion-pump-rack": 140,
-  // The dedicated pathology lab keeps microscope, specimen, embedding, staining
-  // and cold-storage terms in one focused educational bench.
-  "pathology-lab": 100,
+  "infusion-pump-rack": 109,
+  // The lab photograph shows instruments, glassware, storage and work surfaces.
+  "pathology-lab": 110,
   "microscope-workstation": 145,
-  // The pharmacy close-up keeps storage, dispensing, compounding and generic
-  // medicine terms on visible shelves, counters and equipment.
-  "hospital-pharmacy": 100,
-  "automated-dispensing-cabinet": 145,
+  "histology-sectioning-workstation": 108,
+  // The pharmacy and counting bench label visible objects. Generic medicine
+  // names remain searchable in the pharmacy index.
+  "hospital-pharmacy": 86,
+  "tablet-counting-bench": 57,
+  "automated-dispensing-cabinet": 97,
   // The terminal raster resolves passenger processing, security, gate, baggage
   // claim and airside structures with a bounded, independently pointable set.
   airport: 100,
+  "airport-apron": 65,
+  "airport-baggage-cart": 75,
   // The standalone baggage-claim photograph resolves carousel, luggage,
   // arrivals, customs and service fixtures without inferring flight states.
   "baggage-claim": 64,
-  "check-in-counter": 140,
-  "baggage-drop-station": 145,
-  // The airport continuation resolves a complete screening lane and one
-  // connected gate/boarding-bridge scene without passenger or flight claims.
-  "security-checkpoint": 90,
-  "carry-on-baggage-scanner": 145,
-  "boarding-gate": 100,
-  // The connected wide-body cabin resolves the entry, galley, seating,
-  // overhead-service, lavatory and room-fabric parts without flight claims.
-  "aircraft-cabin": 120,
+  "baggage-service-desk": 106,
+  "suitcase-packing-table": 90,
+  // This photograph resolves 60 distinct labels. All 153 terms remain searchable.
+  "check-in-counter": 60,
+  "airport-flight-information": 55,
+  // The photo resolves 71 objects and parts. The other 84 terms are searchable.
+  "baggage-drop-station": 71,
+  "airport-conveyor-drive-unit": 145,
+  // The checkpoint and close-up index equipment functions that the photo cannot establish.
+  "security-checkpoint": 77,
+  "carry-on-baggage-scanner": 61,
+  "boarding-gate": 82,
+  "passenger-boarding-bridge": 110,
+  // Distant or hidden cabin fittings are searchable from the scene index.
+  "aircraft-cabin": 83,
+  "passenger-seat-row": 100,
+  "inflight-meal-tray": 81,
   "aircraft-galley-equipment": 145,
   "aircraft-lavatory": 120,
-  // The office atrium resolves reception, open work floor, meeting, pantry and
-  // building-service hardware without inferring people, companies or policies.
-  "office-building": 100,
-  "open-plan-workstation": 140,
-  "desktop-workstation-equipment": 145,
-  "conference-room": 130,
-  "video-conferencing-console": 135,
+  // All five areas share one atrium photograph. Finer equipment stays searchable.
+  "office-building": 87,
+  "office-elevator-car": 120,
+  "office-break-room": 138,
+  "office-refrigerator-interior": 100,
+  "office-coffee-station": 100,
+  "office-tea-station": 116,
+  "open-plan-workstation": 111,
+  "desktop-workstation-equipment": 91,
+  "conference-room": 87,
+  "video-conferencing-console": 68,
   // The standalone service-core photograph resolves electrical, HVAC, fire,
   // janitorial and loading hardware as a bounded facilities vocabulary.
   "service-core": 80,
+  "office-network-rack": 145,
   // The hotel exterior and connected lobby/rooms photographs keep facade,
   // arrival, guest-room, bathroom and housekeeping parts independently visible.
   "hotel-exterior": 64,
   "hotel-lobby-rooms": 90,
+  "hotel-guest-room": 40,
+  "hotel-guest-bathroom": 45,
   // The connected supermarket backroom keeps receiving, material-handling,
   // pallet-rack, refrigeration, packing and sanitation hardware visible.
   "supermarket-backroom": 120,
-  "supermarket-checkout-station": 120,
+  // The checkout photograph resolves 99 objects and parts. Its index holds the other 76 terms.
+  "supermarket-checkout-station": 99,
   "refrigerated-display-case": 130,
   "supermarket-produce-department": 140,
   "produce-weighing-station": 140,
   // The connected walk-in cooler resolves dairy, produce, mobile storage,
   // refrigeration, doorway and insulated-room parts without temperature claims.
-  "supermarket-walk-in-cooler": 120,
+  "supermarket-walk-in-cooler": 113,
   "city-cafe": 36,
+  "cafe-pastry-case": 48,
   "electric-bus": 32,
   "railway-platform": 32,
   "train-carriage": 32,
@@ -199,99 +219,126 @@ const PREMIUM_DENSITY_MINIMUMS: Readonly<Record<string, number>> = {
   // library, arts, music, gym, infirmary, locker, utility and grounds parts.
   "school-campus": 64,
   "primary-classroom": 145,
-  "school-gymnasium-equipment": 145,
+  "school-gymnasium-equipment": 121,
   "school-art-studio": 145,
   "school-music-room": 145,
   "school-infirmary": 145,
-  "school-science-preparation-room": 145,
+  "school-science-preparation-room": 103,
   "school-corridor": 145,
-  "school-science-laboratory": 145,
+  "school-science-laboratory": 108,
   "school-dining-hall": 145,
   "school-catering-kitchen": 145,
+  // The terminal locker crop supports 75 individually placed hardware,
+  // compartment, school-bag and bench anchors across five focused zones.
+  "school-locker-bank": 70,
   // This terminal specialist image supports 28 distinct structures. Requiring
   // 32 produced synonym pairs at identical pixels, which is worse than an
   // explicit evidence-based exception.
   "chloroplast-interior": 32,
 };
 const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
-  // The final bright park raster resolves separate bridge, pond, playground,
-  // fountain, gazebo, oak, bench, daisy and picnic parts without activity or
-  // wildlife inference; the ceiling blocks ornamental padding.
-  // The final park raster also resolves bridge arches, pond waterlines, plant
-  // veins, bark grooves, root forks and small fixture parts for 174 anchors.
-  "city-park": 174,
-  "city-street": 179,
-  apartment: 173,
-  "urban-services": 120,
+  // The park illustration resolves 105 separate points. The nine additional
+  // names for obscured details and already-labelled objects live in its index.
+  "city-park": 105,
+  "city-street": 145,
+  // The remaining 24 home terms are searchable without a pin on the cutaway.
+  apartment: 149,
+  "urban-services": 70,
   // The latest professional-depth passes add reviewed equipment, medicine,
   // airside, imaging, dispensing and conference-room bands to each facility.
-  hospital: 440,
-  // The radiology-suite photograph resolves 87 independently pointable
-  // imaging, control, preparation and room-hardware parts.
-  "radiology-suite": 87,
+  hospital: 124,
+  // The remaining 13 radiology terms have no separate visible feature in this image.
+  "radiology-suite": 74,
+  // The equipment, furniture and supplies in the seven photographed areas
+  // have 107 distinct points. Scan modes and unmarked settings belong in the index.
+  "ultrasound-exam-room": 107,
+  // Counter equipment, office supplies and the visible dialysis doorway.
+  "hospital-reception": 112,
+  // The remaining clinical and concealed equipment terms belong in the index.
+  "hemodialysis-unit": 106,
   "emergency-department": 108,
+  "emergency-triage-reception": 291,
+  // Keep the assessment scene bounded to its seven visually reviewed object groups.
+  "emergency-assessment-bay": 148,
   "operating-theatre": 109,
   "post-anesthesia-care-unit": 134,
   "intensive-care-unit": 159,
   "bedside-monitor-station": 150,
-  "infusion-pump-rack": 150,
-  "pathology-lab": 450,
+  "infusion-pump-rack": 109,
+  "pathology-lab": 110,
   "microscope-workstation": 155,
-  "hospital-pharmacy": 390,
-  "automated-dispensing-cabinet": 150,
-  airport: 390,
-  // The baggage-claim render supports 95 distinct visible carousel, luggage,
-  // arrivals, customs and reception parts without duplicate parent terms.
-  "baggage-claim": 95,
-  "check-in-counter": 153,
-  "baggage-drop-station": 155,
-  "security-checkpoint": 103,
-  "carry-on-baggage-scanner": 150,
-  "boarding-gate": 120,
-  "aircraft-cabin": 142,
+  "histology-sectioning-workstation": 120,
+  "hospital-pharmacy": 86,
+  "tablet-counting-bench": 57,
+  "automated-dispensing-cabinet": 97,
+  // The terminal photo resolves 105 points, including the kiosk screens and luggage shells.
+  // Concealed mechanisms and unreadable documents belong in the scene index.
+  airport: 105,
+  // Exterior equipment and the luggage on the trailer have separate close-ups.
+  "airport-apron": 89,
+  "airport-baggage-cart": 102,
+  // Hidden conveyor mechanisms and unidentifiable small parts stay in the index.
+  "baggage-claim": 84,
+  "baggage-service-desk": 106,
+  "suitcase-packing-table": 90,
+  "check-in-counter": 60,
+  "baggage-drop-station": 71,
+  "airport-conveyor-drive-unit": 155,
+  "security-checkpoint": 77,
+  "carry-on-baggage-scanner": 61,
+  "boarding-gate": 82,
+  "passenger-boarding-bridge": 110,
+  "aircraft-cabin": 83,
+  "passenger-seat-row": 100,
+  "inflight-meal-tray": 81,
   "aircraft-galley-equipment": 150,
   "aircraft-lavatory": 138,
-  "office-building": 390,
-  "open-plan-workstation": 150,
-  "desktop-workstation-equipment": 155,
-  "conference-room": 143,
-  "video-conferencing-console": 144,
+  "office-building": 87,
+  "office-elevator-car": 150,
+  "office-break-room": 138,
+  "office-refrigerator-interior": 100,
+  "office-coffee-station": 100,
+  "office-tea-station": 116,
+  // The other 39 workstation terms stay searchable without a pin.
+  "open-plan-workstation": 111,
+  "desktop-workstation-equipment": 91,
+  // The remaining 56 conference terms are searchable without a pin on the photograph.
+  "conference-room": 87,
+  "video-conferencing-console": 68,
   // The service-core render supports 90 distinct visible facility parts while
   // excluding hidden system states, operational claims and duplicate names.
   "service-core": 90,
+  "office-network-rack": 155,
   "hotel-exterior": 69,
   "hotel-lobby-rooms": 107,
   "supermarket-backroom": 143,
-  "supermarket-checkout-station": 144,
+  "supermarket-checkout-station": 99,
   "refrigerated-display-case": 141,
   "supermarket-produce-department": 150,
   "produce-weighing-station": 150,
-  "supermarket-walk-in-cooler": 144,
+  "supermarket-walk-in-cooler": 113,
   // The bright gallery resolves separate fossil, optical, robotic, physics and
   // life-science parts; the ceiling blocks roles, venues and signage claims.
   // The final pixel pass also retains separately visible fossil, telescope,
-  // microscope, robot, optics and anatomy subparts for a 206-anchor set.
-  "science-museum": 206,
-  // The final kitchen raster resolves appliance, sink, coffee-nook and island
-  // parts; the ceiling blocks cooking processes and hidden appliance claims.
-  kitchen: 176,
+  // microscope, robot, optics and anatomy subparts for a 149-anchor set.
+  "science-museum": 149,
+  // The reviewed photograph grounds 139 objects and parts. The scene index
+  // also retains vocabulary for objects that cannot be identified here.
+  kitchen: 139,
   // The final raster has clear macro forms, microstructure and one coherent
   // molecular model; the 60-anchor ceiling excludes unsupported chemistry
   // while admitting separately visible edges, junctions and fracture parts.
   polymer: 60,
-  // The bright bathroom exposes a full suite of independently pointable
-  // fixtures plus readable hardware/textile subparts; the ceiling blocks
-  // invisible conditions while allowing the reviewed 133-anchor scene.
-  bathroom: 163,
-  // The bright bedroom resolves separate bedding, study, window, storage and
-  // room-finish parts; the ceiling blocks moods, actions and hidden routines.
-  bedroom: 164,
-  // The terminal photograph resolves separate rail, bus, access, ticketing and
-  // mobility fixtures; the ceiling blocks blank display readings and services.
-  "transit-hub": 103,
-  // The bright cafe resolves seating, tableware, pastry-display and espresso
-  // equipment parts; the ceiling blocks people, branding and inferred service.
-  "city-cafe": 130,
+  // The closed toilet, cabinet and shower hardware support 104 photo points.
+  // The index retains the other words, including concealed hinges and drains.
+  bathroom: 104,
+  // The clock and slippers are visible. Concealed hardware and bedding stay in the index.
+  bedroom: 97,
+  // Fifty further railway and concourse terms are available in the index.
+  "transit-hub": 125,
+  // The wide cafe photo and its pastry close-up each have their own reviewed anchors.
+  "city-cafe": 90,
+  "cafe-pastry-case": 63,
   // The bright oak raster resolves separate bark, web, nest, leaf, acorn,
   // root, moss, fern, flower and grass parts; the ceiling blocks invisible
   // biology and synonym padding while retaining the complete Leaf portal.
@@ -304,7 +351,7 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The bright pond raster resolves distinct emergent leaves and seed heads,
   // floating-garden parts, water ripples, shallow-water life, bank textures and
   // external frog details; the ceiling blocks absent wildlife and behaviors.
-  "pond-edge": 65,
+  "pond-edge": 62,
   // The bright frog portrait resolves separate head, skin, limb, toe and
   // supporting-stone details; the ceiling blocks internal anatomy, life stages
   // and behavior that are not visible in the single resting frame.
@@ -313,28 +360,22 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // fossil and preparation-tool parts; the ceiling blocks behavior, era,
   // species claims and museum activities that are not visible in one frame.
   "dinosaur-hall": 69,
-  // The bright electric-bus cutaway resolves the cabin, entry, running gear
-  // and underfloor battery parts; the ceiling blocks passenger roles and
-  // operating states that are not visible in a static frame while allowing
-  // the reviewed front-entry hardware additions.
-  "electric-bus": 85,
-  "human-body": 90,
-  // The reviewed carriage raster exposes the complete cabin plus distinct
-  // door, seat, suspension and foreground track hardware; the ceiling blocks
-  // unsupported service claims while allowing the expanded 70-anchor audit.
-  "train-carriage": 100,
-  // The bright bogie raster resolves frame welds/ribs, wheel and motor
-  // subparts, suspension seats, linkage pins and track fasteners; the ceiling
-  // blocks maintenance actions, failure states and hidden load concepts.
-  "rail-bogie": 95,
-  // The final platform raster resolves passenger fixtures, train hardware,
-  // overhead electrification and track subparts; the ceiling blocks signage
-  // and inferred service states while allowing the reviewed 96-anchor scene.
-  "railway-platform": 126,
-  // The battery cutaway resolves pack, module, cell, electrical, cooling and
-  // enclosure hardware; the ceiling blocks invisible electrochemistry and
-  // sensors that cannot be identified as separate objects in this frame.
-  battery: 90,
+  // The cutaway exposes 63 distinct parts and surfaces. Hidden equipment
+  // such as the brake disc and emergency hammer stays in the scene index.
+  "electric-bus": 63,
+  "human-body": 60,
+  // The cabin, underfloor cabinet and exposed running gear have 68 distinct
+  // photo points. The slab has no separate sleeper, and bearings are hidden.
+  "train-carriage": 68,
+  // The bogie photo exposes the brake disc, coupling and spring seats.
+  // Concealed bearings, drive internals and unidentified links stay in the index.
+  "rail-bogie": 49,
+  // The photo supports 100 platform, train, catenary and track points.
+  // The scene index also includes fasteners and joints too small to identify.
+  "railway-platform": 100,
+  // The pack cutaway resolves 61 points, including the hole in the mounting
+  // ear. The floating lid has no visible hinge, and coolant flow is unmarked.
+  battery: 61,
   // The prismatic-cell cutaway resolves terminal seals, tab roots, winding
   // surfaces, sheet folds and collector edges while still excluding invisible
   // electrochemistry and performance claims.
@@ -343,41 +384,39 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // or part; the ceiling blocks activities, signage and duplicate furniture.
   "school-campus": 73,
   "primary-classroom": 150,
-  "school-gymnasium-equipment": 155,
+  "school-gymnasium-equipment": 121,
   "school-art-studio": 155,
   "school-music-room": 155,
   "school-infirmary": 155,
-  "school-science-preparation-room": 155,
+  "school-science-preparation-room": 103,
   "school-corridor": 155,
-  "school-science-laboratory": 155,
+  "school-science-laboratory": 108,
   "school-dining-hall": 155,
   "school-catering-kitchen": 155,
+  // Lock the visible-object ceiling to the reviewed 75-label crop; do not pad
+  // the terminal scene with unseen contents or repeated locker synonyms.
+  "school-locker-bank": 75,
   // The bright cutaway resolves chamber walls, individual cusps, connected
   // vessel openings, coronary surface branches and a readable red-cell rim;
   // the ceiling still excludes invisible physiology and conduction claims.
-  heart: 91,
+  heart: 61,
   // The bright capillary cutaway resolves endothelial boundaries, distinct
   // red-cell surfaces, a membrane/cytoskeleton mesh, neutrophil granules and
   // platelet projections; the ceiling blocks unsupported immune processes.
-  "blood-cell": 91,
+  "blood-cell": 61,
   // The bright garden resolves greenhouse fittings, raised-bed crops, tools,
   // compost, rain collection and a flowering border; the ceiling blocks
   // gardening activities and inferred ecological processes.
-  "community-garden": 163,
-  // The greenhouse raster resolves shell hardware, benches, propagation trays,
-  // soil, aisle equipment and the complete tomato portal; the ceiling blocks
-  // invisible growing processes and climate claims. The focused propagation
-  // crop adds eleven individually visible tray, seedling and pot parts.
-  "greenhouse-interior": 112,
-  // The close tomato raster resolves external stem, leaf, flower, fruit,
-  // support, substrate and pest evidence; the ceiling blocks invisible plant
-  // physiology and unsupported underground structures.
-  "tomato-plant": 99,
-  // The final workbench raster resolves timber joints, containers, seedlings,
-  // tool edges and watering fittings; the ceiling blocks actions and claims
-  // about plant health or material quality. The focused lower-shelf crop adds
-  // twelve visible sack, pot, fibre and shelf parts.
-  "potting-workbench": 116,
+  "community-garden": 74,
+  // The upper workbench and lower seedling flat have distinct visible parts.
+  // Unseen tray undersides and unresolved glasshouse hardware stay in the index.
+  "greenhouse-interior": 69,
+  // The tomato study has 58 distinct visible anchors. Cropped tips,
+  // indistinct fittings and alternate names for the same part stay in the index.
+  "tomato-plant": 58,
+  // The workbench review separates tools, timber edges and eleven focused
+  // lower-shelf parts. Alternate names for the same part stay in the index.
+  "potting-workbench": 79,
   // The photographed wardrobe resolves a complete cabinet, garment rack,
   // shirt construction and accessory shelf; the ceiling blocks fabric and
   // stitching claims while allowing the reviewed 60-anchor set.
@@ -390,11 +429,11 @@ const PREMIUM_DENSITY_MAXIMUMS: Readonly<Record<string, number>> = {
   // The final gas-exchange cutaway resolves airway, alveolar, barrier,
   // capillary, erythrocyte and molecular parts; the ceiling blocks invisible
   // gas metrics and process claims.
-  "oxygen-molecule": 90,
+  "oxygen-molecule": 60,
   // The alpha2-beta2 render resolves four hemes, colored globin ribbons,
   // central interfaces and one enlarged coordination pocket; the ceiling
   // blocks invisible affinity, disease and binding-behavior claims.
-  hemoglobin: 81,
+  hemoglobin: 51,
   // The final chloroplast raster resolves separate grana, lamella, DNA,
   // stromal-particle and membrane-complex details without process padding.
   "chloroplast-interior": 51,
@@ -450,7 +489,7 @@ const FORBIDDEN_UNGROUNDED: Readonly<Record<string, readonly string[]>> = {
     "watertight",
   ],
   "pond-edge": ["heron", "kingfisher", "turtle", "fish jumping", "swimming", "hunting"],
-  bedroom: ["sleep", "dream", "cozy", "alarm clock", "slippers"],
+  bedroom: ["sleep", "dream", "cozy", "laptop screen", "laptop hinge", "wardrobe hinge", "rug fringe", "bed sheet", "mattress"],
   bathroom: ["humidity", "cleanliness", "hot water"],
   "railway-platform": ["bicycle", "drainage channel", "station sign"],
   "electric-bus": [
@@ -603,13 +642,44 @@ const FORBIDDEN_CONTEXTUAL_LEXEME_LINKS: Readonly<Record<string, readonly string
   "world-map": ["path", "table"],
 };
 
+// Transcribe the identifiers as printed in each cell of the departures photograph.
+const DEPARTURE_BOARD_CODES = new Map([
+  ["airport-flight-information-region-nx-214", "NX 214"],
+  ["airport-flight-information-region-b12", "B12"],
+  ["airport-flight-information-region-nx-308", "NX 308"],
+  ["airport-flight-information-region-c06", "C06"],
+  ["airport-flight-information-region-nx-406", "NX 406"],
+  ["airport-flight-information-region-a04", "A04"],
+]);
+
+function rejectLegacyProfessionalGrids(scene: AuditedScene): void {
+  const batches = new Map<string, Label[]>();
+  for (const label of scene.labels) {
+    const batch = /-pro-(\d+)$/.exec(label.id)?.[1];
+    if (!batch) continue;
+    const labels = batches.get(batch) ?? [];
+    labels.push(label);
+    batches.set(batch, labels);
+  }
+  for (const [batch, labels] of batches) {
+    if (labels.length !== 30) continue;
+    const columns = new Set(labels.map(label => label.x));
+    const rows = new Set(labels.map(label => label.y));
+    const points = new Set(labels.map(label => `${label.x},${label.y}`));
+    if (columns.size === 6 && rows.size === 5 && points.size === 30) {
+      throw new Error(`${scene.id}/pro-${batch} still uses the legacy 6×5 term grid. Put unlocated terms in relatedWords.`);
+    }
+  }
+}
+
 function validateAnchorAudit(
   scene: AuditedScene,
   lexiconById: ReadonlyMap<string, SemanticNode>,
 ): void {
+  rejectLegacyProfessionalGrids(scene);
   const { anchorAudit } = scene;
-  if (!anchorAudit || anchorAudit.status !== "human-verified") {
-    throw new Error(`Scene ${scene.id} has not been human verified against its visual`);
+  if (!anchorAudit || !["human-verified", "image-reviewed"].includes(anchorAudit.status)) {
+    throw new Error(`Scene ${scene.id} has no recognized visual audit`);
   }
   if (anchorAudit.policy !== "visible-object-or-part-only") {
     throw new Error(`Scene ${scene.id} uses an unsupported anchor policy`);
@@ -724,7 +794,14 @@ function validateAnchorAudit(
   }
   for (const label of scene.labels) {
     if (!label.translation.trim()) throw new Error(`Label ${scene.id}/${label.id} has no translation`);
-    if (!/^[a-z][a-z -]*$/i.test(label.word)) {
+    const printedCode = scene.id === "airport-flight-information"
+      ? DEPARTURE_BOARD_CODES.get(label.sourceVisualRegion)
+      : undefined;
+    if (printedCode !== undefined) {
+      if (label.word !== printedCode) {
+        throw new Error(`Label ${scene.id}/${label.id} must match the printed code ${printedCode}`);
+      }
+    } else if (!/^[a-z]+(?:[ '’-][a-z]+)*$/i.test(label.word)) {
       throw new Error(`Label ${scene.id}/${label.id} is not a natural English display term`);
     }
     const region = regionById.get(label.sourceVisualRegion);
@@ -820,7 +897,7 @@ function readJpegDimensions(asset: Buffer): { width: number; height: number } {
 async function validateSceneAssetFile(
   scene: AuditedScene,
   descriptor: ReturnType<typeof resolveSceneAssets>[number],
-): Promise<number> {
+) {
   const assetPath = resolve(publicRoot, descriptor.src.replace(/^\//, ""));
   const assetStat = await stat(assetPath);
   if (!assetStat.isFile()) throw new Error(`Missing scene asset: ${descriptor.src}`);
@@ -861,11 +938,12 @@ async function validateSceneAssetFile(
       throw new Error(`Scene ${scene.id}/${descriptor.tier} needs a reviewed SHA-256`);
     }
   }
+  const sha256 = createHash("sha256").update(asset).digest("hex");
   assertSceneAssetIntegrity(
     { ...descriptor, sha256: requiredSha256 },
     {
       ...decodedDimensions,
-      sha256: createHash("sha256").update(asset).digest("hex"),
+      sha256,
     },
   );
   if (
@@ -876,7 +954,7 @@ async function validateSceneAssetFile(
   ) {
     throw new Error(`Scene ${scene.id} base descriptor and anchor-audit hashes disagree`);
   }
-  return assetStat.size;
+  return { tier: descriptor.tier, bytes: assetStat.size, sha256 };
 }
 
 async function main() {
@@ -924,14 +1002,23 @@ async function main() {
           throw new Error(`Scene ${id} contains a known ungrounded label: ${forbidden}`);
         }
       }
-      const assetBytes = (await Promise.all(
+      const assets = await Promise.all(
         resolveSceneAssets(scene).map((descriptor) => validateSceneAssetFile(scene, descriptor)),
-      )).reduce((sum, bytes) => sum + bytes, 0);
-      return { scene, assetBytes };
+      );
+      return {
+        scene,
+        source: bytes,
+        assetSha256: assets.find(({ tier }) => tier === "base")?.sha256,
+        assetBytes: assets.reduce((sum, asset) => sum + asset.bytes, 0),
+      };
     }),
   );
 
   assertValidSceneGraph(scenes.map(({ scene }) => scene));
+  const reviews = summarizeAnchorReviews(scenes);
+  if (!process.argv.includes("--allow-image-reviewed")) {
+    requireCurrentAnchorReviews(reviews);
+  }
   const root = scenes.find(({ scene }) => scene.id === manifest.rootSceneId)?.scene;
   if (!root || root.parentId != null) throw new Error("Manifest root is not a root scene");
   if (scenes.length < MIN_MATURE_SCENES) {
@@ -1003,7 +1090,7 @@ async function main() {
     0,
   );
   const report = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     rootSceneId: manifest.rootSceneId,
     sceneCount: scenes.length,
     labelCount,
@@ -1011,7 +1098,7 @@ async function main() {
     detailZoneCount,
     previousLabelCount,
     removedLabelCount,
-    anchorVerifiedCount: labelCount,
+    ...reviews,
     minLabelsPerScene: Math.min(...scenes.map(({ scene }) => scene.labels.length)),
     maxLabelsPerScene: Math.max(...scenes.map(({ scene }) => scene.labels.length)),
     portalCount,

@@ -67,6 +67,16 @@ a:focus-visible {
     linear-gradient(135deg, #dceae3 0%, #ebddc6 100%);
 }
 
+.lexical-loading {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #235947;
+  background: #fafbf8;
+}
+
 .app-header {
   position: fixed;
   z-index: 30;
@@ -75,13 +85,12 @@ a:focus-visible {
   right: 0;
   height: 74px;
   display: grid;
-  grid-template-columns: minmax(185px, 1fr) minmax(220px, auto) minmax(300px, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
   padding: 0 30px;
   border-bottom: 1px solid rgba(28, 55, 50, 0.1);
-  background: rgba(247, 243, 234, 0.78);
-  backdrop-filter: blur(18px) saturate(1.1);
+  background: #f3f2e9;
 }
 
 .brand {
@@ -128,9 +137,13 @@ a:focus-visible {
 
 .breadcrumbs {
   display: flex;
+  min-width: 0;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: 2px;
+  overflow-x: auto;
+  padding: 5px 3px;
+  scrollbar-width: thin;
   white-space: nowrap;
 }
 
@@ -165,6 +178,11 @@ a:focus-visible {
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
+}
+
+.header-actions > button {
+  flex: none;
 }
 
 .discovery-count {
@@ -245,17 +263,13 @@ a:focus-visible {
   box-shadow: 0 0 0 3px rgba(102, 140, 131, 0.12);
 }
 
-.atlas-button span {
+.atlas-button span[aria-hidden] {
   font-size: 18px;
 }
 
-.atlas-button .atlas-button-label {
-  font-size: 11px;
-  letter-spacing: 0.01em;
-}
-
-.atlas-button-label--mobile {
-  display: none;
+.atlas-button span:last-child {
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 .meaning-toggle {
@@ -300,6 +314,7 @@ a:focus-visible {
 }
 
 .world-stage {
+  --conversation-width: calc(4rem + 22px);
   position: fixed;
   inset: 74px 0 0;
   overflow: hidden;
@@ -312,26 +327,147 @@ a:focus-visible {
   left: 20px;
   box-sizing: border-box;
   display: grid;
-  width: min(370px, calc(100vw - 40px));
-  gap: 2px;
-  padding: 6px 8px 6px;
+  width: min(236px, calc(100vw - 40px));
+  gap: 3px;
+  padding: 6px 7px;
   overflow: hidden;
-  border: 1px solid rgba(49, 75, 65, 0.2);
-  border-radius: 16px;
+  border: 1px solid rgba(49, 75, 65, 0.16);
+  border-radius: 14px;
   /* Reuse the scene's reviewed raster as a quiet thumbnail. A soft paper
    * wash keeps the labels readable while letting the navigator feel like a
    * real mini-map instead of a detached title card. It reuses the viewport's
    * asset URL, letting the browser share its cached payload. */
-  background-color: rgba(249, 248, 240, 0.78);
+  background-color: rgba(249, 248, 240, 0.42);
   background-image:
-    linear-gradient(120deg, rgba(249, 248, 240, 0.86), rgba(238, 245, 238, 0.72)),
+    linear-gradient(120deg, rgba(249, 248, 240, 0.5), rgba(238, 245, 238, 0.4)),
     var(--scene-minimap-image, none);
   background-position: center, center;
   background-size: cover, cover;
   background-blend-mode: normal, luminosity;
-  box-shadow: 0 9px 28px rgba(29, 45, 38, 0.14), inset 0 1px rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(14px) saturate(0.88);
-  -webkit-backdrop-filter: blur(14px) saturate(0.88);
+  box-shadow: 0 6px 18px rgba(29, 45, 38, 0.1), inset 0 1px rgba(255, 255, 255, 0.6);
+  /* Leave the photograph reachable through the thumbnail and path separators. */
+  pointer-events: none;
+}
+
+.scene-minimap button {
+  pointer-events: auto;
+}
+
+/* The atlas district picker scrolls as one list, including the gaps between rows. */
+.scene-minimap[data-scene-id="world-map"] .scene-minimap__districts[data-mode="zones"] {
+  pointer-events: auto;
+}
+
+.scene-minimap[data-collapsed="true"] {
+  width: min(174px, calc(100% - 40px));
+  gap: 0;
+  padding: 2px 3px;
+  border-radius: 11px;
+  background: rgb(245 248 241 / 92%);
+}
+
+.scene-minimap[data-collapsed="true"] > :not(.scene-minimap__heading) {
+  display: none;
+}
+
+.scene-minimap .scene-directory-trigger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-height: 34px;
+  align-content: center;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: #224e40;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  font: 13px/15px system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+.scene-directory-trigger strong {
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.scene-minimap[data-collapsed="true"] .scene-directory-trigger strong::before {
+  content: "";
+  display: inline-block;
+  vertical-align: 1px;
+  width: 4px;
+  height: 4px;
+  margin-right: 10px;
+  background: currentColor;
+  box-shadow: 5px 0 currentColor, 0 5px currentColor, 5px 5px currentColor;
+  transform: translateY(-3px);
+}
+
+.directory-trigger-name {
+  min-width: 0;
+  overflow: hidden;
+  color: #e0efe5;
+  font-size: 11px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+}
+
+.scene-minimap .scene-directory-trigger:enabled:hover {
+  background: #173e32;
+}
+
+.scene-minimap .scene-directory-trigger:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+
+.scene-minimap__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 7px;
+  border: 1px solid #8b9f90;
+  border-radius: 7px;
+  background: #f4f7f0;
+  color: #294838;
+  font: 650 12px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* With the breadcrumb visible, keep the header to one line and leave both
+   rows of scene entries inside the space reserved for the open minimap. */
+.scene-minimap[data-collapsed="false"] .scene-directory-trigger {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 5px;
+  align-items: baseline;
+}
+
+.scene-minimap[data-collapsed="false"] .scene-directory-trigger,
+.scene-minimap[data-collapsed="false"] .scene-minimap__toggle {
+  min-height: 24px;
+}
+
+.scene-minimap__chevron {
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.scene-minimap__toggle[aria-expanded="true"] .scene-minimap__chevron {
+  transform: translateY(1px) rotate(225deg);
+}
+
+.scene-minimap__toggle:focus-visible {
+  outline: 2px solid #224e40;
+  outline-offset: -3px;
 }
 
 .eyebrow {
@@ -345,30 +481,15 @@ a:focus-visible {
 
 .scene-minimap__heading {
   display: flex;
-  align-items: baseline;
-  gap: 7px;
+  align-items: stretch;
+  gap: 4px;
   min-width: 0;
-}
-
-.scene-minimap__heading > span {
-  flex: 0 0 auto;
-  color: #aa6b35;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
 }
 
 .scene-minimap h1 {
+  flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .scene-minimap h1:focus {
@@ -376,11 +497,13 @@ a:focus-visible {
 }
 
 .scene-minimap h1:focus-visible {
-  border-radius: 4px;
-  box-shadow: 0 0 0 2px rgba(71, 111, 97, 0.28);
+  border-radius: 7px;
+  outline: 2px solid #224e40;
+  outline-offset: 1px;
 }
 
 .scene-minimap__subtitle {
+  display: none;
   min-width: 0;
   margin: -1px 0 0 16px;
   overflow: hidden;
@@ -394,10 +517,11 @@ a:focus-visible {
 }
 
 .scene-minimap__districts {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   min-width: 0;
   gap: 3px;
-  overflow-x: auto;
+  overflow: visible;
   overscroll-behavior-inline: contain;
   scrollbar-width: none;
 }
@@ -406,24 +530,21 @@ a:focus-visible {
   display: none;
 }
 
-/* Child scenes expose their authored rooms/exhibits as a compact two-row
- * navigator. Keeping these buttons in the minimap makes a deep zoom useful
- * even when the camera is currently parked on a narrow central object. */
-.scene-minimap__scene-zones {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3px;
-  overflow: visible;
+/* Give each zone its full name within the same two rows as the district list. */
+.scene-minimap__districts[data-mode="zones"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  max-height: 43px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
 }
 
-.scene-minimap__scene-zones > button {
-  min-width: 0;
-  min-height: 20px;
-  flex: none;
-}
-
-.scene-minimap__scene-zones > button > b {
-  max-width: 100%;
+.scene-minimap__districts[data-mode="zones"]::-webkit-scrollbar {
+  display: block;
+  width: 3px;
 }
 
 .scene-minimap__districts > button {
@@ -445,11 +566,15 @@ a:focus-visible {
 
 .scene-minimap__districts[data-mode="zones"] > button {
   flex: 0 0 auto;
-  max-width: 136px;
+  max-width: 100%;
+  font-size: 10px;
+  line-height: 1.2;
 }
 
 .scene-minimap__districts[data-mode="zones"] > button > b {
-  max-width: 108px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
 }
 
 .scene-minimap__districts[data-mode="zones"] > .scene-minimap__district-back {
@@ -591,9 +716,12 @@ a:focus-visible {
 
 .scene-minimap__children {
   display: flex;
+  flex-wrap: wrap;
   min-width: 0;
   gap: 5px;
-  overflow-x: auto;
+  max-height: 58px;
+  overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior-inline: contain;
   scrollbar-width: none;
 }
@@ -633,6 +761,7 @@ a:focus-visible {
   border-color: rgba(78, 94, 121, 0.22);
   color: #344355;
   background: linear-gradient(105deg, rgba(236, 244, 235, 0.95), rgba(241, 236, 247, 0.95));
+  white-space: nowrap;
 }
 
 .scene-minimap__children > .scene-minimap__lexical > span {
@@ -683,6 +812,8 @@ a:focus-visible {
   color: #5b6c63;
   font-size: 10px;
   font-weight: 720;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .scene-minimap__terminal i {
@@ -693,7 +824,7 @@ a:focus-visible {
   box-shadow: 0 0 0 3px rgba(98, 139, 114, 0.14);
 }
 
-.scene-minimap[data-continuous="true"] h1,
+.scene-minimap[data-continuous="true"] .directory-trigger-name,
 .scene-minimap[data-continuous="true"] .scene-minimap__subtitle,
 .scene-minimap[data-continuous="true"] .scene-minimap__path,
 .scene-minimap[data-continuous="true"] .scene-minimap__children {
@@ -719,13 +850,6 @@ a:focus-visible {
 
 .viewer-shell {
   contain: layout paint style;
-}
-
-/* Let an upper-left portal marker escape the viewer's paint containment only
- * for the frame in which it crosses the translucent minimap. The artwork
- * remains in the same viewport and is not re-layered above the map. */
-.viewer-shell[data-portal-overlaps-minimap="true"] {
-  contain: layout style;
 }
 
 .viewer-shell[data-interaction-locked="true"] {
@@ -769,23 +893,19 @@ a:focus-visible {
   -webkit-user-select: none;
 }
 
-.world-viewport::before {
-  position: absolute;
-  z-index: 0;
-  inset: -24px;
-  background-image: var(--scene-backdrop-image);
-  background-position: center;
-  background-size: cover;
-  content: "";
-  filter: saturate(.72) brightness(1.08);
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(1.02);
-}
-
 @media (max-width: 560px) and (orientation: portrait) {
-  .world-viewport::before {
+  .world-viewport:not([data-portrait-room])::before {
+    position: absolute;
+    z-index: 0;
+    inset: -24px;
+    background-image: var(--scene-backdrop-image);
+    background-position: center;
+    background-size: cover;
+    content: "";
+    filter: saturate(.72) brightness(1.08);
     opacity: .24;
+    pointer-events: none;
+    transform: scale(1.02);
   }
 }
 
@@ -819,6 +939,15 @@ a:focus-visible {
   -webkit-user-drag: none;
 }
 
+.magnified-scene-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .scene-continuous-tile {
   --tile-progress: 0;
   position: absolute;
@@ -833,7 +962,7 @@ a:focus-visible {
 }
 
 .scene-continuous-tile[data-state="preview"] {
-  opacity: calc(var(--tile-progress) * .92);
+  opacity: 0;
 }
 
 .scene-continuous-tile[data-state="active"] {
@@ -872,6 +1001,42 @@ a:focus-visible {
   transition: opacity 90ms ease-out;
 }
 
+/* Words are painted by one canvas per camera frame. The DOM buttons remain
+ * as keyboard and screen-reader mirrors, so they stay invisible and inert to
+ * the pointer while the canvas owns every visible pixel and hit test. */
+.label-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.word-mirrors {
+  display: contents;
+}
+
+.word-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  contain: strict;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.word-label[data-visible="true"] {
+  visibility: visible;
+}
+
 /* The home atlas keeps its transparent district hit regions below the word
  * plane. Portal hotspots remain in the interaction layer above both, while
  * active atlas words stay clickable over the artwork. */
@@ -891,14 +1056,6 @@ a:focus-visible {
   opacity: 1;
   pointer-events: none;
   transition: opacity 90ms ease-out;
-}
-
-/* A few deep portals are painted in the upper-left inset. When their real
- * hit rectangle crosses the translucent minimap, lift only this pointer-pass
- * through layer so the portal stays directly clickable without disabling the
- * minimap controls underneath it. */
-.scene-interaction-layer[data-portal-overlaps-minimap="true"] {
-  z-index: 17;
 }
 
 /* Incoming/outgoing shells keep their artwork handoff clean: no label or
@@ -973,12 +1130,11 @@ a:focus-visible {
   padding: 9px 15px 10px;
   border: 1px solid rgba(255, 255, 255, 0.78);
   border-radius: 999px;
-  background: rgba(247, 244, 232, 0.72);
+  background: rgba(247, 244, 232, 0.84);
   box-shadow: 0 9px 24px rgba(28, 53, 46, 0.14), inset 0 1px rgba(255, 255, 255, 0.72);
   color: #24453c;
   text-align: center;
   transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-  backdrop-filter: blur(9px) saturate(0.92);
 }
 
 .atlas-category-nameplate strong {
@@ -990,7 +1146,7 @@ a:focus-visible {
 }
 
 .atlas-category-nameplate small {
-  color: #60756c;
+  color: #40594d;
   font-size: 10px;
   font-weight: 720;
   line-height: 1;
@@ -1008,129 +1164,6 @@ a:focus-visible {
 .atlas-category-hit:focus-visible {
   outline: 3px solid rgba(184, 103, 79, 0.78);
   outline-offset: -3px;
-}
-
-@property --label-anchor-x {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --label-anchor-y {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --label-leader-length {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --label-leader-angle {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-
-.word-label {
-  --label-opacity: 0;
-  --label-anchor-x: 0px;
-  --label-anchor-y: 0px;
-  --label-leader-angle: 0deg;
-  --label-leader-length: 0px;
-  --label-surface-opacity: 56%;
-  --label-border-opacity: 58%;
-  --label-semantic-surface: #f6f3ed;
-  --label-semantic-surface-hover: #fdfbf7;
-  --label-semantic-border: #d2c9ba;
-  --label-semantic-ink: #34312a;
-  --label-semantic-muted: #605a4f;
-  --label-semantic-dot: #7d7567;
-  --label-semantic-leader: var(--label-semantic-dot);
-  --label-semantic-leader-fade: rgba(52, 49, 42, 0.24);
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  display: flex;
-  /* Each pill owns its internal flex layout and semantic variables. This does
-   * not contain paint (leaders and anchor markers may extend outside the
-   * pill), but it bounds layout/style recalculation for dense atlas mounts. */
-  contain: layout style;
-  min-height: 15px;
-  align-items: center;
-  gap: 3px;
-  padding: 0 6px;
-  border: 1px solid rgba(210, 201, 186, 0.7);
-  border-color: color-mix(
-    in srgb,
-    var(--label-semantic-border) var(--label-border-opacity),
-    transparent
-  );
-  border-radius: 999px;
-  /* The rgba value keeps a translucent, readable fallback for engines that
-   * do not support color-mix. Modern engines preserve each semantic tint. */
-  background: rgba(246, 243, 237, 0.64);
-  background: color-mix(
-    in srgb,
-    var(--label-semantic-surface) var(--label-surface-opacity),
-    transparent
-  );
-  box-shadow: 0 4px 12px rgba(27, 57, 52, 0.12);
-  color: var(--label-semantic-ink);
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  opacity: var(--label-opacity);
-  pointer-events: none;
-  /* Labels live in screen space: translation positions native-size text without layout. */
-  transform: translate3d(0px, 0px, 0) translate(-50%, -50%);
-  transform-origin: center;
-  transition: opacity 90ms cubic-bezier(0.22, 0.75, 0.25, 1);
-  -webkit-text-stroke: 0.45px #fff;
-  paint-order: stroke fill;
-  text-shadow: 0 1px 2px rgba(20, 40, 36, 0.34);
-  visibility: hidden;
-  white-space: nowrap;
-}
-
-/* A collision can force a callout to take another legal side of its anchor.
- * Animate only that exceptional correction; ordinary camera motion remains a
- * direct native transform so labels do not trail behind the artwork. */
-.word-label[data-layout-shift="true"] {
-  transition:
-    transform 140ms cubic-bezier(0.22, 0.75, 0.25, 1),
-    --label-anchor-x 140ms cubic-bezier(0.22, 0.75, 0.25, 1),
-    --label-anchor-y 140ms cubic-bezier(0.22, 0.75, 0.25, 1),
-    --label-leader-length 140ms cubic-bezier(0.22, 0.75, 0.25, 1),
-    --label-leader-angle 140ms cubic-bezier(0.22, 0.75, 0.25, 1),
-    opacity 90ms cubic-bezier(0.22, 0.75, 0.25, 1);
-}
-
-/* The high-density home atlas needs to reveal more artwork than smaller scenes.
- * Keeping this fill blur-free also avoids creating a compositor layer for
- * every mounted pill in the densest view. */
-.world-app[data-scene-id="world-map"] .word-label {
-  --label-surface-opacity: 58%;
-  --label-border-opacity: 64%;
-  background: rgba(246, 243, 237, 0.58);
-  background: color-mix(
-    in srgb,
-    var(--label-semantic-surface) var(--label-surface-opacity),
-    transparent
-  );
-}
-
-.world-app[data-scene-id="world-map"] .word-label[data-atlas-category-word="true"] {
-  min-height: 18px;
-  padding: 2px 5px;
-  font-size: 10px;
-  gap: 2px;
-  box-shadow: 0 3px 10px rgba(27, 57, 52, 0.1);
 }
 
 /*
@@ -1220,85 +1253,6 @@ a:focus-visible {
   --label-semantic-surface: #f3f2f6;
   --label-semantic-border: #cbc7d2;
   --label-semantic-dot: #797587;
-}
-
-.word-label[data-displaced="true"]::after {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: var(--label-leader-length);
-  height: 2px;
-  border-radius: 999px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0 34%, rgba(255, 255, 255, 0.12) 42% 100%),
-    linear-gradient(90deg, var(--label-semantic-leader), var(--label-semantic-leader-fade));
-  box-shadow: 0 0 7px var(--label-semantic-leader-fade);
-  content: "";
-  pointer-events: none;
-  transform: rotate(var(--label-leader-angle));
-  transform-origin: 0 50%;
-}
-
-.word-label[data-leader-span="long"]::after {
-  height: 2px;
-  opacity: 0.92;
-}
-
-.word-label::before {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: 8px;
-  height: 8px;
-  border: 2px solid rgba(255, 252, 241, 0.96);
-  border-radius: 50%;
-  background: var(--label-semantic-dot);
-  box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.82),
-    0 0 9px 2px var(--label-semantic-leader-fade);
-  content: "";
-  pointer-events: none;
-  transform: translate(calc(var(--label-anchor-x) - 50%), calc(var(--label-anchor-y) - 50%));
-}
-
-.word-label[data-lod="3"],
-.word-label[data-lod="4"] {
-  min-height: 13px;
-  padding: 0 6px;
-  font-size: 10px;
-  letter-spacing: 0.005em;
-}
-
-.word-label[data-lod="4"] {
-  box-shadow: 0 4px 14px rgba(27, 57, 52, 0.13);
-}
-
-.word-label[data-visible="true"] {
-  visibility: visible;
-}
-
-.word-label[data-visible="false"] {
-  transition: opacity 90ms cubic-bezier(0.22, 0.75, 0.25, 1), visibility 0s linear 90ms;
-}
-
-.word-label[data-interactive="true"] {
-  pointer-events: auto;
-}
-
-.word-label[data-interactive="true"]:hover,
-.word-label[data-interactive="true"]:focus-visible {
-  --label-surface-opacity: 92%;
-  --label-border-opacity: 84%;
-  z-index: 4;
-  background: rgba(253, 251, 247, 0.92);
-  background: color-mix(
-    in srgb,
-    var(--label-semantic-surface-hover) var(--label-surface-opacity),
-    transparent
-  );
-  box-shadow: 0 8px 22px rgba(27, 57, 52, 0.2);
 }
 
 .vocabulary-zoom-layer {
@@ -1489,7 +1443,6 @@ a:focus-visible {
   transform: translateX(-50%);
   transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 0s;
   white-space: nowrap;
-  backdrop-filter: blur(12px);
 }
 
 .scene-vocabulary-summary[hidden],
@@ -1522,19 +1475,6 @@ a:focus-visible {
 
 .scene-vocabulary-summary strong {
   font-variant-numeric: tabular-nums;
-}
-
-.word-translation {
-  padding-left: 4px;
-  border-left: 1px solid rgba(210, 201, 186, 0.7);
-  border-left-color: color-mix(
-    in srgb,
-    var(--label-semantic-border) var(--label-border-opacity),
-    transparent
-  );
-  color: var(--label-semantic-muted);
-  font-size: 9px;
-  font-weight: 600;
 }
 
 /* One calm focus frame guides the user to the selected atlas zone without
@@ -1585,6 +1525,7 @@ a:focus-visible {
   position: absolute;
   z-index: 9;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   border: 2px dashed rgba(231, 181, 86, 0.72);
   border-radius: 30px;
@@ -1617,7 +1558,7 @@ a:focus-visible {
   background: linear-gradient(145deg, rgba(243, 190, 83, 0.98), rgba(201, 132, 38, 0.98));
   box-shadow: 0 8px 26px rgba(92, 57, 12, 0.3), 0 0 0 3px rgba(255, 225, 158, 0.2);
   color: #3e2a0b;
-  cursor: zoom-in;
+  cursor: pointer;
   pointer-events: auto;
   touch-action: manipulation;
 }
@@ -1641,46 +1582,57 @@ a:focus-visible {
   font-weight: 800;
 }
 
+.scene-hotspot-region[data-sized-marker="true"] .scene-hotspot {
+  width: var(--portal-button-size);
+  height: var(--portal-button-size);
+  padding: 0;
+  box-shadow: 0 0 0 1px rgba(255, 225, 158, 0.65);
+}
+
+.scene-hotspot-region[data-sized-marker="true"] .scene-hotspot::before {
+  inset: -1px;
+}
+
+.scene-hotspot-region[data-sized-marker="true"] .scene-hotspot-icon {
+  font-size: clamp(8px, calc(var(--portal-button-size) * 0.55), 15px);
+  line-height: 1;
+}
+
 .scene-hotspot-caption {
   position: absolute;
   top: calc(100% + 7px);
   left: 50%;
+  width: max-content;
   max-width: min(190px, calc(100vw - 24px));
   padding: 6px 10px;
   border: 1px solid rgba(255, 239, 194, 0.88);
-  border-radius: 999px;
+  border-radius: 14px;
   background: rgba(94, 62, 17, 0.92);
   box-shadow: 0 6px 18px rgba(62, 38, 8, 0.24);
   color: #fff5d9;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
   opacity: 0;
-  overflow: hidden;
+  overflow-wrap: anywhere;
   pointer-events: none;
-  text-overflow: ellipsis;
   transform: translateX(calc(-50% + var(--portal-caption-shift-x)));
   transition: opacity 160ms ease, visibility 0s linear 160ms;
   visibility: hidden;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .scene-hotspot-region:hover .scene-hotspot-caption,
 .scene-hotspot-region[data-candidate="true"] .scene-hotspot-caption,
 .scene-hotspot:focus-visible .scene-hotspot-caption {
   opacity: 1;
-  transform: translate(calc(-50% + var(--portal-caption-shift-x)), 2px);
   transition-delay: 0s;
   visibility: visible;
 }
 
-.viewport-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  box-shadow: inset 0 0 140px rgba(38, 62, 57, 0.12);
+.scene-hotspot-region[data-caption-above="true"] .scene-hotspot-caption {
+  top: auto;
+  bottom: calc(100% + 7px);
 }
 
 .zoom-controls {
@@ -1711,7 +1663,36 @@ a:focus-visible {
   font-weight: 760;
   letter-spacing: 0.02em;
   pointer-events: none;
-  backdrop-filter: blur(10px);
+}
+
+.scene-depth-status {
+  position: absolute;
+  z-index: 18;
+  left: 50%;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  max-width: min(90vw, 360px);
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(20, 39, 35, 0.68);
+  box-shadow: 0 6px 20px rgba(10, 24, 21, 0.18);
+  color: rgba(255, 255, 252, 0.96);
+  font-size: 0.78rem;
+  font-weight: 680;
+  line-height: 1.25;
+  pointer-events: none;
+  text-align: center;
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+.scene-depth-status[data-depth="terminal"] {
+  border-color: rgba(245, 209, 119, 0.82);
+  background: rgba(66, 54, 27, 0.78);
+}
+
+.world-stage:has(> .scene-conversation-toggle) .scene-cue-legend {
+  right: calc(16px + var(--conversation-width) + 8px);
 }
 
 .scene-cue-legend > span {
@@ -1760,15 +1741,14 @@ a:focus-visible {
   padding: 8px 13px;
   border: 1px solid rgba(255, 255, 255, 0.44);
   border-radius: 999px;
-  background: rgba(36, 61, 57, 0.58);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(36, 61, 57, 0.88);
+  color: #fff;
   font-size: 10px;
   letter-spacing: 0.08em;
   pointer-events: none;
   text-align: center;
   transform: translateX(-50%);
   white-space: nowrap;
-  backdrop-filter: blur(10px);
 }
 
 .gesture-hint[data-next-plane="semantic"] {
@@ -1788,7 +1768,9 @@ a:focus-visible {
   bottom: 25px;
   left: 50%;
   display: flex;
-  min-width: 210px;
+  width: max-content;
+  min-width: min(210px, calc(100% - 32px));
+  max-width: min(360px, calc(100% - 32px));
   min-height: 54px;
   align-items: center;
   gap: 11px;
@@ -1798,9 +1780,15 @@ a:focus-visible {
   background: rgba(73, 52, 21, 0.93);
   box-shadow: 0 13px 38px rgba(67, 40, 8, 0.3);
   color: #fff9e8;
-  pointer-events: none;
+  cursor: pointer;
+  text-align: left;
   transform: translateX(-50%);
   animation: portal-preview-in 170ms ease both;
+}
+
+.scene-portal-preview:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
 }
 
 @keyframes portal-preview-in {
@@ -1837,21 +1825,18 @@ a:focus-visible {
   line-height: 1;
 }
 
-.scene-portal-preview[data-phase="armed"] .portal-progress-ring > span {
-  transform: rotate(45deg);
-}
-
 .portal-preview-copy {
   display: grid;
-  gap: 1px;
-  line-height: 1.1;
+  min-width: 0;
+  gap: 2px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .portal-preview-copy small {
-  color: rgba(255, 248, 222, 0.68);
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0.11em;
+  color: #ffe4a6;
+  font-size: 0.875rem;
+  font-weight: 650;
 }
 
 .portal-preview-copy strong {
@@ -1861,8 +1846,8 @@ a:focus-visible {
 }
 
 .portal-preview-copy em {
-  color: rgba(255, 248, 222, 0.76);
-  font-size: 10px;
+  color: #fff1cc;
+  font-size: 0.875rem;
   font-style: normal;
 }
 
@@ -1931,7 +1916,7 @@ a:focus-visible {
   position: absolute;
   z-index: 18;
   right: 30px;
-  top: 32px;
+  top: 68px;
   width: min(270px, calc(100vw - 40px));
   padding: 20px;
   border: 1px solid rgba(255, 255, 255, 0.66);
@@ -1948,6 +1933,7 @@ a:focus-visible {
   top: 16px;
   right: 22px;
   display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   width: min(342px, calc(100vw - 44px));
   max-height: min(520px, calc(100dvh - 118px));
   gap: 9px;
@@ -2032,17 +2018,94 @@ a:focus-visible {
   outline: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 1rem;
 }
 
 .scene-word-index__search input::placeholder {
   color: rgba(97, 116, 111, 0.72);
 }
 
+.scene-word-index__filters {
+  display: flex;
+  min-width: 0;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.scene-word-index__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.scene-word-index__filters button {
+  display: inline-flex;
+  min-height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid rgba(49, 92, 86, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 251, 0.58);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.scene-word-index__filters button[aria-pressed="true"] {
+  border-color: rgba(54, 108, 92, 0.46);
+  background: rgba(219, 239, 224, 0.92);
+  color: var(--sage-dark);
+}
+
+.scene-word-index__filters button:focus-visible,
+.scene-word-index__filters button:hover {
+  border-color: rgba(102, 140, 131, 0.52);
+  outline: none;
+  background: rgba(231, 242, 233, 0.86);
+}
+
+.scene-word-index__filters small {
+  color: rgba(85, 109, 102, 0.78);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-word-index__page,
+.scene-word-index__page nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scene-word-index__page {
+  justify-content: space-between;
+}
+
+.scene-word-index__page button {
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid rgba(49, 92, 86, 0.2);
+  border-radius: 7px;
+  background: rgba(255, 255, 251, 0.76);
+  color: var(--sage-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.scene-word-index__page button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .scene-word-index__summary {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: 0.8125rem;
   font-weight: 680;
 }
 
@@ -2076,25 +2139,47 @@ a:focus-visible {
 }
 
 .scene-word-index__result strong {
-  overflow: hidden;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .scene-word-index__result span {
-  overflow: hidden;
-  color: var(--ink-soft);
-  font-size: 10px;
+  color: var(--sage-dark);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.scene-word-index__role {
+  display: inline-block;
+  margin-inline-start: .45rem;
+  padding: .08rem .38rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  font-size: .68rem;
   line-height: 1.25;
-  text-overflow: ellipsis;
+  vertical-align: .08em;
   white-space: nowrap;
+}
+
+.word-dock.photo-point-choices {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 8px;
+  max-height: min(365px, calc(100% - 98px));
+  padding: 14px;
+}
+
+.photo-point-choices h2 {
+  margin: 0 32px 0 0;
+  font-size: 16px;
+  line-height: 28px;
 }
 
 .scene-word-index__empty {
   margin: 12px 4px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 0.875rem;
 }
 
 @keyframes word-dock-open {
@@ -2102,18 +2187,19 @@ a:focus-visible {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.word-dock > strong {
+.word-dock__definition > strong {
   display: block;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 31px;
   font-weight: 500;
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
 .word-dock p {
   margin: 7px 0 16px;
-  color: var(--ink-soft);
-  font-size: 12px;
+  color: var(--sage-dark);
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
@@ -2217,13 +2303,6 @@ a:focus-visible {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 900px) {
-  .word-label,
-  .word-label[data-lod="3"],
-  .word-label[data-lod="4"] {
-    min-height: 28px;
-    padding: 3px 6px;
-  }
-
   .app-header {
     grid-template-columns: 1fr auto;
     height: 66px;
@@ -2252,14 +2331,6 @@ a:focus-visible {
     display: none;
   }
 
-  .atlas-button-label--desktop {
-    display: none;
-  }
-
-  .atlas-button-label--mobile {
-    display: inline;
-  }
-
   .discovery-count {
     gap: 5px;
   }
@@ -2278,7 +2349,7 @@ a:focus-visible {
     left: 12px;
     width: min(320px, calc(100vw - 24px));
     gap: 2px;
-    padding: 5px 8px 6px;
+    padding: 2px 8px;
   }
 
   .gesture-hint {
@@ -2301,6 +2372,11 @@ a:focus-visible {
     right: 16px;
   }
 
+  .world-stage:has(> .scene-conversation-toggle) .scene-cue-legend {
+    top: 68px;
+    right: 16px;
+  }
+
   .zoom-controls {
     right: 16px;
     bottom: 20px;
@@ -2317,6 +2393,12 @@ a:focus-visible {
     bottom: 74px;
   }
 
+  .world-stage:has(.scene-portal-preview) > .word-dock {
+    bottom: calc(86px + var(--portal-preview-height, 54px));
+    max-height: calc(100% - 98px - var(--portal-preview-height, 54px));
+    overflow: auto;
+  }
+
   .scene-word-index {
     top: 12px;
     right: 12px;
@@ -2326,6 +2408,41 @@ a:focus-visible {
 }
 
 @media (max-width: 560px) {
+  .word-dock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    width: min(360px, calc(100% - 32px));
+    max-height: calc(100% - 96px);
+    padding: 12px 44px 12px 16px;
+    overflow: auto;
+  }
+
+  .word-dock__encounter {
+    display: none;
+  }
+
+  .word-dock__definition {
+    overflow-wrap: anywhere;
+  }
+
+  .word-dock__definition > strong {
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  .word-dock__definition > p {
+    margin: 3px 0 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .word-dock .lexical-bridge-button {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
   .app-header {
     gap: 8px;
     padding: 0 10px;
@@ -2375,14 +2492,27 @@ a:focus-visible {
   }
 
   .scene-minimap {
-    width: min(286px, calc(100vw - 20px));
+    top: 8px;
+    width: min(220px, calc(100vw - 20px));
     border-radius: 14px;
     gap: 1px;
-    padding: 4px 7px 5px;
+    padding: 4px 7px;
   }
 
-  .scene-minimap h1 {
-    font-size: 16px;
+  .world-stage:has(> .scene-conversation-toggle) .scene-minimap {
+    max-width: calc(100vw - 136px);
+  }
+
+  .scene-minimap__children {
+    gap: 3px;
+    max-height: 49px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .scene-minimap__children::-webkit-scrollbar {
+    display: block;
+    width: 3px;
   }
 
   .scene-minimap__path button,
@@ -2391,9 +2521,16 @@ a:focus-visible {
   }
 
   .scene-minimap__children > button {
+    min-width: 0;
+    max-width: 100%;
     min-height: 23px;
-    padding: 3px 7px;
+    padding: 3px 6px;
     font-size: 9px;
+  }
+
+  .scene-minimap__children > button b {
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
 
   .scene-minimap__districts {
@@ -2406,12 +2543,8 @@ a:focus-visible {
     font-size: 7px;
   }
 
-  .scene-minimap__districts[data-mode="zones"] > button {
-    max-width: 96px;
-  }
-
-  .scene-minimap__districts[data-mode="zones"] > button > b {
-    max-width: 72px;
+  .scene-minimap__districts[data-mode="zones"] {
+    max-height: 38px;
   }
 
   .scene-minimap__districts > button > span {
@@ -2422,23 +2555,6 @@ a:focus-visible {
 
   .scene-minimap__districts > button small {
     display: none;
-  }
-
-  .scene-minimap__children {
-    display: grid;
-    /* Keep six root portals plus the explicit atlas button on one compact
-     * row; adding a practical branch must not push the map into the lower
-     * label/gesture chrome on a phone. */
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 3px;
-    overflow: hidden;
-  }
-
-  .scene-minimap__children > button {
-    min-width: 0;
-    justify-content: center;
-    padding-inline: 4px;
-    overflow: hidden;
   }
 
   .scene-minimap__children > button > span {
@@ -2462,11 +2578,6 @@ a:focus-visible {
 
   .scene-vocabulary-summary[data-active="true"] ~ .gesture-hint {
     bottom: 124px;
-  }
-
-  .scene-portal-preview {
-    display: flex;
-    max-width: calc(100vw - 32px);
   }
 
   .scene-vocabulary-summary {
@@ -2501,9 +2612,15 @@ a:focus-visible {
     padding-right: 5px;
   }
 
+  .scene-depth-status {
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+
   .scene-hotspot-caption {
     max-width: min(180px, calc(100vw - 24px));
-    font-size: 12px;
   }
 
   .scene-hotspot {
@@ -2531,6 +2648,12 @@ a:focus-visible {
     height: 44px;
   }
 
+}
+
+@media (max-width: 359px) {
+  .brand > span:last-child {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2596,7 +2719,7 @@ a:focus-visible {
   }
 }
 /* Compact scene-bound language practice; native dialog preserves camera and focus. */
-.scene-conversation-toggle { position: absolute; z-index: 19; top: 16px; right: 16px; border: 1px solid #b8c8d6; border-radius: 8px; min-height: 44px; padding: 7px 10px; background: #f5faff; color: #18344c; white-space: nowrap; }
+.scene-conversation-toggle { position: absolute; z-index: 19; top: 16px; right: 16px; width: var(--conversation-width); border: 1px solid #b8c8d6; border-radius: 8px; min-height: 44px; padding: 7px 10px; background: #f5faff; color: #18344c; white-space: nowrap; }
 .scene-conversation { width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 18px; border: 1px solid #b8c8d6; border-radius: 14px; color: #18344c; background: #f5faff; overflow: auto; overscroll-behavior: contain; }
 .scene-conversation::backdrop { background: rgb(12 28 45 / 40%); }
 .scene-conversation header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

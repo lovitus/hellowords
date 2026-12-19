@@ -1,0 +1,818 @@
+{
+  "id": "office-print-station",
+  "title": "Office print station",
+  "translation": "办公打印区",
+  "subtitle": "Scan pages, refill paper and finish a set of office handouts",
+  "asset": "/scenes/office-print-station-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "open-plan-workstation",
+  "portraitOverviewLabelIds": [
+    "office-print-station-multifunction-printer",
+    "office-print-station-raised-scanner-lid"
+  ],
+  "visualRegions": [
+    {
+      "id": "office-print-station-multifunction-printer-region",
+      "description": "Visible multifunction printer in the 复印与扫描 area.",
+      "kind": "object",
+      "x": 203,
+      "y": 448,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-raised-scanner-lid-region",
+      "description": "Visible raised scanner lid in the 复印与扫描 area.",
+      "kind": "object",
+      "x": 313,
+      "y": 231,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-scanner-glass-region",
+      "description": "Visible scanner glass in the 复印与扫描 area.",
+      "kind": "object",
+      "x": 340,
+      "y": 360,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-lid-hinge-region",
+      "description": "Visible lid hinge in the 复印与扫描 area.",
+      "kind": "part",
+      "x": 155,
+      "y": 326,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-printer-control-panel-region",
+      "description": "Visible printer control panel in the 复印与扫描 area.",
+      "kind": "object",
+      "x": 337,
+      "y": 433,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-paper-output-slot-region",
+      "description": "Visible paper output slot in the 走纸区域 area.",
+      "kind": "object",
+      "x": 297,
+      "y": 495,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-printed-report-region",
+      "description": "Visible printed report in the 走纸区域 area.",
+      "kind": "object",
+      "x": 461,
+      "y": 546,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-printed-bar-chart-region",
+      "description": "Visible printed bar chart in the 走纸区域 area.",
+      "kind": "part",
+      "x": 523,
+      "y": 531,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-open-paper-drawer-region",
+      "description": "Visible open paper drawer in the 走纸区域 area.",
+      "kind": "object",
+      "x": 453,
+      "y": 811,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-paper-width-guide-region",
+      "description": "Visible paper width guide in the 走纸区域 area.",
+      "kind": "object",
+      "x": 600,
+      "y": 681,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-toner-cartridge-region",
+      "description": "Visible toner cartridge in the 耗材与纸张 area.",
+      "kind": "object",
+      "x": 806,
+      "y": 454,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-cartridge-grip-region",
+      "description": "Visible cartridge grip in the 耗材与纸张 area.",
+      "kind": "object",
+      "x": 870,
+      "y": 482,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-protective-end-cap-region",
+      "description": "Visible protective end cap in the 耗材与纸张 area.",
+      "kind": "part",
+      "x": 698,
+      "y": 474,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-ream-of-paper-region",
+      "description": "Visible ream of paper in the 耗材与纸张 area.",
+      "kind": "object",
+      "x": 1176,
+      "y": 446,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-paper-wrapper-region",
+      "description": "Visible paper wrapper in the 耗材与纸张 area.",
+      "kind": "object",
+      "x": 1014,
+      "y": 385,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-two-hole-punch-region",
+      "description": "Visible two-hole punch in the 装订工具 area.",
+      "kind": "object",
+      "x": 798,
+      "y": 553,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-punch-lever-region",
+      "description": "Visible punch lever in the 装订工具 area.",
+      "kind": "object",
+      "x": 763,
+      "y": 594,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-steel-ruler-region",
+      "description": "Visible steel ruler in the 装订工具 area.",
+      "kind": "object",
+      "x": 1054,
+      "y": 563,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-black-stapler-region",
+      "description": "Visible black stapler in the 装订工具 area.",
+      "kind": "object",
+      "x": 1202,
+      "y": 602,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-large-binder-clip-region",
+      "description": "Visible large binder clip in the 装订工具 area.",
+      "kind": "object",
+      "x": 870,
+      "y": 793,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-tabbed-folder-region",
+      "description": "Visible tabbed folder in the 文件归档用品 area.",
+      "kind": "object",
+      "x": 1433,
+      "y": 531,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-folder-tab-region",
+      "description": "Visible folder tab in the 文件归档用品 area.",
+      "kind": "part",
+      "x": 1479,
+      "y": 468,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-yellow-sticky-notes-region",
+      "description": "Visible yellow sticky notes in the 文件归档用品 area.",
+      "kind": "object",
+      "x": 1480,
+      "y": 714,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-cabinet-pull-region",
+      "description": "Visible cabinet pull in the 文件归档用品 area.",
+      "kind": "object",
+      "x": 1529,
+      "y": 867,
+      "width": 64,
+      "height": 33
+    },
+    {
+      "id": "office-print-station-office-task-chair-region",
+      "description": "Visible office task chair in the 文件归档用品 area.",
+      "kind": "object",
+      "x": 1469,
+      "y": 257,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-lever-arch-files-region",
+      "description": "Visible lever arch files in the 收纳格与文件 area.",
+      "kind": "object",
+      "x": 633,
+      "y": 101,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-spine-label-region",
+      "description": "Visible spine label in the 收纳格与文件 area.",
+      "kind": "object",
+      "x": 584,
+      "y": 50,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-finger-ring-region",
+      "description": "Visible finger ring in the 收纳格与文件 area.",
+      "kind": "part",
+      "x": 636,
+      "y": 139,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-kraft-envelope-region",
+      "description": "Visible kraft envelope in the 收纳格与文件 area.",
+      "kind": "object",
+      "x": 852,
+      "y": 152,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "id": "office-print-station-white-file-boxes-region",
+      "description": "Visible white file boxes in the 收纳格与文件 area.",
+      "kind": "object",
+      "x": 1087,
+      "y": 93,
+      "width": 64,
+      "height": 48
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "office-print-station-zone-copy-and-scan",
+      "title": "Copy and scan",
+      "translation": "复印与扫描",
+      "description": "Explore the 复印与扫描 objects in this photograph.",
+      "x": 0,
+      "y": 140,
+      "width": 520,
+      "height": 760,
+      "targetScale": 2.55,
+      "labelIds": [
+        "office-print-station-multifunction-printer",
+        "office-print-station-raised-scanner-lid",
+        "office-print-station-scanner-glass",
+        "office-print-station-lid-hinge",
+        "office-print-station-printer-control-panel"
+      ]
+    },
+    {
+      "id": "office-print-station-zone-paper-path",
+      "title": "Paper path",
+      "translation": "走纸区域",
+      "description": "Explore the 走纸区域 objects in this photograph.",
+      "x": 180,
+      "y": 390,
+      "width": 610,
+      "height": 510,
+      "targetScale": 2.75,
+      "labelIds": [
+        "office-print-station-paper-output-slot",
+        "office-print-station-printed-report",
+        "office-print-station-printed-bar-chart",
+        "office-print-station-open-paper-drawer",
+        "office-print-station-paper-width-guide"
+      ]
+    },
+    {
+      "id": "office-print-station-zone-toner-and-paper",
+      "title": "Toner and paper",
+      "translation": "耗材与纸张",
+      "description": "Explore the 耗材与纸张 objects in this photograph.",
+      "x": 620,
+      "y": 280,
+      "width": 700,
+      "height": 400,
+      "targetScale": 2.6,
+      "labelIds": [
+        "office-print-station-toner-cartridge",
+        "office-print-station-cartridge-grip",
+        "office-print-station-protective-end-cap",
+        "office-print-station-ream-of-paper",
+        "office-print-station-paper-wrapper"
+      ]
+    },
+    {
+      "id": "office-print-station-zone-finishing-tools",
+      "title": "Finishing tools",
+      "translation": "装订工具",
+      "description": "Explore the 装订工具 objects in this photograph.",
+      "x": 640,
+      "y": 500,
+      "width": 760,
+      "height": 400,
+      "targetScale": 2.7,
+      "labelIds": [
+        "office-print-station-two-hole-punch",
+        "office-print-station-punch-lever",
+        "office-print-station-steel-ruler",
+        "office-print-station-black-stapler",
+        "office-print-station-large-binder-clip"
+      ]
+    },
+    {
+      "id": "office-print-station-zone-filing-supplies",
+      "title": "Filing supplies",
+      "translation": "文件归档用品",
+      "description": "Explore the 文件归档用品 objects in this photograph.",
+      "x": 1190,
+      "y": 250,
+      "width": 410,
+      "height": 650,
+      "targetScale": 2.55,
+      "labelIds": [
+        "office-print-station-tabbed-folder",
+        "office-print-station-folder-tab",
+        "office-print-station-yellow-sticky-notes",
+        "office-print-station-cabinet-pull",
+        "office-print-station-office-task-chair"
+      ]
+    },
+    {
+      "id": "office-print-station-zone-storage-cubbies",
+      "title": "Storage cubbies",
+      "translation": "收纳格与文件",
+      "description": "Explore the 收纳格与文件 objects in this photograph.",
+      "x": 360,
+      "y": 0,
+      "width": 1020,
+      "height": 270,
+      "targetScale": 2.35,
+      "labelIds": [
+        "office-print-station-lever-arch-files",
+        "office-print-station-spine-label",
+        "office-print-station-finger-ring",
+        "office-print-station-kraft-envelope",
+        "office-print-station-white-file-boxes"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "human-verified",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/office-print-station-v1.jpg",
+    "reviewedAssetSha256": "da4a9fa88dcf0c35f44dbb1ea9304a70c028037facf8679a7d1658c6f5c7820e",
+    "rationale": "The final photograph was inspected at native pixels. The scene retains 30 independently visible objects and parts across six bounded vocabulary zones. Unseen states and inferred actions remain searchable in the scene index.",
+    "previousLabelCount": 42,
+    "retainedLabelCount": 30,
+    "removedLabelCount": 12,
+    "removedExamples": [
+      "make a photocopy",
+      "print on both sides",
+      "paper jam"
+    ]
+  },
+  "labels": [
+    {
+      "id": "office-print-station-multifunction-printer",
+      "word": "multifunction printer",
+      "translation": "多功能一体机",
+      "x": 235,
+      "y": 472,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-multifunction-printer-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-raised-scanner-lid",
+      "word": "raised scanner lid",
+      "translation": "掀起的扫描盖",
+      "x": 345,
+      "y": 255,
+      "priority": 2,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-raised-scanner-lid-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-scanner-glass",
+      "word": "scanner glass",
+      "translation": "扫描玻璃板",
+      "x": 372,
+      "y": 384,
+      "priority": 3,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-scanner-glass-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-lid-hinge",
+      "word": "lid hinge",
+      "translation": "盖板铰链",
+      "x": 187,
+      "y": 350,
+      "priority": 4,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-print-station-lid-hinge-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-printer-control-panel",
+      "word": "printer control panel",
+      "translation": "打印机控制面板",
+      "x": 369,
+      "y": 457,
+      "priority": 5,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-printer-control-panel-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-paper-output-slot",
+      "word": "paper output slot",
+      "translation": "出纸口",
+      "x": 329,
+      "y": 519,
+      "priority": 6,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-paper-output-slot-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-printed-report",
+      "word": "printed report",
+      "translation": "打印好的报告",
+      "x": 493,
+      "y": 570,
+      "priority": 7,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-printed-report-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-printed-bar-chart",
+      "word": "printed bar chart",
+      "translation": "印刷柱状图",
+      "x": 555,
+      "y": 555,
+      "priority": 8,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-print-station-printed-bar-chart-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-open-paper-drawer",
+      "word": "open paper drawer",
+      "translation": "打开的纸盒",
+      "x": 485,
+      "y": 835,
+      "priority": 9,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-open-paper-drawer-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-paper-width-guide",
+      "word": "paper width guide",
+      "translation": "纸张宽度导板",
+      "x": 632,
+      "y": 705,
+      "priority": 10,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-print-station-paper-width-guide-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-toner-cartridge",
+      "word": "toner cartridge",
+      "translation": "硒鼓",
+      "x": 838,
+      "y": 478,
+      "priority": 11,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-toner-cartridge-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-cartridge-grip",
+      "word": "cartridge grip",
+      "translation": "硒鼓提手",
+      "x": 902,
+      "y": 506,
+      "priority": 12,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-print-station-cartridge-grip-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-protective-end-cap",
+      "word": "protective end cap",
+      "translation": "保护端盖",
+      "x": 730,
+      "y": 498,
+      "priority": 13,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-print-station-protective-end-cap-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-ream-of-paper",
+      "word": "ream of paper",
+      "translation": "一包打印纸",
+      "x": 1208,
+      "y": 470,
+      "priority": 14,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-ream-of-paper-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-paper-wrapper",
+      "word": "paper wrapper",
+      "translation": "打印纸包装",
+      "x": 1046,
+      "y": 409,
+      "priority": 15,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-paper-wrapper-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-two-hole-punch",
+      "word": "two-hole punch",
+      "translation": "双孔打孔器",
+      "x": 830,
+      "y": 577,
+      "priority": 16,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-two-hole-punch-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-punch-lever",
+      "word": "punch lever",
+      "translation": "打孔器压柄",
+      "x": 795,
+      "y": 618,
+      "priority": 17,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-print-station-punch-lever-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-steel-ruler",
+      "word": "steel ruler",
+      "translation": "钢尺",
+      "x": 1086,
+      "y": 587,
+      "priority": 18,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-steel-ruler-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-black-stapler",
+      "word": "black stapler",
+      "translation": "黑色订书机",
+      "x": 1234,
+      "y": 626,
+      "priority": 19,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-black-stapler-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-large-binder-clip",
+      "word": "large binder clip",
+      "translation": "大号长尾夹",
+      "x": 902,
+      "y": 817,
+      "priority": 20,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-large-binder-clip-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-tabbed-folder",
+      "word": "tabbed folder",
+      "translation": "带索引耳的文件夹",
+      "x": 1465,
+      "y": 555,
+      "priority": 21,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-tabbed-folder-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-folder-tab",
+      "word": "folder tab",
+      "translation": "文件夹索引耳",
+      "x": 1511,
+      "y": 492,
+      "priority": 22,
+      "minLevel": 3,
+      "sourceVisualRegion": "office-print-station-folder-tab-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-yellow-sticky-notes",
+      "word": "yellow sticky notes",
+      "translation": "黄色便签",
+      "x": 1512,
+      "y": 738,
+      "priority": 23,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-yellow-sticky-notes-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-cabinet-pull",
+      "word": "cabinet pull",
+      "translation": "柜门拉手",
+      "x": 1561,
+      "y": 891,
+      "priority": 24,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-print-station-cabinet-pull-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-office-task-chair",
+      "word": "office task chair",
+      "translation": "办公转椅",
+      "x": 1501,
+      "y": 281,
+      "priority": 25,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-office-task-chair-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-lever-arch-files",
+      "word": "lever arch files",
+      "translation": "杠杆式档案夹",
+      "x": 665,
+      "y": 125,
+      "priority": 26,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-lever-arch-files-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-spine-label",
+      "word": "spine label",
+      "translation": "书脊标签",
+      "x": 616,
+      "y": 74,
+      "priority": 27,
+      "minLevel": 2,
+      "sourceVisualRegion": "office-print-station-spine-label-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-finger-ring",
+      "word": "finger ring",
+      "translation": "拉取圆孔",
+      "x": 668,
+      "y": 163,
+      "priority": 28,
+      "minLevel": 4,
+      "sourceVisualRegion": "office-print-station-finger-ring-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-kraft-envelope",
+      "word": "kraft envelope",
+      "translation": "牛皮纸信封",
+      "x": 884,
+      "y": 176,
+      "priority": 29,
+      "minLevel": 0,
+      "sourceVisualRegion": "office-print-station-kraft-envelope-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "office-print-station-white-file-boxes",
+      "word": "white file boxes",
+      "translation": "白色文件盒",
+      "x": 1119,
+      "y": 117,
+      "priority": 30,
+      "minLevel": 1,
+      "sourceVisualRegion": "office-print-station-white-file-boxes-region",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "office-print-station-make-a-photocopy",
+      "word": "make a photocopy",
+      "translation": "复印一份",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-print-on-both-sides",
+      "word": "print on both sides",
+      "translation": "双面打印",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-paper-jam",
+      "word": "paper jam",
+      "translation": "卡纸",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-refill-the-paper-tray",
+      "word": "refill the paper tray",
+      "translation": "给纸盒加纸",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-replace-the-toner",
+      "word": "replace the toner",
+      "translation": "更换碳粉盒",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-could-you-print-three-sets",
+      "word": "Could you print three sets?",
+      "translation": "能帮我打三套吗？",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-scan-a-document",
+      "word": "scan a document",
+      "translation": "扫描文件",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-clear-the-paper-jam",
+      "word": "clear the paper jam",
+      "translation": "清理卡纸",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-staple-the-pages",
+      "word": "staple the pages",
+      "translation": "把纸张订起来",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-file-the-report",
+      "word": "file the report",
+      "translation": "归档报告",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-print-in-color",
+      "word": "print in color",
+      "translation": "彩色打印",
+      "role": "process"
+    },
+    {
+      "id": "office-print-station-load-the-paper",
+      "word": "load the paper",
+      "translation": "装入打印纸",
+      "role": "process"
+    }
+  ],
+  "portals": []
+}

@@ -1,0 +1,2438 @@
+{
+  "id": "hospital-inpatient-bedspace",
+  "title": "Hospital inpatient bedspace",
+  "translation": "医院住院床位区",
+  "subtitle": "Patient bed, bedhead services, bedside equipment, privacy fittings and room furniture",
+  "asset": "/scenes/hospital-inpatient-bedspace-premium-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "emergency-department",
+  "visualRegions": [
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-headwall-service-rail",
+      "description": "Lower metal channel of the long headwall assembly beneath its service outlets.",
+      "kind": "object",
+      "x": 1018,
+      "y": 236,
+      "width": 54,
+      "height": 8
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-upper-wall-light",
+      "description": "Rectangular metal lamp housing high above the headboard.",
+      "kind": "object",
+      "x": 970,
+      "y": 108,
+      "width": 104,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-light-diffuser",
+      "description": "Illuminated white strip along the underside of the wall lamp.",
+      "kind": "object",
+      "x": 977,
+      "y": 126,
+      "width": 92,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-suction-canister",
+      "description": "Transparent collection canister beneath the blue lid to the left of the round gauge.",
+      "kind": "object",
+      "x": 880,
+      "y": 256,
+      "width": 18,
+      "height": 28
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-medical-gas-outlet",
+      "description": "Unoccupied circular wall outlet with a black centre and green surround.",
+      "kind": "object",
+      "x": 874,
+      "y": 212,
+      "width": 10,
+      "height": 10
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-green-gas-fitting",
+      "description": "Green face of the projecting fitting immediately below the round gauge.",
+      "kind": "object",
+      "x": 916.5,
+      "y": 210.5,
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-yellow-gas-fitting",
+      "description": "Yellow projecting coupling between the green and pale wall fittings.",
+      "kind": "object",
+      "x": 948.5,
+      "y": 211,
+      "width": 7,
+      "height": 10
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-nurse-call-handset",
+      "description": "White pendant with a multicoloured keypad and coiled cord.",
+      "kind": "object",
+      "x": 1095,
+      "y": 223,
+      "width": 12,
+      "height": 24
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-hanging-call-cord",
+      "description": "Vertical red pull cord between its wall plate and teardrop handle.",
+      "kind": "object",
+      "x": 1148,
+      "y": 249,
+      "width": 2,
+      "height": 38
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-power-outlet",
+      "description": "Unoccupied white electrical receptacle just left of the infusion pole.",
+      "kind": "object",
+      "x": 775,
+      "y": 210,
+      "width": 10,
+      "height": 14
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-wall-switch",
+      "description": "Left red rocker at the top of the paired wall outlet plate.",
+      "kind": "object",
+      "x": 1001.5,
+      "y": 208,
+      "width": 5,
+      "height": 4
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-outlet-faceplate",
+      "description": "White rectangular faceplate of the rightmost electrical receptacle.",
+      "kind": "object",
+      "x": 1204.5,
+      "y": 211,
+      "width": 13,
+      "height": 20
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-wall-panel-seam",
+      "description": "Horizontal joint behind the cabinet, left of the water pitcher.",
+      "kind": "object",
+      "x": 1162.5,
+      "y": 337,
+      "width": 15,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-white-pillow",
+      "description": "White pillow face between the two raised rails.",
+      "kind": "object",
+      "x": 982,
+      "y": 344,
+      "width": 64,
+      "height": 38
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-pillowcase-edge",
+      "description": "Thin lower lip of the pillowcase against the sheet.",
+      "kind": "object",
+      "x": 980,
+      "y": 401,
+      "width": 24,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-top-sheet",
+      "description": "Flat white sheet exposed between the pillow and overbed tabletop.",
+      "kind": "object",
+      "x": 986,
+      "y": 410,
+      "width": 60,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-blue-blanket",
+      "description": "Pale blue blanket beneath the tabletop and left of the footboard.",
+      "kind": "object",
+      "x": 957,
+      "y": 481,
+      "width": 68,
+      "height": 22
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-blanket-fold",
+      "description": "Raised fold where the blue blanket turns down over the near bed side.",
+      "kind": "object",
+      "x": 1012,
+      "y": 512,
+      "width": 10,
+      "height": 8
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-upper-bed-rail",
+      "description": "Bedspace upper bed rail visible in Bed and linens",
+      "kind": "object",
+      "x": 854.545455,
+      "y": 380.658874,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-upper-rail-grip",
+      "description": "Bedspace upper rail grip visible in Bed and linens",
+      "kind": "object",
+      "x": 849.760766,
+      "y": 361.530287,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-lower-bed-rail",
+      "description": "Pale near-side rail immediately left of the hanging blue blanket.",
+      "kind": "object",
+      "x": 945,
+      "y": 590,
+      "width": 8,
+      "height": 14
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-lower-rail-opening",
+      "description": "Narrow upper slot in the near-side rail beside the blanket.",
+      "kind": "object",
+      "x": 942,
+      "y": 550,
+      "width": 4,
+      "height": 6
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-headboard-panel",
+      "description": "Cream headboard above the rear handhold, between the left side rail and the pillow.",
+      "kind": "object",
+      "x": 891,
+      "y": 334,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-footboard-panel",
+      "description": "Solid footboard panel below the long opening and above the blue inset.",
+      "kind": "object",
+      "x": 1227,
+      "y": 525,
+      "width": 34,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-pillow-crease",
+      "description": "Bedspace pillow crease visible in Bed and linens",
+      "kind": "object",
+      "x": 1026.794258,
+      "y": 342.4017,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-sheet-drape",
+      "description": "White sheet hanging below the table and left of the blue blanket.",
+      "kind": "object",
+      "x": 919,
+      "y": 479,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-bed-corner-protector",
+      "description": "Pale projecting bumper on the outside corner of the bed frame.",
+      "kind": "object",
+      "x": 1445,
+      "y": 632,
+      "width": 8,
+      "height": 24
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-blanket-surface",
+      "description": "Exposed blue fabric inside the long opening across the footboard.",
+      "kind": "object",
+      "x": 1208,
+      "y": 491,
+      "width": 84,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-bed-linen-fold",
+      "description": "Bedspace bed linen fold visible in Bed and linens",
+      "kind": "object",
+      "x": 945.454545,
+      "y": 399.78746,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-inpatient-bed-frame",
+      "description": "Front frame rail immediately below the footboard.",
+      "kind": "object",
+      "x": 1157,
+      "y": 648,
+      "width": 40,
+      "height": 14
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-frame-side-beam",
+      "description": "Near-side frame beam running diagonally beneath the side rail.",
+      "kind": "object",
+      "x": 956.5,
+      "y": 643,
+      "width": 7,
+      "height": 6
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-frame-crossbar",
+      "description": "Light crossbar running between the two foot-end bumpers.",
+      "kind": "object",
+      "x": 1236,
+      "y": 639,
+      "width": 48,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-bed-base",
+      "description": "Lower grey base joining the caster uprights beneath the footboard and upper frame.",
+      "kind": "object",
+      "x": 1188.5,
+      "y": 701,
+      "width": 45,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-frame-support",
+      "description": "Short upright bracket attached to the lower bed-frame rail.",
+      "kind": "object",
+      "x": 1109,
+      "y": 709,
+      "width": 12,
+      "height": 18
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-head-end-caster",
+      "description": "Small bed wheel below the head end of the near-side rail, behind the table column.",
+      "kind": "object",
+      "x": 898,
+      "y": 604,
+      "width": 14,
+      "height": 26
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-caster-fork",
+      "description": "Light fork descending in front of the left foot-end wheel.",
+      "kind": "object",
+      "x": 1018,
+      "y": 749,
+      "width": 12,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-foot-end-caster",
+      "description": "Right foot-end caster below the lower chassis, including its fork and black wheel.",
+      "kind": "object",
+      "x": 1334,
+      "y": 734,
+      "width": 24,
+      "height": 42
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-wheel-hub",
+      "description": "Dark axle cap on the near face of the left foot-end caster.",
+      "kind": "object",
+      "x": 1015,
+      "y": 775,
+      "width": 6,
+      "height": 10
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-frame-end-bracket",
+      "description": "Upright bracket where the front crossbar meets the right corner bumper.",
+      "kind": "object",
+      "x": 1425,
+      "y": 637,
+      "width": 10,
+      "height": 20
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-lower-chassis",
+      "description": "Long grey lower chassis spanning the two foot-end caster assemblies.",
+      "kind": "object",
+      "x": 1155,
+      "y": 704,
+      "width": 84,
+      "height": 14
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-caster-tread",
+      "description": "Outer black tread along the right edge of the left foot-end wheel.",
+      "kind": "object",
+      "x": 1048,
+      "y": 778,
+      "width": 4,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-chassis-tube-joint",
+      "description": "Short metal sleeve joining the lower chassis rail to the right caster assembly.",
+      "kind": "object",
+      "x": 1281,
+      "y": 700,
+      "width": 12,
+      "height": 18
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-patient-monitor",
+      "description": "Lower housing of the wall-mounted patient monitor below its black screen.",
+      "kind": "object",
+      "x": 1271,
+      "y": 199.5,
+      "width": 24,
+      "height": 5
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-monitor-screen",
+      "description": "Black display surface enclosed by the silver monitor housing.",
+      "kind": "object",
+      "x": 1274,
+      "y": 143,
+      "width": 62,
+      "height": 38
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-monitor-bezel",
+      "description": "Thin silver vertical border immediately to the right of the black display.",
+      "kind": "object",
+      "x": 1351.5,
+      "y": 137,
+      "width": 5,
+      "height": 46
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-monitor-support-arm",
+      "description": "Upper metal strut between the wall mounting plate and the left edge of the monitor.",
+      "kind": "object",
+      "x": 1227,
+      "y": 160,
+      "width": 6,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-monitor-cable",
+      "description": "Black cable dropping from the left underside of the monitor toward the wire basket.",
+      "kind": "object",
+      "x": 1255,
+      "y": 237.5,
+      "width": 2,
+      "height": 15
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-monitor-equipment-basket",
+      "description": "Wire mesh of the basket holding coiled cables beneath the monitor.",
+      "kind": "object",
+      "x": 1314.5,
+      "y": 275,
+      "width": 17,
+      "height": 14
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-monitor-basket-rail",
+      "description": "Upper horizontal rim on the right half of the monitor basket.",
+      "kind": "object",
+      "x": 1319.5,
+      "y": 255,
+      "width": 19,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-infusion-pole",
+      "description": "Narrow chrome pole above the pump, to the left of the hanging bag.",
+      "kind": "object",
+      "x": 792.5,
+      "y": 117,
+      "width": 3,
+      "height": 46
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-pole-hook",
+      "description": "Outer bend of the rightmost unused hanging hook on the pole.",
+      "kind": "object",
+      "x": 837,
+      "y": 88,
+      "width": 2,
+      "height": 4
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-clear-fluid-bag",
+      "description": "Clear rectangular fluid bag to the right of the vertical infusion pole.",
+      "kind": "object",
+      "x": 808,
+      "y": 127.5,
+      "width": 16,
+      "height": 31
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-fluid-bag-port",
+      "description": "Short outlet beneath the bag where its narrow line begins.",
+      "kind": "object",
+      "x": 814,
+      "y": 169.5,
+      "width": 4,
+      "height": 9
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-infusion-tubing",
+      "description": "Translucent line descending from the fluid bag toward the pump.",
+      "kind": "object",
+      "x": 815.5,
+      "y": 202,
+      "width": 2,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-infusion-pump",
+      "description": "Front display area of the white pump mounted halfway up the pole.",
+      "kind": "object",
+      "x": 785,
+      "y": 253.5,
+      "width": 24,
+      "height": 27
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-pump-control-panel",
+      "description": "Coloured keypad below the infusion pump display.",
+      "kind": "object",
+      "x": 788.5,
+      "y": 290.5,
+      "width": 23,
+      "height": 9
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-mobile-equipment-stand",
+      "description": "Lower upright of the mobile pump stand where it runs down to the wheeled base.",
+      "kind": "object",
+      "x": 790.5,
+      "y": 438,
+      "width": 5,
+      "height": 70
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-stand-caster",
+      "description": "Black twin caster beneath the left leg of the infusion stand.",
+      "kind": "object",
+      "x": 719,
+      "y": 567,
+      "width": 10,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-stand-base",
+      "description": "Leftward black spoke connecting the stand column to the caster.",
+      "kind": "object",
+      "x": 745,
+      "y": 548,
+      "width": 22,
+      "height": 4
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-bedside-cabinet",
+      "description": "Middle wooden front of the freestanding bedside cabinet behind the bed.",
+      "kind": "object",
+      "x": 1244,
+      "y": 401.5,
+      "width": 52,
+      "height": 15
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-cabinet-top",
+      "description": "Exposed wooden top surface to the right of the pitcher and cup.",
+      "kind": "object",
+      "x": 1255.5,
+      "y": 357,
+      "width": 19,
+      "height": 4
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-upper-drawer",
+      "description": "Face of the upper wooden drawer to the left of its silver pull.",
+      "kind": "object",
+      "x": 1222.5,
+      "y": 375,
+      "width": 25,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-lower-drawer",
+      "description": "Wooden lower drawer face below the metal pull and above the footboard.",
+      "kind": "object",
+      "x": 1254,
+      "y": 441,
+      "width": 42,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-drawer-pull",
+      "description": "Horizontal silver handle across the upper drawer front.",
+      "kind": "object",
+      "x": 1254.5,
+      "y": 381,
+      "width": 19,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-cabinet-side-panel",
+      "description": "Wooden left side of the cabinet between the bed rail and the front corner.",
+      "kind": "object",
+      "x": 1183.5,
+      "y": 381.5,
+      "width": 17,
+      "height": 33
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-bedside-water-jug",
+      "description": "Water-filled transparent pitcher on the left of the bedside cabinet top.",
+      "kind": "object",
+      "x": 1210,
+      "y": 320,
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-jug-handle",
+      "description": "Leftmost vertical section of the clear loop handle on the pitcher.",
+      "kind": "object",
+      "x": 1200,
+      "y": 318,
+      "width": 2,
+      "height": 6
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-drinking-tumbler",
+      "description": "White body of the blue-topped drinking cup next to the pitcher.",
+      "kind": "object",
+      "x": 1239,
+      "y": 331,
+      "width": 12,
+      "height": 18
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-bedside-table-edge",
+      "description": "Narrow front lip of the bedside cabinet top, above the upper drawer.",
+      "kind": "object",
+      "x": 1262,
+      "y": 364,
+      "width": 38,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-table-support-leg",
+      "description": "Single grey upright between the wooden overbed tabletop and its separate wheeled foot.",
+      "kind": "object",
+      "x": 855,
+      "y": 593,
+      "width": 18,
+      "height": 118
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-bedside-cup-base",
+      "description": "Bottom edge of the white cup where it rests on the cabinet top.",
+      "kind": "object",
+      "x": 1238.5,
+      "y": 353,
+      "width": 11,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-cabinet-corner",
+      "description": "Left front wooden corner where the cabinet side meets the drawer fronts.",
+      "kind": "object",
+      "x": 1208.5,
+      "y": 369,
+      "width": 3,
+      "height": 10
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-privacy-curtain",
+      "description": "Bedspace privacy curtain visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 658.373206,
+      "y": 380.658874,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-curtain-pleat",
+      "description": "Bedspace curtain pleat visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 639.23445,
+      "y": 265.887354,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-curtain-track",
+      "description": "Sloping metal track along the top of the blue curtain.",
+      "kind": "object",
+      "x": 716,
+      "y": 16,
+      "width": 8,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-curtain-runner",
+      "description": "Small hanger between the metal track and the mesh curtain heading.",
+      "kind": "object",
+      "x": 722.5,
+      "y": 22.5,
+      "width": 3,
+      "height": 3
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-curtain-hem",
+      "description": "Bottom stitched edge of the nearest blue curtain fold.",
+      "kind": "object",
+      "x": 639,
+      "y": 573,
+      "width": 10,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-visitor-chair",
+      "description": "Blue visitor chair against the wall to the right of the patient bed.",
+      "kind": "object",
+      "x": 1460,
+      "y": 404,
+      "width": 34,
+      "height": 16
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-chair-back",
+      "description": "Bedspace chair back visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 1395.215311,
+      "y": 375.876727,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-chair-armrest",
+      "description": "Small dark arm pad above the chair's right front leg.",
+      "kind": "object",
+      "x": 1508,
+      "y": 427,
+      "width": 12,
+      "height": 4
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-chair-cushion",
+      "description": "Exposed dark blue seat to the right of the bed footboard.",
+      "kind": "object",
+      "x": 1467,
+      "y": 479,
+      "width": 24,
+      "height": 12
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-chair-leg",
+      "description": "Slim metal front leg below the right armrest.",
+      "kind": "object",
+      "x": 1505.5,
+      "y": 547,
+      "width": 3,
+      "height": 40
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-right-window",
+      "description": "Bedspace right window visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 1510.047847,
+      "y": 227.630181,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-window-glazing",
+      "description": "Bedspace window glazing visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 1519.617225,
+      "y": 213.283741,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-window-frame",
+      "description": "Bedspace window frame visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 1471.770335,
+      "y": 160.680128,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-window-sill",
+      "description": "Bedspace window sill visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 1495.69378,
+      "y": 328.05526,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-ceiling-light-panel",
+      "description": "Nearest illuminated rectangular panel above the corridor reception desk.",
+      "kind": "object",
+      "x": 267,
+      "y": 60.5,
+      "width": 28,
+      "height": 3
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-recessed-ceiling-light",
+      "description": "Smaller illuminated ceiling fixture behind the foreground corridor light.",
+      "kind": "object",
+      "x": 366,
+      "y": 100,
+      "width": 14,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-corridor-doorway",
+      "description": "Nearest wooden doorway along the right side of the corridor.",
+      "kind": "object",
+      "x": 448,
+      "y": 180,
+      "width": 6,
+      "height": 24
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-door-handle",
+      "description": "Short horizontal silver lever on the nearest corridor door.",
+      "kind": "object",
+      "x": 448,
+      "y": 281,
+      "width": 8,
+      "height": 2
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-corridor-counter",
+      "description": "Bedspace corridor counter visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 294.736842,
+      "y": 313.70882,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-corridor-monitor",
+      "description": "Bedspace corridor monitor visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 242.105263,
+      "y": 251.540914,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-corridor-plant",
+      "description": "Foliage in the vase on the curved reception desk.",
+      "kind": "object",
+      "x": 352,
+      "y": 244,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-rolling-linen-trolley",
+      "description": "Bedspace rolling linen trolley visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 524.401914,
+      "y": 390.223167,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-trolley-shelf",
+      "description": "Metal shelf immediately below the stack of white folded linen.",
+      "kind": "object",
+      "x": 570,
+      "y": 438.5,
+      "width": 20,
+      "height": 3
+    },
+    {
+      "id": "hospital-inpatient-bedspace-region-bedspace-floor-tile",
+      "description": "Bedspace floor tile visible in Privacy and room fittings",
+      "kind": "object",
+      "x": 916.746411,
+      "y": 811.052072,
+      "width": 42.105263,
+      "height": 42.082891
+    },
+    {
+      "id": "portal-ward-nursing-station",
+      "description": "Visible entrance to 探索病区护士站.",
+      "kind": "object",
+      "x": 294,
+      "y": 314,
+      "width": 80,
+      "height": 55
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "hospital-inpatient-bedspace-zone-bedhead-services",
+      "title": "Bedhead services",
+      "translation": "床头设备",
+      "description": "Explore the bedhead rail, medical gas fittings, patient call controls, lights and wall connections.",
+      "x": 622.009569,
+      "y": 109.989373,
+      "width": 727.272727,
+      "height": 286.928799,
+      "targetScale": 2.6,
+      "labelIds": [
+        "hospital-inpatient-bedspace-bedspace-headwall-service-rail",
+        "hospital-inpatient-bedspace-bedspace-upper-wall-light",
+        "hospital-inpatient-bedspace-bedspace-light-diffuser",
+        "hospital-inpatient-bedspace-bedspace-suction-canister",
+        "hospital-inpatient-bedspace-bedspace-medical-gas-outlet",
+        "hospital-inpatient-bedspace-bedspace-green-gas-fitting",
+        "hospital-inpatient-bedspace-bedspace-yellow-gas-fitting",
+        "hospital-inpatient-bedspace-bedspace-nurse-call-handset",
+        "hospital-inpatient-bedspace-bedspace-hanging-call-cord",
+        "hospital-inpatient-bedspace-bedspace-power-outlet",
+        "hospital-inpatient-bedspace-bedspace-wall-switch",
+        "hospital-inpatient-bedspace-bedspace-outlet-faceplate",
+        "hospital-inpatient-bedspace-bedspace-wall-panel-seam"
+      ]
+    },
+    {
+      "id": "hospital-inpatient-bedspace-zone-mattress-and-linens",
+      "title": "Bed and linens",
+      "translation": "病床与床品",
+      "description": "Inspect the mattress, pillow, sheet, blanket, bed rails and the visible bed upholstery.",
+      "x": 765.550239,
+      "y": 286.928799,
+      "width": 688.995215,
+      "height": 430.393199,
+      "targetScale": 2.65,
+      "labelIds": [
+        "hospital-inpatient-bedspace-bedspace-white-pillow",
+        "hospital-inpatient-bedspace-bedspace-pillowcase-edge",
+        "hospital-inpatient-bedspace-bedspace-top-sheet",
+        "hospital-inpatient-bedspace-bedspace-blue-blanket",
+        "hospital-inpatient-bedspace-bedspace-blanket-fold",
+        "hospital-inpatient-bedspace-bedspace-upper-bed-rail",
+        "hospital-inpatient-bedspace-bedspace-upper-rail-grip",
+        "hospital-inpatient-bedspace-bedspace-lower-bed-rail",
+        "hospital-inpatient-bedspace-bedspace-lower-rail-opening",
+        "hospital-inpatient-bedspace-bedspace-headboard-panel",
+        "hospital-inpatient-bedspace-bedspace-footboard-panel",
+        "hospital-inpatient-bedspace-bedspace-pillow-crease",
+        "hospital-inpatient-bedspace-bedspace-sheet-drape",
+        "hospital-inpatient-bedspace-bedspace-bed-corner-protector",
+        "hospital-inpatient-bedspace-bedspace-blanket-surface",
+        "hospital-inpatient-bedspace-bedspace-bed-linen-fold"
+      ]
+    },
+    {
+      "id": "hospital-inpatient-bedspace-zone-frame-and-controls",
+      "title": "Bed frame and controls",
+      "translation": "床架与调节部件",
+      "description": "Follow the bed frame, lift mechanism, wheels, brake pedals and visible adjustment controls.",
+      "x": 813.397129,
+      "y": 545.164718,
+      "width": 669.856459,
+      "height": 325.185972,
+      "targetScale": 2.7,
+      "labelIds": [
+        "hospital-inpatient-bedspace-inpatient-bed-frame",
+        "hospital-inpatient-bedspace-bedspace-frame-side-beam",
+        "hospital-inpatient-bedspace-bedspace-frame-crossbar",
+        "hospital-inpatient-bedspace-bedspace-bed-base",
+        "hospital-inpatient-bedspace-bedspace-frame-support",
+        "hospital-inpatient-bedspace-bedspace-head-end-caster",
+        "hospital-inpatient-bedspace-bedspace-caster-fork",
+        "hospital-inpatient-bedspace-bedspace-foot-end-caster",
+        "hospital-inpatient-bedspace-bedspace-wheel-hub",
+        "hospital-inpatient-bedspace-bedspace-frame-end-bracket",
+        "hospital-inpatient-bedspace-bedspace-lower-chassis",
+        "hospital-inpatient-bedspace-bedspace-caster-tread",
+        "hospital-inpatient-bedspace-bedspace-chassis-tube-joint"
+      ]
+    },
+    {
+      "id": "hospital-inpatient-bedspace-zone-monitor-and-infusion",
+      "title": "Monitor and infusion equipment",
+      "translation": "监护与输液设备",
+      "description": "Explore the silver-framed wall monitor, its wire basket, and the infusion pump and fluid bag on the wheeled stand.",
+      "x": 574.162679,
+      "y": 47.821467,
+      "width": 880.382775,
+      "height": 535.600425,
+      "targetScale": 2.6,
+      "labelIds": [
+        "hospital-inpatient-bedspace-bedspace-patient-monitor",
+        "hospital-inpatient-bedspace-bedspace-monitor-screen",
+        "hospital-inpatient-bedspace-bedspace-monitor-bezel",
+        "hospital-inpatient-bedspace-bedspace-monitor-support-arm",
+        "hospital-inpatient-bedspace-bedspace-monitor-cable",
+        "hospital-inpatient-bedspace-bedspace-monitor-equipment-basket",
+        "hospital-inpatient-bedspace-bedspace-monitor-basket-rail",
+        "hospital-inpatient-bedspace-bedspace-infusion-pole",
+        "hospital-inpatient-bedspace-bedspace-pole-hook",
+        "hospital-inpatient-bedspace-bedspace-clear-fluid-bag",
+        "hospital-inpatient-bedspace-bedspace-fluid-bag-port",
+        "hospital-inpatient-bedspace-bedspace-infusion-tubing",
+        "hospital-inpatient-bedspace-bedspace-infusion-pump",
+        "hospital-inpatient-bedspace-bedspace-pump-control-panel",
+        "hospital-inpatient-bedspace-bedspace-mobile-equipment-stand",
+        "hospital-inpatient-bedspace-bedspace-stand-caster",
+        "hospital-inpatient-bedspace-bedspace-stand-base"
+      ]
+    },
+    {
+      "id": "hospital-inpatient-bedspace-zone-bedside-cabinet",
+      "title": "Bedside cabinet and supplies",
+      "translation": "床旁柜与用品",
+      "description": "Identify the bedside cabinet, drinking vessels and the single support column beneath the overbed table.",
+      "x": 837.320574,
+      "y": 286.928799,
+      "width": 741.626794,
+      "height": 439.957492,
+      "targetScale": 2.65,
+      "labelIds": [
+        "hospital-inpatient-bedspace-bedspace-bedside-cabinet",
+        "hospital-inpatient-bedspace-bedspace-cabinet-top",
+        "hospital-inpatient-bedspace-bedspace-upper-drawer",
+        "hospital-inpatient-bedspace-bedspace-lower-drawer",
+        "hospital-inpatient-bedspace-bedspace-drawer-pull",
+        "hospital-inpatient-bedspace-bedspace-cabinet-side-panel",
+        "hospital-inpatient-bedspace-bedspace-bedside-water-jug",
+        "hospital-inpatient-bedspace-bedspace-jug-handle",
+        "hospital-inpatient-bedspace-bedspace-drinking-tumbler",
+        "hospital-inpatient-bedspace-bedspace-bedside-table-edge",
+        "hospital-inpatient-bedspace-bedspace-table-support-leg",
+        "hospital-inpatient-bedspace-bedspace-bedside-cup-base",
+        "hospital-inpatient-bedspace-bedspace-cabinet-corner"
+      ]
+    },
+    {
+      "id": "hospital-inpatient-bedspace-zone-privacy-and-room",
+      "title": "Privacy and room fittings",
+      "translation": "隐私设施与病室环境",
+      "description": "Inspect the privacy curtain, visitor chair, window, ceiling fittings, door and nearby room surfaces.",
+      "x": 0,
+      "y": 0,
+      "width": 1600,
+      "height": 900,
+      "targetScale": 2.5,
+      "labelIds": [
+        "hospital-inpatient-bedspace-bedspace-privacy-curtain",
+        "hospital-inpatient-bedspace-bedspace-curtain-pleat",
+        "hospital-inpatient-bedspace-bedspace-curtain-track",
+        "hospital-inpatient-bedspace-bedspace-curtain-runner",
+        "hospital-inpatient-bedspace-bedspace-curtain-hem",
+        "hospital-inpatient-bedspace-bedspace-visitor-chair",
+        "hospital-inpatient-bedspace-bedspace-chair-back",
+        "hospital-inpatient-bedspace-bedspace-chair-armrest",
+        "hospital-inpatient-bedspace-bedspace-chair-cushion",
+        "hospital-inpatient-bedspace-bedspace-chair-leg",
+        "hospital-inpatient-bedspace-bedspace-right-window",
+        "hospital-inpatient-bedspace-bedspace-window-glazing",
+        "hospital-inpatient-bedspace-bedspace-window-frame",
+        "hospital-inpatient-bedspace-bedspace-window-sill",
+        "hospital-inpatient-bedspace-bedspace-ceiling-light-panel",
+        "hospital-inpatient-bedspace-bedspace-recessed-ceiling-light",
+        "hospital-inpatient-bedspace-bedspace-corridor-doorway",
+        "hospital-inpatient-bedspace-bedspace-door-handle",
+        "hospital-inpatient-bedspace-bedspace-corridor-counter",
+        "hospital-inpatient-bedspace-bedspace-corridor-monitor",
+        "hospital-inpatient-bedspace-bedspace-corridor-plant",
+        "hospital-inpatient-bedspace-bedspace-rolling-linen-trolley",
+        "hospital-inpatient-bedspace-bedspace-trolley-shelf",
+        "hospital-inpatient-bedspace-bedspace-floor-tile"
+      ]
+    }
+  ],
+  "portraitOverviewLabelIds": [
+    "hospital-inpatient-bedspace-bedspace-table-support-leg",
+    "hospital-inpatient-bedspace-bedspace-foot-end-caster",
+    "hospital-inpatient-bedspace-bedspace-white-pillow",
+    "hospital-inpatient-bedspace-bedspace-blue-blanket"
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/hospital-inpatient-bedspace-premium-v1.jpg",
+    "reviewedAssetSha256": "237730a426a5b8406f6b152f1fd719e98c619685e28616eac4731c71fb4df54f",
+    "rationale": "The finished photograph shows a separate overbed-table column, bed casters and a hanging blue blanket. The monitor has a black screen, a silver rim, a wall arm and a wire basket. The pole carries one pump and a clear bag. The cabinet top holds one handled pitcher and one blue-and-white cup. A tissue box, a separate diagnostic unit, concealed mechanisms and the gas identities of the wall fittings cannot be identified in this image and remain index terms.",
+    "previousLabelCount": 158,
+    "retainedLabelCount": 96,
+    "removedLabelCount": 62,
+    "removedExamples": [
+      "Bedspace horizontal utility rail",
+      "Bedspace oxygen flowmeter",
+      "Bedspace oxygen outlet",
+      "patient identity",
+      "diagnosis",
+      "vital signs",
+      "medicine name",
+      "treatment status",
+      "device reading",
+      "brand",
+      "screen text"
+    ]
+  },
+  "labels": [
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-headwall-service-rail",
+      "word": "Bedspace headwall service rail",
+      "translation": "床位区床头设备横轨",
+      "x": 1045,
+      "y": 240,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-headwall-service-rail",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-upper-wall-light",
+      "word": "Bedspace upper wall light",
+      "translation": "床位区上方壁灯",
+      "x": 1022,
+      "y": 114,
+      "priority": 1.002,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-upper-wall-light",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-light-diffuser",
+      "word": "Bedspace light diffuser",
+      "translation": "床位区灯具扩散罩",
+      "x": 1023,
+      "y": 127,
+      "priority": 1.003,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-light-diffuser",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-suction-canister",
+      "word": "Bedspace suction canister",
+      "translation": "床位区负压收集罐",
+      "x": 889,
+      "y": 270,
+      "priority": 1.007,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-suction-canister",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-medical-gas-outlet",
+      "word": "Bedspace medical-gas outlet",
+      "translation": "床位区医用气体接口",
+      "x": 879,
+      "y": 217,
+      "priority": 1.008,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-medical-gas-outlet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-green-gas-fitting",
+      "word": "Bedspace green gas fitting",
+      "translation": "床位区绿色气体接头",
+      "x": 921,
+      "y": 215,
+      "priority": 1.009,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-green-gas-fitting",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-yellow-gas-fitting",
+      "word": "Bedspace yellow gas fitting",
+      "translation": "床位区黄色气体接头",
+      "x": 952,
+      "y": 216,
+      "priority": 1.01,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-yellow-gas-fitting",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-nurse-call-handset",
+      "word": "Bedspace nurse-call handset",
+      "translation": "床位区护士呼叫手柄",
+      "x": 1101,
+      "y": 235,
+      "priority": 1.012,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-nurse-call-handset",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-hanging-call-cord",
+      "word": "Bedspace hanging call cord",
+      "translation": "床位区垂挂呼叫线",
+      "x": 1149,
+      "y": 268,
+      "priority": 1.014,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-hanging-call-cord",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-power-outlet",
+      "word": "Bedspace power outlet",
+      "translation": "床位区电源插座",
+      "x": 780,
+      "y": 217,
+      "priority": 1.016,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-power-outlet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-wall-switch",
+      "word": "Bedspace wall switch",
+      "translation": "床位区墙壁开关",
+      "x": 1004,
+      "y": 210,
+      "priority": 1.018,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-wall-switch",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-outlet-faceplate",
+      "word": "Bedspace outlet faceplate",
+      "translation": "床位区插座面板",
+      "x": 1211,
+      "y": 221,
+      "priority": 1.019,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-outlet-faceplate",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-wall-panel-seam",
+      "word": "Bedspace wall-panel seam",
+      "translation": "床位区墙板接缝",
+      "x": 1170,
+      "y": 338,
+      "priority": 1.024,
+      "minLevel": 4,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-wall-panel-seam",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-white-pillow",
+      "word": "Bedspace white pillow",
+      "translation": "床位区白色枕头",
+      "x": 1014,
+      "y": 363,
+      "priority": 0.3,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-white-pillow",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-pillowcase-edge",
+      "word": "Bedspace pillowcase edge",
+      "translation": "床位区枕套边缘",
+      "x": 992,
+      "y": 402,
+      "priority": 1.028,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-pillowcase-edge",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-top-sheet",
+      "word": "Bedspace top sheet",
+      "translation": "床位区床单",
+      "x": 1016,
+      "y": 416,
+      "priority": 1.03,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-top-sheet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-blue-blanket",
+      "word": "Bedspace blue blanket",
+      "translation": "床位区蓝色毯子",
+      "x": 991,
+      "y": 492,
+      "priority": 0.4,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-blue-blanket",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-blanket-fold",
+      "word": "Bedspace blanket fold",
+      "translation": "床位区毯子折边",
+      "x": 1017,
+      "y": 516,
+      "priority": 1.032,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-blanket-fold",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-upper-bed-rail",
+      "word": "Bedspace upper bed rail",
+      "translation": "床位区上侧护栏",
+      "x": 875.598086,
+      "y": 401.700319,
+      "priority": 1.036,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-upper-bed-rail",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-upper-rail-grip",
+      "word": "Bedspace upper rail grip",
+      "translation": "床位区上侧护栏握柄",
+      "x": 870.813397,
+      "y": 382.571732,
+      "priority": 1.037,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-upper-rail-grip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-lower-bed-rail",
+      "word": "Bedspace lower bed rail",
+      "translation": "床位区下侧护栏",
+      "x": 949,
+      "y": 597,
+      "priority": 1.039,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-lower-bed-rail",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-lower-rail-opening",
+      "word": "Bedspace lower rail opening",
+      "translation": "床位区下侧护栏开口",
+      "x": 944,
+      "y": 553,
+      "priority": 1.04,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-lower-rail-opening",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-headboard-panel",
+      "word": "Bedspace headboard panel",
+      "translation": "床位区床头板",
+      "x": 895,
+      "y": 336,
+      "priority": 1.041,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-headboard-panel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-footboard-panel",
+      "word": "Bedspace footboard panel",
+      "translation": "床位区床尾板",
+      "x": 1244,
+      "y": 531,
+      "priority": 1.042,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-footboard-panel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-pillow-crease",
+      "word": "Bedspace pillow crease",
+      "translation": "床位区枕头褶痕",
+      "x": 1047.84689,
+      "y": 363.443146,
+      "priority": 1.044,
+      "minLevel": 4,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-pillow-crease",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-sheet-drape",
+      "word": "Bedspace sheet drape",
+      "translation": "床位区床单垂边",
+      "x": 925,
+      "y": 485,
+      "priority": 1.045,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-sheet-drape",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bed-corner-protector",
+      "word": "Bedspace bed-corner protector",
+      "translation": "床位区床角防护套",
+      "x": 1449,
+      "y": 644,
+      "priority": 1.046,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-bed-corner-protector",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-blanket-surface",
+      "word": "Bedspace blanket surface",
+      "translation": "床位区毯面",
+      "x": 1250,
+      "y": 497,
+      "priority": 1.048,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-blanket-surface",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bed-linen-fold",
+      "word": "Bedspace bed linen fold",
+      "translation": "床位区床品折叠边",
+      "x": 966.507177,
+      "y": 420.828905,
+      "priority": 1.049,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-bed-linen-fold",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-inpatient-bed-frame",
+      "word": "Inpatient bed frame",
+      "translation": "住院病床床架",
+      "x": 1177,
+      "y": 655,
+      "priority": 1.05,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-inpatient-bed-frame",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-frame-side-beam",
+      "word": "Bedspace frame side beam",
+      "translation": "床位区床架侧梁",
+      "x": 960,
+      "y": 646,
+      "priority": 1.051,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-frame-side-beam",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-frame-crossbar",
+      "word": "Bedspace frame crossbar",
+      "translation": "床位区床架横梁",
+      "x": 1260,
+      "y": 645,
+      "priority": 1.052,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-frame-crossbar",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bed-base",
+      "word": "Bedspace bed base",
+      "translation": "床位区病床底座",
+      "x": 1211,
+      "y": 707,
+      "priority": 1.053,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-bed-base",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-frame-support",
+      "word": "Bedspace frame support",
+      "translation": "床位区床架支撑杆",
+      "x": 1115,
+      "y": 718,
+      "priority": 1.056,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-frame-support",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-head-end-caster",
+      "word": "Bedspace head-end caster",
+      "translation": "床位区床头脚轮",
+      "x": 905,
+      "y": 617,
+      "priority": 1.057,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-head-end-caster",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-caster-fork",
+      "word": "Bedspace caster fork",
+      "translation": "床位区脚轮叉架",
+      "x": 1024,
+      "y": 755,
+      "priority": 1.058,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-caster-fork",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-foot-end-caster",
+      "portraitCaptionOffset": [
+        -126,
+        19
+      ],
+      "word": "Bedspace foot-end caster",
+      "translation": "床位区床尾脚轮",
+      "x": 1346,
+      "y": 755,
+      "priority": 0.2,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-foot-end-caster",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-wheel-hub",
+      "word": "Bedspace wheel hub",
+      "translation": "床位区车轮轮毂",
+      "x": 1018,
+      "y": 780,
+      "priority": 1.062,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-wheel-hub",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-frame-end-bracket",
+      "word": "Bedspace frame end bracket",
+      "translation": "床位区床架端支架",
+      "x": 1430,
+      "y": 647,
+      "priority": 1.067,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-frame-end-bracket",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-lower-chassis",
+      "word": "Bedspace lower chassis",
+      "translation": "床位区底盘",
+      "x": 1197,
+      "y": 711,
+      "priority": 1.068,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-lower-chassis",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-caster-tread",
+      "word": "Bedspace caster tread",
+      "translation": "床位区脚轮胎面",
+      "x": 1050,
+      "y": 784,
+      "priority": 1.071,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-caster-tread",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-chassis-tube-joint",
+      "word": "Bedspace chassis tube joint",
+      "translation": "床位区床架管接头",
+      "x": 1287,
+      "y": 709,
+      "priority": 1.074,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-chassis-tube-joint",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-patient-monitor",
+      "word": "Bedspace patient monitor",
+      "translation": "床位区患者监护仪",
+      "x": 1283,
+      "y": 202,
+      "priority": 1.075,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-patient-monitor",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-monitor-screen",
+      "word": "Bedspace monitor screen",
+      "translation": "床位区监护仪屏幕",
+      "x": 1305,
+      "y": 162,
+      "priority": 1.076,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-monitor-screen",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-monitor-bezel",
+      "word": "Bedspace monitor bezel",
+      "translation": "床位区监护仪边框",
+      "x": 1354,
+      "y": 160,
+      "priority": 1.077,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-monitor-bezel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-monitor-support-arm",
+      "word": "Bedspace monitor support arm",
+      "translation": "床位区监护仪支臂",
+      "x": 1230,
+      "y": 161,
+      "priority": 1.079,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-monitor-support-arm",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-monitor-cable",
+      "word": "Bedspace monitor cable",
+      "translation": "床位区监护仪线缆",
+      "x": 1256,
+      "y": 245,
+      "priority": 1.08,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-monitor-cable",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-monitor-equipment-basket",
+      "word": "Bedspace monitor equipment basket",
+      "translation": "床位区监护设备篮",
+      "x": 1323,
+      "y": 282,
+      "priority": 1.081,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-monitor-equipment-basket",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-monitor-basket-rail",
+      "word": "Bedspace monitor basket rail",
+      "translation": "床位区监护设备篮边",
+      "x": 1329,
+      "y": 256,
+      "priority": 1.082,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-monitor-basket-rail",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-infusion-pole",
+      "word": "Bedspace infusion pole",
+      "translation": "床位区输液杆",
+      "x": 794,
+      "y": 140,
+      "priority": 1.083,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-infusion-pole",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-pole-hook",
+      "word": "Bedspace pole hook",
+      "translation": "床位区输液杆挂钩",
+      "x": 838,
+      "y": 90,
+      "priority": 1.084,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-pole-hook",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-clear-fluid-bag",
+      "word": "Bedspace clear fluid bag",
+      "translation": "床位区透明输液袋",
+      "x": 816,
+      "y": 143,
+      "priority": 1.085,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-clear-fluid-bag",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-fluid-bag-port",
+      "word": "Bedspace fluid bag port",
+      "translation": "床位区输液袋接口",
+      "x": 816,
+      "y": 174,
+      "priority": 1.086,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-fluid-bag-port",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-infusion-tubing",
+      "word": "Bedspace infusion tubing",
+      "translation": "床位区输液管",
+      "x": 816.5,
+      "y": 208,
+      "priority": 1.087,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-infusion-tubing",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-infusion-pump",
+      "word": "Bedspace infusion pump",
+      "translation": "床位区输液泵",
+      "x": 797,
+      "y": 267,
+      "priority": 1.088,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-infusion-pump",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-pump-control-panel",
+      "word": "Bedspace pump control panel",
+      "translation": "床位区输液泵控制面板",
+      "x": 800,
+      "y": 295,
+      "priority": 1.089,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-pump-control-panel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-mobile-equipment-stand",
+      "word": "Bedspace mobile equipment stand",
+      "translation": "床位区移动设备支架",
+      "x": 793,
+      "y": 473,
+      "priority": 1.092,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-mobile-equipment-stand",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-stand-caster",
+      "word": "Bedspace stand caster",
+      "translation": "床位区支架脚轮",
+      "x": 724,
+      "y": 573,
+      "priority": 1.093,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-stand-caster",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-stand-base",
+      "word": "Bedspace stand base",
+      "translation": "床位区支架底座",
+      "x": 756,
+      "y": 550,
+      "priority": 1.094,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-stand-base",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bedside-cabinet",
+      "word": "Bedspace bedside cabinet",
+      "translation": "床位区床旁柜",
+      "x": 1270,
+      "y": 409,
+      "priority": 1.1,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-bedside-cabinet",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-cabinet-top",
+      "word": "Bedspace cabinet top",
+      "translation": "床位区床旁柜台面",
+      "x": 1265,
+      "y": 359,
+      "priority": 1.101,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-cabinet-top",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-upper-drawer",
+      "word": "Bedspace upper drawer",
+      "translation": "床位区床旁柜上抽屉",
+      "x": 1235,
+      "y": 381,
+      "priority": 1.102,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-upper-drawer",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-lower-drawer",
+      "word": "Bedspace lower drawer",
+      "translation": "床位区床旁柜下抽屉",
+      "x": 1275,
+      "y": 447,
+      "priority": 1.103,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-lower-drawer",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-drawer-pull",
+      "word": "Bedspace drawer pull",
+      "translation": "床位区抽屉拉手",
+      "x": 1264,
+      "y": 382,
+      "priority": 1.104,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-drawer-pull",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-cabinet-side-panel",
+      "word": "Bedspace cabinet side panel",
+      "translation": "床位区床旁柜侧板",
+      "x": 1192,
+      "y": 398,
+      "priority": 1.105,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-cabinet-side-panel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bedside-water-jug",
+      "word": "Bedspace bedside water jug",
+      "translation": "床位区床旁水壶",
+      "x": 1218,
+      "y": 332,
+      "priority": 1.107,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-bedside-water-jug",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-jug-handle",
+      "word": "Bedspace jug handle",
+      "translation": "床位区水壶提手",
+      "x": 1201,
+      "y": 321,
+      "priority": 1.108,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-jug-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-drinking-tumbler",
+      "word": "Bedspace drinking tumbler",
+      "translation": "床位区饮水杯",
+      "x": 1245,
+      "y": 340,
+      "priority": 1.109,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-drinking-tumbler",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bedside-table-edge",
+      "word": "Bedspace bedside table edge",
+      "translation": "床位区床旁台边",
+      "x": 1281,
+      "y": 365,
+      "priority": 1.115,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-bedside-table-edge",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-table-support-leg",
+      "word": "Bedspace table support leg",
+      "translation": "床位区床旁桌支腿",
+      "x": 864,
+      "y": 652,
+      "priority": 0.1,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-table-support-leg",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bedside-cup-base",
+      "word": "Bedspace bedside cup base",
+      "translation": "床位区床旁水杯杯底",
+      "x": 1244,
+      "y": 354,
+      "priority": 1.122,
+      "minLevel": 4,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-bedside-cup-base",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-cabinet-corner",
+      "word": "Bedspace cabinet corner",
+      "translation": "床位区床旁柜转角",
+      "x": 1210,
+      "y": 374,
+      "priority": 1.123,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-cabinet-corner",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-privacy-curtain",
+      "word": "Bedspace privacy curtain",
+      "translation": "床位区隐私帘",
+      "x": 679.425837,
+      "y": 401.700319,
+      "priority": 1.125,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-privacy-curtain",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-curtain-pleat",
+      "word": "Bedspace curtain pleat",
+      "translation": "床位区帘褶",
+      "x": 660.287081,
+      "y": 286.928799,
+      "priority": 1.126,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-curtain-pleat",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-curtain-track",
+      "word": "Bedspace curtain track",
+      "translation": "床位区帘轨",
+      "x": 720,
+      "y": 17,
+      "priority": 1.127,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-curtain-track",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-curtain-runner",
+      "word": "Bedspace curtain runner",
+      "translation": "床位区帘轨滑件",
+      "x": 724,
+      "y": 24,
+      "priority": 1.128,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-curtain-runner",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-curtain-hem",
+      "word": "Bedspace curtain hem",
+      "translation": "床位区帘摆",
+      "x": 644,
+      "y": 574,
+      "priority": 1.129,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-curtain-hem",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-visitor-chair",
+      "word": "Bedspace visitor chair",
+      "translation": "床位区访客椅",
+      "x": 1477,
+      "y": 412,
+      "priority": 1.13,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-visitor-chair",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-chair-back",
+      "word": "Bedspace chair back",
+      "translation": "床位区访客椅靠背",
+      "x": 1416.267943,
+      "y": 396.918172,
+      "priority": 1.131,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-chair-back",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-chair-armrest",
+      "word": "Bedspace chair armrest",
+      "translation": "床位区访客椅扶手",
+      "x": 1514,
+      "y": 429,
+      "priority": 1.132,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-chair-armrest",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-chair-cushion",
+      "word": "Bedspace chair cushion",
+      "translation": "床位区访客椅坐垫",
+      "x": 1479,
+      "y": 485,
+      "priority": 1.133,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-chair-cushion",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-chair-leg",
+      "word": "Bedspace chair leg",
+      "translation": "床位区访客椅椅腿",
+      "x": 1507,
+      "y": 567,
+      "priority": 1.134,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-chair-leg",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-right-window",
+      "word": "Bedspace right window",
+      "translation": "床位区右侧窗户",
+      "x": 1531.100478,
+      "y": 248.671626,
+      "priority": 1.135,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-right-window",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-window-glazing",
+      "word": "Bedspace window glazing",
+      "translation": "床位区窗玻璃",
+      "x": 1540.669856,
+      "y": 234.325186,
+      "priority": 1.136,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-window-glazing",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-window-frame",
+      "word": "Bedspace window frame",
+      "translation": "床位区窗框",
+      "x": 1492.822967,
+      "y": 181.721573,
+      "priority": 1.137,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-window-frame",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-window-sill",
+      "word": "Bedspace window sill",
+      "translation": "床位区窗台",
+      "x": 1516.746411,
+      "y": 349.096706,
+      "priority": 1.138,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-window-sill",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-ceiling-light-panel",
+      "word": "Bedspace ceiling light panel",
+      "translation": "床位区天花灯板",
+      "x": 281,
+      "y": 62,
+      "priority": 1.139,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-ceiling-light-panel",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-recessed-ceiling-light",
+      "word": "Bedspace recessed ceiling light",
+      "translation": "床位区嵌入式顶灯",
+      "x": 373,
+      "y": 101,
+      "priority": 1.14,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-recessed-ceiling-light",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-corridor-doorway",
+      "word": "Bedspace corridor doorway",
+      "translation": "床位区走廊门口",
+      "x": 451,
+      "y": 192,
+      "priority": 1.141,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-corridor-doorway",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-door-handle",
+      "word": "Bedspace door handle",
+      "translation": "床位区房门把手",
+      "x": 452,
+      "y": 282,
+      "priority": 1.142,
+      "minLevel": 3,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-door-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-corridor-counter",
+      "word": "Bedspace corridor counter",
+      "translation": "床位区走廊接待台",
+      "x": 315.789474,
+      "y": 334.750266,
+      "priority": 1.143,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-corridor-counter",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-corridor-monitor",
+      "word": "Bedspace corridor monitor",
+      "translation": "床位区走廊显示器",
+      "x": 263.157895,
+      "y": 272.582359,
+      "priority": 1.145,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-corridor-monitor",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-corridor-plant",
+      "word": "Bedspace corridor plant",
+      "translation": "床位区走廊盆栽",
+      "x": 361,
+      "y": 251,
+      "priority": 1.146,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-corridor-plant",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-rolling-linen-trolley",
+      "word": "Bedspace rolling linen trolley",
+      "translation": "床位区移动布草车",
+      "x": 545.454545,
+      "y": 411.264612,
+      "priority": 1.147,
+      "minLevel": 0,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-rolling-linen-trolley",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-trolley-shelf",
+      "word": "Bedspace trolley shelf",
+      "translation": "床位区布草车层架",
+      "x": 580,
+      "y": 440,
+      "priority": 1.148,
+      "minLevel": 2,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-trolley-shelf",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-floor-tile",
+      "word": "Bedspace floor tile",
+      "translation": "床位区地砖",
+      "x": 937.799043,
+      "y": 832.093518,
+      "priority": 1.149,
+      "minLevel": 1,
+      "sourceVisualRegion": "hospital-inpatient-bedspace-region-bedspace-floor-tile",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-horizontal-utility-rail",
+      "word": "Bedspace horizontal utility rail",
+      "translation": "床位区水平设备轨"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-oxygen-flowmeter",
+      "word": "Bedspace oxygen flowmeter",
+      "translation": "床位区氧气流量计"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-oxygen-outlet",
+      "word": "Bedspace oxygen outlet",
+      "translation": "床位区氧气接口"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-suction-regulator",
+      "word": "Bedspace suction regulator",
+      "translation": "床位区负压调节器"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-blue-gas-fitting",
+      "word": "Bedspace blue gas fitting",
+      "translation": "床位区蓝色气体接头"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-call-cord-socket",
+      "word": "Bedspace call-cord socket",
+      "translation": "床位区呼叫线插座"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-red-call-button",
+      "word": "Bedspace red call button",
+      "translation": "床位区红色呼叫按钮"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-data-outlet",
+      "word": "Bedspace data outlet",
+      "translation": "床位区数据接口"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-wall-mounted-examination-light",
+      "word": "Bedspace wall-mounted examination light",
+      "translation": "床位区壁挂检查灯"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-rail-end-cap",
+      "word": "Bedspace rail end cap",
+      "translation": "床位区横轨端盖"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-rail-mounting-bracket",
+      "word": "Bedspace rail mounting bracket",
+      "translation": "床位区横轨固定支架"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-tubing-hook",
+      "word": "Bedspace tubing hook",
+      "translation": "床位区管线挂钩"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-inpatient-bed-mattress",
+      "word": "Inpatient bed mattress",
+      "translation": "住院病床床垫"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-mattress-seam",
+      "word": "Bedspace mattress seam",
+      "translation": "床位区床垫缝线"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-fitted-sheet",
+      "word": "Bedspace fitted sheet",
+      "translation": "床位区床笠"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-blanket-hem",
+      "word": "Bedspace blanket hem",
+      "translation": "床位区毯子下摆"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-mattress-corner",
+      "word": "Bedspace mattress corner",
+      "translation": "床位区床垫角"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-mattress-cover",
+      "word": "Bedspace mattress cover",
+      "translation": "床位区床垫外罩"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-upper-rail-release",
+      "word": "Bedspace upper rail release",
+      "translation": "床位区上侧护栏释放扣"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bedding-tuck",
+      "word": "Bedspace bedding tuck",
+      "translation": "床位区床单收边"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-mattress-piping",
+      "word": "Bedspace mattress piping",
+      "translation": "床位区床垫滚边"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-hydraulic-lift-column",
+      "word": "Bedspace hydraulic lift column",
+      "translation": "床位区液压升降柱"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-lift-linkage",
+      "word": "Bedspace lift linkage",
+      "translation": "床位区升降连杆"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-caster-brake-pedal",
+      "word": "Bedspace caster brake pedal",
+      "translation": "床位区脚轮刹车踏板"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-rear-caster-wheel",
+      "word": "Bedspace rear caster wheel",
+      "translation": "床位区后侧脚轮"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-brake-linkage",
+      "word": "Bedspace brake linkage",
+      "translation": "床位区制动连杆"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bed-height-control",
+      "word": "Bedspace bed-height control",
+      "translation": "床位区床高调节器"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-hand-control",
+      "word": "Bedspace hand control",
+      "translation": "床位区手持调节器"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-control-cable",
+      "word": "Bedspace control cable",
+      "translation": "床位区控制线缆"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-chassis-guard",
+      "word": "Bedspace chassis guard",
+      "translation": "床位区底盘护板"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-central-brake-bar",
+      "word": "Bedspace central brake bar",
+      "translation": "床位区中央刹车杆"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bed-support-foot",
+      "word": "Bedspace bed-support foot",
+      "translation": "床位区床架支脚"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-actuator-housing",
+      "word": "Bedspace actuator housing",
+      "translation": "床位区驱动器外壳"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-monitor-control-knob",
+      "word": "Bedspace monitor control knob",
+      "translation": "床位区监护仪旋钮"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-pump-clamp",
+      "word": "Bedspace pump clamp",
+      "translation": "床位区输液泵夹"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-pump-pole-bracket",
+      "word": "Bedspace pump pole bracket",
+      "translation": "床位区输液泵杆支架"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-sensor-lead",
+      "word": "Bedspace sensor lead",
+      "translation": "床位区传感器导线"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-lead-connector",
+      "word": "Bedspace lead connector",
+      "translation": "床位区导线接头"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-wall-diagnostic-unit",
+      "word": "Bedspace wall diagnostic unit",
+      "translation": "床位区墙挂诊断设备"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-diagnostic-display",
+      "word": "Bedspace diagnostic display",
+      "translation": "床位区诊断设备显示窗"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-equipment-handle",
+      "word": "Bedspace equipment handle",
+      "translation": "床位区设备提手"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-cabinet-plinth",
+      "word": "Bedspace cabinet plinth",
+      "translation": "床位区床旁柜底座"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-tumbler-rim",
+      "word": "Bedspace tumbler rim",
+      "translation": "床位区水杯杯口"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bedside-tray",
+      "word": "Bedspace bedside tray",
+      "translation": "床位区床旁托盘"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-tissue-box",
+      "word": "Bedspace tissue box",
+      "translation": "床位区纸巾盒"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-tissue-opening",
+      "word": "Bedspace tissue opening",
+      "translation": "床位区纸巾抽口"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bedside-carafe",
+      "word": "Bedspace bedside carafe",
+      "translation": "床位区床旁玻璃壶"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-cabinet-handle-recess",
+      "word": "Bedspace cabinet handle recess",
+      "translation": "床位区柜门凹槽拉手"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-cupboard-seam",
+      "word": "Bedspace cupboard seam",
+      "translation": "床位区床旁柜门缝"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-bedside-wheel",
+      "word": "Bedspace bedside wheel",
+      "translation": "床位区床旁柜脚轮"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-wall-shelf",
+      "word": "Bedspace wall shelf",
+      "translation": "床位区墙面小搁板"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-shelf-bracket",
+      "word": "Bedspace shelf bracket",
+      "translation": "床位区搁板托架"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-tabletop-grain",
+      "word": "Bedspace tabletop grain",
+      "translation": "床位区柜台木纹"
+    },
+    {
+      "id": "hospital-inpatient-bedspace-bedspace-corridor-office-chair",
+      "word": "Bedspace corridor office chair",
+      "translation": "床位区走廊办公椅"
+    }
+  ],
+  "portals": [
+    {
+      "id": "enter-ward-nursing-station",
+      "label": "Explore the ward nursing station",
+      "translation": "探索病区护士站",
+      "childSceneId": "ward-nursing-station",
+      "sourceVisualRegion": "portal-ward-nursing-station",
+      "x": 294,
+      "y": 314,
+      "width": 80,
+      "height": 55,
+      "enterScale": 3.1
+    }
+  ]
+}

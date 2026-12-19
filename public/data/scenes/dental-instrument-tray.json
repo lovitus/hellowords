@@ -1,0 +1,866 @@
+{
+  "id": "dental-instrument-tray",
+  "title": "Dental instrument tray",
+  "translation": "牙科器械托盘",
+  "subtitle": "Examine the mirror, probe, cotton pliers and supplies on a lined dental tray",
+  "asset": "/scenes/dental-instrument-tray-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "dental-operatory",
+  "portraitOverviewLabelIds": [
+    "dental-instrument-tray-mouth-mirror",
+    "dental-instrument-tray-gauze-pad"
+  ],
+  "visualRegions": [
+    {
+      "id": "dental-instrument-tray-region-mouth-mirror",
+      "description": "Round silver reflecting surface on the head of the top instrument.",
+      "kind": "object",
+      "x": 903,
+      "y": 147,
+      "width": 89,
+      "height": 82
+    },
+    {
+      "id": "dental-instrument-tray-region-mirror-handle",
+      "description": "Cylindrical metal handle on the left of the upper instrument.",
+      "kind": "part",
+      "x": 225,
+      "y": 207,
+      "width": 86,
+      "height": 24
+    },
+    {
+      "id": "dental-instrument-tray-region-knurled-grip",
+      "description": "Crosshatched metal gripping surface on the mirror handle.",
+      "kind": "part",
+      "x": 502,
+      "y": 204,
+      "width": 80,
+      "height": 28
+    },
+    {
+      "id": "dental-instrument-tray-region-mirror-shank",
+      "description": "Slim polished shaft between the mirror handle and its head.",
+      "kind": "part",
+      "x": 733,
+      "y": 214,
+      "width": 43,
+      "height": 9
+    },
+    {
+      "id": "dental-instrument-tray-region-mirror-rim",
+      "description": "Narrow metal ring bordering the reflective disc at its top edge.",
+      "kind": "part",
+      "x": 938,
+      "y": 104,
+      "width": 19,
+      "height": 7
+    },
+    {
+      "id": "dental-instrument-tray-region-periodontal-probe",
+      "description": "Second horizontal metal instrument beneath the mirror, with a banded working end.",
+      "kind": "object",
+      "x": 545,
+      "y": 356,
+      "width": 81,
+      "height": 25
+    },
+    {
+      "id": "dental-instrument-tray-region-probe-shank",
+      "description": "Smooth narrow shaft just before the upward bend of the probe.",
+      "kind": "part",
+      "x": 811,
+      "y": 364,
+      "width": 38,
+      "height": 7
+    },
+    {
+      "id": "dental-instrument-tray-region-depth-markings",
+      "description": "First black band on the short downward slope of the probe.",
+      "kind": "part",
+      "x": 948,
+      "y": 354,
+      "width": 8,
+      "height": 8
+    },
+    {
+      "id": "dental-instrument-tray-region-probe-tip",
+      "description": "Fine terminal end below the last dark band on the probe.",
+      "kind": "part",
+      "x": 1006,
+      "y": 414,
+      "width": 8,
+      "height": 9
+    },
+    {
+      "id": "dental-instrument-tray-region-cotton-pliers",
+      "description": "Broad flat body of the angled tweezers below the probe.",
+      "kind": "object",
+      "x": 247,
+      "y": 515,
+      "width": 110,
+      "height": 29
+    },
+    {
+      "id": "dental-instrument-tray-region-ridged-grip",
+      "description": "Row of upright grooves on the near arm of the tweezers.",
+      "kind": "part",
+      "x": 490,
+      "y": 516,
+      "width": 75,
+      "height": 34
+    },
+    {
+      "id": "dental-instrument-tray-region-tweezer-arm",
+      "description": "Upper metal arm separated from the lower arm by a strip of visible liner.",
+      "kind": "part",
+      "x": 792,
+      "y": 496,
+      "width": 63,
+      "height": 11
+    },
+    {
+      "id": "dental-instrument-tray-region-angled-jaw",
+      "description": "Sloping lower jaw of the tweezers just before its pointed end.",
+      "kind": "part",
+      "x": 994,
+      "y": 552,
+      "width": 8,
+      "height": 9
+    },
+    {
+      "id": "dental-instrument-tray-region-saliva-ejector",
+      "description": "Curved clear suction tube across the bottom of the tray.",
+      "kind": "object",
+      "x": 556,
+      "y": 654,
+      "width": 100,
+      "height": 24
+    },
+    {
+      "id": "dental-instrument-tray-region-suction-tip",
+      "description": "Solid green collar at the base of the slotted suction cap.",
+      "kind": "part",
+      "x": 943,
+      "y": 700,
+      "width": 24,
+      "height": 27
+    },
+    {
+      "id": "dental-instrument-tray-region-suction-slot",
+      "description": "Dark elongated opening in the green suction cap.",
+      "kind": "part",
+      "x": 980,
+      "y": 713,
+      "width": 18,
+      "height": 10
+    },
+    {
+      "id": "dental-instrument-tray-region-tube-opening",
+      "description": "Open cut end at the left tip of the transparent tube.",
+      "kind": "part",
+      "x": 132,
+      "y": 725,
+      "width": 18,
+      "height": 28
+    },
+    {
+      "id": "dental-instrument-tray-region-cotton-roll",
+      "description": "Top white cylinder in the group of cotton rolls.",
+      "kind": "object",
+      "x": 1240,
+      "y": 132,
+      "width": 78,
+      "height": 36
+    },
+    {
+      "id": "dental-instrument-tray-region-cotton-fibers",
+      "description": "Soft fibrous surface on the lowest white cotton roll.",
+      "kind": "part",
+      "x": 1326,
+      "y": 366,
+      "width": 61,
+      "height": 31
+    },
+    {
+      "id": "dental-instrument-tray-region-roll-end",
+      "description": "Flat circular left face of the third cotton roll from the top.",
+      "kind": "part",
+      "x": 1187,
+      "y": 260,
+      "width": 16,
+      "height": 36
+    },
+    {
+      "id": "dental-instrument-tray-region-gauze-pad",
+      "description": "Top square white pad in the lower-right stack.",
+      "kind": "object",
+      "x": 1270,
+      "y": 557,
+      "width": 106,
+      "height": 81
+    },
+    {
+      "id": "dental-instrument-tray-region-open-weave",
+      "description": "Square spaces between the threads on the right side of the top pad.",
+      "kind": "part",
+      "x": 1389,
+      "y": 625,
+      "width": 57,
+      "height": 56
+    },
+    {
+      "id": "dental-instrument-tray-region-gauze-layers",
+      "description": "Separate horizontal gauze edges along the bottom of the stack.",
+      "kind": "part",
+      "x": 1304,
+      "y": 740,
+      "width": 118,
+      "height": 20
+    },
+    {
+      "id": "dental-instrument-tray-region-instrument-tray",
+      "description": "Exposed silver body of the tray along its left side.",
+      "kind": "object",
+      "x": 34,
+      "y": 465,
+      "width": 22,
+      "height": 96
+    },
+    {
+      "id": "dental-instrument-tray-region-tray-liner",
+      "description": "Open teal liner above the mirror handle.",
+      "kind": "object",
+      "x": 453,
+      "y": 89,
+      "width": 127,
+      "height": 57
+    },
+    {
+      "id": "dental-instrument-tray-region-countertop",
+      "description": "Exposed light speckled counter outside the tray at the lower right.",
+      "kind": "object",
+      "x": 1565,
+      "y": 833,
+      "width": 29,
+      "height": 47
+    },
+    {
+      "id": "dental-instrument-tray-region-rolled-rim",
+      "description": "Bright rolled silver lip along the bottom edge of the tray.",
+      "kind": "part",
+      "x": 298,
+      "y": 866,
+      "width": 77,
+      "height": 11
+    },
+    {
+      "id": "dental-instrument-tray-region-tray-wall",
+      "description": "Upright silver inner wall above the top edge of the liner.",
+      "kind": "part",
+      "x": 764,
+      "y": 34,
+      "width": 81,
+      "height": 16
+    },
+    {
+      "id": "dental-instrument-tray-region-rounded-corner",
+      "description": "Curved metal at the upper left joining the top and side of the tray.",
+      "kind": "part",
+      "x": 68,
+      "y": 63,
+      "width": 15,
+      "height": 21
+    },
+    {
+      "id": "dental-instrument-tray-region-embossed-pattern",
+      "description": "Repeating small raised impressions on the teal liner below the tube.",
+      "kind": "part",
+      "x": 354,
+      "y": 767,
+      "width": 93,
+      "height": 39
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "dental-instrument-tray-zone-mirror",
+      "title": "Mouth mirror",
+      "translation": "口镜",
+      "description": "Trace the mirror from its crosshatched handle to the round reflecting head.",
+      "x": 118,
+      "y": 90,
+      "width": 922,
+      "height": 198,
+      "targetScale": 2.3,
+      "labelIds": [
+        "dental-instrument-tray-mouth-mirror",
+        "dental-instrument-tray-mirror-handle",
+        "dental-instrument-tray-knurled-grip",
+        "dental-instrument-tray-mirror-shank",
+        "dental-instrument-tray-mirror-rim"
+      ]
+    },
+    {
+      "id": "dental-instrument-tray-zone-probe",
+      "title": "Periodontal probe",
+      "translation": "牙周探针",
+      "description": "Follow the narrow shaft to the dark depth markings near its fine tip.",
+      "x": 122,
+      "y": 310,
+      "width": 923,
+      "height": 132,
+      "targetScale": 2.65,
+      "labelIds": [
+        "dental-instrument-tray-periodontal-probe",
+        "dental-instrument-tray-probe-shank",
+        "dental-instrument-tray-depth-markings",
+        "dental-instrument-tray-probe-tip"
+      ]
+    },
+    {
+      "id": "dental-instrument-tray-zone-pliers",
+      "title": "Cotton pliers",
+      "translation": "牙科棉镊",
+      "description": "Inspect the grip and the two arms of the angled cotton pliers.",
+      "x": 121,
+      "y": 464,
+      "width": 938,
+      "height": 140,
+      "targetScale": 2.55,
+      "labelIds": [
+        "dental-instrument-tray-cotton-pliers",
+        "dental-instrument-tray-ridged-grip",
+        "dental-instrument-tray-tweezer-arm",
+        "dental-instrument-tray-angled-jaw"
+      ]
+    },
+    {
+      "id": "dental-instrument-tray-zone-suction",
+      "title": "Saliva ejector",
+      "translation": "吸唾管",
+      "description": "Follow the clear tube from its open end to the slotted green suction tip.",
+      "x": 110,
+      "y": 625,
+      "width": 951,
+      "height": 159,
+      "targetScale": 2.45,
+      "labelIds": [
+        "dental-instrument-tray-saliva-ejector",
+        "dental-instrument-tray-suction-tip",
+        "dental-instrument-tray-suction-slot",
+        "dental-instrument-tray-tube-opening"
+      ]
+    },
+    {
+      "id": "dental-instrument-tray-zone-cotton-and-gauze",
+      "title": "Cotton rolls and gauze",
+      "translation": "棉卷与纱布",
+      "description": "Compare the round ends and fibers of the rolls with the open weave of the square pads.",
+      "x": 1128,
+      "y": 86,
+      "width": 377,
+      "height": 714,
+      "targetScale": 2.1,
+      "labelIds": [
+        "dental-instrument-tray-cotton-roll",
+        "dental-instrument-tray-cotton-fibers",
+        "dental-instrument-tray-roll-end",
+        "dental-instrument-tray-gauze-pad",
+        "dental-instrument-tray-open-weave",
+        "dental-instrument-tray-gauze-layers"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/dental-instrument-tray-v1.jpg",
+    "reviewedAssetSha256": "3eca5bbec50be594666b58f26b262c1b5e57e1d6f8bfd2078c17734575708289",
+    "rationale": "The mouth mirror, banded periodontal probe and angled cotton pliers occupy separate rows. The translucent suction tube has a green slotted tip. The cotton rolls show cut ends and fibers, while the square gauze pads have an open weave and layered edges. The photograph shows neither a patient nor a clinical finding. Tooth sensitivity, bleeding gums and tooth decay are available through the word index.",
+    "previousLabelCount": 33,
+    "retainedLabelCount": 30,
+    "removedLabelCount": 3,
+    "removedExamples": [
+      "tooth sensitivity",
+      "bleeding gums",
+      "tooth decay"
+    ]
+  },
+  "labels": [
+    {
+      "id": "dental-instrument-tray-mouth-mirror",
+      "word": "mouth mirror",
+      "translation": "口镜",
+      "x": 946,
+      "y": 188,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-instrument-tray-region-mouth-mirror",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-mirror-handle",
+      "word": "mirror handle",
+      "translation": "口镜柄",
+      "x": 266,
+      "y": 219,
+      "priority": 2.01,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-instrument-tray-region-mirror-handle",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-knurled-grip",
+      "word": "knurled grip",
+      "translation": "滚花握柄",
+      "x": 543,
+      "y": 219,
+      "priority": 4.01,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-instrument-tray-region-knurled-grip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-mirror-shank",
+      "word": "mirror shank",
+      "translation": "口镜连接杆",
+      "x": 755,
+      "y": 219,
+      "priority": 3.01,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-instrument-tray-region-mirror-shank",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-mirror-rim",
+      "word": "mirror rim",
+      "translation": "镜面边框",
+      "x": 947,
+      "y": 107,
+      "priority": 5.01,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-instrument-tray-region-mirror-rim",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-periodontal-probe",
+      "word": "periodontal probe",
+      "translation": "牙周探针",
+      "x": 585,
+      "y": 369,
+      "priority": 1.03,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-instrument-tray-region-periodontal-probe",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-probe-shank",
+      "word": "probe shank",
+      "translation": "探针连接杆",
+      "x": 832,
+      "y": 367,
+      "priority": 3.02,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-instrument-tray-region-probe-shank",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-depth-markings",
+      "word": "depth markings",
+      "translation": "深度刻度",
+      "x": 952,
+      "y": 358,
+      "priority": 4.02,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-instrument-tray-region-depth-markings",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-probe-tip",
+      "word": "probe tip",
+      "translation": "探针尖端",
+      "x": 1009,
+      "y": 418,
+      "priority": 5.02,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-instrument-tray-region-probe-tip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-cotton-pliers",
+      "word": "cotton pliers",
+      "translation": "牙科棉镊",
+      "x": 300,
+      "y": 530,
+      "priority": 1.02,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-instrument-tray-region-cotton-pliers",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-ridged-grip",
+      "word": "ridged grip",
+      "translation": "条纹握柄",
+      "x": 526,
+      "y": 534,
+      "priority": 2.02,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-instrument-tray-region-ridged-grip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-tweezer-arm",
+      "word": "tweezer arm",
+      "translation": "镊臂",
+      "x": 832,
+      "y": 502,
+      "priority": 4.03,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-instrument-tray-region-tweezer-arm",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-angled-jaw",
+      "word": "angled jaw",
+      "translation": "弯头镊尖",
+      "x": 998,
+      "y": 557,
+      "priority": 3.03,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-instrument-tray-region-angled-jaw",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-saliva-ejector",
+      "word": "saliva ejector",
+      "translation": "吸唾管",
+      "x": 606,
+      "y": 663,
+      "priority": 1.04,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-instrument-tray-region-saliva-ejector",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-suction-tip",
+      "word": "suction tip",
+      "translation": "吸引头",
+      "x": 953,
+      "y": 713,
+      "priority": 2.03,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-instrument-tray-region-suction-tip",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-suction-slot",
+      "word": "suction slot",
+      "translation": "吸引槽孔",
+      "x": 988,
+      "y": 717,
+      "priority": 5.03,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-instrument-tray-region-suction-slot",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-tube-opening",
+      "word": "tube opening",
+      "translation": "管口",
+      "x": 140,
+      "y": 739,
+      "priority": 3.04,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-instrument-tray-region-tube-opening",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-cotton-roll",
+      "word": "cotton roll",
+      "translation": "棉卷",
+      "x": 1280,
+      "y": 150,
+      "priority": 1.05,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-instrument-tray-region-cotton-roll",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-cotton-fibers",
+      "word": "cotton fibers",
+      "translation": "棉纤维",
+      "x": 1354,
+      "y": 382,
+      "priority": 3.05,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-instrument-tray-region-cotton-fibers",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-roll-end",
+      "word": "roll end",
+      "translation": "棉卷端面",
+      "x": 1195,
+      "y": 278,
+      "priority": 4.04,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-instrument-tray-region-roll-end",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-gauze-pad",
+      "word": "gauze pad",
+      "translation": "纱布块",
+      "x": 1320,
+      "y": 598,
+      "priority": 1.001,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-instrument-tray-region-gauze-pad",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-open-weave",
+      "word": "open weave",
+      "translation": "疏松织纹",
+      "x": 1420,
+      "y": 652,
+      "priority": 3.06,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-instrument-tray-region-open-weave",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-gauze-layers",
+      "word": "gauze layers",
+      "translation": "纱布层",
+      "x": 1361,
+      "y": 750,
+      "priority": 2.04,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-instrument-tray-region-gauze-layers",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-instrument-tray",
+      "word": "instrument tray",
+      "translation": "器械托盘",
+      "x": 45,
+      "y": 515,
+      "priority": 1.06,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-instrument-tray-region-instrument-tray",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-tray-liner",
+      "word": "tray liner",
+      "translation": "托盘衬垫",
+      "x": 518,
+      "y": 116,
+      "priority": 1.07,
+      "minLevel": 0,
+      "sourceVisualRegion": "dental-instrument-tray-region-tray-liner",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-countertop",
+      "word": "countertop",
+      "translation": "台面",
+      "x": 1580,
+      "y": 859,
+      "priority": 2.05,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-instrument-tray-region-countertop",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-rolled-rim",
+      "word": "rolled rim",
+      "translation": "卷边",
+      "x": 331,
+      "y": 871,
+      "priority": 2.06,
+      "minLevel": 1,
+      "sourceVisualRegion": "dental-instrument-tray-region-rolled-rim",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-tray-wall",
+      "word": "tray wall",
+      "translation": "托盘侧壁",
+      "x": 803,
+      "y": 41,
+      "priority": 4.05,
+      "minLevel": 3,
+      "sourceVisualRegion": "dental-instrument-tray-region-tray-wall",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-rounded-corner",
+      "word": "rounded corner",
+      "translation": "圆角",
+      "x": 75,
+      "y": 74,
+      "priority": 3.07,
+      "minLevel": 2,
+      "sourceVisualRegion": "dental-instrument-tray-region-rounded-corner",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "dental-instrument-tray-embossed-pattern",
+      "word": "embossed pattern",
+      "translation": "压花纹理",
+      "x": 398,
+      "y": 785,
+      "priority": 5.04,
+      "minLevel": 4,
+      "sourceVisualRegion": "dental-instrument-tray-region-embossed-pattern",
+      "semanticRealmId": "body-daily-life"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "dental-instrument-tray-tooth-sensitivity",
+      "word": "tooth sensitivity",
+      "translation": "牙齿敏感"
+    },
+    {
+      "id": "dental-instrument-tray-toothache",
+      "word": "toothache",
+      "translation": "牙痛"
+    },
+    {
+      "id": "dental-instrument-tray-sore-gums",
+      "word": "sore gums",
+      "translation": "牙龈疼痛"
+    },
+    {
+      "id": "dental-instrument-tray-bleeding-gums",
+      "word": "bleeding gums",
+      "translation": "牙龈出血"
+    },
+    {
+      "id": "dental-instrument-tray-tooth-decay",
+      "word": "tooth decay",
+      "translation": "龋齿"
+    },
+    {
+      "id": "dental-instrument-tray-chipped-tooth",
+      "word": "chipped tooth",
+      "translation": "牙齿缺损"
+    },
+    {
+      "id": "dental-instrument-tray-loose-tooth",
+      "word": "loose tooth",
+      "translation": "牙齿松动"
+    },
+    {
+      "id": "dental-instrument-tray-dry-mouth",
+      "word": "dry mouth",
+      "translation": "口干"
+    },
+    {
+      "id": "dental-instrument-tray-bad-breath",
+      "word": "bad breath",
+      "translation": "口臭"
+    },
+    {
+      "id": "dental-instrument-tray-gumline",
+      "word": "gumline",
+      "translation": "龈缘"
+    },
+    {
+      "id": "dental-instrument-tray-enamel",
+      "word": "enamel",
+      "translation": "牙釉质"
+    },
+    {
+      "id": "dental-instrument-tray-plaque",
+      "word": "plaque",
+      "translation": "牙菌斑"
+    },
+    {
+      "id": "dental-instrument-tray-tartar",
+      "word": "tartar",
+      "translation": "牙结石"
+    },
+    {
+      "id": "dental-instrument-tray-molar",
+      "word": "molar",
+      "translation": "磨牙"
+    },
+    {
+      "id": "dental-instrument-tray-wisdom-tooth",
+      "word": "wisdom tooth",
+      "translation": "智齿"
+    },
+    {
+      "id": "dental-instrument-tray-dental-checkup",
+      "word": "dental checkup",
+      "translation": "口腔检查"
+    },
+    {
+      "id": "dental-instrument-tray-dental-cleaning",
+      "word": "dental cleaning",
+      "translation": "洁牙"
+    },
+    {
+      "id": "dental-instrument-tray-filling",
+      "word": "filling",
+      "translation": "补牙填充物"
+    },
+    {
+      "id": "dental-instrument-tray-dental-crown",
+      "word": "dental crown",
+      "translation": "牙冠修复体"
+    },
+    {
+      "id": "dental-instrument-tray-local-anesthetic",
+      "word": "local anesthetic",
+      "translation": "局部麻醉药"
+    },
+    {
+      "id": "dental-instrument-tray-numbness",
+      "word": "numbness",
+      "translation": "麻木感"
+    },
+    {
+      "id": "dental-instrument-tray-pressure",
+      "word": "pressure",
+      "translation": "压迫感"
+    },
+    {
+      "id": "dental-instrument-tray-gag-reflex",
+      "word": "gag reflex",
+      "translation": "咽反射"
+    },
+    {
+      "id": "dental-instrument-tray-dental-floss",
+      "word": "dental floss",
+      "translation": "牙线"
+    },
+    {
+      "id": "dental-instrument-tray-soft-toothbrush",
+      "word": "soft toothbrush",
+      "translation": "软毛牙刷"
+    },
+    {
+      "id": "dental-instrument-tray-fluoride-toothpaste",
+      "word": "fluoride toothpaste",
+      "translation": "含氟牙膏"
+    },
+    {
+      "id": "dental-instrument-tray-follow-up-visit",
+      "word": "follow-up visit",
+      "translation": "复诊"
+    },
+    {
+      "id": "dental-instrument-tray-dental-hygienist",
+      "word": "dental hygienist",
+      "translation": "牙科保健师"
+    }
+  ],
+  "portals": []
+}

@@ -13,37 +13,40 @@ const readJson = async <T>(name: string): Promise<T> => JSON.parse(await readFil
 interface Scene {
   id: string; parentId: string; asset: string; width: number; height: number;
   labels: readonly { id: string; word: string; x: number; y: number; minLevel: number; sourceVisualRegion: string }[];
+  relatedWords: readonly { id: string; word: string }[];
   visualRegions: readonly { id: string; x: number; y: number; width: number; height: number }[];
   detailZones: readonly { id: string; labelIds: readonly string[] }[];
   portals: readonly unknown[];
   anchorAudit: { status: string; policy: string; reviewedAsset: string; reviewedAssetSha256: string; retainedLabelCount: number; removedLabelCount: number; previousLabelCount: number };
 }
 
-test("the walk-in cooler grounds 144 distinct visible terms in six inspectable zones", async () => {
+test("the walk-in cooler separates photographed objects from index vocabulary across six zones", async () => {
   const scene = await readJson<Scene>("supermarket-walk-in-cooler.json");
   assert.equal(scene.id, "supermarket-walk-in-cooler");
   assert.equal(scene.parentId, "supermarket-backroom");
   assert.equal(scene.asset, "/scenes/supermarket-walk-in-cooler-premium-v1.jpg");
   assert.deepEqual([scene.width, scene.height], [1600, 900]);
-  assert.equal(scene.labels.length, 144);
-  assert.equal(new Set(scene.labels.map(({ word }) => word)).size, 144);
+  const vocabulary = [...scene.labels, ...scene.relatedWords];
+  assert.equal(vocabulary.length, 144);
+  assert.equal(new Set(vocabulary.map(({ word }) => word)).size, 144);
+  assert.equal(new Set(vocabulary.map(({ id }) => id)).size, 144);
+  assert.equal(scene.labels.length, 113);
   assert.deepEqual(scene.detailZones.map(({ id, labelIds }) => [id, labelIds.length]), [
-    ["supermarket-walk-in-cooler-zone-dairy-shelving", 24],
-    ["supermarket-walk-in-cooler-zone-produce-shelving", 24],
-    ["supermarket-walk-in-cooler-zone-mobile-storage", 24],
-    ["supermarket-walk-in-cooler-zone-refrigeration", 24],
-    ["supermarket-walk-in-cooler-zone-cooler-doorway", 24],
-    ["supermarket-walk-in-cooler-zone-room-fabric", 24],
+    ["supermarket-walk-in-cooler-zone-dairy-shelving", 23],
+    ["supermarket-walk-in-cooler-zone-produce-shelving", 20],
+    ["supermarket-walk-in-cooler-zone-mobile-storage", 22],
+    ["supermarket-walk-in-cooler-zone-refrigeration", 16],
+    ["supermarket-walk-in-cooler-zone-cooler-doorway", 19],
+    ["supermarket-walk-in-cooler-zone-room-fabric", 13],
   ]);
   assert.deepEqual(scene.portals, []);
-  assert.equal(scene.anchorAudit.status, "human-verified");
+  assert.equal(scene.anchorAudit.status, "image-reviewed");
   assert.equal(scene.anchorAudit.policy, "visible-object-or-part-only");
-  assert.equal(scene.anchorAudit.retainedLabelCount, 144);
-  assert.equal(scene.anchorAudit.previousLabelCount - scene.anchorAudit.removedLabelCount, 144);
+  assert.equal(scene.anchorAudit.retainedLabelCount, scene.labels.length);
+  assert.equal(scene.anchorAudit.previousLabelCount - scene.anchorAudit.removedLabelCount, scene.labels.length);
 
   const ids = new Set(scene.labels.map(({ id }) => id));
-  assert.equal(ids.size, 144);
-  assert.equal(new Set(scene.detailZones.flatMap(({ labelIds }) => labelIds)).size, 144);
+  assert.deepEqual(new Set(scene.detailZones.flatMap(({ labelIds }) => labelIds)), ids);
   const regions = new Map(scene.visualRegions.map((region) => [region.id, region]));
   for (const label of scene.labels) {
     const region = regions.get(label.sourceVisualRegion);

@@ -1,3 +1,4 @@
+import { setMinimapExpanded } from "./minimap";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const APP = '[data-testid="world-app"]';
@@ -250,19 +251,6 @@ function expectContinuousTransition(
   ).toBe(true);
 }
 
-async function beginColdEntryByWheel(page: Page, app: Locator, hotspot: Locator) {
-  const box = await hotspot.boundingBox();
-  expect(box, "the portal must have a rendered wheel target").not.toBeNull();
-  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
-
-  await expect.poll(async () => {
-    if ((await app.getAttribute("data-transition-state")) === "idle") {
-      await page.mouse.wheel(0, -180);
-    }
-    return app.getAttribute("data-transition-state");
-  }, { intervals: [220], timeout: 8_000 }).toBe("loading");
-}
-
 test("a focused portal names the exact object before entering", async ({ page }, testInfo) => {
   desktopOnly(testInfo.project.name);
   await openWorld(page);
@@ -337,19 +325,56 @@ test("click entry keeps one continuous tiled scene and never mounts page transit
   expectContinuousTransition(snapshots);
 });
 
-test("wheel entry uses the same continuous tile handoff", async ({ page }, testInfo) => {
+test("zooming past the old limit keeps the photograph until the entrance is clicked", async ({ page }, testInfo) => {
   desktopOnly(testInfo.project.name);
   const releasePreparation = await holdPreferredChildPreparation(page, ["city-street"]);
   const app = await openWorld(page);
+  await setMinimapExpanded(page, true);
   await page.locator(
     '[data-testid="scene-minimap-child"][data-target-scene="city-street"]',
   ).click();
   await expect(app).toHaveAttribute("data-scene-id", "city-street");
   await expect(app).toHaveAttribute("data-transition-state", "idle");
-  const { hotspot, target } = await focusedPortalPreview(page);
+  await expect(page.getByTestId("scene-label-layer")).toHaveAttribute("data-motion-frozen", "false");
+  const { hotspot, preview, target } = await focusedPortalPreview(page);
+  const box = await hotspot.boundingBox();
+  expect(box).not.toBeNull();
+  const aim = { x: Math.round(box!.x + box!.width / 2), y: Math.round(box!.y + box!.height / 2) };
+  const objectColors = await page.locator(".scene-art").evaluate((image: HTMLImageElement, point) => {
+    const rect = image.getBoundingClientRect();
+    const x = Math.floor((point.x - rect.left) * image.naturalWidth / rect.width);
+    const y = Math.floor((point.y - rect.top) * image.naturalHeight / rect.height);
+    const sample = document.createElement("canvas");
+    sample.width = sample.height = 5;
+    const ctx = sample.getContext("2d")!;
+    ctx.drawImage(image, x - 2, y - 2, 5, 5, 0, 0, 5, 5);
+    const pixels = ctx.getImageData(0, 0, 5, 5).data;
+    return Array.from({ length: 25 }, (_, i) => Array.from(pixels.slice(i * 4, i * 4 + 4)));
+  }, aim);
+  await page.mouse.move(aim.x, aim.y);
+  // A scene handoff consumes trackpad inertia until the first quiet interval.
+  await page.waitForTimeout(240);
+  for (let i = 0; i < 29; i++) {
+    await page.mouse.wheel(0, -240);
+    await nextPaint(page);
+  }
+  await expect(app).toHaveAttribute("data-scene-id", "city-street");
+  await expect(app).toHaveAttribute("data-transition-state", "idle");
+  await expect.poll(async () => Number(await page.locator(".scene-surface").getAttribute("data-scene-scale"))).toBeGreaterThan(12);
+  const crop = page.locator(".magnified-scene-art");
+  await expect(crop).toBeVisible();
+  const photoPixel = await crop.evaluate((element: HTMLCanvasElement, point) => {
+    const rect = element.getBoundingClientRect();
+    const x = Math.floor((point.x - rect.left) * element.width / rect.width);
+    const y = Math.floor((point.y - rect.top) * element.height / rect.height);
+    return Array.from(element.getContext("2d")!.getImageData(x, y, 1, 1).data);
+  }, aim);
+  expect(objectColors, "deep zoom paints the original object at the pointer").toContainEqual(photoPixel);
+  await expect(preview).toHaveAttribute("data-target-scene", target);
 
   await beginTransitionTrace(page);
-  await beginColdEntryByWheel(page, app, hotspot);
+  await preview.click();
+  await expect(app).toHaveAttribute("data-transition-state", "loading");
   releasePreparation();
   await waitForSettledScene(page, app, target);
   const snapshots = await finishTransitionTrace(page);
@@ -381,15 +406,16 @@ test("a keyboard user can discover a portal target and enter it with Enter or Sp
   desktopOnly(testInfo.project.name);
   for (const activationKey of ["Enter", "Space"]) {
     const app = await openWorld(page);
-    let hotspotReached = false;
-    for (let index = 0; index < 100; index += 1) {
-      await page.keyboard.press("Tab");
-      hotspotReached = await page.evaluate((selector) => document.activeElement?.matches(selector) ?? false, HOTSPOT);
-      if (hotspotReached) break;
-    }
-    expect(hotspotReached, "a portal must be reachable in the natural Tab order").toBe(true);
-
     const hotspot = page.locator(`${HOTSPOT}:focus`);
+    await page.keyboard.press("Tab");
+    const firstTabStop = await page.locator(":focus").elementHandle();
+    while (await hotspot.count() === 0) {
+      await page.keyboard.press("Tab");
+      const wrapped = await firstTabStop.evaluate(element => element === document.activeElement);
+      expect(wrapped, "a portal must be reachable before Tab returns to its first control").toBe(false);
+    }
+    await firstTabStop.dispose();
+
     const target = await targetScene(hotspot);
     const title = await sceneTitle(page, target);
     const preview = page.locator(PREVIEW);

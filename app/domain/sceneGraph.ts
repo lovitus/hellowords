@@ -1,7 +1,7 @@
 import { assertCamera } from "./camera";
 import { LABEL_SEMANTIC_REALMS } from "./labelSemanticStyle";
 import { validateSceneAssetContract } from "./sceneAssets";
-import type { Label, Portal, Scene } from "./types";
+import type { Label, Portal, Scene, SceneWordRole } from "./types";
 
 export type ValidationSeverity = "error" | "warning";
 
@@ -30,6 +30,7 @@ const defaults: Required<SceneGraphValidationOptions> = {
 };
 
 const labelSemanticRealms = new Set<string>(LABEL_SEMANTIC_REALMS);
+const sceneWordRoles = new Set<SceneWordRole>(["scene-related", "process", "concept"]);
 
 /** Validates graph topology and all values consumed by the viewer. */
 export function validateSceneGraph(
@@ -326,6 +327,18 @@ function validateLabels(
       );
     }
   }
+  for (const [index, word] of (scene.relatedWords ?? []).entries()) {
+    const path = `${scenePath}.relatedWords[${index}]`;
+    validateUniqueId(issues, word.id, ids, `${path}.id`, "related-word");
+    requireText(issues, word.word, `${path}.word`, "related-word.empty-word");
+    requireText(issues, word.translation, `${path}.translation`, "related-word.empty-translation");
+    if ("x" in word || "y" in word || "priority" in word) {
+      error(issues, "related-word.spatial-fields", path, "Related words cannot carry a spatial placement");
+    }
+    if (word.role !== undefined && !sceneWordRoles.has(word.role)) {
+      error(issues, "related-word.invalid-role", `${path}.role`, `Unknown related-word role: ${word.role}`);
+    }
+  }
 }
 
 function validatePortals(
@@ -350,6 +363,12 @@ function validatePortals(
     }
     for (const key of ["width", "height"] as const) {
       requirePositive(issues, portal[key], `${path}.${key}`);
+    }
+    const marker = portal.portraitMarker;
+    if (marker && (!inRange(marker.x, portal.x, portal.x + portal.width)
+      || !inRange(marker.y, portal.y, portal.y + portal.height))) {
+      error(issues, "portal.marker-out-of-bounds", `${path}.portraitMarker`,
+        "The portrait button must lie inside its entrance");
     }
     for (const key of ["enterScale", "exitScale"] as const) {
       if (portal[key] !== undefined) {
@@ -469,7 +488,7 @@ function validateUniqueId(
   id: string,
   ids: Set<string>,
   path: string,
-  kind: "label" | "portal" | "detail-zone",
+  kind: "label" | "portal" | "detail-zone" | "related-word",
 ): void {
   if (!nonEmpty(id)) {
     error(issues, `${kind}.empty-id`, path, `${kind} id cannot be empty`);

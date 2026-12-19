@@ -23,6 +23,7 @@ interface RuntimeScene {
   id: string;
   parentId: string | null;
   asset: string;
+  assets?: { overview?: { src: string } };
   labels: Array<{ id: string; lexemeId?: string; sourceVisualRegion?: string }>;
   portals: Array<{ id: string; childSceneId: string }>;
 }
@@ -105,7 +106,8 @@ async function auditCurrentScene(
 ): Promise<SceneRuntimeResult> {
   const art = page.locator(".viewer-shell:not([data-phase]) .scene-art");
   await expect(art).toHaveCount(1);
-  await expect(art).toHaveAttribute("src", scene.asset);
+  const expectedPhoto = mode === "desktop" && scene.assets?.overview ? scene.assets.overview.src : scene.asset;
+  await expect(art).toHaveAttribute("src", expectedPhoto);
   const image = await art.evaluate((element: HTMLImageElement) => ({
     complete: element.complete,
     width: element.naturalWidth,
@@ -189,7 +191,7 @@ async function auditCurrentScene(
 
   return {
     id: scene.id,
-    asset: scene.asset,
+    asset: new URL(image.src).pathname,
     decodedWidth: image.width,
     decodedHeight: image.height,
     authoredLabelCount: scene.labels.length,
@@ -340,7 +342,7 @@ async function runTreeAudit(
       : { forbiddenUi: [], maxActiveShells: 1, sawForwardActiveTile: false, sawBackActiveTile: true };
     const returnRequests = sceneRequests.slice(requestsBeforeReturn);
     const parentRefetches = returnRequests.filter((pathname) => (
-      pathname === `/data/scenes/${sceneId}.json` || pathname === scene!.asset
+      pathname === `/data/scenes/${sceneId}.json` || pathname === scene!.asset || pathname === scene!.assets?.overview?.src
     ));
     if (mode === "desktop") {
       expect(backTrace.forbiddenUi, `${childSceneId} -> ${sceneId} must stay continuous`).toEqual([]);

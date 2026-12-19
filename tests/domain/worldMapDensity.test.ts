@@ -7,7 +7,7 @@ import sharpModule from "sharp";
 import {
   buildPortalCueProtectedRegions,
   computeSceneLabelLayout,
-  maximumSceneCameraScale,
+  sceneDetailScale,
   type Scene,
   type SceneLabelCamera,
   type SceneLabelLayoutItem,
@@ -25,6 +25,12 @@ const expectedLodCounts = { 0: 202, 1: 446, 2: 456, 3: 172, 4: 13 } as const;
 const minimumExplorationCoverage = 0.9;
 
 const expectedAssets = {
+  overview: {
+    src: "/scenes/world-mega-atlas-1664-v21.jpg",
+    width: 1_664,
+    height: 632,
+    sha256: "a9703b7fb48b87aac2b5bb5c27e6944cd417dcd5834887639ad13079bbe92d51",
+  },
   base: {
     src: "/scenes/world-mega-atlas-2604-v21.jpg",
     width: 2_604,
@@ -48,12 +54,12 @@ const expectedPortals = [
   {
     childSceneId: "city-street",
     sourceVisualRegion: "portal-enter-city",
-    rectangle: { x: 1_808, y: 20, width: 200, height: 150 },
+    rectangle: { x: 1_968, y: 59, width: 84, height: 64 },
   },
   {
     childSceneId: "city-park",
     sourceVisualRegion: "portal-enter-nature",
-    rectangle: { x: 1_740, y: 510, width: 480, height: 360 },
+    rectangle: { x: 2_078, y: 521, width: 84, height: 40 },
   },
   {
     childSceneId: "community-garden",
@@ -63,7 +69,7 @@ const expectedPortals = [
   {
     childSceneId: "school-campus",
     sourceVisualRegion: "portal-enter-school-campus",
-    rectangle: { x: 600, y: 300, width: 200, height: 100 },
+    rectangle: { x: 120, y: 60, width: 100, height: 76 },
   },
   {
     childSceneId: "supermarket-grocery",
@@ -178,7 +184,7 @@ function explorationScales(maximumScale: number): readonly number[] {
 function explorationCameras(scene: Scene, viewport: SceneLabelViewport): readonly SceneLabelCamera[] {
   const fit = Math.min(viewport.width / scene.width, viewport.height / scene.height);
   const margin = Math.min(viewport.width, viewport.height) * 0.18;
-  return explorationScales(maximumSceneCameraScale(fit)).flatMap((scale) => {
+  return explorationScales(sceneDetailScale(fit)).flatMap((scale) => {
     const effectiveScale = fit * scale;
     const horizontalTranslations = sampleCameraAxis(
       viewport.width,
