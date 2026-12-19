@@ -17,7 +17,9 @@ permissions:
 
 env:
   BASELINE: b06eb6fa4ad621cf4cfad547d3934a3914acaca5
-  PRODUCT: ${{ inputs.candidate || github.sha }}
+  # The control repository is only a workflow host. Keep the product commit
+  # frozen across push-triggered runs so all jobs validate the same candidate.
+  PRODUCT: 273bea0
 
 jobs:
   baseline-red:
