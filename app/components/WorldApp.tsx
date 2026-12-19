@@ -417,6 +417,15 @@ export function WorldApp() {
   const selectedWord = wordDock?.kind === "word" ? wordDock.word : null;
   const pointDock = wordDock?.kind === "point" ? wordDock : null;
   const selectedLabel = selectedWord && isSpatialWord(selectedWord) ? selectedWord : null;
+  const selectedLabelZone = selectedLabel
+    ? scene?.detailZones?.find((zone) => zone.labelIds.includes(selectedLabel.id)) ?? null
+    : null;
+  const wordDockContext = selectedWord
+    ? [
+      scene?.translation ?? scene?.title,
+      selectedLabelZone?.translation ?? selectedLabelZone?.title,
+    ].filter(Boolean).join(" · ")
+    : "";
   const [sceneContinuityView, setSceneContinuityView] = useState<SceneContinuityView | undefined>();
   const [continuousTransitionActive, setContinuousTransitionActive] = useState(false);
   const [viewportMotionFrozen, setViewportMotionFrozen] = useState(false);
@@ -625,7 +634,12 @@ export function WorldApp() {
     portal?: Portal,
   ): false | "warm" | "cold" => {
     if (navigationPhaseRef.current !== "idle") return false;
-    setWordDock(dismissPointChoices);
+    // A scene boundary invalidates every scene-local overlay. Keeping an old
+    // word card or atlas selection through the transition makes the incoming
+    // photograph look like it belongs to the previous scene.
+    setWordDock(null);
+    setSelectedAtlasDistrictId(null);
+    setFocusedAtlasZoneId(null);
     setFocusedSceneDetailZoneId(null);
     closeSceneWordIndex();
     navigationPhaseRef.current = "committing";
@@ -1569,7 +1583,7 @@ export function WorldApp() {
             className="word-dock"
             tabIndex={-1}
             aria-label={`${selectedWord.word} word details`}
-            aria-describedby="word-dock-translation"
+            aria-describedby="word-dock-context word-dock-translation"
           >
             <button
               type="button"
@@ -1589,6 +1603,7 @@ export function WorldApp() {
               <span className={selectedLabel ? "eyebrow word-dock__encounter" : "eyebrow"}>
                 {selectedLabel ? "WORD ENCOUNTER" : "相关词 · 图中未标注"}
               </span>
+              {wordDockContext ? <small id="word-dock-context" className="word-dock__context">{wordDockContext}</small> : null}
               <strong>{selectedWord.word}</strong>
               <p id="word-dock-translation">{selectedWord.translation}</p>
             </div>

@@ -361,6 +361,7 @@ export const scenePractice = {
   ...workflowPractice,
   apartment: { island: ["We eat breakfast at the kitchen island.", "我们在厨房中岛旁吃早餐。"] },
   "outpatient-registration": {
+    ...workflowPractice["outpatient-registration"],
     "printed receipt": ["Can I get a printed receipt for my registration fee?", "能给我一张挂号费的纸质收据吗？"],
   },
   "ward-nursing-station": {
@@ -392,6 +393,7 @@ export const scenePractice = {
     "follow the green arrow": ["Follow the green arrow to the open lane.", "沿绿色箭头走向开放通道。"],
   },
   "office-print-station": {
+    ...workflowPractice["office-print-station"],
     "make a photocopy": ["I need to make a photocopy of this contract.", "我需要把这份合同复印一份。"],
     "print on both sides": ["Please print on both sides to save paper.", "请双面打印以节省纸张。"],
     "paper jam": ["The printer stopped because of a paper jam.", "打印机因为卡纸停了。"],
@@ -425,7 +427,7 @@ export const scenePractice = {
   "tablet-counting-bench": { tablet: picturePractice.tablet },
   "office-building": { monitor: picturePractice.monitor },
   "office-refrigerator-interior": { plate: picturePractice.plate },
-  "security-checkpoint": { frame: picturePractice.frame },
+  "security-checkpoint": { ...workflowPractice["security-checkpoint"], frame: picturePractice.frame },
   "microscope-workstation": { "microscope glass slide": ["The sample is on a microscope glass slide.", "样本在一片显微镜载玻片上。"] },
 };
 

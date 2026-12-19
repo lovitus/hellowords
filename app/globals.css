@@ -2201,6 +2201,17 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
+.word-dock__context {
+  display: block;
+  margin: 2px 0 4px;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
 .word-dock p {
   margin: 7px 0 16px;
   color: var(--sage-dark);

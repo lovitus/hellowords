@@ -74,6 +74,12 @@ export interface LexicalWord {
   readonly subclusterId: string;
 }
 
+interface LexicalSearchRecord {
+  readonly word: LexicalWord;
+  readonly normalizedWord: string;
+  readonly normalizedMeaning: string;
+}
+
 interface RawDescriptor {
   id?: unknown;
   kind?: unknown;
@@ -411,6 +417,7 @@ export class LexicalWorldRepository {
   private readonly documentCache = new Map<string, Promise<LexicalLevelDescriptor>>();
   private readonly shardCache = new Map<string, Promise<LexicalWord[]>>();
   private allWordsPromise: Promise<LexicalWord[]> | null = null;
+  private allWordsSearchIndexPromise: Promise<readonly LexicalSearchRecord[]> | null = null;
 
   constructor(private readonly manifestUrl = DEFAULT_LEXICAL_WORLD_MANIFEST) {}
 
@@ -472,22 +479,21 @@ export class LexicalWorldRepository {
   }
 
   async find(query: string, signal?: AbortSignal): Promise<LexicalWord[]> {
-    const normalized = query.trim().toLocaleLowerCase();
+    const normalized = query.trim().toLowerCase();
     if (!normalized) return [];
-    const words = await this.loadAllWords(signal);
-    return words
-      .filter((word) => (
-        word.word.toLocaleLowerCase().includes(normalized)
-        || word.meaning.toLocaleLowerCase().includes(normalized)
+    const records = await this.loadAllWordsSearchIndex(signal);
+    return records
+      .filter((record) => (
+        record.normalizedWord.includes(normalized)
+        || record.normalizedMeaning.includes(normalized)
       ))
       .sort((left, right) => {
-        const leftWord = left.word.toLocaleLowerCase();
-        const rightWord = right.word.toLocaleLowerCase();
-        return Number(rightWord === normalized) - Number(leftWord === normalized)
-          || Number(rightWord.startsWith(normalized)) - Number(leftWord.startsWith(normalized))
-          || left.rank - right.rank;
+        return Number(right.normalizedWord === normalized) - Number(left.normalizedWord === normalized)
+          || Number(right.normalizedWord.startsWith(normalized)) - Number(left.normalizedWord.startsWith(normalized))
+          || left.word.rank - right.word.rank;
       })
-      .slice(0, 16);
+      .slice(0, 16)
+      .map((record) => record.word);
   }
 
   async resolvePath(word: LexicalWord, signal?: AbortSignal): Promise<readonly LexicalLevelDescriptor[]> {
@@ -560,6 +566,22 @@ export class LexicalWorldRepository {
         });
     }
     return waitFor(this.allWordsPromise, signal);
+  }
+
+  private async loadAllWordsSearchIndex(signal?: AbortSignal): Promise<readonly LexicalSearchRecord[]> {
+    if (!this.allWordsSearchIndexPromise) {
+      this.allWordsSearchIndexPromise = this.loadAllWords()
+        .then((words) => words.map((word) => ({
+          word,
+          normalizedWord: word.word.toLowerCase(),
+          normalizedMeaning: word.meaning.toLowerCase(),
+        })) satisfies LexicalSearchRecord[])
+        .catch((error) => {
+          this.allWordsSearchIndexPromise = null;
+          throw error;
+        });
+    }
+    return waitFor(this.allWordsSearchIndexPromise, signal);
   }
 }
 
