@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 import re
-import sys
 
 
 ROOT = Path(os.environ["RUNNER_TEMP"])
@@ -25,7 +24,7 @@ def flatten(suites):
             for test in spec.get("tests", []):
                 for result in test.get("results", []):
                     yield {
-                        "file": suite.get("file", ""),
+                        "file": spec.get("file", suite.get("file", "")),
                         "title": spec.get("title", ""),
                         "status": result.get("status"),
                         "retry": result.get("retry", 0),
@@ -36,28 +35,27 @@ def flatten(suites):
 
 def main():
     report = read_json("baseline-browser.json")
-    assert report["stats"].get("unexpected", 0) == 12, report
+    assert not report.get("errors") and report["stats"]["unexpected"] == 12
+    units = (ROOT / "baseline-unit.log").read_text()
+    for message in ("the label should follow its anchor without flipping to the other side",
+                    "looking at the aircraft or seats must not open baggage claim",
+                    "terminal status keeps the central bottom label clear"):
+        assert message in units, message
+    assert "# fail 3" in units, "expected exactly three failed unit cases"
     cases = list(flatten(report.get("suites", [])))
     assert len(cases) == 12, len(cases)
     expected_files = {"library-focus.spec.ts", "four-scenes.spec.ts"}
     observed = {name: 0 for name in expected_files}
     for case in cases:
-        assert case["status"] in {"failed", "timedOut"} and case["retry"] == 0, case
+        assert case["status"] == "failed" and case["retry"] == 0, case
         file = Path(case["file"]).name
         assert file in expected_files, case
         observed[file] += 1
         if file == "four-scenes.spec.ts":
-            assert first_error(case) in {
-                "the new scene is available in the photo directory",
-                "Test timeout of 45000ms exceeded.",
-                "locator.click: Test timeout of 45000ms exceeded.",
-            }, case
+            assert first_error(case) == "the new scene is available in the photo directory", case
         else:
-            assert first_error(case) in {
-                "the matching card opens on the photograph",
-                "the matching label is painted on the original photograph",
-            }, case
-    assert observed == {"library-focus.spec.ts": 4, "four-scenes.spec.ts": 8}, observed
+            assert first_error(case) == "the matching card opens on the photograph", case
+    assert observed == {"library-focus.spec.ts": 2, "four-scenes.spec.ts": 10}, observed
     (ROOT / "baseline-red.json").write_text(json.dumps({
         "source": os.environ["BASELINE"],
         "status": "accepted-red",
