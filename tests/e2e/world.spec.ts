@@ -438,6 +438,8 @@ test("the home atlas keeps its artwork clear and reveals only the hovered distri
   const progress = page.getByTestId("scene-word-progress");
   expect(sceneContract.labels.length).toBeGreaterThanOrEqual(300);
   await expect(progress).toHaveAttribute("data-total", String(sceneContract.labels.length));
+  await expect(progress).toHaveAttribute("data-next-plane", "atlas-category");
+  await expect(progress).toBeVisible();
   await expect(page.getByTestId("word-label")).toHaveCount(0);
 
   const expectedCounts = await page.evaluate(async () => {

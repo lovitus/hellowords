@@ -47,11 +47,27 @@ export function SceneDirectory({ manifest, path, onDismiss, onSelect }: SceneDir
   const [category, setCategory] = useState<string | null>(null);
   const current = path.at(-1)?.id;
   const { byId, sections } = useMemo(() => directorySections(manifest), [manifest]);
+  const scenePath = (entry: SceneManifestEntry): string => {
+    const parts: string[] = [];
+    const seen = new Set<string>();
+    let currentEntry: SceneManifestEntry | undefined = entry.parentId
+      ? byId.get(entry.parentId)
+      : undefined;
+    while (currentEntry && !seen.has(currentEntry.id)) {
+      seen.add(currentEntry.id);
+      parts.unshift(currentEntry.translation ?? currentEntry.title);
+      currentEntry = currentEntry.parentId ? byId.get(currentEntry.parentId) : undefined;
+    }
+    // Keep the card caption useful at a glance. The immediate parent and its
+    // parent identify the branch without repeating the current card title or
+    // filling the small caption with the whole route back to the atlas.
+    return parts.slice(-2).join(" · ");
+  };
   const filter = query.trim().toLocaleLowerCase();
   const matches = sections.map(({ id, title, entries }) => ({
     id, title,
     entries: filter
-      ? entries.filter(scene => `${scene.translation ?? ""} ${scene.title}`.toLocaleLowerCase().includes(filter))
+      ? entries.filter(scene => `${scene.translation ?? ""} ${scene.title} ${scenePath(scene)}`.toLocaleLowerCase().includes(filter))
       : entries,
   })).filter(section => section.entries.length && (filter || !category || section.id === category));
   const matchCount = matches.reduce((total, section) => total + section.entries.length, 0);
@@ -111,6 +127,7 @@ export function SceneDirectory({ manifest, path, onDismiss, onSelect }: SceneDir
               <ul>
                 {section.entries.map(entry => {
                   const parent = byId.get(entry.parentId ?? "");
+                  const hierarchy = scenePath(entry);
                   const isCurrent = entry.id === current;
                   return (
                     <li key={entry.id}>
@@ -123,7 +140,7 @@ export function SceneDirectory({ manifest, path, onDismiss, onSelect }: SceneDir
                         <img src={sceneDataUrl(`/scene-previews/${entry.id}.webp`)} alt="" width="384" height="216" loading="lazy" decoding="async" />
                         {isCurrent && <span className="directory-current">当前位置</span>}
                         <span className="directory-caption">
-                          {parent && <small>{parent.translation ?? parent.title}</small>}
+                          {parent && hierarchy ? <small>{hierarchy}</small> : null}
                           <strong>{entry.translation ?? entry.title}</strong>
                           {entry.translation && <span lang="en">{entry.title}</span>}
                         </span>

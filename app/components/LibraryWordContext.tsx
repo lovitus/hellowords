@@ -27,11 +27,13 @@ export type WordContexts = Record<string, {
 
 // Only a scene-book row identifies a particular photograph. A theme cover
 // must never narrow the dictionary's reviewed pictures.
-export function wordMedia(context: WordContexts[string] | undefined, scene?: string) {
+export function wordMedia(context: WordContexts[string] | undefined, scene?: string, sceneOnly = false) {
   const pictures = context?.pictures ?? [];
-  const anchorId = scene ? context?.anchorId : undefined;
+  const anchorId = scene && !sceneOnly ? context?.anchorId : undefined;
   const photos = scene
-    ? pictures.filter(photo => photo.scene === scene && photo.label === anchorId)
+    ? sceneOnly
+      ? pictures.filter(photo => photo.scene === scene)
+      : pictures.filter(photo => photo.scene === scene && photo.label === anchorId)
     : pictures;
   return { photos, anchorId, locatable: Boolean(anchorId || photos.length) };
 }
@@ -51,17 +53,18 @@ function ObjectPicture({ photo, detail }: { photo: Picture; detail: boolean }) {
   </span>;
 }
 
-export function WordContext({ id, contexts, detail = false, visit, preferredScene }: {
+export function WordContext({ id, contexts, detail = false, visit, preferredScene, preferredSceneMode = "anchor" }: {
   id: string;
   contexts?: WordContexts | null;
   detail?: boolean;
   visit?: VisitScene;
   preferredScene?: string;
+  preferredSceneMode?: "anchor" | "scene";
 }) {
   const context = contexts?.[id];
   if (!context) return null;
   const { reading, sense, practice, topic, related } = context;
-  const shownPictures = wordMedia(context, preferredScene).photos.slice(0, detail ? 3 : 1);
+  const shownPictures = wordMedia(context, preferredScene, preferredSceneMode === "scene").photos.slice(0, detail ? 3 : 1);
   const photos = shownPictures.length ? <span className={`wl-object-photos${detail ? " wl-object-photos-large" : ""}`}>
     {shownPictures.map(photo => {
       const key = `${photo.scene}/${photo.label}`;

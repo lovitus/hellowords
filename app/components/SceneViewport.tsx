@@ -1012,6 +1012,7 @@ export function SceneViewport({
   const sceneDepthStatusRef = useRef<HTMLParagraphElement>(null);
   const depthStatusRegionRef = useRef<SceneLabelProtectedRegion | undefined>(undefined);
   const sceneDepthAtLimitRef = useRef(false);
+  const sceneDepthStatusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const atlasCategoryElementsRef = useRef(new Map<string, HTMLDivElement>());
   const atlasTitleSizesRef = useRef(new WeakMap<Element, FrameSize>());
   const pendingAtlasHoverRef = useRef<{ timer: number; districtId: string | null } | null>(null);
@@ -1202,6 +1203,7 @@ export function SceneViewport({
 
   useEffect(() => () => {
     cancelAtlasHover();
+    if (sceneDepthStatusTimerRef.current) clearTimeout(sceneDepthStatusTimerRef.current);
   }, [cancelAtlasHover]);
 
   const setContinuousTileNode = useCallback((node: HTMLDivElement | null) => {
@@ -1517,6 +1519,19 @@ export function SceneViewport({
         : "放大查看更多词";
       if (sceneDepthStatusRef.current.textContent !== status) {
         sceneDepthStatusRef.current.textContent = status;
+      }
+      if (!atDetailLimit) {
+        sceneDepthStatusRef.current.hidden = true;
+        if (sceneDepthStatusTimerRef.current) {
+          clearTimeout(sceneDepthStatusTimerRef.current);
+          sceneDepthStatusTimerRef.current = null;
+        }
+      } else if (!previousAtLimit && !sceneDepthStatusTimerRef.current) {
+        sceneDepthStatusRef.current.hidden = false;
+        sceneDepthStatusTimerRef.current = setTimeout(() => {
+          sceneDepthStatusTimerRef.current = null;
+          if (sceneDepthStatusRef.current) sceneDepthStatusRef.current.hidden = true;
+        }, 2000);
       }
       setDatasetValueIfChanged(
         sceneDepthStatusRef.current,
@@ -2059,20 +2074,22 @@ export function SceneViewport({
     if (sceneWordProgress) {
       // Per-user direction: no "本景还有 N 个词" count in ordinary scenes. The
       // home atlas keeps a one-line instruction for the current selection.
-      sceneWordProgress.hidden = wordIndexOpen || !(atlasOverviewMode || VOCABULARY_HINTS_ENABLED);
       const total = scene.labels.length;
       const remaining = atlasOverviewMode ? total : Math.max(0, total - visibleCount);
+      sceneWordProgress.hidden = wordIndexOpen
+        || !(atlasOverviewMode || VOCABULARY_HINTS_ENABLED)
+        || (!atlasOverviewMode && remaining === 0);
       const action = atlasOverviewMode
         ? (visibleCount > 0 ? "点圆点或单词看释义" : "点分区名查看单词")
         : remaining === 0
           ? "本景词汇已全部在当前视野"
-          : `放大或拖动探索其余 ${remaining} 个词`;
+          : "放大或拖动看更多词";
       const compact = viewportWidth <= 560;
       const text = atlasOverviewMode
         ? action
         : compact
-          ? `视野 ${visibleCount}/${total} · ${remaining === 0 ? "已全部展开" : `放大/拖动看其余 ${remaining}`}`
-          : `当前视野 ${visibleCount} / 本景 ${total} 个词 · ${action}`;
+          ? "放大/拖动看更多词"
+          : action;
       if (sceneWordProgress.textContent !== text) sceneWordProgress.textContent = text;
       setAttributeIfChanged(
         sceneWordProgress,
@@ -4119,6 +4136,7 @@ export function SceneViewport({
               data-testid="scene-depth-status"
               data-depth="spatial"
               aria-live="polite"
+              hidden
             >
               放大查看更多词
             </p>

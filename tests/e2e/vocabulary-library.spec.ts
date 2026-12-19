@@ -328,3 +328,16 @@ test("the vocabulary library opens by default, pages through a whole topic and k
   await page.getByRole("button", { name: /返回上一层/ }).click();
   await expect(app).toHaveAttribute("data-scene-id", "school-dining-hall");
 });
+
+test("a scene topic keeps shared words tied to its own scene imagery", async ({ page }) => {
+  await page.goto("/#world", { waitUntil: "domcontentloaded" });
+  await page.getByTestId("world-app").locator(".atlas-button").click();
+  const library = page.getByRole("dialog", { name: "词汇大全", exact: true });
+  await library.getByRole("button", { name: /病理与诊断/ }).click();
+  const row = library.locator(".wl-words li").filter({ has: page.getByText("glass", { exact: true }) });
+  await expect(row).toBeVisible();
+  await expect(row.locator(".wl-object-picture").first()).toHaveAttribute("data-scene", "pathology-lab");
+  await row.getByRole("button").click();
+  const detail = page.getByRole("dialog", { name: "glass 词汇详情", exact: true });
+  await expect(detail.locator(".wl-object-picture").first()).toHaveAttribute("data-scene", "pathology-lab");
+});

@@ -42,6 +42,10 @@ export interface LexicalWorldProps {
   initialRealmId?: string;
   /** Drawn source word shown as provenance for the semantic transition. */
   spatialEntryWord?: string;
+  /** Human-readable scene to which a spatial semantic excursion can return. */
+  spatialReturnScene?: string;
+  /** Restores the captured spatial camera when available. */
+  onReturnToSpatialScene?: () => void;
 }
 
 interface SeenProgress {
@@ -115,6 +119,8 @@ function SemanticWorld({
   onSelectWord,
   initialRealmId,
   spatialEntryWord,
+  spatialReturnScene,
+  onReturnToSpatialScene,
   onOpenLibrary,
 }: LexicalWorldProps & { onOpenLibrary: () => void }) {
   const dialogRef = useRef<HTMLElement>(null);
@@ -296,6 +302,13 @@ function SemanticWorld({
 
   if (!open) return null;
 
+  const spatialReturnLabel = entryMode === "spatial-overscroll"
+    ? "恢复实景镜头"
+    : "返回实景词卡";
+  const spatialReturnAction = entryMode === "spatial-overscroll"
+    ? onReturnToSpatialScene ?? requestClose
+    : requestClose;
+
   return (
     <section
       ref={dialogRef}
@@ -339,6 +352,14 @@ function SemanticWorld({
           ) : null}
         </label>
         <div className="lexical-world__actions">
+          {spatialReturnScene ? (
+            <button
+              type="button"
+              className="lexical-world__return-scene"
+              onClick={spatialReturnAction}
+              aria-label={`${spatialReturnLabel}：${spatialReturnScene}`}
+            >{spatialReturnLabel}</button>
+          ) : null}
           <button type="button" onClick={onOpenLibrary}>词汇大全</button>
           <button
             type="button"

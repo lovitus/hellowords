@@ -426,6 +426,13 @@ export function WorldApp() {
       selectedLabelZone?.translation ?? selectedLabelZone?.title,
     ].filter(Boolean).join(" · ")
     : "";
+  const wordDockUse = selectedWord && !selectedLabel
+    ? selectedWord.role === "process"
+      ? "在这里可以用这个表达描述操作或步骤。"
+      : selectedWord.role === "concept"
+        ? "这是当前场景中需要理解的概念词。"
+        : "这是当前场景中常用的相关表达。"
+    : "";
   const [sceneContinuityView, setSceneContinuityView] = useState<SceneContinuityView | undefined>();
   const [continuousTransitionActive, setContinuousTransitionActive] = useState(false);
   const [viewportMotionFrozen, setViewportMotionFrozen] = useState(false);
@@ -1606,6 +1613,7 @@ export function WorldApp() {
               {wordDockContext ? <small id="word-dock-context" className="word-dock__context">{wordDockContext}</small> : null}
               <strong>{selectedWord.word}</strong>
               <p id="word-dock-translation">{selectedWord.translation}</p>
+              {wordDockUse ? <small className="word-dock__use">{wordDockUse}</small> : null}
             </div>
             <button
               type="button"
@@ -1691,6 +1699,12 @@ export function WorldApp() {
         initialFocus={lexicalWorldInitialFocus}
         initialRealmId={lexicalWorldEntry?.realmId}
         spatialEntryWord={lexicalWorldEntry?.word}
+        spatialReturnScene={lexicalWorldEntry?.mode === "spatial-bridge" || lexicalWorldEntry?.mode === "spatial-overscroll"
+          ? sceneTitle
+          : undefined}
+        onReturnToSpatialScene={lexicalWorldEntry?.mode === "spatial-overscroll"
+          ? returnToSpatialScene
+          : undefined}
         />
       </Suspense>}
     </main>

@@ -80,7 +80,15 @@ function TopicCard({ item, onOpen }: { item: Topic; onOpen: (topic: Topic) => vo
   return <button type="button" className="wl-topic" onClick={() => onOpen(item)}>
     {item.scene ? <img src={sceneDataUrl(`/scene-previews/${item.scene}.webp`)} alt="" loading="lazy" width="384" height="216" />
       : <span className="wl-specimen" lang="en" aria-hidden="true">{item.preview.slice(0, 3).join(" · ")}</span>}
-    <span className="wl-topic-caption"><strong>{item.title}</strong><span lang="en">{item.english}</span><small>{item.count} 词</small></span>
+    <span className="wl-topic-caption">
+      <strong>{item.title}</strong>
+      <span lang="en">{item.english}</span>
+      <span className="wl-topic-preview" lang="en" aria-label={`示例词 ${item.preview.join(", ")}`}>
+        {item.preview.slice(0, 3).map(word => <em key={word}>{word}</em>)}
+      </span>
+      {item.sceneTitle ? <small className="wl-topic-source">实景：{item.sceneTitle}</small> : null}
+      <small className="wl-topic-count">{item.count} 词</small>
+    </span>
   </button>;
 }
 
@@ -126,6 +134,8 @@ function WordDetail({ ref, row, saved, toggle, close, sceneTopic, visit, context
   const [, word, meaning, phonetic, parts, rank] = row;
   const context = contexts[row[0]];
   const { anchorId } = wordMedia(context, row[6]);
+  const preferredScene = row[6] ?? sceneTopic?.scene ?? undefined;
+  const preferredSceneMode = row[6] ? "anchor" : "scene";
   const sceneLabel = sceneTopic?.sceneTitle ?? sceneTopic?.title ?? "场景";
   const visitLabel = anchorId ? "回到原图并定位" : "打开场景";
   return <dialog ref={ref} className="wl-detail" aria-label={`${word} 词汇详情`}
@@ -138,7 +148,8 @@ function WordDetail({ ref, row, saved, toggle, close, sceneTopic, visit, context
       {phonetic && <p className="wl-phonetic" lang="en">/{phonetic}/</p>}
       {parts.length > 0 && <p className="wl-parts">{parts.map(part => PARTS[part] ?? part).join(" · ")}</p>}
       <p className="wl-definition">{meaning}</p>
-      <WordContext id={row[0]} contexts={contexts} detail visit={visit} preferredScene={row[6]} />
+      <WordContext id={row[0]} contexts={contexts} detail visit={visit}
+        preferredScene={preferredScene} preferredSceneMode={preferredSceneMode} />
     </div>
     <footer>
       <button className="wl-primary" type="button" aria-pressed={saved} onClick={toggle}>{saved ? "取消收藏" : "收藏"}</button>
@@ -160,8 +171,9 @@ function WordDetail({ ref, row, saved, toggle, close, sceneTopic, visit, context
 
 const emptyContexts: WordContexts = {};
 
-function WordResults({ rows, filters, contexts, sceneTopics, onSelect, message, resultKey }: {
+function WordResults({ rows, filters, contexts, sceneTopics, preferredScene, onSelect, message, resultKey }: {
   rows: Row[]; filters: ReactNode; contexts: WordContexts; sceneTopics: Map<string, Topic>;
+  preferredScene?: string;
   onSelect: (row: Row) => void; message: ReactNode; resultKey: string;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
@@ -235,7 +247,9 @@ function WordResults({ rows, filters, contexts, sceneTopics, onSelect, message, 
                   {contextRoleLabel(context?.role) && ` · ${contextRoleLabel(context?.role)}`}</small>
               </span>
               <span className="wl-entry-definition">{row[2]}{locatable && <small className="wl-entry-source is-locatable">原图可定位</small>}</span>
-              <WordContext id={row[0]} contexts={contexts} preferredScene={row[6]} />
+              <WordContext id={row[0]} contexts={contexts}
+                preferredScene={row[6] ?? preferredScene}
+                preferredSceneMode={row[6] ? "anchor" : preferredScene ? "scene" : "anchor"} />
             </button>
           </li>;
         })}
@@ -292,7 +306,8 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
       if (!normalized && view === "saved" && !saved.has(row[0])) return false;
       if (part && !row[4].includes(part)) return false;
       if (mediaFilter !== "all") {
-        const media = wordMedia(contexts?.value?.[row[0]], row[6]);
+        const media = wordMedia(contexts?.value?.[row[0]], row[6] ?? topic?.scene ?? undefined,
+          !row[6] && Boolean(topic?.scene));
         return mediaFilter === "pictured" ? media.photos.length > 0 : media.locatable;
       }
       return true;
@@ -306,7 +321,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
     }
     if (order === "alpha") source.sort((a, b) => collator.compare(a[1], b[1]));
     return source;
-  }, [words, contexts?.value, normalized, saved, view, part, order, fullDictionary, initial, band, mediaFilter]);
+  }, [words, contexts?.value, normalized, saved, view, part, order, fullDictionary, initial, band, mediaFilter, topic?.scene]);
 
   useLayoutEffect(() => {
     if (!active || inspectingPhoto) return;
@@ -389,7 +404,8 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
             </nav>}
             {!gallery && <WordResults
               resultKey={JSON.stringify([view, topic?.id, normalized, order, part, initial, band, mediaFilter])}
-              rows={matches} contexts={contexts?.value ?? emptyContexts} sceneTopics={sceneTopics} onSelect={setSelected}
+              rows={matches} contexts={contexts?.value ?? emptyContexts} sceneTopics={sceneTopics}
+              preferredScene={topic?.scene ?? undefined} onSelect={setSelected}
               message={loadStatus ?? <p className="wl-empty">{normalized ? `没有找到“${query.trim()}”${part ? "对应词性的" : "匹配的"}词条。`
                   : view === "saved" && !saved.size ? "打开任一词条，点「收藏」即可在这里复习。" : "当前筛选没有匹配的词条。"}</p>}
               filters={<>
@@ -436,7 +452,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
       </main>
     </div>
     {selected && <WordDetail ref={detail} row={selected} saved={saved.has(selected[0])} toggle={() => toggleSaved(selected[0])}
-      close={() => setSelected(null)} sceneTopic={selected[6] ? sceneTopics.get(selected[6]) : undefined}
+      close={() => setSelected(null)} sceneTopic={selected[6] ? sceneTopics.get(selected[6]) : topic ?? undefined}
       contexts={contexts?.value ?? emptyContexts} visit={onVisitScene} />}
   </dialog>;
 }

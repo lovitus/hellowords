@@ -94,8 +94,40 @@ export const pictureAliases = {
   "boarding-gate": { "lounge seat": "seat", "gate wall clock": "clock" },
   "baggage-drop-station": { "drop conveyor suitcase": "suitcase" },
   "office-building": { "office chair": "chair", "meeting table": "table" },
+  "hospital": {
+    "patient bed": "bed", "privacy curtain": "curtain", "bedside monitor": "monitor",
+    "pathology laboratory": "laboratory", "reception desk": "reception", "pharmacy": "pharmacy",
+    "white triangle": "triangle",
+  },
+  "hospital-pharmacy": {
+    "medicine shelf": "shelf", "medicine bottle": "bottle",
+    "computer terminal": "terminal", "cabinet screen": "screen", "rolling cart": "cart",
+  },
+  "pathology-lab": {
+    "glass-fronted cabinet": "cabinet", "glass bench": "glass",
+  },
+  "security-checkpoint": {
+    "computer monitor": "monitor", keyboard: "keyboard", "passenger bin stack": "bin",
+    "plastic bin": "bin", "gate seating": "seat", "charging shelf": "shelf", glass: "glass",
+  },
+  "conference-room": {
+    "conference table": "table", "meeting-room chair": "chair", "meeting-room wall display": "screen",
+    "conference camera": "camera", "meeting speaker bar": "speaker", "whiteboard marker": "marker",
+  },
+  "desktop-workstation-equipment": {
+    "desktop station primary monitor": "monitor", "desktop station laptop keyboard": "keyboard",
+    "desktop station full-size keyboard": "keyboard", "desktop station desktop mouse": "mouse",
+    "desktop station usb-c docking station": "dock", "desktop station task lamp": "lamp",
+    "desktop station desk surface": "desk", "desktop station ergonomic task chair": "chair",
+    "desktop station plant pot": "pot", "desktop station recycling bin": "bin",
+  },
+  "office-network-rack": {
+    "network cabinet shell": "cabinet", "network upper fiber patch panel": "panel",
+    "network blue fiber trunk": "cable", "network blue patch cord group": "cable",
+    "network upper ethernet switch": "switch", "network lower ethernet switch": "switch",
+    "network upper server chassis": "server", "network lower server chassis": "server",
+  },
   "microscope-workstation": { "microscope glass slide": "slide" },
-  "hospital": { "white triangle": "triangle" },
 };
 
 // These are framing windows, not replacement points. The pin stays at the
