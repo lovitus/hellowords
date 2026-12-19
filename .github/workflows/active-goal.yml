@@ -7,6 +7,9 @@ on:
         description: Frozen candidate commit to verify
         type: string
         required: true
+  push:
+    branches:
+      - codex/verify-active-goal
 
 permissions:
   contents: read
@@ -14,7 +17,7 @@ permissions:
 
 env:
   BASELINE: b06eb6fa4ad621cf4cfad547d3934a3914acaca5
-  PRODUCT: ${{ inputs.candidate }}
+  PRODUCT: ${{ inputs.candidate || github.sha }}
 
 jobs:
   baseline-red:
@@ -29,7 +32,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.candidate }}
+          ref: ${{ env.PRODUCT }}
           path: candidate-tests
           fetch-depth: 1
           sparse-checkout: |
@@ -97,7 +100,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.candidate }}
+          ref: ${{ env.PRODUCT }}
           path: product
           fetch-depth: 2
           persist-credentials: false
@@ -162,7 +165,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.candidate }}
+          ref: ${{ env.PRODUCT }}
           path: product
           fetch-depth: 1
           persist-credentials: false
@@ -217,7 +220,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.candidate }}
+          ref: ${{ env.PRODUCT }}
           path: product
           fetch-depth: 1
           persist-credentials: false
