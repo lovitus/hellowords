@@ -28,6 +28,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/active-goal-baseline.py
+            .github/evidence-recipient.crt
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
           ref: ${{ env.BASELINE }}
           path: product
           fetch-depth: 1
@@ -74,7 +83,7 @@ jobs:
           test "$unit" -ne 0
           test "$browser" -ne 0
       - name: Accept only the expected baseline failures
-        run: python candidate-tests/.github/active-goal-baseline.py
+        run: python control/.github/active-goal-baseline.py
       - name: Encrypt baseline diagnostics
         if: ${{ !cancelled() }}
         run: |
@@ -86,7 +95,7 @@ jobs:
           openssl cms -encrypt -binary -aes-256-cbc -outform DER \
             -in "$RUNNER_TEMP/baseline-commands.tgz" \
             -out "$RUNNER_TEMP/evidence/baseline-commands.cms" \
-            "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
+            "$GITHUB_WORKSPACE/control/.github/evidence-recipient.crt"
           cp "$RUNNER_TEMP/baseline-red.json" "$RUNNER_TEMP/evidence/"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
@@ -100,6 +109,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          sparse-checkout: .github/evidence-recipient.crt
+          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           ref: ${{ env.PRODUCT }}
@@ -145,7 +161,7 @@ jobs:
           openssl cms -encrypt -binary -aes-256-cbc -outform DER \
             -in "$RUNNER_TEMP/candidate-quality-commands.tgz" \
             -out "$RUNNER_TEMP/evidence/candidate-quality-commands.cms" \
-            "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
+            "$GITHUB_WORKSPACE/control/.github/evidence-recipient.crt"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
@@ -165,6 +181,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          sparse-checkout: .github/evidence-recipient.crt
+          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           ref: ${{ env.PRODUCT }}
@@ -206,7 +229,7 @@ jobs:
           openssl cms -encrypt -binary -aes-256-cbc -outform DER \
             -in "$RUNNER_TEMP/browser-commands.tgz" \
             -out "$RUNNER_TEMP/evidence/browser-commands.cms" \
-            "$GITHUB_WORKSPACE/.github/evidence-recipient.crt"
+            "$GITHUB_WORKSPACE/control/.github/evidence-recipient.crt"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
