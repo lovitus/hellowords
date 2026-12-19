@@ -391,6 +391,11 @@ export function WorldApp() {
     }
     return path.reverse();
   }, [scene, sceneEntries]);
+  const breadcrumbs = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const nav = breadcrumbs.current;
+    if (nav) nav.scrollLeft = nav.scrollWidth;
+  }, [history]);
   const [meaningVisible, setMeaningVisible] = useState(false);
   const [lexicalWorldOpen, setLexicalWorldOpen] = useState(false);
   const [inspectingPhoto, setInspectingPhoto] = useState(false);
@@ -1105,13 +1110,14 @@ export function WorldApp() {
           <span className="brand-mark">H</span>
           <span><strong>HelloWords</strong><small>词境</small></span>
         </a>
-        <nav className="breadcrumbs" aria-label="Scene breadcrumb">
+        <nav ref={breadcrumbs} className="breadcrumbs" aria-label="Scene breadcrumb">
           {history.map((item, index) => (
             <span key={`${item.id}-${index}`}>
               {index > 0 ? <i aria-hidden="true">/</i> : null}
               <button
                 type="button"
                 onClick={(event) => goToBreadcrumb(index, event.detail === 0 ? "keyboard" : "pointer")}
+                aria-current={index === history.length - 1 ? "location" : undefined}
                 disabled={sceneControlsLocked || index === history.length - 1}
               >
                 {item.title}

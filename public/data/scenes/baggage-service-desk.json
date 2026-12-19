@@ -1151,6 +1151,102 @@
       "id": "baggage-service-desk-collection-deadline",
       "word": "collection deadline",
       "translation": "领取期限"
+    },
+    {
+      "id": "baggage-service-desk-baggage-tag-number",
+      "word": "baggage tag number",
+      "translation": "行李牌号码",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-oversized-baggage-counter",
+      "word": "oversized baggage counter",
+      "translation": "超规行李柜台",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-misrouted-baggage",
+      "word": "misrouted baggage",
+      "translation": "误运行李",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-delayed-delivery",
+      "word": "delayed delivery",
+      "translation": "配送延迟",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-baggage-claim-form",
+      "word": "baggage claim form",
+      "translation": "行李索赔表",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-bag-description",
+      "word": "bag description",
+      "translation": "行李外观描述",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-distinctive-mark",
+      "word": "distinctive mark",
+      "translation": "识别特征",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-damaged-zipper",
+      "word": "damaged zipper",
+      "translation": "损坏的拉链",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-broken-wheel",
+      "word": "broken wheel",
+      "translation": "损坏的箱轮",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-itemized-list-of-losses",
+      "word": "itemized list of losses",
+      "translation": "损失明细单",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-delivery-window",
+      "word": "delivery window",
+      "translation": "预计送达时段",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-delivery-confirmation",
+      "word": "delivery confirmation",
+      "translation": "送达确认",
+      "role": "concept"
+    },
+    {
+      "id": "baggage-service-desk-report-a-missing-bag",
+      "word": "report a missing bag",
+      "translation": "申报行李遗失",
+      "role": "process"
+    },
+    {
+      "id": "baggage-service-desk-track-my-bag",
+      "word": "track my bag",
+      "translation": "跟踪我的行李",
+      "role": "process"
+    },
+    {
+      "id": "baggage-service-desk-update-the-delivery-address",
+      "word": "update the delivery address",
+      "translation": "更新配送地址",
+      "role": "process"
+    },
+    {
+      "id": "baggage-service-desk-keep-the-receipts",
+      "word": "keep the receipts",
+      "translation": "保留收据",
+      "role": "process"
     }
   ],
   "visualRegions": [

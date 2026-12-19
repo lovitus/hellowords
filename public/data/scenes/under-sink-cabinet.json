@@ -1,0 +1,1235 @@
+{
+  "id": "under-sink-cabinet",
+  "title": "Under-sink cabinet",
+  "translation": "水槽下柜",
+  "subtitle": "Find cleaning supplies, describe a leak and arrange a repair",
+  "asset": "/scenes/under-sink-cabinet-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "kitchen",
+  "portraitOverviewLabelIds": [
+    "under-sink-cabinet-water-droplet",
+    "under-sink-cabinet-drain-trap",
+    "under-sink-cabinet-valve"
+  ],
+  "visualRegions": [
+    {
+      "id": "under-sink-cabinet-water-droplet-region",
+      "description": "water droplet in the drain and leak area.",
+      "kind": "object",
+      "x": 817,
+      "y": 478,
+      "width": 16,
+      "height": 34
+    },
+    {
+      "id": "under-sink-cabinet-drain-trap-region",
+      "description": "drain trap in the drain and leak area.",
+      "kind": "object",
+      "x": 744,
+      "y": 327,
+      "width": 179,
+      "height": 144
+    },
+    {
+      "id": "under-sink-cabinet-pipe-region",
+      "description": "pipe in the drain and leak area.",
+      "kind": "object",
+      "x": 749,
+      "y": 167,
+      "width": 64,
+      "height": 140
+    },
+    {
+      "id": "under-sink-cabinet-slip-nut-region",
+      "description": "slip nut in the drain and leak area.",
+      "kind": "object",
+      "x": 732,
+      "y": 295,
+      "width": 95,
+      "height": 41
+    },
+    {
+      "id": "under-sink-cabinet-cleanout-plug-region",
+      "description": "cleanout plug in the drain and leak area.",
+      "kind": "part",
+      "x": 803,
+      "y": 458,
+      "width": 46,
+      "height": 19
+    },
+    {
+      "id": "under-sink-cabinet-drain-elbow-region",
+      "description": "drain elbow in the drain and leak area.",
+      "kind": "object",
+      "x": 850,
+      "y": 264,
+      "width": 104,
+      "height": 90
+    },
+    {
+      "id": "under-sink-cabinet-wall-flange-region",
+      "description": "wall flange in the drain and leak area.",
+      "kind": "part",
+      "x": 905,
+      "y": 238,
+      "width": 91,
+      "height": 109
+    },
+    {
+      "id": "under-sink-cabinet-catch-basin-region",
+      "description": "catch basin in the drain and leak area.",
+      "kind": "object",
+      "x": 692,
+      "y": 506,
+      "width": 249,
+      "height": 125
+    },
+    {
+      "id": "under-sink-cabinet-sink-underside-region",
+      "description": "sink underside in the water supply area.",
+      "kind": "object",
+      "x": 430,
+      "y": 22,
+      "width": 769,
+      "height": 110
+    },
+    {
+      "id": "under-sink-cabinet-valve-region",
+      "description": "valve in the water supply area.",
+      "kind": "object",
+      "x": 521,
+      "y": 320,
+      "width": 69,
+      "height": 62
+    },
+    {
+      "id": "under-sink-cabinet-braided-hose-region",
+      "description": "braided hose in the water supply area.",
+      "kind": "object",
+      "x": 533,
+      "y": 120,
+      "width": 60,
+      "height": 178
+    },
+    {
+      "id": "under-sink-cabinet-supply-hose-fitting-region",
+      "description": "supply hose fitting in the water supply area.",
+      "kind": "part",
+      "x": 530,
+      "y": 282,
+      "width": 36,
+      "height": 53
+    },
+    {
+      "id": "under-sink-cabinet-valve-handle-region",
+      "description": "valve handle in the water supply area.",
+      "kind": "object",
+      "x": 646,
+      "y": 344,
+      "width": 58,
+      "height": 29
+    },
+    {
+      "id": "under-sink-cabinet-compression-nut-region",
+      "description": "compression nut in the water supply area.",
+      "kind": "part",
+      "x": 647,
+      "y": 298,
+      "width": 37,
+      "height": 29
+    },
+    {
+      "id": "under-sink-cabinet-cleaning-basket-region",
+      "description": "cleaning basket in the cleaning supplies area.",
+      "kind": "object",
+      "x": 202,
+      "y": 370,
+      "width": 307,
+      "height": 253
+    },
+    {
+      "id": "under-sink-cabinet-spray-bottle-region",
+      "description": "spray bottle in the cleaning supplies area.",
+      "kind": "object",
+      "x": 214,
+      "y": 211,
+      "width": 127,
+      "height": 236
+    },
+    {
+      "id": "under-sink-cabinet-spray-trigger-region",
+      "description": "spray trigger in the cleaning supplies area.",
+      "kind": "part",
+      "x": 297,
+      "y": 236,
+      "width": 34,
+      "height": 57
+    },
+    {
+      "id": "under-sink-cabinet-spray-bottle-nozzle-region",
+      "description": "spray bottle nozzle in the cleaning supplies area.",
+      "kind": "part",
+      "x": 313,
+      "y": 214,
+      "width": 24,
+      "height": 26
+    },
+    {
+      "id": "under-sink-cabinet-squeeze-bottle-region",
+      "description": "squeeze bottle in the cleaning supplies area.",
+      "kind": "object",
+      "x": 318,
+      "y": 262,
+      "width": 107,
+      "height": 172
+    },
+    {
+      "id": "under-sink-cabinet-yellow-sponge-region",
+      "description": "yellow sponge in the cleaning supplies area.",
+      "kind": "object",
+      "x": 244,
+      "y": 396,
+      "width": 123,
+      "height": 60
+    },
+    {
+      "id": "under-sink-cabinet-scrub-brush-region",
+      "description": "scrub brush in the cleaning supplies area.",
+      "kind": "object",
+      "x": 426,
+      "y": 334,
+      "width": 71,
+      "height": 110
+    },
+    {
+      "id": "under-sink-cabinet-brush-bristles-region",
+      "description": "brush bristles in the cleaning supplies area.",
+      "kind": "part",
+      "x": 445,
+      "y": 342,
+      "width": 49,
+      "height": 83
+    },
+    {
+      "id": "under-sink-cabinet-rubber-glove-region",
+      "description": "rubber glove in the cleaning supplies area.",
+      "kind": "object",
+      "x": 283,
+      "y": 425,
+      "width": 155,
+      "height": 208
+    },
+    {
+      "id": "under-sink-cabinet-bucket-region",
+      "description": "bucket in the drying and wiping area.",
+      "kind": "object",
+      "x": 997,
+      "y": 299,
+      "width": 322,
+      "height": 323
+    },
+    {
+      "id": "under-sink-cabinet-bucket-rim-region",
+      "description": "bucket rim in the drying and wiping area.",
+      "kind": "part",
+      "x": 999,
+      "y": 307,
+      "width": 183,
+      "height": 41
+    },
+    {
+      "id": "under-sink-cabinet-wire-handle-region",
+      "description": "wire handle in the drying and wiping area.",
+      "kind": "part",
+      "x": 1004,
+      "y": 349,
+      "width": 100,
+      "height": 150
+    },
+    {
+      "id": "under-sink-cabinet-grip-region",
+      "description": "grip in the drying and wiping area.",
+      "kind": "part",
+      "x": 1097,
+      "y": 484,
+      "width": 87,
+      "height": 30
+    },
+    {
+      "id": "under-sink-cabinet-cleaning-cloth-region",
+      "description": "cleaning cloth in the drying and wiping area.",
+      "kind": "object",
+      "x": 1164,
+      "y": 299,
+      "width": 162,
+      "height": 253
+    },
+    {
+      "id": "under-sink-cabinet-blue-stripe-region",
+      "description": "blue stripe in the drying and wiping area.",
+      "kind": "part",
+      "x": 1192,
+      "y": 439,
+      "width": 120,
+      "height": 37
+    },
+    {
+      "id": "under-sink-cabinet-roll-of-paper-towels-region",
+      "description": "roll of paper towels in the drying and wiping area.",
+      "kind": "object",
+      "x": 1293,
+      "y": 253,
+      "width": 128,
+      "height": 372
+    },
+    {
+      "id": "under-sink-cabinet-cardboard-tube-region",
+      "description": "cardboard tube in the drying and wiping area.",
+      "kind": "part",
+      "x": 1328,
+      "y": 259,
+      "width": 56,
+      "height": 13
+    },
+    {
+      "id": "under-sink-cabinet-open-cabinet-door-region",
+      "description": "open cabinet door in the cabinet hardware area.",
+      "kind": "object",
+      "x": 0,
+      "y": 0,
+      "width": 169,
+      "height": 772
+    },
+    {
+      "id": "under-sink-cabinet-cabinet-hinge-region",
+      "description": "cabinet hinge in the cabinet hardware area.",
+      "kind": "object",
+      "x": 129,
+      "y": 118,
+      "width": 79,
+      "height": 98
+    },
+    {
+      "id": "under-sink-cabinet-hinge-plate-region",
+      "description": "hinge plate in the cabinet hardware area.",
+      "kind": "part",
+      "x": 135,
+      "y": 512,
+      "width": 21,
+      "height": 81
+    },
+    {
+      "id": "under-sink-cabinet-shelf-pin-holes-region",
+      "description": "shelf pin holes in the cabinet hardware area.",
+      "kind": "part",
+      "x": 193,
+      "y": 232,
+      "width": 14,
+      "height": 98
+    },
+    {
+      "id": "under-sink-cabinet-cabinet-base-region",
+      "description": "cabinet base in the cabinet hardware area.",
+      "kind": "object",
+      "x": 169,
+      "y": 620,
+      "width": 204,
+      "height": 35
+    },
+    {
+      "id": "under-sink-cabinet-cabinet-toe-kick-region",
+      "description": "cabinet toe kick in the cabinet hardware area.",
+      "kind": "part",
+      "x": 174,
+      "y": 666,
+      "width": 370,
+      "height": 52
+    },
+    {
+      "id": "under-sink-cabinet-adjustable-wrench-region",
+      "description": "adjustable wrench in the repair tools area.",
+      "kind": "object",
+      "x": 185,
+      "y": 739,
+      "width": 313,
+      "height": 86
+    },
+    {
+      "id": "under-sink-cabinet-wrench-jaw-region",
+      "description": "wrench jaw in the repair tools area.",
+      "kind": "part",
+      "x": 190,
+      "y": 785,
+      "width": 69,
+      "height": 33
+    },
+    {
+      "id": "under-sink-cabinet-adjusting-wheel-region",
+      "description": "adjusting wheel in the repair tools area.",
+      "kind": "part",
+      "x": 258,
+      "y": 761,
+      "width": 32,
+      "height": 33
+    },
+    {
+      "id": "under-sink-cabinet-pliers-region",
+      "description": "pliers in the repair tools area.",
+      "kind": "object",
+      "x": 520,
+      "y": 743,
+      "width": 254,
+      "height": 78
+    },
+    {
+      "id": "under-sink-cabinet-rubber-grips-region",
+      "description": "rubber grips in the repair tools area.",
+      "kind": "part",
+      "x": 626,
+      "y": 741,
+      "width": 147,
+      "height": 80
+    },
+    {
+      "id": "under-sink-cabinet-screwdriver-region",
+      "description": "screwdriver in the repair tools area.",
+      "kind": "object",
+      "x": 787,
+      "y": 749,
+      "width": 218,
+      "height": 52
+    },
+    {
+      "id": "under-sink-cabinet-screwdriver-tip-region",
+      "description": "screwdriver tip in the repair tools area.",
+      "kind": "part",
+      "x": 789,
+      "y": 769,
+      "width": 29,
+      "height": 15
+    },
+    {
+      "id": "under-sink-cabinet-thread-seal-tape-region",
+      "description": "thread seal tape in the repair tools area.",
+      "kind": "object",
+      "x": 1028,
+      "y": 743,
+      "width": 95,
+      "height": 67
+    },
+    {
+      "id": "under-sink-cabinet-rubber-washers-region",
+      "description": "rubber washers in the repair tools area.",
+      "kind": "object",
+      "x": 1148,
+      "y": 760,
+      "width": 107,
+      "height": 35
+    },
+    {
+      "id": "under-sink-cabinet-pocket-flashlight-region",
+      "description": "pocket flashlight in the repair tools area.",
+      "kind": "object",
+      "x": 1270,
+      "y": 722,
+      "width": 141,
+      "height": 106
+    },
+    {
+      "id": "under-sink-cabinet-flashlight-lens-region",
+      "description": "flashlight lens in the repair tools area.",
+      "kind": "part",
+      "x": 1366,
+      "y": 778,
+      "width": 36,
+      "height": 41
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "under-sink-cabinet-zone-drain-and-leak",
+      "title": "Drain and leak",
+      "translation": "排水与漏水",
+      "description": "Explore drain and leak at the under-sink cabinet area.",
+      "x": 684,
+      "y": 0,
+      "width": 323,
+      "height": 659,
+      "targetScale": 2.45,
+      "labelIds": [
+        "under-sink-cabinet-water-droplet",
+        "under-sink-cabinet-drain-trap",
+        "under-sink-cabinet-pipe",
+        "under-sink-cabinet-slip-nut",
+        "under-sink-cabinet-cleanout-plug",
+        "under-sink-cabinet-drain-elbow",
+        "under-sink-cabinet-wall-flange",
+        "under-sink-cabinet-catch-basin"
+      ]
+    },
+    {
+      "id": "under-sink-cabinet-zone-water-supply",
+      "title": "Water supply",
+      "translation": "供水连接",
+      "description": "Explore water supply at the under-sink cabinet area.",
+      "x": 394,
+      "y": 0,
+      "width": 330,
+      "height": 440,
+      "targetScale": 2.8,
+      "labelIds": [
+        "under-sink-cabinet-sink-underside",
+        "under-sink-cabinet-valve",
+        "under-sink-cabinet-braided-hose",
+        "under-sink-cabinet-supply-hose-fitting",
+        "under-sink-cabinet-valve-handle",
+        "under-sink-cabinet-compression-nut"
+      ]
+    },
+    {
+      "id": "under-sink-cabinet-zone-cleaning-supplies",
+      "title": "Cleaning supplies",
+      "translation": "清洁用品",
+      "description": "Explore cleaning supplies at the under-sink cabinet area.",
+      "x": 174,
+      "y": 179,
+      "width": 350,
+      "height": 476,
+      "targetScale": 2.55,
+      "labelIds": [
+        "under-sink-cabinet-cleaning-basket",
+        "under-sink-cabinet-spray-bottle",
+        "under-sink-cabinet-spray-trigger",
+        "under-sink-cabinet-spray-bottle-nozzle",
+        "under-sink-cabinet-squeeze-bottle",
+        "under-sink-cabinet-yellow-sponge",
+        "under-sink-cabinet-scrub-brush",
+        "under-sink-cabinet-brush-bristles",
+        "under-sink-cabinet-rubber-glove"
+      ]
+    },
+    {
+      "id": "under-sink-cabinet-zone-drying-and-wiping",
+      "title": "Drying and wiping",
+      "translation": "擦拭与吸水",
+      "description": "Explore drying and wiping at the under-sink cabinet area.",
+      "x": 993,
+      "y": 211,
+      "width": 446,
+      "height": 453,
+      "targetScale": 2.5,
+      "labelIds": [
+        "under-sink-cabinet-bucket",
+        "under-sink-cabinet-bucket-rim",
+        "under-sink-cabinet-wire-handle",
+        "under-sink-cabinet-grip",
+        "under-sink-cabinet-cleaning-cloth",
+        "under-sink-cabinet-blue-stripe",
+        "under-sink-cabinet-roll-of-paper-towels",
+        "under-sink-cabinet-cardboard-tube"
+      ]
+    },
+    {
+      "id": "under-sink-cabinet-zone-cabinet-hardware",
+      "title": "Cabinet hardware",
+      "translation": "柜体与五金",
+      "description": "Explore cabinet hardware at the under-sink cabinet area.",
+      "x": 0,
+      "y": 82,
+      "width": 311,
+      "height": 647,
+      "targetScale": 2.6,
+      "labelIds": [
+        "under-sink-cabinet-open-cabinet-door",
+        "under-sink-cabinet-cabinet-hinge",
+        "under-sink-cabinet-hinge-plate",
+        "under-sink-cabinet-shelf-pin-holes",
+        "under-sink-cabinet-cabinet-base",
+        "under-sink-cabinet-cabinet-toe-kick"
+      ]
+    },
+    {
+      "id": "under-sink-cabinet-zone-repair-tools",
+      "title": "Repair tools",
+      "translation": "维修工具",
+      "description": "Explore repair tools at the under-sink cabinet area.",
+      "x": 140,
+      "y": 701,
+      "width": 1308,
+      "height": 199,
+      "targetScale": 2.45,
+      "labelIds": [
+        "under-sink-cabinet-adjustable-wrench",
+        "under-sink-cabinet-wrench-jaw",
+        "under-sink-cabinet-adjusting-wheel",
+        "under-sink-cabinet-pliers",
+        "under-sink-cabinet-rubber-grips",
+        "under-sink-cabinet-screwdriver",
+        "under-sink-cabinet-screwdriver-tip",
+        "under-sink-cabinet-thread-seal-tape",
+        "under-sink-cabinet-rubber-washers",
+        "under-sink-cabinet-pocket-flashlight",
+        "under-sink-cabinet-flashlight-lens"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/under-sink-cabinet-v1.jpg",
+    "reviewedAssetSha256": "8476dbdf2f181e5e4c0ed9960ff06ef808e2db3ae51c1424dd5c8e34ec662314",
+    "rationale": "A single drop hangs below the drain trap above the red basin. The two shut-off valves have no hot or cold markings. Only one yellow glove is distinct. No chemical identity or hidden plumbing fault is inferred from the bottles or pipes.",
+    "previousLabelCount": 66,
+    "retainedLabelCount": 48,
+    "removedLabelCount": 18,
+    "removedExamples": [
+      "report a leak",
+      "a slow drip",
+      "a clogged drain"
+    ]
+  },
+  "labels": [
+    {
+      "id": "under-sink-cabinet-water-droplet",
+      "word": "water droplet",
+      "translation": "水滴",
+      "x": 825,
+      "y": 501,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "under-sink-cabinet-water-droplet-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-drain-trap",
+      "word": "drain trap",
+      "translation": "存水弯",
+      "x": 828,
+      "y": 426,
+      "priority": 2,
+      "minLevel": 0,
+      "sourceVisualRegion": "under-sink-cabinet-drain-trap-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-pipe",
+      "word": "pipe",
+      "translation": "水管",
+      "lexemeId": "en-4008294739162e8f",
+      "x": 787,
+      "y": 242,
+      "priority": 3,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-pipe-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-slip-nut",
+      "word": "slip nut",
+      "translation": "活接螺母",
+      "x": 800,
+      "y": 317,
+      "priority": 4,
+      "minLevel": 2,
+      "sourceVisualRegion": "under-sink-cabinet-slip-nut-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-cleanout-plug",
+      "word": "cleanout plug",
+      "translation": "清扫口堵头",
+      "x": 825,
+      "y": 467,
+      "priority": 5,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-cleanout-plug-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-drain-elbow",
+      "word": "drain elbow",
+      "translation": "弯头",
+      "x": 893,
+      "y": 312,
+      "priority": 6,
+      "minLevel": 2,
+      "sourceVisualRegion": "under-sink-cabinet-drain-elbow-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-wall-flange",
+      "word": "wall flange",
+      "translation": "墙面装饰盖",
+      "x": 974,
+      "y": 282,
+      "priority": 7,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-wall-flange-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-catch-basin",
+      "word": "catch basin",
+      "translation": "接水盆",
+      "x": 826,
+      "y": 587,
+      "priority": 8,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-catch-basin-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-sink-underside",
+      "word": "sink underside",
+      "translation": "水槽底面",
+      "x": 592,
+      "y": 68,
+      "priority": 9,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-sink-underside-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-valve",
+      "word": "valve",
+      "translation": "阀门",
+      "x": 548,
+      "y": 358,
+      "priority": 10,
+      "minLevel": 0,
+      "sourceVisualRegion": "under-sink-cabinet-valve-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-braided-hose",
+      "word": "braided hose",
+      "translation": "编织软管",
+      "x": 553,
+      "y": 192,
+      "priority": 11,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-braided-hose-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-supply-hose-fitting",
+      "word": "supply hose fitting",
+      "translation": "软管接头",
+      "x": 548,
+      "y": 314,
+      "priority": 12,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-supply-hose-fitting-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-valve-handle",
+      "word": "valve handle",
+      "translation": "阀门手柄",
+      "x": 682,
+      "y": 355,
+      "priority": 13,
+      "minLevel": 2,
+      "sourceVisualRegion": "under-sink-cabinet-valve-handle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-compression-nut",
+      "word": "compression nut",
+      "translation": "压紧螺母",
+      "x": 665,
+      "y": 314,
+      "priority": 14,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-compression-nut-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-cleaning-basket",
+      "word": "cleaning basket",
+      "translation": "清洁用品提篮",
+      "x": 245,
+      "y": 533,
+      "priority": 15,
+      "minLevel": 0,
+      "sourceVisualRegion": "under-sink-cabinet-cleaning-basket-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-spray-bottle",
+      "word": "spray bottle",
+      "translation": "喷雾瓶",
+      "x": 275,
+      "y": 347,
+      "priority": 16,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-spray-bottle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-spray-trigger",
+      "word": "spray trigger",
+      "translation": "喷雾扳机",
+      "x": 315,
+      "y": 264,
+      "priority": 17,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-spray-trigger-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-spray-bottle-nozzle",
+      "word": "spray bottle nozzle",
+      "translation": "喷雾嘴",
+      "x": 325,
+      "y": 226,
+      "priority": 18,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-spray-bottle-nozzle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-squeeze-bottle",
+      "word": "squeeze bottle",
+      "translation": "挤压瓶",
+      "x": 370,
+      "y": 368,
+      "priority": 19,
+      "minLevel": 2,
+      "sourceVisualRegion": "under-sink-cabinet-squeeze-bottle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-yellow-sponge",
+      "word": "yellow sponge",
+      "translation": "黄色海绵",
+      "x": 284,
+      "y": 427,
+      "priority": 20,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-yellow-sponge-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-scrub-brush",
+      "word": "scrub brush",
+      "translation": "硬毛刷",
+      "x": 452,
+      "y": 381,
+      "priority": 21,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-scrub-brush-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-brush-bristles",
+      "word": "brush bristles",
+      "translation": "刷毛",
+      "x": 480,
+      "y": 373,
+      "priority": 22,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-brush-bristles-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-rubber-glove",
+      "word": "rubber glove",
+      "translation": "橡胶手套",
+      "x": 367,
+      "y": 495,
+      "priority": 23,
+      "minLevel": 0,
+      "sourceVisualRegion": "under-sink-cabinet-rubber-glove-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-bucket",
+      "word": "bucket",
+      "translation": "水桶",
+      "lexemeId": "en-c5879b8d250ca6e7",
+      "x": 1108,
+      "y": 553,
+      "priority": 24,
+      "minLevel": 0,
+      "sourceVisualRegion": "under-sink-cabinet-bucket-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-bucket-rim",
+      "word": "bucket rim",
+      "translation": "桶沿",
+      "x": 1101,
+      "y": 333,
+      "priority": 25,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-bucket-rim-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-wire-handle",
+      "word": "wire handle",
+      "translation": "金属丝提手",
+      "x": 1048,
+      "y": 453,
+      "priority": 26,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-wire-handle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-grip",
+      "word": "grip",
+      "translation": "握把",
+      "x": 1143,
+      "y": 499,
+      "priority": 27,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-grip-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-cleaning-cloth",
+      "word": "cleaning cloth",
+      "translation": "抹布",
+      "x": 1230,
+      "y": 403,
+      "priority": 28,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-cleaning-cloth-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-blue-stripe",
+      "word": "blue stripe",
+      "translation": "蓝色条纹",
+      "x": 1264,
+      "y": 462,
+      "priority": 29,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-blue-stripe-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-roll-of-paper-towels",
+      "word": "roll of paper towels",
+      "translation": "厨房纸卷",
+      "x": 1354,
+      "y": 372,
+      "priority": 30,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-roll-of-paper-towels-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-cardboard-tube",
+      "word": "cardboard tube",
+      "translation": "硬纸筒芯",
+      "x": 1351,
+      "y": 264,
+      "priority": 31,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-cardboard-tube-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-open-cabinet-door",
+      "word": "open cabinet door",
+      "translation": "敞开的柜门",
+      "x": 83,
+      "y": 379,
+      "priority": 32,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-open-cabinet-door-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-cabinet-hinge",
+      "word": "cabinet hinge",
+      "translation": "柜门铰链",
+      "x": 164,
+      "y": 167,
+      "priority": 33,
+      "minLevel": 2,
+      "sourceVisualRegion": "under-sink-cabinet-cabinet-hinge-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-hinge-plate",
+      "word": "hinge plate",
+      "translation": "铰链安装片",
+      "x": 146,
+      "y": 526,
+      "priority": 34,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-hinge-plate-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-shelf-pin-holes",
+      "word": "shelf pin holes",
+      "translation": "层板托孔",
+      "x": 200,
+      "y": 244,
+      "priority": 35,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-shelf-pin-holes-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-cabinet-base",
+      "word": "cabinet base",
+      "translation": "柜底板",
+      "x": 227,
+      "y": 634,
+      "priority": 36,
+      "minLevel": 2,
+      "sourceVisualRegion": "under-sink-cabinet-cabinet-base-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-cabinet-toe-kick",
+      "word": "cabinet toe kick",
+      "translation": "橱柜踢脚板",
+      "x": 248,
+      "y": 690,
+      "priority": 37,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-cabinet-toe-kick-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-adjustable-wrench",
+      "word": "adjustable wrench",
+      "translation": "活动扳手",
+      "x": 345,
+      "y": 779,
+      "priority": 38,
+      "minLevel": 0,
+      "sourceVisualRegion": "under-sink-cabinet-adjustable-wrench-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-wrench-jaw",
+      "word": "wrench jaw",
+      "translation": "扳手钳口",
+      "x": 220,
+      "y": 798,
+      "priority": 39,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-wrench-jaw-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-adjusting-wheel",
+      "word": "adjusting wheel",
+      "translation": "调节滚轮",
+      "x": 274,
+      "y": 777,
+      "priority": 40,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-adjusting-wheel-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-pliers",
+      "word": "pliers",
+      "translation": "钳子",
+      "x": 608,
+      "y": 777,
+      "priority": 41,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-pliers-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-rubber-grips",
+      "word": "rubber grips",
+      "translation": "橡胶握柄",
+      "x": 695,
+      "y": 805,
+      "priority": 42,
+      "minLevel": 3,
+      "sourceVisualRegion": "under-sink-cabinet-rubber-grips-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-screwdriver",
+      "word": "screwdriver",
+      "translation": "螺丝刀",
+      "x": 937,
+      "y": 778,
+      "priority": 43,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-screwdriver-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-screwdriver-tip",
+      "word": "screwdriver tip",
+      "translation": "螺丝刀头",
+      "x": 802,
+      "y": 778,
+      "priority": 44,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-screwdriver-tip-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-thread-seal-tape",
+      "word": "thread seal tape",
+      "translation": "螺纹密封带",
+      "x": 1074,
+      "y": 793,
+      "priority": 45,
+      "minLevel": 2,
+      "sourceVisualRegion": "under-sink-cabinet-thread-seal-tape-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-rubber-washers",
+      "word": "rubber washers",
+      "translation": "橡胶垫圈",
+      "x": 1175,
+      "y": 785,
+      "priority": 46,
+      "minLevel": 2,
+      "sourceVisualRegion": "under-sink-cabinet-rubber-washers-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-pocket-flashlight",
+      "word": "pocket flashlight",
+      "translation": "手电筒",
+      "x": 1338,
+      "y": 775,
+      "priority": 47,
+      "minLevel": 1,
+      "sourceVisualRegion": "under-sink-cabinet-pocket-flashlight-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "under-sink-cabinet-flashlight-lens",
+      "word": "flashlight lens",
+      "translation": "手电筒镜片",
+      "x": 1383,
+      "y": 800,
+      "priority": 48,
+      "minLevel": 4,
+      "sourceVisualRegion": "under-sink-cabinet-flashlight-lens-region",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "under-sink-cabinet-report-a-leak",
+      "word": "report a leak",
+      "translation": "报修漏水",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-a-slow-drip",
+      "word": "a slow drip",
+      "translation": "缓慢滴水",
+      "role": "concept"
+    },
+    {
+      "id": "under-sink-cabinet-a-clogged-drain",
+      "word": "a clogged drain",
+      "translation": "堵塞的下水道",
+      "role": "concept"
+    },
+    {
+      "id": "under-sink-cabinet-a-loose-connection",
+      "word": "a loose connection",
+      "translation": "松动的连接处",
+      "role": "concept"
+    },
+    {
+      "id": "under-sink-cabinet-water-damage",
+      "word": "water damage",
+      "translation": "水损",
+      "role": "concept"
+    },
+    {
+      "id": "under-sink-cabinet-turn-off-the-water",
+      "word": "turn off the water",
+      "translation": "关水",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-call-a-plumber",
+      "word": "call a plumber",
+      "translation": "叫水管工",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-book-a-repair",
+      "word": "book a repair",
+      "translation": "预约维修",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-request-a-quote",
+      "word": "request a quote",
+      "translation": "询价",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-call-out-fee",
+      "word": "call-out fee",
+      "translation": "上门费",
+      "role": "concept"
+    },
+    {
+      "id": "under-sink-cabinet-replace-a-washer",
+      "word": "replace a washer",
+      "translation": "更换垫圈",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-check-for-leaks",
+      "word": "check for leaks",
+      "translation": "检查是否漏水",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-clear-out-the-cabinet",
+      "word": "clear out the cabinet",
+      "translation": "清空柜子",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-wipe-up-the-spill",
+      "word": "wipe up the spill",
+      "translation": "擦干洒出的水",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-scrub-the-sink",
+      "word": "scrub the sink",
+      "translation": "刷洗水槽",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-wring-out-the-cloth",
+      "word": "wring out the cloth",
+      "translation": "拧干抹布",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-empty-the-bucket",
+      "word": "empty the bucket",
+      "translation": "倒掉桶里的水",
+      "role": "process"
+    },
+    {
+      "id": "under-sink-cabinet-leave-to-dry",
+      "word": "leave to dry",
+      "translation": "放着晾干",
+      "role": "process"
+    }
+  ],
+  "portals": []
+}

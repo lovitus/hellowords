@@ -1957,8 +1957,24 @@ export function SceneViewport({
       hoveredId: hoveredLabelIdRef.current,
       selectedId: selectedLabelIdRef.current,
     };
+    // Several handoff callbacks can settle on the same cached layout. Only
+    // reuse pixels for the identical photo projection and highlight state.
+    // Keep publishing current hit targets even when the bitmap is unchanged.
+    const prior = labelPaintStateRef.current;
+    const canvas = labelCanvasRef.current;
+    const samePixels = canvas && !canvas.hidden && prior?.scene === scene && prior.layout === layout
+      && prior.camera.x === camera.x && prior.camera.y === camera.y
+      && prior.camera.scale === camera.scale && prior.camera.fit === camera.fit
+      && prior.width === viewportWidth && prior.height === viewportHeight
+      && canvas.width === Math.round(viewportWidth * devicePixelRatio)
+      && canvas.height === Math.round(viewportHeight * devicePixelRatio)
+      && prior.meaningVisible === paintState.meaningVisible && prior.focusedId === paintState.focusedId
+      && prior.hoveredId === paintState.hoveredId && prior.selectedId === paintState.selectedId
+      && !wordIndexOpen && prior.labels.length === paintedLabels.length
+      && prior.labels.every((item, index) => item.interactive === paintedLabels[index].interactive
+        && item.opacity === paintedLabels[index].opacity);
     labelPaintStateRef.current = paintState;
-    paintLabelCanvas(labelCanvasRef.current, paintState, labelSemanticStyles);
+    if (!samePixels) paintLabelCanvas(canvas, paintState, labelSemanticStyles);
     // The canvas owns every visible word, so its readable count is the only
     // truthful on-screen count. Tests read this attribute instead of the
     // transparent keyboard mirrors.
@@ -4107,7 +4123,8 @@ export function SceneViewport({
           <div className="zoom-controls" aria-label="Zoom controls">
             <button type="button" onClick={() => requestSteppedZoom(1.34)} aria-label="Zoom in">＋</button>
             <button type="button" onClick={() => requestSteppedZoom(0.74)} aria-label="Zoom out">−</button>
-            <button type="button" onClick={() => resetCamera()} aria-label="Fit scene">⌂</button>
+            <button type="button" className="fit-scene" onClick={() => resetCamera()}
+              aria-label="Fit scene" title="查看完整场景和所有入口">全景</button>
           </div>
           {previewPortal ? (
             <button
