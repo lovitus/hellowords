@@ -17,11 +17,11 @@ permissions:
 
 env:
   CI: "true"
-  EXPECTED_PRODUCT: 16c7736a3deba006cc3188ff19a1b96c9ba0ba53
-  BASELINE: b06eb6fa4ad621cf4cfad547d3934a3914acaca5
+  EXPECTED_PRODUCT: a5f42ba273f064142d774bc8fe781f3d363d8aec
+  BASELINE: 16c7736a3deba006cc3188ff19a1b96c9ba0ba53
   # The control repository is only a workflow host. Keep the product commit
   # frozen across push-triggered runs so all jobs validate the same candidate.
-  PRODUCT: 16c7736a3deba006cc3188ff19a1b96c9ba0ba53
+  PRODUCT: a5f42ba273f064142d774bc8fe781f3d363d8aec
 
 jobs:
   checks:
@@ -220,10 +220,8 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             tests/domain/labelPlacement.test.ts
-            tests/domain/baggageClaim.test.ts
-            tests/domain/screenSpaceLabels.test.ts
-            tests/e2e/library-focus.spec.ts
-            tests/e2e/four-scenes.spec.ts
+            tests/e2e/label-zoom-retention.spec.ts
+            tests/e2e/home-workflows.spec.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -233,9 +231,8 @@ jobs:
           cache-dependency-path: product/package-lock.json
       - name: Copy only the regression tests into the frozen baseline
         run: |
-          cp candidate-tests/tests/domain/{labelPlacement,baggageClaim,screenSpaceLabels}.test.ts product/tests/domain/
-          cp candidate-tests/tests/e2e/library-focus.spec.ts product/tests/e2e/library-focus.spec.ts
-          cp candidate-tests/tests/e2e/four-scenes.spec.ts product/tests/e2e/four-scenes.spec.ts
+          cp candidate-tests/tests/domain/labelPlacement.test.ts product/tests/domain/
+          cp candidate-tests/tests/e2e/{label-zoom-retention,home-workflows}.spec.ts product/tests/e2e/
       - name: Install the baseline and build its original product
         working-directory: product
         run: |
@@ -244,19 +241,21 @@ jobs:
       - name: Install Chromium for the baseline regression
         working-directory: product
         run: ./node_modules/.bin/playwright install --with-deps chromium > "$RUNNER_TEMP/baseline-browser.log" 2>&1
-      - name: Run the compact placement and scene-directory baseline regressions
+      - name: Run edge placement, mobile leader and home workflow regressions on v9
         working-directory: product
         run: |
           mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/readings"
-          set +e
-          ./node_modules/.bin/tsx --test --test-reporter=tap tests/domain/{labelPlacement,baggageClaim,screenSpaceLabels}.test.ts > "$RUNNER_TEMP/baseline-unit.log" 2>&1
-          unit=$?
-          ./node_modules/.bin/playwright test tests/e2e/library-focus.spec.ts tests/e2e/four-scenes.spec.ts \
+          unit=0
+          browser=0
+          ./node_modules/.bin/tsx --test --test-reporter=tap \
+            --test-name-pattern='^edge dots stay tappable but offscreen objects cannot reserve returning callouts$' \
+            tests/domain/labelPlacement.test.ts > "$RUNNER_TEMP/baseline-unit.log" 2>&1 || unit=$?
+          ./node_modules/.bin/playwright test tests/e2e/label-zoom-retention.spec.ts tests/e2e/home-workflows.spec.ts \
+            --grep 'home-workflows\.spec\.ts|^mobile-chromium .*library photo zoom and return keep every leader on a visible object$' \
             --project=chromium --project=mobile-chromium --workers=1 --retries=0 \
-            --reporter=json > "$RUNNER_TEMP/baseline-browser.json" 2> "$RUNNER_TEMP/baseline-e2e.log"
-          browser=$?
-          test "$unit" -ne 0
-          test "$browser" -ne 0
+            --reporter=json > "$RUNNER_TEMP/baseline-browser.json" 2> "$RUNNER_TEMP/baseline-e2e.log" || browser=$?
+          test "$unit" -eq 1
+          test "$browser" -eq 1
       - name: Accept only the expected baseline failures
         run: |
           python control/.github/active-goal-baseline.py > "$RUNNER_TEMP/baseline-analysis.log" 2>&1
@@ -293,7 +292,7 @@ jobs:
           path: receipts
       - name: Verify baseline, product identity and all browser shards
         run: |
-          jq -e --arg sha "$BASELINE" '.source==$sha and .status=="accepted-red" and .cases==12' receipts/motion-baseline-red/baseline-red.json
+          jq -e --arg sha "$BASELINE" '.source==$sha and .status=="accepted-red" and .cases==7' receipts/motion-baseline-red/baseline-red.json
           jq -e --arg sha "$PRODUCT" '.gitSha==$sha and .exit==0' receipts/motion-checks/milestone.json
           jq -e '.passed==true' receipts/motion-checks/unit.json
           jq -e --arg sha "$PRODUCT" '.gitSha==$sha' receipts/motion-build/build.json
@@ -301,3 +300,9 @@ jobs:
             cmp receipts/motion-build/build.json "$file"
           done
           jq -s -e 'length==8 and all(.[]; .status=="passed" and .globalErrors==0)' receipts/motion-journeys-*/browser.json
+          jq -s -e '
+            [.[] | .cases[] | select(.file=="home-workflows.spec.ts" or
+              (.file=="label-zoom-retention.spec.ts" and .device=="mobile-chromium" and
+               .title=="library photo zoom and return keep every leader on a visible object"))]
+            | length==7 and all(.[]; .status=="passed" and .retry==0)
+          ' receipts/motion-journeys-*/browser.json
