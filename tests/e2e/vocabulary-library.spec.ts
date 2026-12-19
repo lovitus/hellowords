@@ -112,7 +112,7 @@ test("the vocabulary library opens by default, pages through a whole topic and k
   const emotions = library.getByRole("button", { name: /情绪与感受/ });
   await expect(emotions).toBeVisible();
   await expect(emotions.locator("img")).toHaveCount(0);
-  await expect(emotions.getByText(/\bjoy\b/i)).toBeVisible();
+  await expect(emotions.locator('[data-testid="wl-topic-preview"] em').filter({ hasText: /^joy$/i })).toBeVisible();
   await food.click();
   const rows = library.locator(".wl-words li");
   const wordRow = (word: string) => rows.filter({ has: page.getByText(word, { exact: true }) });

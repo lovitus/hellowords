@@ -16,7 +16,12 @@ interface Topic {
   scene: string | null;
   sceneTitle: string | null;
   preview: string[];
+  learningGoal?: string;
+  workflow?: string[];
   count: number;
+  locatableCount?: number;
+  picturedCount?: number;
+  roleCounts?: Record<string, number>;
   sceneGroupId?: string;
   sceneGroupTitle?: string;
   sceneGroupEnglish?: string;
@@ -28,6 +33,7 @@ type Row = [id: string, word: string, meaning: string, phonetic: string, parts: 
 type View = "themes" | "all" | "saved";
 type LibraryOrder = "default" | "alpha";
 type MediaFilter = "all" | "pictured" | "locatable";
+type RoleFilter = "all" | "locatable" | "scene-related" | "process" | "concept";
 const PAGE_SIZE = 24;
 const SAVED_KEY = "hellowords.word-library.favorites.v1";
 const PARTS: Record<string, string> = {
@@ -76,18 +82,36 @@ function sceneTopicGroups(topics: Topic[] | undefined) {
   return [...groups.values()];
 }
 
+function topicRoleSummary(item: Topic): string | null {
+  const counts = item.roleCounts;
+  if (!counts) return null;
+  const parts = [
+    counts.locatable ? `图上 ${counts.locatable}` : "",
+    counts["scene-related"] ? `场景 ${counts["scene-related"]}` : "",
+    counts.process ? `流程 ${counts.process}` : "",
+    counts.concept ? `概念 ${counts.concept}` : "",
+  ].filter(Boolean);
+  return parts.length ? parts.join(" · ") : null;
+}
+
 function TopicCard({ item, onOpen }: { item: Topic; onOpen: (topic: Topic) => void }) {
-  return <button type="button" className="wl-topic" onClick={() => onOpen(item)}>
+  const roleSummary = topicRoleSummary(item);
+  return <button type="button" className="wl-topic" data-testid={`wl-topic-${item.id}`} onClick={() => onOpen(item)}>
     {item.scene ? <img src={sceneDataUrl(`/scene-previews/${item.scene}.webp`)} alt="" loading="lazy" width="384" height="216" />
-      : <span className="wl-specimen" lang="en" aria-hidden="true">{item.preview.slice(0, 3).join(" · ")}</span>}
+      : <span className="wl-specimen" aria-hidden="true"><small>概念主题</small><strong>{item.title}</strong></span>}
     <span className="wl-topic-caption">
       <strong>{item.title}</strong>
       <span lang="en">{item.english}</span>
-      <span className="wl-topic-preview" lang="en" aria-label={`示例词 ${item.preview.join(", ")}`}>
+      <span className="wl-topic-preview" lang="en" aria-label={`示例词 ${item.preview.join(", ")}`} data-testid="wl-topic-preview">
         {item.preview.slice(0, 3).map(word => <em key={word}>{word}</em>)}
       </span>
+      {item.learningGoal ? <small className="wl-topic-goal">{item.learningGoal}</small> : null}
+      {item.workflow?.length ? <span className="wl-topic-workflow" aria-label="学习路线">
+        {item.workflow.slice(0, 4).map((step, index) => <em key={`${step}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{step}</em>)}
+      </span> : null}
       {item.sceneTitle ? <small className="wl-topic-source">实景：{item.sceneTitle}</small> : null}
-      <small className="wl-topic-count">{item.count} 词</small>
+      {roleSummary ? <small className="wl-topic-roles">{roleSummary}</small> : null}
+      <small className="wl-topic-count">{item.count} 词{item.locatableCount ? ` · ${item.locatableCount} 个可定位` : ""}</small>
     </span>
   </button>;
 }
@@ -138,6 +162,15 @@ function WordDetail({ ref, row, saved, toggle, close, sceneTopic, visit, context
   const preferredSceneMode = row[6] ? "anchor" : "scene";
   const sceneLabel = sceneTopic?.sceneTitle ?? sceneTopic?.title ?? "场景";
   const visitLabel = anchorId ? "回到原图并定位" : "打开场景";
+  const contextLine = context?.role === "process"
+    ? "用于描述这个场景中的操作和步骤"
+    : context?.role === "concept"
+      ? "用于理解这个场景相关的概念"
+      : anchorId
+        ? "图上可定位，可回到原图查看"
+        : context?.role === "scene-related"
+          ? "用于描述这个场景的常用表达"
+          : null;
   return <dialog ref={ref} className="wl-detail" aria-label={`${word} 词汇详情`}
     onCancel={event => { event.preventDefault(); event.stopPropagation(); close(); }}>
     <header><span>{rank ? `常用词 · #${rank.toLocaleString()}` : sceneTopic?.scenePath?.slice(-3).join(" › ") ?? sceneTopic?.title ?? "实景词"}
@@ -148,6 +181,10 @@ function WordDetail({ ref, row, saved, toggle, close, sceneTopic, visit, context
       {phonetic && <p className="wl-phonetic" lang="en">/{phonetic}/</p>}
       {parts.length > 0 && <p className="wl-parts">{parts.map(part => PARTS[part] ?? part).join(" · ")}</p>}
       <p className="wl-definition">{meaning}</p>
+      {contextLine && <p className="wl-context-note">{contextLine}</p>}
+      {sceneTopic?.scenePath?.length ? <p className="wl-scene-path" aria-label="场景路径">
+        {sceneTopic.scenePath.slice(-4).map((part, index) => <span key={`${part}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{part}</span>)}
+      </p> : null}
       <WordContext id={row[0]} contexts={contexts} detail visit={visit}
         preferredScene={preferredScene} preferredSceneMode={preferredSceneMode} />
     </div>
@@ -276,6 +313,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   const [browseOrder, setBrowseOrder] = useState<LibraryOrder>("default");
   const [searchOrder, setSearchOrder] = useState<LibraryOrder>("default");
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>("all");
+  const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
   const [initial, setInitial] = useState("");
   const [band, setBand] = useState(0);
   const [selected, setSelected] = useState<Row | null>(null);
@@ -310,6 +348,11 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
           !row[6] && Boolean(topic?.scene));
         return mediaFilter === "pictured" ? media.photos.length > 0 : media.locatable;
       }
+      if (roleFilter !== "all") {
+        const context = contexts?.value?.[row[0]];
+        const role = context?.anchorId ? "locatable" : context?.role ?? (row[6] ? "scene-related" : null);
+        if (role !== roleFilter) return false;
+      }
       return true;
     });
     if (normalized) {
@@ -321,7 +364,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
     }
     if (order === "alpha") source.sort((a, b) => collator.compare(a[1], b[1]));
     return source;
-  }, [words, contexts?.value, normalized, saved, view, part, order, fullDictionary, initial, band, mediaFilter, topic?.scene]);
+  }, [words, contexts?.value, normalized, saved, view, part, order, fullDictionary, initial, band, mediaFilter, roleFilter, topic?.scene]);
 
   useLayoutEffect(() => {
     if (!active || inspectingPhoto) return;
@@ -341,15 +384,15 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   }, [active, inspectingPhoto, selected]);
 
   function switchView(next: View) {
-    setQuery(""); setView(next); setTopic(null); setMediaFilter("all");
+    setQuery(""); setView(next); setTopic(null); setMediaFilter("all"); setRoleFilter("all");
     setBrowsePart(""); setBrowseOrder("default"); setInitial(""); setBand(0);
   }
   function openTopic(next: Topic) {
-    setTopic(next); setBrowsePart(""); setBrowseOrder("default"); setMediaFilter("all");
+    setTopic(next); setBrowsePart(""); setBrowseOrder("default"); setMediaFilter("all"); setRoleFilter("all");
   }
   function changeQuery(value: string) {
     setQuery(value);
-    if (!query.trim() && value.trim()) { setSearchPart(""); setSearchOrder("default"); setMediaFilter("all"); }
+    if (!query.trim() && value.trim()) { setSearchPart(""); setSearchOrder("default"); setMediaFilter("all"); setRoleFilter("all"); }
   }
   function toggleSaved(id: string) {
     const next = new Set(saved);
@@ -395,6 +438,19 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
               {topic && !normalized && <button type="button" className="wl-back" onClick={() => switchView("themes")}>返回主题分类</button>}
               <h2>{title}</h2>
               {ready && <span className="wl-count" aria-live="polite">{gallery ? `${shownTopics?.length ?? 0} 个主题` : `${matches.length.toLocaleString()} 个词条`}</span>}
+              {topic && !normalized && <div className="wl-topic-summary">
+                {topic.learningGoal && <p>{topic.learningGoal}</p>}
+                {topic.workflow?.length ? <p className="wl-topic-workflow" aria-label="学习路线">
+                  {topic.workflow.map((step, index) => <em key={`${step}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{step}</em>)}
+                </p> : null}
+                {topic.scenePath?.length ? <p className="wl-scene-path" aria-label="场景路径">
+                  {topic.scenePath.slice(-4).map((part, index) => <span key={`${part}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{part}</span>)}
+                </p> : null}
+                {(topic.locatableCount !== undefined || topic.picturedCount !== undefined) ? <small>
+                  {topic.locatableCount ?? 0} 个词可在原图定位 · {topic.picturedCount ?? 0} 个词有场景配图
+                  {topicRoleSummary(topic) ? ` · ${topicRoleSummary(topic)}` : ""}
+                </small> : null}
+              </div>}
               {topic?.scene && !normalized && onVisitScene && <button type="button" className="wl-scene-link"
               onClick={event => onVisitScene(topic.scene!, event.detail === 0 ? "keyboard" : "pointer")}><img alt="" src={sceneDataUrl(`/scene-previews/${topic.scene}.webp`)} />进入{topic.sceneTitle}</button>}
             </div>
@@ -403,7 +459,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                 aria-pressed={group === section} onClick={() => setSection(group)}>{group || "全部主题"}</button>)}
             </nav>}
             {!gallery && <WordResults
-              resultKey={JSON.stringify([view, topic?.id, normalized, order, part, initial, band, mediaFilter])}
+              resultKey={JSON.stringify([view, topic?.id, normalized, order, part, initial, band, mediaFilter, roleFilter])}
               rows={matches} contexts={contexts?.value ?? emptyContexts} sceneTopics={sceneTopics}
               preferredScene={topic?.scene ?? undefined} onSelect={setSelected}
               message={loadStatus ?? <p className="wl-empty">{normalized ? `没有找到“${query.trim()}”${part ? "对应词性的" : "匹配的"}词条。`
@@ -434,6 +490,14 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                 <option value="all">全部词条</option>
                 <option value="pictured">有场景配图</option>
                 <option value="locatable">可在原图定位</option>
+              </select></label>}
+              {contexts?.value && <label>学习类型<select aria-label="学习类型筛选" value={roleFilter}
+                onChange={event => setRoleFilter(event.target.value as RoleFilter)}>
+                <option value="all">全部类型</option>
+                <option value="locatable">图上可定位</option>
+                <option value="scene-related">场景相关</option>
+                <option value="process">流程词</option>
+                <option value="concept">概念词</option>
               </select></label>}
               </>} />}
             {gallery && (loadStatus ?? (section === "实景词册"

@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { libraryTopics } from "./data/library-topics.mjs";
+import { libraryTopics, topicLearningGuidance, topicPreviewWords, topicWorkflows } from "./data/library-topics.mjs";
 import { picturePractice, practice, scenePractice, scenePronunciations } from "./data/library-learning.mjs";
 import { writeLibraryPictures } from "./data/library-pictures.mjs";
 
@@ -71,7 +71,12 @@ const topics = libraryTopics.map(([id, section, title, english, scene, vocabular
   words.forEach((entry, index) => {
     if (!contexts[entry.id]?.related) relatedWords(entry.id, title, display, index);
   });
-  return { id, section, title, english, scene, preview: words.slice(0, 4).map(entry => entry.displayWord),
+  const preferredPreview = topicPreviewWords[id]?.map(term => byWord.get(term))
+    .filter(Boolean).map(entry => entry.displayWord);
+  const preview = [...new Set([...(preferredPreview ?? []), ...words.map(entry => entry.displayWord)])].slice(0, 4);
+  return { id, section, title, english, scene, preview,
+    learningGoal: topicLearningGuidance[id] ?? `围绕${title}建立词汇联系`,
+    workflow: topicWorkflows[id] ?? [],
     ids: words.map(entry => entry.id) };
 });
 // Retain the original books and their order. Follow the manifest, including
@@ -142,6 +147,8 @@ for (const id of sceneIds) {
   const group = sceneGroupFor(id);
   topics.push({ id, section: "实景词册", title: scene.translation || byScene.get(id).translation,
     english: scene.title, scene: id, preview: words.slice(0, 3).map(word => word.word), ids,
+    learningGoal: `在${scene.translation || scene.title}中识别真实物体、部件和常用表达`,
+    workflow: [],
     sceneGroupId: group.id, sceneGroupTitle: group.title, sceneGroupEnglish: group.english,
     scenePath: scenePathFor(id).map(item => item.translation || item.title) });
 }
@@ -166,8 +173,18 @@ for (const [id, word, , , , rank, sceneId] of rows) {
   }
 }
 const byId = new Map(rows.map(row => [row[0], row]));
-const summaries = topics.map(({ ids, ...topic }) => ({ ...topic, count: ids.length,
-  sceneTitle: byScene.get(topic.scene)?.translation ?? null }));
+const summaries = topics.map(({ ids, ...topic }) => {
+  const contextRows = ids.map(id => contexts[id]).filter(Boolean);
+  const locatableCount = contextRows.filter(context => context.anchorId).length;
+  const picturedCount = contextRows.filter(context => context.pictures?.length).length;
+  const roleCounts = contextRows.reduce((counts, context) => {
+    const role = context.role ?? (context.anchorId ? "locatable" : "scene-related");
+    counts[role] = (counts[role] ?? 0) + 1;
+    return counts;
+  }, {});
+  return { ...topic, count: ids.length, locatableCount, picturedCount, roleCounts,
+    sceneTitle: byScene.get(topic.scene)?.translation ?? null };
+});
 await Promise.all([
   writeFile(new URL("context.json", output), JSON.stringify(contexts)),
   writeFile(new URL("topics.json", output), JSON.stringify({ count: entries.length, topics: summaries })),

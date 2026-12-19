@@ -63,3 +63,65 @@ export const libraryTopics = [
   ["nature", "自然与环境", "池塘与湿地", "Ponds & wetlands", "pond-edge",
     "pond lake stream river water bank shore pool mud sand stone rock soil plant grass reed leaf moss algae frog toad fish turtle snail insect duck bird feather wing nest egg tadpole habitat ecosystem species wet shallow deep flow ripple"],
 ];
+
+// Short, learner-facing guidance keeps a topic card useful before the learner
+// opens a long word list. These are deliberately about the learning task, not
+// decorative marketing copy.
+export const topicLearningGuidance = {
+  food: "认识厨房里的食材、工具和基本烹饪动作",
+  travel: "按乘机流程学习值机、安检、登机和行李词汇",
+  shopping: "从货架、购物篮到收银台练习采购与结账",
+  body: "用身体结构和日常照护词汇建立基础词网",
+  classroom: "围绕教室物品、学习动作和课堂表达学习",
+  garden: "在花园里识别植物、工具、土壤和种植动作",
+  home: "从房间、家具到家务动作认识住宅词汇",
+  clothing: "学习衣物部件、材质、穿戴和整理表达",
+  coffee: "围绕点单、饮品、甜点和餐桌用品学习",
+  train: "沿车站、站台、车厢和轨道认识铁路词汇",
+  hotel: "练习入住、房间设施、服务和退房表达",
+  medicine: "从预约、就诊、检查到取药学习就医表达",
+  "hospital-departments": "认识医院科室、服务台和就诊路径",
+  "pathology-diagnosis": "学习样本、显微观察和病理诊断术语",
+  "conditions-symptoms": "用医院语境理解疾病、症状和恢复表达",
+  "pharmacy-medicines": "围绕处方、药品、柜台和取药流程学习",
+  lab: "认识实验室器材、样本和观察记录表达",
+  office: "围绕会议、文件、任务和办公室沟通学习",
+  computing: "从电脑、文件到网络连接学习办公技术词汇",
+  "airport-security-baggage": "练习托盘、扫描、排队和行李处理表达",
+  "office-building-workflow": "沿接待、电梯、会议和服务区学习写字楼表达",
+  "office-network-it": "认识机柜、交换机、服务器和报修表达",
+  movement: "用方向、动作和位置词描述移动过程",
+  emotion: "通过近义情绪词和例句区分感受表达",
+  time: "按时间顺序和频率掌握日常时间词",
+  weather: "用天气和季节词描述自然变化",
+  music: "认识乐器、声音、节奏和演奏动作",
+  shape: "用形状、方向和度量词描述空间关系",
+  family: "围绕家庭成员、关系和生活阶段学习",
+  reading: "从书籍结构到写作动作学习阅读表达",
+  nature: "在湿地场景中认识水体、植物和动物",
+};
+
+export const topicPreviewWords = {
+  "airport-security-baggage": ["security", "monitor", "belt", "luggage"],
+  "hospital-departments": ["department", "emergency", "laboratory", "pharmacy"],
+  "pathology-diagnosis": ["laboratory", "sample", "slide", "analysis"],
+  "conditions-symptoms": ["symptom", "pain", "diagnosis", "recovery"],
+  "pharmacy-medicines": ["prescription", "tablet", "bottle", "shelf"],
+  "office-building-workflow": ["reception", "elevator", "meeting", "printer"],
+  "office-network-it": ["network", "server", "switch", "cable"],
+  computing: ["computer", "keyboard", "browser", "network"],
+  medicine: ["appointment", "patient", "doctor", "medicine"],
+};
+
+export const topicWorkflows = {
+  travel: ["值机", "安检", "登机", "行李"],
+  medicine: ["预约", "挂号", "检查", "取药"],
+  "hospital-departments": ["服务台", "科室导航", "检查", "药房"],
+  "pathology-diagnosis": ["取样", "制片", "显微观察", "记录结果"],
+  "pharmacy-medicines": ["出示处方", "核对药品", "取药", "说明用法"],
+  "airport-security-baggage": ["排队", "放入托盘", "通过扫描", "取回行李"],
+  office: ["进入会议", "查看议程", "分享屏幕", "记录任务"],
+  computing: ["连接设备", "打开文件", "检查网络", "保存备份"],
+  "office-building-workflow": ["接待", "电梯", "会议", "服务区"],
+  "office-network-it": ["查看机柜", "检查交换机", "确认连接", "提交工单"],
+};

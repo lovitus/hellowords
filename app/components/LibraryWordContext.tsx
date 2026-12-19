@@ -33,7 +33,14 @@ export function wordMedia(context: WordContexts[string] | undefined, scene?: str
   const photos = scene
     ? sceneOnly
       ? pictures.filter(photo => photo.scene === scene)
-      : pictures.filter(photo => photo.scene === scene && photo.label === anchorId)
+      : anchorId
+        ? pictures.filter(photo => photo.scene === scene && photo.label === anchorId)
+        : (() => {
+          const scenePictures = pictures.filter(photo => photo.scene === scene);
+          // A theme cover is a preferred context, not a hard filter. Use its
+          // reviewed images when available, then retain other reviewed images.
+          return scenePictures.length ? scenePictures : pictures;
+        })()
     : pictures;
   return { photos, anchorId, locatable: Boolean(anchorId || photos.length) };
 }
