@@ -264,15 +264,16 @@ export function computeScenePlacements(
       || anchorY < anchorTop
       || anchorY > anchorBottom
     ) continue;
-    const size = (options.measureLabel ?? scenePlacementSize)(label, meaningVisible, viewport.compact);
+    const measure = options.measureLabel ?? scenePlacementSize;
+    const size = measure(label, meaningVisible, viewport.compact);
     let priority = Number(options.priorityLabelIds?.has(label.id) ?? false);
     // A landmark next to an entrance has fewer clear directions left.
     if (priority && photoPortals.some(cue =>
-      Math.hypot(anchorX - cue.x, anchorY - cue.y) < cue.radius - PORTAL_INK_INSET)) priority++;
+      (anchorX - cue.x) ** 2 + (anchorY - cue.y) ** 2 < (cue.radius - PORTAL_INK_INSET) ** 2)) priority++;
     candidates.push({
       label,
       lod: Math.min(4, Math.max(0, Math.round(label.minLevel ?? 0))),
-      distance: Math.hypot(anchorX - centerX, anchorY - centerY),
+      distance: (anchorX - centerX) ** 2 + (anchorY - centerY) ** 2,
       selected: label.id === options.selectedLabelId,
       priority,
       anchorX,
