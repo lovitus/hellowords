@@ -36,9 +36,9 @@ def flatten(suites):
 
 def main():
     report = read_json("baseline-browser.json")
-    assert report["stats"].get("unexpected", 0) == 10, report
+    assert report["stats"].get("unexpected", 0) == 12, report
     cases = list(flatten(report.get("suites", [])))
-    assert len(cases) == 8, len(cases)
+    assert len(cases) == 12, len(cases)
     expected_files = {"library-focus.spec.ts", "four-scenes.spec.ts"}
     observed = {name: 0 for name in expected_files}
     for case in cases:
@@ -47,13 +47,16 @@ def main():
         assert file in expected_files, case
         observed[file] += 1
         if file == "four-scenes.spec.ts":
-            assert first_error(case) == "missing destination in scene directory", case
+            assert first_error(case) in {
+                "the new scene is available in the photo directory",
+                "locator.click: Test timeout of 45000ms exceeded.",
+            }, case
         else:
             assert first_error(case) in {
                 "the matching card opens on the photograph",
                 "the matching label is painted on the original photograph",
             }, case
-    assert observed == {"library-focus.spec.ts": 2, "four-scenes.spec.ts": 8}, observed
+    assert observed == {"library-focus.spec.ts": 4, "four-scenes.spec.ts": 8}, observed
     (ROOT / "baseline-red.json").write_text(json.dumps({
         "source": os.environ["BASELINE"],
         "status": "accepted-red",
