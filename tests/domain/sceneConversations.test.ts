@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { SCENE_CONVERSATIONS } from "../../app/domain/sceneConversations";
 
-test("scene practice supplies 792 original bilingual turns in sixty reachable scenes", () => {
+test("scene practice supplies 858 original bilingual turns in 64 reachable scenes", () => {
   const manifest = JSON.parse(readFileSync(new URL("../../public/data/scenes/manifest.json", import.meta.url), "utf8"));
   const scenes = manifest.scenes as Array<{ id: string; parentId: string | null }>;
   const parentById = new Map(scenes.map(({ id, parentId }) => [id, parentId] as const));
@@ -18,6 +18,9 @@ test("scene practice supplies 792 original bilingual turns in sixty reachable sc
   };
   const sentences = new Set<string>();
   const threeConversationScenes = new Set([
+    "airport-flight-information",
+    "baggage-service-desk",
+    "office-reception-lobby",
     "security-checkpoint",
     "boarding-gate",
     "hospital-pharmacy",
@@ -31,7 +34,7 @@ test("scene practice supplies 792 original bilingual turns in sixty reachable sc
     "pathology-lab",
     "histology-sectioning-workstation",
   ]);
-  assert.equal(Object.keys(SCENE_CONVERSATIONS).length, 60);
+  assert.equal(Object.keys(SCENE_CONVERSATIONS).length, 64);
   for (const [sceneId, conversations] of Object.entries(SCENE_CONVERSATIONS)) {
     assert.ok(reachesRoot(sceneId), `${sceneId} must lead back to ${manifest.rootSceneId}`);
     assert.equal(conversations.length, threeConversationScenes.has(sceneId) ? 3 : 2);
@@ -46,7 +49,7 @@ test("scene practice supplies 792 original bilingual turns in sixty reachable sc
       }
     }
   }
-  assert.equal(sentences.size, 792);
+  assert.equal(sentences.size, 858);
   assert.ok(SCENE_CONVERSATIONS.hospital);
   assert.ok(SCENE_CONVERSATIONS.airport);
   assert.ok(SCENE_CONVERSATIONS.apartment);

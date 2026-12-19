@@ -48,12 +48,12 @@
     },
     {
       "sceneId": "airport-flight-information",
-      "model": "OpenAI Codex visual model",
-      "sceneSha256": "7191fec3bfa5fd12d529b0ed8617881ac949c5ca7fb135c08c066399ec1048cd",
+      "model": "Codex visual review",
+      "sceneSha256": "921f6cf23cb3d9a9092347b84a2f11f4563c8275d620cb6268e1e6882fdd580b",
       "assetSha256": "bc3c2e3e614e2207f3be8756616d9944776b8ed98f8889e24da61e7107abba00",
       "labelCount": 66,
       "portalCount": 0,
-      "evidenceSha256": "8763aed54d35b2a520987c3e72116300e0da16a66e08303edb69d984f053d05c"
+      "evidenceSha256": "8ef3c97cad74ae960885a4e28b82c5c473d154e11a2ed820fdfee57f2f1e2113"
     },
     {
       "sceneId": "apartment",
@@ -84,12 +84,12 @@
     },
     {
       "sceneId": "baggage-service-desk",
-      "model": "OpenAI Codex visual model",
-      "sceneSha256": "c5c84006d061a222aecf934428d9dd8e0935b0406efa8d8ce271d73535aeea3e",
+      "model": "Codex visual review",
+      "sceneSha256": "3b0f4a779f66dd160c7e9407eb2b8ad454197fda5f298a7842d0912e91bbee1c",
       "assetSha256": "e6960ee5da74727d72647a1483f2ccc58794a636778c82ba316b7df30c987f13",
       "labelCount": 106,
       "portalCount": 1,
-      "evidenceSha256": "2da7d314d59230ea039ec6192e65c0e3e8b194a549165add7ea2493b6cbd8b23"
+      "evidenceSha256": "cf10e3e0a3d9940782fb3c6114433f25e4dd87c00658091625949431b2b9abdd"
     },
     {
       "sceneId": "bathroom",
@@ -229,11 +229,11 @@
     {
       "sceneId": "desktop-workstation-equipment",
       "model": "Codex visual review",
-      "sceneSha256": "5a690b54291a3f10c428e55b3516590b2fcba8d430722ce6ddf408a0662dac6d",
+      "sceneSha256": "15ccae86a6c995cba83804d0e0d8150bd23201863beea59699d6919e8fa315a3",
       "assetSha256": "1018242a50cc54d8d7eba6d9a0d6725037ed446fbfc8cdab2c5bf731f993d8a7",
       "labelCount": 91,
       "portalCount": 0,
-      "evidenceSha256": "c3b593a062c39839f59a41c436168fb71bd8b54845175dd4a62ad2c328c2e579"
+      "evidenceSha256": "d17751e7b305efb9cdc48703b708563421220d1dd4bd1a1646d82319ae3f11a3"
     },
     {
       "sceneId": "electric-bus",
@@ -310,20 +310,20 @@
     {
       "sceneId": "hospital-pharmacy",
       "model": "Codex visual review",
-      "sceneSha256": "692616c59baa7b6b9de9c8ab1cae8573c623330f573d512050d4f88b10af5208",
+      "sceneSha256": "fe88b964555ae4c23390902693176b0cd75c31571c39702fbf668c17917ae46f",
       "assetSha256": "6bb0f995f40e5c980e1a191168eff6d25647b24f58289c5845ead2277eb651b3",
       "labelCount": 86,
       "portalCount": 2,
-      "evidenceSha256": "16a5ea87e06c1fefac80b823da96c06ffd8e4f20e54fffc039312a05ae2f1f84"
+      "evidenceSha256": "664099d1ebac98e4a1bb4c5c61a523f15c0247397055d4ed1b8842587ddf287e"
     },
     {
       "sceneId": "hospital-reception",
       "model": "Codex visual review",
-      "sceneSha256": "304e942ff1e0c75241a653535e754426b8ae5d6afda443cf3587b7b4176767e7",
+      "sceneSha256": "8de142a75a7b3794151b6e017092b579f304fb2af00c42363958163fcec8626c",
       "assetSha256": "7fc32169c03b3e28d51632897dc8d67de139170b9b58ebb0a725b42377719dfb",
       "labelCount": 112,
       "portalCount": 5,
-      "evidenceSha256": "a55e333a09f1e56bfe59894f9629ef934f0cc1e5fb03de4433c43b966c919eb7"
+      "evidenceSha256": "099143f15f61eda07d306cc8e7efff71a782bf496fbd1622d40bd94f3a7b0f00"
     },
     {
       "sceneId": "hotel-guest-bathroom",
@@ -382,11 +382,11 @@
     {
       "sceneId": "kitchen",
       "model": "Codex visual review",
-      "sceneSha256": "12eca27562f29d1482e2a53d68acf68114e4f6ab71c5ec03c74cbf81e82b1f5e",
+      "sceneSha256": "a9a96505988514c43c56be04bcc072b53e18e91650e0dbfb9274601eacb618f8",
       "assetSha256": "7623db6c6b87f6f386f6201d5a913de9f31eb016f0894b0a33eec52dc94a7f2e",
       "labelCount": 139,
-      "portalCount": 1,
-      "evidenceSha256": "a265971f39ac8060f56f4daf921d54f6ecab2b360229d06de5c253247e942ff9"
+      "portalCount": 3,
+      "evidenceSha256": "ca656945b58fcd992b29897114b38319d02a41d2ca24208b36ef0e5e49828dec"
     },
     {
       "sceneId": "lab-patient-services",
@@ -684,6 +684,24 @@
       "labelCount": 34,
       "portalCount": 0,
       "evidenceSha256": "a5c40a625b9f62f03155581f480020341c47f545f3e26542a4ceb49126c16c38"
+    },
+    {
+      "sceneId": "meal-prep",
+      "model": "Codex visual review",
+      "sceneSha256": "01a04fd2d3e7612a55d7b6532e0a82694c85f2913f0c3a800abf58c043cf49f5",
+      "assetSha256": "f4106dfb7ffcf5b53f1d73e99a44b0d435e04d69b87a850702b1974f28068e97",
+      "labelCount": 53,
+      "portalCount": 0,
+      "evidenceSha256": "c1d48eaaffdc4a227f72cb5bcea1ef8ef8afacc85445459701905c807f62df53"
+    },
+    {
+      "sceneId": "under-sink-cabinet",
+      "model": "Codex visual review",
+      "sceneSha256": "0a9b12a5ffc52bac5f16e531ed766ac400f57219d36db502870c810ae21dec54",
+      "assetSha256": "8476dbdf2f181e5e4c0ed9960ff06ef808e2db3ae51c1424dd5c8e34ec662314",
+      "labelCount": 48,
+      "portalCount": 0,
+      "evidenceSha256": "7c63a2da0154b2844034ee11f43985abb65ae8565dda25c85fe23328adf55790"
     }
   ]
 }

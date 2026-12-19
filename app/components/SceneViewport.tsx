@@ -4107,7 +4107,8 @@ export function SceneViewport({
           <div className="zoom-controls" aria-label="Zoom controls">
             <button type="button" onClick={() => requestSteppedZoom(1.34)} aria-label="Zoom in">＋</button>
             <button type="button" onClick={() => requestSteppedZoom(0.74)} aria-label="Zoom out">−</button>
-            <button type="button" onClick={() => resetCamera()} aria-label="Fit scene">⌂</button>
+            <button type="button" className="fit-scene" onClick={() => resetCamera()}
+              aria-label="Fit scene" title="查看完整场景和所有入口">全景</button>
           </div>
           {previewPortal ? (
             <button

@@ -1,0 +1,1342 @@
+{
+  "id": "meal-prep",
+  "title": "Meal prep",
+  "translation": "家庭备菜台",
+  "subtitle": "Rinse vegetables, prepare a salad and mix a lemon dressing",
+  "asset": "/scenes/meal-prep-v1.jpg",
+  "width": 1600,
+  "height": 900,
+  "parentId": "kitchen",
+  "portraitOverviewLabelIds": [
+    "meal-prep-carrot",
+    "meal-prep-cucumber",
+    "meal-prep-chefs-knife"
+  ],
+  "visualRegions": [
+    {
+      "id": "meal-prep-carrot-region",
+      "description": "carrot in the cutting vegetables area.",
+      "kind": "object",
+      "x": 505,
+      "y": 366,
+      "width": 140,
+      "height": 116
+    },
+    {
+      "id": "meal-prep-cucumber-region",
+      "description": "cucumber in the cutting vegetables area.",
+      "kind": "object",
+      "x": 904,
+      "y": 473,
+      "width": 167,
+      "height": 133
+    },
+    {
+      "id": "meal-prep-carrot-rounds-region",
+      "description": "carrot rounds in the cutting vegetables area.",
+      "kind": "object",
+      "x": 470,
+      "y": 461,
+      "width": 228,
+      "height": 134
+    },
+    {
+      "id": "meal-prep-carrot-tops-region",
+      "description": "carrot tops in the cutting vegetables area.",
+      "kind": "part",
+      "x": 433,
+      "y": 327,
+      "width": 96,
+      "height": 77
+    },
+    {
+      "id": "meal-prep-red-onion-region",
+      "description": "red onion in the cutting vegetables area.",
+      "kind": "object",
+      "x": 874,
+      "y": 312,
+      "width": 142,
+      "height": 130
+    },
+    {
+      "id": "meal-prep-diced-onion-region",
+      "description": "diced onion in the cutting vegetables area.",
+      "kind": "object",
+      "x": 721,
+      "y": 371,
+      "width": 213,
+      "height": 141
+    },
+    {
+      "id": "meal-prep-onion-layers-region",
+      "description": "onion layers in the cutting vegetables area.",
+      "kind": "part",
+      "x": 884,
+      "y": 335,
+      "width": 93,
+      "height": 86
+    },
+    {
+      "id": "meal-prep-cucumber-slices-region",
+      "description": "cucumber slices in the cutting vegetables area.",
+      "kind": "object",
+      "x": 722,
+      "y": 531,
+      "width": 199,
+      "height": 105
+    },
+    {
+      "id": "meal-prep-cucumber-skin-region",
+      "description": "cucumber skin in the cutting vegetables area.",
+      "kind": "part",
+      "x": 981,
+      "y": 509,
+      "width": 75,
+      "height": 41
+    },
+    {
+      "id": "meal-prep-cucumber-seeds-region",
+      "description": "cucumber seeds in the cutting vegetables area.",
+      "kind": "part",
+      "x": 918,
+      "y": 539,
+      "width": 32,
+      "height": 43
+    },
+    {
+      "id": "meal-prep-chefs-knife-region",
+      "description": "chef's knife in the board and knife area.",
+      "kind": "object",
+      "x": 434,
+      "y": 640,
+      "width": 648,
+      "height": 111
+    },
+    {
+      "id": "meal-prep-chopping-board-region",
+      "description": "chopping board in the board and knife area.",
+      "kind": "object",
+      "x": 352,
+      "y": 304,
+      "width": 816,
+      "height": 537
+    },
+    {
+      "id": "meal-prep-blade-region",
+      "description": "blade in the board and knife area.",
+      "kind": "object",
+      "x": 437,
+      "y": 641,
+      "width": 379,
+      "height": 107
+    },
+    {
+      "id": "meal-prep-knife-tip-region",
+      "description": "knife tip in the board and knife area.",
+      "kind": "part",
+      "x": 437,
+      "y": 646,
+      "width": 57,
+      "height": 32
+    },
+    {
+      "id": "meal-prep-black-knife-handle-region",
+      "description": "black knife handle in the board and knife area.",
+      "kind": "object",
+      "x": 834,
+      "y": 660,
+      "width": 250,
+      "height": 76
+    },
+    {
+      "id": "meal-prep-handle-rivet-region",
+      "description": "handle rivet in the board and knife area.",
+      "kind": "part",
+      "x": 947,
+      "y": 672,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": "meal-prep-juice-groove-region",
+      "description": "juice groove in the board and knife area.",
+      "kind": "part",
+      "x": 410,
+      "y": 742,
+      "width": 254,
+      "height": 20
+    },
+    {
+      "id": "meal-prep-wooden-board-edge-region",
+      "description": "wooden board edge in the board and knife area.",
+      "kind": "part",
+      "x": 673,
+      "y": 793,
+      "width": 340,
+      "height": 42
+    },
+    {
+      "id": "meal-prep-colander-region",
+      "description": "colander in the rinsing and peeling area.",
+      "kind": "object",
+      "x": 6,
+      "y": 135,
+      "width": 440,
+      "height": 310
+    },
+    {
+      "id": "meal-prep-cherry-tomatoes-region",
+      "description": "cherry tomatoes in the rinsing and peeling area.",
+      "kind": "object",
+      "x": 110,
+      "y": 205,
+      "width": 245,
+      "height": 158
+    },
+    {
+      "id": "meal-prep-tomato-vine-region",
+      "description": "tomato vine in the rinsing and peeling area.",
+      "kind": "part",
+      "x": 171,
+      "y": 221,
+      "width": 147,
+      "height": 83
+    },
+    {
+      "id": "meal-prep-colander-handle-region",
+      "description": "colander handle in the rinsing and peeling area.",
+      "kind": "part",
+      "x": 371,
+      "y": 181,
+      "width": 76,
+      "height": 113
+    },
+    {
+      "id": "meal-prep-drain-holes-region",
+      "description": "drain holes in the rinsing and peeling area.",
+      "kind": "part",
+      "x": 119,
+      "y": 162,
+      "width": 120,
+      "height": 55
+    },
+    {
+      "id": "meal-prep-vegetable-peeler-region",
+      "description": "vegetable peeler in the rinsing and peeling area.",
+      "kind": "object",
+      "x": 66,
+      "y": 445,
+      "width": 272,
+      "height": 124
+    },
+    {
+      "id": "meal-prep-peeler-blade-region",
+      "description": "peeler blade in the rinsing and peeling area.",
+      "kind": "part",
+      "x": 272,
+      "y": 458,
+      "width": 43,
+      "height": 85
+    },
+    {
+      "id": "meal-prep-potato-region",
+      "description": "potato in the rinsing and peeling area.",
+      "kind": "object",
+      "x": 22,
+      "y": 573,
+      "width": 150,
+      "height": 141
+    },
+    {
+      "id": "meal-prep-peeled-potato-region",
+      "description": "peeled potato in the rinsing and peeling area.",
+      "kind": "object",
+      "x": 181,
+      "y": 570,
+      "width": 153,
+      "height": 129
+    },
+    {
+      "id": "meal-prep-potato-peel-region",
+      "description": "potato peel in the rinsing and peeling area.",
+      "kind": "object",
+      "x": 150,
+      "y": 687,
+      "width": 179,
+      "height": 151
+    },
+    {
+      "id": "meal-prep-oil-bottle-region",
+      "description": "oil bottle in the seasonings area.",
+      "kind": "object",
+      "x": 435,
+      "y": 0,
+      "width": 121,
+      "height": 294
+    },
+    {
+      "id": "meal-prep-oil-bottle-cap-region",
+      "description": "oil bottle cap in the seasonings area.",
+      "kind": "part",
+      "x": 457,
+      "y": 0,
+      "width": 64,
+      "height": 51
+    },
+    {
+      "id": "meal-prep-pepper-mill-region",
+      "description": "pepper mill in the seasonings area.",
+      "kind": "object",
+      "x": 588,
+      "y": 25,
+      "width": 110,
+      "height": 256
+    },
+    {
+      "id": "meal-prep-mill-knob-region",
+      "description": "mill knob in the seasonings area.",
+      "kind": "part",
+      "x": 624,
+      "y": 28,
+      "width": 27,
+      "height": 29
+    },
+    {
+      "id": "meal-prep-salt-region",
+      "description": "salt in the seasonings area.",
+      "kind": "object",
+      "x": 743,
+      "y": 173,
+      "width": 107,
+      "height": 65
+    },
+    {
+      "id": "meal-prep-salt-cellar-region",
+      "description": "salt cellar in the seasonings area.",
+      "kind": "object",
+      "x": 727,
+      "y": 153,
+      "width": 137,
+      "height": 110
+    },
+    {
+      "id": "meal-prep-garlic-region",
+      "description": "garlic in the seasonings area.",
+      "kind": "object",
+      "x": 911,
+      "y": 110,
+      "width": 123,
+      "height": 115
+    },
+    {
+      "id": "meal-prep-garlic-clove-region",
+      "description": "garlic clove in the seasonings area.",
+      "kind": "object",
+      "x": 876,
+      "y": 207,
+      "width": 66,
+      "height": 73
+    },
+    {
+      "id": "meal-prep-mixing-bowl-region",
+      "description": "mixing bowl in the salad bowl area.",
+      "kind": "object",
+      "x": 1064,
+      "y": 0,
+      "width": 428,
+      "height": 315
+    },
+    {
+      "id": "meal-prep-lettuce-region",
+      "description": "lettuce in the salad bowl area.",
+      "kind": "object",
+      "x": 1100,
+      "y": 24,
+      "width": 369,
+      "height": 201
+    },
+    {
+      "id": "meal-prep-bowl-rim-region",
+      "description": "bowl rim in the salad bowl area.",
+      "kind": "part",
+      "x": 1334,
+      "y": 185,
+      "width": 111,
+      "height": 44
+    },
+    {
+      "id": "meal-prep-halved-bell-pepper-region",
+      "description": "halved bell pepper in the salad bowl area.",
+      "kind": "object",
+      "x": 1124,
+      "y": 287,
+      "width": 197,
+      "height": 188
+    },
+    {
+      "id": "meal-prep-pepper-seeds-region",
+      "description": "pepper seeds in the salad bowl area.",
+      "kind": "part",
+      "x": 1184,
+      "y": 339,
+      "width": 78,
+      "height": 56
+    },
+    {
+      "id": "meal-prep-bell-pepper-stem-region",
+      "description": "bell pepper stem in the salad bowl area.",
+      "kind": "part",
+      "x": 1234,
+      "y": 295,
+      "width": 71,
+      "height": 52
+    },
+    {
+      "id": "meal-prep-lemon-region",
+      "description": "lemon in the salad bowl area.",
+      "kind": "object",
+      "x": 1255,
+      "y": 392,
+      "width": 132,
+      "height": 128
+    },
+    {
+      "id": "meal-prep-lemon-rind-region",
+      "description": "lemon rind in the salad bowl area.",
+      "kind": "part",
+      "x": 1320,
+      "y": 463,
+      "width": 60,
+      "height": 48
+    },
+    {
+      "id": "meal-prep-parsley-region",
+      "description": "parsley in the salad bowl area.",
+      "kind": "object",
+      "x": 1346,
+      "y": 294,
+      "width": 254,
+      "height": 228
+    },
+    {
+      "id": "meal-prep-balloon-whisk-region",
+      "description": "balloon whisk in the mixing the dressing area.",
+      "kind": "object",
+      "x": 1168,
+      "y": 497,
+      "width": 176,
+      "height": 324
+    },
+    {
+      "id": "meal-prep-wire-loops-region",
+      "description": "wire loops in the mixing the dressing area.",
+      "kind": "part",
+      "x": 1169,
+      "y": 498,
+      "width": 111,
+      "height": 157
+    },
+    {
+      "id": "meal-prep-whisk-handle-region",
+      "description": "whisk handle in the mixing the dressing area.",
+      "kind": "object",
+      "x": 1247,
+      "y": 646,
+      "width": 87,
+      "height": 151
+    },
+    {
+      "id": "meal-prep-glass-measuring-jug-region",
+      "description": "glass measuring jug in the mixing the dressing area.",
+      "kind": "object",
+      "x": 1333,
+      "y": 479,
+      "width": 257,
+      "height": 219
+    },
+    {
+      "id": "meal-prep-jug-spout-region",
+      "description": "jug spout in the mixing the dressing area.",
+      "kind": "part",
+      "x": 1334,
+      "y": 505,
+      "width": 53,
+      "height": 49
+    },
+    {
+      "id": "meal-prep-measurement-markings-region",
+      "description": "measurement markings in the mixing the dressing area.",
+      "kind": "part",
+      "x": 1399,
+      "y": 499,
+      "width": 100,
+      "height": 68
+    },
+    {
+      "id": "meal-prep-jug-handle-region",
+      "description": "jug handle in the mixing the dressing area.",
+      "kind": "object",
+      "x": 1511,
+      "y": 538,
+      "width": 79,
+      "height": 114
+    },
+    {
+      "id": "meal-prep-striped-tea-towel-region",
+      "description": "striped tea towel in the mixing the dressing area.",
+      "kind": "object",
+      "x": 1346,
+      "y": 650,
+      "width": 254,
+      "height": 250
+    }
+  ],
+  "detailZones": [
+    {
+      "id": "meal-prep-zone-cutting-vegetables",
+      "title": "Cutting vegetables",
+      "translation": "蔬菜切配",
+      "description": "Explore cutting vegetables at the meal prep area.",
+      "x": 430,
+      "y": 318,
+      "width": 657,
+      "height": 331,
+      "targetScale": 2.6,
+      "labelIds": [
+        "meal-prep-carrot",
+        "meal-prep-cucumber",
+        "meal-prep-carrot-rounds",
+        "meal-prep-carrot-tops",
+        "meal-prep-red-onion",
+        "meal-prep-diced-onion",
+        "meal-prep-onion-layers",
+        "meal-prep-cucumber-slices",
+        "meal-prep-cucumber-skin",
+        "meal-prep-cucumber-seeds"
+      ]
+    },
+    {
+      "id": "meal-prep-zone-board-and-knife",
+      "title": "Board and knife",
+      "translation": "砧板与刀具",
+      "description": "Explore board and knife at the meal prep area.",
+      "x": 338,
+      "y": 594,
+      "width": 837,
+      "height": 271,
+      "targetScale": 2.4,
+      "labelIds": [
+        "meal-prep-chefs-knife",
+        "meal-prep-chopping-board",
+        "meal-prep-blade",
+        "meal-prep-knife-tip",
+        "meal-prep-black-knife-handle",
+        "meal-prep-handle-rivet",
+        "meal-prep-juice-groove",
+        "meal-prep-wooden-board-edge"
+      ]
+    },
+    {
+      "id": "meal-prep-zone-rinsing-and-peeling",
+      "title": "Rinsing and peeling",
+      "translation": "清洗与削皮",
+      "description": "Explore rinsing and peeling at the meal prep area.",
+      "x": 0,
+      "y": 100,
+      "width": 450,
+      "height": 758,
+      "targetScale": 2.35,
+      "labelIds": [
+        "meal-prep-colander",
+        "meal-prep-cherry-tomatoes",
+        "meal-prep-tomato-vine",
+        "meal-prep-colander-handle",
+        "meal-prep-drain-holes",
+        "meal-prep-vegetable-peeler",
+        "meal-prep-peeler-blade",
+        "meal-prep-potato",
+        "meal-prep-peeled-potato",
+        "meal-prep-potato-peel"
+      ]
+    },
+    {
+      "id": "meal-prep-zone-seasonings",
+      "title": "Seasonings",
+      "translation": "调味食材",
+      "description": "Explore seasonings at the meal prep area.",
+      "x": 397,
+      "y": 0,
+      "width": 667,
+      "height": 304,
+      "targetScale": 2.65,
+      "labelIds": [
+        "meal-prep-oil-bottle",
+        "meal-prep-oil-bottle-cap",
+        "meal-prep-pepper-mill",
+        "meal-prep-mill-knob",
+        "meal-prep-salt",
+        "meal-prep-salt-cellar",
+        "meal-prep-garlic",
+        "meal-prep-garlic-clove"
+      ]
+    },
+    {
+      "id": "meal-prep-zone-salad-bowl",
+      "title": "Salad bowl",
+      "translation": "沙拉配菜",
+      "description": "Explore salad bowl at the meal prep area.",
+      "x": 1050,
+      "y": 0,
+      "width": 550,
+      "height": 525,
+      "targetScale": 2.55,
+      "labelIds": [
+        "meal-prep-mixing-bowl",
+        "meal-prep-lettuce",
+        "meal-prep-bowl-rim",
+        "meal-prep-halved-bell-pepper",
+        "meal-prep-pepper-seeds",
+        "meal-prep-bell-pepper-stem",
+        "meal-prep-lemon",
+        "meal-prep-lemon-rind",
+        "meal-prep-parsley"
+      ]
+    },
+    {
+      "id": "meal-prep-zone-mixing-the-dressing",
+      "title": "Mixing the dressing",
+      "translation": "调制沙拉汁",
+      "description": "Explore mixing the dressing at the meal prep area.",
+      "x": 1130,
+      "y": 466,
+      "width": 470,
+      "height": 434,
+      "targetScale": 2.75,
+      "labelIds": [
+        "meal-prep-balloon-whisk",
+        "meal-prep-wire-loops",
+        "meal-prep-whisk-handle",
+        "meal-prep-glass-measuring-jug",
+        "meal-prep-jug-spout",
+        "meal-prep-measurement-markings",
+        "meal-prep-jug-handle",
+        "meal-prep-striped-tea-towel"
+      ]
+    }
+  ],
+  "anchorAudit": {
+    "status": "image-reviewed",
+    "policy": "visible-object-or-part-only",
+    "reviewedAsset": "/scenes/meal-prep-v1.jpg",
+    "reviewedAssetSha256": "f4106dfb7ffcf5b53f1d73e99a44b0d435e04d69b87a850702b1974f28068e97",
+    "rationale": "The whole carrot and the rounds are separate, as are the peeled and unpeeled potatoes. The pin for the pepper seeds falls inside the exposed red half. Only visible parts get pins. Washing, chopping and mixing belong to the related expressions.",
+    "previousLabelCount": 71,
+    "retainedLabelCount": 53,
+    "removedLabelCount": 18,
+    "removedExamples": [
+      "rinse the vegetables",
+      "drain the tomatoes",
+      "peel a potato"
+    ]
+  },
+  "labels": [
+    {
+      "id": "meal-prep-carrot",
+      "word": "carrot",
+      "translation": "胡萝卜",
+      "x": 562,
+      "y": 410,
+      "priority": 1,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-carrot-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-cucumber",
+      "word": "cucumber",
+      "translation": "黄瓜",
+      "x": 1013,
+      "y": 522,
+      "priority": 2,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-cucumber-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-carrot-rounds",
+      "word": "carrot rounds",
+      "translation": "胡萝卜圆片",
+      "x": 550,
+      "y": 556,
+      "priority": 3,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-carrot-rounds-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-carrot-tops",
+      "word": "carrot tops",
+      "translation": "胡萝卜缨",
+      "x": 478,
+      "y": 379,
+      "priority": 4,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-carrot-tops-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-red-onion",
+      "word": "red onion",
+      "translation": "红洋葱",
+      "x": 948,
+      "y": 371,
+      "priority": 5,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-red-onion-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-diced-onion",
+      "word": "diced onion",
+      "translation": "洋葱丁",
+      "x": 810,
+      "y": 436,
+      "priority": 6,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-diced-onion-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-onion-layers",
+      "word": "onion layers",
+      "translation": "洋葱的环状层",
+      "x": 914,
+      "y": 364,
+      "priority": 7,
+      "minLevel": 4,
+      "sourceVisualRegion": "meal-prep-onion-layers-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-cucumber-slices",
+      "word": "cucumber slices",
+      "translation": "黄瓜片",
+      "x": 875,
+      "y": 580,
+      "priority": 8,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-cucumber-slices-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-cucumber-skin",
+      "word": "cucumber skin",
+      "translation": "黄瓜皮",
+      "x": 1036,
+      "y": 543,
+      "priority": 9,
+      "minLevel": 4,
+      "sourceVisualRegion": "meal-prep-cucumber-skin-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-cucumber-seeds",
+      "word": "cucumber seeds",
+      "translation": "黄瓜籽",
+      "x": 933,
+      "y": 560,
+      "priority": 10,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-cucumber-seeds-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-chefs-knife",
+      "word": "chef's knife",
+      "translation": "厨师刀",
+      "x": 687,
+      "y": 687,
+      "priority": 11,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-chefs-knife-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-chopping-board",
+      "word": "chopping board",
+      "translation": "砧板",
+      "x": 721,
+      "y": 782,
+      "priority": 12,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-chopping-board-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-blade",
+      "word": "blade",
+      "translation": "刀身",
+      "x": 581,
+      "y": 674,
+      "priority": 13,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-blade-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-knife-tip",
+      "word": "knife tip",
+      "translation": "刀尖",
+      "x": 455,
+      "y": 656,
+      "priority": 14,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-knife-tip-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-black-knife-handle",
+      "word": "black knife handle",
+      "translation": "黑色刀柄",
+      "x": 913,
+      "y": 687,
+      "priority": 15,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-black-knife-handle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-handle-rivet",
+      "word": "handle rivet",
+      "translation": "刀柄铆钉",
+      "x": 958,
+      "y": 682,
+      "priority": 16,
+      "minLevel": 4,
+      "sourceVisualRegion": "meal-prep-handle-rivet-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-juice-groove",
+      "word": "juice groove",
+      "translation": "集汁槽",
+      "x": 515,
+      "y": 753,
+      "priority": 17,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-juice-groove-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-wooden-board-edge",
+      "word": "wooden board edge",
+      "translation": "木砧板侧边",
+      "x": 848,
+      "y": 815,
+      "priority": 18,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-wooden-board-edge-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-colander",
+      "word": "colander",
+      "translation": "沥水篮",
+      "x": 236,
+      "y": 390,
+      "priority": 19,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-colander-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-cherry-tomatoes",
+      "word": "cherry tomatoes",
+      "translation": "樱桃番茄",
+      "x": 224,
+      "y": 303,
+      "priority": 20,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-cherry-tomatoes-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-tomato-vine",
+      "word": "tomato vine",
+      "translation": "番茄果梗",
+      "x": 214,
+      "y": 252,
+      "priority": 21,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-tomato-vine-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-colander-handle",
+      "word": "colander handle",
+      "translation": "环形提手",
+      "x": 429,
+      "y": 250,
+      "priority": 22,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-colander-handle-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-drain-holes",
+      "word": "drain holes",
+      "translation": "沥水孔",
+      "x": 210,
+      "y": 175,
+      "priority": 23,
+      "minLevel": 4,
+      "sourceVisualRegion": "meal-prep-drain-holes-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-vegetable-peeler",
+      "word": "vegetable peeler",
+      "translation": "蔬菜削皮器",
+      "x": 198,
+      "y": 511,
+      "priority": 24,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-vegetable-peeler-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-peeler-blade",
+      "word": "peeler blade",
+      "translation": "削皮器刀片",
+      "x": 296,
+      "y": 503,
+      "priority": 25,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-peeler-blade-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-potato",
+      "word": "potato",
+      "translation": "土豆",
+      "lexemeId": "en-e91c254ad58860a0",
+      "x": 103,
+      "y": 646,
+      "priority": 26,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-potato-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-peeled-potato",
+      "word": "peeled potato",
+      "translation": "削过皮的土豆",
+      "x": 256,
+      "y": 634,
+      "priority": 27,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-peeled-potato-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-potato-peel",
+      "word": "potato peel",
+      "translation": "土豆皮",
+      "x": 223,
+      "y": 805,
+      "priority": 28,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-potato-peel-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-oil-bottle",
+      "word": "oil bottle",
+      "translation": "油瓶",
+      "x": 497,
+      "y": 163,
+      "priority": 29,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-oil-bottle-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-oil-bottle-cap",
+      "word": "oil bottle cap",
+      "translation": "瓶盖",
+      "x": 486,
+      "y": 21,
+      "priority": 30,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-oil-bottle-cap-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-pepper-mill",
+      "word": "pepper mill",
+      "translation": "胡椒研磨器",
+      "x": 639,
+      "y": 170,
+      "priority": 31,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-pepper-mill-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-mill-knob",
+      "word": "mill knob",
+      "translation": "研磨器顶钮",
+      "x": 637,
+      "y": 44,
+      "priority": 32,
+      "minLevel": 4,
+      "sourceVisualRegion": "meal-prep-mill-knob-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-salt",
+      "word": "salt",
+      "translation": "盐",
+      "lexemeId": "en-63479ad69a090b25",
+      "x": 794,
+      "y": 206,
+      "priority": 33,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-salt-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-salt-cellar",
+      "word": "salt cellar",
+      "translation": "盐碟",
+      "x": 801,
+      "y": 248,
+      "priority": 34,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-salt-cellar-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-garlic",
+      "word": "garlic",
+      "translation": "大蒜",
+      "lexemeId": "en-41024084d2e27b7d",
+      "x": 973,
+      "y": 175,
+      "priority": 35,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-garlic-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-garlic-clove",
+      "word": "garlic clove",
+      "translation": "蒜瓣",
+      "x": 900,
+      "y": 254,
+      "priority": 36,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-garlic-clove-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-mixing-bowl",
+      "word": "mixing bowl",
+      "translation": "拌菜碗",
+      "x": 1265,
+      "y": 252,
+      "priority": 37,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-mixing-bowl-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-lettuce",
+      "word": "lettuce",
+      "translation": "生菜",
+      "x": 1265,
+      "y": 127,
+      "priority": 38,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-lettuce-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-bowl-rim",
+      "word": "bowl rim",
+      "translation": "碗沿",
+      "x": 1402,
+      "y": 212,
+      "priority": 39,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-bowl-rim-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-halved-bell-pepper",
+      "word": "halved bell pepper",
+      "translation": "对半切开的甜椒",
+      "x": 1180,
+      "y": 422,
+      "priority": 40,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-halved-bell-pepper-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-pepper-seeds",
+      "word": "pepper seeds",
+      "translation": "甜椒籽",
+      "x": 1224,
+      "y": 379,
+      "priority": 41,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-pepper-seeds-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-bell-pepper-stem",
+      "word": "bell pepper stem",
+      "translation": "甜椒蒂",
+      "x": 1262,
+      "y": 314,
+      "priority": 42,
+      "minLevel": 4,
+      "sourceVisualRegion": "meal-prep-bell-pepper-stem-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-lemon",
+      "word": "lemon",
+      "translation": "柠檬",
+      "lexemeId": "en-f464d7d71c06e47a",
+      "x": 1316,
+      "y": 448,
+      "priority": 43,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-lemon-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-lemon-rind",
+      "word": "lemon rind",
+      "translation": "柠檬皮",
+      "x": 1356,
+      "y": 488,
+      "priority": 44,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-lemon-rind-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-parsley",
+      "word": "parsley",
+      "translation": "欧芹",
+      "x": 1450,
+      "y": 374,
+      "priority": 45,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-parsley-region",
+      "semanticRealmId": "body-daily-life"
+    },
+    {
+      "id": "meal-prep-balloon-whisk",
+      "word": "balloon whisk",
+      "translation": "球形打蛋器",
+      "x": 1226,
+      "y": 591,
+      "priority": 46,
+      "minLevel": 0,
+      "sourceVisualRegion": "meal-prep-balloon-whisk-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-wire-loops",
+      "word": "wire loops",
+      "translation": "打蛋器钢丝圈",
+      "x": 1241,
+      "y": 560,
+      "priority": 47,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-wire-loops-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-whisk-handle",
+      "word": "whisk handle",
+      "translation": "打蛋器手柄",
+      "x": 1295,
+      "y": 713,
+      "priority": 48,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-whisk-handle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-glass-measuring-jug",
+      "word": "glass measuring jug",
+      "translation": "玻璃量杯",
+      "x": 1421,
+      "y": 613,
+      "priority": 49,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-glass-measuring-jug-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-jug-spout",
+      "word": "jug spout",
+      "translation": "导流嘴",
+      "x": 1348,
+      "y": 534,
+      "priority": 50,
+      "minLevel": 3,
+      "sourceVisualRegion": "meal-prep-jug-spout-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-measurement-markings",
+      "word": "measurement markings",
+      "translation": "刻度线",
+      "x": 1446,
+      "y": 538,
+      "priority": 51,
+      "minLevel": 4,
+      "sourceVisualRegion": "meal-prep-measurement-markings-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-jug-handle",
+      "word": "jug handle",
+      "translation": "量杯把手",
+      "x": 1558,
+      "y": 624,
+      "priority": 52,
+      "minLevel": 2,
+      "sourceVisualRegion": "meal-prep-jug-handle-region",
+      "semanticRealmId": "objects-technology"
+    },
+    {
+      "id": "meal-prep-striped-tea-towel",
+      "word": "striped tea towel",
+      "translation": "条纹擦碗巾",
+      "x": 1494,
+      "y": 780,
+      "priority": 53,
+      "minLevel": 1,
+      "sourceVisualRegion": "meal-prep-striped-tea-towel-region",
+      "semanticRealmId": "objects-technology"
+    }
+  ],
+  "relatedWords": [
+    {
+      "id": "meal-prep-rinse-the-vegetables",
+      "word": "rinse the vegetables",
+      "translation": "冲洗蔬菜",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-drain-the-tomatoes",
+      "word": "drain the tomatoes",
+      "translation": "沥干番茄",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-peel-a-potato",
+      "word": "peel a potato",
+      "translation": "削土豆皮",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-slice-the-cucumber",
+      "word": "slice the cucumber",
+      "translation": "把黄瓜切片",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-dice-the-onion",
+      "word": "dice the onion",
+      "translation": "把洋葱切丁",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-cut-into-strips",
+      "word": "cut into strips",
+      "translation": "切成条",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-chop-the-parsley",
+      "word": "chop the parsley",
+      "translation": "切碎欧芹",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-mince-the-garlic",
+      "word": "mince the garlic",
+      "translation": "把蒜切成末",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-remove-the-seeds",
+      "word": "remove the seeds",
+      "translation": "去籽",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-squeeze-half-a-lemon",
+      "word": "squeeze half a lemon",
+      "translation": "挤半个柠檬的汁",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-a-pinch-of-salt",
+      "word": "a pinch of salt",
+      "translation": "一小撮盐",
+      "role": "concept"
+    },
+    {
+      "id": "meal-prep-a-drizzle-of-oil",
+      "word": "a drizzle of oil",
+      "translation": "淋上的少许油",
+      "role": "concept"
+    },
+    {
+      "id": "meal-prep-whisk-together",
+      "word": "whisk together",
+      "translation": "搅打混合",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-toss-the-salad",
+      "word": "toss the salad",
+      "translation": "拌沙拉",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-set-aside",
+      "word": "set aside",
+      "translation": "放在一旁备用",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-season-to-taste",
+      "word": "season to taste",
+      "translation": "按口味调味",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-cut-in-half",
+      "word": "cut in half",
+      "translation": "切成两半",
+      "role": "process"
+    },
+    {
+      "id": "meal-prep-salad-dressing",
+      "word": "salad dressing",
+      "translation": "沙拉调味汁",
+      "role": "concept"
+    }
+  ],
+  "portals": []
+}

@@ -1732,6 +1732,13 @@ a:focus-visible {
   font-size: 17px;
 }
 
+.zoom-controls .fit-scene {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .gesture-hint {
   position: absolute;
   z-index: 10;

@@ -198,6 +198,22 @@ const configs = [
   {
     id: "office-reception-lobby", title: "Office reception lobby", translation: "写字楼接待大厅",
     subtitle: "Reception desk, visitor check-in, access gates, lifts and waiting furniture",
+    workflow: [
+      ["new hire", "新员工", "concept"],
+      ["first day of work", "入职第一天", "concept"],
+      ["employee orientation", "新员工培训", "concept"],
+      ["onboarding checklist", "入职事项清单", "concept"],
+      ["human resources", "人力资源部", "concept"],
+      ["line manager", "直属主管", "concept"],
+      ["employee number", "员工编号", "concept"],
+      ["temporary access pass", "临时通行证", "concept"],
+      ["badge photo", "工牌照片", "concept"],
+      ["assigned desk", "指定工位", "concept"],
+      ["collect my badge", "领取工牌", "process"],
+      ["sign the attendance sheet", "在签到表上签名", "process"],
+      ["meet the team", "认识团队成员", "process"],
+      ["activate my access card", "激活门禁卡", "process"],
+    ],
     semanticRealmId: "people-society",
     parentId: "office-building", source: "scripts/assets/office-reception-lobby-v1.png",
     sourceSha256: "9a255aeea385fd72b0d1b028d3918e4f76069d065293b07eae0328d80ff1f8ba",
@@ -475,11 +491,15 @@ function buildScene(config) {
     detailZones.push({ id: `${config.id}-zone-${zone.id}`, title: zone.title, translation: zone.translation, description: zone.description, ...rect(zone), targetScale: zone.targetScale, labelIds });
   }
   const removedLabelCount = config.removed.length + relatedWords.length;
+  const removedExamples = [...relatedWords.slice(0, 3).map(entry => entry.word), ...config.removed];
+  for (const [word, translation, role] of config.workflow ?? []) {
+    relatedWords.push({ id: `${config.id}-${slug(word)}`, word, translation, role });
+  }
   return {
     id: config.id, title: config.title, translation: config.translation, subtitle: config.subtitle, asset: config.asset,
     width: WIDTH, height: HEIGHT, parentId: config.parentId, visualRegions, detailZones,
     ...(overviewWords.length ? { portraitOverviewLabelIds: overviewWords.map(word => `${config.id}-${slug(word)}`) } : {}),
-    anchorAudit: { status: config.photoReview ? "image-reviewed" : "human-verified", policy: "visible-object-or-part-only", reviewedAsset: config.asset, reviewedAssetSha256: config.assetSha256, rationale: config.photoReview ?? `The generated source and final JPEG were inspected at native and final pixels. This scene retains ${labels.length} independently pointable objects and visible parts across ${detailZones.length} bounded zones. People, identity, readable text, brands, hidden contents, inferred processes and unsupported states were excluded.`, previousLabelCount: labels.length + removedLabelCount, retainedLabelCount: labels.length, removedLabelCount, removedExamples: [...relatedWords.slice(0, 3).map(entry => entry.word), ...config.removed] },
+    anchorAudit: { status: config.photoReview ? "image-reviewed" : "human-verified", policy: "visible-object-or-part-only", reviewedAsset: config.asset, reviewedAssetSha256: config.assetSha256, rationale: config.photoReview ?? `The generated source and final JPEG were inspected at native and final pixels. This scene retains ${labels.length} independently pointable objects and visible parts across ${detailZones.length} bounded zones. People, identity, readable text, brands, hidden contents, inferred processes and unsupported states were excluded.`, previousLabelCount: labels.length + removedLabelCount, retainedLabelCount: labels.length, removedLabelCount, removedExamples },
     labels, ...(relatedWords.length ? { relatedWords } : {}), portals: [],
   };
 }

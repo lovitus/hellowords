@@ -24,6 +24,24 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["Yes. Ask at the service desk or use the report kiosk.", "可以。请到服务台询问，或者使用报告自助机。"],
     ] },
   ],
+  "hospital-reception": [
+    { title: "持转诊单初诊", roles: ["患者", "服务台工作人员"], lines: [
+      ["I'm a new patient. My doctor sent a referral last week.", "我是初诊患者。我的医生上周发来了转诊单。"],
+      ["Which clinic is it for?", "转到了哪个门诊？"],
+      ["The sleep clinic. I have a copy of the letter here.", "睡眠门诊。我带了转诊信的副本。"],
+      ["Thanks. I can see your referral, but there's no appointment yet.", "谢谢。我查到您的转诊单了，不过还没有预约。"],
+      ["Could I join the cancellation list if the clinic is fully booked?", "如果门诊约满了，我可以加入退号候补名单吗？"],
+      ["Yes. Which number should we call if a slot opens up?", "可以。有空位时我们该打哪个号码联系您？"],
+    ] },
+    { title: "填写病史和申请口译", roles: ["陪诊家属", "服务台工作人员"], lines: [
+      ["I'm helping my father fill out this form. What goes in this box?", "我在帮父亲填表。这个框里要写什么？"],
+      ["That's for his reason for visiting today.", "这里填他今天的就诊原因。"],
+      ["Where should I write that his mother had type 2 diabetes?", "他母亲曾患有 2 型糖尿病，这件事填在哪里？"],
+      ["There's a family history section on the back.", "背面有一栏是家族史。"],
+      ["Can I request an interpreter for him? He speaks Mandarin.", "我能为他申请口译服务吗？他说普通话。"],
+      ["I'll call the interpreting service and check who's available.", "我给口译服务处打个电话，看看谁有空。"],
+    ] },
+  ],
   airport: [
     { title: "从值机到登机口", roles: ["旅客", "机场工作人员"], lines: [
       ["Where do I check in for my flight?", "我的航班在哪里办理值机？"],
@@ -76,6 +94,42 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["There’s some rice stuck to the bottom of the pot.", "锅底粘了些米饭。"],
       ["Let it soak while we finish the plates.", "先泡着，咱们把盘子洗完。"],
       ["I’ll wipe down the counter too.", "我顺手把台面也擦一下。"],
+    ] },
+  ],
+  "meal-prep": [
+    { title: "分工切配蔬菜", roles: ["室友甲", "室友乙"], lines: [
+      ["Do you want a hand with the salad?", "要我帮忙做沙拉吗？"],
+      ["Yes, please. Could you rinse the tomatoes in the colander?", "好啊。能用沥水篮冲洗一下番茄吗？"],
+      ["Sure. How thick should I slice the cucumber?", "没问题。黄瓜要切多厚？"],
+      ["About as thick as the carrot slices.", "跟胡萝卜片差不多厚。"],
+      ["What about the other half of the onion?", "剩下半个洋葱呢？"],
+      ["Wrap it up and put it in the fridge for tomorrow.", "包好放进冰箱，明天再用。"],
+    ] },
+    { title: "尝一尝沙拉汁", roles: ["做饭的人", "帮手"], lines: [
+      ["Can you taste this dressing for me?", "能帮我尝尝这个沙拉汁吗？"],
+      ["It’s a little sour. How much lemon did you use?", "有点酸。你放了多少柠檬汁？"],
+      ["I squeezed half a lemon into the jug.", "我往量杯里挤了半个柠檬的汁。"],
+      ["Try whisking in a little more oil.", "试试再加一点油搅匀。"],
+      ["That’s better. Should I pour it over the salad now?", "好多了。现在就淋在沙拉上吗？"],
+      ["Let’s wait until everyone’s ready to eat.", "等大家都准备好吃饭再淋吧。"],
+    ] },
+  ],
+  "under-sink-cabinet": [
+    { title: "找清洁用品", roles: ["室友甲", "室友乙"], lines: [
+      ["Have you seen the rubber gloves?", "你看见橡胶手套了吗？"],
+      ["I saw one hanging over the basket under the sink.", "我看见一只搭在水槽下面的篮子边上。"],
+      ["Found the other one! Which cloth can I use for the floor?", "另一只也找到了！哪块布可以用来擦地？"],
+      ["Use the striped one on the bucket.", "用桶上那块条纹的。"],
+      ["I’ll wipe up the water while you scrub the sink.", "你刷水槽的时候，我把水擦干。"],
+      ["Thanks. Leave the cabinet open so it can dry.", "谢谢。柜门开着，让里面晾干。"],
+    ] },
+    { title: "给房东报修", roles: ["租客", "房东"], lines: [
+      ["I’ve found a leak under the kitchen sink.", "我发现厨房水槽下面漏水了。"],
+      ["Can you tell where the water’s coming from?", "看得出来水是从哪儿漏出来的吗？"],
+      ["It’s dripping from the bottom of the curved pipe.", "水正从弯管底部滴下来。"],
+      ["I’ll call a plumber. Will you be home this afternoon?", "我来联系水管工。你下午在家吗？"],
+      ["I’ll be home after three. Is there a call-out fee?", "三点以后我在家。需要付上门费吗？"],
+      ["I’ll check the price and confirm the time with you.", "我问一下价格，再跟你确认时间。"],
     ] },
   ],
   bathroom: [
@@ -221,6 +275,14 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["Does “Gate changed” mean the flight is delayed too?", "Gate changed 是说这个航班也延误了吗？"],
       ["It means the gate has changed. The departure time still shows 09:45.", "它表示登机口变更了。屏上显示的起飞时间还是 09:45。"],
     ] },
+    { title: "延误后改签转机航班", roles: ["旅客", "航空公司工作人员"], lines: [
+      ["Our flight is two hours late. Can we still make our connection?", "我们的航班晚点两小时，还能赶上转机航班吗？"],
+      ["Let me check your booking. Are both flights on the same ticket?", "我查一下您的预订。两段航班都在同一张机票上吗？"],
+      ["Yes. The second flight is the last flight of the day.", "是的。第二段是当天的最后一班。"],
+      ["You'll miss it, but I can rebook you on the first flight tomorrow.", "那趟您赶不上了，不过我可以为您改签到明天的第一班。"],
+      ["That works. Do I need to collect my bags tonight?", "可以。我今晚需要提取行李吗？"],
+      ["I'll check where your bags are going before I print your new boarding pass.", "我先核实一下您的行李会运到哪里，再打印新的登机牌。"],
+    ] },
   ],
   "lab-patient-services": [
     { title: "取号候办", roles: ["来访者", "服务台工作人员"], lines: [
@@ -354,6 +416,14 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["Can I give you a second phone number?", "我可以再留一个电话号码吗？"],
       ["Yes. There's space for it under your address.", "可以，地址下面有空位。"],
       ["Thanks. I'll keep the report number with my travel documents.", "谢谢，我会把报告编号和旅行证件放在一起。"],
+    ] },
+    { title: "申报行李箱损坏", roles: ["旅客", "行李服务员"], lines: [
+      ["My suitcase came off the belt with a broken wheel.", "我的行李箱从传送带上下来时有个轮子坏了。"],
+      ["Could you show me the damage and your baggage tag number?", "能给我看看损坏的地方和行李牌号码吗？"],
+      ["Here they are. I also took a photo before I left the carousel.", "在这儿。我离开行李转盘前还拍了张照片。"],
+      ["Please attach that photo to the baggage claim form.", "请把那张照片附在行李索赔表上。"],
+      ["Should I include the damaged zipper on the same form?", "拉链也坏了，要填在同一张表上吗？"],
+      ["Yes, there's space for a second item just below the first one.", "要，第一项下面还有位置填写第二项。"],
     ] },
   ],
   "suitcase-packing-table": [
@@ -759,6 +829,14 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["Where can I place my umbrella while I wait?", "等候时我可以把雨伞放在哪里？"],
       ["There is an umbrella stand beside the lobby coat rack.", "大厅衣帽架旁边有雨伞架。"],
     ] },
+    { title: "入职报到和领取工牌", roles: ["新员工", "前台"], lines: [
+      ["It's my first day of work. Where do I go for orientation?", "今天是我入职第一天。去哪里参加培训？"],
+      ["Welcome! Have you received your employee number yet?", "欢迎入职！您收到员工编号了吗？"],
+      ["Yes, it's in the email from human resources. Can I collect my badge here?", "收到了，在人力资源部发的邮件里。我能在这里领工牌吗？"],
+      ["We'll take your badge photo upstairs. Here's a temporary access pass.", "我们会在楼上为您拍工牌照片。这是临时通行证。"],
+      ["Do I need to sign the attendance sheet before I go up?", "上楼前需要在签到表上签名吗？"],
+      ["You'll sign in at the training room. Your line manager will meet you there.", "到培训室再签到。您的直属主管会在那里等您。"],
+    ] },
   ],
   "emergency-department": [
     { title: "说明情况并登记", roles: ["来访者", "分诊护士"], lines: [
@@ -1108,6 +1186,24 @@ export const SCENE_CONVERSATIONS: Readonly<Record<string, readonly SceneConversa
       ["It's in the project folder under today's date.", "它在项目文件夹今天日期的目录里。"],
       ["Could you point out the changes?", "您能指出修改的地方吗？"],
       ["Look at the notes in the right-hand column.", "请看右侧那一栏的备注。"],
+    ] },
+  ],
+  "desktop-workstation-equipment": [
+    { title: "外接显示器报修", roles: ["员工", "技术支持人员"], lines: [
+      ["I'd like to report a fault with the external monitor at my desk.", "我工位的外接显示器出了故障，想报修。"],
+      ["Is the screen completely blank, or can you see an error message?", "屏幕是全黑的，还是有错误提示？"],
+      ["It says “No signal.” My laptop screen is working fine.", "上面写着“无信号”。笔记本屏幕正常。"],
+      ["Could you read me the number on the monitor's asset tag?", "能把显示器资产标签上的编号念给我吗？"],
+      ["It's M forty-two. Can someone come by this afternoon?", "是 M42。今天下午能有人过来吗？"],
+      ["Yes, at two. I'll open a support ticket and email you the ticket number.", "可以，下午两点过来。我会提交一张技术支持工单，把工单编号发到您邮箱。"],
+    ] },
+    { title: "打印任务一直排队", roles: ["员工", "技术支持人员"], lines: [
+      ["I sent the report to the printer ten minutes ago, but nothing came out.", "我十分钟前就把报告发到打印机了，但一直没打出来。"],
+      ["What does the print queue show on your laptop?", "您笔记本上的打印队列显示什么？"],
+      ["It says “Printer offline.” I think I picked the one on my old floor.", "显示“打印机脱机”。我好像选了以前楼层的那台。"],
+      ["Can you cancel that job and select the printer beside your desk?", "您能取消那项任务，再选工位旁边的打印机吗？"],
+      ["Done. Should I print a test page before I send the whole report?", "好了。发送整份报告前，我要先打印一张测试页吗？"],
+      ["Yes. If it comes out here, you can make this your default printer.", "对。如果从这台打出来，就可以把它设为默认打印机。"],
     ] },
   ],
   "office-network-rack": [

@@ -108,7 +108,6 @@ const COMPACT_PILL_GAP = 2;
 // widest stroke extends 1.5px to either side of its centre line.
 const PORTAL_INK_INSET = 4 - 1.5;
 const ANCHOR_CLEARANCE = 3;
-const CULL_MARGIN = 120;
 const SLOT_CELL_SIZE = 64;
 
 export const LABEL_FONT_SIZE = 14;
@@ -227,15 +226,17 @@ export function computeScenePlacements(
   const centerX = viewport.width / 2;
   const centerY = viewport.height / 2;
   const photo = options.photoSize;
-  // In a photo crop the object at the end of each readable leader must be in view.
-  const anchorLeft = photo ? Math.max(0, camera.x) : -CULL_MARGIN;
-  const anchorRight = photo ? Math.min(viewport.width, camera.x + photo.width * scale) : viewport.width + CULL_MARGIN;
-  const anchorTop = photo ? Math.max(0, camera.y) : -CULL_MARGIN;
-  const anchorBottom = photo ? Math.min(viewport.height, camera.y + photo.height * scale) : viewport.height + CULL_MARGIN;
-  const left = photo ? anchorLeft + VIEWPORT_MARGIN : VIEWPORT_MARGIN;
-  const right = (photo ? anchorRight : viewport.width) - VIEWPORT_MARGIN;
-  const top = photo ? anchorTop + PHOTO_VERTICAL_MARGIN : VIEWPORT_MARGIN;
-  const bottom = photo ? anchorBottom - PHOTO_VERTICAL_MARGIN : viewport.height - VIEWPORT_MARGIN;
+  // Reject offscreen objects before they can claim a remembered slot or
+  // block another leader. Only the pill needs an inset, so edge dots stay tappable.
+  const anchorLeft = photo ? Math.max(0, camera.x) : 0;
+  const anchorRight = photo ? Math.min(viewport.width, camera.x + photo.width * scale) : viewport.width;
+  const anchorTop = photo ? Math.max(0, camera.y) : 0;
+  const anchorBottom = photo ? Math.min(viewport.height, camera.y + photo.height * scale) : viewport.height;
+  const left = anchorLeft + VIEWPORT_MARGIN;
+  const right = anchorRight - VIEWPORT_MARGIN;
+  const verticalMargin = photo ? PHOTO_VERTICAL_MARGIN : VIEWPORT_MARGIN;
+  const top = anchorTop + verticalMargin;
+  const bottom = anchorBottom - verticalMargin;
   const portalCues = options.portalCueRegions ?? [];
   const chrome = options.protectedRegions ?? [];
   const protectedRegions = photo || !portalCues.length ? chrome : [...chrome, ...portalCues];
@@ -287,7 +288,7 @@ export function computeScenePlacements(
   const landmarks = options.compactLandmarkPlacement ? candidates.filter(candidate => candidate.priority) : candidates;
 
   const clearance = Math.max(pillGap, ANCHOR_CLEARANCE);
-  const cellStride = Math.ceil((viewport.width + 2 * (CULL_MARGIN + clearance)) / SLOT_CELL_SIZE) + 1;
+  const cellStride = Math.ceil((viewport.width + 2 * clearance) / SLOT_CELL_SIZE) + 1;
   type Candidate = (typeof candidates)[number];
   interface IndexedSlot extends Slot {
     candidate: Candidate;
@@ -328,7 +329,7 @@ export function computeScenePlacements(
   }
 
   // The leader ends at the pill center, so the pill and anchor bound the
-  // whole slot. Include both boundary cells, even for offscreen anchors.
+  // whole slot. Include the clearance on both sides of each boundary.
   function visitSlotCells(rect: Rect, segment: Segment, visit: (key: number) => boolean | void): boolean {
     const firstColumn = Math.floor((Math.min(rect.left, segment.x1) - clearance) / SLOT_CELL_SIZE);
     const lastColumn = Math.floor((Math.max(rect.right, segment.x1) + clearance) / SLOT_CELL_SIZE);
@@ -857,8 +858,7 @@ export function computeScenePlacements(
     if (remaining > MAX_SLOT_SHIFT) {
       for (const candidate of candidates) {
         const { label, anchorX, anchorY } = candidate;
-        if (!label.sourceVisualRegion || placed.has(label.id) || options.returningOffsets.has(label.id)
-          || anchorX < 0 || anchorX > viewport.width || anchorY < 0 || anchorY > viewport.height) continue;
+        if (!label.sourceVisualRegion || placed.has(label.id) || options.returningOffsets.has(label.id)) continue;
         const covering = slotCoveringAnchor(anchorX, anchorY);
         if (!covering || covering.candidate.lod !== candidate.lod
           || covering.candidate.label.sourceVisualRegion !== label.sourceVisualRegion
