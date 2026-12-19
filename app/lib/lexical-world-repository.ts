@@ -80,6 +80,12 @@ interface LexicalSearchRecord {
   readonly normalizedMeaning: string;
 }
 
+interface LexicalSearchIndex {
+  readonly records: readonly LexicalSearchRecord[];
+  readonly exactWord: ReadonlyMap<string, readonly LexicalSearchRecord[]>;
+  readonly wordPrefix: ReadonlyMap<string, readonly LexicalSearchRecord[]>;
+}
+
 interface RawDescriptor {
   id?: unknown;
   kind?: unknown;
@@ -417,7 +423,7 @@ export class LexicalWorldRepository {
   private readonly documentCache = new Map<string, Promise<LexicalLevelDescriptor>>();
   private readonly shardCache = new Map<string, Promise<LexicalWord[]>>();
   private allWordsPromise: Promise<LexicalWord[]> | null = null;
-  private allWordsSearchIndexPromise: Promise<readonly LexicalSearchRecord[]> | null = null;
+  private allWordsSearchIndexPromise: Promise<LexicalSearchIndex> | null = null;
 
   constructor(private readonly manifestUrl = DEFAULT_LEXICAL_WORLD_MANIFEST) {}
 
@@ -481,8 +487,22 @@ export class LexicalWorldRepository {
   async find(query: string, signal?: AbortSignal): Promise<LexicalWord[]> {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return [];
-    const records = await this.loadAllWordsSearchIndex(signal);
-    return records
+    const index = await this.loadAllWordsSearchIndex(signal);
+    const exact = index.exactWord.get(normalized) ?? [];
+    const prefix = index.wordPrefix.get(normalized) ?? [];
+    // Most interactive searches are an exact word or a prefix. Avoid walking
+    // all 10,000 records in that common path. Fall back to the full index only
+    // when the query has no word-prefix candidates, which preserves meaning
+    // searches such as a Chinese gloss or an infix match.
+    const candidates = new Map<string, LexicalSearchRecord>();
+    const seed = exact.length || prefix.length ? [...exact, ...prefix] : index.records;
+    for (const record of seed) {
+      if (!record.normalizedWord.includes(normalized)
+        && !record.normalizedMeaning.includes(normalized)) continue;
+      candidates.set(record.word.id, record);
+      if (candidates.size >= 64) break;
+    }
+    return [...candidates.values()]
       .filter((record) => (
         record.normalizedWord.includes(normalized)
         || record.normalizedMeaning.includes(normalized)
@@ -568,14 +588,30 @@ export class LexicalWorldRepository {
     return waitFor(this.allWordsPromise, signal);
   }
 
-  private async loadAllWordsSearchIndex(signal?: AbortSignal): Promise<readonly LexicalSearchRecord[]> {
+  private async loadAllWordsSearchIndex(signal?: AbortSignal): Promise<LexicalSearchIndex> {
     if (!this.allWordsSearchIndexPromise) {
       this.allWordsSearchIndexPromise = this.loadAllWords()
-        .then((words) => words.map((word) => ({
-          word,
-          normalizedWord: word.word.toLowerCase(),
-          normalizedMeaning: word.meaning.toLowerCase(),
-        })) satisfies LexicalSearchRecord[])
+        .then((words) => {
+          const records = words.map((word) => ({
+            word,
+            normalizedWord: word.word.toLowerCase(),
+            normalizedMeaning: word.meaning.toLowerCase(),
+          })) satisfies LexicalSearchRecord[];
+          const exactWord = new Map<string, LexicalSearchRecord[]>();
+          const wordPrefix = new Map<string, LexicalSearchRecord[]>();
+          for (const record of records) {
+            const exact = exactWord.get(record.normalizedWord) ?? [];
+            exact.push(record);
+            exactWord.set(record.normalizedWord, exact);
+            for (let length = 1; length <= Math.min(record.normalizedWord.length, 8); length += 1) {
+              const prefix = record.normalizedWord.slice(0, length);
+              const bucket = wordPrefix.get(prefix) ?? [];
+              bucket.push(record);
+              wordPrefix.set(prefix, bucket);
+            }
+          }
+          return { records, exactWord, wordPrefix } satisfies LexicalSearchIndex;
+        })
         .catch((error) => {
           this.allWordsSearchIndexPromise = null;
           throw error;
