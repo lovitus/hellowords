@@ -48,6 +48,16 @@
   margin-block-start: 1.25rem;
   overflow-wrap: anywhere;
 }
+.wl-medical-note {
+  margin: 0;
+  padding: .55rem .65rem;
+  border-left: 3px solid #c99c70;
+  border-radius: .25rem;
+  color: #654a34;
+  background: #fff7ed;
+  font-size: .82rem;
+  line-height: 1.45;
+}
 .wl-learning-context section { display: grid; gap: .3rem; }
 .wl-learning-context h3 { margin: 0; font-size: .875rem; color: #466051; }
 .wl-learning-context h3 small { margin-inline-start: .3rem; font-weight: 400; }
@@ -82,6 +92,36 @@
 .wl-scene-preview img { width: 7.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .4rem; }
 .wl-scene-preview div { display: grid; gap: .2rem; }
 .wl-scene-preview span { color: var(--wl-muted); font-size: .875rem; line-height: 1.4; }
+.wl-scene-preview .wl-scene-entry-button { justify-self: start; }
+.wl-scene-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .55rem .7rem;
+  border: 1px solid var(--wl-line);
+  border-radius: .65rem;
+  background: #f7faf6;
+}
+.wl-scene-entry > div { display: grid; gap: .15rem; min-width: 0; }
+.wl-scene-entry strong { color: #36584a; font-size: .875rem; }
+.wl-scene-entry small { color: var(--wl-muted); font-size: .78rem; line-height: 1.35; }
+.wl-scene-entry-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  flex: 0 0 auto;
+  min-height: 2rem;
+  padding: .3rem .65rem;
+  border: 1px solid #88a995;
+  border-radius: 999px;
+  color: #245b48;
+  background: #edf6ee;
+  font-weight: 650;
+  cursor: pointer;
+}
+.wl-scene-entry-button:hover,
+.wl-scene-entry-button:focus-visible { border-color: var(--wl-accent); color: white; background: var(--wl-accent); outline: 0; }
 .wl-locate:hover { border-color: var(--wl-accent); background: #eef5ec; }
 .wl-locate > span:last-child { color: var(--wl-accent); font-weight: 650; font-size: .875rem; }
 .wl-object-caption { font-size: .875rem; line-height: 1.4; }
@@ -93,3 +133,6 @@
 .wl-word-readings, .wl-related-terms { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; }
 .wl-word-readings span { font-size: .9375rem; }
 .wl-related-terms span { padding: .15rem .5rem; border-radius: .3rem; background: #edf2ed; font-size: .875rem; }
+@media (max-width: 520px) {
+  .wl-scene-entry { align-items: flex-start; flex-direction: column; }
+}

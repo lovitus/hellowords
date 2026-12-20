@@ -144,6 +144,7 @@
 .wl-scene-path span { display: inline-flex; align-items: center; gap: 3px; }
 .wl-scene-path b { color: #9aa9a2; font-weight: 500; }
 .wl-context-note { margin: 8px 0 0; padding: 7px 9px; border-left: 3px solid #9ac4ad; color: #416558; background: #f2f8f3; font-size: .82rem; line-height: 1.4; }
+.wl-medical-note { margin: 7px 0 0; padding: 7px 9px; border-left: 3px solid #c99c70; color: #654a34; background: #fff7ed; font-size: .8rem; line-height: 1.4; }
 .wl-back { padding: 2px 8px 2px 0; border: 0; border-right: 1px solid var(--wl-line); color: var(--wl-accent); background: transparent; font-size: .875rem !important; }
 .wl-scene-link { display: inline-flex; align-items: center; gap: 7px; padding: 2px 8px 2px 2px; margin-left: auto; color: var(--wl-accent); background: #edf3ec; border: 1px solid var(--wl-line); border-radius: 6px; font-size: .875rem !important; }
 .wl-scene-link img { width: 38px; height: 26px; border-radius: 4px; object-fit: cover; }

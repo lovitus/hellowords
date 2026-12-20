@@ -69,6 +69,14 @@ export function mediaRelationLabel(relation: WordMediaRelation): string {
   return "场景参考";
 }
 
+const MEDICAL_SCENES = new Set([
+  "outpatient-registration",
+  "hospital",
+  "pathology-lab",
+  "hospital-pharmacy",
+  "microscope-workstation",
+]);
+
 function ObjectPicture({ photo, detail, relationLabel }: { photo: Picture; detail: boolean; relationLabel?: string }) {
   const { slot } = photo;
   return <span className="wl-object-picture" data-scene={photo.scene} data-label={photo.label}>
@@ -97,7 +105,9 @@ export function WordContext({ id, contexts, detail = false, visit, preferredScen
   const context = contexts?.[id];
   if (!context) return null;
   const { reading, sense, practice, topic, related } = context;
+  const medicalContext = Boolean(preferredScene && MEDICAL_SCENES.has(preferredScene));
   const shownPictures = wordMedia(context, preferredScene, preferredSceneMode === "scene").photos.slice(0, detail ? 3 : 1);
+  const entryScene = preferredScene ?? shownPictures[0]?.scene;
   const photos = shownPictures.length ? <span className={`wl-object-photos${detail ? " wl-object-photos-large" : ""}`}>
     {shownPictures.map(photo => {
       const key = `${photo.scene}/${photo.label}`;
@@ -119,12 +129,30 @@ export function WordContext({ id, contexts, detail = false, visit, preferredScen
     <div><strong>场景参考</strong>
       <span>{context.anchorId ? "用于理解这个词在该场景中的位置和用途。"
         : context.role === "process" ? "在这里可以用这个表达描述操作或步骤。"
-        : "打开场景，查看这里常用的词和表达。"}</span></div>
+        : visit ? "进入场景，查看这里常用的词和表达。" : "用于理解这个词所属的场景语境。"}</span>
+      {visit && entryScene ? <button type="button" className="wl-scene-entry-button"
+        onClick={event => visit(entryScene, event.detail === 0 ? "keyboard" : "pointer")}
+        aria-label={`进入场景 ${preferredScene}`}>
+        进入场景 <span aria-hidden="true">↗</span>
+      </button> : null}
+    </div>
   </section> : null;
+  const sceneEntry = detail && visit && entryScene && shownPictures.length ? <div className="wl-scene-entry" aria-label="场景入口">
+    <div><strong>进入场景</strong><small>查看场景中的更多词和结构</small></div>
+    <button type="button" className="wl-scene-entry-button"
+      onClick={event => visit(entryScene, event.detail === 0 ? "keyboard" : "pointer")}
+      aria-label={`进入场景 ${entryScene}`}>
+      打开场景 <span aria-hidden="true">↗</span>
+    </button>
+  </div> : null;
   if (!detail) return photos;
   return <div className="wl-learning-context">
+    {medicalContext && <p className="wl-medical-note" role="note">
+      这是英语学习和场景识别内容，不提供诊断、治疗或用药建议。
+    </p>}
     {scenePreview}
     {photos}
+    {sceneEntry}
     {reading?.length ? <section aria-label="分词读音">
       <h3>分词读音</h3><div className="wl-word-readings">
         {reading.map(([word, sound], index) => <span key={`${word}-${index}`}><b lang="en">{word}</b> /{sound}/</span>)}

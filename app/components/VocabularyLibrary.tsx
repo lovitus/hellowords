@@ -52,6 +52,14 @@ const DISCOVERED_KEY = "hellowords:encountered-labels:v2";
 // the learner has opened, so the UI calls it "已查看" instead of implying
 // mastery.
 const VIEWED_KEY = "hellowords:learned-words:v1";
+const MEDICAL_TOPIC_IDS = new Set([
+  "medicine",
+  "hospital-departments",
+  "pathology-diagnosis",
+  "conditions-symptoms",
+  "pharmacy-medicines",
+  "lab",
+]);
 const PARTS: Record<string, string> = {
   noun: "名词", verb: "动词", adjective: "形容词", adverb: "副词", pronoun: "代词",
   numeral: "数词", preposition: "介词", conjunction: "连词", interjection: "感叹词",
@@ -601,6 +609,9 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
               {ready && <span className="wl-count" aria-live="polite">{gallery ? `${shownTopics?.length ?? 0} 个主题` : `${matches.length.toLocaleString()} 个词条`}</span>}
               {topic && !normalized && <div className="wl-topic-summary">
                 {topic.learningGoal && <p>{topic.learningGoal}</p>}
+                {MEDICAL_TOPIC_IDS.has(topic.id) && <p className="wl-medical-note" role="note">
+                  这些内容用于英语学习和场景识别，不提供诊断、治疗或用药建议。
+                </p>}
                 {topic.workflow?.length ? <nav className="wl-topic-workflow" aria-label="学习路线">
                   {topic.workflow.map((step, index) => {
                     const destination = topic.workflowScenes?.[index];
