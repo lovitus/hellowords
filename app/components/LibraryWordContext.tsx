@@ -14,6 +14,8 @@ type Picture = {
 
 export type VisitScene = (id: string, source: "pointer" | "keyboard", card?: { labelId?: string }) => void;
 
+export type WordMediaRelation = "anchor" | "word-picture" | "scene-reference";
+
 export type WordContexts = Record<string, {
   anchorId?: string;
   role?: "scene-related" | "process" | "concept";
@@ -49,7 +51,25 @@ export function wordMedia(context: WordContexts[string] | undefined, scene?: str
   return { photos, anchorId, locatable: Boolean(anchorId) };
 }
 
-function ObjectPicture({ photo, detail }: { photo: Picture; detail: boolean }) {
+export function mediaRelation(
+  context: WordContexts[string] | undefined,
+  photo?: Picture,
+  scene?: string,
+): WordMediaRelation | null {
+  if (photo) {
+    if (context?.anchorId && scene && photo.scene === scene && photo.label === context.anchorId) return "anchor";
+    return "word-picture";
+  }
+  return scene ? "scene-reference" : null;
+}
+
+export function mediaRelationLabel(relation: WordMediaRelation): string {
+  if (relation === "anchor") return "原图定位";
+  if (relation === "word-picture") return "词条图片";
+  return "场景参考";
+}
+
+function ObjectPicture({ photo, detail, relationLabel }: { photo: Picture; detail: boolean; relationLabel?: string }) {
   const { slot } = photo;
   return <span className="wl-object-picture" data-scene={photo.scene} data-label={photo.label}>
     <span className="wl-object-crop">
@@ -60,7 +80,9 @@ function ObjectPicture({ photo, detail }: { photo: Picture; detail: boolean }) {
       {detail && photo.point && <span className="wl-object-pin" aria-hidden="true"
         style={{ left: `${photo.point[0]}%`, top: `${photo.point[1]}%` }} />}
     </span>
-    {detail && <span className="wl-object-caption">{photo.caption}<small>{photo.place}</small></span>}
+    {detail && <span className="wl-object-caption">{photo.caption}<small>{photo.place}</small>
+      {relationLabel && <small className="wl-object-relation">{relationLabel}</small>}
+    </span>}
   </span>;
 }
 
@@ -79,19 +101,23 @@ export function WordContext({ id, contexts, detail = false, visit, preferredScen
   const photos = shownPictures.length ? <span className={`wl-object-photos${detail ? " wl-object-photos-large" : ""}`}>
     {shownPictures.map(photo => {
       const key = `${photo.scene}/${photo.label}`;
-      if (!detail || !visit) return <ObjectPicture key={key} photo={photo} detail={detail} />;
+      const relation = mediaRelation(context, photo, preferredScene);
+      const relationLabel = relation ? mediaRelationLabel(relation) : "词条图片";
+      if (!detail || !visit || relation !== "anchor") {
+        return <ObjectPicture key={key} photo={photo} detail={detail} relationLabel={detail ? relationLabel : undefined} />;
+      }
       return <button key={key} className="wl-locate" type="button"
         aria-label={`在${photo.place}原图中定位${photo.caption}`}
         onClick={event => visit(photo.scene, event.detail === 0 ? "keyboard" : "pointer", { labelId: photo.label })}>
-        <ObjectPicture photo={photo} detail />
-        <span>原图定位 <span aria-hidden="true">↗</span></span>
+        <ObjectPicture photo={photo} detail relationLabel={relationLabel} />
+        <span className={`wl-media-action is-${relation ?? "word-picture"}`}>{relationLabel} <span aria-hidden="true">↗</span></span>
       </button>;
     })}
   </span> : null;
   const scenePreview = detail && preferredScene && !shownPictures.length ? <section className="wl-scene-preview" aria-label="场景预览">
     <img src={sceneDataUrl(`/scene-previews/${preferredScene}.webp`)} alt="" loading="lazy" decoding="async" />
-    <div><strong>{context.anchorId ? "场景预览" : "使用场景"}</strong>
-      <span>{context.anchorId ? "打开原图，查看这个物体的位置。"
+    <div><strong>场景参考</strong>
+      <span>{context.anchorId ? "用于理解这个词在该场景中的位置和用途。"
         : context.role === "process" ? "在这里可以用这个表达描述操作或步骤。"
         : "打开场景，查看这里常用的词和表达。"}</span></div>
   </section> : null;

@@ -166,8 +166,9 @@
 .wl-pages button { min-height: 32px; padding: 3px 8px; border-radius: 6px; }
 .wl-entry-definition { font-size: .96rem; line-height: 1.36; }
 .wl-entry-source { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid #d7e0d8; border-radius: 999px; color: #66766b; font-size: .72rem; line-height: 1.4; vertical-align: .08em; white-space: nowrap; }
-.wl-entry-source.is-locatable { color: #7a5a1d; border-color: #e1c989; background: #fff8e5; }
-.wl-entry-source.is-pictured { color: #456a59; border-color: #b9d4bf; background: #eff8f0; }
+.wl-entry-source.is-anchor { color: #7a5a1d; border-color: #e1c989; background: #fff8e5; }
+.wl-entry-source.is-word-picture { color: #456a59; border-color: #b9d4bf; background: #eff8f0; }
+.wl-entry-source.is-scene-reference { color: #65746b; border-color: #cbd8ce; background: #f4f7f3; }
 .wl-pages input { width: 4.45em; text-align: center; }
 .wl-pages label { white-space: nowrap; }
 .wl-empty { padding: 34px 0; margin: 0; color: var(--wl-muted); }
@@ -187,6 +188,33 @@
 .wl-detail-nav button { min-height: 32px; padding: 4px 8px; border-radius: 6px; font-size: .82rem; }
 .wl-detail-nav span { min-width: 3.8em; text-align: center; }
 .wl-topic-progress { margin: 6px 0 0; color: var(--wl-accent); font-weight: 600; }
+.wl-topic-progress.is-practice { color: #6a4d24; }
+.wl-practice-complete {
+  display: grid;
+  gap: 4px;
+  max-width: 32rem;
+  margin-top: 7px;
+  padding: 8px 10px;
+  border: 1px solid #d7c89e;
+  border-radius: 8px;
+  color: #624d2b;
+  background: #fffaf0;
+  font-size: .8rem;
+  line-height: 1.35;
+}
+.wl-practice-complete strong { color: #5a431f; }
+.wl-practice-complete span { color: #806c4b; }
+.wl-practice-complete div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+.wl-practice-complete button {
+  padding: 3px 8px;
+  border: 1px solid #cdb77f;
+  border-radius: 999px;
+  color: #624d2b;
+  background: #fff;
+  font-size: .75rem;
+}
+.wl-practice-complete button:hover,
+.wl-practice-complete button:focus-visible { border-color: #a27e38; background: #fff4d8; }
 .wl-continue-learning {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

@@ -1268,6 +1268,21 @@ export function WorldApp() {
                 <span className="directory-trigger-name" data-testid="scene-minimap-title">{sceneTitle}</span>
               </button>
             </h1>
+            {history.length > 1 ? (
+              <button
+                type="button"
+                className="scene-minimap__parent-back"
+                data-testid="scene-minimap-parent-back"
+                data-navigation="parent-scene"
+                onClick={() => goBack("pointer")}
+                disabled={!scene || sceneControlsLocked}
+                aria-label={`返回上一级场景 ${history[history.length - 2].title}`}
+                title={`返回 ${history[history.length - 2].title}`}
+              >
+                <span aria-hidden="true">‹</span>
+                <b>返回 {history[history.length - 2].title}</b>
+              </button>
+            ) : null}
             <button
               type="button"
               className="scene-minimap__toggle"

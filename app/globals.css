@@ -486,6 +486,45 @@ a:focus-visible {
   min-width: 0;
 }
 
+.scene-minimap__parent-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: min(34vw, 150px);
+  padding: 0 7px;
+  border: 1px solid rgba(78, 94, 85, 0.2);
+  border-radius: 7px;
+  color: #52665a;
+  background: rgba(255, 255, 252, 0.62);
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.scene-minimap__parent-back:hover,
+.scene-minimap__parent-back:focus-visible {
+  border-color: rgba(181, 113, 45, 0.52);
+  color: #7b4f2e;
+  outline: none;
+  background: rgba(255, 251, 240, 0.9);
+}
+
+.scene-minimap__parent-back > span {
+  flex: 0 0 auto;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.scene-minimap__parent-back b {
+  min-width: 0;
+  overflow: hidden;
+  font: inherit;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .scene-minimap h1 {
   flex: 1 1 auto;
   min-width: 0;

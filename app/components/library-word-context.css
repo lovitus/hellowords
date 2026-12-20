@@ -86,6 +86,10 @@
 .wl-locate > span:last-child { color: var(--wl-accent); font-weight: 650; font-size: .875rem; }
 .wl-object-caption { font-size: .875rem; line-height: 1.4; }
 .wl-object-caption small { display: block; font-size: .8125rem; }
+.wl-object-caption .wl-object-relation { margin-top: .2rem; color: var(--wl-accent); font-size: .72rem; font-weight: 650; }
+.wl-media-action { color: var(--wl-accent); font-weight: 650; font-size: .875rem; }
+.wl-media-action.is-word-picture { color: #4d6b5b; }
+.wl-media-action.is-scene-reference { color: #6b756f; }
 .wl-word-readings, .wl-related-terms { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; }
 .wl-word-readings span { font-size: .9375rem; }
 .wl-related-terms span { padding: .15rem .5rem; border-radius: .3rem; background: #edf2ed; font-size: .875rem; }

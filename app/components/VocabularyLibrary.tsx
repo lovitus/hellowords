@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- static scene previews are already resized WebP assets */
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { WordContext, wordMedia, type VisitScene, type WordContexts } from "./LibraryWordContext";
+import { WordContext, mediaRelationLabel, wordMedia, type VisitScene, type WordContexts } from "./LibraryWordContext";
 import { resolveLexicalInitialFocus, type LexicalInitialFocus } from "../lib/lexical-world-repository";
 import { sceneDataUrl } from "../lib/scene-repository";
 import { parseDiscoveredEntries } from "../domain/discovery";
@@ -48,7 +48,10 @@ const PAGE_SIZE = 24;
 const CORE_TOPIC_WORDS = 20;
 const SAVED_KEY = "hellowords.word-library.favorites.v1";
 const DISCOVERED_KEY = "hellowords:encountered-labels:v2";
-const LEARNED_KEY = "hellowords:learned-words:v1";
+// Keep the storage key for backwards compatibility. The record tracks cards
+// the learner has opened, so the UI calls it "已查看" instead of implying
+// mastery.
+const VIEWED_KEY = "hellowords:learned-words:v1";
 const PARTS: Record<string, string> = {
   noun: "名词", verb: "动词", adjective: "形容词", adverb: "副词", pronoun: "代词",
   numeral: "数词", preposition: "介词", conjunction: "连词", interjection: "感叹词",
@@ -171,9 +174,9 @@ function getDiscovered(): Set<string> {
   } catch { return new Set(); }
 }
 
-function getLearned(): Set<string> {
+function getViewed(): Set<string> {
   try {
-    const items: unknown = JSON.parse(localStorage.getItem(LEARNED_KEY) ?? "[]");
+    const items: unknown = JSON.parse(localStorage.getItem(VIEWED_KEY) ?? "[]");
     return new Set(Array.isArray(items) ? items.filter(item => typeof item === "string") : []);
   } catch { return new Set(); }
 }
@@ -328,6 +331,13 @@ function WordResults({ rows, filters, contexts, sceneTopics, preferredScene, onS
           const reading = context?.reading;
           const media = wordMedia(context, row[6]);
           const { locatable } = media;
+          const mediaRelationKind = locatable
+            ? "anchor"
+            : media.photos.length > 0
+              ? "word-picture"
+              : row[6]
+                ? "scene-reference"
+                : null;
           const scene = row[6] ? sceneTopics.get(row[6]) : undefined;
           const parent = scene?.scenePath?.at(-2);
           return <li key={item.key} ref={list.measureElement} data-index={item.index}
@@ -342,8 +352,9 @@ function WordResults({ rows, filters, contexts, sceneTopics, preferredScene, onS
                   {contextRoleLabel(context?.role) && ` · ${contextRoleLabel(context?.role)}`}</small>
               </span>
               <span className="wl-entry-definition">{row[2]}
-                {locatable && <small className="wl-entry-source is-locatable">原图可定位</small>}
-                {!locatable && media.photos.length > 0 && <small className="wl-entry-source is-pictured">场景配图</small>}
+                {mediaRelationKind && <small className={`wl-entry-source is-${mediaRelationKind}`}>
+                  {mediaRelationLabel(mediaRelationKind)}
+                </small>}
               </span>
               <WordContext id={row[0]} contexts={contexts}
                 preferredScene={row[6] ?? preferredScene}
@@ -387,7 +398,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   const [saved, setSaved] = useState(getSaved);
   const [discovered, setDiscovered] = useState(getDiscovered);
   const wasInspectingPhoto = useRef(false);
-  const [learned, setLearned] = useState(getLearned);
+  const [viewed, setViewed] = useState(getViewed);
   const [storageMessage, setStorageMessage] = useState("");
   const [attempt, setAttempt] = useState(0);
   const gallery = view === "themes" && !topic && !normalized;
@@ -499,13 +510,13 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
       setStorageMessage("");
     } catch { setStorageMessage("当前浏览器仅能在本次打开期间保留收藏。"); }
   }
-  function markLearned(id: string) {
-    if (learned.has(id)) return;
-    const next = new Set(learned);
+  function markViewed(id: string) {
+    if (viewed.has(id)) return;
+    const next = new Set(viewed);
     next.add(id);
-    setLearned(next);
+    setViewed(next);
     try {
-      localStorage.setItem(LEARNED_KEY, JSON.stringify([...next]));
+      localStorage.setItem(VIEWED_KEY, JSON.stringify([...next]));
     } catch { setStorageMessage("当前浏览器仅能在本次打开期间保留学习进度。"); }
   }
   if (!active) return null;
@@ -534,27 +545,29 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
     })()
     : null;
   const topicProgress = topic && words?.value
-    ? { seen: words.value.filter(row => learned.has(row[0])).length, total: words.value.length }
+    ? { seen: words.value.filter(row => viewed.has(row[0])).length, total: words.value.length }
     : null;
   const filteredLearningProgress = topic && !normalized
-    ? { seen: matches.filter(row => learned.has(row[0])).length, total: matches.length }
+    ? { seen: matches.filter(row => viewed.has(row[0])).length, total: matches.length }
+    : null;
+  const practiceProgress = topicLearningMode === "practice" && topic && !normalized
+    ? { seen: matches.filter(row => viewed.has(row[0])).length, total: matches.length }
     : null;
   const continueRow = topic && !normalized
     ? matches.find(row => {
-      return !learned.has(row[0]) && Boolean(contexts?.value?.[row[0]]?.anchorId);
+      return !viewed.has(row[0]) && Boolean(contexts?.value?.[row[0]]?.anchorId);
     })
-      ?? matches.find(row => !learned.has(row[0]))
-      ?? matches.find(row => contexts?.value?.[row[0]]?.role === "process")
-      ?? matches.find(row => Boolean(contexts?.value?.[row[0]]?.practice))
+      ?? matches.find(row => !viewed.has(row[0]))
     : undefined;
   const continueRowContext = continueRow ? contexts?.value?.[continueRow[0]] : undefined;
-  const continueRowReason = continueRow && !learned.has(continueRow[0]) && continueRowContext?.anchorId
-    ? "继续看未学习的图上词"
-    : continueRow && !learned.has(continueRow[0])
-      ? "继续学习未看过的词"
+  const continueRowReason = continueRow && !viewed.has(continueRow[0]) && continueRowContext?.anchorId
+    ? "继续看未查看的图上词"
+    : continueRow && !viewed.has(continueRow[0])
+      ? topicLearningMode === "practice" ? "继续看未查看的例句" : "继续查看未看过的词"
     : continueRowContext?.role === "process"
-      ? "继续学习流程词"
-      : continueRow ? "继续复习有例句的词" : null;
+      ? "继续查看流程词"
+      : continueRow ? "继续查看有例句的词" : null;
+  const continueRowLabel = topicLearningMode === "practice" ? "继续看例句" : "继续查看";
   const loadStatus = error ? <div className="wl-empty" role="alert">{error} <button type="button" onClick={() => setAttempt(attempt + 1)}>重试</button></div>
     : !ready ? <p className="wl-empty" role="status">正在打开词库…</p> : null;
   return <dialog ref={dialog} className="word-library" aria-label="词汇大全" tabIndex={-1}
@@ -614,25 +627,36 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                   {topic.scenePath.slice(-4).map((part, index) => <span key={`${part}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{part}</span>)}
                 </p> : null}
                 {(topic.locatableCount !== undefined || topic.picturedCount !== undefined) ? <small>
-                  {topic.locatableCount ?? 0} 个词可在原图定位 · {topic.picturedCount ?? 0} 个词有场景配图{topic.practiceCount !== undefined ? ` · ${topic.practiceCount} 个词有双语例句` : ""}
+                  {topic.locatableCount ?? 0} 个词可原图定位 · {topic.picturedCount ?? 0} 个词有词条图片{topic.practiceCount !== undefined ? ` · ${topic.practiceCount} 个词有双语例句` : ""}
                   {topicRoleSummary(topic) ? ` · ${topicRoleSummary(topic)}` : ""}
                 </small> : null}
                 {sceneProgress && <p className="wl-topic-progress" aria-label="当前场景学习进度">
                   已看 {sceneProgress.seen} / {sceneProgress.total} 个图上词
                 </p>}
-                {topicProgress && <p className="wl-topic-progress" aria-label="当前主题学习进度">
-                  已学习 {topicProgress.seen} / {topicProgress.total} 个词
+                {topicProgress && <p className="wl-topic-progress" aria-label="当前主题查看进度">
+                  已查看 {topicProgress.seen} / {topicProgress.total} 个词
+                </p>}
+                {practiceProgress && <p className="wl-topic-progress is-practice" aria-label="当前例句查看进度">
+                  已查看 {practiceProgress.seen} / {practiceProgress.total} 个例句
                 </p>}
                 {continueRow && continueRowReason && <button
                   type="button"
                   className="wl-continue-learning"
-                  onClick={() => { markLearned(continueRow[0]); setSelected(continueRow); }}
+                  onClick={() => { markViewed(continueRow[0]); setSelected(continueRow); }}
                   aria-label={`${continueRowReason}：${continueRow[1]}`}
                 >
-                  <span>继续学习</span>
+                  <span>{continueRowLabel}</span>
                   <strong lang="en">{continueRow[1]}</strong>
                   <small>{continueRowReason}</small>
                 </button>}
+                {practiceProgress && practiceProgress.total > 0 && practiceProgress.seen === practiceProgress.total && <div className="wl-practice-complete" role="status">
+                  <strong>这组例句已查看完</strong>
+                  <span>可以回到核心词，或继续浏览全部词条。</span>
+                  <div>
+                    <button type="button" onClick={() => selectTopicMode("core")}>回到核心词</button>
+                    <button type="button" onClick={() => selectTopicMode("all")}>浏览全部词条</button>
+                  </div>
+                </div>}
                 {conceptOnlyTopic ? <p className="wl-topic-context-note">这组词用于描述“{topic.title}”中的概念，配图用于提供场景背景，不能把每个词逐项定位到照片。</p> : null}
                 {showTopicLearningEntry && <nav className="wl-learning-entry" aria-label="学习入口">
                   <span className="wl-learning-entry-label">建议学习顺序 <small>先看场景和物体，再看流程词、概念词，最后用例句复习</small></span>
@@ -657,7 +681,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                     <button type="button" aria-pressed={topicLearningMode === "all" && mediaFilter === "all" && roleFilter === "all"}
                       onClick={() => selectTopicMode("all")}>全部词条 <small>{topic.count}</small></button>
                   </div>
-                  <small className="wl-learning-entry-status">当前显示 {matches.length} 个 · 已学习 {filteredLearningProgress?.seen ?? 0} 个{topic.practiceCount ? ` · ${topic.practiceCount} 个有双语例句` : ""}</small>
+                  <small className="wl-learning-entry-status">当前显示 {matches.length} 个 · 已查看 {filteredLearningProgress?.seen ?? 0} 个{topic.practiceCount ? ` · ${topic.practiceCount} 个有双语例句` : ""}</small>
                 </nav>}
                 {childSceneTopics.length > 0 && <nav className="wl-subscene-entry" aria-label="按场景分区学习">
                   <span className="wl-learning-entry-label">按分区学习 <small>先进入一个真实场景，再回到整册复习</small></span>
@@ -680,7 +704,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
               resultKey={JSON.stringify([view, topic?.id, normalized, order, part, initial, band, mediaFilter, roleFilter])}
               rows={matches} contexts={contexts?.value ?? emptyContexts} sceneTopics={sceneTopics}
               preferredScene={topic?.scene ?? undefined}
-              onSelect={(row, trigger) => { selectedTrigger.current = trigger; markLearned(row[0]); setSelected(row); }}
+              onSelect={(row, trigger) => { selectedTrigger.current = trigger; markViewed(row[0]); setSelected(row); }}
               message={loadStatus ?? <p className="wl-empty">{normalized ? `没有找到“${query.trim()}”${part ? "对应词性的" : "匹配的"}词条。`
                   : view === "saved" && !saved.size ? "打开任一词条，点「收藏」即可在这里复习。" : "当前筛选没有匹配的词条。"}</p>}
               filters={<>
@@ -707,7 +731,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
               {contexts?.value && <label>图片<select aria-label="图片筛选" value={mediaFilter}
                 onChange={event => { setTopicLearningMode("all"); setMediaFilter(event.target.value as MediaFilter); }}>
                 <option value="all">全部词条</option>
-                <option value="pictured">有场景配图</option>
+                <option value="pictured">有词条图片</option>
                 <option value="locatable">可在原图定位</option>
               </select></label>}
               {contexts?.value && <label>学习类型<select aria-label="学习类型筛选" value={roleFilter}
@@ -740,6 +764,6 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
       previous={selectedIndex > 0 ? matches[selectedIndex - 1] : undefined}
       next={selectedIndex >= 0 ? matches[selectedIndex + 1] : undefined}
       position={selectedIndex >= 0 ? selectedIndex + 1 : 0} total={selectedIndex >= 0 ? matches.length : 0}
-      navigate={row => { markLearned(row[0]); setSelected(row); }} />}
+      navigate={row => { markViewed(row[0]); setSelected(row); }} />}
   </dialog>;
 }
