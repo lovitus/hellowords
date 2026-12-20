@@ -497,6 +497,51 @@ export const scenePractice = {
     ...workflowPractice["microscope-workstation"],
     "microscope glass slide": ["The sample is on a microscope glass slide.", "样本在一片显微镜载玻片上。"],
   },
+  "supermarket-produce-department": {
+    "Produce red apple cluster": ["These red apples are on the front display.", "这些红苹果摆在前面的陈列架上。"],
+    "Produce digital scale": ["Place the produce on the digital scale before paying.", "结账前把果蔬放到电子秤上。"],
+    "Produce hanging bag": ["Take a hanging bag before you choose the fruit.", "挑选水果前先拿一个悬挂式袋子。"],
+  },
+  "produce-weighing-station": {
+    "Weighing station digital scale": ["Put the apples on the digital scale.", "把苹果放到电子秤上。"],
+    "Weighing station touch display": ["The price appears on the touch display.", "价格会显示在触摸屏上。"],
+    "Weighing station hanging bag": ["Pull one bag from the roll for the vegetables.", "从袋卷上取一个袋子装蔬菜。"],
+  },
+  "refrigerated-display-case": {
+    "left milk carton": ["Please take a milk carton from the chilled case.", "请从冷藏柜里拿一盒牛奶。"],
+    "left door handle": ["Pull the door handle gently to open the case.", "轻轻拉门把手打开冷藏柜。"],
+    "center shelf rail": ["The shelf rail keeps the dairy products in place.", "货架挡条能让乳制品保持在原位。"],
+  },
+  "optometry-exam-room": {
+    "eye exam": ["I have an eye exam this afternoon.", "我今天下午要做眼科检查。"],
+    "visual acuity": ["The optometrist is checking my visual acuity.", "验光师正在检查我的视力。"],
+    "eye drops": ["Use the eye drops after the examination.", "检查后使用滴眼液。"],
+  },
+  "dental-instrument-tray": {
+    "dental checkup": ["I booked a dental checkup for next week.", "我预约了下周的口腔检查。"],
+    "dental cleaning": ["The dental cleaning may take about thirty minutes.", "洁牙大约需要三十分钟。"],
+    "dental floss": ["Use dental floss to clean between your teeth.", "用牙线清洁牙齿之间。"],
+  },
+  "airport-conveyor-drive-unit": {
+    "Airport gearmotor": ["The gearmotor drives the baggage conveyor.", "齿轮电机驱动行李传送带。"],
+    "Airport drive drum": ["The drive drum turns the conveyor belt.", "驱动滚筒带动传送带运转。"],
+    "Airport belt carry surface": ["Keep the belt carry surface clear of loose items.", "不要让散落物品留在传送带承载面上。"],
+  },
+  "water-tank": {
+    "water tank": ["The water tank needs a clean lid.", "水箱需要一个干净的盖子。"],
+    "outlet valve": ["Close the outlet valve before removing the filter.", "取下滤网前先关闭出水阀。"],
+    "filter screen": ["Rinse the filter screen under clean water.", "用清水冲洗滤网。"],
+  },
+  polymer: {
+    "polymer specimen": ["The polymer specimen is ready for inspection.", "聚合物样品已经准备好检查。"],
+    "polymer film": ["The polymer film is thin and flexible.", "聚合物薄膜很薄，也很有弹性。"],
+    "polymer chain": ["Heat can change the movement of a polymer chain.", "加热会改变聚合物链的运动。"],
+  },
+  "cotton-shirt": {
+    "cotton shirt": ["This cotton shirt is comfortable in warm weather.", "这件棉衬衫在温暖天气里穿着很舒服。"],
+    collar: ["Fold the collar before you hang the shirt.", "把衣领折好再挂起衬衫。"],
+    cuff: ["The cuff button is missing from the shirt.", "这件衬衫的袖口纽扣不见了。"],
+  },
 };
 
 // Original bilingual lines. The key is the full headword, including the complete phrase where applicable.

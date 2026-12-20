@@ -958,7 +958,7 @@ test("battery pack exposes its expanded grounded vocabulary through the real por
   await activate(page.getByTestId("scene-word-index-toggle"));
   const index = page.getByTestId("scene-word-index");
   // The index includes the 61 photographed objects and all 29 related words.
-  await expect(index.getByTestId("scene-word-index-summary")).toContainText("本场景 90 个词");
+  await expect(index.getByTestId("scene-word-index-summary")).toContainText("共 90 个词");
   await index.getByRole("searchbox").fill("coolant tee");
   await activate(index.getByRole("button", { name: "coolant tee，冷却液三通，图中未标注", exact: true }));
   const coolant = page.getByRole("complementary", { name: "coolant tee word details", exact: true });

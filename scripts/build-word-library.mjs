@@ -136,6 +136,7 @@ const sceneBookCoreWords = {
   "office-refrigerator-interior": ["red bell pepper", "cucumber", "lemon half", "plate", "salad", "sandwich", "bread", "egg", "yogurt", "open egg carton", "carrot sticks", "lunchbox lid"],
   "office-tea-station": ["glass teapot", "tea", "glass spout", "teapot handle", "tea infuser", "steel kettle", "kettle water gauge", "kettle lid button", "kettle spout opening", "kettle power base", "tea chest"],
   "video-conferencing-console": ["video conferencing display", "room camera", "conference video bar", "meeting camera housing", "video camera lens", "room touch console", "meeting console screen", "microphone pod housing", "video room power hub", "meeting whiteboard", "meeting glass partition", "video room table"],
+  "warehouse-loading-dock": ["warehouse forklift", "forklift overhead guard", "warehouse forklift mast", "forklift fork tine", "hydraulic hose", "forklift operator seat", "forklift steering wheel", "pallet rack", "warehouse pallet", "shipping case", "handheld barcode scanner", "shipping label printer"],
   "home-living-room": ["cream sofa", "floor lamp", "window curtain", "television", "media console", "game controller", "coffee table", "television remote"],
   kitchen: ["kitchen", "sink", "refrigerator", "cabinet", "kitchen island", "coffee machine", "oven", "cooktop", "faucet", "range hood"],
   "meal-prep": ["carrot", "cucumber", "chef's knife", "chopping board", "colander", "cherry tomatoes", "vegetable peeler", "mixing bowl", "lemon"],
@@ -146,6 +147,9 @@ const sceneBookCoreWords = {
   "coffee-machine": ["coffee machine", "water tank", "bean hopper", "control panel", "pressure gauge", "group head", "portafilter", "steam wand", "drip tray", "boiler", "water pump", "coffee beans"],
   "wardrobe-interior": ["wardrobe", "shirt", "window", "shelf", "drawer", "storage box", "shoe", "dress", "jacket", "trousers", "clothes rail", "clothes hanger"],
   "ironing-station": ["wooden hanger", "black skirt", "green sweater", "ironing board", "white shirt", "shirt collar", "shirt sleeve", "steam iron", "soleplate", "temperature dial", "spray bottle"],
+  "water-tank": ["water tank", "lid", "tank body", "clear plastic wall", "waterline", "outlet valve", "filter screen", "tank base", "fill opening", "pouring lip"],
+  polymer: ["polymer specimen", "polymer film", "crystalline region", "amorphous region", "pigment particle", "polymer chain", "material cross section", "fiber mat", "plastic pellet", "film roll"],
+  "cotton-shirt": ["cotton shirt", "fabric", "collar", "sleeve", "cuff", "front placket", "chest pocket", "fabric sample", "collar button", "buttonhole"],
 };
 function scenePathFor(id) {
   const cached = scenePathCache.get(id);

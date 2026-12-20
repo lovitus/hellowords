@@ -345,7 +345,7 @@ test("apartment search distinguishes the photographed shower hinge from the unpi
   const finder = page.getByTestId("scene-word-index");
   const finderButton = page.getByTestId("scene-word-index-toggle");
   await activate(finderButton);
-  await expect(finder.getByTestId("scene-word-index-summary")).toContainText("173 个词");
+  await expect(finder.getByTestId("scene-word-index-summary")).toContainText("共 173 个词");
   await finder.getByRole("searchbox").fill("遥控器");
   const remote = finder.getByTestId("scene-word-index-result");
   await expect(remote).toHaveText(/remote control/);

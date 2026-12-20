@@ -206,11 +206,11 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
       )) : <p className="scene-word-index__empty">没有匹配的场景词</p>}
     </div>
     <div className="scene-word-index__page">
-      <p className="scene-word-index__summary" data-testid="scene-word-index-summary" aria-live="polite">
-        {query.trim() ? `${visibleWords.length} 个匹配` : `本场景 ${words.length} 个词`}
+      {(query.trim() || lastPage > 0) ? <p className="scene-word-index__summary" data-testid="scene-word-index-summary" aria-live="polite">
+        {query.trim() ? `${visibleWords.length} 个匹配` : `共 ${visibleWords.length} 个词`}
         {filter === "all" && ` · 图上 ${spatialCount} · 流程 ${processWords.length} · 概念 ${conceptWords.length} · 相关 ${relatedCount}`}
         {lastPage > 0 && ` · ${start + 1}–${end}`}
-      </p>
+      </p> : <span className="scene-word-index__summary-spacer" aria-hidden="true" />}
       {lastPage > 0 && <nav aria-label="场景词分页">
         <button type="button" disabled={current === 0} onClick={() => turnPage(current - 1)}>上一页</button>
         <button type="button" disabled={current === lastPage} onClick={() => turnPage(current + 1)}>下一页</button>
