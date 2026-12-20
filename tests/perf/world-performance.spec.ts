@@ -437,6 +437,11 @@ test("the lexical world searches the static index without duplicate requests or 
   expect(await wordNodes.count()).toBeLessThanOrEqual(80);
   await expect(field).toHaveAttribute("data-live-count", /^(?:[1-9]|[1-7]\d|80)$/);
 
+  // Entering the selected semantic leaf legitimately loads its one topic
+  // shard. The search contract begins after that navigation is ready, so keep
+  // the already-loaded set as the baseline and assert that searching or
+  // opening the result adds no topic shard requests.
+  const topicShardsBeforeSearch = new Set(requestedTopicShards);
   const search = page.getByPlaceholder("搜索 10,000 个词…");
   await search.fill("just");
   const result = dialog.locator(".lexical-world__results li").first();
@@ -445,10 +450,11 @@ test("the lexical world searches the static index without duplicate requests or 
     () => requestedData.filter((pathname) => pathname.endsWith("/search.json")).length,
     { timeout: 15_000 },
   ).toBe(1);
-  expect(requestedTopicShards).toHaveLength(0);
+  expect(new Set(requestedTopicShards)).toEqual(topicShardsBeforeSearch);
   await result.getByRole("button").click();
   await expect(field).toHaveAttribute("data-level", "word");
   await expect(dialog.getByRole("complementary", { name: /just 词汇详情/i })).toBeVisible();
+  expect(new Set(requestedTopicShards)).toEqual(topicShardsBeforeSearch);
   await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 
   const metrics = await sampler.stop();
