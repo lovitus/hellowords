@@ -460,6 +460,7 @@ export class LexicalWorldRepository {
   private readonly documentCache = new Map<string, Promise<LexicalLevelDescriptor>>();
   private readonly shardCache = new Map<string, Promise<LexicalWord[]>>();
   private allWordsPromise: Promise<LexicalWord[]> | null = null;
+  private searchPaths: Record<string, RawPathLabels> = {};
   private readonly semanticTouchCache = new Map<string, Promise<void>>();
 
   constructor(private readonly manifestUrl = DEFAULT_LEXICAL_WORLD_MANIFEST) {}
@@ -538,7 +539,7 @@ export class LexicalWorldRepository {
       candidates.set(word.id, word);
       if (candidates.size >= 64) break;
     }
-    return [...candidates.values()]
+    const results = [...candidates.values()]
       .sort((left, right) => {
         const leftWord = left.word.toLowerCase();
         const rightWord = right.word.toLowerCase();
@@ -547,6 +548,8 @@ export class LexicalWorldRepository {
           || left.rank - right.rank;
       })
       .slice(0, 16);
+    const paths = await this.loadSearchPaths(signal);
+    return results.map((word) => applyPathLabels(word, paths[word.subclusterId]));
   }
 
   async resolvePath(word: LexicalWord, signal?: AbortSignal): Promise<readonly LexicalLevelDescriptor[]> {
@@ -614,10 +617,10 @@ export class LexicalWorldRepository {
           // Semantic navigation loads its own shard only when the user enters
           // that branch, which keeps the search path cheap and bounded.
           if (searchIndex?.words) {
+            this.searchPaths = searchIndex.paths ?? {};
             return searchIndex.words
               .map(normalizeWord)
-              .filter((word): word is LexicalWord => word !== null)
-              .map((word) => applyPathLabels(word, searchIndex.paths?.[word.subclusterId]));
+              .filter((word): word is LexicalWord => word !== null);
           }
           const groups = await Promise.all((semanticManifest.shards ?? [])
             .map((shard) => asString(shard.path))
@@ -631,6 +634,10 @@ export class LexicalWorldRepository {
         });
     }
     return waitFor(this.allWordsPromise, signal);
+  }
+
+  private async loadSearchPaths(signal?: AbortSignal): Promise<Record<string, RawPathLabels>> {
+    return waitFor(Promise.resolve(this.searchPaths), signal);
   }
 
   private touchSemanticShard(url: string): Promise<void> {
