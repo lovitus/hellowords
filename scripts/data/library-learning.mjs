@@ -493,7 +493,10 @@ export const scenePractice = {
   },
   "office-refrigerator-interior": { plate: picturePractice.plate },
   "security-checkpoint": { ...workflowPractice["security-checkpoint"], frame: picturePractice.frame },
-  "microscope-workstation": { "microscope glass slide": ["The sample is on a microscope glass slide.", "样本在一片显微镜载玻片上。"] },
+  "microscope-workstation": {
+    ...workflowPractice["microscope-workstation"],
+    "microscope glass slide": ["The sample is on a microscope glass slide.", "样本在一片显微镜载玻片上。"],
+  },
 };
 
 // Original bilingual lines. The key is the full headword, including the complete phrase where applicable.

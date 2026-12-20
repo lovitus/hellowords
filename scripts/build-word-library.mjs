@@ -24,17 +24,6 @@ const practicalSceneGroups = [
   { id: "apartment", title: "家庭", english: "Home" },
 ];
 
-// The four large real-scene books are entry points, so they need a short,
-// human-readable route of places and actions before the learner opens a long
-// list. Keep this separate from topicWorkflows because these are scene books,
-// not semantic themes.
-const sceneBookWorkflows = {
-  hospital: ["服务台", "分诊 / 急诊", "检查", "病房", "药房"],
-  airport: ["值机", "托运", "安检", "登机口", "廊桥", "客舱", "行李提取"],
-  "office-building": ["大厅", "电梯", "工位", "会议室", "茶水间", "服务核心"],
-  apartment: ["客厅", "厨房", "备菜", "水槽下柜", "卧室", "浴室", "家务"],
-};
-
 const sceneBookWorkflowScenes = {
   hospital: [
     ["服务台", "hospital-reception"], ["分诊 / 急诊", "emergency-department"],
@@ -86,6 +75,31 @@ const sceneBookCoreWords = {
   airport: ["check-in counter", "baggage scale", "baggage tag", "passport scanner", "security screening", "conveyor scanner", "boarding pass", "boarding scanner", "gate lounge", "baggage claim", "baggage carousel", "luggage"],
   "office-building": ["reception counter", "visitor badge", "elevator", "workstation", "monitor", "meeting table", "presentation clicker", "water dispenser", "server room"],
   apartment: ["living room", "kitchen", "sofa", "stove", "bed", "shower", "toilet", "laundry basket", "remote control", "lamp switch", "door latch"],
+  "hospital-reception": ["service bell", "reception counter", "telephone", "clipboard", "form", "pen", "queue ticket", "receipt printer", "payment terminal", "touchscreen"],
+  "emergency-department": ["triage bay", "triage counter", "triage workstation", "waiting wheelchair", "hand sanitizer dispenser", "resuscitation stretcher", "resuscitation monitor", "defibrillator cart", "ventilator console", "ED IV pole"],
+  "radiology-suite": ["CT gantry housing", "CT patient couch", "CT bay", "MRI magnet housing", "MRI patient couch", "mammography machine", "radiographic table", "control workstation", "ultrasound machine", "exam couch cushion"],
+  "hospital-inpatient-bedspace": ["Inpatient bed frame", "Bedspace headwall service rail", "Bedspace nurse-call handset", "Bedspace white pillow", "Bedspace top sheet", "Bedspace blue blanket", "Bedspace upper bed rail", "Bedspace patient monitor"],
+  "hospital-pharmacy": ["medicine shelf", "medicine carton", "medicine bottle", "medicine vial", "pill counting tray", "supply basket", "tablet", "mortar bowl", "pestle", "computer terminal"],
+  "check-in-counter": ["check-in counter", "agent workstation", "desk monitor", "check-in belt conveyor", "conveyor belt surface", "check-in self-service kiosk", "check-in kiosk screen", "overhead display panel"],
+  "baggage-drop-station": ["left baggage scale", "left bag-drop station", "left bag conveyor", "center conveyor roller", "center conveyor belt", "right baggage scale", "right bag-drop station", "handheld tag scanner"],
+  "security-checkpoint": ["queue lane", "security queue rail", "identity-check podium", "monitor housing", "inspection counter shelf", "conveyor side guard", "gray tray", "secondary inspection table", "privacy screen panel"],
+  "boarding-gate": ["lounge seat", "gate boarding reader", "boarding gate podium", "passenger boarding bridge", "bridge support column", "aircraft doorway", "aircraft door frame", "aircraft door handle"],
+  "passenger-boarding-bridge": ["left-side windows", "right-side windows", "ceiling panel", "recessed light", "operator console", "control cabinet", "joystick", "left handrail", "right handrail"],
+  "aircraft-cabin": ["cabin entry door", "galley coffee pot", "galley service cart", "upper galley cabinet", "left overhead bin", "cabin ceiling light", "forward cabin seat", "cabin center aisle"],
+  "baggage-claim": ["reclaim carousel", "reclaim chute", "reclaim conveyor", "hard-shell suitcase", "fabric suitcase", "luggage duffel", "travel backpack", "arrival foyer"],
+  "office-reception-lobby": ["Lobby curved reception desk", "Lobby receptionist monitor", "Lobby desk telephone", "Lobby visitor check-in tablet", "Lobby document tray", "Lobby desk chair", "Lobby glass entrance doors", "Lobby door frame"],
+  "office-elevator-car": ["Elevator-car operating panel", "Elevator-car indicator window", "Elevator-car entrance opening", "Elevator-car left door leaf", "Elevator-car right door leaf", "Elevator-car full-height mirror", "Elevator-car left handrail", "Elevator-car ceiling"],
+  "open-plan-workstation": ["Open-plan left workstation", "Open-plan left desk top", "Open-plan left monitor", "Open-plan left keyboard", "Open-plan left desk phone", "Open-plan left headset", "Open-plan left desk lamp", "Open-plan left task chair"],
+  "conference-room": ["conference room entry", "glass entry door", "conference credenza", "conference table", "meeting-room chair", "meeting-room wall display", "conference camera", "meeting display bezel"],
+  "office-break-room": ["open refrigerator", "bottled orange drink", "clear food jar", "green produce container", "drip coffee maker", "coffee carafe", "kitchenette sink", "countertop microwave"],
+  "service-core": ["switchboard door", "breaker handle", "filter access door", "condensate drain", "valve wheel", "alarm strobe", "utility sink basin", "dock plate"],
+  "home-living-room": ["cream sofa", "floor lamp", "window curtain", "television", "media console", "game controller", "coffee table", "television remote"],
+  kitchen: ["kitchen", "sink", "refrigerator", "cabinet", "kitchen island", "coffee machine", "oven", "cooktop", "faucet", "range hood"],
+  "meal-prep": ["carrot", "cucumber", "chef's knife", "chopping board", "colander", "cherry tomatoes", "vegetable peeler", "mixing bowl", "lemon"],
+  "under-sink-cabinet": ["water droplet", "drain trap", "pipe", "catch basin", "valve", "cleaning basket", "spray bottle", "scrub brush", "bucket"],
+  bedroom: ["bedroom", "bed", "window", "wardrobe", "dresser", "desk", "rug", "ceiling light", "nightstand", "bedside lamp"],
+  bathroom: ["bathroom", "bathtub", "vanity", "sink", "mirror", "toilet", "shower", "towel", "bath mat", "glass door"],
+  "home-laundry": ["washing machine", "detergent drawer", "laundry basket", "tumble dryer", "dryer door", "detergent jug", "utility sink", "drying rack", "clothes hanger"],
 };
 function scenePathFor(id) {
   const cached = scenePathCache.get(id);
@@ -212,6 +226,13 @@ for (const rootId of ["hospital", "airport", "office-building", "apartment"]) in
 
 const heteronyms = new Set("bass bow close conduct conflict content contract desert entrance house invalid lead live minute object permit present produce read record refuse separate tear use wind wound".split(" "));
 const ipa = value => value?.replaceAll("ә", "ə").replaceAll(":", "ː").replaceAll("'", "ˈ") ?? "";
+function scenePracticeFor(sceneId, term) {
+  const source = scenePractice[sceneId];
+  if (!source) return undefined;
+  if (Object.hasOwn(source, term)) return source[term];
+  const authoredKey = Object.keys(source).find(key => key.toLocaleLowerCase() === term);
+  return authoredKey ? source[authoredKey] : undefined;
+}
 function pronunciation(word, sceneId) {
   const term = word.toLowerCase();
   const authored = Object.hasOwn(scenePronunciations, term) && scenePronunciations[term];
@@ -272,15 +293,23 @@ for (const id of sceneIds) {
     if (!wordsByTerm.has(term.toLocaleLowerCase())) throw new Error(`Scene core word is missing ${id}/${term}`);
   }
   const coreEntries = coreTerms.map(term => wordsByTerm.get(term.toLocaleLowerCase()));
-  const workflowScenes = sceneBookWorkflowScenes[id]?.filter(([, sceneId]) => byScene.has(sceneId))
+  const workflowScenes = sceneBookWorkflowScenes[group.id]?.filter(([, sceneId]) => byScene.has(sceneId))
     .map(([label, sceneId]) => ({ label, sceneId }));
+  const workflow = workflowScenes?.map(({ label }) => label) ?? [];
+  const workflowIndex = workflowScenes?.findIndex(({ sceneId }) => sceneId === id) ?? -1;
+  const workflowCurrent = workflowIndex >= 0 ? workflowScenes?.[workflowIndex]?.label : undefined;
+  const workflowNext = workflowScenes?.[workflowIndex >= 0 ? workflowIndex + 1 : 0];
   topics.push({ id, section: "实景词册", title: scene.translation || byScene.get(id).translation,
     english: scene.title, scene: id, preview: scenePreviewWords(scene, words), ids,
     coreIds: coreEntries.map(word => `${id}/${word.id}`),
     coreWords: coreEntries.map(word => word.word),
     learningGoal: `在${scene.translation || scene.title}中识别真实物体、部件和常用表达`,
-    workflow: sceneBookWorkflows[id] ?? [],
+    workflow,
     workflowScenes,
+    workflowIndex: workflowIndex >= 0 ? workflowIndex : undefined,
+    workflowTotal: workflow.length || undefined,
+    workflowCurrent,
+    workflowNext,
     sceneGroupId: group.id, sceneGroupTitle: group.title, sceneGroupEnglish: group.english,
     scenePath: scenePathFor(id).map(item => item.translation || item.title) });
 }
@@ -298,10 +327,10 @@ for (const [id, word, , , , rank, sceneId] of rows) {
     // sentence is a usage example, never presented as a WordNet definition.
     delete context.sense;
     context.practice = picturePractice[term];
-  } else if (Object.hasOwn(scenePractice, sceneId) && Object.hasOwn(scenePractice[sceneId], term)) {
-    context.practice = scenePractice[sceneId][term];
-  } else if (Object.hasOwn(practice, term)) {
-    context.practice = practice[term];
+  } else {
+    const authoredPractice = scenePracticeFor(sceneId, term);
+    if (authoredPractice) context.practice = authoredPractice;
+    else if (Object.hasOwn(practice, term)) context.practice = practice[term];
   }
 }
 const byId = new Map(rows.map(row => [row[0], row]));

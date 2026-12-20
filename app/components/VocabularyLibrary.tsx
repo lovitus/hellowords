@@ -20,6 +20,10 @@ interface Topic {
   learningGoal?: string;
   workflow?: string[];
   workflowScenes?: { label: string; sceneId: string }[];
+  workflowIndex?: number;
+  workflowTotal?: number;
+  workflowCurrent?: string;
+  workflowNext?: { label: string; sceneId: string };
   count: number;
   locatableCount?: number;
   picturedCount?: number;
@@ -588,11 +592,24 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                   {topic.workflow.map((step, index) => {
                     const destination = topic.workflowScenes?.[index];
                     const button = destination && onVisitScene
-                      ? <button type="button" onClick={event => onVisitScene(destination.sceneId, event.detail === 0 ? "keyboard" : "pointer")}>{step}</button>
+                      ? <button type="button" aria-current={topic.workflowCurrent === step ? "step" : undefined}
+                        onClick={event => onVisitScene(destination.sceneId, event.detail === 0 ? "keyboard" : "pointer")}>{step}</button>
                       : <span>{step}</span>;
                     return <span key={`${step}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{button}</span>;
                   })}
                 </nav> : null}
+                {topic.workflow?.length ? <div className="wl-route-status" aria-label="当前学习路线">
+                  <span className="wl-route-status-label">路线进度</span>
+                  <strong>{topic.workflowCurrent ?? "从这里开始"}</strong>
+                  <small>{topic.workflowIndex !== undefined
+                    ? `${topic.workflowIndex + 1} / ${topic.workflowTotal ?? topic.workflow.length}`
+                    : `起点 · 共 ${topic.workflowTotal ?? topic.workflow.length} 步`}</small>
+                  {topic.workflowNext && onVisitScene ? <button
+                    type="button"
+                    onClick={event => onVisitScene(topic.workflowNext!.sceneId, event.detail === 0 ? "keyboard" : "pointer")}
+                    aria-label={`下一步：${topic.workflowNext.label}`}
+                  >下一步 · {topic.workflowNext.label}</button> : <span className="wl-route-status-done">路线完成</span>}
+                </div> : null}
                 {topic.scenePath?.length ? <p className="wl-scene-path" aria-label="场景路径">
                   {topic.scenePath.slice(-4).map((part, index) => <span key={`${part}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{part}</span>)}
                 </p> : null}

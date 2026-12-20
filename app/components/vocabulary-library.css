@@ -106,6 +106,14 @@
 .wl-topic-workflow button { cursor: pointer; }
 .wl-topic-workflow button:hover, .wl-topic-workflow button:focus-visible { color: #204f3a; background: #dcecdf; }
 .wl-topic-workflow b { color: #a4b0a9; font-weight: 500; }
+.wl-topic-workflow button[aria-current="step"] { color: #fff; background: var(--wl-accent); box-shadow: 0 0 0 2px rgb(43 115 91 / 16%); }
+.wl-route-status { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; width: fit-content; max-width: 100%; padding: 6px 8px; border: 1px solid #cddfd2; border-radius: 8px; color: #36584b; background: #f3f8f3; }
+.wl-route-status-label { color: #74857d; font-size: .7rem; }
+.wl-route-status strong { color: #204f3a; font-size: .82rem; }
+.wl-route-status small { color: #72847b; font-size: .7rem; }
+.wl-route-status button { border: 1px solid #8db59c; border-radius: 999px; padding: 3px 8px; color: #20543f; background: #fff; font-size: .72rem; cursor: pointer; }
+.wl-route-status button:hover, .wl-route-status button:focus-visible { color: #fff; background: var(--wl-accent); }
+.wl-route-status-done { color: #5e7c6c; font-size: .72rem; }
 .wl-topic-caption small { color: #53665a; font-size: .78rem; }
 .wl-topic-caption .wl-topic-source { margin-top: 2px; color: #6b776f; font-size: .75rem; }
 .wl-topic-caption .wl-topic-roles { color: #708078; font-size: .72rem; }
