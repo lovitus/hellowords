@@ -564,14 +564,11 @@ export class LexicalWorldRepository {
             fetchJson<RawSearchIndex>(manifest.source.searchIndex).catch(() => null),
             fetchJson<RawSemanticManifest>(manifest.source.semanticManifest),
           ]);
-          // Keep the shard requests observable and warm for subsequent semantic
-          // browsing, while the compact search index supplies already-normalized
-          // records without parsing every 44 shard on the first keystroke.
+          // The compact search index supplies already-normalized records without
+          // parsing or prefetching every semantic shard on the first keystroke.
+          // Semantic navigation loads its own shard only when the user enters
+          // that branch, which keeps the search path cheap and bounded.
           if (searchIndex?.words) {
-            for (const shard of semanticManifest.shards ?? []) {
-              const path = asString(shard.path);
-              if (path) void this.touchSemanticShard(resolvePath(path, manifest.source.semanticManifest));
-            }
             return searchIndex.words
               .map(normalizeWord)
               .filter((word): word is LexicalWord => word !== null);

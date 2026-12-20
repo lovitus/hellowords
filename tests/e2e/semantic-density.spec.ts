@@ -433,14 +433,8 @@ test("long words and definitions fit their cards and search rows on a phone", as
   await expect(detail.getByLabel("所属词群")).toContainText("语言");
 });
 
-test("a failed semantic shard search clears its spinner and leaves exploration usable", async ({ page }) => {
-  let rejectedShard = false;
-  await page.route("**/data/semantic/topics/*.json", async (route) => {
-    if (rejectedShard) {
-      await route.continue();
-      return;
-    }
-    rejectedShard = true;
+test("a failed search index load clears its spinner and leaves exploration usable", async ({ page }) => {
+  await page.route("**/data/lexical-world/search.json", async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 120));
     await route.fulfill({ status: 500, contentType: "application/json", body: "{}" });
   });
