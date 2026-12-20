@@ -360,7 +360,7 @@ function SemanticWorld({
       <header className="lexical-world__header">
         <div className="lexical-world__brand">
           <span>HELLOWORDS · SEMANTIC ZOOM</span>
-          <strong>万词世界</strong>
+          <strong>万词语义世界</strong>
         </div>
         <label className="lexical-world__search">
           <span className="lexical-world__sr-only">搜索一万个英文词或中文释义并查看词卡</span>

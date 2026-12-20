@@ -142,18 +142,28 @@ export function validateLexicalWorld() {
   const allSourceIds = new Set(semanticNodeById.keys());
 
   const searchIndex = readJson(path.join(lexicalDirectory, "search.json"));
-  assert.equal(searchIndex.schemaVersion, 1, "search index schema drift");
+  assert.equal(searchIndex.schemaVersion, 2, "search index schema drift");
   assert(Array.isArray(searchIndex.words), "search index words must be an array");
   assert.equal(searchIndex.words.length, semantic.entryCount, "search index count drift");
   const searchIds = new Set();
-  for (const word of searchIndex.words) {
-    assert.equal(typeof word.id, "string", "search index word is missing a stable id");
-    assert(!searchIds.has(word.id), `duplicate search index word ${word.id}`);
-    searchIds.add(word.id);
-    const sourceNode = semanticNodeById.get(word.id);
-    assert(sourceNode, `search index references unknown word ${word.id}`);
-    assert.equal(word.word, sourceNode.word, `search index word mismatch ${word.id}`);
-    assert.equal(word.meaning, sourceNode.meaning, `search index meaning mismatch ${word.id}`);
+  for (const row of searchIndex.words) {
+    assert(Array.isArray(row) && row.length === 11, "search index word tuple drift");
+    const [id, word, meaning, phonetic, partsOfSpeech, rank, realmId, topicId, subclusterId, wordKey, meaningKey] = row;
+    assert.equal(typeof id, "string", "search index word is missing a stable id");
+    assert(!searchIds.has(id), `duplicate search index word ${id}`);
+    searchIds.add(id);
+    const sourceNode = semanticNodeById.get(id);
+    assert(sourceNode, `search index references unknown word ${id}`);
+    assert.equal(word, sourceNode.word, `search index word mismatch ${id}`);
+    assert.equal(meaning, sourceNode.meaning, `search index meaning mismatch ${id}`);
+    assert(phonetic === null || typeof phonetic === "string", `search index phonetic drift ${id}`);
+    assert(Array.isArray(partsOfSpeech), `search index parts of speech drift ${id}`);
+    assert.equal(typeof rank, "number", `search index rank drift ${id}`);
+    assert.equal(realmId, sourceNode.realmId, `search index realm mismatch ${id}`);
+    assert.equal(topicId, sourceNode.topicId, `search index topic mismatch ${id}`);
+    assert.equal(subclusterId, sourceNode.subclusterId, `search index subcluster mismatch ${id}`);
+    assert.equal(wordKey, word.toLowerCase(), `search index word key mismatch ${id}`);
+    assert.equal(meaningKey, meaning.toLowerCase(), `search index meaning key mismatch ${id}`);
   }
   assert.deepEqual(searchIds, allSourceIds, "search index is not complete");
 

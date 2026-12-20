@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { libraryTopics, topicLearningGuidance, topicPreviewWords, topicRoleWords, topicWorkflows } from "./data/library-topics.mjs";
+import { libraryTopics, topicCoreWords, topicLearningGuidance, topicPreviewWords, topicRoleWords, topicWorkflows } from "./data/library-topics.mjs";
 import { picturePractice, practice, scenePractice, scenePronunciations } from "./data/library-learning.mjs";
 import { writeLibraryPictures } from "./data/library-pictures.mjs";
 
@@ -30,9 +30,29 @@ const practicalSceneGroups = [
 // not semantic themes.
 const sceneBookWorkflows = {
   hospital: ["服务台", "分诊 / 急诊", "检查", "病房", "药房"],
-  airport: ["值机", "托运", "安检", "登机口", "登机", "行李提取"],
-  "office-building": ["大厅", "工位", "会议室", "茶水间", "服务核心"],
-  apartment: ["客厅", "厨房", "卧室", "浴室", "家务"],
+  airport: ["值机", "托运", "安检", "登机口", "廊桥", "客舱", "行李提取"],
+  "office-building": ["大厅", "电梯", "工位", "会议室", "茶水间", "服务核心"],
+  apartment: ["客厅", "厨房", "备菜", "水槽下柜", "卧室", "浴室", "家务"],
+};
+
+const sceneBookWorkflowScenes = {
+  hospital: [
+    ["服务台", "hospital-reception"], ["分诊 / 急诊", "emergency-department"],
+    ["检查", "radiology-suite"], ["病房", "hospital-inpatient-bedspace"], ["药房", "hospital-pharmacy"],
+  ],
+  airport: [
+    ["值机", "check-in-counter"], ["托运", "baggage-drop-station"],
+    ["安检", "security-checkpoint"], ["登机口", "boarding-gate"],
+    ["廊桥", "passenger-boarding-bridge"], ["客舱", "aircraft-cabin"], ["行李提取", "baggage-claim"],
+  ],
+  "office-building": [
+    ["大厅", "office-reception-lobby"], ["电梯", "office-elevator-car"], ["工位", "open-plan-workstation"],
+    ["会议室", "conference-room"], ["茶水间", "office-break-room"], ["服务核心", "service-core"],
+  ],
+  apartment: [
+    ["客厅", "home-living-room"], ["厨房", "kitchen"], ["备菜", "meal-prep"],
+    ["水槽下柜", "under-sink-cabinet"], ["卧室", "bedroom"], ["浴室", "bathroom"], ["家务", "home-laundry"],
+  ],
 };
 
 // Scene books contain more than pictured objects. These compact authored
@@ -55,6 +75,17 @@ const sceneBookRoleWords = {
     process: ["remote control", "lamp switch", "door latch", "shower drain", "oven", "washing machine"],
     concept: ["living room", "kitchen", "bedroom", "bathroom", "privacy", "storage"],
   },
+};
+
+// The four large scene books need a deliberate first pass of concrete words.
+// These are resolved against the actual scene vocabulary below, so a route
+// cannot advertise a term that the photograph or its related index does not
+// contain.
+const sceneBookCoreWords = {
+  hospital: ["reception desk", "triage desk", "treatment bay", "bedside monitor", "microscope", "sample tube", "MRI scanner", "pharmacy", "prescription bag", "privacy curtain"],
+  airport: ["check-in counter", "baggage scale", "baggage tag", "passport scanner", "security screening", "conveyor scanner", "boarding pass", "boarding scanner", "gate lounge", "baggage claim", "baggage carousel", "luggage"],
+  "office-building": ["reception counter", "visitor badge", "elevator", "workstation", "monitor", "meeting table", "presentation clicker", "water dispenser", "server room"],
+  apartment: ["living room", "kitchen", "sofa", "stove", "bed", "shower", "toilet", "laundry basket", "remote control", "lamp switch", "door latch"],
 };
 function scenePathFor(id) {
   const cached = scenePathCache.get(id);
@@ -132,6 +163,13 @@ const topics = libraryTopics.map(([id, section, title, english, scene, vocabular
   // A theme selects from the published dictionary, which may omit less frequent variants.
   const words = [...new Set(vocabulary.split(" "))].map(term => byWord.get(term)).filter(Boolean);
   if (words.length < 20) throw new Error(`Insufficient dictionary coverage of ${title}`);
+  const coreTerms = topicCoreWords[id] ?? words.slice(0, 20).map(word => word.displayWord.toLowerCase());
+  const themeTerms = new Set(words.map(word => word.displayWord.toLowerCase()));
+  for (const term of coreTerms) {
+    if (!themeTerms.has(term)) throw new Error(`Core word is outside topic ${id}/${term}`);
+  }
+  const coreEntries = coreTerms.map(term => byWord.get(term));
+  if (coreEntries.some(entry => !entry)) throw new Error(`Unknown core word ${id}`);
   const roleConfig = topicRoleWords[id] ?? {};
   const roleSets = new Map(Object.entries(roleConfig).map(([role, terms]) => {
     for (const term of terms) {
@@ -150,7 +188,7 @@ const topics = libraryTopics.map(([id, section, title, english, scene, vocabular
   const preferredPreview = topicPreviewWords[id]?.map(term => byWord.get(term))
     .filter(Boolean).map(entry => entry.displayWord);
   const preview = [...new Set([...(preferredPreview ?? []), ...words.map(entry => entry.displayWord)])].slice(0, 4);
-  return { id, section, title, english, scene, preview,
+  return { id, section, title, english, scene, preview, coreIds: coreEntries.map(entry => entry.id), coreWords: coreEntries.map(entry => entry.displayWord),
     learningGoal: topicLearningGuidance[id] ?? `围绕${title}建立词汇联系`,
     workflow: topicWorkflows[id] ?? [],
     ids: words.map(entry => entry.id) };
@@ -228,10 +266,21 @@ for (const id of sceneIds) {
     rows.push([ids[index], word.word, word.translation, info.phonetic ?? "", [], 0, id]);
   }
   const group = sceneGroupFor(id);
+  const coreTerms = sceneBookCoreWords[id] ?? [];
+  const wordsByTerm = new Map(words.map(word => [word.word.trim().toLocaleLowerCase(), word]));
+  for (const term of coreTerms) {
+    if (!wordsByTerm.has(term.toLocaleLowerCase())) throw new Error(`Scene core word is missing ${id}/${term}`);
+  }
+  const coreEntries = coreTerms.map(term => wordsByTerm.get(term.toLocaleLowerCase()));
+  const workflowScenes = sceneBookWorkflowScenes[id]?.filter(([, sceneId]) => byScene.has(sceneId))
+    .map(([label, sceneId]) => ({ label, sceneId }));
   topics.push({ id, section: "实景词册", title: scene.translation || byScene.get(id).translation,
     english: scene.title, scene: id, preview: scenePreviewWords(scene, words), ids,
+    coreIds: coreEntries.map(word => `${id}/${word.id}`),
+    coreWords: coreEntries.map(word => word.word),
     learningGoal: `在${scene.translation || scene.title}中识别真实物体、部件和常用表达`,
     workflow: sceneBookWorkflows[id] ?? [],
+    workflowScenes,
     sceneGroupId: group.id, sceneGroupTitle: group.title, sceneGroupEnglish: group.english,
     scenePath: scenePathFor(id).map(item => item.translation || item.title) });
 }

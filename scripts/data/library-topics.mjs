@@ -64,6 +64,43 @@ export const libraryTopics = [
     "pond lake stream river water bank shore pool mud sand stone rock soil plant grass reed leaf moss algae frog toad fish turtle snail insect duck bird feather wing nest egg tadpole habitat ecosystem species wet shallow deep flow ripple"],
 ];
 
+// A short, deliberate first pass through each theme. These are ordered for a
+// learner, so concrete scene words come before actions and specialist terms.
+// The builder verifies every configured term belongs to that theme.
+export const topicCoreWords = {
+  food: ["food", "meal", "breakfast", "bread", "rice", "egg", "milk", "tomato", "chicken", "salt", "cook", "boil", "taste"],
+  travel: ["airport", "flight", "ticket", "passport", "luggage", "terminal", "gate", "boarding", "security", "customs", "arrival", "departure"],
+  shopping: ["shop", "store", "basket", "shelf", "price", "queue", "card", "receipt", "pay", "return", "purchase"],
+  body: ["body", "head", "face", "eye", "ear", "nose", "mouth", "hand", "heart", "stomach", "leg", "foot"],
+  classroom: ["classroom", "student", "teacher", "desk", "chair", "book", "pencil", "board", "lesson", "question", "answer", "homework"],
+  garden: ["garden", "soil", "seed", "plant", "flower", "leaf", "tree", "pot", "water", "dig", "grow", "harvest"],
+  home: ["home", "house", "apartment", "entrance", "door", "window", "kitchen", "bathroom", "bedroom", "table", "chair", "bed", "lamp"],
+  clothing: ["shirt", "dress", "pants", "jacket", "coat", "hat", "shoe", "pocket", "button", "belt", "size", "wear"],
+  coffee: ["coffee", "tea", "cup", "glass", "table", "menu", "order", "drink", "water", "cake", "sandwich", "serve"],
+  train: ["train", "station", "platform", "track", "passenger", "ticket", "schedule", "arrival", "departure", "seat", "luggage", "board"],
+  hotel: ["hotel", "reception", "lobby", "room", "reservation", "key", "bed", "towel", "bathroom", "shower", "payment", "booking"],
+  medicine: ["clinic", "appointment", "patient", "doctor", "nurse", "treatment", "medicine", "prescription", "test", "result", "recovery"],
+  "hospital-departments": ["hospital", "department", "emergency", "ward", "laboratory", "reception", "pharmacy", "surgery", "doctor", "patient"],
+  "pathology-diagnosis": ["laboratory", "sample", "tissue", "cell", "blood", "test", "tube", "slide", "lens", "label", "result", "analysis", "observe"],
+  "conditions-symptoms": ["pain", "fever", "cough", "headache", "infection", "injury", "treatment", "diagnosis", "disease", "recovery", "medicine", "test"],
+  "pharmacy-medicines": ["pharmacy", "prescription", "tablet", "bottle", "label", "shelf", "treatment", "medicine", "patient", "counter", "package"],
+  lab: ["laboratory", "sample", "tube", "slide", "lens", "cell", "blood", "test", "result", "measure", "observe", "record"],
+  office: ["office", "meeting", "team", "manager", "client", "agenda", "report", "project", "plan", "deadline", "email", "presentation"],
+  computing: ["computer", "laptop", "monitor", "keyboard", "mouse", "file", "password", "account", "network", "server", "download", "backup"],
+  "airport-security-baggage": ["airport", "terminal", "ticket", "passport", "luggage", "security", "queue", "monitor", "belt", "boarding", "claim"],
+  "office-building-workflow": ["office", "building", "lobby", "reception", "elevator", "corridor", "desk", "meeting", "printer", "conference", "server", "network"],
+  "office-network-it": ["computer", "monitor", "cable", "printer", "network", "server", "connection", "data", "database", "switch", "rack", "password"],
+  movement: ["walk", "run", "jump", "move", "turn", "stop", "start", "enter", "leave", "return", "push", "carry"],
+  emotion: ["joy", "hope", "love", "happiness", "anger", "fear", "worry", "sadness", "calm", "happy", "angry", "excited"],
+  time: ["second", "minute", "hour", "day", "week", "month", "morning", "evening", "today", "tomorrow", "now", "later"],
+  weather: ["weather", "season", "spring", "summer", "autumn", "winter", "sun", "cloud", "rain", "wind", "snow", "temperature"],
+  music: ["music", "song", "sound", "note", "beat", "rhythm", "melody", "voice", "sing", "piano", "guitar", "drum"],
+  shape: ["circle", "square", "triangle", "angle", "point", "line", "edge", "length", "width", "height", "measure"],
+  family: ["family", "parent", "mother", "father", "child", "sister", "brother", "friend", "husband", "wife", "partner", "baby"],
+  reading: ["book", "library", "author", "writer", "reader", "chapter", "page", "paragraph", "sentence", "word", "read", "write"],
+  nature: ["pond", "lake", "river", "water", "bank", "shore", "plant", "grass", "fish", "bird", "frog", "duck"],
+};
+
 // Short, learner-facing guidance keeps a topic card useful before the learner
 // opens a long word list. These are deliberately about the learning task, not
 // decorative marketing copy.

@@ -771,10 +771,11 @@ a:focus-visible {
 }
 
 .scene-minimap__children > .scene-minimap__lexical {
+  align-items: flex-start;
   border-color: rgba(78, 94, 121, 0.22);
   color: #344355;
   background: linear-gradient(105deg, rgba(236, 244, 235, 0.95), rgba(241, 236, 247, 0.95));
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .scene-minimap__children > .scene-minimap__lexical > span {
@@ -799,8 +800,23 @@ a:focus-visible {
 
 .scene-minimap__lexical b {
   color: #5d6675;
-  font-size: 0.62rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+}
+
+.scene-minimap__lexical-copy {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+  text-align: left;
+}
+
+.scene-minimap__lexical-copy small {
+  overflow: hidden;
+  color: #6b7481;
+  font-size: 0.58rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .scene-minimap__children > button:hover,

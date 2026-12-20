@@ -545,7 +545,7 @@ export function createLexicalWorldFiles() {
   };
   files.set("manifest.json", canonicalJson(overview));
   files.set("search.json", canonicalJson({
-    schemaVersion: 1,
+    schemaVersion: 2,
     paths: Object.fromEntries(semantic.subclusters.map((subcluster) => {
       const labels = subclusterLabelsById.get(subcluster.id);
       const topic = topicById.get(subcluster.topicId);
@@ -559,17 +559,22 @@ export function createLexicalWorldFiles() {
         subclusterLabelZh: labels?.labelZh ?? "",
       }];
     })),
-    words: [...nodeById.values()].sort(compareNodes).map((node) => ({
-      id: node.id,
-      word: node.word,
-      meaning: node.meaning,
-      phonetic: node.phonetic ?? null,
-      partsOfSpeech: node.partsOfSpeech ?? [],
-      rank: node.rank,
-      realmId: node.realmId,
-      topicId: node.topicId,
-      subclusterId: node.subclusterId,
-    })),
+    // Search is the first document many users load. Keep it as fixed tuples so
+    // the browser can match 10,000 words without allocating a full object for
+    // every record. The last two fields are precomputed search keys.
+    words: [...nodeById.values()].sort(compareNodes).map((node) => [
+      node.id,
+      node.word,
+      node.meaning,
+      node.phonetic ?? null,
+      node.partsOfSpeech ?? [],
+      node.rank,
+      node.realmId,
+      node.topicId,
+      node.subclusterId,
+      node.word.toLowerCase(),
+      node.meaning.toLowerCase(),
+    ]),
   }));
   return files;
 }

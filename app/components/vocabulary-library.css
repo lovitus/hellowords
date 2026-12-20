@@ -101,6 +101,10 @@
 .wl-topic-goal { display: block; margin-top: 5px; color: #52635e; font-size: .76rem; line-height: 1.35; }
 .wl-topic-workflow { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 2px; }
 .wl-topic-workflow em { display: inline-flex; align-items: center; gap: 3px; color: #6b756f; font-size: .7rem; font-style: normal; line-height: 1.35; }
+.wl-topic-workflow > span { display: inline-flex; align-items: center; gap: 3px; }
+.wl-topic-workflow button, .wl-topic-workflow span > span { border: 0; padding: 2px 5px; border-radius: 999px; color: #496c59; background: #edf5ed; font-size: .72rem; line-height: 1.35; }
+.wl-topic-workflow button { cursor: pointer; }
+.wl-topic-workflow button:hover, .wl-topic-workflow button:focus-visible { color: #204f3a; background: #dcecdf; }
 .wl-topic-workflow b { color: #a4b0a9; font-weight: 500; }
 .wl-topic-caption small { color: #53665a; font-size: .78rem; }
 .wl-topic-caption .wl-topic-source { margin-top: 2px; color: #6b776f; font-size: .75rem; }
@@ -155,6 +159,7 @@
 .wl-entry-definition { font-size: .96rem; line-height: 1.36; }
 .wl-entry-source { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid #d7e0d8; border-radius: 999px; color: #66766b; font-size: .72rem; line-height: 1.4; vertical-align: .08em; white-space: nowrap; }
 .wl-entry-source.is-locatable { color: #7a5a1d; border-color: #e1c989; background: #fff8e5; }
+.wl-entry-source.is-pictured { color: #456a59; border-color: #b9d4bf; background: #eff8f0; }
 .wl-pages input { width: 4.45em; text-align: center; }
 .wl-pages label { white-space: nowrap; }
 .wl-empty { padding: 34px 0; margin: 0; color: var(--wl-muted); }
@@ -174,6 +179,25 @@
 .wl-detail-nav button { min-height: 32px; padding: 4px 8px; border-radius: 6px; font-size: .82rem; }
 .wl-detail-nav span { min-width: 3.8em; text-align: center; }
 .wl-topic-progress { margin: 6px 0 0; color: var(--wl-accent); font-weight: 600; }
+.wl-continue-learning {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 9px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 7px;
+  padding: 7px 10px;
+  border: 1px solid #82a490;
+  border-radius: 8px;
+  color: #fff;
+  background: #2b735b;
+  text-align: left;
+}
+.wl-continue-learning:hover, .wl-continue-learning:focus-visible { background: #235f4c; }
+.wl-continue-learning > span { font-weight: 700; white-space: nowrap; }
+.wl-continue-learning strong { min-width: 0; overflow-wrap: anywhere; font: 600 .98rem/1.25 Georgia, serif; }
+.wl-continue-learning small { color: #d9eee1; font-size: .72rem; line-height: 1.3; }
 @media (max-width: 760px) {
   .wl-top { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 6px; padding: 5px 10px; }
   .wl-top .wl-search { grid-row: 1; grid-column: 1; }
@@ -195,6 +219,8 @@
   .wl-subscene-entry-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wl-subscene-entry-list button { grid-template-columns: 44px minmax(0, 1fr); gap: 5px; padding-right: 4px; }
   .wl-subscene-entry-list img { width: 44px; height: 32px; }
+  .wl-continue-learning { grid-template-columns: auto minmax(0, 1fr); }
+  .wl-continue-learning small { grid-column: 1 / -1; }
   .wl-words button { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 7px; padding: 5px 2px; }
   .wl-entry-definition { grid-column: 1; grid-row: 2; }
   .wl-entry-source { margin-left: 5px; }

@@ -111,9 +111,23 @@ interface RawSemanticManifest {
 }
 
 interface RawSearchIndex {
-  words?: RawSemanticNode[];
+  words?: Array<RawSemanticNode | readonly unknown[]>;
   paths?: Record<string, RawPathLabels>;
 }
+
+type SearchRow = readonly [
+  id: string,
+  word: string,
+  meaning: string,
+  phonetic: string | null,
+  partsOfSpeech: readonly string[],
+  rank: number,
+  realmId: string,
+  topicId: string,
+  subclusterId: string,
+  wordKey: string,
+  meaningKey: string,
+];
 
 interface RawPathLabels {
   realmLabelEn?: unknown;
@@ -319,6 +333,33 @@ function normalizeWord(raw: RawSemanticNode): LexicalWord | null {
   };
 }
 
+function normalizeSearchRow(raw: RawSemanticNode | readonly unknown[]): SearchRow | null {
+  if (!Array.isArray(raw)) {
+    const word = normalizeWord(raw as RawSemanticNode);
+    if (!word) return null;
+    return [word.id, word.word, word.meaning, word.phonetic, word.partsOfSpeech, word.rank,
+      word.realmId, word.topicId, word.subclusterId, word.word.toLowerCase(), word.meaning.toLowerCase()];
+  }
+  {
+    const [id, word, meaning, phonetic, partsOfSpeech, rank, realmId, topicId, subclusterId, wordKey, meaningKey] = raw;
+    if (typeof id !== "string" || typeof word !== "string" || typeof meaning !== "string"
+      || typeof realmId !== "string" || typeof topicId !== "string" || typeof subclusterId !== "string") return null;
+    const normalizedWordKey = typeof wordKey === "string" ? wordKey : word.toLowerCase();
+    const normalizedMeaningKey = typeof meaningKey === "string" ? meaningKey : meaning.toLowerCase();
+    return [id, word, meaning, typeof phonetic === "string" && phonetic ? phonetic : null,
+      Array.isArray(partsOfSpeech) ? partsOfSpeech.filter((part): part is string => typeof part === "string") : [],
+      Math.max(1, asCount(rank, 10_000)), realmId, topicId, subclusterId,
+      normalizedWordKey, normalizedMeaningKey];
+  }
+}
+
+function searchRowToWord(row: SearchRow): LexicalWord {
+  return {
+    id: row[0], word: row[1], meaning: row[2], phonetic: row[3], partsOfSpeech: row[4], rank: row[5],
+    realmId: row[6], topicId: row[7], subclusterId: row[8],
+  };
+}
+
 function applyPathLabels(word: LexicalWord, raw?: RawPathLabels): LexicalWord {
   if (!raw) return word;
   return {
@@ -459,7 +500,7 @@ export class LexicalWorldRepository {
   private manifestPromise: Promise<LexicalWorldManifest> | null = null;
   private readonly documentCache = new Map<string, Promise<LexicalLevelDescriptor>>();
   private readonly shardCache = new Map<string, Promise<LexicalWord[]>>();
-  private allWordsPromise: Promise<LexicalWord[]> | null = null;
+  private allWordsPromise: Promise<SearchRow[]> | null = null;
   private searchPaths: Record<string, RawPathLabels> = {};
   private readonly semanticTouchCache = new Map<string, Promise<void>>();
 
@@ -526,30 +567,29 @@ export class LexicalWorldRepository {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return [];
     const words = await this.loadAllWords(signal);
-    const exact = words.filter((word) => word.word.toLowerCase() === normalized);
+    const exact = words.filter((word) => word[9] === normalized);
     // Searching the already parsed 10,000-word array avoids constructing a
     // second record object and a large prefix index on the first query. Exact
     // matches take the short path. Other queries retain infix and meaning
     // matching with a bounded result set.
     const seed = exact.length ? exact : words;
-    const candidates = new Map<string, LexicalWord>();
+    const candidates = new Map<string, SearchRow>();
     for (const word of seed) {
-      if (!word.word.toLowerCase().includes(normalized)
-        && !word.meaning.toLowerCase().includes(normalized)) continue;
-      candidates.set(word.id, word);
+      if (!word[9].includes(normalized) && !word[10].includes(normalized)) continue;
+      candidates.set(word[0], word);
       if (candidates.size >= 64) break;
     }
     const results = [...candidates.values()]
       .sort((left, right) => {
-        const leftWord = left.word.toLowerCase();
-        const rightWord = right.word.toLowerCase();
+        const leftWord = left[9];
+        const rightWord = right[9];
         return Number(rightWord === normalized) - Number(leftWord === normalized)
           || Number(rightWord.startsWith(normalized)) - Number(leftWord.startsWith(normalized))
-          || left.rank - right.rank;
+          || left[5] - right[5];
       })
       .slice(0, 16);
     const paths = await this.loadSearchPaths(signal);
-    return results.map((word) => applyPathLabels(word, paths[word.subclusterId]));
+    return results.map((row) => applyPathLabels(searchRowToWord(row), paths[row[8]]));
   }
 
   async resolvePath(word: LexicalWord, signal?: AbortSignal): Promise<readonly LexicalLevelDescriptor[]> {
@@ -600,18 +640,17 @@ export class LexicalWorldRepository {
     return waitFor(pending, signal);
   }
 
-  private async loadAllWords(signal?: AbortSignal): Promise<LexicalWord[]> {
+  private async loadAllWords(signal?: AbortSignal): Promise<SearchRow[]> {
     if (!this.allWordsPromise) {
       this.allWordsPromise = this.loadManifest()
         .then(async (manifest) => {
-          const [searchIndex, semanticManifest] = await Promise.all([
-            fetch(manifest.source.searchIndex).then(async (response) => {
-              if (response.status === 404) return null;
-              if (!response.ok) throw new Error(`Unable to load lexical-world data: ${response.status}`);
-              return response.json() as Promise<RawSearchIndex>;
-            }),
-            fetchJson<RawSemanticManifest>(manifest.source.semanticManifest),
-          ]);
+          const searchResponse = await fetch(manifest.source.searchIndex);
+          if (!searchResponse.ok && searchResponse.status !== 404) {
+            throw new Error(`Unable to load lexical-world data: ${searchResponse.status}`);
+          }
+          const searchIndex = searchResponse.status === 404
+            ? null
+            : await searchResponse.json() as RawSearchIndex;
           // The compact search index supplies already-normalized records without
           // parsing or prefetching every semantic shard on the first keystroke.
           // Semantic navigation loads its own shard only when the user enters
@@ -619,14 +658,15 @@ export class LexicalWorldRepository {
           if (searchIndex?.words) {
             this.searchPaths = searchIndex.paths ?? {};
             return searchIndex.words
-              .map(normalizeWord)
-              .filter((word): word is LexicalWord => word !== null);
+              .map(normalizeSearchRow)
+              .filter((word): word is SearchRow => word !== null);
           }
+          const semanticManifest = await fetchJson<RawSemanticManifest>(manifest.source.semanticManifest);
           const groups = await Promise.all((semanticManifest.shards ?? [])
             .map((shard) => asString(shard.path))
             .filter(Boolean)
             .map((path) => this.loadSemanticShard(resolvePath(path, manifest.source.semanticManifest))));
-          return groups.flat();
+          return groups.flat().map((word) => normalizeSearchRow(word)).filter((word): word is SearchRow => word !== null);
         })
         .catch((error) => {
           this.allWordsPromise = null;

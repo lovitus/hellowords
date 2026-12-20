@@ -87,7 +87,7 @@ function isSpatialWord(word: SceneWord): word is Label {
 
 const WORDS_PER_PAGE = 32;
 
-type SceneWordFilter = "all" | "spatial" | "related";
+type SceneWordFilter = "all" | "spatial" | "process" | "concept" | "related";
 
 function sceneWordRole(word: SceneWord): SceneWordRole {
   return word.role ?? "scene-related";
@@ -118,8 +118,14 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
   const changedPage = useRef(false);
   const spatialWords = words.filter(isSpatialWord);
   const relatedWords = words.filter((word) => !isSpatialWord(word));
+  const processWords = relatedWords.filter((word) => sceneWordRole(word) === "process");
+  const conceptWords = relatedWords.filter((word) => sceneWordRole(word) === "concept");
   const visibleWords = filter === "spatial"
     ? spatialWords
+    : filter === "process"
+      ? processWords
+      : filter === "concept"
+        ? conceptWords
     : filter === "related"
       ? relatedWords
       : words;
@@ -148,6 +154,8 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
       {([
         ["all", "全部", words.length],
         ["spatial", "图上词", spatialCount],
+        ...(processWords.length ? [["process", "流程词", processWords.length] as const] : []),
+        ...(conceptWords.length ? [["concept", "概念词", conceptWords.length] as const] : []),
         ["related", "场景相关", relatedCount],
       ] as const).map(([id, label, count]) => (
         <button
@@ -200,7 +208,7 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
     <div className="scene-word-index__page">
       <p className="scene-word-index__summary" data-testid="scene-word-index-summary" aria-live="polite">
         {query.trim() ? `${visibleWords.length} 个匹配` : `本场景 ${words.length} 个词`}
-        {filter === "all" && ` · 图上 ${spatialCount} · 相关 ${relatedCount}`}
+        {filter === "all" && ` · 图上 ${spatialCount} · 流程 ${processWords.length} · 概念 ${conceptWords.length} · 相关 ${relatedCount}`}
         {lastPage > 0 && ` · ${start + 1}–${end}`}
       </p>
       {lastPage > 0 && <nav aria-label="场景词分页">
@@ -1478,9 +1486,13 @@ export function WorldApp() {
                   data-testid="scene-minimap-lexical"
                   onClick={(event) => openLexicalOverview(event.detail === 0 ? "keyboard" : "pointer", true)}
                   disabled={sceneControlsLocked}
-                  aria-label="打开由 10 个彩色领域组成的 10,000 词语义大图"
+                  aria-label="打开独立的 10,000 词语义地图，不会继续放大当前场景"
                 >
-                  <span aria-hidden="true" />万词大图 <b>10,000</b>
+                  <span aria-hidden="true" />
+                  <span className="scene-minimap__lexical-copy">
+                    <b>打开万词世界</b>
+                    <small>独立的 10,000 词语义地图</small>
+                  </span>
                 </button>
               ) : null}
             </div>
