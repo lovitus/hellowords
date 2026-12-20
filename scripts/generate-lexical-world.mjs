@@ -546,13 +546,20 @@ export function createLexicalWorldFiles() {
   files.set("manifest.json", canonicalJson(overview));
   files.set("search.json", canonicalJson({
     schemaVersion: 1,
+    paths: Object.fromEntries(semantic.subclusters.map((subcluster) => {
+      const labels = subclusterLabelsById.get(subcluster.id);
+      const topic = topicById.get(subcluster.topicId);
+      const realm = semantic.realms.find((candidate) => candidate.id === topic?.realmId);
+      return [subcluster.id, {
+        realmLabelEn: realm?.labelEn ?? "",
+        realmLabelZh: realm?.labelZh ?? "",
+        topicLabelEn: topic?.labelEn ?? "",
+        topicLabelZh: topic?.labelZh ?? "",
+        subclusterLabelEn: labels?.labelEn ?? "",
+        subclusterLabelZh: labels?.labelZh ?? "",
+      }];
+    })),
     words: [...nodeById.values()].sort(compareNodes).map((node) => ({
-      realmLabelEn: semantic.realms.find((candidate) => candidate.id === node.realmId)?.labelEn ?? "",
-      realmLabelZh: semantic.realms.find((candidate) => candidate.id === node.realmId)?.labelZh ?? "",
-      topicLabelEn: topicById.get(node.topicId)?.labelEn ?? "",
-      topicLabelZh: topicById.get(node.topicId)?.labelZh ?? "",
-      subclusterLabelEn: subclusterLabelsById.get(node.subclusterId)?.labelEn ?? "",
-      subclusterLabelZh: subclusterLabelsById.get(node.subclusterId)?.labelZh ?? "",
       id: node.id,
       word: node.word,
       meaning: node.meaning,

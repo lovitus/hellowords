@@ -112,6 +112,16 @@ interface RawSemanticManifest {
 
 interface RawSearchIndex {
   words?: RawSemanticNode[];
+  paths?: Record<string, RawPathLabels>;
+}
+
+interface RawPathLabels {
+  realmLabelEn?: unknown;
+  realmLabelZh?: unknown;
+  topicLabelEn?: unknown;
+  topicLabelZh?: unknown;
+  subclusterLabelEn?: unknown;
+  subclusterLabelZh?: unknown;
 }
 
 interface RawSemanticNode {
@@ -300,6 +310,19 @@ function normalizeWord(raw: RawSemanticNode): LexicalWord | null {
     realmId: asString(raw.realmId),
     topicId,
     subclusterId,
+    realmLabelEn: asString(raw.realmLabelEn) || undefined,
+    realmLabelZh: asString(raw.realmLabelZh) || undefined,
+    topicLabelEn: asString(raw.topicLabelEn) || undefined,
+    topicLabelZh: asString(raw.topicLabelZh) || undefined,
+    subclusterLabelEn: asString(raw.subclusterLabelEn) || undefined,
+    subclusterLabelZh: asString(raw.subclusterLabelZh) || undefined,
+  };
+}
+
+function applyPathLabels(word: LexicalWord, raw?: RawPathLabels): LexicalWord {
+  if (!raw) return word;
+  return {
+    ...word,
     realmLabelEn: asString(raw.realmLabelEn) || undefined,
     realmLabelZh: asString(raw.realmLabelZh) || undefined,
     topicLabelEn: asString(raw.topicLabelEn) || undefined,
@@ -593,7 +616,8 @@ export class LexicalWorldRepository {
           if (searchIndex?.words) {
             return searchIndex.words
               .map(normalizeWord)
-              .filter((word): word is LexicalWord => word !== null);
+              .filter((word): word is LexicalWord => word !== null)
+              .map((word) => applyPathLabels(word, searchIndex.paths?.[word.subclusterId]));
           }
           const groups = await Promise.all((semanticManifest.shards ?? [])
             .map((shard) => asString(shard.path))
