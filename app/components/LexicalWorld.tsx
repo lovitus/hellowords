@@ -53,6 +53,8 @@ interface SeenProgress {
   readonly counts: Readonly<Record<string, number>>;
 }
 
+type WordSelectionOrigin = "search" | "semantic-map";
+
 const EMPTY_PROGRESS: SeenProgress = { wordIds: {}, counts: {} };
 const PROGRESS_KEY = "hellowords.lexical-world.progress.v1";
 const FOCUSABLE_SELECTOR = [
@@ -63,6 +65,13 @@ const FOCUSABLE_SELECTOR = [
   "textarea:not([disabled])",
   "[tabindex]:not([tabindex='-1'])",
 ].join(",");
+
+function humanizeLexicalId(value: string): string {
+  return value
+    .replace(/--/g, " / ")
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+}
 
 function readProgress(): SeenProgress {
   try {
@@ -133,6 +142,7 @@ function SemanticWorld({
   const [results, setResults] = useState<readonly LexicalWord[]>([]);
   const [searching, setSearching] = useState(false);
   const [selected, setSelected] = useState<LexicalWord | null>(null);
+  const [selectionOrigin, setSelectionOrigin] = useState<WordSelectionOrigin>("semantic-map");
   const [wordGroup, setWordGroup] = useState<{ wordId: string; labels: string[] }>();
   const [announcement, setAnnouncement] = useState("");
   const repository = useMemo(() => createLexicalWorldRepository(manifestUrl), [manifestUrl]);
@@ -153,6 +163,8 @@ function SemanticWorld({
       setQuery(initialQuery);
       setResults([]);
       setSelected(null);
+      setSelectionOrigin("semantic-map");
+      setWordGroup(undefined);
       setSearching(false);
       setAnnouncement(spatialEntryWord
         ? `已从实景词 ${spatialEntryWord} 进入相关词域；其余词按语义关系组织${entryMode === "spatial-overscroll" ? "；缩到总览后继续缩小可返回原场景" : ""}`
@@ -226,6 +238,14 @@ function SemanticWorld({
 
   useEffect(() => {
     if (!open || !selected) return;
+    // Search results already carry their realm/topic/subcluster IDs from the
+    // static index. Resolving those IDs through the semantic tree here would
+    // fetch a topic shard solely to render a breadcrumb, defeating the cheap
+    // search contract. The semantic-map path still resolves normally because
+    // its descriptors are already part of the navigation flow.
+    if (selectionOrigin === "search") {
+      return;
+    }
     const controller = new AbortController();
     void repository.resolvePath(selected, controller.signal).then((path) => {
       if (!controller.signal.aborted) {
@@ -238,7 +258,7 @@ function SemanticWorld({
       // A missing category index must leave the selected dictionary entry readable.
     });
     return () => controller.abort();
-  }, [open, repository, selected]);
+  }, [open, repository, selected, selectionOrigin]);
 
   useEffect(() => {
     if (!open) {
@@ -291,8 +311,10 @@ function SemanticWorld({
     });
   }, []);
 
-  const selectWord = useCallback((word: LexicalWord) => {
+  const selectWord = useCallback((word: LexicalWord, origin: WordSelectionOrigin = "semantic-map") => {
     setSelected(word);
+    setSelectionOrigin(origin);
+    setWordGroup(undefined);
     setResults([]);
     setSearching(false);
     markSeen(word);
@@ -301,6 +323,17 @@ function SemanticWorld({
   }, [markSeen, onSelectWord]);
 
   if (!open) return null;
+
+  const visibleWordGroup = selectionOrigin === "search"
+    ? {
+        wordId: selected?.id ?? "",
+        labels: selected
+          ? [selected.realmId, selected.topicId, selected.subclusterId]
+              .filter(Boolean)
+              .map(humanizeLexicalId)
+          : [],
+      }
+    : wordGroup;
 
   const spatialReturnLabel = entryMode === "spatial-overscroll"
     ? "恢复实景镜头"
@@ -376,7 +409,7 @@ function SemanticWorld({
         <ol id="lexical-world-search-results" className="lexical-world__results" aria-label="全词库搜索结果">
           {results.map((word) => (
             <li key={word.id}>
-              <button type="button" onClick={() => selectWord(word)}>
+              <button type="button" onClick={() => selectWord(word, "search")}>
                 <strong>{word.word}</strong>
                 <span>{showMeanings ? word.meaning : word.topicId.replaceAll("-", " ")}</span>
                 <small>#{word.rank}</small>
@@ -404,9 +437,9 @@ function SemanticWorld({
             <small>#{selected.rank} · {selected.partsOfSpeech.join(" · ") || "word"}</small>
             <h2>{selected.word}</h2>
             {selected.phonetic ? <p className="lexical-world__detail-phonetic">/{selected.phonetic}/</p> : null}
-            {wordGroup?.wordId === selected.id ? (
+            {visibleWordGroup?.wordId === selected.id ? (
               <div className="lexical-world__word-group" role="group" aria-label="所属词群">
-                {wordGroup.labels.join(" › ")}
+                {visibleWordGroup.labels.join(" › ")}
               </div>
             ) : null}
             <p>{selected.meaning || "暂无释义"}</p>
