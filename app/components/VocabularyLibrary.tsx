@@ -21,6 +21,7 @@ interface Topic {
   count: number;
   locatableCount?: number;
   picturedCount?: number;
+  practiceCount?: number;
   roleCounts?: Record<string, number>;
   sceneGroupId?: string;
   sceneGroupTitle?: string;
@@ -34,7 +35,7 @@ type View = "themes" | "all" | "saved";
 type LibraryOrder = "default" | "alpha";
 type MediaFilter = "all" | "pictured" | "locatable";
 type RoleFilter = "all" | "locatable" | "scene-related" | "process" | "concept";
-type TopicLearningMode = "all" | "core";
+type TopicLearningMode = "all" | "core" | "practice";
 const PAGE_SIZE = 24;
 const CORE_TOPIC_WORDS = 20;
 const SAVED_KEY = "hellowords.word-library.favorites.v1";
@@ -98,6 +99,7 @@ function topicRoleSummary(item: Topic): string | null {
 
 function TopicCard({ item, onOpen }: { item: Topic; onOpen: (topic: Topic) => void }) {
   const roleSummary = topicRoleSummary(item);
+  const conceptOnly = !item.locatableCount && Boolean(item.roleCounts?.concept);
   return <button type="button" className="wl-topic" data-testid={`wl-topic-${item.id}`} onClick={() => onOpen(item)}>
     {item.scene ? <img src={sceneDataUrl(`/scene-previews/${item.scene}.webp`)} alt="" loading="lazy" width="384" height="216" />
       : <span className="wl-specimen" aria-hidden="true"><small>概念主题</small><strong>{item.title}</strong></span>}
@@ -112,8 +114,9 @@ function TopicCard({ item, onOpen }: { item: Topic; onOpen: (topic: Topic) => vo
         {item.workflow.slice(0, 4).map((step, index) => <em key={`${step}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{step}</em>)}
       </span> : null}
       {item.sceneTitle ? <small className="wl-topic-source">实景：{item.sceneTitle}</small> : null}
+      {conceptOnly ? <small className="wl-topic-source">概念语境 · 图片用于理解场景，词条不能逐项定位</small> : null}
       {roleSummary ? <small className="wl-topic-roles">{roleSummary}</small> : null}
-      <small className="wl-topic-count">{item.count} 词{item.locatableCount ? ` · ${item.locatableCount} 个可定位` : ""}</small>
+      <small className="wl-topic-count">{item.count} 词{item.locatableCount ? ` · ${item.locatableCount} 个可定位` : ""}{item.practiceCount ? ` · ${item.practiceCount} 个有例句` : ""}</small>
     </span>
   </button>;
 }
@@ -350,6 +353,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
     const source = (topicLearningMode === "core" && topic && !normalized
       ? words.value.slice(0, CORE_TOPIC_WORDS)
       : words.value).filter(row => {
+      if (topicLearningMode === "practice" && !contexts?.value?.[row[0]]?.practice) return false;
       if (fullDictionary && (!row[5] || (initial && !row[1].toLowerCase().startsWith(initial))
         || (band && Math.ceil(row[5] / 1000) !== band))) return false;
       if (!normalized && view === "saved" && !saved.has(row[0])) return false;
@@ -362,7 +366,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
       }
       if (roleFilter !== "all") {
         const context = contexts?.value?.[row[0]];
-        const role = context?.anchorId ? "locatable" : context?.role ?? (row[6] ? "scene-related" : null);
+        const role = context?.anchorId ? "locatable" : context?.role ?? (row[6] || topic ? "scene-related" : null);
         if (role !== roleFilter) return false;
       }
       return true;
@@ -419,8 +423,11 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   const title = normalized ? "搜索结果" : view === "saved" ? "收藏夹" : view === "all" ? "全部词条" : topic?.title ?? (section || "词汇主题");
   const error = gallery ? catalog?.error : words?.error;
   const ready = gallery ? Boolean(catalog?.value) : Boolean(words?.value);
-  const showTopicLearningEntry = Boolean(topic && !normalized && (topic.section === "实景词册" || topic.count >= 100));
+  const showTopicLearningEntry = Boolean(topic && !normalized && (
+    topic.section === "实景词册" || topic.count >= 100 || topic.roleCounts?.process || topic.roleCounts?.concept
+  ));
   const topicLearningCounts = topic?.roleCounts ?? {};
+  const conceptOnlyTopic = Boolean(topic && !topic.locatableCount && topicLearningCounts.concept);
   const selectTopicMode = (mode: TopicLearningMode, media: MediaFilter = "all", role: RoleFilter = "all") => {
     setTopicLearningMode(mode);
     setMediaFilter(media);
@@ -466,22 +473,34 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                   {topic.scenePath.slice(-4).map((part, index) => <span key={`${part}-${index}`}>{index > 0 && <b aria-hidden="true">›</b>}{part}</span>)}
                 </p> : null}
                 {(topic.locatableCount !== undefined || topic.picturedCount !== undefined) ? <small>
-                  {topic.locatableCount ?? 0} 个词可在原图定位 · {topic.picturedCount ?? 0} 个词有场景配图
+                  {topic.locatableCount ?? 0} 个词可在原图定位 · {topic.picturedCount ?? 0} 个词有场景配图{topic.practiceCount !== undefined ? ` · ${topic.practiceCount} 个词有双语例句` : ""}
                   {topicRoleSummary(topic) ? ` · ${topicRoleSummary(topic)}` : ""}
                 </small> : null}
+                {conceptOnlyTopic ? <p className="wl-topic-context-note">这组词用于描述“{topic.title}”中的概念，配图用于提供场景背景，不能把每个词逐项定位到照片。</p> : null}
                 {showTopicLearningEntry && <nav className="wl-learning-entry" aria-label="学习入口">
-                  <span className="wl-learning-entry-label">从这里开始</span>
+                  <span className="wl-learning-entry-label">建议学习顺序 <small>先看场景和物体，再看流程词、概念词，最后用例句复习</small></span>
                   <div className="wl-learning-entry-buttons">
                     <button type="button" aria-pressed={topicLearningMode === "core"}
                       onClick={() => selectTopicMode("core")}>核心词 <small>{Math.min(CORE_TOPIC_WORDS, topic.count)}</small></button>
-                    <button type="button" aria-pressed={mediaFilter === "locatable" && topicLearningMode === "all"}
+                    {topicLearningCounts["scene-related"] ? <button type="button" aria-pressed={roleFilter === "scene-related" && topicLearningMode === "all"}
+                      onClick={() => selectTopicMode("all", "all", "scene-related")}>场景词 <small>{topicLearningCounts["scene-related"]}</small></button>
+                      : null}
+                    {topic.locatableCount ? <button type="button" aria-pressed={mediaFilter === "locatable" && topicLearningMode === "all"}
                       onClick={() => selectTopicMode("all", "locatable")}>图上可定位 <small>{topic.locatableCount ?? 0}</small></button>
-                    <button type="button" aria-pressed={roleFilter === "process" && topicLearningMode === "all"}
+                      : null}
+                    {topicLearningCounts.process ? <button type="button" aria-pressed={roleFilter === "process" && topicLearningMode === "all"}
                       onClick={() => selectTopicMode("all", "all", "process")}>流程词 <small>{topicLearningCounts.process ?? 0}</small></button>
+                      : null}
+                    {topicLearningCounts.concept ? <button type="button" aria-pressed={roleFilter === "concept" && topicLearningMode === "all"}
+                      onClick={() => selectTopicMode("all", "all", "concept")}>概念词 <small>{topicLearningCounts.concept ?? 0}</small></button>
+                      : null}
+                    {topic.practiceCount ? <button type="button" aria-pressed={topicLearningMode === "practice"}
+                      onClick={() => selectTopicMode("practice")}>有例句 <small>{topic.practiceCount}</small></button>
+                      : null}
                     <button type="button" aria-pressed={topicLearningMode === "all" && mediaFilter === "all" && roleFilter === "all"}
                       onClick={() => selectTopicMode("all")}>全部词条 <small>{topic.count}</small></button>
                   </div>
-                  <small className="wl-learning-entry-status">当前显示 {matches.length} 个 · 主题共 {topic.count} 个</small>
+                  <small className="wl-learning-entry-status">当前显示 {matches.length} 个 · 主题共 {topic.count} 个{topic.practiceCount ? ` · ${topic.practiceCount} 个有双语例句` : ""}</small>
                 </nav>}
               </div>}
               {topic?.scene && !normalized && onVisitScene && <button type="button" className="wl-scene-link"

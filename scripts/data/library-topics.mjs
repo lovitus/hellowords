@@ -41,7 +41,7 @@ export const libraryTopics = [
   ["airport-security-baggage", "城市与出行", "安检与行李", "Security & baggage", "security-checkpoint",
     "airport terminal flight ticket passport luggage bag gate boarding arrival departure passenger airline aircraft pilot cabin seat security customs queue monitor keyboard belt transfer reservation schedule delay claim baggage"],
   ["office-building-workflow", "学习与工作", "写字楼日常", "Office building workflow", "office-building",
-    "office building lobby reception visitor elevator corridor desk monitor keyboard printer meeting conference room table chair screen agenda minutes report project deadline email telephone file cabinet break room coffee tea server network cable rack"],
+    "office building lobby reception visitor elevator corridor desk monitor keyboard printer meeting conference room table chair screen agenda minutes report project deadline email telephone file cabinet break room coffee tea server network cable rack visitor pass access gate visitor log directory panel conference badge presentation clicker document tray hot desk"],
   ["office-network-it", "学习与工作", "网络与设备", "Office network & IT", "office-network-rack",
     "computer laptop desktop monitor screen display keyboard mouse cable plug printer drive disk memory processor hardware software program application browser network server connection link file password user account download upload backup data database digital switch rack"],
   ["movement", "表达与思考", "移动与方向", "Movement",
@@ -124,4 +124,60 @@ export const topicWorkflows = {
   computing: ["连接设备", "打开文件", "检查网络", "保存备份"],
   "office-building-workflow": ["接待", "电梯", "会议", "服务区"],
   "office-network-it": ["查看机柜", "检查交换机", "确认连接", "提交工单"],
+};
+
+// These classifications are intentionally limited to words already present in
+// the published dictionary. They describe how a learner uses a word in the
+// topic, while the default `scene-related` role remains available for the
+// remaining topic words. Real image anchors continue to derive their separate
+// `locatable` role from scene data.
+export const topicRoleWords = {
+  medicine: {
+    process: ["appointment", "consultation", "treatment", "test", "prescription", "therapy", "surgery", "recovery", "report", "record"],
+    concept: ["diagnosis", "infection", "injury", "emergency", "ward", "specialist", "insurance"],
+  },
+  "hospital-departments": {
+    process: ["appointment", "consultation", "test", "treatment", "record", "recovery"],
+    concept: ["department", "emergency", "ward", "laboratory", "pharmacy", "surgery", "diagnosis", "insurance", "specialist"],
+  },
+  "pathology-diagnosis": {
+    process: ["test", "measure", "observe", "examine", "compare", "count", "record"],
+    concept: ["tissue", "cell", "blood", "analysis", "evidence", "method", "control", "solution", "biology", "experiment"],
+  },
+  "conditions-symptoms": {
+    process: ["test", "treatment", "diagnosis", "recovery", "prescription"],
+    concept: ["pain", "fever", "cough", "headache", "infection", "injury", "wound", "burn", "stroke", "diabetes", "cancer", "tumor", "disease", "illness", "disorder", "syndrome", "condition", "emergency"],
+  },
+  "pharmacy-medicines": {
+    process: ["prescription", "treatment", "dose", "test", "recovery"],
+    concept: ["medicine", "pharmacy", "tablet", "pill", "injection", "vaccine", "insulin"],
+  },
+  lab: {
+    process: ["test", "measure", "observe", "examine", "compare", "count", "record"],
+    concept: ["sample", "tissue", "cell", "blood", "analysis", "method", "control", "experiment"],
+  },
+  travel: {
+    process: ["check", "security", "customs", "transfer", "reservation", "boarding", "arrival", "departure", "claim"],
+    concept: ["flight", "ticket", "passport", "luggage", "gate", "passenger", "schedule", "delay", "terminal"],
+  },
+  "airport-security-baggage": {
+    process: ["queue", "check", "screening", "transfer", "boarding", "claim", "security", "customs", "arrival", "departure"],
+    concept: ["monitor", "belt", "luggage", "airport", "terminal", "gate", "passenger", "ticket", "passport"],
+  },
+  office: {
+    process: ["meeting", "presentation", "report", "plan", "proposal", "deadline", "schedule", "task", "contract", "email", "message", "call", "draft", "copy", "decision"],
+    concept: ["agenda", "minutes", "project", "budget", "document", "file", "client", "manager"],
+  },
+  computing: {
+    process: ["download", "upload", "backup", "connection", "link"],
+    concept: ["network", "server", "cable", "data", "database", "digital", "hardware", "software", "program", "application", "browser", "memory", "processor", "password", "account"],
+  },
+  "office-building-workflow": {
+    process: ["meeting", "conference", "report", "deadline", "email", "telephone"],
+    concept: ["agenda", "minutes", "server", "network", "cable", "rack"],
+  },
+  "office-network-it": {
+    process: ["download", "upload", "backup", "connection", "link"],
+    concept: ["network", "server", "cable", "data", "database", "digital", "switch", "rack", "hardware", "software", "program", "application", "browser", "memory", "processor", "password", "account"],
+  },
 };

@@ -74,18 +74,6 @@ export interface LexicalWord {
   readonly subclusterId: string;
 }
 
-interface LexicalSearchRecord {
-  readonly word: LexicalWord;
-  readonly normalizedWord: string;
-  readonly normalizedMeaning: string;
-}
-
-interface LexicalSearchIndex {
-  readonly records: readonly LexicalSearchRecord[];
-  readonly exactWord: ReadonlyMap<string, readonly LexicalSearchRecord[]>;
-  readonly wordPrefix: ReadonlyMap<string, readonly LexicalSearchRecord[]>;
-}
-
 interface RawDescriptor {
   id?: unknown;
   kind?: unknown;
@@ -423,7 +411,6 @@ export class LexicalWorldRepository {
   private readonly documentCache = new Map<string, Promise<LexicalLevelDescriptor>>();
   private readonly shardCache = new Map<string, Promise<LexicalWord[]>>();
   private allWordsPromise: Promise<LexicalWord[]> | null = null;
-  private allWordsSearchIndexPromise: Promise<LexicalSearchIndex> | null = null;
 
   constructor(private readonly manifestUrl = DEFAULT_LEXICAL_WORLD_MANIFEST) {}
 
@@ -487,33 +474,29 @@ export class LexicalWorldRepository {
   async find(query: string, signal?: AbortSignal): Promise<LexicalWord[]> {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return [];
-    const index = await this.loadAllWordsSearchIndex(signal);
-    const exact = index.exactWord.get(normalized) ?? [];
-    const prefix = index.wordPrefix.get(normalized) ?? [];
-    // Most interactive searches are an exact word or a prefix. Avoid walking
-    // all 10,000 records in that common path. Fall back to the full index only
-    // when the query has no word-prefix candidates, which preserves meaning
-    // searches such as a Chinese gloss or an infix match.
-    const candidates = new Map<string, LexicalSearchRecord>();
-    const seed = exact.length || prefix.length ? [...exact, ...prefix] : index.records;
-    for (const record of seed) {
-      if (!record.normalizedWord.includes(normalized)
-        && !record.normalizedMeaning.includes(normalized)) continue;
-      candidates.set(record.word.id, record);
+    const words = await this.loadAllWords(signal);
+    const exact = words.filter((word) => word.word.toLowerCase() === normalized);
+    // Searching the already parsed 10,000-word array avoids constructing a
+    // second record object and a large prefix index on the first query. Exact
+    // matches take the short path. Other queries retain infix and meaning
+    // matching with a bounded result set.
+    const seed = exact.length ? exact : words;
+    const candidates = new Map<string, LexicalWord>();
+    for (const word of seed) {
+      if (!word.word.toLowerCase().includes(normalized)
+        && !word.meaning.toLowerCase().includes(normalized)) continue;
+      candidates.set(word.id, word);
       if (candidates.size >= 64) break;
     }
     return [...candidates.values()]
-      .filter((record) => (
-        record.normalizedWord.includes(normalized)
-        || record.normalizedMeaning.includes(normalized)
-      ))
       .sort((left, right) => {
-        return Number(right.normalizedWord === normalized) - Number(left.normalizedWord === normalized)
-          || Number(right.normalizedWord.startsWith(normalized)) - Number(left.normalizedWord.startsWith(normalized))
-          || left.word.rank - right.word.rank;
+        const leftWord = left.word.toLowerCase();
+        const rightWord = right.word.toLowerCase();
+        return Number(rightWord === normalized) - Number(leftWord === normalized)
+          || Number(rightWord.startsWith(normalized)) - Number(leftWord.startsWith(normalized))
+          || left.rank - right.rank;
       })
-      .slice(0, 16)
-      .map((record) => record.word);
+      .slice(0, 16);
   }
 
   async resolvePath(word: LexicalWord, signal?: AbortSignal): Promise<readonly LexicalLevelDescriptor[]> {
@@ -588,37 +571,6 @@ export class LexicalWorldRepository {
     return waitFor(this.allWordsPromise, signal);
   }
 
-  private async loadAllWordsSearchIndex(signal?: AbortSignal): Promise<LexicalSearchIndex> {
-    if (!this.allWordsSearchIndexPromise) {
-      this.allWordsSearchIndexPromise = this.loadAllWords()
-        .then((words) => {
-          const records = words.map((word) => ({
-            word,
-            normalizedWord: word.word.toLowerCase(),
-            normalizedMeaning: word.meaning.toLowerCase(),
-          })) satisfies LexicalSearchRecord[];
-          const exactWord = new Map<string, LexicalSearchRecord[]>();
-          const wordPrefix = new Map<string, LexicalSearchRecord[]>();
-          for (const record of records) {
-            const exact = exactWord.get(record.normalizedWord) ?? [];
-            exact.push(record);
-            exactWord.set(record.normalizedWord, exact);
-            for (let length = 1; length <= Math.min(record.normalizedWord.length, 8); length += 1) {
-              const prefix = record.normalizedWord.slice(0, length);
-              const bucket = wordPrefix.get(prefix) ?? [];
-              bucket.push(record);
-              wordPrefix.set(prefix, bucket);
-            }
-          }
-          return { records, exactWord, wordPrefix } satisfies LexicalSearchIndex;
-        })
-        .catch((error) => {
-          this.allWordsSearchIndexPromise = null;
-          throw error;
-        });
-    }
-    return waitFor(this.allWordsSearchIndexPromise, signal);
-  }
 }
 
 export function createLexicalWorldRepository(

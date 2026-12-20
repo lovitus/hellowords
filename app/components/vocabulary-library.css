@@ -108,10 +108,12 @@
 .wl-topic-caption .wl-topic-count { position: absolute; right: 12px; top: 16px; }
 .wl-topic-summary { display: grid; gap: 5px; flex: 1 1 100%; min-width: min(100%, 360px); color: #52635e; }
 .wl-topic-summary p { margin: 0; font-size: .82rem; line-height: 1.4; }
+.wl-topic-context-note { padding: 6px 8px; border-left: 2px solid #9bbca7; color: #53665a; background: rgba(236, 246, 237, .72); font-size: .78rem !important; }
 .wl-topic-summary .wl-topic-workflow { margin-top: 0; }
 .wl-topic-summary small { color: #70807c; font-size: .72rem; }
 .wl-learning-entry { display: grid; gap: 5px; margin-top: 2px; }
 .wl-learning-entry-label { color: #53665a; font-size: .76rem; font-weight: 650; }
+.wl-learning-entry-label small { margin-left: 5px; color: #708078; font-size: .72rem; font-weight: 400; }
 .wl-learning-entry-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
 .wl-learning-entry-buttons button { display: inline-flex; align-items: baseline; gap: 4px; min-height: 29px; padding: 3px 8px; border: 1px solid #c8d7ca; border-radius: 999px; color: #48685a; background: #f7faf6; font-size: .76rem; }
 .wl-learning-entry-buttons button:hover { border-color: #82a490; background: #edf5ed; }

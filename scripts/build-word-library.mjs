@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { libraryTopics, topicLearningGuidance, topicPreviewWords, topicWorkflows } from "./data/library-topics.mjs";
+import { libraryTopics, topicLearningGuidance, topicPreviewWords, topicRoleWords, topicWorkflows } from "./data/library-topics.mjs";
 import { picturePractice, practice, scenePractice, scenePronunciations } from "./data/library-learning.mjs";
 import { writeLibraryPictures } from "./data/library-pictures.mjs";
 
@@ -99,8 +99,19 @@ const topics = libraryTopics.map(([id, section, title, english, scene, vocabular
   // A theme selects from the published dictionary, which may omit less frequent variants.
   const words = [...new Set(vocabulary.split(" "))].map(term => byWord.get(term)).filter(Boolean);
   if (words.length < 20) throw new Error(`Insufficient dictionary coverage of ${title}`);
+  const roleConfig = topicRoleWords[id] ?? {};
+  const roleSets = new Map(Object.entries(roleConfig).map(([role, terms]) => {
+    for (const term of terms) {
+      if (!byWord.has(term)) throw new Error(`Unknown role word ${id}/${role}/${term}`);
+    }
+    return [role, new Set(terms)];
+  }));
   const display = words.map(word => word.displayWord);
   words.forEach((entry, index) => {
+    const term = entry.displayWord.toLowerCase();
+    const context = contexts[entry.id] ??= {};
+    if (roleSets.get("process")?.has(term)) context.role = "process";
+    else if (roleSets.get("concept")?.has(term) && context.role !== "process") context.role = "concept";
     if (!contexts[entry.id]?.related) relatedWords(entry.id, title, display, index);
   });
   const preferredPreview = topicPreviewWords[id]?.map(term => byWord.get(term))
@@ -214,7 +225,8 @@ const summaries = topics.map(({ ids, ...topic }) => {
     counts[role] = (counts[role] ?? 0) + 1;
     return counts;
   }, {});
-  return { ...topic, count: ids.length, locatableCount, picturedCount, roleCounts,
+  const practiceCount = contextRows.filter(context => context.practice).length;
+  return { ...topic, count: ids.length, locatableCount, picturedCount, practiceCount, roleCounts,
     sceneTitle: byScene.get(topic.scene)?.translation ?? null };
 });
 await Promise.all([
