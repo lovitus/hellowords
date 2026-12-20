@@ -85,6 +85,17 @@ function sceneTopicGroups(topics: Topic[] | undefined) {
   return [...groups.values()];
 }
 
+function directSceneTopics(topic: Topic | null, topics: Topic[] | undefined) {
+  if (!topic?.scenePath?.length || !topic.sceneGroupId) return [];
+  const parentPath = topic.scenePath;
+  return (topics ?? [])
+    .filter(candidate => candidate.id !== topic.id
+      && candidate.sceneGroupId === topic.sceneGroupId
+      && candidate.scenePath?.length === parentPath.length + 1
+      && candidate.scenePath.slice(0, parentPath.length).every((part, index) => part === parentPath[index]))
+    .sort((left, right) => (left.scenePath?.at(-1) ?? left.title).localeCompare(right.scenePath?.at(-1) ?? right.title, "zh-Hans"));
+}
+
 function topicRoleSummary(item: Topic): string | null {
   const counts = item.roleCounts;
   if (!counts) return null;
@@ -337,6 +348,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   const words = useDocument<Row[]>(active && !gallery ? (normalized || view !== "themes" ? "words" : topic!.id) : null, attempt);
   const contexts = useDocument<WordContexts>(active && !gallery ? "context" : null, attempt);
   const topics = catalog?.value?.topics;
+  const childSceneTopics = useMemo(() => directSceneTopics(topic, topics), [topic, topics]);
   const shownTopics = topics?.filter(item => !section || item.section === section);
   const sceneGroups = useMemo(
     () => sceneTopicGroups(shownTopics?.filter(item => item.section === "实景词册")),
@@ -501,6 +513,15 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                       onClick={() => selectTopicMode("all")}>全部词条 <small>{topic.count}</small></button>
                   </div>
                   <small className="wl-learning-entry-status">当前显示 {matches.length} 个 · 主题共 {topic.count} 个{topic.practiceCount ? ` · ${topic.practiceCount} 个有双语例句` : ""}</small>
+                </nav>}
+                {childSceneTopics.length > 0 && <nav className="wl-subscene-entry" aria-label="按场景分区学习">
+                  <span className="wl-learning-entry-label">按分区学习 <small>先进入一个真实场景，再回到整册复习</small></span>
+                  <div className="wl-subscene-entry-list">
+                    {childSceneTopics.map(child => <button type="button" key={child.id} onClick={() => openTopic(child)}>
+                      {child.scene ? <img src={sceneDataUrl(`/scene-previews/${child.scene}.webp`)} alt="" loading="lazy" width="96" height="54" /> : null}
+                      <span><strong>{child.title}</strong><small>{child.count} 词 · {child.locatableCount ?? 0} 个可定位</small></span>
+                    </button>)}
+                  </div>
                 </nav>}
               </div>}
               {topic?.scene && !normalized && onVisitScene && <button type="button" className="wl-scene-link"

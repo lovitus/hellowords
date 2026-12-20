@@ -391,7 +391,17 @@ export const picturePractice = {
 // A literal match alone is insufficient for these scene-specific examples.
 export const scenePractice = {
   ...workflowPractice,
-  apartment: { island: ["We eat breakfast at the kitchen island.", "我们在厨房中岛旁吃早餐。"] },
+  apartment: {
+    island: ["We eat breakfast at the kitchen island.", "我们在厨房中岛旁吃早餐。"],
+    "living room": ["We usually read in the living room after dinner.", "我们通常晚饭后在客厅阅读。"],
+    kitchen: ["The kitchen is bright in the morning.", "厨房早上很明亮。"],
+    bedroom: ["The bedroom window faces the courtyard.", "卧室的窗户朝向内院。"],
+    bathroom: ["The bathroom door is beside the bedroom.", "浴室门在卧室旁边。"],
+    sofa: ["Leave the cushions on the sofa after you tidy up.", "整理好以后把靠垫放回沙发上。"],
+    bed: ["Please make the bed before the guests arrive.", "客人到达前请把床铺整理好。"],
+    refrigerator: ["The fruit is on the top shelf of the refrigerator.", "水果在冰箱的上层搁板上。"],
+    shower: ["The shower is in the bathroom next to the bathtub.", "淋浴在浴室里，位于浴缸旁边。"],
+  },
   "outpatient-registration": {
     ...workflowPractice["outpatient-registration"],
     "printed receipt": ["Can I get a printed receipt for my registration fee?", "能给我一张挂号费的纸质收据吗？"],

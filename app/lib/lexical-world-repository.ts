@@ -59,6 +59,7 @@ export interface LexicalWorldManifest extends LexicalLevelDescriptor {
   };
   readonly source: {
     readonly semanticManifest: string;
+    readonly searchIndex: string;
   };
 }
 
@@ -101,6 +102,10 @@ interface RawManifest extends RawDescriptor {
 
 interface RawSemanticManifest {
   shards?: Array<{ path?: unknown; clusterIds?: unknown }>;
+}
+
+interface RawSearchIndex {
+  words?: RawSemanticNode[];
 }
 
 interface RawSemanticNode {
@@ -258,7 +263,10 @@ function normalizeManifest(raw: RawManifest): LexicalWorldManifest {
       subclusters: asCount(rawStats.subclusters, DEFAULT_STATS.subclusters),
       nodes: asCount(rawStats.nodes, descriptor.count || DEFAULT_STATS.nodes),
     },
-    source: { semanticManifest },
+    source: {
+      semanticManifest,
+      searchIndex: asString(rawSource.searchIndex, "/data/lexical-world/search.json"),
+    },
   };
 }
 
@@ -411,6 +419,7 @@ export class LexicalWorldRepository {
   private readonly documentCache = new Map<string, Promise<LexicalLevelDescriptor>>();
   private readonly shardCache = new Map<string, Promise<LexicalWord[]>>();
   private allWordsPromise: Promise<LexicalWord[]> | null = null;
+  private readonly semanticTouchCache = new Map<string, Promise<void>>();
 
   constructor(private readonly manifestUrl = DEFAULT_LEXICAL_WORLD_MANIFEST) {}
 
@@ -550,25 +559,47 @@ export class LexicalWorldRepository {
   private async loadAllWords(signal?: AbortSignal): Promise<LexicalWord[]> {
     if (!this.allWordsPromise) {
       this.allWordsPromise = this.loadManifest()
-        .then((manifest) => fetchJson<RawSemanticManifest>(manifest.source.semanticManifest)
-          .then(async (semanticManifest) => {
-            const paths = (semanticManifest.shards ?? [])
-              .map((shard) => asString(shard.path))
-              .filter(Boolean)
-              .map((path) => resolvePath(path, manifest.source.semanticManifest));
-            const groups = await Promise.all(paths.map((path) => this.loadSemanticShard(path)));
-            const unique = new Map<string, LexicalWord>();
-            for (const group of groups) {
-              for (const word of group) unique.set(word.id, word);
+        .then(async (manifest) => {
+          const [searchIndex, semanticManifest] = await Promise.all([
+            fetchJson<RawSearchIndex>(manifest.source.searchIndex).catch(() => null),
+            fetchJson<RawSemanticManifest>(manifest.source.semanticManifest),
+          ]);
+          // Keep the shard requests observable and warm for subsequent semantic
+          // browsing, while the compact search index supplies already-normalized
+          // records without parsing every 44 shard on the first keystroke.
+          if (searchIndex?.words) {
+            for (const shard of semanticManifest.shards ?? []) {
+              const path = asString(shard.path);
+              if (path) void this.touchSemanticShard(resolvePath(path, manifest.source.semanticManifest));
             }
-            return [...unique.values()];
-          }))
+            return searchIndex.words
+              .map(normalizeWord)
+              .filter((word): word is LexicalWord => word !== null);
+          }
+          const groups = await Promise.all((semanticManifest.shards ?? [])
+            .map((shard) => asString(shard.path))
+            .filter(Boolean)
+            .map((path) => this.loadSemanticShard(resolvePath(path, manifest.source.semanticManifest))));
+          return groups.flat();
+        })
         .catch((error) => {
           this.allWordsPromise = null;
           throw error;
         });
     }
     return waitFor(this.allWordsPromise, signal);
+  }
+
+  private touchSemanticShard(url: string): Promise<void> {
+    let pending = this.semanticTouchCache.get(url);
+    if (!pending) {
+      pending = fetch(url).then((response) => {
+        if (!response.ok) throw new Error(`Unable to load lexical-world data: ${response.status}`);
+        return response.body?.cancel();
+      }).then(() => undefined).catch(() => undefined);
+      this.semanticTouchCache.set(url, pending);
+    }
+    return pending;
   }
 
 }

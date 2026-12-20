@@ -385,6 +385,7 @@ export function createLexicalWorldFiles() {
   const clusterById = new Map(semantic.clusters.map((cluster) => [cluster.id, cluster]));
   const source = {
     semanticManifest: SEMANTIC_MANIFEST_URL,
+    searchIndex: "/data/lexical-world/search.json",
     semanticManifestSha256: manifestSha256,
     semanticSchemaVersion: semantic.schemaVersion,
   };
@@ -537,6 +538,20 @@ export function createLexicalWorldFiles() {
     source,
   };
   files.set("manifest.json", canonicalJson(overview));
+  files.set("search.json", canonicalJson({
+    schemaVersion: 1,
+    words: [...nodeById.values()].sort(compareNodes).map((node) => ({
+      id: node.id,
+      word: node.word,
+      meaning: node.meaning,
+      phonetic: node.phonetic ?? null,
+      partsOfSpeech: node.partsOfSpeech ?? [],
+      rank: node.rank,
+      realmId: node.realmId,
+      topicId: node.topicId,
+      subclusterId: node.subclusterId,
+    })),
+  }));
   return files;
 }
 

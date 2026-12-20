@@ -626,6 +626,10 @@ export const workflowPractice = {
     "lost baggage desk": ["Report the missing suitcase at the lost baggage desk.", "在行李遗失服务台报告丢失的行李箱。"],
     "claim counter": ["The claim counter can check the baggage record.", "行李服务柜台可以查询行李记录。"],
     "travel document": ["Keep your travel document with your passport.", "把旅行证件和护照放在一起。"],
+    "departure hall": ["Meet me near the information desk in the departure hall.", "在出发大厅的问讯台附近和我会合。"],
+    "boarding gate": ["The boarding gate is shown on the flight display.", "航班显示屏上会显示登机口。"],
+    "luggage cart": ["Use a luggage cart for the larger suitcase.", "较大的行李箱可以使用行李车。"],
+    "boarding area": ["Please wait in the boarding area until your group is called.", "请在登机区等到叫到你的组别。"],
   },
   "office-building": {
     "reception": ["Please report to reception when you arrive.", "到达后请到前台报到。"],

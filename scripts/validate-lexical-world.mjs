@@ -92,6 +92,7 @@ export function validateLexicalWorld() {
     semanticManifest: "/data/semantic/manifest.json",
     semanticManifestSha256: sha256(semanticBytes),
     semanticSchemaVersion: semantic.schemaVersion,
+    searchIndex: "/data/lexical-world/search.json",
   };
   const subclusterIdBytes = semantic.subclusters.map(({ id }) => id).sort().join("\n");
   assert.equal(semantic.realms.length, FROZEN_REALM_COUNT, "realm product contract drift");
@@ -138,6 +139,23 @@ export function validateLexicalWorld() {
     }
   }
   assert.equal(semanticNodeById.size, semantic.entryCount, "semantic source is not complete");
+  const allSourceIds = new Set(semanticNodeById.keys());
+
+  const searchIndex = readJson(path.join(lexicalDirectory, "search.json"));
+  assert.equal(searchIndex.schemaVersion, 1, "search index schema drift");
+  assert(Array.isArray(searchIndex.words), "search index words must be an array");
+  assert.equal(searchIndex.words.length, semantic.entryCount, "search index count drift");
+  const searchIds = new Set();
+  for (const word of searchIndex.words) {
+    assert.equal(typeof word.id, "string", "search index word is missing a stable id");
+    assert(!searchIds.has(word.id), `duplicate search index word ${word.id}`);
+    searchIds.add(word.id);
+    const sourceNode = semanticNodeById.get(word.id);
+    assert(sourceNode, `search index references unknown word ${word.id}`);
+    assert.equal(word.word, sourceNode.word, `search index word mismatch ${word.id}`);
+    assert.equal(word.meaning, sourceNode.meaning, `search index meaning mismatch ${word.id}`);
+  }
+  assert.deepEqual(searchIds, allSourceIds, "search index is not complete");
 
   assert.deepEqual(lexical.children.map((child) => child.id), semantic.realms.map((realm) => realm.id), "realm order or membership drift");
   assert.equal(lexical.children.length, semanticRealmById.size);
@@ -150,7 +168,6 @@ export function validateLexicalWorld() {
   let subclusterCountTotal = 0;
   let emptySubclusters = 0;
 
-  const allSourceIds = new Set(semanticNodeById.keys());
   assertRepresentativePreviewWords(lexical.previewWords, allSourceIds, semanticNodeById, "overview");
   const realmPreviewIds = new Set(lexical.children.flatMap((child) => child.previewWords.map(({ id }) => id)));
   assert(lexical.previewWords.every(({ id }) => realmPreviewIds.has(id)), "overview previews must be sampled from realm previews");

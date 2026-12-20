@@ -118,12 +118,14 @@ export const topicWorkflows = {
   medicine: ["预约", "挂号", "检查", "取药"],
   "hospital-departments": ["服务台", "科室导航", "检查", "药房"],
   "pathology-diagnosis": ["取样", "制片", "显微观察", "记录结果"],
+  "conditions-symptoms": ["描述症状", "说明病史", "接受检查", "了解结果"],
   "pharmacy-medicines": ["出示处方", "核对药品", "取药", "说明用法"],
   "airport-security-baggage": ["排队", "放入托盘", "通过扫描", "取回行李"],
   office: ["进入会议", "查看议程", "分享屏幕", "记录任务"],
   computing: ["连接设备", "打开文件", "检查网络", "保存备份"],
   "office-building-workflow": ["接待", "电梯", "会议", "服务区"],
   "office-network-it": ["查看机柜", "检查交换机", "确认连接", "提交工单"],
+  home: ["进入住宅", "认识房间", "使用家具", "完成家务"],
 };
 
 // These classifications are intentionally limited to words already present in
