@@ -294,7 +294,7 @@ test("starts as a calm target-language world and persists the meaning toggle", a
     .toContainText("校园");
 });
 
-test("loads the 10,000-word field only on request and searches all 44 shards once", async ({ page }) => {
+test("loads the 10,000-word field only on request and searches the static index once", async ({ page }) => {
   const lexicalRequests: string[] = [];
   const topicShardRequests: string[] = [];
   page.on("request", (request) => {
@@ -323,8 +323,8 @@ test("loads the 10,000-word field only on request and searches all 44 shards onc
   await search.fill("coffee");
   const result = universe.locator(".lexical-world__results li").filter({ hasText: /coffee/i }).first();
   await expect(result).toContainText(/coffee/i);
-  await expect.poll(() => new Set(topicShardRequests).size).toBe(44);
-  expect(topicShardRequests).toHaveLength(44);
+  await expect.poll(() => lexicalRequests.filter(pathname => pathname.endsWith("/search.json")).length).toBe(1);
+  expect(topicShardRequests).toHaveLength(0);
   expect(new Set(lexicalRequests).size).toBe(lexicalRequests.length);
   await result.getByRole("button").click();
   await expect(field).toHaveAttribute("data-level", "realm");

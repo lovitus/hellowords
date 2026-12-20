@@ -561,7 +561,11 @@ export class LexicalWorldRepository {
       this.allWordsPromise = this.loadManifest()
         .then(async (manifest) => {
           const [searchIndex, semanticManifest] = await Promise.all([
-            fetchJson<RawSearchIndex>(manifest.source.searchIndex).catch(() => null),
+            fetch(manifest.source.searchIndex).then(async (response) => {
+              if (response.status === 404) return null;
+              if (!response.ok) throw new Error(`Unable to load lexical-world data: ${response.status}`);
+              return response.json() as Promise<RawSearchIndex>;
+            }),
             fetchJson<RawSemanticManifest>(manifest.source.semanticManifest),
           ]);
           // The compact search index supplies already-normalized records without
