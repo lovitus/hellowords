@@ -328,9 +328,11 @@ function SemanticWorld({
     ? {
         wordId: selected?.id ?? "",
         labels: selected
-          ? [selected.realmId, selected.topicId, selected.subclusterId]
-              .filter(Boolean)
-              .map(humanizeLexicalId)
+          ? [
+              selected.realmLabelZh || selected.realmLabelEn || humanizeLexicalId(selected.realmId),
+              selected.topicLabelZh || selected.topicLabelEn || humanizeLexicalId(selected.topicId),
+              selected.subclusterLabelZh || selected.subclusterLabelEn || humanizeLexicalId(selected.subclusterId),
+            ].filter(Boolean)
           : [],
       }
     : wordGroup;

@@ -73,6 +73,12 @@ export interface LexicalWord {
   readonly realmId: string;
   readonly topicId: string;
   readonly subclusterId: string;
+  readonly realmLabelEn?: string;
+  readonly realmLabelZh?: string;
+  readonly topicLabelEn?: string;
+  readonly topicLabelZh?: string;
+  readonly subclusterLabelEn?: string;
+  readonly subclusterLabelZh?: string;
 }
 
 interface RawDescriptor {
@@ -120,6 +126,12 @@ interface RawSemanticNode {
   topicId?: unknown;
   clusterId?: unknown;
   subclusterId?: unknown;
+  realmLabelEn?: unknown;
+  realmLabelZh?: unknown;
+  topicLabelEn?: unknown;
+  topicLabelZh?: unknown;
+  subclusterLabelEn?: unknown;
+  subclusterLabelZh?: unknown;
 }
 
 interface RawSemanticShard {
@@ -288,6 +300,12 @@ function normalizeWord(raw: RawSemanticNode): LexicalWord | null {
     realmId: asString(raw.realmId),
     topicId,
     subclusterId,
+    realmLabelEn: asString(raw.realmLabelEn) || undefined,
+    realmLabelZh: asString(raw.realmLabelZh) || undefined,
+    topicLabelEn: asString(raw.topicLabelEn) || undefined,
+    topicLabelZh: asString(raw.topicLabelZh) || undefined,
+    subclusterLabelEn: asString(raw.subclusterLabelEn) || undefined,
+    subclusterLabelZh: asString(raw.subclusterLabelZh) || undefined,
   };
 }
 

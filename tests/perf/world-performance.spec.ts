@@ -485,7 +485,7 @@ test("the lexical world searches the static index without duplicate requests or 
     `${JSON.stringify(lexicalSummary, null, 2)}\n`,
   );
 
-  expect(lexicalSummary.requestedTopicShards).toBe(44);
+  expect(lexicalSummary.requestedTopicShards).toBe(topicShardsBeforeSearch.size);
   expect(lexicalSummary.activeWordNodes).toBeGreaterThan(0);
   expect(lexicalSummary.activeWordNodes).toBeLessThanOrEqual(80);
   expect(lexicalSummary.lexicalDomNodes).toBeLessThanOrEqual(450);
