@@ -1,6 +1,24 @@
 // The word library looks up lowercase terms within the current scene.
 // Examples describe the pictured objects and the tasks associated with a scene.
 export const workflowPractice = {
+  "emergency-triage-reception": {
+    "triage-left registration desk": ["Start at the triage-left registration desk.", "请先到左侧分诊登记台。"],
+    "triage-left document scanner": ["Scan the form at the triage-left document scanner.", "在左侧分诊文件扫描仪上扫描表格。"],
+    "triage-left document tray": ["Place the completed form in the triage-left document tray.", "把填好的表格放进左侧分诊文件托盘。"],
+    "centre desk card reader": ["Hold the card over the centre desk card reader.", "把卡片放在中央桌面读卡器上方。"],
+    "patient check-in station": ["The patient check-in station is beside the records wall.", "患者报到处在病历墙旁边。"],
+    "check-in touch display": ["Select the appointment on the check-in touch display.", "在报到触摸屏上选择预约项目。"],
+    "triage records wall": ["The triage records wall is behind the reception counter.", "分诊病历墙在接待柜台后方。"],
+  },
+  "carry-on-baggage-scanner": {
+    "carry-on CT scanner": ["The carry-on CT scanner is behind the screening tray stack.", "随身行李 CT 扫描仪在安检托盘堆后方。"],
+    "scanner entry tunnel": ["Place the bag at the scanner entry tunnel.", "把行李放到扫描入口通道处。"],
+    "operator monitor": ["The operator monitor shows the current scan.", "操作员显示器显示当前扫描图像。"],
+    "screening tray": ["Put the small items in the screening tray.", "把小件物品放进安检托盘。"],
+    "carry-on suitcase": ["Keep the carry-on suitcase on the belt until the officer signals.", "在工作人员示意前让随身行李箱留在传送带上。"],
+    "scanner inspection light": ["The scanner inspection light is above the search table.", "扫描检查灯在检查台上方。"],
+    "handheld baggage scanner": ["The officer picked up the handheld baggage scanner.", "工作人员拿起了手持行李扫描器。"],
+  },
   "under-sink-cabinet": {
     "water droplet": ["A water droplet is hanging from the pipe.", "管子下方挂着一滴水。"],
     "drain trap": ["The drain trap is below the sink.", "存水弯在水槽下面。"],
@@ -287,6 +305,7 @@ export const workflowPractice = {
     "Could I have another tray?": ["Could I have another tray for my laptop?", "可以再给我一个放笔记本电脑的托盘吗？"],
   },
   "boarding-gate": {
+    "boarding gate podium": ["The gate agent is standing at the boarding gate podium.", "登机口工作人员站在登机口柜台旁。"],
     "Am I in the right line?": ["Am I in the right line for flight 308?", "我是 308 航班的正确排队队伍吗？"],
     "Has my group been called?": ["Has my group been called for boarding?", "已经叫到我的登机组别了吗？"],
     "Can we board together?": ["Can we board together if our seats are on different passes?", "如果座位在不同登机牌上，我们可以一起登机吗？"],
@@ -297,6 +316,43 @@ export const workflowPractice = {
     "boarding assistance": ["Where can I request boarding assistance?", "在哪里可以申请登机协助？"],
     "confirmed seat": ["Could you check my confirmed seat?", "您能帮我确认已经分配的座位吗？"],
     "What time does boarding start?": ["What time does boarding start for this flight?", "这趟航班几点开始登机？"],
+  },
+  "office-elevator-car": {
+    "elevator-car operating panel": ["Press the floor button on the elevator-car operating panel.", "按下电梯轿厢操作面板上的楼层按钮。"],
+    "elevator-car indicator window": ["Watch the elevator-car indicator window for the floor number.", "看电梯轿厢指示窗上的楼层号码。"],
+    "elevator-car entrance opening": ["Stand clear of the elevator-car entrance opening.", "请避开电梯轿厢入口。"],
+    "elevator-car left door leaf": ["The elevator-car left door leaf is closing.", "电梯轿厢左侧门扇正在关闭。"],
+    "elevator-car full-height mirror": ["The elevator-car full-height mirror is on the rear wall.", "电梯轿厢的全高镜子在后墙上。"],
+    "elevator-car left handrail": ["Use the elevator-car left handrail when the cabin moves.", "轿厢运行时可以扶住左侧扶手。"],
+    "elevator-car standing area": ["Leave the elevator-car standing area clear near the doors.", "请保持电梯轿厢门旁的站立区畅通。"],
+  },
+  "video-conferencing-console": {
+    "video conferencing display": ["The video conferencing display shows the meeting title.", "视频会议显示屏显示会议标题。"],
+    "room camera": ["Point the room camera toward the speaker.", "把会议室摄像头对准发言人。"],
+    "conference video bar": ["The conference video bar is mounted below the display.", "会议视频条形设备安装在显示屏下方。"],
+    "room touch console": ["Start the call from the room touch console.", "从会议室触控台发起通话。"],
+    "meeting console screen": ["The meeting console screen shows the mute control.", "会议控制台屏幕显示静音控制。"],
+    "right microphone pod": ["The right microphone pod is near the table edge.", "右侧麦克风 pod 在桌边附近。"],
+    "camera privacy shutter": ["Open the camera privacy shutter before the meeting starts.", "会议开始前打开摄像头隐私挡板。"],
+  },
+  "automated-dispensing-cabinet": {
+    "pharmacy automated dispensing cabinet": ["The pharmacy automated dispensing cabinet is beside the work counter.", "药房自动发药柜在工作台旁边。"],
+    "adc touchscreen": ["Use the ADC touchscreen to select the drawer.", "使用自动发药柜触摸屏选择抽屉。"],
+    "medication matrix drawer": ["The medication matrix drawer is labeled by compartment.", "药品矩阵抽屉按格位贴有标签。"],
+    "medication cubby": ["The medication cubby holds the labeled package.", "药品格存放着贴好标签的包装。"],
+    "medication refrigerator": ["The medication refrigerator has a glass door.", "药品冰箱有一扇玻璃门。"],
+    "pharmacy work counter": ["Place the tray on the pharmacy work counter.", "把托盘放到药房工作台上。"],
+    "medication tray": ["Check the label on the medication tray before moving it.", "移动药品托盘前先核对标签。"],
+  },
+  kitchen: {
+    kitchen: ["The kitchen is ready for the evening meal.", "厨房已经准备好做晚餐。"],
+    sink: ["Rinse the vegetables in the sink.", "在水槽里冲洗蔬菜。"],
+    refrigerator: ["Put the milk back in the refrigerator.", "把牛奶放回冰箱。"],
+    "kitchen island": ["Set the mixing bowl on the kitchen island.", "把搅拌碗放在厨房中岛上。"],
+    oven: ["Preheat the oven before you put in the baking tray.", "放入烤盘前先预热烤箱。"],
+    cooktop: ["Turn off the cooktop after heating the saucepan.", "加热完平底锅后关掉炉灶。"],
+    "coffee machine": ["Fill the coffee machine before the first cup.", "冲第一杯咖啡前给咖啡机加水。"],
+    "dish rack": ["Leave the clean plates in the dish rack to dry.", "把干净的盘子放在碗碟架上晾干。"],
   },
   "conference-room": {
     "conference table": ["Let's put the printed agenda on the conference table.", "把打印好的议程放到会议桌上吧。"],

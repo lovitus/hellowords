@@ -41,6 +41,7 @@ import { SPATIAL_LEXEME_REALMS } from "../domain/spatialLexemeRealms.generated";
 
 const ActiveSceneViewport = memo(SceneViewport);
 const MEANING_KEY = "hellowords:meaning-visible";
+const LAST_EXPLORED_SCENE_KEY = "hellowords:last-explored-scene:v1";
 // v1 counted every label as soon as its scene loaded, including words the user
 // never saw. Keep that data untouched, but start the truthful dwell-based model
 // in a new namespace so existing inflated totals do not leak into the UI.
@@ -377,6 +378,7 @@ export function WorldApp() {
   const [manifest, setManifest] = useState<SceneManifest | null>(null);
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const sceneEntries = useMemo(() => new Map(manifest?.scenes.map(entry => [entry.id, entry])), [manifest]);
+  const rootSceneId = manifest?.rootSceneId ?? "world-map";
   const sceneTitles = useMemo(() => Object.fromEntries(
     [...sceneEntries.values()].map(entry => [entry.id, entry.title]),
   ), [sceneEntries]);
@@ -440,6 +442,8 @@ export function WorldApp() {
   const [selectedAtlasDistrictId, setSelectedAtlasDistrictId] = useState<string | null>(null);
   const [focusedAtlasZoneId, setFocusedAtlasZoneId] = useState<string | null>(null);
   const [minimapCollapsed, setMinimapCollapsed] = useState(true);
+  const [resumeSceneId, setResumeSceneId] = useState<string | null>(null);
+  const resumeSceneIdRef = useRef<string | null>(null);
   const [focusedSceneDetailZoneId, setFocusedSceneDetailZoneId] = useState<string | null>(null);
   const [sceneWordIndexOpen, setSceneWordIndexOpen] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
@@ -499,6 +503,7 @@ export function WorldApp() {
     () => sceneDetailZonesForScene(scene),
     [scene],
   );
+  const resumeSceneEntry = resumeSceneId ? sceneEntries.get(resumeSceneId) : undefined;
 
   const sceneSpatialWordCount = scene?.labels.length ?? 0;
   const sceneRelatedWordCount = scene?.relatedWords?.length ?? 0;
@@ -542,10 +547,13 @@ export function WorldApp() {
   useEffect(() => {
     const storedMeaningVisible = window.localStorage.getItem(MEANING_KEY) === "true";
     const discoveredEntries = parseDiscoveredEntries(window.localStorage.getItem(DISCOVERED_KEY));
+    const lastExploredScene = window.localStorage.getItem(LAST_EXPLORED_SCENE_KEY);
     discoveredEntriesRef.current = discoveredEntries;
+    resumeSceneIdRef.current = lastExploredScene || null;
     queueMicrotask(() => {
       setMeaningVisible(storedMeaningVisible);
       setDiscoveredCount(discoveredEntries.size);
+      setResumeSceneId(resumeSceneIdRef.current);
     });
   }, []);
 
@@ -768,6 +776,18 @@ export function WorldApp() {
         // Drop the old scene's card in the same render as the photograph.
         setWordDock(null);
         setScene(nextScene);
+        if (nextScene.id !== rootSceneId) {
+          resumeSceneIdRef.current = nextScene.id;
+          try {
+            window.localStorage.setItem(LAST_EXPLORED_SCENE_KEY, nextScene.id);
+          } catch {
+            // Keep the current-session destination when storage is unavailable.
+          }
+        } else {
+          // Child transitions update the ref only. Refresh the visible resume
+          // button once the user returns to the home atlas.
+          setResumeSceneId(resumeSceneIdRef.current);
+        }
         if (!wasWarm && !usesContinuity) {
           setTransitionState("incoming");
           await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -833,7 +853,7 @@ export function WorldApp() {
         if (navigationRef.current === controller) navigationRef.current = null;
       }
     },
-    [beginSceneCommit, history, scene, sceneEntries, settleScene],
+    [beginSceneCommit, history, rootSceneId, scene, sceneEntries, settleScene],
   );
 
   const goBack = useCallback((source: "zoom" | "pointer" | "keyboard" = "pointer") => {
@@ -1408,6 +1428,21 @@ export function WorldApp() {
               data-child-count={scene?.portals.length ?? 0}
               aria-label="Direct child scenes"
             >
+              {scene?.id === rootSceneId && resumeSceneEntry && resumeSceneEntry.id !== rootSceneId ? (
+                <button
+                  type="button"
+                  className="scene-minimap__resume"
+                  data-testid="scene-minimap-resume"
+                  data-target-scene={resumeSceneEntry.id}
+                  data-navigation="resume-last-scene"
+                  onClick={(event) => { void navigate(resumeSceneEntry.id, "jump", event.detail === 0 ? "keyboard" : "pointer"); }}
+                  disabled={sceneControlsLocked}
+                  aria-label={`继续上次探索 ${resumeSceneEntry.translation ?? resumeSceneEntry.title}`}
+                >
+                  <span aria-hidden="true">↻</span>
+                  <b>继续上次 · {resumeSceneEntry.translation ?? resumeSceneEntry.title}</b>
+                </button>
+              ) : null}
               {scene?.portals.length ? scene.portals.map((portal) => {
                 const targetTitle = sceneTitles[portal.childSceneId] ?? portal.label;
                 return (

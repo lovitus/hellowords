@@ -745,6 +745,19 @@ a:focus-visible {
   cursor: pointer;
 }
 
+.scene-minimap__children > .scene-minimap__resume {
+  flex-basis: 100%;
+  justify-content: flex-start;
+  border-color: rgba(181, 113, 45, 0.42);
+  color: #704922;
+  background: linear-gradient(105deg, rgba(255, 247, 224, 0.94), rgba(248, 243, 230, 0.86));
+}
+
+.scene-minimap__children > .scene-minimap__resume span {
+  color: #b56e2d;
+  font-size: 12px;
+}
+
 .scene-minimap__children > button span {
   color: #bd772f;
   font-size: 11px;

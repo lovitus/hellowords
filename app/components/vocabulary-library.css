@@ -170,6 +170,10 @@
 .wl-definition { margin: 18px 0 0; }
 .wl-detail footer { flex-wrap: wrap; border-top: 1px solid var(--wl-line); }
 .wl-detail footer .wl-primary { color: white; border-color: var(--wl-accent); background: var(--wl-accent); }
+.wl-detail-nav { display: inline-flex; align-items: center; gap: 5px; margin-right: auto; color: var(--wl-muted); font-size: .8rem; }
+.wl-detail-nav button { min-height: 32px; padding: 4px 8px; border-radius: 6px; font-size: .82rem; }
+.wl-detail-nav span { min-width: 3.8em; text-align: center; }
+.wl-topic-progress { margin: 6px 0 0; color: var(--wl-accent); font-weight: 600; }
 @media (max-width: 760px) {
   .wl-top { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 6px; padding: 5px 10px; }
   .wl-top .wl-search { grid-row: 1; grid-column: 1; }
