@@ -23,6 +23,39 @@ const practicalSceneGroups = [
   { id: "office-building", title: "写字楼", english: "Office building" },
   { id: "apartment", title: "家庭", english: "Home" },
 ];
+
+// The four large real-scene books are entry points, so they need a short,
+// human-readable route of places and actions before the learner opens a long
+// list. Keep this separate from topicWorkflows because these are scene books,
+// not semantic themes.
+const sceneBookWorkflows = {
+  hospital: ["服务台", "分诊 / 急诊", "检查", "病房", "药房"],
+  airport: ["值机", "托运", "安检", "登机口", "登机", "行李提取"],
+  "office-building": ["大厅", "工位", "会议室", "茶水间", "服务核心"],
+  apartment: ["客厅", "厨房", "卧室", "浴室", "家务"],
+};
+
+// Scene books contain more than pictured objects. These compact authored
+// groups let the library expose the same learning distinction as semantic
+// topics without pretending that every related word is a map anchor.
+const sceneBookRoleWords = {
+  hospital: {
+    process: ["triage desk", "specimen tray", "sample label", "MRI scanner", "CT scanner", "prescription bag"],
+    concept: ["diagnosis", "symptom", "infection", "medical record", "clinical care", "patient history"],
+  },
+  airport: {
+    process: ["baggage scale", "baggage tag", "passport scanner", "boarding scanner", "customs lane", "bag drop"],
+    concept: ["flight", "terminal", "security screening", "boarding pass", "baggage claim", "delay", "transfer"],
+  },
+  "office-building": {
+    process: ["visitor kiosk", "badge scanner", "lift button", "document tray", "presentation clicker", "access gate"],
+    concept: ["visitor badge", "access card", "meeting agenda", "meeting minutes", "network", "server room", "support ticket"],
+  },
+  apartment: {
+    process: ["remote control", "lamp switch", "door latch", "shower drain", "oven", "washing machine"],
+    concept: ["living room", "kitchen", "bedroom", "bathroom", "privacy", "storage"],
+  },
+};
 function scenePathFor(id) {
   const cached = scenePathCache.get(id);
   if (cached) return cached;
@@ -174,6 +207,8 @@ for (const id of sceneIds) {
   });
   const ids = words.map(word => `${id}/${word.id}`);
   const labelById = new Map(scene.labels.map(label => [label.id, label]));
+  const sceneRoles = sceneBookRoleWords[id] ?? {};
+  const sceneRoleSets = new Map(Object.entries(sceneRoles).map(([role, terms]) => [role, new Set(terms.map(term => term.toLowerCase()))]));
   for (const zone of scene.detailZones ?? []) {
     const labels = zone.labelIds.map(labelId => labelById.get(labelId));
     const terms = labels.map(label => label.word);
@@ -184,6 +219,11 @@ for (const id of sceneIds) {
     const context = contexts[ids[index]] ??= { topic: scene.translation || scene.title };
     if (labelById.has(word.id)) context.anchorId = word.id;
     else if (word.role) context.role = word.role;
+    else {
+      const term = word.word.trim().toLowerCase();
+      if (sceneRoleSets.get("process")?.has(term)) context.role = "process";
+      else if (sceneRoleSets.get("concept")?.has(term)) context.role = "concept";
+    }
     if (info.reading) context.reading = info.reading;
     rows.push([ids[index], word.word, word.translation, info.phonetic ?? "", [], 0, id]);
   }
@@ -191,7 +231,7 @@ for (const id of sceneIds) {
   topics.push({ id, section: "实景词册", title: scene.translation || byScene.get(id).translation,
     english: scene.title, scene: id, preview: scenePreviewWords(scene, words), ids,
     learningGoal: `在${scene.translation || scene.title}中识别真实物体、部件和常用表达`,
-    workflow: [],
+    workflow: sceneBookWorkflows[id] ?? [],
     sceneGroupId: group.id, sceneGroupTitle: group.title, sceneGroupEnglish: group.english,
     scenePath: scenePathFor(id).map(item => item.translation || item.title) });
 }
