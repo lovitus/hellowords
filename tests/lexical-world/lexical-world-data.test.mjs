@@ -10,9 +10,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const lexicalDirectory = path.join(root, "public/data/lexical-world");
 const semanticDirectory = path.join(root, "public/data/semantic");
 
-function jsonBytes(directory) {
+function jsonBytes(directory, include = () => true) {
   return fs.readdirSync(directory, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+    .filter((entry) => include(path.relative(directory, path.join(entry.parentPath, entry.name))))
     .reduce((sum, entry) => sum + fs.statSync(path.join(entry.parentPath, entry.name)).size, 0);
 }
 
@@ -55,7 +56,9 @@ test("degree morphology does not capture unrelated -er words", () => {
 });
 
 test("navigation remains lightweight and bilingual", () => {
-  const lexicalBytes = jsonBytes(lexicalDirectory);
+  // search.json is a deliberately separate first-search index. It is loaded
+  // on demand and must not count against the lightweight navigation tree.
+  const lexicalBytes = jsonBytes(lexicalDirectory, relative => relative !== "search.json");
   const semanticBytes = jsonBytes(semanticDirectory);
   assert(lexicalBytes < 1_000_000, `navigation payload grew to ${lexicalBytes} bytes`);
   assert(lexicalBytes < semanticBytes / 4, "navigation should stay much smaller than duplicated word shards");

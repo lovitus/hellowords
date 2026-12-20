@@ -18,5 +18,5 @@ test("generated lexical navigation is byte-for-byte reproducible", () => {
     encoding: "utf8",
   });
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /Lexical world is reproducible: 55 files/);
+  assert.match(result.stdout, /Lexical world is reproducible: 56 files/);
 });
