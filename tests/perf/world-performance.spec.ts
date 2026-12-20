@@ -388,7 +388,7 @@ test("scene slices stay within CPU and memory budgets", async ({ browser, page }
   );
 });
 
-test("the lexical world searches 44 shards without duplicate requests or an unbounded DOM", async ({ browser, page }, testInfo) => {
+test("the lexical world searches the static index without duplicate requests or an unbounded DOM", async ({ browser, page }, testInfo) => {
   test.skip(testInfo.project.name !== "performance");
   const requestedData: string[] = [];
   const requestedTopicShards: string[] = [];
@@ -442,9 +442,10 @@ test("the lexical world searches 44 shards without duplicate requests or an unbo
   const result = dialog.locator(".lexical-world__results li").first();
   await expect(result.locator("strong")).toHaveText(/^just$/i);
   await expect.poll(
-    () => new Set(requestedTopicShards).size,
+    () => requestedData.filter((pathname) => pathname.endsWith("/search.json")).length,
     { timeout: 15_000 },
-  ).toBe(44);
+  ).toBe(1);
+  expect(requestedTopicShards).toHaveLength(0);
   await result.getByRole("button").click();
   await expect(field).toHaveAttribute("data-level", "word");
   await expect(dialog.getByRole("complementary", { name: /just 词汇详情/i })).toBeVisible();
