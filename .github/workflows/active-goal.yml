@@ -18,11 +18,11 @@ permissions:
 env:
   CI: "true"
   SEARCH_BASELINE: 6ec1a84047207c915936c624381da56b2686f0a6
-  EXPECTED_PRODUCT: 49bb99cf3ab42e2e064667f7a27f921eb8486c64
+  EXPECTED_PRODUCT: 775d69c2604f67345f17927a2df9acd8eef3f4d6
   BASELINE: 16c7736a3deba006cc3188ff19a1b96c9ba0ba53
   # The control repository is only a workflow host. Keep the product commit
   # frozen across push-triggered runs so all jobs validate the same candidate.
-  PRODUCT: 49bb99cf3ab42e2e064667f7a27f921eb8486c64
+  PRODUCT: 775d69c2604f67345f17927a2df9acd8eef3f4d6
 
 jobs:
   checks:
