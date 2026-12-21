@@ -27,7 +27,7 @@ export const libraryTopics = [
   ["hospital-departments", "健康与照护", "医院科室", "Hospital departments", "hospital",
     "hospital clinic department emergency ward laboratory reception patient doctor nurse specialist pharmacy surgery diagnosis treatment appointment consultation test result report record insurance therapy care"],
   ["pathology-diagnosis", "健康与照护", "病理与诊断", "Pathology & diagnosis", "pathology-lab",
-    "laboratory sample tissue cell blood test tube slide lens glass needle bottle label record result analysis chemical liquid powder filter temperature solution biology experiment evidence measure observe examine compare count scale method control"],
+    "laboratory sample tissue cell blood test tube lens glass needle bottle label record result analysis chemical liquid powder filter temperature solution biology experiment evidence measure observe examine compare count scale method control"],
   ["conditions-symptoms", "健康与照护", "疾病与症状", "Conditions & symptoms", "hospital",
     "pain fever cough headache sore infection injury wound burn stroke diabetes cancer tumor treatment diagnosis disease illness disorder syndrome condition patient doctor nurse clinic hospital emergency recovery medicine prescription tablet pill injection vaccine insulin test result report blood heart lung stomach liver kidney brain skin muscle bone throat"],
   ["pharmacy-medicines", "健康与照护", "药房与药品", "Pharmacy & medicines", "hospital-pharmacy",
@@ -41,7 +41,7 @@ export const libraryTopics = [
   ["airport-security-baggage", "城市与出行", "安检与行李", "Security & baggage", "security-checkpoint",
     "airport terminal flight ticket passport luggage bag gate boarding arrival departure passenger airline aircraft pilot cabin seat security customs queue monitor keyboard belt transfer reservation schedule delay claim baggage"],
   ["office-building-workflow", "学习与工作", "写字楼日常", "Office building workflow", "office-building",
-    "office building lobby reception visitor elevator corridor desk monitor keyboard printer meeting conference room table chair screen agenda minutes report project deadline email telephone file cabinet break room coffee tea server network cable rack visitor pass access gate visitor log directory panel conference badge presentation clicker document tray hot desk"],
+    "office building lobby reception visitor elevator corridor desk monitor keyboard printer meeting conference room table chair screen agenda minutes report project deadline email telephone file cabinet break room coffee tea server network cable rack"],
   ["office-network-it", "学习与工作", "网络与设备", "Office network & IT", "office-network-rack",
     "computer laptop desktop monitor screen display keyboard mouse cable plug printer drive disk memory processor hardware software program application browser network server connection link file password user account download upload backup data database digital switch rack"],
   ["movement", "表达与思考", "移动与方向", "Movement",
@@ -64,159 +64,20 @@ export const libraryTopics = [
     "pond lake stream river water bank shore pool mud sand stone rock soil plant grass reed leaf moss algae frog toad fish turtle snail insect duck bird feather wing nest egg tadpole habitat ecosystem species wet shallow deep flow ripple"],
 ];
 
-// A short, deliberate first pass through each theme. These are ordered for a
-// learner, so concrete scene words come before actions and specialist terms.
-// The builder verifies every configured term belongs to that theme.
-export const topicCoreWords = {
-  food: ["food", "meal", "breakfast", "bread", "rice", "egg", "milk", "tomato", "chicken", "salt", "cook", "boil", "taste"],
-  travel: ["airport", "flight", "ticket", "passport", "luggage", "terminal", "gate", "boarding", "security", "customs", "arrival", "departure"],
-  shopping: ["shop", "store", "basket", "shelf", "price", "queue", "card", "receipt", "pay", "return", "purchase"],
-  body: ["body", "head", "face", "eye", "ear", "nose", "mouth", "hand", "heart", "stomach", "leg", "foot"],
-  classroom: ["classroom", "student", "teacher", "desk", "chair", "book", "pencil", "board", "lesson", "question", "answer", "homework"],
-  garden: ["garden", "soil", "seed", "plant", "flower", "leaf", "tree", "pot", "water", "dig", "grow", "harvest"],
-  home: ["home", "house", "apartment", "entrance", "door", "window", "kitchen", "bathroom", "bedroom", "table", "chair", "bed", "lamp"],
-  clothing: ["shirt", "dress", "pants", "jacket", "coat", "hat", "shoe", "pocket", "button", "belt", "size", "wear"],
-  coffee: ["coffee", "tea", "cup", "glass", "table", "menu", "order", "drink", "water", "cake", "sandwich", "serve"],
-  train: ["train", "station", "platform", "track", "passenger", "ticket", "schedule", "arrival", "departure", "seat", "luggage", "board"],
-  hotel: ["hotel", "reception", "lobby", "room", "reservation", "key", "bed", "towel", "bathroom", "shower", "payment", "booking"],
-  medicine: ["clinic", "appointment", "patient", "doctor", "nurse", "treatment", "medicine", "prescription", "test", "result", "recovery"],
-  "hospital-departments": ["hospital", "department", "emergency", "ward", "laboratory", "reception", "pharmacy", "surgery", "doctor", "patient"],
-  "pathology-diagnosis": ["laboratory", "sample", "tissue", "cell", "blood", "test", "tube", "slide", "lens", "label", "result", "analysis", "observe"],
-  "conditions-symptoms": ["pain", "fever", "cough", "headache", "infection", "injury", "treatment", "diagnosis", "disease", "recovery", "medicine", "test"],
-  "pharmacy-medicines": ["pharmacy", "prescription", "tablet", "bottle", "label", "shelf", "treatment", "medicine", "patient", "counter", "package"],
-  lab: ["laboratory", "sample", "tube", "slide", "lens", "cell", "blood", "test", "result", "measure", "observe", "record"],
-  office: ["office", "meeting", "team", "manager", "client", "agenda", "report", "project", "plan", "deadline", "email", "presentation"],
-  computing: ["computer", "laptop", "monitor", "keyboard", "mouse", "file", "password", "account", "network", "server", "download", "backup"],
-  "airport-security-baggage": ["airport", "terminal", "ticket", "passport", "luggage", "security", "queue", "monitor", "belt", "boarding", "claim"],
-  "office-building-workflow": ["office", "building", "lobby", "reception", "elevator", "corridor", "desk", "meeting", "printer", "conference", "server", "network"],
-  "office-network-it": ["computer", "monitor", "cable", "printer", "network", "server", "connection", "data", "database", "switch", "rack", "password"],
-  movement: ["walk", "run", "jump", "move", "turn", "stop", "start", "enter", "leave", "return", "push", "carry"],
-  emotion: ["joy", "hope", "love", "happiness", "anger", "fear", "worry", "sadness", "calm", "happy", "angry", "excited"],
-  time: ["second", "minute", "hour", "day", "week", "month", "morning", "evening", "today", "tomorrow", "now", "later"],
-  weather: ["weather", "season", "spring", "summer", "autumn", "winter", "sun", "cloud", "rain", "wind", "snow", "temperature"],
-  music: ["music", "song", "sound", "note", "beat", "rhythm", "melody", "voice", "sing", "piano", "guitar", "drum"],
-  shape: ["circle", "square", "triangle", "angle", "point", "line", "edge", "length", "width", "height", "measure"],
-  family: ["family", "parent", "mother", "father", "child", "sister", "brother", "friend", "husband", "wife", "partner", "baby"],
-  reading: ["book", "library", "author", "writer", "reader", "chapter", "page", "paragraph", "sentence", "word", "read", "write"],
-  nature: ["pond", "lake", "river", "water", "bank", "shore", "plant", "grass", "fish", "bird", "frog", "duck"],
-};
-
-// Short, learner-facing guidance keeps a topic card useful before the learner
-// opens a long word list. These are deliberately about the learning task, not
-// decorative marketing copy.
-export const topicLearningGuidance = {
-  food: "认识厨房里的食材、工具和基本烹饪动作",
-  travel: "按乘机流程学习值机、安检、登机和行李词汇",
-  shopping: "从货架、购物篮到收银台练习采购与结账",
-  body: "用身体结构和日常照护词汇建立基础词网",
-  classroom: "围绕教室物品、学习动作和课堂表达学习",
-  garden: "在花园里识别植物、工具、土壤和种植动作",
-  home: "从房间、家具到家务动作认识住宅词汇",
-  clothing: "学习衣物部件、材质、穿戴和整理表达",
-  coffee: "围绕点单、饮品、甜点和餐桌用品学习",
-  train: "沿车站、站台、车厢和轨道认识铁路词汇",
-  hotel: "练习入住、房间设施、服务和退房表达",
-  medicine: "从预约、就诊、检查到取药学习就医表达",
-  "hospital-departments": "认识医院科室、服务台和就诊路径",
-  "pathology-diagnosis": "学习样本、显微观察和病理诊断术语",
-  "conditions-symptoms": "用医院语境理解疾病、症状和恢复表达",
-  "pharmacy-medicines": "围绕处方、药品、柜台和取药流程学习",
-  lab: "认识实验室器材、样本和观察记录表达",
-  office: "围绕会议、文件、任务和办公室沟通学习",
-  computing: "从电脑、文件到网络连接学习办公技术词汇",
-  "airport-security-baggage": "练习托盘、扫描、排队和行李处理表达",
-  "office-building-workflow": "沿接待、电梯、会议和服务区学习写字楼表达",
-  "office-network-it": "认识机柜、交换机、服务器和报修表达",
-  movement: "用方向、动作和位置词描述移动过程",
-  emotion: "通过近义情绪词和例句区分感受表达",
-  time: "按时间顺序和频率掌握日常时间词",
-  weather: "用天气和季节词描述自然变化",
-  music: "认识乐器、声音、节奏和演奏动作",
-  shape: "用形状、方向和度量词描述空间关系",
-  family: "围绕家庭成员、关系和生活阶段学习",
-  reading: "从书籍结构到写作动作学习阅读表达",
-  nature: "在湿地场景中认识水体、植物和动物",
-};
-
-export const topicPreviewWords = {
-  "airport-security-baggage": ["screening", "monitor", "belt", "luggage"],
-  "hospital-departments": ["emergency", "ward", "laboratory", "pharmacy"],
-  "pathology-diagnosis": ["sample", "tissue", "slide", "analysis"],
-  "conditions-symptoms": ["symptom", "pain", "diagnosis", "recovery"],
-  "pharmacy-medicines": ["prescription", "tablet", "bottle", "shelf"],
-  "office-building-workflow": ["reception", "elevator", "conference", "printer"],
-  "office-network-it": ["server", "switch", "cable", "rack"],
-  computing: ["computer", "keyboard", "browser", "network"],
-  medicine: ["appointment", "patient", "doctor", "medicine"],
-};
-
-export const topicWorkflows = {
-  travel: ["值机", "安检", "登机", "行李"],
-  medicine: ["预约", "挂号", "检查", "取药"],
-  "hospital-departments": ["服务台", "科室导航", "检查", "药房"],
-  "pathology-diagnosis": ["取样", "制片", "显微观察", "记录结果"],
-  "conditions-symptoms": ["描述症状", "说明病史", "接受检查", "了解结果"],
-  "pharmacy-medicines": ["出示处方", "核对药品", "取药", "说明用法"],
-  "airport-security-baggage": ["排队", "放入托盘", "通过扫描", "取回行李"],
-  office: ["进入会议", "查看议程", "分享屏幕", "记录任务"],
-  computing: ["连接设备", "打开文件", "检查网络", "保存备份"],
-  "office-building-workflow": ["接待", "电梯", "会议", "服务区"],
-  "office-network-it": ["查看机柜", "检查交换机", "确认连接", "提交工单"],
-  home: ["进入住宅", "认识房间", "使用家具", "完成家务"],
-};
-
-// These classifications are intentionally limited to words already present in
-// the published dictionary. They describe how a learner uses a word in the
-// topic, while the default `scene-related` role remains available for the
-// remaining topic words. Real image anchors continue to derive their separate
-// `locatable` role from scene data.
-export const topicRoleWords = {
-  medicine: {
-    process: ["appointment", "consultation", "treatment", "test", "prescription", "therapy", "surgery", "recovery", "report", "record"],
-    concept: ["diagnosis", "infection", "injury", "emergency", "ward", "specialist", "insurance"],
-  },
-  "hospital-departments": {
-    process: ["appointment", "consultation", "test", "treatment", "record", "recovery"],
-    concept: ["department", "emergency", "ward", "laboratory", "pharmacy", "surgery", "diagnosis", "insurance", "specialist"],
-  },
-  "pathology-diagnosis": {
-    process: ["test", "measure", "observe", "examine", "compare", "count", "record"],
-    concept: ["tissue", "cell", "blood", "analysis", "evidence", "method", "control", "solution", "biology", "experiment"],
-  },
-  "conditions-symptoms": {
-    process: ["test", "treatment", "diagnosis", "recovery", "prescription"],
-    concept: ["pain", "fever", "cough", "headache", "infection", "injury", "wound", "burn", "stroke", "diabetes", "cancer", "tumor", "disease", "illness", "disorder", "syndrome", "condition", "emergency"],
-  },
-  "pharmacy-medicines": {
-    process: ["prescription", "treatment", "dose", "test", "recovery"],
-    concept: ["medicine", "pharmacy", "tablet", "pill", "injection", "vaccine", "insulin"],
-  },
-  lab: {
-    process: ["test", "measure", "observe", "examine", "compare", "count", "record"],
-    concept: ["sample", "tissue", "cell", "blood", "analysis", "method", "control", "experiment"],
-  },
-  travel: {
-    process: ["check", "security", "customs", "transfer", "reservation", "boarding", "arrival", "departure", "claim"],
-    concept: ["flight", "ticket", "passport", "luggage", "gate", "passenger", "schedule", "delay", "terminal"],
-  },
+// Use existing scene cards for phrases so their sense, example and photo stay together.
+export const topicPhrases = {
+  "hospital-departments": { hospital: ["emergency department", "outpatient clinic", "inpatient ward", "intensive care unit"] },
+  "pathology-diagnosis": { "pathology-lab": ["histology slide", "tissue sample", "tissue cassette", "slide rack", "drying rack"] },
+  "conditions-symptoms": { hospital: ["test result"], "hospital-reception": ["allergy clinic", "pain clinic"] },
+  "pharmacy-medicines": { "hospital-pharmacy": ["pill counting tray", "prescription bag"] },
   "airport-security-baggage": {
-    process: ["queue", "check", "screening", "transfer", "boarding", "claim", "security", "customs", "arrival", "departure"],
-    concept: ["monitor", "belt", "luggage", "airport", "terminal", "gate", "passenger", "ticket", "passport"],
-  },
-  office: {
-    process: ["meeting", "presentation", "report", "plan", "proposal", "deadline", "schedule", "task", "contract", "email", "message", "call", "draft", "copy", "decision"],
-    concept: ["agenda", "minutes", "project", "budget", "document", "file", "client", "manager"],
-  },
-  computing: {
-    process: ["download", "upload", "backup", "connection", "link"],
-    concept: ["network", "server", "cable", "data", "database", "digital", "hardware", "software", "program", "application", "browser", "memory", "processor", "password", "account"],
+    airport: ["security screening", "boarding pass", "baggage tag", "passport scanner", "baggage claim"],
+    "security-checkpoint": ["queue lane", "tray cart"],
   },
   "office-building-workflow": {
-    process: ["meeting", "conference", "report", "deadline", "email", "telephone"],
-    concept: ["agenda", "minutes", "server", "network", "cable", "rack"],
+    "office-building": ["visitor pass", "access gate", "visitor log", "directory panel", "conference badge",
+      "presentation clicker", "document tray", "hot desk", "server room"],
   },
-  "office-network-it": {
-    process: ["download", "upload", "backup", "connection", "link"],
-    concept: ["network", "server", "cable", "data", "database", "digital", "switch", "rack", "hardware", "software", "program", "application", "browser", "memory", "processor", "password", "account"],
-  },
+  "office-network-it": { "office-network-rack": ["Network upper Ethernet switch", "Network UPS chassis"] },
+  home: { "meal-prep": ["chopping board", "garlic clove"], "under-sink-cabinet": ["drain trap", "braided hose"] },
 };

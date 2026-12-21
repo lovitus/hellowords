@@ -306,9 +306,9 @@ export const workflowPractice = {
   },
   "boarding-gate": {
     "boarding gate podium": ["The gate agent is standing at the boarding gate podium.", "登机口工作人员站在登机口柜台旁。"],
-    "Am I in the right line?": ["Am I in the right line for flight 308?", "我是 308 航班的正确排队队伍吗？"],
+    "Am I in the right line?": ["Am I in the right line for flight 308?", "请问，乘坐 308 航班是在这里排队吗？"],
     "Has my group been called?": ["Has my group been called for boarding?", "已经叫到我的登机组别了吗？"],
-    "Can we board together?": ["Can we board together if our seats are on different passes?", "如果座位在不同登机牌上，我们可以一起登机吗？"],
+    "Can we board together?": ["Can we board together if we’re in different boarding groups?", "我们分属不同登机组，可以一起登机吗？"],
     "Where do I pick up my gate-checked bag?": ["Where do I pick up my gate-checked bag after landing?", "落地后在哪里领取登机口托运的行李？"],
     "gate number": ["Has the gate number changed?", "登机口编号变了吗？"],
     "gate change": ["Did you hear the announcement about the gate change?", "你听到更换登机口的广播了吗？"],
@@ -332,7 +332,7 @@ export const workflowPractice = {
     "conference video bar": ["The conference video bar is mounted below the display.", "会议视频条形设备安装在显示屏下方。"],
     "room touch console": ["Start the call from the room touch console.", "从会议室触控台发起通话。"],
     "meeting console screen": ["The meeting console screen shows the mute control.", "会议控制台屏幕显示静音控制。"],
-    "right microphone pod": ["The right microphone pod is near the table edge.", "右侧麦克风 pod 在桌边附近。"],
+    "right microphone pod": ["The right microphone pod is near the table edge.", "右侧麦克风单元靠近桌沿。"],
     "camera privacy shutter": ["Open the camera privacy shutter before the meeting starts.", "会议开始前打开摄像头隐私挡板。"],
   },
   "automated-dispensing-cabinet": {
@@ -350,7 +350,7 @@ export const workflowPractice = {
     refrigerator: ["Put the milk back in the refrigerator.", "把牛奶放回冰箱。"],
     "kitchen island": ["Set the mixing bowl on the kitchen island.", "把搅拌碗放在厨房中岛上。"],
     oven: ["Preheat the oven before you put in the baking tray.", "放入烤盘前先预热烤箱。"],
-    cooktop: ["Turn off the cooktop after heating the saucepan.", "加热完平底锅后关掉炉灶。"],
+    cooktop: ["I left the saucepan on the cooktop.", "我把奶锅留在灶台上了。"],
     "coffee machine": ["Fill the coffee machine before the first cup.", "冲第一杯咖啡前给咖啡机加水。"],
     "dish rack": ["Leave the clean plates in the dish rack to dry.", "把干净的盘子放在碗碟架上晾干。"],
   },
@@ -494,6 +494,7 @@ export const workflowPractice = {
     "bedspace bedside carafe": ["The bedside carafe is filled with fresh water.", "床边水壶里装着新鲜的水。"],
   },
   "pathology-lab": {
+    "drying rack": ["The slides are on the drying rack.", "载玻片放在晾片架上。"],
     "specimen": ["Please keep the specimen with its case number.", "请把标本和病例编号放在一起。"],
     "tissue sample": ["The tissue sample is placed in the labeled jar.", "组织样本放在贴好标签的瓶子里。"],
     "biopsy": ["The biopsy was sent to the pathology lab for examination.", "活检标本已送到病理实验室检查。"],
@@ -586,7 +587,7 @@ export const workflowPractice = {
     "decaf coffee": ["The decaf coffee is in the marked container.", "无咖啡因咖啡在有标记的容器里。"],
     "black coffee": ["I usually take my coffee black.", "我通常喝黑咖啡。"],
     "coffee with milk": ["She asked for coffee with milk.", "她要了一杯加牛奶的咖啡。"],
-    "coffee refill": ["The coffee refill is beside the cups.", "咖啡补充壶在杯子旁边。"],
+    "coffee refill": ["Could I get a coffee refill?", "能帮我续杯咖啡吗？"],
     "takeaway coffee": ["Put a lid on the takeaway coffee before leaving.", "离开前给外带咖啡盖上盖子。"],
   },
   "office-tea-station": {
@@ -763,7 +764,11 @@ export const workflowPractice = {
     "Bedhead panel": ["The bedhead panel has the power and medical-gas outlets.", "床头板上有电源和医用气体接口。"],
     "Assessment flowmeter body": ["The clinician checked the assessment flowmeter body.", "医护人员检查了评估区流量计主体。"],
   },
+  "dental-operatory": {
+    tissue: ["I took a tissue from the dispenser.", "我从纸巾盒里抽了一张纸巾。"],
+  },
   "bedroom": {
+    tissue: ["Could you pass me a tissue?", "能递给我一张纸巾吗？"],
     "bed": ["Please make the bed before the guests arrive.", "客人到达前请把床铺整理好。"],
     "wardrobe": ["Put the clean shirt back in the wardrobe.", "把干净的衬衫放回衣柜。"],
     "laundry basket": ["Put the used towels in the laundry basket.", "把用过的毛巾放进洗衣篮。"],
@@ -844,7 +849,7 @@ export const workflowPractice = {
   },
   "histology-sectioning-workstation": {
     "Rotary microtome": ["The Rotary microtome is ready for the next block.", "旋转式切片机已准备好处理下一个包埋块。"],
-    "Rotary handwheel": ["Turn the Rotary handwheel only after the guard is clear.", "确认防护装置清空后再转动旋转手轮。"],
+    "Rotary handwheel": ["The rotary handwheel is on the side of the microtome.", "转轮位于切片机侧面。"],
     "Specimen holder": ["Secure the block in the Specimen holder.", "把包埋块固定在标本夹具中。"],
     "Block-holder jaw": ["Tighten the Block-holder jaw before cutting.", "切片前拧紧包埋块夹爪。"],
     "Visible cutting blade": ["Keep your fingers away from the Visible cutting blade.", "手指要远离可见切片刀片。"],

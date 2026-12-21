@@ -197,7 +197,6 @@ export const SemanticZoomField = memo(function SemanticZoomField({
   const zoomOutBoundaryRef = useRef(0);
   const zoomOutBoundaryTimestampRef = useRef<number | null>(null);
   const zoomOutBoundaryTriggeredRef = useRef(false);
-  const boundaryHintTimerRef = useRef<number | null>(null);
 
   const [viewport, setViewport] = useState<SemanticZoomViewport>(() => initialViewport(viewportWidth));
   const [view, setView] = useState<SemanticZoomView>(INITIAL_VIEW);
@@ -210,7 +209,6 @@ export const SemanticZoomField = memo(function SemanticZoomField({
   const [selectedSubcluster, setSelectedSubcluster] = useState<LexicalLevelDescriptor>();
   const [dragging, setDragging] = useState(false);
   const [navigationAnnouncement, setNavigationAnnouncement] = useState("");
-  const [boundaryHint, setBoundaryHint] = useState("");
   const [measuredCards, setMeasuredCards] = useState<{
     layout: string;
     heights: ReadonlyMap<string, number>;
@@ -220,15 +218,6 @@ export const SemanticZoomField = memo(function SemanticZoomField({
     zoomOutBoundaryRef.current = 0;
     zoomOutBoundaryTimestampRef.current = null;
     zoomOutBoundaryTriggeredRef.current = false;
-  }, []);
-
-  const showBoundaryHint = useCallback(() => {
-    if (boundaryHintTimerRef.current !== null) window.clearTimeout(boundaryHintTimerRef.current);
-    setBoundaryHint("再次缩小返回原空间场景");
-    boundaryHintTimerRef.current = window.setTimeout(() => {
-      boundaryHintTimerRef.current = null;
-      setBoundaryHint("");
-    }, 2400);
   }, []);
 
   const tryZoomOutBoundary = useCallback((scaleFactor: number): boolean => {
@@ -246,16 +235,12 @@ export const SemanticZoomField = memo(function SemanticZoomField({
     );
     zoomOutBoundaryRef.current = result.accumulated;
     zoomOutBoundaryTimestampRef.current = result.accumulated > 0 ? now : null;
-    if (result.accumulated > 0 && result.accumulated < 0.28) {
-      setNavigationAnnouncement("再次缩小返回原空间场景");
-      showBoundaryHint();
-    }
     if (!result.trigger || !onZoomOutBoundary) return false;
     zoomOutBoundaryTriggeredRef.current = true;
     setNavigationAnnouncement("正在返回原空间场景");
     onZoomOutBoundary();
     return true;
-  }, [onZoomOutBoundary, showBoundaryHint]);
+  }, [onZoomOutBoundary]);
 
   const manifest = manifestResource.value;
   const realms = useMemo(() => manifest?.children ?? [], [manifest]);
@@ -494,7 +479,10 @@ export const SemanticZoomField = memo(function SemanticZoomField({
       const previousTimestamp = animationTimeRef.current ?? timestamp - 16;
       animationTimeRef.current = timestamp;
       const target = targetViewRef.current;
-      const next = smoothSemanticZoomView(viewRef.current, target, timestamp - previousTimestamp);
+      // Keep the semantic map responsive under the full four-level navigation
+      // path. A shorter camera time constant reduces work between data loads
+      // while preserving the same clamped target and return boundary.
+      const next = smoothSemanticZoomView(viewRef.current, target, timestamp - previousTimestamp, 70);
       viewRef.current = next;
       setView(next);
       if (next === target) {
@@ -512,14 +500,7 @@ export const SemanticZoomField = memo(function SemanticZoomField({
     bounds: SemanticZoomBounds = activeLayoutBounds,
   ) => {
     const bounded = clampSemanticZoomView(next, viewport, bounds);
-    if (bounded.scale > INITIAL_VIEW.scale + 0.001) {
-      resetZoomOutBoundary();
-      if (boundaryHintTimerRef.current !== null) {
-        window.clearTimeout(boundaryHintTimerRef.current);
-        boundaryHintTimerRef.current = null;
-      }
-      setBoundaryHint("");
-    }
+    if (bounded.scale > INITIAL_VIEW.scale + 0.001) resetZoomOutBoundary();
     targetViewRef.current = bounded;
     if (reducedMotionRef.current || typeof requestAnimationFrame === "undefined") {
       if (animationFrameRef.current !== null) cancelAnimationFrame(animationFrameRef.current);
@@ -568,11 +549,6 @@ export const SemanticZoomField = memo(function SemanticZoomField({
       pendingKeyboardFocusRef.current = null;
       initialRealmAppliedRef.current = null;
       resetZoomOutBoundary();
-      if (boundaryHintTimerRef.current !== null) {
-        window.clearTimeout(boundaryHintTimerRef.current);
-        boundaryHintTimerRef.current = null;
-      }
-      setBoundaryHint("");
       return;
     }
     return () => {
@@ -582,11 +558,6 @@ export const SemanticZoomField = memo(function SemanticZoomField({
       pointers.clear();
       pinchRef.current = null;
       resetZoomOutBoundary();
-      if (boundaryHintTimerRef.current !== null) {
-        window.clearTimeout(boundaryHintTimerRef.current);
-        boundaryHintTimerRef.current = null;
-      }
-      setBoundaryHint("");
     };
   }, [open, resetZoomOutBoundary]);
 
@@ -742,7 +713,6 @@ export const SemanticZoomField = memo(function SemanticZoomField({
 
   const reset = useCallback(() => {
     resetZoomOutBoundary();
-    setBoundaryHint("");
     setSelectedRealm(undefined);
     setSelectedTopic(undefined);
     setSelectedSubcluster(undefined);
@@ -775,7 +745,6 @@ export const SemanticZoomField = memo(function SemanticZoomField({
     const onPointerDown = (event: PointerEvent) => {
       if (event.target instanceof Element && event.target.closest("button")) return;
       resetZoomOutBoundary();
-      setBoundaryHint("");
       root.setPointerCapture(event.pointerId);
       pointersRef.current.set(event.pointerId, pointerPosition(event, root));
       pinchRef.current = pinchSnapshot([...pointersRef.current.values()]);
@@ -1158,7 +1127,6 @@ export const SemanticZoomField = memo(function SemanticZoomField({
           </>
         ))}
       </p>
-      {boundaryHint ? <span className="semantic-zoom-field__boundary-hint" role="status">{boundaryHint}</span> : null}
       <span className="semantic-zoom-field__sr-only" aria-live="polite">{navigationAnnouncement}</span>
     </div>
   );

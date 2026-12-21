@@ -63,7 +63,7 @@ const TEXT_INSET = 5;
 const TEXT_GAP = 5;
 /** Room around a pill for the focus ring; sprites are sized to it once. */
 const SPRITE_PAD = 4;
-const SPRITE_CACHE_LIMIT = 500;
+const SPRITE_CACHE_LIMIT = 256;
 
 type PillContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 type PillSprite = HTMLCanvasElement | ImageBitmap;

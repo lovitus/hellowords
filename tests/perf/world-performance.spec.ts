@@ -442,6 +442,8 @@ test("the lexical world searches the static index without duplicate requests or 
   // the already-loaded set as the baseline and assert that searching or
   // opening the result adds no topic shard requests.
   const topicShardsBeforeSearch = new Set(requestedTopicShards);
+  expect(topicShardsBeforeSearch.size).toBe(1);
+  expect(requestedData.some(path => path.endsWith("/search.json"))).toBe(false);
   const search = page.getByPlaceholder("搜索 10,000 个词…");
   await search.fill("just");
   const result = dialog.locator(".lexical-world__results li").first();

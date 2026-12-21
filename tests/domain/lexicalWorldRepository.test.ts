@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import {
   activeLexicalLabelBudget,
   computeLexicalVirtualWindow,
@@ -100,10 +101,11 @@ const nodes = [{
   subclusterId: "animals--bird",
 }];
 
-function installFetch() {
+function installFetch(index?: unknown) {
   const requests: string[] = [];
   const fixtures: Readonly<Record<string, unknown>> = {
     "/data/lexical-world/manifest.json": manifest,
+    "/data/lexical-world/search.json": index,
     "/data/lexical-world/realms/nature-life.json": realm,
     "/data/lexical-world/topics/animals.json": topic,
     "/data/semantic/manifest.json": {
@@ -124,6 +126,21 @@ function installFetch() {
 
 test.afterEach(() => {
   globalThis.fetch = nativeFetch;
+});
+
+test("search keeps prefixes alongside exact hits and ahead of early infixes", async () => {
+  const index = JSON.parse(await readFile(new URL("../../public/data/lexical-world/search.json", import.meta.url), "utf8"));
+  const requests = installFetch(index);
+  const repository = createLexicalWorldRepository();
+  const hits = (await repository.find(" AIR ")).map(word => word.word.toLowerCase());
+  assert.equal(hits[0], "air");
+  assert.ok(hits.includes("airport") && hits.includes("aircraft"), "missing airport or aircraft after exact air");
+  const prefixes = (await repository.find("un")).map(word => word.word.toLowerCase());
+  const exactUn = index.words.find((row: string[]) => row[9] === "un");
+  const expected = index.words.filter((row: string[]) => row[9].startsWith("un") && row[9] !== "un").slice(0, 15);
+  assert.deepEqual(prefixes, [exactUn?.[9], ...expected.map((row: string[]) => row[9])]);
+  assert.ok((await repository.find("机场")).some(word => word.word.toLowerCase() === "airport"));
+  assert.deepEqual(requests, ["/data/lexical-world/manifest.json", "/data/lexical-world/search.json"]);
 });
 
 test("the navigation contract resolves overview, realm, topic, leaf, and filtered words", async () => {
