@@ -17,6 +17,7 @@ permissions:
 
 env:
   CI: "true"
+  SEARCH_BASELINE: 6ec1a84047207c915936c624381da56b2686f0a6
   EXPECTED_PRODUCT: 534a6b9fcc47fe56ed47f3ddc8d6afd7b50dc34b
   BASELINE: 16c7736a3deba006cc3188ff19a1b96c9ba0ba53
   # The control repository is only a workflow host. Keep the product commit
@@ -47,6 +48,31 @@ jobs:
           jq -n --arg sha "$PRODUCT" --argjson exit "$code" '{gitSha:$sha,exit:$exit,clean:true,mode:"milestone"}' \
             > "$RUNNER_TEMP/evidence/milestone.json"
           test "$code" = 0
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.SEARCH_BASELINE }}
+          path: previous-search
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/lib/lexical-world-repository.ts
+            /public/data/lexical-world/search.json
+            /tests/domain/lexicalWorldRepository.test.ts
+            /package.json
+            /tsconfig.json
+          persist-credentials: false
+      - name: Require the pre-recovery search to drop prefix matches after exact air
+        working-directory: previous-search
+        run: |
+          test "$(git rev-parse HEAD)" = "$SEARCH_BASELINE"
+          cp ../product/tests/domain/lexicalWorldRepository.test.ts tests/domain/
+          code=0
+          ../product/node_modules/.bin/tsx --test --test-reporter=tap --test-name-pattern='search keeps prefixes' \
+            tests/domain/lexicalWorldRepository.test.ts > "$RUNNER_TEMP/search-red.log" 2>&1 || code=$?
+          test "$code" = 1
+          grep -q '^not ok .*search keeps prefixes' "$RUNNER_TEMP/search-red.log"
+          grep -q 'ERR_ASSERTION' "$RUNNER_TEMP/search-red.log"
+          grep -q 'missing airport or aircraft after exact air' "$RUNNER_TEMP/search-red.log"
+          jq -n --arg sha "$SEARCH_BASELINE" '{gitSha:$sha,regression:"missing-prefix",status:"accepted-red"}' > "$RUNNER_TEMP/evidence/search-red.json"
       - name: Run lint, type checking, every unit suite and strict scene validation
         if: ${{ !cancelled() }}
         working-directory: product
@@ -177,7 +203,7 @@ jobs:
       - *product
       - *frozen
       - *browser
-      - name: Run the full formal CPU, memory and 44-shard lexical tests on the received build
+      - name: Run the full formal CPU, memory and lexical search tests on the received build
         working-directory: product
         env:
           PERF_RUN: "1"
@@ -294,6 +320,7 @@ jobs:
         run: |
           jq -e --arg sha "$BASELINE" '.source==$sha and .status=="accepted-red" and .cases==7' receipts/motion-baseline-red/baseline-red.json
           jq -e --arg sha "$PRODUCT" '.gitSha==$sha and .exit==0' receipts/motion-checks/milestone.json
+          jq -e --arg sha "$SEARCH_BASELINE" '.gitSha==$sha and .status=="accepted-red"' receipts/motion-checks/search-red.json
           jq -e '.passed==true' receipts/motion-checks/unit.json
           jq -e --arg sha "$PRODUCT" '.gitSha==$sha' receipts/motion-build/build.json
           for file in receipts/motion-{journeys-*,ssr,performance}/build.json; do
