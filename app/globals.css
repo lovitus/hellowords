@@ -486,45 +486,6 @@ a:focus-visible {
   min-width: 0;
 }
 
-.scene-minimap__parent-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  min-width: 0;
-  max-width: min(34vw, 150px);
-  padding: 0 7px;
-  border: 1px solid rgba(78, 94, 85, 0.2);
-  border-radius: 7px;
-  color: #52665a;
-  background: rgba(255, 255, 252, 0.62);
-  font-size: 9px;
-  line-height: 1.2;
-  text-align: left;
-}
-
-.scene-minimap__parent-back:hover,
-.scene-minimap__parent-back:focus-visible {
-  border-color: rgba(181, 113, 45, 0.52);
-  color: #7b4f2e;
-  outline: none;
-  background: rgba(255, 251, 240, 0.9);
-}
-
-.scene-minimap__parent-back > span {
-  flex: 0 0 auto;
-  font-size: 15px;
-  line-height: 1;
-}
-
-.scene-minimap__parent-back b {
-  min-width: 0;
-  overflow: hidden;
-  font: inherit;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .scene-minimap h1 {
   flex: 1 1 auto;
   min-width: 0;
@@ -784,19 +745,6 @@ a:focus-visible {
   cursor: pointer;
 }
 
-.scene-minimap__children > .scene-minimap__resume {
-  flex-basis: 100%;
-  justify-content: flex-start;
-  border-color: rgba(181, 113, 45, 0.42);
-  color: #704922;
-  background: linear-gradient(105deg, rgba(255, 247, 224, 0.94), rgba(248, 243, 230, 0.86));
-}
-
-.scene-minimap__children > .scene-minimap__resume span {
-  color: #b56e2d;
-  font-size: 12px;
-}
-
 .scene-minimap__children > button span {
   color: #bd772f;
   font-size: 11px;
@@ -810,11 +758,10 @@ a:focus-visible {
 }
 
 .scene-minimap__children > .scene-minimap__lexical {
-  align-items: flex-start;
   border-color: rgba(78, 94, 121, 0.22);
   color: #344355;
   background: linear-gradient(105deg, rgba(236, 244, 235, 0.95), rgba(241, 236, 247, 0.95));
-  white-space: normal;
+  white-space: nowrap;
 }
 
 .scene-minimap__children > .scene-minimap__lexical > span {
@@ -839,23 +786,8 @@ a:focus-visible {
 
 .scene-minimap__lexical b {
   color: #5d6675;
-  font-size: 0.68rem;
-}
-
-.scene-minimap__lexical-copy {
-  display: grid;
-  min-width: 0;
-  gap: 1px;
-  text-align: left;
-}
-
-.scene-minimap__lexical-copy small {
-  overflow: hidden;
-  color: #6b7481;
-  font-size: 0.58rem;
-  line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .scene-minimap__children > button:hover,
@@ -1834,16 +1766,6 @@ a:focus-visible {
   color: #fff;
 }
 
-/* The atlas instruction belongs to the navigation chrome, not the lower
- * photograph. Keeping it above the artwork avoids covering the Market and
- * Wetland nameplates when the home map is dense. */
-.gesture-hint[data-next-plane="atlas-category"] {
-  top: 84px;
-  bottom: auto;
-  background: rgba(36, 61, 57, 0.76);
-  box-shadow: 0 6px 20px rgba(25, 50, 46, 0.16);
-}
-
 .scene-portal-preview {
   --portal-progress: 0;
   position: absolute;
@@ -2279,25 +2201,6 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.word-dock__context {
-  display: block;
-  margin: 2px 0 4px;
-  color: var(--ink-soft);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.word-dock__use {
-  display: block;
-  margin: -4px 0 14px;
-  color: var(--ink-soft);
-  font-size: .78rem;
-  line-height: 1.45;
-}
-
 .word-dock p {
   margin: 7px 0 16px;
   color: var(--sage-dark);
@@ -2459,11 +2362,6 @@ a:focus-visible {
     max-width: calc(100vw - 40px);
     text-align: center;
     white-space: nowrap;
-  }
-
-  .gesture-hint[data-next-plane="atlas-category"] {
-    top: 86px;
-    bottom: auto;
   }
 
   .scene-portal-preview {
@@ -2681,11 +2579,6 @@ a:focus-visible {
     font-size: 9px;
     letter-spacing: 0.02em;
     text-overflow: ellipsis;
-  }
-
-  .gesture-hint[data-next-plane="atlas-category"] {
-    top: 84px;
-    bottom: auto;
   }
 
   .scene-vocabulary-summary[data-active="true"] ~ .gesture-hint {

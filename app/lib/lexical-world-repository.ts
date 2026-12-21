@@ -111,7 +111,7 @@ interface RawSemanticManifest {
 }
 
 interface RawSearchIndex {
-  words?: Array<RawSemanticNode | readonly unknown[]>;
+  words?: SearchRow[];
   paths?: Record<string, RawPathLabels>;
 }
 
@@ -333,26 +333,6 @@ function normalizeWord(raw: RawSemanticNode): LexicalWord | null {
   };
 }
 
-function normalizeSearchRow(raw: RawSemanticNode | readonly unknown[]): SearchRow | null {
-  if (!Array.isArray(raw)) {
-    const word = normalizeWord(raw as RawSemanticNode);
-    if (!word) return null;
-    return [word.id, word.word, word.meaning, word.phonetic, word.partsOfSpeech, word.rank,
-      word.realmId, word.topicId, word.subclusterId, word.word.toLowerCase(), word.meaning.toLowerCase()];
-  }
-  {
-    const [id, word, meaning, phonetic, partsOfSpeech, rank, realmId, topicId, subclusterId, wordKey, meaningKey] = raw;
-    if (typeof id !== "string" || typeof word !== "string" || typeof meaning !== "string"
-      || typeof realmId !== "string" || typeof topicId !== "string" || typeof subclusterId !== "string") return null;
-    const normalizedWordKey = typeof wordKey === "string" ? wordKey : word.toLowerCase();
-    const normalizedMeaningKey = typeof meaningKey === "string" ? meaningKey : meaning.toLowerCase();
-    return [id, word, meaning, typeof phonetic === "string" && phonetic ? phonetic : null,
-      Array.isArray(partsOfSpeech) ? partsOfSpeech.filter((part): part is string => typeof part === "string") : [],
-      Math.max(1, asCount(rank, 10_000)), realmId, topicId, subclusterId,
-      normalizedWordKey, normalizedMeaningKey];
-  }
-}
-
 function searchRowToWord(row: SearchRow): LexicalWord {
   return {
     id: row[0], word: row[1], meaning: row[2], phonetic: row[3], partsOfSpeech: row[4], rank: row[5],
@@ -502,7 +482,6 @@ export class LexicalWorldRepository {
   private readonly shardCache = new Map<string, Promise<LexicalWord[]>>();
   private allWordsPromise: Promise<SearchRow[]> | null = null;
   private searchPaths: Record<string, RawPathLabels> = {};
-  private readonly semanticTouchCache = new Map<string, Promise<void>>();
 
   constructor(private readonly manifestUrl = DEFAULT_LEXICAL_WORLD_MANIFEST) {}
 
@@ -567,29 +546,22 @@ export class LexicalWorldRepository {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return [];
     const words = await this.loadAllWords(signal);
-    const exact = words.filter((word) => word[9] === normalized);
-    // Searching the already parsed 10,000-word array avoids constructing a
-    // second record object and a large prefix index on the first query. Exact
-    // matches take the short path. Other queries retain infix and meaning
-    // matching with a bounded result set.
-    const seed = exact.length ? exact : words;
-    const candidates = new Map<string, SearchRow>();
-    for (const word of seed) {
-      if (!word[9].includes(normalized) && !word[10].includes(normalized)) continue;
-      candidates.set(word[0], word);
-      if (candidates.size >= 64) break;
+    // Each input is in frequency order. Keep scanning past earlier infix hits
+    // so they cannot hide a less common prefix or an exact word.
+    const exact: SearchRow[] = [];
+    const prefix: SearchRow[] = [];
+    const other: SearchRow[] = [];
+    const limit = 16;
+    for (const row of words) {
+      if (row[9] === normalized) exact.push(row);
+      else if (row[9].startsWith(normalized)) {
+        if (prefix.length < limit) prefix.push(row);
+      } else if (other.length < limit && (row[9].includes(normalized) || row[10].includes(normalized))) {
+        other.push(row);
+      }
     }
-    const results = [...candidates.values()]
-      .sort((left, right) => {
-        const leftWord = left[9];
-        const rightWord = right[9];
-        return Number(rightWord === normalized) - Number(leftWord === normalized)
-          || Number(rightWord.startsWith(normalized)) - Number(leftWord.startsWith(normalized))
-          || left[5] - right[5];
-      })
-      .slice(0, 16);
-    const paths = await this.loadSearchPaths(signal);
-    return results.map((row) => applyPathLabels(searchRowToWord(row), paths[row[8]]));
+    return [...exact, ...prefix, ...other].slice(0, limit)
+      .map(row => applyPathLabels(searchRowToWord(row), this.searchPaths[row[8]]));
   }
 
   async resolvePath(word: LexicalWord, signal?: AbortSignal): Promise<readonly LexicalLevelDescriptor[]> {
@@ -657,16 +629,17 @@ export class LexicalWorldRepository {
           // that branch, which keeps the search path cheap and bounded.
           if (searchIndex?.words) {
             this.searchPaths = searchIndex.paths ?? {};
-            return searchIndex.words
-              .map(normalizeSearchRow)
-              .filter((word): word is SearchRow => word !== null);
+            return searchIndex.words;
           }
           const semanticManifest = await fetchJson<RawSemanticManifest>(manifest.source.semanticManifest);
           const groups = await Promise.all((semanticManifest.shards ?? [])
             .map((shard) => asString(shard.path))
             .filter(Boolean)
             .map((path) => this.loadSemanticShard(resolvePath(path, manifest.source.semanticManifest))));
-          return groups.flat().map((word) => normalizeSearchRow(word)).filter((word): word is SearchRow => word !== null);
+          return groups.flat().sort((a, b) => a.rank - b.rank).map((word): SearchRow => [
+            word.id, word.word, word.meaning, word.phonetic, word.partsOfSpeech, word.rank,
+            word.realmId, word.topicId, word.subclusterId, word.word.toLowerCase(), word.meaning.toLowerCase(),
+          ]);
         })
         .catch((error) => {
           this.allWordsPromise = null;
@@ -675,23 +648,6 @@ export class LexicalWorldRepository {
     }
     return waitFor(this.allWordsPromise, signal);
   }
-
-  private async loadSearchPaths(signal?: AbortSignal): Promise<Record<string, RawPathLabels>> {
-    return waitFor(Promise.resolve(this.searchPaths), signal);
-  }
-
-  private touchSemanticShard(url: string): Promise<void> {
-    let pending = this.semanticTouchCache.get(url);
-    if (!pending) {
-      pending = fetch(url).then((response) => {
-        if (!response.ok) throw new Error(`Unable to load lexical-world data: ${response.status}`);
-        return response.body?.cancel();
-      }).then(() => undefined).catch(() => undefined);
-      this.semanticTouchCache.set(url, pending);
-    }
-    return pending;
-  }
-
 }
 
 export function createLexicalWorldRepository(

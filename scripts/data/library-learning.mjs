@@ -407,6 +407,7 @@ export const scenePractice = {
     "printed receipt": ["Can I get a printed receipt for my registration fee?", "能给我一张挂号费的纸质收据吗？"],
   },
   "ward-nursing-station": {
+    ...workflowPractice["ward-nursing-station"],
     "visiting hours": ["What are the visiting hours today?", "今天的探视时间是什么时候？"],
     "sign in at the desk": ["Please sign in at the desk before entering the ward.", "进入病区前请先在服务台登记。"],
     "request a blanket": ["You can request a blanket at the nurses' station.", "你可以在护士站要一条毯子。"],
@@ -468,6 +469,7 @@ export const scenePractice = {
   "hospital-pharmacy": { ...workflowPractice["hospital-pharmacy"], tablet: picturePractice.tablet },
   "tablet-counting-bench": { tablet: picturePractice.tablet },
   "office-building": {
+    ...workflowPractice["office-building"],
     monitor: picturePractice.monitor,
     reception: ["Please report to reception when you arrive.", "到达后请到前台报到。"],
     "front desk": ["The front desk can issue a visitor badge.", "前台可以发放访客证。"],

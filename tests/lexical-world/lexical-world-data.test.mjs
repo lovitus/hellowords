@@ -60,6 +60,8 @@ test("navigation remains lightweight and bilingual", () => {
   // on demand and must not count against the lightweight navigation tree.
   const lexicalBytes = jsonBytes(lexicalDirectory, relative => relative !== "search.json");
   const semanticBytes = jsonBytes(semanticDirectory);
+  const indexBytes = fs.statSync(path.join(lexicalDirectory, "search.json")).size;
+  assert(indexBytes < semanticBytes, "search must cost less than downloading the semantic corpus");
   assert(lexicalBytes < 1_000_000, `navigation payload grew to ${lexicalBytes} bytes`);
   assert(lexicalBytes < semanticBytes / 4, "navigation should stay much smaller than duplicated word shards");
 

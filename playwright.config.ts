@@ -36,7 +36,7 @@ export default defineConfig({
           },
         ],
         ["junit", { outputFile: "artifacts/e2e/junit.xml" }],
-        ["json", { outputFile: "artifacts/e2e/results.json" }],
+        ["blob", { outputDir: "artifacts/e2e/blob-report" }],
       ],
   use: {
     baseURL,

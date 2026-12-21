@@ -628,31 +628,6 @@
   border: 0;
 }
 
-.semantic-zoom-field__boundary-hint {
-  position: absolute;
-  z-index: 8;
-  left: 50%;
-  bottom: 5.25rem;
-  max-width: min(90%, 22rem);
-  padding: .55rem .8rem;
-  border: 1px solid rgba(47, 66, 57, .2);
-  border-radius: 999px;
-  color: #263d32;
-  background: rgba(255, 255, 251, .86);
-  box-shadow: 0 .35rem 1.2rem rgba(25, 39, 32, .12);
-  font-size: .8rem;
-  font-weight: 750;
-  text-align: center;
-  transform: translateX(-50%);
-  pointer-events: none;
-  animation: semantic-boundary-hint-in 160ms ease-out both;
-}
-
-@keyframes semantic-boundary-hint-in {
-  from { opacity: 0; transform: translate(-50%, .35rem); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-
 @keyframes semantic-backdrop-enter {
   from { opacity: 0; }
   to { opacity: 1; }

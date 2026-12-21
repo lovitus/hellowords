@@ -41,7 +41,6 @@ import { SPATIAL_LEXEME_REALMS } from "../domain/spatialLexemeRealms.generated";
 
 const ActiveSceneViewport = memo(SceneViewport);
 const MEANING_KEY = "hellowords:meaning-visible";
-const LAST_EXPLORED_SCENE_KEY = "hellowords:last-explored-scene:v1";
 // v1 counted every label as soon as its scene loaded, including words the user
 // never saw. Keep that data untouched, but start the truthful dwell-based model
 // in a new namespace so existing inflated totals do not leak into the UI.
@@ -87,7 +86,7 @@ function isSpatialWord(word: SceneWord): word is Label {
 
 const WORDS_PER_PAGE = 32;
 
-type SceneWordFilter = "all" | "spatial" | "process" | "concept" | "related";
+type SceneWordFilter = "all" | "spatial" | "related";
 
 function sceneWordRole(word: SceneWord): SceneWordRole {
   return word.role ?? "scene-related";
@@ -118,14 +117,8 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
   const changedPage = useRef(false);
   const spatialWords = words.filter(isSpatialWord);
   const relatedWords = words.filter((word) => !isSpatialWord(word));
-  const processWords = relatedWords.filter((word) => sceneWordRole(word) === "process");
-  const conceptWords = relatedWords.filter((word) => sceneWordRole(word) === "concept");
   const visibleWords = filter === "spatial"
     ? spatialWords
-    : filter === "process"
-      ? processWords
-      : filter === "concept"
-        ? conceptWords
     : filter === "related"
       ? relatedWords
       : words;
@@ -154,8 +147,6 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
       {([
         ["all", "全部", words.length],
         ["spatial", "图上词", spatialCount],
-        ...(processWords.length ? [["process", "流程词", processWords.length] as const] : []),
-        ...(conceptWords.length ? [["concept", "概念词", conceptWords.length] as const] : []),
         ["related", "场景相关", relatedCount],
       ] as const).map(([id, label, count]) => (
         <button
@@ -206,11 +197,11 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
       )) : <p className="scene-word-index__empty">没有匹配的场景词</p>}
     </div>
     <div className="scene-word-index__page">
-      {(query.trim() || lastPage > 0) ? <p className="scene-word-index__summary" data-testid="scene-word-index-summary" aria-live="polite">
-        {query.trim() ? `${visibleWords.length} 个匹配` : `共 ${visibleWords.length} 个词`}
-        {filter === "all" && ` · 图上 ${spatialCount} · 流程 ${processWords.length} · 概念 ${conceptWords.length} · 相关 ${relatedCount}`}
+      <p className="scene-word-index__summary" data-testid="scene-word-index-summary" aria-live="polite">
+        {query.trim() ? `${visibleWords.length} 个匹配` : `本场景 ${words.length} 个词`}
+        {filter === "all" && ` · 图上 ${spatialCount} · 相关 ${relatedCount}`}
         {lastPage > 0 && ` · ${start + 1}–${end}`}
-      </p> : <span className="scene-word-index__summary-spacer" aria-hidden="true" />}
+      </p>
       {lastPage > 0 && <nav aria-label="场景词分页">
         <button type="button" disabled={current === 0} onClick={() => turnPage(current - 1)}>上一页</button>
         <button type="button" disabled={current === lastPage} onClick={() => turnPage(current + 1)}>下一页</button>
@@ -386,7 +377,6 @@ export function WorldApp() {
   const [manifest, setManifest] = useState<SceneManifest | null>(null);
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const sceneEntries = useMemo(() => new Map(manifest?.scenes.map(entry => [entry.id, entry])), [manifest]);
-  const rootSceneId = manifest?.rootSceneId ?? "world-map";
   const sceneTitles = useMemo(() => Object.fromEntries(
     [...sceneEntries.values()].map(entry => [entry.id, entry.title]),
   ), [sceneEntries]);
@@ -427,22 +417,6 @@ export function WorldApp() {
   const selectedWord = wordDock?.kind === "word" ? wordDock.word : null;
   const pointDock = wordDock?.kind === "point" ? wordDock : null;
   const selectedLabel = selectedWord && isSpatialWord(selectedWord) ? selectedWord : null;
-  const selectedLabelZone = selectedLabel
-    ? scene?.detailZones?.find((zone) => zone.labelIds.includes(selectedLabel.id)) ?? null
-    : null;
-  const wordDockContext = selectedWord
-    ? [
-      scene?.translation ?? scene?.title,
-      selectedLabelZone?.translation ?? selectedLabelZone?.title,
-    ].filter(Boolean).join(" · ")
-    : "";
-  const wordDockUse = selectedWord && !selectedLabel
-    ? selectedWord.role === "process"
-      ? "在这里可以用这个表达描述操作或步骤。"
-      : selectedWord.role === "concept"
-        ? "这是当前场景中需要理解的概念词。"
-        : "这是当前场景中常用的相关表达。"
-    : "";
   const [sceneContinuityView, setSceneContinuityView] = useState<SceneContinuityView | undefined>();
   const [continuousTransitionActive, setContinuousTransitionActive] = useState(false);
   const [viewportMotionFrozen, setViewportMotionFrozen] = useState(false);
@@ -450,8 +424,6 @@ export function WorldApp() {
   const [selectedAtlasDistrictId, setSelectedAtlasDistrictId] = useState<string | null>(null);
   const [focusedAtlasZoneId, setFocusedAtlasZoneId] = useState<string | null>(null);
   const [minimapCollapsed, setMinimapCollapsed] = useState(true);
-  const [resumeSceneId, setResumeSceneId] = useState<string | null>(null);
-  const resumeSceneIdRef = useRef<string | null>(null);
   const [focusedSceneDetailZoneId, setFocusedSceneDetailZoneId] = useState<string | null>(null);
   const [sceneWordIndexOpen, setSceneWordIndexOpen] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
@@ -511,7 +483,6 @@ export function WorldApp() {
     () => sceneDetailZonesForScene(scene),
     [scene],
   );
-  const resumeSceneEntry = resumeSceneId ? sceneEntries.get(resumeSceneId) : undefined;
 
   const sceneSpatialWordCount = scene?.labels.length ?? 0;
   const sceneRelatedWordCount = scene?.relatedWords?.length ?? 0;
@@ -555,13 +526,10 @@ export function WorldApp() {
   useEffect(() => {
     const storedMeaningVisible = window.localStorage.getItem(MEANING_KEY) === "true";
     const discoveredEntries = parseDiscoveredEntries(window.localStorage.getItem(DISCOVERED_KEY));
-    const lastExploredScene = window.localStorage.getItem(LAST_EXPLORED_SCENE_KEY);
     discoveredEntriesRef.current = discoveredEntries;
-    resumeSceneIdRef.current = lastExploredScene || null;
     queueMicrotask(() => {
       setMeaningVisible(storedMeaningVisible);
       setDiscoveredCount(discoveredEntries.size);
-      setResumeSceneId(resumeSceneIdRef.current);
     });
   }, []);
 
@@ -657,9 +625,6 @@ export function WorldApp() {
     portal?: Portal,
   ): false | "warm" | "cold" => {
     if (navigationPhaseRef.current !== "idle") return false;
-    // A scene boundary invalidates every scene-local overlay. Keeping an old
-    // word card or atlas selection through the transition makes the incoming
-    // photograph look like it belongs to the previous scene.
     setWordDock(null);
     setSelectedAtlasDistrictId(null);
     setFocusedAtlasZoneId(null);
@@ -784,18 +749,6 @@ export function WorldApp() {
         // Drop the old scene's card in the same render as the photograph.
         setWordDock(null);
         setScene(nextScene);
-        if (nextScene.id !== rootSceneId) {
-          resumeSceneIdRef.current = nextScene.id;
-          try {
-            window.localStorage.setItem(LAST_EXPLORED_SCENE_KEY, nextScene.id);
-          } catch {
-            // Keep the current-session destination when storage is unavailable.
-          }
-        } else {
-          // Child transitions update the ref only. Refresh the visible resume
-          // button once the user returns to the home atlas.
-          setResumeSceneId(resumeSceneIdRef.current);
-        }
         if (!wasWarm && !usesContinuity) {
           setTransitionState("incoming");
           await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -861,7 +814,7 @@ export function WorldApp() {
         if (navigationRef.current === controller) navigationRef.current = null;
       }
     },
-    [beginSceneCommit, history, rootSceneId, scene, sceneEntries, settleScene],
+    [beginSceneCommit, history, scene, sceneEntries, settleScene],
   );
 
   const goBack = useCallback((source: "zoom" | "pointer" | "keyboard" = "pointer") => {
@@ -1268,21 +1221,6 @@ export function WorldApp() {
                 <span className="directory-trigger-name" data-testid="scene-minimap-title">{sceneTitle}</span>
               </button>
             </h1>
-            {history.length > 1 ? (
-              <button
-                type="button"
-                className="scene-minimap__parent-back"
-                data-testid="scene-minimap-parent-back"
-                data-navigation="parent-scene"
-                onClick={() => goBack("pointer")}
-                disabled={!scene || sceneControlsLocked}
-                aria-label={`返回上一级场景 ${history[history.length - 2].title}`}
-                title={`返回 ${history[history.length - 2].title}`}
-              >
-                <span aria-hidden="true">‹</span>
-                <b>返回 {history[history.length - 2].title}</b>
-              </button>
-            ) : null}
             <button
               type="button"
               className="scene-minimap__toggle"
@@ -1451,21 +1389,6 @@ export function WorldApp() {
               data-child-count={scene?.portals.length ?? 0}
               aria-label="Direct child scenes"
             >
-              {scene?.id === rootSceneId && resumeSceneEntry && resumeSceneEntry.id !== rootSceneId ? (
-                <button
-                  type="button"
-                  className="scene-minimap__resume"
-                  data-testid="scene-minimap-resume"
-                  data-target-scene={resumeSceneEntry.id}
-                  data-navigation="resume-last-scene"
-                  onClick={(event) => { void navigate(resumeSceneEntry.id, "jump", event.detail === 0 ? "keyboard" : "pointer"); }}
-                  disabled={sceneControlsLocked}
-                  aria-label={`继续上次探索 ${resumeSceneEntry.translation ?? resumeSceneEntry.title}`}
-                >
-                  <span aria-hidden="true">↻</span>
-                  <b>继续上次 · {resumeSceneEntry.translation ?? resumeSceneEntry.title}</b>
-                </button>
-              ) : null}
               {scene?.portals.length ? scene.portals.map((portal) => {
                 const targetTitle = sceneTitles[portal.childSceneId] ?? portal.label;
                 return (
@@ -1501,13 +1424,9 @@ export function WorldApp() {
                   data-testid="scene-minimap-lexical"
                   onClick={(event) => openLexicalOverview(event.detail === 0 ? "keyboard" : "pointer", true)}
                   disabled={sceneControlsLocked}
-                  aria-label="打开独立的 10,000 词语义地图，不会继续放大当前场景"
+                  aria-label="打开由 10 个彩色领域组成的 10,000 词语义大图"
                 >
-                  <span aria-hidden="true" />
-                  <span className="scene-minimap__lexical-copy">
-                    <b>打开万词世界</b>
-                    <small>独立的 10,000 词语义地图</small>
-                  </span>
+                  <span aria-hidden="true" />万词大图 <b>10,000</b>
                 </button>
               ) : null}
             </div>
@@ -1652,7 +1571,7 @@ export function WorldApp() {
             className="word-dock"
             tabIndex={-1}
             aria-label={`${selectedWord.word} word details`}
-            aria-describedby="word-dock-context word-dock-translation"
+            aria-describedby="word-dock-translation"
           >
             <button
               type="button"
@@ -1672,10 +1591,8 @@ export function WorldApp() {
               <span className={selectedLabel ? "eyebrow word-dock__encounter" : "eyebrow"}>
                 {selectedLabel ? "WORD ENCOUNTER" : "相关词 · 图中未标注"}
               </span>
-              {wordDockContext ? <small id="word-dock-context" className="word-dock__context">{wordDockContext}</small> : null}
               <strong>{selectedWord.word}</strong>
               <p id="word-dock-translation">{selectedWord.translation}</p>
-              {wordDockUse ? <small className="word-dock__use">{wordDockUse}</small> : null}
             </div>
             <button
               type="button"
