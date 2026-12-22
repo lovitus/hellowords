@@ -353,8 +353,8 @@ a:focus-visible {
   pointer-events: auto;
 }
 
-/* The atlas district picker scrolls as one list, including the gaps between rows. */
-.scene-minimap[data-scene-id="world-map"] .scene-minimap__districts[data-mode="zones"] {
+/* Scroll the entire zone list, including the gaps between rows. */
+.scene-minimap__districts[data-mode="zones"] {
   pointer-events: auto;
 }
 
@@ -2079,6 +2079,19 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.scene-word-index__filters:has(button:nth-child(4)) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.scene-word-index__filters:has(button:nth-child(4)) button {
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 0;
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+
 .scene-word-index__page,
 .scene-word-index__page nav {
   display: flex;
@@ -2206,6 +2219,31 @@ a:focus-visible {
   color: var(--sage-dark);
   font-size: 0.9375rem;
   line-height: 1.55;
+}
+
+.word-dock:has(.word-dock__example) {
+  max-height: calc(100% - 96px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.word-dock__example {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(49, 92, 86, 0.2);
+  overflow-wrap: anywhere;
+}
+
+.word-dock__example p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.word-dock__example p[lang="en"] {
+  color: var(--ink);
+  font-size: 1rem;
+  margin-bottom: 4px;
 }
 
 .word-dock-close {

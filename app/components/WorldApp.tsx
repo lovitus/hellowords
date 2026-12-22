@@ -2,6 +2,7 @@
 
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type Ref } from "react";
 import type { VisitScene } from "./LibraryWordContext";
+import { useLibraryDocument } from "../lib/use-library-document";
 import { SceneConversation } from "./SceneConversation";
 import { SceneDirectory } from "./SceneDirectory";
 import {
@@ -86,7 +87,11 @@ function isSpatialWord(word: SceneWord): word is Label {
 
 const WORDS_PER_PAGE = 32;
 
-type SceneWordFilter = "all" | "spatial" | "related";
+type SceneWordFilter = "all" | "spatial" | "related" | "process";
+type ScenePractice = Record<string, {
+  expressions: SceneWord[];
+  examples: Record<string, [english: string, chinese: string]>;
+}>;
 
 function sceneWordRole(word: SceneWord): SceneWordRole {
   return word.role ?? "scene-related";
@@ -101,10 +106,11 @@ function sceneWordRoleLabel(word: SceneWord): string {
   }
 }
 
-function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, inputRef, onClose, onSelect }: {
+function SceneWordResults({ words, spatialCount, relatedCount, hasExpressions, query, onQuery, inputRef, onClose, onSelect }: {
   words: readonly SceneWord[];
   spatialCount: number;
   relatedCount: number;
+  hasExpressions: boolean;
   query: string;
   onQuery: (value: string) => void;
   inputRef: Ref<HTMLInputElement>;
@@ -117,11 +123,12 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
   const changedPage = useRef(false);
   const spatialWords = words.filter(isSpatialWord);
   const relatedWords = words.filter((word) => !isSpatialWord(word));
+  const processWords = relatedWords.filter(word => word.role === "process");
   const visibleWords = filter === "spatial"
     ? spatialWords
     : filter === "related"
       ? relatedWords
-      : words;
+      : filter === "process" ? processWords : words;
   const lastPage = Math.max(0, Math.ceil(visibleWords.length / WORDS_PER_PAGE) - 1);
   const current = Math.min(page, lastPage);
   const start = current * WORDS_PER_PAGE;
@@ -148,7 +155,8 @@ function SceneWordResults({ words, spatialCount, relatedCount, query, onQuery, i
         ["all", "全部", words.length],
         ["spatial", "图上词", spatialCount],
         ["related", "场景相关", relatedCount],
-      ] as const).map(([id, label, count]) => (
+        ["process", "表达", processWords.length],
+      ] as const).map(([id, label, count]) => id === "process" && !hasExpressions ? null : (
         <button
           key={id}
           type="button"
@@ -484,8 +492,15 @@ export function WorldApp() {
     [scene],
   );
 
+  const [practiceAttempt, setPracticeAttempt] = useState(0);
+  const practice = useLibraryDocument<ScenePractice>(
+    scene && scene.id !== "world-map" ? "scene-practice" : null, practiceAttempt,
+  );
+  const currentPractice = scene ? practice?.value?.[scene.id] : undefined;
+  const expressions = currentPractice?.expressions;
+  const example = selectedWord && currentPractice?.examples[selectedWord.id];
   const sceneSpatialWordCount = scene?.labels.length ?? 0;
-  const sceneRelatedWordCount = scene?.relatedWords?.length ?? 0;
+  const sceneRelatedWordCount = (scene?.relatedWords?.length ?? 0) + (expressions?.length ?? 0);
   const sceneWordIndexMatches = useMemo(() => {
     if (!scene || !sceneWordIndexOpen) return { words: [] as SceneWord[], spatialCount: 0, relatedCount: 0 };
     const query = sceneWordIndexQuery.trim().toLocaleLowerCase("en-US");
@@ -493,9 +508,9 @@ export function WorldApp() {
       || word.translation.toLocaleLowerCase("zh-CN").includes(query);
     const labels = scene.labels.filter(matches)
       .sort((first, second) => first.priority - second.priority || first.id.localeCompare(second.id));
-    const related = scene.relatedWords?.filter(matches) ?? [];
+    const related = [...(expressions ?? []), ...(scene.relatedWords ?? [])].filter(matches);
     return { words: [...labels, ...related], spatialCount: labels.length, relatedCount: related.length };
-  }, [scene, sceneWordIndexOpen, sceneWordIndexQuery]);
+  }, [scene, sceneWordIndexOpen, sceneWordIndexQuery, expressions]);
 
   useEffect(() => {
     if (!sceneWordIndexOpen || window.innerWidth <= 900) return;
@@ -1456,6 +1471,9 @@ export function WorldApp() {
               <div>
                 <span className="scene-word-index__eyebrow">SCENE WORD FINDER</span>
                 <h2>{scene.title}</h2>
+                {practice?.error && <button type="button" onClick={() => setPracticeAttempt(n => n + 1)}>
+                  表达加载失败，重试
+                </button>}
               </div>
               <button
                 type="button"
@@ -1470,6 +1488,7 @@ export function WorldApp() {
               </button>
             </div>
             <SceneWordResults key={scene.id}
+              hasExpressions={Boolean(expressions?.length)}
               query={sceneWordIndexQuery}
               inputRef={sceneWordIndexInputRef}
               onQuery={setSceneWordIndexQuery}
@@ -1607,6 +1626,10 @@ export function WorldApp() {
             >
               <span aria-hidden="true">◖))</span> 听发音
             </button>
+            {example && <div className="word-dock__example">
+              <p lang="en">{example[0]}</p>
+              <p lang="zh-CN">{example[1]}</p>
+            </div>}
             {selectedLabel && selectedLabelRealmId ? (
               <button
                 type="button"

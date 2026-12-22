@@ -6,6 +6,15 @@ import { writeLibraryPictures } from "./data/library-pictures.mjs";
 const root = new URL("../public/data/", import.meta.url);
 const output = new URL("word-library/", root);
 const read = async path => JSON.parse(await readFile(new URL(path, root), "utf8"));
+const readPhrases = async name => JSON.parse(await readFile(new URL(`./data/${name}-phrases.json`, import.meta.url), "utf8"));
+const phrases = { ...await readPhrases("visit"), ...await readPhrases("daily") };
+const practiceByScene = Object.create(null);
+const routes = [
+  ["hospital", "从挂号到取药", "At the hospital"],
+  ["airport", "从值机到入座", "Catching a flight"],
+  ["office-building", "从工位到会议室", "A day at work"],
+  ["apartment", "做饭、清洁与洗衣", "Household chores"],
+];
 const supplement = JSON.parse(await readFile(new URL("./data/library-dictionary.json", import.meta.url), "utf8"));
 const phonetics = new Map(Object.entries(supplement.phonetics));
 const contexts = Object.create(null);
@@ -125,7 +134,25 @@ for (const id of sceneIds) {
   // Keep distinct senses, and keep separate IDs for the same word in different
   // places so that a saved card can always reopen the correct photograph.
   const seen = new Set();
-  const words = [...scene.labels, ...(scene.relatedWords ?? [])].filter(word => {
+  const original = [...scene.labels, ...(scene.relatedWords ?? [])];
+  const terms = new Set(original.map(item => item.word.trim().toLowerCase()));
+  const examples = Object.create(null);
+  const expressions = (phrases[id] ?? []).map(([word, translation, en, zh]) => {
+    const term = word.trim().toLowerCase();
+    if (terms.has(term) || ![term, translation, en, zh].every(value => value?.trim())) {
+      throw new Error(`Invalid or repeated expression in ${id}: ${word}`);
+    }
+    terms.add(term);
+    const key = "say-" + term.replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+    examples[key] = [en, zh];
+    return { id: key, word, translation, role: "process" };
+  });
+  for (const item of original) {
+    const example = scenePracticeFor(id, item.word.trim().toLowerCase());
+    if (example) examples[item.id] = example;
+  }
+  if (Object.keys(examples).length) practiceByScene[id] = { expressions, examples };
+  const words = [...original, ...expressions].filter(word => {
     const key = `${word.word.trim().toLowerCase()}\n${word.translation.trim()}`;
     if (seen.has(key)) return false;
     seen.add(key);
@@ -143,6 +170,7 @@ for (const id of sceneIds) {
     const context = contexts[ids[index]] ??= { topic: scene.translation || scene.title };
     if (labelById.has(word.id)) context.anchorId = word.id;
     else if (word.role) context.role = word.role;
+    if (examples[word.id]) context.practice = examples[word.id];
     if (info.reading) context.reading = info.reading;
     rows.push([ids[index], word.word, word.translation, info.phonetic ?? "", [], 0, id]);
   }
@@ -152,13 +180,23 @@ for (const id of sceneIds) {
     sceneGroupId: group.id, sceneGroupTitle: group.title, sceneGroupEnglish: group.english,
     scenePath: scenePathFor(id).map(item => item.translation || item.title) });
 }
+for (const [group, title, english] of routes) {
+  // Follow the authored task order, independently of the physical scene tree.
+  const stops = Object.keys(phrases).filter(id => sceneGroupFor(id).id === group);
+  const ids = stops.flatMap(id => practiceByScene[id].expressions.map(item => `${id}/${item.id}`));
+  topics.push({ id: `say-${group}`, section: "实用表达", title, english, scene: stops[0], ids,
+    preview: stops.map(id => phrases[id][0][0]) });
+}
+for (const id of Object.keys(phrases)) {
+  if (!sceneIds.has(id)) throw new Error(`Missing scene book for ${id}`);
+}
 if (new Set(rows.map(row => row[0])).size !== rows.length || entries.length !== manifest.entryCount
   || new Set(topics.map(topic => topic.id)).size !== topics.length) {
   throw new Error("Inconsistent word-library entries");
 }
 await mkdir(output, { recursive: true });
 await writeLibraryPictures({ root, scenes, output, sceneBookIds: sceneIds, originalBooks, byWord, contexts });
-for (const [id, word, , , , rank, sceneId] of rows) {
+for (const [id, word, , , , rank] of rows) {
   const term = word.toLowerCase();
   const context = contexts[id];
   if (rank && context.pictures?.length && Object.hasOwn(picturePractice, term)) {
@@ -166,10 +204,8 @@ for (const [id, word, , , , rank, sceneId] of rows) {
     // sentence is a usage example, never presented as a WordNet definition.
     delete context.sense;
     context.practice = picturePractice[term];
-  } else {
-    const authoredPractice = scenePracticeFor(sceneId, term);
-    if (authoredPractice) context.practice = authoredPractice;
-    else if (Object.hasOwn(practice, term)) context.practice = practice[term];
+  } else if (!context.practice && Object.hasOwn(practice, term)) {
+    context.practice = practice[term];
   }
 }
 const byId = new Map(rows.map(row => [row[0], row]));
@@ -189,6 +225,7 @@ for (const [topicId, sources] of Object.entries(topicPhrases)) {
 const summaries = topics.map(({ ids, ...topic }) => ({ ...topic, count: ids.length,
   sceneTitle: byScene.get(topic.scene)?.translation ?? null }));
 await Promise.all([
+  writeFile(new URL("scene-practice.json", output), JSON.stringify(practiceByScene)),
   writeFile(new URL("context.json", output), JSON.stringify(contexts)),
   writeFile(new URL("topics.json", output), JSON.stringify({ count: entries.length, topics: summaries })),
   writeFile(new URL("words.json", output), JSON.stringify(rows)),

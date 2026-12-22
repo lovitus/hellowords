@@ -7,6 +7,14 @@ off by default, and the experience intentionally avoids quiz and streak pressure
 
 ## Included in this version
 
+「词汇大全」里的「实用表达」按办事顺序收录 21 个场景的 212 条双语表达，涵盖就诊取药、乘机、办公和家务。打开一条表达可以查看例句、听发音、收藏，或进入对应场景。在实景里打开「本景词」，选择「表达」也能查阅这些内容。表达只关联使用场景，不占用图片锚点，也不计入万词表的词频排名。
+
+The two authored phrase files in `scripts/data` use the scene ID as key and
+store the English expression, Chinese gloss, English example and Chinese
+translation in that order. The library build shares stable cards across
+the four routes, individual scene books and the in-scene finder. It also
+exports existing scene-specific examples for the exploration word cards.
+
 - reachable scene slices across home, city, nature, gardening, transport,
   health and microscopic science, with labels in five cumulative zoom bands;
 - everyday errands with three illustrated wordbooks. Follow the bedroom laundry

@@ -1,0 +1,128 @@
+{
+  "outpatient-registration": [
+    ["check in for my appointment", "办理预约报到", "Where do I check in for my appointment?", "我在哪里办理预约报到？"],
+    ["under my last name", "用我的姓氏", "Could you look it up under my last name?", "能用我的姓查一下吗？"],
+    ["spell that for you", "给您拼一下", "Would you like me to spell that for you?", "需要我给您拼一下吗？"],
+    ["fill out both sides", "正反两面都填", "Do I need to fill out both sides of this form?", "这张表的正反两面都要填吗？"],
+    ["leave this blank", "这栏留空", "Can I leave this blank if I don't have a middle name?", "我没有中间名，这栏可以留空吗？"],
+    ["change my emergency contact", "更改紧急联系人", "I'd like to change my emergency contact.", "我想更改紧急联系人。"],
+    ["reschedule for next week", "改约到下周", "Could I reschedule for next week?", "我能改约到下周吗？"],
+    ["cancel without a fee", "免费取消预约", "How far in advance do I need to call to cancel without a fee?", "我要提前多久打电话才能免费取消预约？"],
+    ["pay at the desk", "在柜台缴费", "Can I pay at the desk after my visit?", "我看完医生后可以在柜台缴费吗？"],
+    ["proof of attendance", "就诊证明", "Could I get proof of attendance for my employer?", "能给我开一份交给单位的就诊证明吗？"]
+  ],
+  "lab-patient-services": [
+    ["check if my order came through", "确认检验申请是否已收到", "Could you check if my order came through from the clinic?", "能帮我确认一下诊所发来的检验申请收到了吗？"],
+    ["on the same order", "在同一张检验单上", "Are both tests on the same order?", "这两项检查在同一张检验单上吗？"],
+    ["drop off a sample", "递交样本", "I'm here to drop off a sample.", "我是来交样本的。"],
+    ["a separate line", "单独的队伍", "Is there a separate line for people dropping off samples?", "交样本需要单独排队吗？"],
+    ["get a replacement ticket", "补领一张排队号单", "Where can I get a replacement ticket if I lost mine?", "我的号单丢了，在哪里可以补领？"],
+    ["wait outside", "在外面等候", "Can I wait outside and come back when you call?", "我可以先在外面等，等您叫我再回来吗？"],
+    ["come in with me", "陪我一起进去", "Can my sister come in with me?", "我姐姐可以陪我一起进去吗？"],
+    ["results still pending", "检验结果尚未出来", "Are there any results still pending?", "还有没出结果的检验项目吗？"],
+    ["view my results online", "在线查看检验结果", "When will I be able to view my results online?", "我什么时候能在网上查看检验结果？"],
+    ["pick up a printed copy", "领取纸质副本", "Can I pick up a printed copy of my report here?", "我能在这里领取一份纸质报告吗？"]
+  ],
+  "radiology-suite": [
+    ["check in for a scan", "办理影像检查报到", "Is this where I check in for a scan?", "是在这里办理影像检查报到吗？"],
+    ["find the X-ray room", "找到拍片室", "Could you help me find the X-ray room?", "您能帮我找一下拍片室吗？"],
+    ["an MRI appointment", "磁共振检查预约", "I have an MRI appointment at three.", "我预约了三点做磁共振检查。"],
+    ["a copy of my previous scans", "一份以往的影像资料", "I brought a copy of my previous scans.", "我带了一份以前的影像资料。"],
+    ["change into a gown", "换上检查服", "Where can I change into a gown?", "我可以在哪里换上检查服？"],
+    ["a locker for my things", "存放随身物品的储物柜", "Is there a locker for my things?", "这里有能存放随身物品的储物柜吗？"],
+    ["feel nervous in tight spaces", "在狭小空间里感到紧张", "I feel nervous in tight spaces.", "我在狭小的空间里会紧张。"],
+    ["hear the technician", "听到技师说话", "Will I be able to hear the technician during the scan?", "检查时我能听到技师说话吗？"],
+    ["get a copy of the images", "获取一份影像资料", "How can I get a copy of the images from today's scan?", "我怎样才能拿到今天检查的影像资料？"],
+    ["radiology report", "影像检查报告", "Will you send the radiology report to my doctor?", "你们会把影像检查报告发给我的医生吗？"]
+  ],
+  "hospital-pharmacy": [
+    ["drop off a prescription", "递交处方", "Where can I drop off a prescription?", "我可以在哪里交处方？"],
+    ["sent electronically", "通过电子方式发送", "My prescription was sent electronically this morning.", "今天早上我的处方已经通过电子方式发过来了。"],
+    ["ready for pickup", "可以领取了", "Is my prescription ready for pickup?", "我的药可以取了吗？"],
+    ["get a text when it's ready", "备好后收到短信", "Can I get a text when it's ready?", "药备好后能给我发条短信吗？"],
+    ["pick up medicine for my father", "替父亲取药", "What do I need to bring to pick up medicine for my father?", "替我父亲取药需要带什么？"],
+    ["order it for me", "帮我订货", "If you don't have this medicine, could you order it for me?", "如果这里没有这种药，能帮我订购吗？"],
+    ["back in stock", "重新到货", "When do you expect it to be back in stock?", "您预计什么时候能再到货？"],
+    ["covered by my insurance", "在我的保险承保范围内", "Is this medicine covered by my insurance?", "这种药在我的保险承保范围内吗？"],
+    ["pay out of pocket", "自费支付", "How much would I pay out of pocket?", "我自己需要付多少钱？"],
+    ["go over the label", "讲解药品标签", "Could the pharmacist go over the label with me?", "药师能给我讲解一下药品标签吗？"]
+  ],
+  "tablet-counting-bench": [
+    ["number of tablets", "药片数量", "Where does it show the number of tablets in this bottle?", "在哪里能看到这瓶药有多少片？"],
+    ["tablets per pack", "每盒片数", "The label says there are thirty tablets per pack.", "标签上写着每盒三十片。"],
+    ["count the tablets again", "再清点一次药片", "Could you count the tablets again, please?", "麻烦您再清点一次药片，好吗？"],
+    ["one tablet short", "少了一片药", "I think this pack is one tablet short.", "我觉得这盒药少了一片。"],
+    ["a torn foil backing", "破损的铝箔背封", "I noticed a torn foil backing on this blister pack.", "我发现这板药背面的铝箔破了。"],
+    ["a loose cap", "松动的瓶盖", "This bottle has a loose cap.", "这瓶药的瓶盖松了。"],
+    ["seal under the cap", "瓶盖下的封口膜", "Is there a seal under the cap?", "瓶盖下面有封口膜吗？"],
+    ["hard to read", "难以看清", "The small print on this label is hard to read.", "这张标签上的小字很难看清。"],
+    ["a large-print label", "大字标签", "Could I get a large-print label for this bottle?", "能给这瓶药贴一张大字标签吗？"],
+    ["patient information leaflet", "患者用药说明书", "Is the patient information leaflet inside the box?", "患者用药说明书在盒子里吗？"]
+  ],
+  "check-in-counter": [
+    ["check in for my flight", "办理航班值机", "I'd like to check in for my flight to Seattle.", "我想办理去西雅图的航班值机手续。"],
+    ["booking reference", "预订编号", "Can you look up my flight using my booking reference?", "可以用预订编号帮我查一下航班吗？"],
+    ["traveling on the same booking", "同行机票在同一张订单上", "We're traveling on the same booking.", "我们是一起订的机票。"],
+    ["a seat by the window", "靠窗的座位", "Could I have a seat by the window?", "能给我安排一个靠窗的座位吗？"],
+    ["one bag to check", "有一件行李要托运", "I have one bag to check.", "我有一件行李要托运。"],
+    ["weigh my suitcase", "给行李箱称重", "Could you weigh my suitcase before I check it in?", "托运前能帮我称一下行李箱吗？"],
+    ["an extra bag fee", "额外行李费", "Is there an extra bag fee for the second suitcase?", "第二个行李箱要另外收费吗？"],
+    ["check my bag through to", "把行李直挂到", "Can you check my bag through to Tokyo?", "能把我的行李直挂到东京吗？"],
+    ["both boarding passes", "两张登机牌", "Could you print both boarding passes for me?", "能帮我把两张登机牌都打出来吗？"]
+  ],
+  "security-checkpoint": [
+    ["go through security", "过安检", "Where do I go through security for domestic flights?", "乘坐国内航班在哪里过安检？"],
+    ["empty my pockets", "掏空口袋", "Do I need to empty my pockets here?", "我需要在这里把口袋里的东西都拿出来吗？"],
+    ["take off my belt", "解下腰带", "Should I take off my belt?", "我需要解下腰带吗？"],
+    ["in a separate tray", "单独放在一个托盘里", "Does my tablet go in a separate tray?", "我的平板电脑要单独放一个托盘吗？"],
+    ["leave it in my bag", "把它留在包里", "Can I leave it in my bag during screening?", "安检时可以把它留在包里吗？"],
+    ["walk through the detector", "走过安检门", "Is it my turn to walk through the detector?", "轮到我过安检门了吗？"],
+    ["a private screening", "在独立空间进行的安检", "Could I request a private screening?", "我可以申请在单独的房间里接受安检吗？"],
+    ["waiting for my backpack", "等我的背包出来", "I'm still waiting for my backpack to come out.", "我还在等我的背包从安检机里出来。"],
+    ["return the empty tray", "归还空托盘", "Where should I return the empty tray?", "空托盘要放回哪里？"]
+  ],
+  "boarding-gate": [
+    ["a revised departure time", "调整后的起飞时间", "Do you have a revised departure time yet?", "新的起飞时间确定了吗？"],
+    ["boarding has been delayed", "登机已推迟", "The screen says boarding has been delayed.", "屏幕上显示登机已推迟。"],
+    ["repeat the gate number", "再说一遍登机口号码", "Could you repeat the gate number, please?", "请再说一遍登机口号码好吗？"],
+    ["which group to join", "该排在哪一组", "Could you tell me which group to join?", "能告诉我该排在哪一组吗？"],
+    ["board a little early", "稍微提前登机", "Could I board a little early if I need extra time?", "我行动需要多一点时间，可以稍微提前登机吗？"],
+    ["missed my boarding group", "错过了所在组的登机时间", "I missed my boarding group. Can I board now?", "我错过了自己那组的登机时间，现在可以登机吗？"],
+    ["seats still available", "还有空座", "Are there any seats still available on this flight?", "这趟航班还有空座吗？"],
+    ["on standby", "处于候补状态", "I'm on standby for this flight.", "我在候补这趟航班。"],
+    ["check my bag at the gate", "在登机口托运行李", "Can I check my bag at the gate?", "我能在登机口托运行李吗？"]
+  ],
+  "boarding-pass-reader": [
+    ["bring up my boarding pass", "调出我的登机牌", "Let me bring up my boarding pass on my phone.", "我在手机上调一下登机牌。"],
+    ["turn up the screen brightness", "调高屏幕亮度", "Should I turn up the screen brightness?", "我需要调高屏幕亮度吗？"],
+    ["hold the screen face down", "把屏幕朝下拿着", "Do I hold the screen face down over the reader?", "我要把屏幕朝下对着扫码器吗？"],
+    ["line up the code", "对准登机牌上的条码", "Could you help me line up the code with the scanner?", "能帮我把条码对准扫码器吗？"],
+    ["scan each pass separately", "逐张扫描登机牌", "Do I need to scan each pass separately?", "登机牌需要一张一张扫吗？"],
+    ["hear a beep", "听到一声提示音", "I didn't hear a beep. Did the scan work?", "我没听到提示音，扫成功了吗？"],
+    ["already scanned", "已经扫描过", "The reader says this pass was already scanned.", "扫码器提示这张登机牌已经扫过了。"],
+    ["the gate won't open", "闸门打不开", "The light is green, but the gate won't open.", "灯已经绿了，可闸门打不开。"],
+    ["check my pass manually", "人工核验我的登机牌", "Could you check my pass manually?", "能帮我人工核验一下登机牌吗？"]
+  ],
+  "passenger-boarding-bridge": [
+    ["walk down the jet bridge", "沿登机廊桥往前走", "We could see the plane as we started to walk down the jet bridge.", "我们一走上登机廊桥就看到了飞机。"],
+    ["a slight slope", "一段缓坡", "There's a slight slope halfway down the bridge.", "廊桥中段有一段缓坡。"],
+    ["hold on to the handrail", "扶住扶手", "I'd like to hold on to the handrail as we go down.", "下坡的时候我想扶着扶手。"],
+    ["let someone pass", "让人先过", "I moved to the side to let someone pass.", "我往旁边挪了挪，让人先过。"],
+    ["the line has stopped moving", "队伍停下来了", "It looks like the line has stopped moving.", "看起来队伍停下来了。"],
+    ["wait for the line to move", "等队伍往前走", "Let's wait for the line to move before we pick up our bags.", "等队伍往前走了，我们再把包提起来吧。"],
+    ["at the end of the bridge", "在廊桥尽头", "A crew member is waiting at the end of the bridge.", "一名机组人员正在廊桥尽头等候。"],
+    ["a small step up", "一个向上的小台阶", "There's a small step up into the plane.", "进飞机时有一个小台阶要迈上去。"],
+    ["lift my bag over the gap", "把包提过缝隙", "Could you help me lift my bag over the gap?", "能帮我把包提过这道缝吗？"]
+  ],
+  "aircraft-cabin": [
+    ["find my row", "找到座位所在的排", "Could you help me find my row?", "能帮我找一下我的座位在哪一排吗？"],
+    ["toward the back of the plane", "靠近机尾", "My seat is toward the back of the plane.", "我的座位靠近机尾。"],
+    ["on the other side of the aisle", "在过道另一边", "My daughter is sitting on the other side of the aisle.", "我女儿坐在过道另一边。"],
+    ["get past you", "从您身边过去", "Excuse me, could I get past you?", "不好意思，能让我过去一下吗？"],
+    ["room in the overhead bin", "头顶行李舱里的空位", "Is there any room in the overhead bin for my bag?", "头顶行李舱里还有地方放我的包吗？"],
+    ["under the seat in front of me", "在我前面的座位下方", "Will this backpack fit under the seat in front of me?", "这个背包能放进我前面的座位下面吗？"],
+    ["swap seats with me", "跟我换座位", "Would you be willing to swap seats with me?", "您愿意跟我换一下座位吗？"],
+    ["a seat belt extender", "安全带延长带", "Could I have a seat belt extender, please?", "可以给我一条安全带延长带吗？"],
+    ["call button for the flight attendant", "呼叫乘务员的按钮", "Where's the call button for the flight attendant?", "呼叫乘务员的按钮在哪里？"]
+  ]
+}

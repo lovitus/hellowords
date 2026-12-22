@@ -1,7 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- static scene previews are already resized WebP assets */
-import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import { useCallback, useDeferredValue, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import { useLibraryDocument as useDocument } from "../lib/use-library-document";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { WordContext, wordMedia, type VisitScene, type WordContexts } from "./LibraryWordContext";
 import { resolveLexicalInitialFocus, type LexicalInitialFocus } from "../lib/lexical-world-repository";
@@ -43,22 +44,6 @@ function contextRoleLabel(role?: WordContexts[string]["role"]): string | null {
   return null;
 }
 const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
-const documents = new Map<string, Promise<unknown>>();
-
-function readDocument<T>(name: string): Promise<T> {
-  let pending = documents.get(name);
-  if (!pending) {
-    pending = fetch(sceneDataUrl(`/data/word-library/${name}.json`)).then(response => {
-      if (!response.ok) throw new Error(`无法读取词库（${response.status}）`);
-      return response.json();
-    }).catch(error => {
-      documents.delete(name);
-      throw error;
-    });
-    documents.set(name, pending);
-  }
-  return pending as Promise<T>;
-}
 
 function sceneTopicGroups(topics: Topic[] | undefined) {
   const groups = new Map<string, { id: string; title: string; english: string; topics: Topic[] }>();
@@ -87,20 +72,6 @@ function TopicCard({ item, onOpen }: { item: Topic; onOpen: (topic: Topic) => vo
   </button>;
 }
 
-function useDocument<T>(name: string | null, attempt: number) {
-  const [result, setResult] = useState<{ name: string; attempt: number; value?: T; error?: string }>();
-  useEffect(() => {
-    if (!name) return;
-    let current = true;
-    void readDocument<T>(name).then(value => {
-      if (current) setResult({ name, attempt, value });
-    }, error => {
-      if (current) setResult({ name, attempt, error: error instanceof Error ? error.message : "词库加载失败" });
-    });
-    return () => { current = false; };
-  }, [name, attempt]);
-  return result?.name === name && result?.attempt === attempt ? result : undefined;
-}
 
 function getSaved(): Set<string> {
   try {
@@ -286,7 +257,10 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
     () => sceneTopicGroups(shownTopics?.filter(item => item.section === "实景词册")),
     [shownTopics],
   );
-  const availableSections = useMemo(() => [...new Set(topics?.map(item => item.section))], [topics]);
+  const availableSections = useMemo(() => {
+    const sections = new Set(topics?.map(item => item.section));
+    return sections.delete("实用表达") ? ["实用表达", ...sections] : [...sections];
+  }, [topics]);
   const sceneTopics = useMemo(() => new Map(topics?.filter(item => item.section === "实景词册").map(item => [item.id, item])), [topics]);
   const defaultTopicOrder = !normalized && view === "themes";
   const fullDictionary = !normalized && view === "all";
@@ -344,6 +318,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
   function changeQuery(value: string) {
     setQuery(value);
     if (!query.trim() && value.trim()) { setSearchPart(""); setSearchOrder("default"); setMediaFilter("all"); }
+    if (!value.trim() && topic?.section === "实用表达") setMediaFilter("all");
   }
   function toggleSaved(id: string) {
     const next = new Set(saved);
@@ -402,7 +377,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
               message={loadStatus ?? <p className="wl-empty">{normalized ? `没有找到“${query.trim()}”${part ? "对应词性的" : "匹配的"}词条。`
                   : view === "saved" && !saved.size ? "打开任一词条，点「收藏」即可在这里复习。" : "当前筛选没有匹配的词条。"}</p>}
               filters={<>
-              {(!topic || topic.section !== "实景词册" || normalized) && <label>词性
+              {(!topic || !["实景词册", "实用表达"].includes(topic.section) || normalized) && <label>词性
                 <select value={part} onChange={event => (normalized ? setSearchPart : setBrowsePart)(event.target.value)}>
                   <option value="">所有词性</option>
                   {Object.entries(PARTS).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
@@ -422,7 +397,7 @@ export function VocabularyLibrary({ active, inspectingPhoto, onClose, onOpenMap,
                 <option value="default">{normalized ? "匹配程度" : defaultTopicOrder ? "主题顺序" : view === "saved" ? "词库顺序" : "常用优先"}</option>
                 <option value="alpha">字母 A–Z</option>
               </select></label>
-              {contexts?.value && <label>图片<select aria-label="图片筛选" value={mediaFilter}
+              {contexts?.value && (normalized || topic?.section !== "实用表达") && <label>图片<select aria-label="图片筛选" value={mediaFilter}
                 onChange={event => setMediaFilter(event.target.value as MediaFilter)}>
                 <option value="all">全部词条</option>
                 <option value="pictured">有场景配图</option>
