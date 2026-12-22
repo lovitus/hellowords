@@ -74,7 +74,7 @@ interface LexicalWorldEntryState {
 
 type SemanticTransitionState = "idle" | "open" | "returning";
 
-type WordDock = { kind: "word"; word: SceneWord }
+type WordDock = { kind: "word"; word: SceneWord; exampleOpen?: boolean }
   | { kind: "point"; choices: readonly Label[]; select: (label: Label) => void };
 
 function dismissPointChoices(dock: WordDock | null) {
@@ -434,6 +434,7 @@ export function WorldApp() {
   const [minimapCollapsed, setMinimapCollapsed] = useState(true);
   const [focusedSceneDetailZoneId, setFocusedSceneDetailZoneId] = useState<string | null>(null);
   const [sceneWordIndexOpen, setSceneWordIndexOpen] = useState(false);
+  const [practiceRequested, setPracticeRequested] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
   const [sceneWordIndexQuery, setSceneWordIndexQuery] = useState("");
   const navigationRef = useRef<AbortController | null>(null);
@@ -466,6 +467,7 @@ export function WorldApp() {
       minimapBeforeWordIndexRef.current = minimapCollapsed;
       setMinimapCollapsed(true);
     }
+    setPracticeRequested(true);
     setSceneWordIndexOpen(true);
   }, [minimapCollapsed, sceneControlsLocked]);
 
@@ -494,11 +496,12 @@ export function WorldApp() {
 
   const [practiceAttempt, setPracticeAttempt] = useState(0);
   const practice = useLibraryDocument<ScenePractice>(
-    scene && scene.id !== "world-map" ? "scene-practice" : null, practiceAttempt,
+    practiceRequested ? "scene-practice" : null, practiceAttempt,
   );
   const currentPractice = scene ? practice?.value?.[scene.id] : undefined;
   const expressions = currentPractice?.expressions;
   const example = selectedWord && currentPractice?.examples[selectedWord.id];
+  const exampleOpen = !selectedLabel || (wordDock?.kind === "word" && !!wordDock.exampleOpen);
   const sceneSpatialWordCount = scene?.labels.length ?? 0;
   const sceneRelatedWordCount = (scene?.relatedWords?.length ?? 0) + (expressions?.length ?? 0);
   const sceneWordIndexMatches = useMemo(() => {
@@ -930,6 +933,7 @@ export function WorldApp() {
       if (scene.id !== "world-map") setFocusedSceneDetailZoneId(zone?.id ?? null);
     }
     keyboardIndexSelectionRef.current = source === "keyboard";
+    setPracticeRequested(true);
     setWordDock({ kind: "word", word });
     closeSceneWordIndex();
     return true;
@@ -954,6 +958,7 @@ export function WorldApp() {
 
   const selectViewportWord = useCallback((label: Label) => {
     keyboardIndexSelectionRef.current = false;
+    setPracticeRequested(true);
     setWordDock({ kind: "word", word: label });
   }, []);
 
@@ -1153,7 +1158,7 @@ export function WorldApp() {
             data-testid="scene-word-index-toggle"
             aria-expanded={sceneWordIndexOpen}
             aria-controls="scene-word-index"
-            aria-label={`搜索当前场景的 ${sceneSpatialWordCount + sceneRelatedWordCount} 个词，图上 ${sceneSpatialWordCount} 个词和相关 ${sceneRelatedWordCount} 个词`}
+            aria-label={`搜索当前场景的 ${sceneSpatialWordCount + sceneRelatedWordCount} 个词，图上 ${sceneSpatialWordCount} 个词和相关 ${sceneRelatedWordCount} 个词${practice?.value ? "" : "，可另查实用表达"}`}
             disabled={sceneControlsLocked || !scene}
             onClick={() => {
               setWordDock(dismissPointChoices);
@@ -1613,20 +1618,28 @@ export function WorldApp() {
               <strong>{selectedWord.word}</strong>
               <p id="word-dock-translation">{selectedWord.translation}</p>
             </div>
-            <button
-              type="button"
-              className="listen-button"
-              onClick={() => {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(selectedWord.word);
-                utterance.lang = "en-US";
-                utterance.rate = 0.86;
-                window.speechSynthesis.speak(utterance);
-              }}
-            >
-              <span aria-hidden="true">◖))</span> 听发音
-            </button>
-            {example && <div className="word-dock__example">
+            <div className="word-dock__actions">
+              <button
+                type="button"
+                className="listen-button"
+                onClick={() => {
+                  window.speechSynthesis.cancel();
+                  const utterance = new SpeechSynthesisUtterance(selectedWord.word);
+                  utterance.lang = "en-US";
+                  utterance.rate = 0.86;
+                  window.speechSynthesis.speak(utterance);
+                }}
+              >
+                <span aria-hidden="true">◖))</span> 听发音
+              </button>
+              {selectedLabel && example && (
+                <button type="button" className="word-dock__toggle" aria-expanded={exampleOpen}
+                  onClick={() => setWordDock({ kind: "word", word: selectedLabel, exampleOpen: !exampleOpen })}>
+                  {exampleOpen ? "收起" : "例句"}
+                </button>
+              )}
+            </div>
+            {example && exampleOpen && <div className="word-dock__example">
               <p lang="en">{example[0]}</p>
               <p lang="zh-CN">{example[1]}</p>
             </div>}

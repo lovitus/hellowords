@@ -2227,6 +2227,24 @@ a:focus-visible {
   overscroll-behavior: contain;
 }
 
+.word-dock__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.word-dock__toggle {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid rgba(49, 92, 86, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .word-dock__example {
   grid-column: 1 / -1;
   margin-top: 8px;
@@ -2464,6 +2482,15 @@ a:focus-visible {
 
   .word-dock__encounter {
     display: none;
+  }
+
+  .word-dock__actions:has(.word-dock__toggle) .listen-button span {
+    display: none;
+  }
+
+  .word-dock__actions:has(.word-dock__toggle) button {
+    padding: 0 6px;
+    min-width: 38px;
   }
 
   .word-dock__definition {

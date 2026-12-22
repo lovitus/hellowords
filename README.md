@@ -14,6 +14,9 @@ store the English expression, Chinese gloss, English example and Chinese
 translation in that order. The library build shares stable cards across
 the four routes, individual scene books and the in-scene finder. It also
 exports existing scene-specific examples for the exploration word cards.
+Exploration loads this shared index on the first word lookup. Object cards
+keep examples behind the 例句 button so nearby labels remain tappable.
+Expressions without a photo anchor show both example lines immediately.
 
 - reachable scene slices across home, city, nature, gardening, transport,
   health and microscopic science, with labels in five cumulative zoom bands;
