@@ -124,5 +124,61 @@
     ["swap seats with me", "跟我换座位", "Would you be willing to swap seats with me?", "您愿意跟我换一下座位吗？"],
     ["a seat belt extender", "安全带延长带", "Could I have a seat belt extender, please?", "可以给我一条安全带延长带吗？"],
     ["call button for the flight attendant", "呼叫乘务员的按钮", "Where's the call button for the flight attendant?", "呼叫乘务员的按钮在哪里？"]
+  ],
+  "emergency-triage-reception": [
+    ["here because of a fall", "因为摔了一跤来就诊", "I'm here because of a fall at work.", "我在上班时摔了一跤，所以来就诊。"],
+    ["hit my head", "撞到了头", "I hit my head on the edge of a table.", "我的头撞到了桌子边上。"],
+    ["feel dizzy", "觉得头晕", "I feel dizzy when I stand up.", "我一站起来就觉得头晕。"],
+    ["trouble breathing", "呼吸困难", "I'm having trouble breathing.", "我现在呼吸困难。"],
+    ["came on suddenly", "突然出现", "The chest pain came on suddenly.", "我的胸口突然疼了起来。"],
+    ["since last night", "从昨晚开始", "I've had a fever since last night.", "我从昨晚开始就一直发烧。"],
+    ["allergic to penicillin", "对青霉素过敏", "I'm allergic to penicillin.", "我对青霉素过敏。"],
+    ["a photo of the label", "药品标签的照片", "I don't remember the name of the medicine, but I have a photo of the label.", "我记不清药名了，不过我拍了药品标签的照片。"],
+    ["use a wheelchair", "使用轮椅", "Could I use a wheelchair? It hurts to walk.", "我能用一下轮椅吗？我走路时很疼。"],
+    ["an interpreter by phone", "电话口译员", "Can we get an interpreter by phone?", "能请一位口译员通过电话帮我们翻译吗？"],
+    ["called my name", "叫了我的名字", "Has anyone called my name yet?", "请问已经叫过我的名字了吗？"],
+    ["getting worse while I wait", "等候期间越来越严重", "The pain is getting worse while I wait.", "我在等候时感觉越来越疼了。"]
+  ],
+  "emergency-assessment-bay": [
+    ["show you where it hurts", "指给您看哪里疼", "Can I show you where it hurts?", "我可以指给您看哪里疼吗？"],
+    ["just below my ribs", "就在我的肋骨下方", "It hurts just below my ribs on the right.", "我右侧肋骨正下方疼。"],
+    ["a sharp pain", "一阵刺痛", "I get a sharp pain when I take a deep breath.", "我一深呼吸就会感到一阵刺痛。"],
+    ["a dull ache", "隐隐作痛", "There's a dull ache in my lower back.", "我的腰部隐隐作痛。"],
+    ["comes and goes", "时有时无", "The pain comes and goes.", "有时疼，有时不疼。"],
+    ["a few minutes at a time", "每次几分钟", "The dizziness lasts a few minutes at a time.", "我每次头晕都会持续几分钟。"],
+    ["spreads to my shoulder", "蔓延到我的肩膀", "The pain starts in my neck and spreads to my shoulder.", "我先是脖子疼，后来连肩膀也疼了。"],
+    ["six out of ten", "十分里有六分", "I'd rate the pain a six out of ten.", "如果十分是最痛的程度，我觉得现在有六分。"],
+    ["feel numb", "感觉发麻", "The fingers on my right hand feel numb.", "我右手的手指发麻。"],
+    ["help me sit up", "扶我坐起来", "Could you help me sit up a little?", "能扶我稍微坐起来一点吗？"],
+    ["within reach", "伸手够得到", "Could you put the call button within reach?", "能把呼叫按钮放在我伸手够得到的地方吗？"],
+    ["go over the next steps", "讲讲接下来的安排", "Could we go over the next steps before you leave?", "您离开前能跟我讲讲接下来的安排吗？"]
+  ],
+  "passenger-seat-row": [
+    ["lift the armrest", "抬起扶手", "Do you mind if I lift the armrest for a moment?", "您介意我把扶手抬起来一下吗？"],
+    ["fasten my seat belt", "系好安全带", "Let me fasten my seat belt first.", "我先把安全带系好。"],
+    ["adjust the headrest", "调节头枕", "How do I adjust the headrest on this seat?", "这个座位的头枕怎么调？"],
+    ["lean my seat back", "把座椅靠背往后调", "Would you mind if I lean my seat back a little?", "您介意我把椅背往后调一点吗？"],
+    ["an extra blanket", "再要一条毯子", "Could I have an extra blanket, please?", "能再给我一条毯子吗？"],
+    ["plug in my headphones", "插上耳机", "Where can I plug in my headphones?", "我的耳机可以插在哪里？"],
+    ["sound in only one ear", "只有一边耳机有声音", "I'm getting sound in only one ear.", "我的耳机只有一边有声音。"],
+    ["a different pair of headphones", "另一副耳机", "Could I try a different pair of headphones?", "我能换一副耳机试试吗？"],
+    ["turn on subtitles", "打开字幕", "Can I turn on subtitles for this movie?", "这部电影能打开字幕吗？"],
+    ["the screen is frozen", "屏幕卡住了", "The screen is frozen. Could you reset it for me?", "屏幕卡住了，能帮我重启一下吗？"],
+    ["lower the tray table", "放下小桌板", "Could you show me how to lower the tray table?", "能教我怎么放下小桌板吗？"],
+    ["the latch is stuck", "卡扣卡住了", "I can't open the tray table because the latch is stuck.", "小桌板的卡扣卡住了，我打不开。"]
+  ],
+  "inflight-meal-tray": [
+    ["meal options", "可选的餐食", "What meal options do you have today?", "今天有哪些餐食可以选？"],
+    ["I'll have the pasta", "我要意面", "I'll have the pasta, please.", "麻烦给我一份意面。"],
+    ["check the ingredients", "查看配料", "Could you check the ingredients in the sauce for me?", "能帮我看看酱汁里有哪些配料吗？"],
+    ["contain nuts", "含有坚果", "Does this cake contain nuts?", "这块蛋糕里有坚果吗？"],
+    ["dressing on the side", "沙拉酱另放", "Could I have the dressing on the side?", "沙拉酱可以单独放吗？"],
+    ["water instead of juice", "把果汁换成水", "Could I have water instead of juice?", "能把果汁换成水吗？"],
+    ["no ice, please", "请不要加冰", "Orange juice with no ice, please.", "请给我一杯橙汁，不加冰。"],
+    ["another fork", "再来一把叉子", "Could I have another fork? I dropped mine.", "能再给我一把叉子吗？我的掉了。"],
+    ["an extra packet of butter", "再来一小包黄油", "Do you have an extra packet of butter for the bread?", "能再给我一小包黄油抹面包吗？"],
+    ["refill my cup", "帮我续杯", "Could you refill my cup with water?", "能帮我再倒一杯水吗？"],
+    ["still working on it", "还没吃完", "I'm still working on it. Could you come back in a minute?", "我还没吃完，您能过一会儿再来吗？"],
+    ["take my tray", "收走我的餐盘", "You can take my tray now, thanks.", "现在可以收走我的餐盘了，谢谢。"]
   ]
 }

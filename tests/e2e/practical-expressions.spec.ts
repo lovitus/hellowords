@@ -11,13 +11,13 @@ test("practice routes keep each bilingual expression with its scene on the round
   await expect(section, "the library offers practical expressions by task").toBeVisible();
   await section.click();
   for (const [route, count, id, word, en, zh] of [
-    ["从挂号到取药", 50, "outpatient-registration", "check in for my appointment",
+    ["从挂号到取药", 74, "outpatient-registration", "check in for my appointment",
       "Where do I check in for my appointment?", "我在哪里办理预约报到？"],
-    ["从值机到入座", 54, "check-in-counter", "check in for my flight",
+    ["从值机到入座", 78, "check-in-counter", "check in for my flight",
       "I'd like to check in for my flight to Seattle.", "我想办理去西雅图的航班值机手续。"],
-    ["从工位到会议室", 48, "open-plan-workstation", "reserve a desk",
+    ["从工位到会议室", 72, "open-plan-workstation", "reserve a desk",
       "Do I need to reserve a desk for tomorrow?", "明天我需要提前订工位吗？"],
-    ["做饭、清洁与洗衣", 60, "kitchen", "put the kettle on",
+    ["做饭、清洁与洗衣", 84, "kitchen", "put the kettle on",
       "Could you put the kettle on while I get the mugs?", "我去拿杯子，你能烧壶水吗？"],
   ] as const) {
     await library.getByRole("button", { name: new RegExp(route) }).click();

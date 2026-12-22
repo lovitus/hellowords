@@ -126,5 +126,61 @@
     ["replace the toilet paper roll", "换上新卷纸", "Please replace the toilet paper roll when you use the last sheet.", "用完最后一张纸时，请换上一卷新的。"],
     ["hang up the wet towels", "把湿毛巾挂起来", "Please hang up the wet towels instead of leaving them on the floor.", "请把湿毛巾挂起来，别扔在地上。"],
     ["wipe the mirror", "擦镜子", "Can you wipe the mirror after you brush your teeth?", "刷完牙后能把镜子擦一下吗？"]
+  ],
+  "office-reception-lobby": [
+    ["here to see", "来找……", "I'm here to see Maya from the design team.", "我来找设计部的玛雅。"],
+    ["have an appointment with", "和……有约", "I have an appointment with Mr. Lee at ten.", "我和李先生约了十点见面。"],
+    ["a few minutes early", "早到几分钟", "I'm a few minutes early. Is it okay to check in now?", "我早到了几分钟，现在可以登记吗？"],
+    ["on the visitor list", "在访客名单上", "Could you check if my name is on the visitor list?", "能帮我查一下访客名单上有没有我的名字吗？"],
+    ["pull up the confirmation email", "调出确认邮件", "Let me pull up the confirmation email on my phone.", "我用手机找一下确认邮件。"],
+    ["show a photo ID", "出示带照片的身份证件", "Do I need to show a photo ID to get in?", "进去需要出示带照片的身份证件吗？"],
+    ["sign in on the tablet", "在平板上登记", "Please sign in on the tablet at the front desk.", "请在前台的平板上登记。"],
+    ["enter your company name", "填写公司名称", "You can enter your company name below your email address.", "可以在邮箱地址下面填写公司名称。"],
+    ["purpose of your visit", "来访事由", "Could you tell me the purpose of your visit?", "请问您这次来是办什么事的？"],
+    ["let her know I'm here", "告诉她我到了", "Could you call upstairs and let her know I'm here?", "能打个电话到楼上，告诉她我到了吗？"],
+    ["tap your badge on the reader", "把通行证贴近读卡器", "Just tap your badge on the reader and walk through the gate.", "把通行证贴近读卡器刷一下，就能过闸了。"],
+    ["which elevator to take", "该坐哪部电梯", "Could you tell me which elevator to take to the sales office?", "请问去销售部该坐哪部电梯？"]
+  ],
+  "office-elevator-car": [
+    ["going up", "往上走", "Is this elevator going up?", "这部电梯是上行的吗？"],
+    ["wait for the next one", "等下一部", "This one's full. Let's wait for the next one.", "这部满了，我们等下一部吧。"],
+    ["let people off first", "先让里面的人出来", "Let's step aside and let people off first.", "咱们往旁边让让，先让里面的人出来。"],
+    ["move to the back", "往里面走", "Could you move to the back to make room for one more?", "能往里走走，再腾出一个人的位置吗？"],
+    ["what floor", "几楼", "Sorry, what floor are you going to?", "请问您去几楼？"],
+    ["press eight for me", "帮我按一下八楼", "Could you press eight for me? My hands are full.", "能帮我按一下八楼吗？我两手都拿着东西。"],
+    ["hit the wrong button", "按错按钮", "I hit the wrong button. I meant to press six.", "我按错了，本来想按六楼。"],
+    ["go straight to", "直达", "Does this elevator go straight to the top floor?", "这部电梯直达顶楼吗？"],
+    ["missed my floor", "坐过了头", "I was reading a message and missed my floor.", "我顾着看消息，错过了该下的那一层。"],
+    ["squeeze past", "挤过去", "Excuse me, could I squeeze past? I'm getting off here.", "不好意思，能借过一下吗？我在这层下。"],
+    ["this is our floor", "我们该下了", "Hey, this is our floor.", "哎，到我们这层了。"],
+    ["turn left out of the elevator", "出电梯左转", "If you turn left out of the elevator, you'll see the meeting room.", "出了电梯左转，就能看到会议室。"]
+  ],
+  "wardrobe-interior": [
+    ["pick out an outfit", "挑一身衣服", "Can you help me pick out an outfit for tomorrow's meeting?", "能帮我挑一身明天开会穿的衣服吗？"],
+    ["dress up for work", "上班穿得正式些", "Do you usually dress up for work?", "你平时上班穿得正式吗？"],
+    ["choose between", "在两者之间做选择", "I can't choose between the green dress and the beige pants.", "我拿不定主意，是穿绿色连衣裙还是米色长裤。"],
+    ["go with the white shirt", "选那件白衬衫", "I think I'll go with the white shirt today.", "我今天还是穿那件白衬衫吧。"],
+    ["pair it with a jacket", "给它搭件外套", "The dress looks great if you pair it with a jacket.", "这条连衣裙搭件外套很好看。"],
+    ["wear a belt with", "穿……时系腰带", "Would you wear a belt with these pants?", "你穿这条裤子会系腰带吗？"],
+    ["match my shoes", "和我的鞋相配", "Does this belt match my shoes?", "这条腰带跟我的鞋搭吗？"],
+    ["on the top shelf", "在最上层的隔板上", "The box on the top shelf has my winter clothes in it.", "最上层隔板上的盒子里装着我的冬装。"],
+    ["at the bottom of the pile", "在那摞衣服的最下面", "The sweater I want is at the bottom of the pile.", "我想穿的那件毛衣压在那摞衣服的最下面。"],
+    ["slide the hangers apart", "把衣架拨开", "Could you slide the hangers apart so I can see the shirts?", "能把衣架拨开些，让我看看衬衫吗？"],
+    ["take it off the hanger", "把它从衣架上取下来", "I'll take it off the hanger and see how it looks on me.", "我把它从衣架上取下来，试试看穿上怎么样。"],
+    ["hang it back up", "把它挂回去", "If you decide against the jacket, please hang it back up.", "如果你决定不穿这件外套，就把它挂回去吧。"]
+  ],
+  "cotton-shirt": [
+    ["try this shirt on", "试穿这件衬衫", "Let me try this shirt on before I decide.", "我先试穿一下这件衬衫再决定。"],
+    ["fit across the shoulders", "肩部合身", "How does it fit across the shoulders?", "这件衣服肩膀那儿合身吗？"],
+    ["do up the top button", "扣上最上面的纽扣", "Can you do up the top button without a struggle?", "你能轻松扣上最上面那颗纽扣吗？"],
+    ["tight around the neck", "领口勒脖子", "It feels a little tight around the neck when I sit down.", "我坐下时觉得领口有点勒。"],
+    ["pull across the chest", "胸前绷紧", "Does the shirt pull across the chest when you reach forward?", "你往前伸手的时候，衬衫胸口那儿会绷紧吗？"],
+    ["raise my arms", "抬起双臂", "I can raise my arms without the shirt riding up.", "我抬起双臂，衬衫下摆也不会往上跑。"],
+    ["come down to my wrists", "长到手腕处", "The sleeves come down to my wrists when I stand up straight.", "我站直的时候，袖子刚好到手腕。"],
+    ["roll up the sleeves", "把袖子卷起来", "I like to roll up the sleeves when it's warm.", "天暖和时我喜欢把袖子卷起来。"],
+    ["tuck it in", "把衣摆塞进裤腰", "Should I tuck it in or leave it out?", "我该把衣摆塞进裤腰，还是让它垂在外面？"],
+    ["a little see-through", "有点透", "Is this white shirt a little see-through in daylight?", "这件白衬衫在日光下是不是有点透？"],
+    ["wear an undershirt", "里面穿件打底衫", "The fabric is thin, so I'll wear an undershirt.", "这料子挺薄的，我还是在里面穿件打底衫吧。"],
+    ["go up a size", "换大一号", "I might go up a size for a bit more room in the shoulders.", "我可能会换大一号，让肩部宽松些。"]
   ]
 }
